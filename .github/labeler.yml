@@ -1,19 +1,29 @@
-shared-ui:
+package:ui:
   - changed-files:
     - any-glob-to-any-file:
       - 'packages/ui/**'
 
-charts:
+package:charts:
   - changed-files:
     - any-glob-to-any-file:
       - 'packages/charts/**'
 
-tokens:
+package:docs:
+  - changed-files:
+    - any-glob-to-any-file:
+      - 'packages/docs/**'
+
+package:tokens:
   - changed-files:
     - any-glob-to-any-file:
       - 'packages/tokens/**'
 
-storybook:
+package:configs:
+  - changed-files:
+    - any-glob-to-any-file:
+      - 'packages/configs/**'
+
+app:storybook:
   - changed-files:
     - any-glob-to-any-file:
       - 'apps/storybook/**'
