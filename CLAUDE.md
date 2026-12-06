@@ -1,0 +1,96 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Overview
+
+Clera is a pnpm + Turborepo monorepo for a React design system. Workspaces (`pnpm-workspace.yaml`): `packages/*`, `packages/configs/*`, `apps/*`.
+
+- `@clera/ui` (`packages/ui`): React components (Radix based, Tailwind v4, `cva` variants in each component's `styles.ts`).
+- `@clera/charts` (`packages/charts`): chart components built on tree-shaken Apache ECharts.
+- `@clera/tokens` (`packages/tokens`): design tokens. JSON sources in `tokens/`, generated CSS in `dist/` (committed on purpose).
+- `@clera/docs` (`packages/docs`): shared MDX doc building blocks (`DocsLayout`, `Canvas`, `DocInfo`, `PropsTable`, `TableOfContents`).
+- `@clera/config-jest` (`packages/configs/jest`): shared Jest base config.
+- `@clera/storybook` (`apps/storybook`): one Storybook that loads `packages/*/src/**/*.mdx` and `*.stories.*` from every package.
+
+Requires Node 22+ and pnpm 10 (`npm`/`yarn` are blocked by `only-allow`).
+
+## Commands
+
+From the root (Turborepo, all packages):
+
+```sh
+pnpm install
+pnpm lint            # eslint
+pnpm test            # jest
+pnpm type-check      # tsc --noEmit
+pnpm build
+```
+
+Scope to one package with `--filter`:
+
+```sh
+pnpm --filter @clera/charts test
+pnpm --filter @clera/charts exec jest src/components/radar          # one folder
+pnpm --filter @clera/charts exec jest -t "renders legend"          # by test name
+pnpm --filter @clera/storybook dev                                  # Storybook on :6006
+pnpm --filter @clera/tokens build                                   # regenerate token CSS after editing tokens/*.json
+pnpm --filter @clera/ui bundle                                      # full UI library build (es, cjs, types, css, umd)
+```
+
+Jest base config has `collectCoverage: true`, so single runs print coverage too.
+
+Releases use Changesets (`pnpm changeset`, `pnpm changeset:version`). Publishing happens in CI after the version PR merges to `main`.
+
+## Git hooks and CI
+
+- Commits must follow Conventional Commits (commitlint). PR titles are checked too.
+- Pre-commit lint-staged: any touched `packages/*/src/**/*.{ts,tsx}` runs the full `pnpm type-check` and `pnpm test`, and any touched JS/TS file runs `pnpm lint`. Commits can be slow and fail on unrelated breakage.
+- CI runs tests on Node 22 and 23, Chromatic visual regression on stories, bundle-size and CodeQL.
+
+## Architecture
+
+### `@/` import alias (per package)
+
+Every package imports its own source via `@/` (e.g. `@/utils`), and it must resolve to *that package's* `src`:
+
+- tsc: `paths` `@/* -> ./src/*` in each package tsconfig.
+- Jest: `moduleNameMapper` `^@/(.*)$ -> <rootDir>/src/$1` in `@clera/config-jest`.
+- UI bundle: `babel-plugin-module-resolver` in `packages/ui/babel.config.cjs`.
+- Storybook (`apps/storybook/.storybook/main.ts`): a `NormalModuleReplacementPlugin` walks up from the importing file to the nearest dir with `package.json` + `src/` and rewrites `@/` there. Static aliases `@ui -> packages/ui/src` and `@clera/docs -> packages/docs/src` exist for cross-package reach.
+
+Do not use `@/` to reach into another package. Chart MDX imports doc components from `@clera/docs`.
+
+### Theming and tokens
+
+Tokens compile to CSS custom properties in `packages/tokens/dist` (e.g. `--text-color-ds-default`, `--chart-ds-*`). `packages/ui/src/styles/globals.css` imports Tailwind and scans all packages' `src` for classes, so `ds-*` utility classes (`bg-ds-primary-bold`, `text-ds-subtle`) work in any package. Dark mode is `[data-theme="dark"]` (or `.dark`) on `<html>`, toggled by `ThemeContext` in `packages/ui/src/theme`.
+
+### Charts (`packages/charts`)
+
+Layered design: every chart is a thin component on a shared runtime.
+
+- `src/hooks/useEChart.ts`: owns the whole ECharts lifecycle (init, ResizeObserver, dispose, theme re-apply via MutationObserver on `<html>` plus `matchMedia`, loading overlay, event binding, `setOption` on option change, re-layout after `document.fonts.ready`). Takes `{ buildOption, events, onReady, loading, ... }` and returns `{ containerRef, chartRef }`.
+- `src/utils/`: shared helpers (`css.ts` reads CSS variables into concrete colors through a hidden probe element, `colors.ts` variants/palettes/`lighten`, plus `axis`, `legend`, `highlight`, `loading`).
+- `src/components/<name>/`: `<Name>.tsx` (registers its own ECharts modules at module top level via `echarts.use([...])` for tree-shaking, memoizes `buildOption`, renders), `buildOption.ts` (pure option builder holding most logic), `types.ts`, `styles.ts`, `index.ts`, `__tests__/`, `__stories__/` (`*.stories.tsx` + `*.mdx`).
+- Every component is re-exported from `src/index.ts`.
+
+Chart conventions:
+
+- Names have no `Chart` suffix (`Bar`, `Line`, `Pie`, `Radar`, folder `bar/`).
+- Colors resolve as `color` then `variant` (`primary`, `success`, `info`, `warning`, `destructive`, `neutral`) then palette token (`brand` or `categorical` via `--chart-ds-categorical-1..8`). Never hardcode theme colors, read them from CSS variables so light/dark switching works.
+- Some ECharts features must be registered explicitly or they are silently ignored (e.g. axis breaks need `AxisBreak` from `echarts/features`, graphic buttons need `GraphicComponent`).
+- `onReady` fires before the initial `setOption`, so options set inside it get overwritten on mount. Apply imperative overrides from a parent `useEffect` instead.
+- Tests mock `echarts/core`, `echarts/charts`, `echarts/components`, `echarts/renderers` (and `echarts/features` when used), plus `ResizeObserver`. Assert on the option passed to `setOption` or test `buildOption` directly.
+
+### UI components (`packages/ui`)
+
+Each component lives in `src/components/<name>/` with `styles.ts` (`cva` variants composed with `@/utils/tailwind`), `index.ts`, `__tests__`, `__stories__`. Shared sizing and padding scales live in `src/components/_core/`. Storybook landing and foundation docs (colors, spacing, typography) are in `src/stories/`.
+
+### Stories and docs
+
+Storybook uses `@storybook/nextjs` (`Meta`, `StoryObj`). Each component has an MDX page built from `@clera/docs` components and a stories file where every prop has a full `argTypes` entry (`description`, `table.type.summary`, `table.defaultValue.summary`). Use `parameters.docs.description` for explanatory text instead of JSDoc. Stories with random or animated data set `chromatic: { disableSnapshot: true }`.
+
+## Writing conventions
+
+- No inline code comments in TS/TSX source, tests or stories.
+- Prose in MDX docs and story descriptions must not use em dashes or semicolons.
