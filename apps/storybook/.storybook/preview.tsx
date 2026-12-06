@@ -36,6 +36,7 @@ const preview: PreviewConfig = {
         // Overview landing page first, then everything else alphabetically.
         order: [
           'Overview',
+          'Components',
           'Foundations',
           'Layout',
           'Section',

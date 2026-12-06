@@ -1,20 +1,14 @@
 'use client'
 
 import React from 'react'
-import { readCssColor } from '@/utils'
+import { readThemeColors } from '@/utils'
 import type { PieDatum } from './types'
 
 export const PieDetailPanel: React.FC<{
   items: PieDatum[]
   formatValue: (value: number) => string
 }> = ({ items, formatValue }) => {
-  const text = readCssColor('--text-color-ds-default', 'rgb(23, 23, 23)')
-  const subtle = readCssColor('--text-color-ds-subtle', 'rgb(82, 82, 82)')
-  const line = readCssColor('--border-color-ds-default', 'rgb(229, 229, 229)')
-  const surface = readCssColor(
-    '--background-color-ds-elevation-surface-sunken',
-    'rgb(245, 245, 245)'
-  )
+  const { text, subtle, border: line, sunken: surface } = readThemeColors()
   return (
     <div
       data-testid="pie-detail-panel"

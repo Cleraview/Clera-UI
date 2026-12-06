@@ -167,3 +167,23 @@ export function resolveAxisName(
     reserveSide: 'bottom',
   }
 }
+
+export function axisNameProps(placement?: AxisNamePlacement) {
+  return placement
+    ? {
+        nameLocation: placement.nameLocation,
+        nameRotate: placement.nameRotate,
+        nameGap: placement.nameGap,
+      }
+    : {}
+}
+
+export function largestReserveOnSide(
+  side: AxisNamePlacement['reserveSide'],
+  placements: (AxisNamePlacement | undefined)[]
+): number {
+  return placements.reduce(
+    (m, p) => (p && p.reserveSide === side ? Math.max(m, p.reserve) : m),
+    0
+  )
+}

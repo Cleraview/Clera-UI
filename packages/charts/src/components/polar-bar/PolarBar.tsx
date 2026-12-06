@@ -10,13 +10,12 @@ import {
   LegendComponent,
 } from 'echarts/components'
 import { CanvasRenderer } from 'echarts/renderers'
-import { cn } from '@clera/ui/utils'
 import { useEChart } from '@/hooks'
-import type { EChartEventParams, EChartEvents } from '@/hooks'
-import { ChartLoading, CHART_SURFACE } from '@/components/loading'
+import { resolveLabeledDatum } from '@/utils'
+import type { EChartEvents } from '@/hooks'
+import { ChartShell } from '@/components/shell'
 import { buildPolarBarOption } from './buildOption'
-import { styles } from './styles'
-import type { PolarBarProps, PolarBarDatum } from './types'
+import type { PolarBarProps } from './types'
 
 export type {
   PolarBarProps,
@@ -34,17 +33,6 @@ echarts.use([
   LegendComponent,
   CanvasRenderer,
 ])
-
-function resolveDatum(
-  params: EChartEventParams,
-  data: PolarBarDatum[]
-): [PolarBarDatum, number] {
-  const name = params.name ?? ''
-  const index = data.findIndex(d => d.label === name)
-  if (index >= 0) return [data[index], index]
-  const value = typeof params.value === 'number' ? params.value : 0
-  return [{ label: name, value }, params.dataIndex ?? -1]
-}
 
 export const PolarBar: React.FC<PolarBarProps> = ({
   data = [],
@@ -141,7 +129,7 @@ export const PolarBar: React.FC<PolarBarProps> = ({
   const events = useMemo<EChartEvents>(
     () => ({
       click: params => {
-        const [datum, index] = resolveDatum(params, data)
+        const [datum, index] = resolveLabeledDatum(params, data)
         onBarClick?.(datum, index)
       },
     }),
@@ -155,26 +143,19 @@ export const PolarBar: React.FC<PolarBarProps> = ({
   })
 
   return (
-    <div
-      role="img"
-      aria-label="Polar bar chart"
-      data-testid="polar-bar-chart"
-      className={cn(styles.root, className)}
-      style={{
-        position: 'relative',
-        height: typeof height === 'number' ? `${height}px` : height,
-        ...style,
-      }}
-    >
-      <div ref={containerRef} style={CHART_SURFACE} />
-      <ChartLoading
-        show={loading}
-        variant={loadingVariant}
-        size={loadingSize}
-        color={loadingColor}
-        mask={loadingMask}
-      />
-    </div>
+    <ChartShell
+      label="Polar bar chart"
+      testId="polar-bar-chart"
+      containerRef={containerRef}
+      height={height}
+      className={className}
+      style={style}
+      loading={loading}
+      loadingVariant={loadingVariant}
+      loadingSize={loadingSize}
+      loadingColor={loadingColor}
+      loadingMask={loadingMask}
+    />
   )
 }
 

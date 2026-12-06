@@ -1,12 +1,19 @@
 import {
-  readCssColor,
   lighten,
   withAlpha,
-  resolveVariant,
   resolveCategoricalPalette,
   prefersReducedMotion,
+  readThemeColors,
+  buildEmptyOption,
+  buildTooltipChrome,
+  buildAxisPointerLabel,
+  buildCrossAxisPointer,
+  formatAxisTooltip,
+  resolveSeriesColor,
+  curveProps,
+  gradientFill,
+  valueOf,
 } from '@/utils'
-import { curveProps, gradientFill, valueOf } from '../line/helpers'
 import type { LinePanel, LineCurve, LineXAxisType } from './types'
 
 export interface BuildLinePanelsOptionParams {
@@ -44,35 +51,18 @@ export function buildLinePanelsOption(params: BuildLinePanelsOptionParams) {
     emptyMessage,
   } = params
 
-  const labelColor = readCssColor('--text-color-ds-default', 'rgb(23, 23, 23)')
-  const subtle = readCssColor('--text-color-ds-subtle', 'rgb(82, 82, 82)')
-  const lineColor = readCssColor(
-    '--border-color-ds-default',
-    'rgb(229, 229, 229)'
-  )
-  const surface = readCssColor(
-    '--background-color-ds-elevation-surface-raised',
-    'rgb(255, 255, 255)'
-  )
-  const neutralBg = readCssColor(
-    '--background-color-ds-neutral',
-    'rgb(245, 245, 245)'
-  )
+  const theme = readThemeColors()
+  const {
+    text: labelColor,
+    subtle,
+    border: lineColor,
+    surface,
+    neutral: neutralBg,
+  } = theme
 
   const hasData = panels.some(p => p.series.some(s => s.data.length > 0))
   if (!panels.length || !hasData) {
-    return {
-      title: {
-        text: emptyMessage,
-        left: 'center',
-        top: 'middle',
-        textStyle: {
-          color: subtle,
-          fontSize: 13,
-          fontWeight: 'normal' as const,
-        },
-      },
-    }
+    return buildEmptyOption(emptyMessage, theme)
   }
 
   const categorical = resolveCategoricalPalette()
@@ -152,11 +142,10 @@ export function buildLinePanelsOption(params: BuildLinePanelsOptionParams) {
     })
 
     panel.series.forEach(s => {
-      const color =
-        s.color ??
-        (s.variant
-          ? resolveVariant(s.variant)
-          : categorical[colorIndex % categorical.length])
+      const color = resolveSeriesColor(
+        s,
+        categorical[colorIndex % categorical.length]
+      )
       colorIndex++
       fmtBySeries[s.name] = fmt
 
@@ -239,24 +228,11 @@ export function buildLinePanelsOption(params: BuildLinePanelsOptionParams) {
     tooltip: showTooltip
       ? {
           trigger: 'axis',
-          backgroundColor: surface,
-          borderColor: lineColor,
-          borderWidth: 1,
-          padding: [6, 10],
-          textStyle: { color: labelColor, fontSize: 11 },
-          extraCssText:
-            'border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.08);',
+          ...buildTooltipChrome(theme, 'axis'),
           axisPointer: {
-            type: 'cross' as const,
-            crossStyle: { color: subtle, type: 'dashed' as const },
-            lineStyle: { color: subtle, type: 'dashed' as const },
+            ...buildCrossAxisPointer(theme),
             label: {
-              backgroundColor: surface,
-              color: labelColor,
-              borderColor: lineColor,
-              borderWidth: 1,
-              shadowBlur: 0,
-              fontSize: 11,
+              ...buildAxisPointerLabel(theme),
             },
           },
           formatter: (
@@ -270,13 +246,9 @@ export function buildLinePanelsOption(params: BuildLinePanelsOptionParams) {
           ) => {
             const arr = Array.isArray(args) ? args : [args]
             const head = fmtX(arr[0]?.axisValue ?? arr[0]?.axisValueLabel ?? '')
-            const rows = arr
-              .map(p => {
-                const fmt = fmtBySeries[p.seriesName ?? ''] ?? formatValue
-                return `${p.marker ?? ''}${p.seriesName}: ${fmt(valueOf(p.value))}`
-              })
-              .join('<br/>')
-            return `${head}<br/>${rows}`
+            return formatAxisTooltip(head, arr, p =>
+              (fmtBySeries[p.seriesName ?? ''] ?? formatValue)(valueOf(p.value))
+            )
           },
         }
       : { show: false },

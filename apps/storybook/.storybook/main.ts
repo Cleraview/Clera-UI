@@ -53,7 +53,7 @@ const config: StorybookConfig = {
   staticDirs: [
     fromRoot('packages/ui/public'),
     {
-      from: fromRoot('packages/ui/src/assets/docs'), to: "/assets"
+      from: fromRoot('packages/docs/src/assets'), to: "/assets"
     }
   ],
   webpackFinal: async (config: WebpackConfiguration) => {

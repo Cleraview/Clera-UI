@@ -12,12 +12,9 @@ import {
 import { CanvasRenderer } from 'echarts/renderers'
 import { cn } from '@clera/ui/utils'
 import { useEChart } from '@/hooks'
-import type {
-  EChartEventParams,
-  EChartEvents,
-  EChartBuildContext,
-} from '@/hooks'
-import { ChartLoading, CHART_SURFACE } from '@/components/loading'
+import { resolveLabeledDatum } from '@/utils'
+import type { EChartEvents, EChartBuildContext } from '@/hooks'
+import { ChartShell } from '@/components/shell'
 import { buildPieOption } from './buildOption'
 import { styles } from './styles'
 import type { PieProps, PieDatum } from './types'
@@ -50,17 +47,6 @@ echarts.use([
   LegendComponent,
   CanvasRenderer,
 ])
-
-function resolveDatum(
-  params: EChartEventParams,
-  data: PieDatum[]
-): [PieDatum, number] {
-  const name = params.name ?? ''
-  const index = data.findIndex(d => d.label === name)
-  if (index >= 0) return [data[index], index]
-  const value = typeof params.value === 'number' ? params.value : 0
-  return [{ label: name, value }, params.dataIndex ?? -1]
-}
 
 export const Pie: React.FC<PieProps> = ({
   data = EMPTY_DATA,
@@ -238,7 +224,7 @@ export const Pie: React.FC<PieProps> = ({
           )
           unselectAllBut(instanceRef.current, seriesIndex)
         }
-        const [datum, index] = resolveDatum(params, allData)
+        const [datum, index] = resolveLabeledDatum(params, allData)
         onSliceClick?.(datum, index)
       },
     }),
@@ -305,25 +291,18 @@ export const Pie: React.FC<PieProps> = ({
 
   return (
     <div className={cn(styles.root, className)} style={style}>
-      <div
-        role="img"
-        aria-label="Pie chart"
-        data-testid="pie-chart"
+      <ChartShell
+        label="Pie chart"
+        testId="pie-chart"
+        containerRef={containerRef}
+        height={height}
         className={styles.root}
-        style={{
-          position: 'relative',
-          height: typeof height === 'number' ? `${height}px` : height,
-        }}
-      >
-        <div ref={containerRef} style={CHART_SURFACE} />
-        <ChartLoading
-          show={loading}
-          variant={loadingVariant}
-          size={loadingSize}
-          color={loadingColor}
-          mask={loadingMask}
-        />
-      </div>
+        loading={loading}
+        loadingVariant={loadingVariant}
+        loadingSize={loadingSize}
+        loadingColor={loadingColor}
+        loadingMask={loadingMask}
+      />
       {stacked && cardItems.length > 0 ? (
         <PieDetailPanel items={cardItems} formatValue={formatValue} />
       ) : null}

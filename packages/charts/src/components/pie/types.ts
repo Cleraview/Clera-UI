@@ -1,8 +1,11 @@
-import type { CSSProperties } from 'react'
-import type { ECharts } from 'echarts/core'
-import type { ChartVariant, BaseLegendProps, ChartLoadingProps } from '@/utils'
+import type {
+  ChartVariant,
+  BaseLegendProps,
+  BaseChartProps,
+  ChartPalette,
+} from '@/utils'
 
-export type PiePalette = 'brand' | 'categorical'
+export type PiePalette = ChartPalette
 
 export type PieRoseType = 'radius' | 'area' | false
 
@@ -104,10 +107,9 @@ export type PieLabelDatum = {
   percent: number
 }
 
-export interface PieProps extends BaseLegendProps, ChartLoadingProps {
+export interface PieProps extends BaseLegendProps, BaseChartProps {
   data?: PieDatum[]
   series?: PieSeries[]
-  height?: number | string
   innerRadius?: PieCoord
   outerRadius?: PieCoord
   center?: [PieCoord, PieCoord]
@@ -131,12 +133,7 @@ export interface PieProps extends BaseLegendProps, ChartLoadingProps {
   highlightOnHover?: boolean
   selectedMode?: false | 'single' | 'multiple'
   formatValue?: (value: number) => string
-  animate?: boolean
-  emptyMessage?: string
   compact?: boolean
   stackDetailBelow?: number | false
   onSliceClick?: (datum: PieDatum, index: number) => void
-  onReady?: (chart: ECharts) => void
-  className?: string
-  style?: CSSProperties
 }

@@ -1,5 +1,3 @@
-import type { CSSProperties } from 'react'
-import type { ECharts } from 'echarts/core'
 import type {
   ChartVariant,
   ValueAxisPosition,
@@ -7,7 +5,8 @@ import type {
   CategoryAxisNamePosition,
   AxisNameOrientation,
   BaseLegendProps,
-  ChartLoadingProps,
+  BaseChartProps,
+  ChartPalette,
 } from '@/utils'
 
 export type {
@@ -19,7 +18,7 @@ export type {
 
 export type ScatterVariant = ChartVariant
 
-export type ScatterPalette = 'brand' | 'categorical'
+export type ScatterPalette = ChartPalette
 
 /** An `[x, y]` data point. */
 export type ScatterPoint = [number, number]
@@ -118,10 +117,9 @@ export type ScatterStep = {
   label?: string
 }
 
-export interface ScatterProps extends BaseLegendProps, ChartLoadingProps {
+export interface ScatterProps extends BaseLegendProps, BaseChartProps {
   /** Ignored when `steps` is set. */
   series?: ScatterSeries[]
-  height?: number | string
   /** Chart title, centered above the plot. */
   title?: string
   /** Subtitle shown beneath the title in a subtle color. */
@@ -164,10 +162,5 @@ export interface ScatterProps extends BaseLegendProps, ChartLoadingProps {
   /** Duration (ms) of the scatter↔bar morph and other update transitions. Defaults to 1000. */
   transitionDuration?: number
   formatValue?: (value: number) => string
-  animate?: boolean
-  emptyMessage?: string
   onPointClick?: (point: ScatterPointClick) => void
-  onReady?: (chart: ECharts) => void
-  className?: string
-  style?: CSSProperties
 }

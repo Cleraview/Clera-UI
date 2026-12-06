@@ -1,5 +1,3 @@
-import type { CSSProperties } from 'react'
-import type { ECharts } from 'echarts/core'
 import type {
   ChartVariant,
   AxisLabelOverride,
@@ -9,7 +7,8 @@ import type {
   AxisNameOrientation,
   BaseLegendProps,
   LegendIcon,
-  ChartLoadingProps,
+  BaseChartProps,
+  ChartPalette,
 } from '@/utils'
 
 export type {
@@ -55,7 +54,7 @@ export type BarYAxis = {
 
 export type BarVariant = ChartVariant
 
-export type BarPalette = 'brand' | 'categorical'
+export type BarPalette = ChartPalette
 
 export type BarSort = 'none' | 'asc' | 'desc'
 
@@ -115,7 +114,7 @@ export type BarSeries = {
   legendIcon?: LegendIcon
 }
 
-export interface BarProps extends BaseLegendProps, ChartLoadingProps {
+export interface BarProps extends BaseLegendProps, BaseChartProps {
   data?: BarDatum[]
   categories?: string[]
   series?: BarSeries[]
@@ -124,7 +123,6 @@ export interface BarProps extends BaseLegendProps, ChartLoadingProps {
   showValues?: boolean
   formatValue?: (value: number) => string
   direction?: 'horizontal' | 'vertical'
-  height?: number | string
   showTooltip?: boolean
   tooltipTrigger?: 'item' | 'axis'
   axisPointerLabel?: boolean
@@ -155,13 +153,8 @@ export interface BarProps extends BaseLegendProps, ChartLoadingProps {
   yAxis?: BarYAxis
   /** Escape hatch to customize the x-axis labels, say rich labels with icons. */
   xAxisLabel?: AxisLabelOverride
-  animate?: boolean
-  emptyMessage?: string
   onBarClick?: (datum: BarDatum, index: number) => void
   onBarHover?: (datum: BarDatum, index: number) => void
   onBarLeave?: () => void
   onBrushSelect?: (selection: BarBrushSelection) => void
-  onReady?: (chart: ECharts) => void
-  className?: string
-  style?: CSSProperties
 }

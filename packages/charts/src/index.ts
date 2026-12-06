@@ -1,4 +1,7 @@
 export type {
+  BaseChartProps,
+  ChartPalette,
+  ChartCurve,
   AxisLabelOverride,
   ValueAxisPosition,
   ValueAxisNamePosition,

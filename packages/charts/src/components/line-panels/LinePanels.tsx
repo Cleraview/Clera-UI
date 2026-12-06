@@ -12,11 +12,9 @@ import {
   DataZoomComponent,
 } from 'echarts/components'
 import { CanvasRenderer } from 'echarts/renderers'
-import { cn } from '@clera/ui/utils'
 import { useEChart } from '@/hooks'
-import { ChartLoading, CHART_SURFACE } from '@/components/loading'
+import { ChartShell } from '@/components/shell'
 import { buildLinePanelsOption } from './buildOption'
-import { styles } from './styles'
 import type { LinePanelsProps } from './types'
 
 export type { LinePanelsProps, LinePanel, LinePanelSeries } from './types'
@@ -98,26 +96,19 @@ export const LinePanels: React.FC<LinePanelsProps> = ({
   })
 
   return (
-    <div
-      role="img"
-      aria-label="Stacked line panels chart"
-      data-testid="line-panels-chart"
-      className={cn(styles.root, className)}
-      style={{
-        position: 'relative',
-        height: typeof height === 'number' ? `${height}px` : height,
-        ...style,
-      }}
-    >
-      <div ref={containerRef} style={CHART_SURFACE} />
-      <ChartLoading
-        show={loading}
-        variant={loadingVariant}
-        size={loadingSize}
-        color={loadingColor}
-        mask={loadingMask}
-      />
-    </div>
+    <ChartShell
+      label="Stacked line panels chart"
+      testId="line-panels-chart"
+      containerRef={containerRef}
+      height={height}
+      className={className}
+      style={style}
+      loading={loading}
+      loadingVariant={loadingVariant}
+      loadingSize={loadingSize}
+      loadingColor={loadingColor}
+      loadingMask={loadingMask}
+    />
   )
 }
 
