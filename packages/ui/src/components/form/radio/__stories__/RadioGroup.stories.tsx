@@ -2,8 +2,8 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { useState } from 'react'
 import { RadioGroup } from '../RadioGroup'
 import { Radio } from '../Radio'
-import PromoSaleIcon from '@/assets/docs/promo-sale.svg'
-import PromoVipIcon from '@/assets/docs/promo-vip.svg'
+import PromoSaleIcon from '@/assets/images/promo-sale.svg'
+import PromoVipIcon from '@/assets/images/promo-vip.svg'
 
 const meta: Meta<typeof RadioGroup> = {
   title: 'UI/Form/RadioGroup',
@@ -192,8 +192,8 @@ export const GroupsWithTitles: Story = {
         code: `
           import { useState } from 'react'
           import { RadioGroup } from '@clera-ui/form'
-          import PromoSaleIcon from '@/assets/docs/promo-sale.svg'
-          import PromoVipIcon from '@/assets/docs/promo-vip.svg'
+          import PromoSaleIcon from '@/assets/images/promo-sale.svg'
+          import PromoVipIcon from '@/assets/images/promo-vip.svg'
 
           export const Example = () => {
             const [paymentPlan, setPaymentPlan] = useState('monthly')

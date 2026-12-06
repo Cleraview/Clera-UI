@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { useState } from 'react'
 import { Radio } from '../Radio'
-import PromoVipIcon from '@/assets/docs/promo-vip.svg'
+import PromoVipIcon from '@/assets/images/promo-vip.svg'
 
 const meta: Meta<typeof Radio> = {
   title: 'UI/Form/Radio',
