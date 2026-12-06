@@ -6,7 +6,7 @@ const eventName = process.env.npm_lifecycle_event
 
 if (
   ['dev', 'build'].includes(eventName) ||
-  eventName.startsWith('bundle')
+  eventName?.startsWith('bundle')
 ) {
   plugins.push(tailwindcss(), autoprefixer())
 } else {

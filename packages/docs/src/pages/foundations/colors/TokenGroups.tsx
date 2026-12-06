@@ -1,5 +1,5 @@
 import { ColorBox } from './ColorBox'
-import { CodeToken } from '../_components/CodeToken'
+import { CodeToken } from '../../../components/CodeToken'
 import type { TokenRecord } from './_utils/resolve-token-vars'
 
 export type TokenGroupsProps = {

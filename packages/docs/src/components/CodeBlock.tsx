@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { MdTerminal, MdContentCopy, MdCheck } from 'react-icons/md'
-import { Tooltip } from '@/components/tooltip'
-import { cn } from '@/utils'
+import { Tooltip } from '@ui/components/tooltip'
+import { cn } from '@ui/utils'
 
 export type CodeTabItem = {
   label: string

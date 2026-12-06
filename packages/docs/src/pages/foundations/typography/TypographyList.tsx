@@ -1,5 +1,5 @@
 import { TypographyToken, typographyTokens } from './typography-tokens'
-import { CodeToken } from '../_components/CodeToken'
+import { CodeToken } from '../../../components/CodeToken'
 
 const TypographyTable = ({ list }: { list: TypographyToken }) => {
   return (

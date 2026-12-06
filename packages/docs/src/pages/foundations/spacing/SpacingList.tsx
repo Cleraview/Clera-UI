@@ -1,5 +1,5 @@
-import { Badge } from '@/components/badge'
-import { cn } from '@/utils/tailwind'
+import { Badge } from '@ui/components/badge'
+import { cn } from '@ui/utils/tailwind'
 import { spacingTokens } from './spacing-tokens'
 
 export const SpacingList = () => (

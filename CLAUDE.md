@@ -9,7 +9,7 @@ Clera is a pnpm + Turborepo monorepo for a React design system. Workspaces (`pnp
 - `@clera/ui` (`packages/ui`): React components (Radix based, Tailwind v4, `cva` variants in each component's `styles.ts`).
 - `@clera/charts` (`packages/charts`): chart components built on tree-shaken Apache ECharts.
 - `@clera/tokens` (`packages/tokens`): design tokens. JSON sources in `tokens/`, generated CSS in `dist/` (committed on purpose).
-- `@clera/docs` (`packages/docs`): shared MDX doc building blocks (`DocsLayout`, `Canvas`, `DocInfo`, `PropsTable`, `TableOfContents`).
+- `@clera/docs` (`packages/docs`): all Storybook documentation. Exported MDX building blocks (`DocsLayout`, `Canvas`, `DocInfo`, `PropsTable`, `TableOfContents`) plus the site pages (Overview, Components, Getting Started, Changelog, Foundations).
 - `@clera/config-jest` (`packages/configs/jest`): shared Jest base config.
 - `@clera/storybook` (`apps/storybook`): one Storybook that loads `packages/*/src/**/*.mdx` and `*.stories.*` from every package.
 
@@ -92,9 +92,18 @@ Chart conventions:
 
 ### UI components (`packages/ui`)
 
-Each component lives in `src/components/<name>/` with `styles.ts` (`cva` variants composed with `@/utils/tailwind`), `index.ts`, `__tests__`, `__stories__`. Shared sizing and padding scales live in `src/components/_core/`. Storybook landing and foundation docs (colors, spacing, typography) are in `src/stories/`.
+Each component lives in `src/components/<name>/` with `styles.ts` (`cva` variants composed with `@/utils/tailwind`), `index.ts`, `__tests__`, `__stories__`. Shared sizing and padding scales live in `src/components/_core/`. Docs pages do not live here, they belong in `packages/docs`.
 
 ### Stories and docs
+
+`packages/docs/src` layout:
+
+- `blocks/`: building blocks re-exported from `index.ts` for component MDX pages.
+- `components/`: internal pieces used by the pages (`CodeBlock`, `DocContainer`, `ComponentIndex`, ...).
+- `utils/`: pure logic with tests (`storyIndex.ts` turns Storybook's `index.json` into the auto-generated component list).
+- `pages/`: top-level MDX pages, with `pages/foundations/{colors,spacing,typography}`.
+
+Docs code reaches UI source through `@ui/` (its tsconfig also falls back `@/` to `../ui/src` so UI internals type-check).
 
 Storybook uses `@storybook/nextjs` (`Meta`, `StoryObj`). Each component has an MDX page built from `@clera/docs` components and a stories file where every prop has a full `argTypes` entry (`description`, `table.type.summary`, `table.defaultValue.summary`). Use `parameters.docs.description` for explanatory text instead of JSDoc. Stories with random or animated data set `chromatic: { disableSnapshot: true }`.
 

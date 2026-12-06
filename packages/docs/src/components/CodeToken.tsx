@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Tooltip } from '@/components/tooltip'
+import { Tooltip } from '@ui/components/tooltip'
 
 export const CodeToken = ({ token }: { token: string }) => {
   const [copiedToken, setCopiedToken] = useState<string | null>(null)

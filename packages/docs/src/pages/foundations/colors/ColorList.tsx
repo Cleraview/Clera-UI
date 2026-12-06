@@ -1,4 +1,4 @@
-import { SectionShell } from '@/components/layout/sections'
+import { SectionShell } from '@ui/components/layout/sections'
 import { DynamicColorGroups } from './DynamicColorGroups'
 
 type ColorListProps = {

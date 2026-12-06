@@ -1,4 +1,4 @@
-import { cn } from '@/utils'
+import { cn } from '@ui/utils'
 
 export type ColorBoxProps = {
   color?: string | null
