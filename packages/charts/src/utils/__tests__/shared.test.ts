@@ -6,7 +6,8 @@ import {
   buildCrossAxisPointer,
   formatAxisTooltip,
 } from '../tooltip'
-import { resolveSeriesColor, paletteColorAt } from '../colors'
+import { resolveSeriesColor, paletteColorAt, withAlpha } from '../colors'
+import { normalizeValueAxes, createSeriesAxisResolver } from '../valueAxes'
 import { curveProps, toArray, valueOf, gradientFill } from '../series'
 import { resolveLabeledDatum } from '../events'
 
@@ -137,5 +138,40 @@ describe('utils/events resolveLabeledDatum', () => {
     expect(
       resolveLabeledDatum({ name: 'Z', value: 9, dataIndex: 4 }, data)
     ).toEqual([{ label: 'Z', value: 9 }, 4])
+  })
+})
+
+describe('utils/colors withAlpha', () => {
+  it('rewrites rgb colors and mixes any other color', () => {
+    expect(withAlpha('rgb(1, 2, 3)', 0.5)).toBe('rgba(1, 2, 3, 0.5)')
+    expect(withAlpha('#abcdef', 0.25)).toBe(
+      'color-mix(in srgb, #abcdef 25%, transparent)'
+    )
+  })
+})
+
+describe('utils/valueAxes createSeriesAxisResolver', () => {
+  const format = (v: number) => String(v)
+
+  it('resolves keys, indexes and sides', () => {
+    const resolve = createSeriesAxisResolver(
+      normalizeValueAxes([{ id: 'revenue' }, { id: 'rate', side: 'right' }], {
+        format,
+      })
+    )
+    expect(resolve(undefined)).toBe(0)
+    expect(resolve(1)).toBe(1)
+    expect(resolve(9)).toBe(0)
+    expect(resolve('rate')).toBe(1)
+    expect(resolve('right')).toBe(1)
+    expect(resolve('left')).toBe(0)
+    expect(resolve('missing')).toBe(0)
+  })
+
+  it('falls back to the first axis when no axis sits on that side', () => {
+    const resolve = createSeriesAxisResolver(
+      normalizeValueAxes(undefined, { format })
+    )
+    expect(resolve('right')).toBe(0)
   })
 })
