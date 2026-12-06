@@ -19,13 +19,12 @@ import {
 import { AxisBreak } from 'echarts/features'
 import { CanvasRenderer } from 'echarts/renderers'
 import { cn } from '@clera/ui/utils'
-import { readCssColor } from '@/utils'
+import { readThemeColors, resolveLabeledDatum } from '@/utils'
 import { useEChart } from '@/hooks'
-import type { EChartEventParams, EChartEvents } from '@/hooks'
-import { ChartLoading, CHART_SURFACE } from '@/components/loading'
+import type { EChartEvents } from '@/hooks'
+import { ChartShell } from '@/components/shell'
 import { buildBarOption, getBarCategories } from './buildOption'
-import { styles } from './styles'
-import type { BarProps, BarDatum } from './types'
+import type { BarProps } from './types'
 
 export type {
   BarProps,
@@ -54,17 +53,6 @@ echarts.use([
 ])
 
 const COLLAPSE_BTN_NAME = 'cleraCollapseAxisBreak'
-
-function resolveBarDatum(
-  params: EChartEventParams,
-  data: BarDatum[]
-): [BarDatum, number] {
-  const name = params.name ?? ''
-  const index = data.findIndex(d => d.label === name)
-  if (index >= 0) return [data[index], index]
-  const value = typeof params.value === 'number' ? params.value : 0
-  return [{ label: name, value }, params.dataIndex ?? -1]
-}
 
 export const Bar: React.FC<BarProps> = ({
   data = [],
@@ -232,7 +220,7 @@ export const Bar: React.FC<BarProps> = ({
           })
           return
         }
-        const [datum, index] = resolveBarDatum(params, data)
+        const [datum, index] = resolveLabeledDatum(params, data)
         onBarClick?.(datum, index)
       },
       axisbreakchanged: params => {
@@ -244,6 +232,7 @@ export const Bar: React.FC<BarProps> = ({
         const [left, top] = axisBreakCollapse?.offset ?? [8, 8]
         const height = fontSize + 12
         const width = Math.round(text.length * fontSize * 0.6) + paddingX * 2
+        const theme = readThemeColors()
 
         chartRef.current?.setOption({
           graphic: [
@@ -267,18 +256,9 @@ export const Bar: React.FC<BarProps> = ({
                     r: axisBreakCollapse?.buttonStyle?.borderRadius ?? 4,
                   },
                   style: {
-                    fill:
-                      axisBreakCollapse?.buttonStyle?.fill ??
-                      readCssColor(
-                        '--background-color-ds-elevation-surface-raised',
-                        'rgb(255, 255, 255)'
-                      ),
+                    fill: axisBreakCollapse?.buttonStyle?.fill ?? theme.surface,
                     stroke:
-                      axisBreakCollapse?.buttonStyle?.stroke ??
-                      readCssColor(
-                        '--border-color-ds-default',
-                        'rgb(229, 229, 229)'
-                      ),
+                      axisBreakCollapse?.buttonStyle?.stroke ?? theme.border,
                     lineWidth: 1,
                   },
                 },
@@ -293,12 +273,7 @@ export const Bar: React.FC<BarProps> = ({
                     verticalAlign: 'middle',
                     fontSize,
                     fontWeight,
-                    fill:
-                      axisBreakCollapse?.textStyle?.color ??
-                      readCssColor(
-                        '--text-color-ds-default',
-                        'rgb(23, 23, 23)'
-                      ),
+                    fill: axisBreakCollapse?.textStyle?.color ?? theme.text,
                   },
                 },
               ],
@@ -308,7 +283,7 @@ export const Bar: React.FC<BarProps> = ({
       },
       mouseover: params => {
         if (params.componentType !== 'series') return
-        const [datum, index] = resolveBarDatum(params, data)
+        const [datum, index] = resolveLabeledDatum(params, data)
         onBarHover?.(datum, index)
       },
       mouseout: () => onBarLeave?.(),
@@ -382,30 +357,22 @@ export const Bar: React.FC<BarProps> = ({
   }, [zoom, containerRef])
 
   return (
-    <div
-      role="img"
-      aria-label="Bar chart"
-      data-testid="bar-chart"
+    <ChartShell
+      label="Bar chart"
+      testId="bar-chart"
+      containerRef={containerRef}
+      height={height}
       className={cn(
-        styles.root,
         zoom && '[&_canvas]:!cursor-grab active:[&_canvas]:!cursor-grabbing',
         className
       )}
-      style={{
-        position: 'relative',
-        height: typeof height === 'number' ? `${height}px` : height,
-        ...style,
-      }}
-    >
-      <div ref={containerRef} style={CHART_SURFACE} />
-      <ChartLoading
-        show={loading}
-        variant={loadingVariant}
-        size={loadingSize}
-        color={loadingColor}
-        mask={loadingMask}
-      />
-    </div>
+      style={style}
+      loading={loading}
+      loadingVariant={loadingVariant}
+      loadingSize={loadingSize}
+      loadingColor={loadingColor}
+      loadingMask={loadingMask}
+    />
   )
 }
 

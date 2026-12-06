@@ -17,13 +17,11 @@ import {
   ToolboxComponent,
 } from 'echarts/components'
 import { CanvasRenderer } from 'echarts/renderers'
-import { cn } from '@clera/ui/utils'
 import { useEChart } from '@/hooks'
 import type { EChartEvents } from '@/hooks'
-import { ChartLoading, CHART_SURFACE } from '@/components/loading'
+import { ChartShell } from '@/components/shell'
 import { buildLineOption } from './buildOption'
 import { resolvePoint } from './helpers'
-import { styles } from './styles'
 import type { LineProps } from './types'
 
 export type {
@@ -211,26 +209,19 @@ export const Line: React.FC<LineProps> = ({
   })
 
   return (
-    <div
-      role="img"
-      aria-label="Line chart"
-      data-testid="line-chart"
-      className={cn(styles.root, className)}
-      style={{
-        position: 'relative',
-        height: typeof height === 'number' ? `${height}px` : height,
-        ...style,
-      }}
-    >
-      <div ref={containerRef} style={CHART_SURFACE} />
-      <ChartLoading
-        show={loading}
-        variant={loadingVariant}
-        size={loadingSize}
-        color={loadingColor}
-        mask={loadingMask}
-      />
-    </div>
+    <ChartShell
+      label="Line chart"
+      testId="line-chart"
+      containerRef={containerRef}
+      height={height}
+      className={className}
+      style={style}
+      loading={loading}
+      loadingVariant={loadingVariant}
+      loadingSize={loadingSize}
+      loadingColor={loadingColor}
+      loadingMask={loadingMask}
+    />
   )
 }
 

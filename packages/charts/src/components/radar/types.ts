@@ -1,10 +1,13 @@
-import type { CSSProperties } from 'react'
-import type { ECharts } from 'echarts/core'
-import type { ChartVariant, BaseLegendProps, ChartLoadingProps } from '@/utils'
+import type {
+  ChartVariant,
+  BaseLegendProps,
+  BaseChartProps,
+  ChartPalette,
+} from '@/utils'
 
 export type RadarVariant = ChartVariant
 
-export type RadarPalette = 'brand' | 'categorical'
+export type RadarPalette = ChartPalette
 
 /** The outline of the web: a straight-edged `polygon` (default) or a `circle`. */
 export type RadarShape = 'polygon' | 'circle'
@@ -32,11 +35,10 @@ export type RadarSeriesClick = {
   index: number
 }
 
-export interface RadarProps extends BaseLegendProps, ChartLoadingProps {
+export interface RadarProps extends BaseLegendProps, BaseChartProps {
   /** The axes of the web. Each series supplies one value per indicator. */
   indicators: RadarIndicator[]
   series: RadarSeries[]
-  height?: number | string
   /** Chart title, centered above the web. */
   title?: string
   /** Subtitle shown beneath the title in a subtle color. */
@@ -60,10 +62,5 @@ export interface RadarProps extends BaseLegendProps, ChartLoadingProps {
   /** On hover, highlight the hovered web and dim the rest. Off by default. */
   highlightOnHover?: boolean
   formatValue?: (value: number) => string
-  animate?: boolean
-  emptyMessage?: string
   onSeriesClick?: (payload: RadarSeriesClick) => void
-  onReady?: (chart: ECharts) => void
-  className?: string
-  style?: CSSProperties
 }

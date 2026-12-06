@@ -1,6 +1,6 @@
 import type { EChartsCoreOption } from 'echarts/core'
 import {
-  readCssColor,
+  readThemeColors,
   resolveVariant,
   resolveCategoricalPalette,
   prefersReducedMotion,
@@ -8,6 +8,12 @@ import {
   buildLegendOption,
   buildItemHighlight,
   withAlpha,
+  buildEmptyOption,
+  buildTooltipChrome,
+  buildAxisPointerLabel,
+  buildCrossAxisPointer,
+  paletteColorAt,
+  resolveSeriesColor,
 } from '@/utils'
 import type {
   LegendPosition,
@@ -100,18 +106,6 @@ export function computePanelLayout(
   return { grids, height }
 }
 
-function scatterColors() {
-  return {
-    labelColor: readCssColor('--text-color-ds-default', 'rgb(23, 23, 23)'),
-    subtleColor: readCssColor('--text-color-ds-subtle', 'rgb(82, 82, 82)'),
-    lineColor: readCssColor('--border-color-ds-default', 'rgb(229, 229, 229)'),
-    surface: readCssColor(
-      '--background-color-ds-elevation-surface-raised',
-      'rgb(255, 255, 255)'
-    ),
-  }
-}
-
 function buildTimelineOption(params: BuildScatterOptionParams) {
   const {
     steps = [],
@@ -128,7 +122,8 @@ function buildTimelineOption(params: BuildScatterOptionParams) {
     playInterval,
   } = params
 
-  const { labelColor, subtleColor, lineColor, surface } = scatterColors()
+  const theme = readThemeColors()
+  const { text: labelColor, subtle: subtleColor, border: lineColor } = theme
   const categorical = resolveCategoricalPalette()
   // The base cluster (index 0) stays neutral like the reference's grey, but
   // sourced from the chart neutral token, and every split cluster picks up the
@@ -263,13 +258,7 @@ function buildTimelineOption(params: BuildScatterOptionParams) {
       tooltip: {
         show: showTooltip,
         trigger: 'item' as const,
-        backgroundColor: surface,
-        borderColor: lineColor,
-        borderWidth: 1,
-        padding: [4, 8] as [number, number],
-        textStyle: { color: labelColor, fontSize: 11 },
-        extraCssText:
-          'border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.08);',
+        ...buildTooltipChrome(theme),
         formatter: (p: { seriesName: string; value: [number, number] }) =>
           `${p.seriesName}<br/>(${formatValue(p.value[0])}, ${formatValue(p.value[1])})`,
       },
@@ -309,22 +298,12 @@ export function buildScatterOption(params: BuildScatterOptionParams) {
 
   if (steps && steps.length > 0) return buildTimelineOption(params)
 
-  const { labelColor, subtleColor, lineColor, surface } = scatterColors()
+  const theme = readThemeColors()
+  const { text: labelColor, subtle: subtleColor, border: lineColor } = theme
 
   const hasData = series.some(s => s.data.length > 0)
   if (!hasData) {
-    return {
-      title: {
-        text: emptyMessage,
-        left: 'center',
-        top: 'middle',
-        textStyle: {
-          color: subtleColor,
-          fontSize: 13,
-          fontWeight: 'normal' as const,
-        },
-      },
-    }
+    return buildEmptyOption(emptyMessage, theme)
   }
 
   const categorical = resolveCategoricalPalette()
@@ -336,12 +315,7 @@ export function buildScatterOption(params: BuildScatterOptionParams) {
   const legendShown = showLegend ?? (!multiGrid && series.length > 1)
 
   const colorFor = (s: ScatterSeries, i: number) =>
-    s.color ??
-    (s.variant
-      ? resolveVariant(s.variant)
-      : palette === 'brand'
-        ? resolveVariant('primary')
-        : categorical[i % categorical.length])
+    resolveSeriesColor(s, paletteColorAt(palette, categorical, i))
 
   const axisIndex = (s: ScatterSeries) =>
     multiGrid
@@ -582,13 +556,7 @@ export function buildScatterOption(params: BuildScatterOptionParams) {
       tooltip: {
         show: showTooltip,
         trigger: 'item' as const,
-        backgroundColor: surface,
-        borderColor: lineColor,
-        borderWidth: 1,
-        padding: [4, 8] as [number, number],
-        textStyle: { color: labelColor, fontSize: 11 },
-        extraCssText:
-          'border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.08);',
+        ...buildTooltipChrome(theme),
       },
       series: barSeries,
     } as EChartsCoreOption
@@ -610,26 +578,14 @@ export function buildScatterOption(params: BuildScatterOptionParams) {
       ...(showCrosshair
         ? {
             axisPointer: {
-              type: 'cross' as const,
-              crossStyle: { color: subtleColor, type: 'dashed' as const },
-              lineStyle: { color: subtleColor, type: 'dashed' as const },
+              ...buildCrossAxisPointer(theme),
               label: {
-                backgroundColor: surface,
-                color: labelColor,
-                borderColor: lineColor,
-                borderWidth: 1,
-                shadowBlur: 0,
-                fontSize: 11,
+                ...buildAxisPointerLabel(theme),
               },
             },
           }
         : {}),
-      backgroundColor: surface,
-      borderColor: lineColor,
-      borderWidth: 1,
-      padding: [4, 8] as [number, number],
-      textStyle: { color: labelColor, fontSize: 11 },
-      extraCssText: 'border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.08);',
+      ...buildTooltipChrome(theme),
       formatter: (p: { seriesName: string; value: [number, number] }) =>
         `${p.seriesName}<br/>(${formatValue(p.value[0])}, ${formatValue(p.value[1])})`,
     },

@@ -1,6 +1,4 @@
-import type { CSSProperties } from 'react'
-import type { ECharts } from 'echarts/core'
-import type { ChartLoadingProps } from '@/utils'
+import type { BaseChartProps } from '@/utils'
 import type {
   LineVariant,
   LineCurve,
@@ -36,13 +34,12 @@ export type LinePanel = {
   formatValue?: (value: number) => string
 }
 
-export interface LinePanelsProps extends ChartLoadingProps {
+export interface LinePanelsProps extends BaseChartProps {
   /** Shared x-axis labels for `xAxisType="category"`. */
   categories?: (string | number)[]
   xAxisType?: LineXAxisType
   /** The stacked panels, top to bottom. Each is its own grid + value axis. */
   panels: LinePanel[]
-  height?: number | string
   /** Default fill under each line. Override it per series. */
   area?: boolean | 'gradient'
   /** Default line shape for every panel. */
@@ -59,9 +56,4 @@ export interface LinePanelsProps extends ChartLoadingProps {
   formatValue?: (value: number) => string
   /** Formats x-axis ticks and the tooltip header (handy for time axes). */
   formatX?: (value: string | number) => string
-  animate?: boolean
-  emptyMessage?: string
-  onReady?: (chart: ECharts) => void
-  className?: string
-  style?: CSSProperties
 }

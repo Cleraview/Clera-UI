@@ -9,13 +9,11 @@ import {
   LegendComponent,
 } from 'echarts/components'
 import { CanvasRenderer } from 'echarts/renderers'
-import { cn } from '@clera/ui/utils'
 import { useEChart } from '@/hooks'
 import type { EChartEvents } from '@/hooks'
-import { ChartLoading, CHART_SURFACE } from '@/components/loading'
+import { ChartShell } from '@/components/shell'
 import { buildRadarOption } from './buildOption'
 import { resolveSeriesClick } from './helpers'
-import { styles } from './styles'
 import type { RadarProps } from './types'
 
 export type {
@@ -141,26 +139,19 @@ export const Radar: React.FC<RadarProps> = ({
   const { containerRef } = useEChart({ buildOption, events, onReady })
 
   return (
-    <div
-      role="img"
-      aria-label="Radar chart"
-      data-testid="radar-chart"
-      className={cn(styles.root, className)}
-      style={{
-        position: 'relative',
-        height: typeof height === 'number' ? `${height}px` : height,
-        ...style,
-      }}
-    >
-      <div ref={containerRef} style={CHART_SURFACE} />
-      <ChartLoading
-        show={loading}
-        variant={loadingVariant}
-        size={loadingSize}
-        color={loadingColor}
-        mask={loadingMask}
-      />
-    </div>
+    <ChartShell
+      label="Radar chart"
+      testId="radar-chart"
+      containerRef={containerRef}
+      height={height}
+      className={className}
+      style={style}
+      loading={loading}
+      loadingVariant={loadingVariant}
+      loadingSize={loadingSize}
+      loadingColor={loadingColor}
+      loadingMask={loadingMask}
+    />
   )
 }
 

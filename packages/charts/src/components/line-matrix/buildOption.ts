@@ -1,11 +1,15 @@
 import {
-  readCssColor,
   lighten,
   withAlpha,
   resolveVariant,
   prefersReducedMotion,
+  readThemeColors,
+  buildEmptyOption,
+  buildTooltipChrome,
+  resolveSeriesColor,
+  curveProps,
+  valueOf,
 } from '@/utils'
-import { curveProps, valueOf } from '../line/helpers'
 import type { LineMatrixCell, LineMatrixRow, LineCurve } from './types'
 
 export interface BuildLineMatrixOptionParams {
@@ -45,36 +49,19 @@ export function buildLineMatrixOption(params: BuildLineMatrixOptionParams) {
     emptyMessage,
   } = params
 
-  const labelColor = readCssColor('--text-color-ds-default', 'rgb(23, 23, 23)')
-  const subtle = readCssColor('--text-color-ds-subtle', 'rgb(82, 82, 82)')
-  const lineColor = readCssColor(
-    '--border-color-ds-default',
-    'rgb(229, 229, 229)'
-  )
-  const surface = readCssColor(
-    '--background-color-ds-elevation-surface-raised',
-    'rgb(255, 255, 255)'
-  )
-  const neutralBg = readCssColor(
-    '--background-color-ds-neutral',
-    'rgb(245, 245, 245)'
-  )
+  const theme = readThemeColors()
+  const {
+    text: labelColor,
+    subtle,
+    border: lineColor,
+    surface,
+    neutral: neutralBg,
+  } = theme
   const up = resolveVariant('success')
   const down = resolveVariant('destructive')
 
   if (!cells.length) {
-    return {
-      title: {
-        text: emptyMessage,
-        left: 'center',
-        top: 'middle',
-        textStyle: {
-          color: subtle,
-          fontSize: 13,
-          fontWeight: 'normal' as const,
-        },
-      },
-    }
+    return buildEmptyOption(emptyMessage, theme)
   }
 
   const rowItems: RowItem[] = rows.map(r =>
@@ -95,15 +82,11 @@ export function buildLineMatrixOption(params: BuildLineMatrixOptionParams) {
     const first = c.data.length ? valueOf(c.data[0]) : 0
     const last = c.data.length ? valueOf(c.data[c.data.length - 1]) : 0
     const net = last - first
-    const color =
-      c.color ??
-      (c.variant
-        ? resolveVariant(c.variant)
-        : colorByTrend
-          ? net >= 0
-            ? up
-            : down
-          : resolveVariant('primary'))
+    const trendColor = net >= 0 ? up : down
+    const color = resolveSeriesColor(
+      c,
+      colorByTrend ? trendColor : resolveVariant('primary')
+    )
     const hover = lighten(color)
 
     grid.push({
@@ -238,12 +221,7 @@ export function buildLineMatrixOption(params: BuildLineMatrixOptionParams) {
     },
     tooltip: {
       trigger: 'axis',
-      backgroundColor: surface,
-      borderColor: lineColor,
-      borderWidth: 1,
-      padding: [6, 10],
-      textStyle: { color: labelColor, fontSize: 11 },
-      extraCssText: 'border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.08);',
+      ...buildTooltipChrome(theme, 'axis'),
       formatter: (
         params: Array<{
           axisValue?: string | number

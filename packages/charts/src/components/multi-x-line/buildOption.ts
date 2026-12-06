@@ -1,5 +1,4 @@
 import {
-  readCssColor,
   lighten,
   resolveVariant,
   resolveCategoricalPalette,
@@ -7,9 +6,15 @@ import {
   resolveAxisName,
   buildLegendOption,
   buildLineHighlight,
+  readThemeColors,
+  buildEmptyOption,
+  buildAxisPointerLabel,
+  buildCrossAxisPointer,
+  resolveSeriesColor,
+  curveProps,
+  gradientFill,
 } from '@/utils'
 import type { LegendIcon, LegendAlign, LegendStyleOverrides } from '@/utils'
-import { curveProps, gradientFill } from '../line/helpers'
 import type { MultiXLineXAxis, MultiXLineYAxis, LineCurve } from './types'
 
 export interface BuildMultiXLineOptionParams {
@@ -65,31 +70,12 @@ export function buildMultiXLineOption(params: BuildMultiXLineOptionParams) {
       })
     : undefined
 
-  const labelColor = readCssColor('--text-color-ds-default', 'rgb(23, 23, 23)')
-  const subtle = readCssColor('--text-color-ds-subtle', 'rgb(82, 82, 82)')
-  const lineColor = readCssColor(
-    '--border-color-ds-default',
-    'rgb(229, 229, 229)'
-  )
-  const surface = readCssColor(
-    '--background-color-ds-elevation-surface-raised',
-    'rgb(255, 255, 255)'
-  )
+  const theme = readThemeColors()
+  const { text: labelColor, subtle, border: lineColor, surface } = theme
 
   const hasData = axes.some(a => a.series.some(s => s.data.length > 0))
   if (!axes.length || !hasData) {
-    return {
-      title: {
-        text: emptyMessage,
-        left: 'center',
-        top: 'middle',
-        textStyle: {
-          color: subtle,
-          fontSize: 13,
-          fontWeight: 'normal' as const,
-        },
-      },
-    }
+    return buildEmptyOption(emptyMessage, theme)
   }
 
   const categorical = resolveCategoricalPalette()
@@ -124,12 +110,7 @@ export function buildMultiXLineOption(params: BuildMultiXLineOptionParams) {
       axisLabel: { color: accent, fontSize: 12, hideOverlap: true },
       axisPointer: {
         label: {
-          backgroundColor: surface,
-          color: labelColor,
-          borderColor: lineColor,
-          borderWidth: 1,
-          shadowBlur: 0,
-          fontSize: 11,
+          ...buildAxisPointerLabel(theme),
           formatter: (p: {
             value: string | number
             seriesData?: Array<{ data: number }>
@@ -145,7 +126,7 @@ export function buildMultiXLineOption(params: BuildMultiXLineOptionParams) {
     })
 
     axis.series.forEach(s => {
-      const color = s.color ?? (s.variant ? resolveVariant(s.variant) : accent)
+      const color = resolveSeriesColor(s, accent)
       const hover = lighten(color)
       const areaMode = s.area ?? area
       const isGradient = areaMode === 'gradient'
@@ -208,9 +189,7 @@ export function buildMultiXLineOption(params: BuildMultiXLineOptionParams) {
       show: showTooltip,
       trigger: 'none' as const,
       axisPointer: {
-        type: 'cross' as const,
-        crossStyle: { color: subtle, type: 'dashed' as const },
-        lineStyle: { color: subtle, type: 'dashed' as const },
+        ...buildCrossAxisPointer(theme),
       },
     },
     grid: {

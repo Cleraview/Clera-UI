@@ -19,17 +19,15 @@ import {
   AxisPointerComponent,
 } from 'echarts/components'
 import { CanvasRenderer } from 'echarts/renderers'
-import { cn } from '@clera/ui/utils'
 import { useEChart } from '@/hooks'
 import type { EChartEvents } from '@/hooks'
-import { ChartLoading, CHART_SURFACE } from '@/components/loading'
+import { ChartShell } from '@/components/shell'
 import {
   buildScatterOption,
   panelCountOf,
   computePanelLayout,
 } from './buildOption'
 import { resolvePoint } from './helpers'
-import { styles } from './styles'
 import type { ScatterProps, ScatterView } from './types'
 
 export type {
@@ -202,32 +200,23 @@ export const Scatter: React.FC<ScatterProps> = ({
   })
 
   const resolvedHeight = multiPanel
-    ? `${computePanelLayout(panelCount, columns, width, Boolean(title)).height}px`
-    : typeof height === 'number'
-      ? `${height}px`
-      : height
+    ? computePanelLayout(panelCount, columns, width, Boolean(title)).height
+    : height
 
   return (
-    <div
-      role="img"
-      aria-label="Scatter chart"
-      data-testid="scatter-chart"
-      className={cn(styles.root, className)}
-      style={{
-        position: 'relative',
-        height: resolvedHeight,
-        ...style,
-      }}
-    >
-      <div ref={containerRef} style={CHART_SURFACE} />
-      <ChartLoading
-        show={loading}
-        variant={loadingVariant}
-        size={loadingSize}
-        color={loadingColor}
-        mask={loadingMask}
-      />
-    </div>
+    <ChartShell
+      label="Scatter chart"
+      testId="scatter-chart"
+      containerRef={containerRef}
+      height={resolvedHeight}
+      className={className}
+      style={style}
+      loading={loading}
+      loadingVariant={loadingVariant}
+      loadingSize={loadingSize}
+      loadingColor={loadingColor}
+      loadingMask={loadingMask}
+    />
   )
 }
 

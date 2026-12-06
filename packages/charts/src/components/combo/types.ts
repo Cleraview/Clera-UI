@@ -1,5 +1,3 @@
-import type { CSSProperties } from 'react'
-import type { ECharts } from 'echarts/core'
 import type {
   ChartVariant,
   AxisLabelOverride,
@@ -8,7 +6,7 @@ import type {
   CategoryAxisNamePosition,
   AxisNameOrientation,
   BaseLegendProps,
-  ChartLoadingProps,
+  BaseChartProps,
 } from '@/utils'
 
 export type {
@@ -91,10 +89,9 @@ export type ComboSummaryPie = {
   onActiveIndexChange?: (index: number, category: string) => void
 }
 
-export interface ComboProps extends BaseLegendProps, ChartLoadingProps {
+export interface ComboProps extends BaseLegendProps, BaseChartProps {
   categories: string[]
   series: ComboSeries[]
-  height?: number | string
   showValues?: boolean
   showTooltip?: boolean
   gridLines?: boolean
@@ -117,9 +114,4 @@ export interface ComboProps extends BaseLegendProps, ChartLoadingProps {
    * `true` for defaults, or an object to tune it.
    */
   summaryPie?: boolean | ComboSummaryPie
-  animate?: boolean
-  emptyMessage?: string
-  onReady?: (chart: ECharts) => void
-  className?: string
-  style?: CSSProperties
 }

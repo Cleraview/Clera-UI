@@ -1,5 +1,3 @@
-import type { CSSProperties } from 'react'
-import type { ECharts } from 'echarts/core'
 import type {
   ChartVariant,
   AxisLabelOverride,
@@ -8,7 +6,9 @@ import type {
   CategoryAxisNamePosition,
   AxisNameOrientation,
   BaseLegendProps,
-  ChartLoadingProps,
+  BaseChartProps,
+  ChartPalette,
+  ChartCurve,
 } from '@/utils'
 
 export type {
@@ -21,10 +21,10 @@ export type {
 
 export type LineVariant = ChartVariant
 
-export type LinePalette = 'brand' | 'categorical'
+export type LinePalette = ChartPalette
 
 /** Line shape between points. */
-export type LineCurve = 'smooth' | 'straight' | 'stepped'
+export type LineCurve = ChartCurve
 
 /** Category x-axis (evenly spaced labels) or a true time axis. */
 export type LineXAxisType = 'category' | 'time'
@@ -125,11 +125,10 @@ export type LineThreshold = {
   below?: LineVariant | string
 }
 
-export interface LineProps extends BaseLegendProps, ChartLoadingProps {
+export interface LineProps extends BaseLegendProps, BaseChartProps {
   categories?: (string | number)[]
   series: LineSeries[]
   xAxisType?: LineXAxisType
-  height?: number | string
   curve?: LineCurve
   area?: boolean | 'gradient'
   palette?: LinePalette
@@ -173,12 +172,7 @@ export interface LineProps extends BaseLegendProps, ChartLoadingProps {
   formatValue?: (value: number) => string
   /** Formats x-axis ticks and the tooltip header, handy for time axes. */
   formatX?: (value: string | number) => string
-  animate?: boolean
-  emptyMessage?: string
   onPointClick?: (point: LinePointClick) => void
-  onReady?: (chart: ECharts) => void
-  className?: string
-  style?: CSSProperties
 }
 
 export type LinePointClick = {

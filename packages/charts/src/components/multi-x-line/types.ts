@@ -1,10 +1,8 @@
-import type { CSSProperties } from 'react'
-import type { ECharts } from 'echarts/core'
 import type {
   ValueAxisNamePosition,
   AxisNameOrientation,
   BaseLegendProps,
-  ChartLoadingProps,
+  BaseChartProps,
 } from '@/utils'
 import type { LineVariant, LineCurve } from '../line/types'
 
@@ -53,7 +51,7 @@ export type MultiXLineYAxis = {
 }
 
 export interface MultiXLineProps
-  extends Omit<BaseLegendProps, 'legendPosition'>, ChartLoadingProps {
+  extends Omit<BaseLegendProps, 'legendPosition'>, BaseChartProps {
   /**
    * The x-axes to overlay on a shared value axis. The first sits on the bottom,
    * the second on top, and any further axes alternate (offset outward). Each
@@ -62,7 +60,6 @@ export interface MultiXLineProps
   xAxes: MultiXLineXAxis[]
   /** The shared value (y) axis: `{ name?, position?, orientation?, min?, max?, inverse?, format? }`. */
   yAxis?: MultiXLineYAxis
-  height?: number | string
   curve?: LineCurve
   /** Default fill under each line. Override it per series. */
   area?: boolean | 'gradient'
@@ -74,9 +71,4 @@ export interface MultiXLineProps
   /** On hover, highlight the whole series and dim the rest. On by default. */
   highlightOnHover?: boolean
   formatValue?: (value: number) => string
-  animate?: boolean
-  emptyMessage?: string
-  onReady?: (chart: ECharts) => void
-  className?: string
-  style?: CSSProperties
 }

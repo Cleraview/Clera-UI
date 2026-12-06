@@ -1,10 +1,13 @@
-import type { CSSProperties } from 'react'
-import type { ECharts } from 'echarts/core'
-import type { ChartVariant, BaseLegendProps, ChartLoadingProps } from '@/utils'
+import type {
+  ChartVariant,
+  BaseLegendProps,
+  BaseChartProps,
+  ChartPalette,
+} from '@/utils'
 
 export type PolarBarOrientation = 'angular' | 'radial'
 
-export type PolarBarPalette = 'brand' | 'categorical'
+export type PolarBarPalette = ChartPalette
 
 export type PolarBarDatum = {
   label: string
@@ -20,12 +23,11 @@ export type PolarBarSeries = {
   color?: string
 }
 
-export interface PolarBarProps extends BaseLegendProps, ChartLoadingProps {
+export interface PolarBarProps extends BaseLegendProps, BaseChartProps {
   data?: PolarBarDatum[]
   categories?: string[]
   series?: PolarBarSeries[]
   orientation?: PolarBarOrientation
-  height?: number | string
   stacked?: boolean
   /** On hover, highlight the whole series the segment belongs to and dim the rest. Off by default. */
   highlightOnHover?: boolean
@@ -40,10 +42,5 @@ export interface PolarBarProps extends BaseLegendProps, ChartLoadingProps {
   endAngle?: number
   formatValue?: (value: number) => string
   labelFormatter?: (datum: { name: string; value: number }) => string
-  animate?: boolean
-  emptyMessage?: string
   onBarClick?: (datum: PolarBarDatum, index: number) => void
-  onReady?: (chart: ECharts) => void
-  className?: string
-  style?: CSSProperties
 }

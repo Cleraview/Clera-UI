@@ -1,5 +1,4 @@
 import {
-  readCssColor,
   lighten,
   resolveVariant,
   resolveVariantOrColor,
@@ -8,6 +7,18 @@ import {
   withAlpha,
   buildLegendOption,
   buildLineHighlight,
+  readThemeColors,
+  buildEmptyOption,
+  buildTooltipChrome,
+  buildAxisPointerLabel,
+  buildCrossAxisPointer,
+  formatAxisTooltip,
+  paletteColorAt,
+  resolveSeriesColor,
+  gradientFill,
+  curveProps,
+  toArray,
+  valueOf,
 } from '@/utils'
 import { resolveAxisName } from '@/utils'
 import type {
@@ -20,7 +31,6 @@ import type {
   LegendAlign,
   LegendStyleOverrides,
 } from '@/utils'
-import { gradientFill, curveProps, toArray, valueOf } from './helpers'
 import type {
   LineSeries,
   LinePalette,
@@ -119,36 +129,19 @@ export function buildLineOption(params: BuildLineOptionParams) {
     emptyMessage,
   } = params
 
-  const labelColor = readCssColor('--text-color-ds-default', 'rgb(23, 23, 23)')
-  const subtleColor = readCssColor('--text-color-ds-subtle', 'rgb(82, 82, 82)')
-  const lineColor = readCssColor(
-    '--border-color-ds-default',
-    'rgb(229, 229, 229)'
-  )
-  const surface = readCssColor(
-    '--background-color-ds-elevation-surface-raised',
-    'rgb(255, 255, 255)'
-  )
-  const inverseColor = readCssColor(
-    '--text-color-ds-inverse',
-    'rgb(250, 250, 250)'
-  )
+  const theme = readThemeColors()
+  const {
+    text: labelColor,
+    subtle: subtleColor,
+    border: lineColor,
+    surface,
+    inverse: inverseColor,
+  } = theme
 
   const maxLen = series.reduce((m, s) => Math.max(m, s.data.length), 0)
 
   if (!series.length || maxLen === 0) {
-    return {
-      title: {
-        text: emptyMessage,
-        left: 'center',
-        top: 'middle',
-        textStyle: {
-          color: subtleColor,
-          fontSize: 13,
-          fontWeight: 'normal' as const,
-        },
-      },
-    }
+    return buildEmptyOption(emptyMessage, theme)
   }
 
   const cats =
@@ -162,12 +155,7 @@ export function buildLineOption(params: BuildLineOptionParams) {
   const fmtX = formatX ?? ((v: string | number) => String(v))
 
   const colorFor = (s: LineSeries, i: number): string =>
-    s.color ??
-    (s.variant
-      ? resolveVariant(s.variant)
-      : palette === 'brand'
-        ? resolveVariant('primary')
-        : categorical[i % categorical.length])
+    resolveSeriesColor(s, paletteColorAt(palette, categorical, i))
 
   const seriesColors = series.map((s, i) => colorFor(s, i))
 
@@ -504,12 +492,7 @@ export function buildLineOption(params: BuildLineOptionParams) {
       axisLine: { show: false },
       axisPointer: {
         label: {
-          backgroundColor: surface,
-          color: labelColor,
-          borderColor: lineColor,
-          borderWidth: 1,
-          shadowBlur: 0,
-          fontSize: 11,
+          ...buildAxisPointerLabel(theme),
           formatter: (pt: { value: number }) => a.format(Math.round(pt.value)),
         },
       },
@@ -661,17 +644,10 @@ export function buildLineOption(params: BuildLineOptionParams) {
       axisPointer:
         tooltipTrigger === 'axis'
           ? {
-              type: 'cross' as const,
+              ...buildCrossAxisPointer(theme),
               triggerEmphasis: false,
-              crossStyle: { color: subtleColor, type: 'dashed' as const },
-              lineStyle: { color: subtleColor, type: 'dashed' as const },
               label: {
-                backgroundColor: surface,
-                color: labelColor,
-                borderColor: lineColor,
-                borderWidth: 1,
-                shadowBlur: 0,
-                fontSize: 11,
+                ...buildAxisPointerLabel(theme),
                 formatter: (p: { axisDimension?: string; value: number }) =>
                   p.axisDimension === 'y'
                     ? formatValue(Math.round(p.value))
@@ -679,12 +655,7 @@ export function buildLineOption(params: BuildLineOptionParams) {
               },
             }
           : undefined,
-      backgroundColor: surface,
-      borderColor: lineColor,
-      borderWidth: 1,
-      padding: [6, 10],
-      textStyle: { color: labelColor, fontSize: 11 },
-      extraCssText: 'border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.08);',
+      ...buildTooltipChrome(theme, 'axis'),
       formatter:
         tooltipTrigger === 'axis'
           ? (
@@ -700,13 +671,9 @@ export function buildLineOption(params: BuildLineOptionParams) {
               const head = fmtX(
                 arr[0]?.axisValue ?? arr[0]?.axisValueLabel ?? ''
               )
-              const rows = arr
-                .map(
-                  p =>
-                    `${p.marker ?? ''}${p.seriesName}: ${fmtFor(p.seriesName)(valueOf(p.value))}`
-                )
-                .join('<br/>')
-              return `${head}<br/>${rows}`
+              return formatAxisTooltip(head, arr, p =>
+                fmtFor(p.seriesName)(valueOf(p.value))
+              )
             }
           : (p: {
               name?: string

@@ -1,5 +1,4 @@
 import {
-  readCssColor,
   lighten,
   resolveVariant,
   resolveCategoricalPalette,
@@ -7,6 +6,13 @@ import {
   resolveAxisName,
   buildLegendOption,
   buildItemHighlight,
+  readThemeColors,
+  buildEmptyOption,
+  buildAxisPointerLabel,
+  buildTooltipChrome,
+  formatAxisTooltip,
+  paletteColorAt,
+  resolveSeriesColor,
 } from '@/utils'
 import type {
   AxisLabelOverride,
@@ -149,32 +155,18 @@ export function buildBarOption(params: BuildBarOptionParams) {
   const valueAxisPosition = yAxis?.side ?? 'left'
   const valueFormat = valueCfg?.format ?? formatValue
 
-  const labelColor = readCssColor('--text-color-ds-default', 'rgb(23, 23, 23)')
-  const subtleColor = readCssColor('--text-color-ds-subtle', 'rgb(82, 82, 82)')
-  const lineColor = readCssColor(
-    '--border-color-ds-default',
-    'rgb(229, 229, 229)'
-  )
-  const surface = readCssColor(
-    '--background-color-ds-elevation-surface-raised',
-    'rgb(255, 255, 255)'
-  )
+  const theme = readThemeColors()
+  const {
+    text: labelColor,
+    subtle: subtleColor,
+    border: lineColor,
+    surface,
+  } = theme
 
   const grouped = Boolean(series?.length && categories?.length)
 
   if (!grouped && !data.length) {
-    return {
-      title: {
-        text: emptyMessage,
-        left: 'center',
-        top: 'middle',
-        textStyle: {
-          color: subtleColor,
-          fontSize: 13,
-          fontWeight: 'normal' as const,
-        },
-      },
-    }
+    return buildEmptyOption(emptyMessage, theme)
   }
 
   const percent = stackMode === 'percent'
@@ -186,14 +178,8 @@ export function buildBarOption(params: BuildBarOptionParams) {
     : [barRadius, barRadius, 0, 0]
   const flatRadius = [0, 0, 0, 0]
 
-  const trackFill =
-    trackColor ??
-    readCssColor('--background-color-ds-neutral', 'rgb(245, 245, 245)')
-
-  const inverseColor = readCssColor(
-    '--text-color-ds-inverse',
-    'rgb(250, 250, 250)'
-  )
+  const trackFill = trackColor ?? theme.neutral
+  const inverseColor = theme.inverse
 
   const labelBase = {
     show: showValues,
@@ -293,11 +279,7 @@ export function buildBarOption(params: BuildBarOptionParams) {
       ? cats.map((_, ci) => list.reduce((sum, s) => sum + (s.data[ci] ?? 0), 0))
       : []
     seriesList = list.map((s, i) => {
-      const color =
-        s.color ??
-        (s.variant
-          ? resolveVariant(s.variant)
-          : categorical[i % categorical.length])
+      const color = resolveSeriesColor(s, categorical[i % categorical.length])
       const seriesStack = stackOf(s)
       const isInnerStacked = Boolean(
         seriesStack && lastInStack.get(seriesStack) !== i
@@ -342,13 +324,10 @@ export function buildBarOption(params: BuildBarOptionParams) {
       ? [barRadius, 0, 0, barRadius]
       : [0, 0, barRadius, barRadius]
     const seriesData = ordered.map((datum, index) => {
-      const color =
-        datum.color ??
-        (datum.variant
-          ? resolveVariant(datum.variant)
-          : palette === 'categorical'
-            ? categorical[index % categorical.length]
-            : resolveVariant('primary'))
+      const color = resolveSeriesColor(
+        datum,
+        paletteColorAt(palette, categorical, index)
+      )
       return {
         value: datum.value,
         itemStyle: {
@@ -651,21 +630,11 @@ export function buildBarOption(params: BuildBarOptionParams) {
               shadowStyle: { color: 'rgba(127, 127, 127, 0.12)' },
               label: {
                 show: axisPointerLabel,
-                backgroundColor: surface,
-                color: labelColor,
-                borderColor: lineColor,
-                borderWidth: 1,
-                shadowBlur: 0,
-                fontSize: 11,
+                ...buildAxisPointerLabel(theme),
               },
             }
           : undefined,
-      backgroundColor: surface,
-      borderColor: lineColor,
-      borderWidth: 1,
-      padding: tooltipTrigger === 'axis' ? [6, 10] : [4, 8],
-      textStyle: { color: labelColor, fontSize: 11 },
-      extraCssText: 'border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.08);',
+      ...buildTooltipChrome(theme, tooltipTrigger),
       formatter:
         tooltipTrigger === 'axis'
           ? (
@@ -678,13 +647,7 @@ export function buildBarOption(params: BuildBarOptionParams) {
             ) => {
               const arr = Array.isArray(params) ? params : [params]
               const head = arr[0]?.name ?? ''
-              const rows = arr
-                .map(
-                  p =>
-                    `${p.marker ?? ''}${p.seriesName}: ${valueFormat(p.value)}`
-                )
-                .join('<br/>')
-              return `${head}<br/>${rows}`
+              return formatAxisTooltip(head, arr, p => valueFormat(p.value))
             }
           : (
               p:

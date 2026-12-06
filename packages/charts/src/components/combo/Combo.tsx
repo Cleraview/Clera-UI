@@ -16,17 +16,15 @@ import {
   AxisPointerComponent,
 } from 'echarts/components'
 import { CanvasRenderer } from 'echarts/renderers'
-import { cn } from '@clera/ui/utils'
 import { useEChart } from '@/hooks'
 import type { EChartEvents, EChartEventParams } from '@/hooks'
-import { ChartLoading, CHART_SURFACE } from '@/components/loading'
+import { ChartShell } from '@/components/shell'
 import {
   buildComboOption,
   summaryPieData,
   resolveSeriesColors,
   SUMMARY_PIE_ID,
 } from './buildOption'
-import { styles } from './styles'
 import type { ComboProps, ComboSummaryPie } from './types'
 
 export type {
@@ -251,26 +249,19 @@ export const Combo: React.FC<ComboProps> = ({
   }, [pie, chartRef, containerRef])
 
   return (
-    <div
-      role="img"
-      aria-label="Combo chart"
-      data-testid="combo-chart"
-      className={cn(styles.root, className)}
-      style={{
-        position: 'relative',
-        height: typeof height === 'number' ? `${height}px` : height,
-        ...style,
-      }}
-    >
-      <div ref={containerRef} style={CHART_SURFACE} />
-      <ChartLoading
-        show={loading}
-        variant={loadingVariant}
-        size={loadingSize}
-        color={loadingColor}
-        mask={loadingMask}
-      />
-    </div>
+    <ChartShell
+      label="Combo chart"
+      testId="combo-chart"
+      containerRef={containerRef}
+      height={height}
+      className={className}
+      style={style}
+      loading={loading}
+      loadingVariant={loadingVariant}
+      loadingSize={loadingSize}
+      loadingColor={loadingColor}
+      loadingMask={loadingMask}
+    />
   )
 }
 

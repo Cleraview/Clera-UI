@@ -1,13 +1,18 @@
 import {
-  readCssColor,
   lighten,
-  resolveVariant,
   resolveCategoricalPalette,
   prefersReducedMotion,
   resolveAxisName,
   buildLegendOption,
   buildItemHighlight,
   buildLineHighlight,
+  readThemeColors,
+  buildEmptyOption,
+  buildTooltipChrome,
+  buildAxisPointerLabel,
+  buildCrossAxisPointer,
+  formatAxisTooltip,
+  resolveSeriesColor,
 } from '@/utils'
 import type {
   AxisLabelOverride,
@@ -61,12 +66,8 @@ export const SUMMARY_PIE_ID = 'combo-summary-pie'
 
 export function resolveSeriesColors(series: ComboSeries[]): string[] {
   const categorical = resolveCategoricalPalette()
-  return series.map(
-    (s, i) =>
-      s.color ??
-      (s.variant
-        ? resolveVariant(s.variant)
-        : categorical[i % categorical.length])
+  return series.map((s, i) =>
+    resolveSeriesColor(s, categorical[i % categorical.length])
   )
 }
 
@@ -165,39 +166,22 @@ export function buildComboOption(params: BuildComboOptionParams) {
     emptyMessage,
   } = params
 
-  const labelColor = readCssColor('--text-color-ds-default', 'rgb(23, 23, 23)')
-  const subtleColor = readCssColor('--text-color-ds-subtle', 'rgb(82, 82, 82)')
-  const lineColor = readCssColor(
-    '--border-color-ds-default',
-    'rgb(229, 229, 229)'
-  )
-  const surface = readCssColor(
-    '--background-color-ds-elevation-surface-raised',
-    'rgb(255, 255, 255)'
-  )
+  const theme = readThemeColors()
+  const {
+    text: labelColor,
+    subtle: subtleColor,
+    border: lineColor,
+    surface,
+  } = theme
 
   if (!series.length || !categories.length) {
-    return {
-      title: {
-        text: emptyMessage,
-        left: 'center',
-        top: 'middle',
-        textStyle: {
-          color: subtleColor,
-          fontSize: 13,
-          fontWeight: 'normal' as const,
-        },
-      },
-    }
+    return buildEmptyOption(emptyMessage, theme)
   }
 
   const categorical = resolveCategoricalPalette()
 
   const colorFor = (s: ComboSeries, i: number): string =>
-    s.color ??
-    (s.variant
-      ? resolveVariant(s.variant)
-      : categorical[i % categorical.length])
+    resolveSeriesColor(s, categorical[i % categorical.length])
 
   const seriesColors = series.map((s, i) => colorFor(s, i))
 
@@ -393,11 +377,7 @@ export function buildComboOption(params: BuildComboOptionParams) {
       axisPointer: {
         label: {
           formatter: (pt: { value: number }) => a.format(Math.round(pt.value)),
-          backgroundColor: surface,
-          color: labelColor,
-          borderColor: lineColor,
-          borderWidth: 1,
-          shadowBlur: 0,
+          ...buildAxisPointerLabel(theme),
         },
       },
     }
@@ -519,24 +499,13 @@ export function buildComboOption(params: BuildComboOptionParams) {
       show: showTooltip,
       trigger: 'axis',
       axisPointer: {
-        type: 'cross',
+        ...buildCrossAxisPointer(theme),
         triggerEmphasis: false,
-        crossStyle: { color: subtleColor, type: 'dashed' },
-        lineStyle: { color: subtleColor, type: 'dashed' },
         label: {
-          backgroundColor: surface,
-          color: labelColor,
-          borderColor: lineColor,
-          borderWidth: 1,
-          shadowBlur: 0,
+          ...buildAxisPointerLabel(theme),
         },
       },
-      backgroundColor: surface,
-      borderColor: lineColor,
-      borderWidth: 1,
-      padding: [6, 10],
-      textStyle: { color: labelColor, fontSize: 11 },
-      extraCssText: 'border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.08);',
+      ...buildTooltipChrome(theme, 'axis'),
       formatter: (
         args: Array<{
           axisValueLabel?: string
@@ -548,14 +517,11 @@ export function buildComboOption(params: BuildComboOptionParams) {
       ) => {
         const arr = Array.isArray(args) ? args : [args]
         const head = arr[0]?.axisValueLabel ?? arr[0]?.name ?? ''
-        const rows = arr
-          .map(p => {
-            const s = series.find(item => item.name === p.seriesName)
-            const fmt = formatForSeries(s)
-            return `${p.marker ?? ''}${p.seriesName}: ${fmt(p.value)}`
-          })
-          .join('<br/>')
-        return `${head}<br/>${rows}`
+        return formatAxisTooltip(head, arr, p =>
+          formatForSeries(series.find(item => item.name === p.seriesName))(
+            p.value
+          )
+        )
       },
     },
     xAxis: xAxisOption,

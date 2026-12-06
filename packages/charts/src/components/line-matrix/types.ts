@@ -1,6 +1,4 @@
-import type { CSSProperties } from 'react'
-import type { ECharts } from 'echarts/core'
-import type { ChartLoadingProps } from '@/utils'
+import type { BaseChartProps } from '@/utils'
 import type { LineVariant, LineCurve, LinePoint } from '../line/types'
 
 export type { LineVariant, LineCurve, LinePoint }
@@ -20,14 +18,13 @@ export type LineMatrixCell = {
   color?: string
 }
 
-export interface LineMatrixProps extends ChartLoadingProps {
+export interface LineMatrixProps extends BaseChartProps {
   /** Column labels (the matrix x dimension). */
   columns: (string | number)[]
   /** Row labels (the matrix y dimension), either strings or `{ label, divider }`. */
   rows: (string | LineMatrixRow)[]
   /** The cells to plot. Each is one mini line chart at its (`col`, `row`). */
   cells: LineMatrixCell[]
-  height?: number | string
   /** Label shown in the top-left corner cell. */
   cornerLabel?: string
   /** Fill under each cell line. */
@@ -45,9 +42,4 @@ export interface LineMatrixProps extends ChartLoadingProps {
   formatValue?: (value: number) => string
   /** Formats the tooltip header (e.g. a timestamp). */
   formatX?: (value: string | number) => string
-  animate?: boolean
-  emptyMessage?: string
-  onReady?: (chart: ECharts) => void
-  className?: string
-  style?: CSSProperties
 }

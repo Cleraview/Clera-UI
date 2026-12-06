@@ -1,11 +1,14 @@
 import {
-  readCssColor,
   lighten,
-  resolveVariant,
   resolveCategoricalPalette,
   prefersReducedMotion,
   buildLegendOption,
   buildItemHighlight,
+  readThemeColors,
+  buildEmptyOption,
+  buildTooltipChrome,
+  paletteColorAt,
+  resolveSeriesColor,
 } from '@/utils'
 import type {
   LegendPosition,
@@ -75,32 +78,18 @@ export function buildPolarBarOption(params: BuildPolarBarOptionParams) {
     emptyMessage,
   } = params
 
-  const labelColor = readCssColor('--text-color-ds-default', 'rgb(23, 23, 23)')
-  const subtleColor = readCssColor('--text-color-ds-subtle', 'rgb(82, 82, 82)')
-  const lineColor = readCssColor(
-    '--border-color-ds-default',
-    'rgb(229, 229, 229)'
-  )
-  const surface = readCssColor(
-    '--background-color-ds-elevation-surface-raised',
-    'rgb(255, 255, 255)'
-  )
+  const theme = readThemeColors()
+  const {
+    text: labelColor,
+    subtle: subtleColor,
+    border: lineColor,
+    surface,
+  } = theme
 
   const grouped = Boolean(series?.length && categories?.length)
 
   if (grouped ? !categories?.length : !data.length) {
-    return {
-      title: {
-        text: emptyMessage,
-        left: 'center',
-        top: 'middle',
-        textStyle: {
-          color: subtleColor,
-          fontSize: 13,
-          fontWeight: 'normal' as const,
-        },
-      },
-    }
+    return buildEmptyOption(emptyMessage, theme)
   }
 
   const isAngular = orientation === 'angular'
@@ -110,7 +99,7 @@ export function buildPolarBarOption(params: BuildPolarBarOptionParams) {
   const label = {
     show: showValues || Boolean(labelFormatter),
     position: 'middle' as const,
-    color: readCssColor('--text-color-ds-inverse', 'rgb(250, 250, 250)'),
+    color: theme.inverse,
     fontSize: 11,
     textBorderWidth: 0,
     formatter: (p: { name: string; value: number }) =>
@@ -123,11 +112,7 @@ export function buildPolarBarOption(params: BuildPolarBarOptionParams) {
   if (grouped) {
     const list = series as PolarBarSeries[]
     seriesList = list.map((s, i) => {
-      const color =
-        s.color ??
-        (s.variant
-          ? resolveVariant(s.variant)
-          : categorical[i % categorical.length])
+      const color = resolveSeriesColor(s, categorical[i % categorical.length])
       return {
         name: s.name,
         type: 'bar',
@@ -147,13 +132,10 @@ export function buildPolarBarOption(params: BuildPolarBarOptionParams) {
         coordinateSystem: 'polar',
         roundCap,
         data: data.map((d, i) => {
-          const color =
-            d.color ??
-            (d.variant
-              ? resolveVariant(d.variant)
-              : palette === 'categorical'
-                ? categorical[i % categorical.length]
-                : resolveVariant('primary'))
+          const color = resolveSeriesColor(
+            d,
+            paletteColorAt(palette, categorical, i)
+          )
           return {
             value: d.value,
             itemStyle: { color, borderRadius: barRadius },
@@ -234,12 +216,7 @@ export function buildPolarBarOption(params: BuildPolarBarOptionParams) {
     tooltip: {
       show: showTooltip,
       trigger: 'item',
-      backgroundColor: surface,
-      borderColor: lineColor,
-      borderWidth: 1,
-      padding: [4, 8],
-      textStyle: { color: labelColor, fontSize: 11 },
-      extraCssText: 'border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.08);',
+      ...buildTooltipChrome(theme),
       formatter: (
         p:
           | { name: string; value: number; seriesName?: string }

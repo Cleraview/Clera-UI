@@ -1,10 +1,13 @@
 import {
-  readCssColor,
   lighten,
   resolveVariant,
   resolveCategoricalPalette,
   prefersReducedMotion,
   buildLegendOption,
+  readThemeColors,
+  buildEmptyOption,
+  buildTooltipChrome,
+  resolveSeriesColor,
 } from '@/utils'
 import type {
   LegendPosition,
@@ -138,21 +141,15 @@ export function buildPieOption(params: BuildPieOptionParams) {
     revealedIndex,
   } = params
 
-  const labelColor = readCssColor('--text-color-ds-default', 'rgb(23, 23, 23)')
-  const subtleColor = readCssColor('--text-color-ds-subtle', 'rgb(82, 82, 82)')
-  const lineColor = readCssColor(
-    '--border-color-ds-default',
-    'rgb(229, 229, 229)'
-  )
-  const surface = readCssColor(
-    '--background-color-ds-elevation-surface-raised',
-    'rgb(255, 255, 255)'
-  )
-  const sunken = readCssColor(
-    '--background-color-ds-elevation-surface-sunken',
-    'rgb(245, 245, 245)'
-  )
-  const inverse = readCssColor('--text-color-ds-inverse', 'rgb(250, 250, 250)')
+  const theme = readThemeColors()
+  const {
+    text: labelColor,
+    subtle: subtleColor,
+    border: lineColor,
+    surface,
+    sunken,
+    inverse,
+  } = theme
 
   const contrastText = (fill: string) => {
     const m = fill.match(/[\d.]+/g)
@@ -167,18 +164,7 @@ export function buildPieOption(params: BuildPieOptionParams) {
 
   const hasData = seriesInput.some(s => s.data.length > 0)
   if (!hasData) {
-    return {
-      title: {
-        text: emptyMessage,
-        left: 'center',
-        top: 'middle',
-        textStyle: {
-          color: subtleColor,
-          fontSize: 13,
-          fontWeight: 'normal' as const,
-        },
-      },
-    }
+    return buildEmptyOption(emptyMessage, theme)
   }
 
   const categorical = resolveCategoricalPalette()
@@ -532,11 +518,7 @@ export function buildPieOption(params: BuildPieOptionParams) {
           revealOnHover && seriesShowLabelLine ? { show: true } : undefined,
       },
       data: s.data.map((d, i) => {
-        const color =
-          d.color ??
-          (d.variant
-            ? resolveVariant(d.variant)
-            : sequence[i % sequence.length])
+        const color = resolveSeriesColor(d, sequence[i % sequence.length])
         const isRevealed =
           clickReveal &&
           revealedIndex?.seriesIndex === seriesIndex &&
@@ -715,12 +697,7 @@ export function buildPieOption(params: BuildPieOptionParams) {
     tooltip: {
       show: showTooltip,
       trigger: 'item' as const,
-      backgroundColor: surface,
-      borderColor: lineColor,
-      borderWidth: 1,
-      padding: [4, 8] as [number, number],
-      textStyle: { color: labelColor, fontSize: 11 },
-      extraCssText: 'border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.08);',
+      ...buildTooltipChrome(theme),
       formatter: (p: SliceParams) => {
         const head =
           multi && p.seriesName ? `${p.seriesName} · ${p.name}` : p.name

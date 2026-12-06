@@ -95,3 +95,29 @@ export function resolveVariantOrColor(value?: string): string | undefined {
 export function resolveCategoricalPalette(): string[] {
   return CATEGORICAL_VAR.map((v, i) => readCssColor(v, CATEGORICAL_FALLBACK[i]))
 }
+
+export type ChartPalette = 'brand' | 'categorical'
+
+export interface ColorSource {
+  color?: string
+  variant?: ChartVariant
+}
+
+export function resolveSeriesColor(
+  source: ColorSource,
+  fallback: string
+): string {
+  return (
+    source.color ?? (source.variant ? resolveVariant(source.variant) : fallback)
+  )
+}
+
+export function paletteColorAt(
+  palette: ChartPalette | undefined,
+  categorical: string[],
+  index: number
+): string {
+  return palette === 'brand'
+    ? resolveVariant('primary')
+    : categorical[index % categorical.length]
+}

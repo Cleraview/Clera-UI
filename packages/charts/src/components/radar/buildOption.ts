@@ -1,12 +1,15 @@
 import {
-  readCssColor,
-  resolveVariant,
   resolveCategoricalPalette,
   prefersReducedMotion,
   buildLegendOption,
   buildSelfHighlight,
   buildSelfHoverStyle,
   withAlpha,
+  readThemeColors,
+  buildEmptyOption,
+  buildTooltipChrome,
+  paletteColorAt,
+  resolveSeriesColor,
 } from '@/utils'
 import type {
   LegendPosition,
@@ -76,41 +79,17 @@ export function buildRadarOption(params: BuildRadarOptionParams) {
     emptyMessage,
   } = params
 
-  const labelColor = readCssColor('--text-color-ds-default', 'rgb(23, 23, 23)')
-  const subtleColor = readCssColor('--text-color-ds-subtle', 'rgb(82, 82, 82)')
-  const lineColor = readCssColor(
-    '--border-color-ds-default',
-    'rgb(229, 229, 229)'
-  )
-  const surface = readCssColor(
-    '--background-color-ds-elevation-surface-raised',
-    'rgb(255, 255, 255)'
-  )
+  const theme = readThemeColors()
+  const { text: labelColor, subtle: subtleColor, border: lineColor } = theme
 
   const hasData = indicators.length > 0 && series.some(s => s.data.length > 0)
   if (!hasData) {
-    return {
-      title: {
-        text: emptyMessage,
-        left: 'center' as const,
-        top: 'middle' as const,
-        textStyle: {
-          color: subtleColor,
-          fontSize: 13,
-          fontWeight: 'normal' as const,
-        },
-      },
-    }
+    return buildEmptyOption(emptyMessage, theme)
   }
 
   const categorical = resolveCategoricalPalette()
   const colorFor = (s: RadarSeries, i: number) =>
-    s.color ??
-    (s.variant
-      ? resolveVariant(s.variant)
-      : palette === 'brand'
-        ? resolveVariant('primary')
-        : categorical[i % categorical.length])
+    resolveSeriesColor(s, paletteColorAt(palette, categorical, i))
 
   const legendShown = showLegend ?? series.length > 1
   const titleReserve = title ? (subtitle ? 46 : 28) : 0
@@ -166,12 +145,7 @@ export function buildRadarOption(params: BuildRadarOptionParams) {
     tooltip: {
       show: showTooltip,
       trigger: 'item' as const,
-      backgroundColor: surface,
-      borderColor: lineColor,
-      borderWidth: 1,
-      padding: [4, 8] as [number, number],
-      textStyle: { color: labelColor, fontSize: 11 },
-      extraCssText: 'border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.08);',
+      ...buildTooltipChrome(theme),
       formatter: (p: { name: string; value: number[] }) => {
         const rows = indicators
           .map((ind, i) => `${ind.name}: ${formatValue(p.value[i] ?? 0)}`)

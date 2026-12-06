@@ -70,14 +70,19 @@ Tokens compile to CSS custom properties in `packages/tokens/dist` (e.g. `--text-
 Layered design: every chart is a thin component on a shared runtime.
 
 - `src/hooks/useEChart.ts`: owns the whole ECharts lifecycle (init, ResizeObserver, dispose, theme re-apply via MutationObserver on `<html>` plus `matchMedia`, loading overlay, event binding, `setOption` on option change, re-layout after `document.fonts.ready`). Takes `{ buildOption, events, onReady, loading, ... }` and returns `{ containerRef, chartRef }`.
-- `src/utils/`: shared helpers (`css.ts` reads CSS variables into concrete colors through a hidden probe element, `colors.ts` variants/palettes/`lighten`, plus `axis`, `legend`, `highlight`, `loading`).
-- `src/components/<name>/`: `<Name>.tsx` (registers its own ECharts modules at module top level via `echarts.use([...])` for tree-shaking, memoizes `buildOption`, renders), `buildOption.ts` (pure option builder holding most logic), `types.ts`, `styles.ts`, `index.ts`, `__tests__/`, `__stories__/` (`*.stories.tsx` + `*.mdx`).
+- `src/utils/`: shared helpers. Builders use these instead of hand-rolling the same blocks:
+  - `theme.ts`: `readThemeColors()` returns `{ text, subtle, border, surface, sunken, neutral, inverse }` from CSS variables (via the `readCssColor` probe in `css.ts`), and `buildEmptyOption(message, theme)` is the shared "no data" option.
+  - `tooltip.ts`: `buildTooltipChrome(theme, 'item' | 'axis')`, `buildAxisPointerLabel`, `buildCrossAxisPointer`, and `formatAxisTooltip(head, rows, formatRow)` for axis-trigger tooltips.
+  - `colors.ts`: variants, palettes, `lighten`/`withAlpha`, plus `resolveSeriesColor(item, fallback)` and `paletteColorAt(palette, categorical, i)`.
+  - `series.ts` (`curveProps`, `gradientFill`, `valueOf`, `toArray`), `events.ts` (`resolveLabeledDatum` for label-keyed click payloads), `props.ts` (`BaseChartProps`), plus `axis`, `legend`, `highlight`, `loading`.
+- `src/components/shell/ChartShell.tsx`: internal wrapper every chart renders (`role="img"` root with label and test id, sizing, chart surface div, loading overlay). Not exported from the package.
+- `src/components/<name>/`: `<Name>.tsx` (registers its own ECharts modules at module top level via `echarts.use([...])` for tree-shaking, memoizes `buildOption`, renders `<ChartShell>`), `buildOption.ts` (pure option builder holding most logic), `types.ts` (props interface extends `BaseChartProps`, and `BaseLegendProps` when it has a legend), `index.ts`, `__tests__/`, `__stories__/` (`*.stories.tsx` + `*.mdx`).
 - Every component is re-exported from `src/index.ts`.
 
 Chart conventions:
 
 - Names have no `Chart` suffix (`Bar`, `Line`, `Pie`, `Radar`, folder `bar/`).
-- Colors resolve as `color` then `variant` (`primary`, `success`, `info`, `warning`, `destructive`, `neutral`) then palette token (`brand` or `categorical` via `--chart-ds-categorical-1..8`). Never hardcode theme colors, read them from CSS variables so light/dark switching works.
+- Colors resolve as `color` then `variant` (`primary`, `success`, `info`, `warning`, `destructive`, `neutral`) then palette token (`brand` or `categorical` via `--chart-ds-categorical-1..8`), implemented by `resolveSeriesColor`. Never hardcode theme colors, get them from `readThemeColors()` so light/dark switching works.
 - Some ECharts features must be registered explicitly or they are silently ignored (e.g. axis breaks need `AxisBreak` from `echarts/features`, graphic buttons need `GraphicComponent`).
 - `onReady` fires before the initial `setOption`, so options set inside it get overwritten on mount. Apply imperative overrides from a parent `useEffect` instead.
 - Tests mock `echarts/core`, `echarts/charts`, `echarts/components`, `echarts/renderers` (and `echarts/features` when used), plus `ResizeObserver`. Assert on the option passed to `setOption` or test `buildOption` directly.
