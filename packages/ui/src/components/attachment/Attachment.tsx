@@ -14,7 +14,7 @@ import {
 } from 'react-icons/fi'
 import { cn } from '@/utils/tailwind/tailwind'
 import { Progress } from '@/components/progress'
-import { ProgressRing } from './ProgressRing'
+import { BorderTrace } from '@/components/progress/traces'
 import {
   AttachmentAction,
   resolveConfirmation,
@@ -289,10 +289,12 @@ export const Attachment = forwardRef<HTMLDivElement, AttachmentProps>(
         {!overlayActions && actions}
 
         {card && ringValue !== null && (
-          <ProgressRing
-            value={ringValue}
+          <BorderTrace
+            percent={ringValue}
+            thickness={2}
             radius={RADIUS_PX[rounded]}
-            className={styles.cardRing}
+            className={cn(styles.ring, styles.cardRing)}
+            testId="attachment-ring"
           />
         )}
       </div>

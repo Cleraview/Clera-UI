@@ -2,7 +2,7 @@
 
 import { cn } from '@/utils/tailwind/tailwind'
 import { useAttachmentGroup } from './groupContext'
-import { ProgressRing } from './ProgressRing'
+import { BorderTrace, CircleTrace } from '@/components/progress/traces'
 import { styles } from './styles'
 
 export type AttachmentShape = 'rounded' | 'circle'
@@ -84,13 +84,24 @@ export const AttachmentMedia = ({
         )}
       </div>
 
-      {layout === 'row' && ringValue !== null && (
-        <ProgressRing
-          value={ringValue}
-          circle={circle}
-          radius={RADIUS_PX[rounded]}
-        />
-      )}
+      {layout === 'row' &&
+        ringValue !== null &&
+        (circle ? (
+          <CircleTrace
+            percent={ringValue}
+            thickness={2}
+            className={styles.ring}
+            testId="attachment-ring"
+          />
+        ) : (
+          <BorderTrace
+            percent={ringValue}
+            thickness={2}
+            radius={RADIUS_PX[rounded]}
+            className={styles.ring}
+            testId="attachment-ring"
+          />
+        ))}
 
       {children}
     </div>

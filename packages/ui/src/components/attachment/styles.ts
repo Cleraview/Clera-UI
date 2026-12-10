@@ -341,11 +341,8 @@ export const styles = {
       },
     }
   ),
-  ring: 'pointer-events-none absolute inset-0 size-full overflow-visible fill-none',
+  ring: 'absolute inset-0 size-full',
   cardRing: '-inset-px size-[calc(100%+2px)]',
-  ringTrack: 'stroke-(--border-color-ds-default) [stroke-width:2]',
-  ringValue:
-    'stroke-(--background-color-ds-primary-bold) [stroke-width:2] [stroke-linecap:round] transition-[stroke-dasharray] duration-300 ease-out',
   body: 'flex min-w-0 flex-1 flex-col gap-space-xs',
   cardBody: 'flex min-w-0 flex-col gap-0.5 px-space-sm pt-space-xs pb-space-sm',
   cardBodyFluid: 'self-stretch overflow-hidden [contain:size]',
