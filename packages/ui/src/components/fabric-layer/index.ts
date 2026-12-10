@@ -1,1 +1,0 @@
-export { FabricLayer } from './FabricLayer'
