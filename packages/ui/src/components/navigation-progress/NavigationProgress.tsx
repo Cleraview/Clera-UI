@@ -200,7 +200,7 @@ export const NavigationProgress = ({
         {glow && (
           <span
             data-testid="navigation-progress-glow"
-            className={styles.glow({ variant, placement })}
+            className={styles.glow({ variant })}
           />
         )}
       </ProgressPrimitive.Indicator>

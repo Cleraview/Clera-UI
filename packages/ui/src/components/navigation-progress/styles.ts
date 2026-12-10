@@ -59,18 +59,13 @@ export const styles = {
     }
   ),
   glow: cva(
-    'absolute right-0 h-full w-24 rounded-full opacity-100 shadow-[0_0_10px_currentColor,0_0_5px_currentColor]',
+    'absolute inset-y-0 right-0 w-12 rounded-full shadow-[2px_0_8px_-1px_currentColor]',
     {
       variants: {
         variant: glowColors,
-        placement: {
-          top: 'top-0 [transform:rotate(3deg)_translateY(-4px)]',
-          bottom: 'bottom-0 [transform:rotate(-3deg)_translateY(4px)]',
-        },
       },
       defaultVariants: {
         variant: 'primary',
-        placement: 'top',
       },
     }
   ),

@@ -166,13 +166,10 @@ describe('components/NavigationProgress', () => {
       '100'
     )
   })
-  it('moves to the bottom and mirrors the glow and spinner', () => {
+  it('moves the bar and spinner to the bottom', () => {
     render(<NavigationProgress active delay={0} placement="bottom" spinner />)
     advance(0)
     expect(bar()).toHaveClass('bottom-0')
-    expect(screen.getByTestId('navigation-progress-glow')).toHaveClass(
-      'bottom-0'
-    )
     expect(screen.getByTestId('navigation-progress-spinner')).toHaveAttribute(
       'aria-hidden',
       'true'
