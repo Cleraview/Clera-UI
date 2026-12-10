@@ -99,7 +99,7 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
   const renderItems = (items: TOCItem[], level = 0) => (
     <ul
       className={cn(
-        'list-none! space-y-gap-xs [&>*]:text-label-sm!',
+        'list-none! space-y-gap-xs',
         level > 0 ? 'pl-space-sm!' : 'pl-0!'
       )}
     >
@@ -109,7 +109,7 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
             href={`#${item.id}`}
             target="_self"
             className={cn(
-              'block py-space-xs',
+              'block py-space-xs text-body-sm!',
               level === 0 && 'font-semibold',
               item.id === activeId && 'text-ds-selected! font-semibold',
               level > 0 && item.id !== activeId && 'text-ds-subtlest!'
@@ -147,7 +147,7 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
         className="absolute left-[-2px] w-[4px] bg-ds-selected-bold transition-all duration-200"
         style={{ top: indicatorY, height: indicatorHeight }}
       />
-      <h2 className="text-label-sm! font-bold pb-space-sm! mb-space-md border-ds-default!">
+      <h2 className="text-body-sm! font-bold pb-space-sm! mb-space-md border-ds-default!">
         Contents
       </h2>
       {renderItems(items)}
