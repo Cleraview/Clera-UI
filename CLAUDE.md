@@ -12,6 +12,7 @@ Clera is a pnpm + Turborepo monorepo for a React design system. Workspaces (`pnp
 - `@clera/docs` (`packages/docs`): all Storybook documentation. Exported MDX building blocks (`DocsLayout`, `Canvas`, `DocInfo`, `PropsTable`, `TableOfContents`) plus the site pages (Overview, Components, Getting Started, Changelog, Foundations).
 - `@clera/config-jest` (`packages/configs/jest`): shared Jest base config.
 - `@clera/storybook` (`apps/storybook`): one Storybook that loads `packages/*/src/**/*.mdx` and `*.stories.*` from every package.
+- `@clera/playground-next` (`apps/playground-next`): Next.js fixture for Playwright end to end tests of `@clera/ui` (App Router and Pages Router). Not a docs site and never run by hand. It has no `build`, `dev`, `test` or `lint` scripts on purpose so root Turbo tasks skip it.
 
 Requires Node 22+ and pnpm 10 (`npm`/`yarn` are blocked by `only-allow`).
 
@@ -25,6 +26,7 @@ pnpm lint            # eslint
 pnpm test            # jest
 pnpm type-check      # tsc --noEmit
 pnpm build
+pnpm test:e2e        # playwright against apps/playground-next, builds and starts the app itself
 ```
 
 Scope to one package with `--filter`:
