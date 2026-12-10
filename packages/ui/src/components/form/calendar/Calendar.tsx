@@ -36,7 +36,6 @@ import {
   content as contentClass,
 } from './styles'
 import { parseSelected } from './_utils/parse'
-import 'react-day-picker/dist/style.css'
 import { inputClasses } from '../styles'
 
 type CalendarMode = 'single' | 'range' | 'multiple'

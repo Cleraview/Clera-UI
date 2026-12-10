@@ -4,5 +4,6 @@
 @import './theme.css';
 @import './utility.css';
 @import "tw-animate-css";
+@import "react-day-picker/style.css";
 
 @custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *):not(:where([data-theme="light"] *)));

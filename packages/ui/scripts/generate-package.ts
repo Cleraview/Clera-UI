@@ -5,16 +5,114 @@ import { fileURLToPath } from 'url'
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 const rootDir = path.resolve(__dirname, '..')
+const distDir = path.join(rootDir, 'dist')
+const FORMATS = { es: 'module', lib: 'commonjs' } as const
+const ALIAS_PATTERN = /(from\s+|import\(\s*)(['"])@\/([^'"]+)\2/g
 
-const rootPackageJson = JSON.parse(
-  fs.readFileSync(path.resolve(rootDir, 'package.json'), 'utf-8')
-)
+const readJson = (file: string) => JSON.parse(fs.readFileSync(file, 'utf-8'))
+
+const rootPackageJson = readJson(path.join(rootDir, 'package.json'))
+
+const walk = (dir: string): string[] =>
+  fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
+    const full = path.join(dir, entry.name)
+    return entry.isDirectory() ? walk(full) : [full]
+  })
+
+const toRelative = (fromFile: string, formatRoot: string, target: string) => {
+  const relative = path.relative(
+    path.dirname(fromFile),
+    path.join(formatRoot, target)
+  )
+  return relative.startsWith('.') ? relative : `./${relative}`
+}
+
+const rewriteDeclarationAliases = (formatRoot: string) => {
+  walk(formatRoot)
+    .filter(file => file.endsWith('.d.ts'))
+    .forEach(file => {
+      const source = fs.readFileSync(file, 'utf-8')
+      const next = source.replace(
+        ALIAS_PATTERN,
+        (_, lead: string, quote: string, target: string) =>
+          `${lead}${quote}${toRelative(file, formatRoot, target)}${quote}`
+      )
+      if (next !== source) fs.writeFileSync(file, next)
+    })
+}
+
+const isImportedAtRuntime = (name: string) =>
+  walk(path.join(distDir, 'es'))
+    .filter(file => file.endsWith('.js'))
+    .some(file => {
+      const source = fs.readFileSync(file, 'utf-8')
+      return (
+        source.includes(`'${name}'`) ||
+        source.includes(`"${name}"`) ||
+        source.includes(`'${name}/`) ||
+        source.includes(`"${name}/`)
+      )
+    })
+
+const workspaceVersion = (name: string) => {
+  const packagesDir = path.resolve(rootDir, '..')
+  const match = fs
+    .readdirSync(packagesDir)
+    .map(dir => path.join(packagesDir, dir, 'package.json'))
+    .filter(file => fs.existsSync(file))
+    .map(readJson)
+    .find(pkg => pkg.name === name)
+  if (!match) throw new Error(`Cannot find workspace package ${name}`)
+  return `^${match.version}`
+}
+
+const resolveDependencies = (dependencies: Record<string, string> = {}) =>
+  Object.fromEntries(
+    Object.entries(dependencies).flatMap(([name, range]) => {
+      if (!range.startsWith('workspace:')) return [[name, range]]
+      return isImportedAtRuntime(name) ? [[name, workspaceVersion(name)]] : []
+    })
+  )
+
+const runtimePeers = (peers: Record<string, string> = {}) =>
+  Object.fromEntries(
+    Object.entries(peers).filter(([name]) => isImportedAtRuntime(name))
+  )
+
+const entry = (subpath: string) => ({
+  types: `./es/${subpath}.d.ts`,
+  import: `./es/${subpath}.js`,
+  require: `./lib/${subpath}.js`,
+})
+
+Object.entries(FORMATS).forEach(([format, type]) => {
+  const formatRoot = path.join(distDir, format)
+  fs.writeFileSync(
+    path.join(formatRoot, 'package.json'),
+    JSON.stringify({ type }, null, 2)
+  )
+  rewriteDeclarationAliases(formatRoot)
+})
 
 const distPackageJson = {
   ...rootPackageJson,
-  main: 'lib/index.js',
-  module: 'es/index.js',
-  types: 'es/index.d.ts',
+  type: undefined,
+  files: undefined,
+  main: './lib/index.js',
+  module: './es/index.js',
+  types: './es/index.d.ts',
+  exports: {
+    '.': entry('index'),
+    './theme': entry('theme/index'),
+    './utils': entry('utils/index'),
+    './hooks': entry('hooks/index'),
+    './styles.css': './es/clera-ui.css',
+    './styles/globals.css': './es/clera-ui.css',
+    './package.json': './package.json',
+  },
+  sideEffects: ['**/*.css'],
+  dependencies: resolveDependencies(rootPackageJson.dependencies),
+  peerDependencies: runtimePeers(rootPackageJson.peerDependencies),
   scripts: undefined,
   devDependencies: undefined,
   pnpm: undefined,
@@ -22,7 +120,7 @@ const distPackageJson = {
 }
 
 fs.writeFileSync(
-  path.resolve(rootDir, 'dist/package.json'),
+  path.join(distDir, 'package.json'),
   JSON.stringify(distPackageJson, null, 2)
 )
 
