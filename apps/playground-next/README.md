@@ -13,6 +13,18 @@ Playwright builds the app, starts it on port 3100, runs the tests in `e2e/` and 
 - Locally the tests run in your installed Google Chrome. Set `PLAYWRIGHT_CHANNEL` to use another browser channel.
 - In CI they run in the Chromium that ships with Playwright (`pnpm --filter @clera/playground-next exec playwright install --with-deps chromium`).
 
+## Test the published package
+
+```sh
+pnpm test:e2e:packed
+```
+
+Builds `@clera/ui` with `bundle`, packs `packages/ui/dist` with `npm pack` exactly as it would be published, installs the tarball into a temporary copy of this app outside the workspace and runs the same tests with `CLERA_UI_PACKED=1`. This catches problems only real consumers see, like broken `exports`, a missing `'use client'` or CSS imported from JavaScript.
+
+- `SKIP_BUNDLE=1` reuses the current `packages/ui/dist`.
+- `KEEP_PACKED=1` keeps the temporary app and prints its path.
+- Arguments are passed to Playwright, for example `pnpm test:e2e:packed -g "Pages Router"`.
+
 ## Debugging
 
 ```sh

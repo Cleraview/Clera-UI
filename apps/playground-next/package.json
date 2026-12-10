@@ -5,7 +5,8 @@
   "description": "Next.js test fixture for @clera/ui end to end tests. Started by Playwright, never deployed.",
   "scripts": {
     "debug": "next dev --webpack -p 3100",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:e2e:packed": "node scripts/test-packed.mjs"
   },
   "dependencies": {
     "@clera/tokens": "workspace:*",

@@ -33,12 +33,14 @@ test.describe('App Router', () => {
     await expect(bar).toHaveCount(0)
   })
 
-  test('never flashes the bar on a fast page', async ({ page }) => {
+  test('never flashes the bar on a fast page', async ({ page, bar }) => {
     await page.getByRole('link', { name: 'Fast page' }).click()
-    const watcher = await watchBar(page)
     await expect(page.getByRole('heading', { name: 'Fast page' })).toBeVisible()
     await page.getByRole('link', { name: 'Home' }).click()
     await expect(page.getByRole('heading', { name: 'Home' })).toBeVisible()
+    await page.waitForLoadState('networkidle')
+    await expect(bar).toHaveCount(0)
+    const watcher = await watchBar(page)
     await page.getByRole('link', { name: 'Fast page' }).click()
     await expect(page.getByRole('heading', { name: 'Fast page' })).toBeVisible()
     await page.waitForTimeout(400)

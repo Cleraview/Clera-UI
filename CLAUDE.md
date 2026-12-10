@@ -27,6 +27,7 @@ pnpm test            # jest
 pnpm type-check      # tsc --noEmit
 pnpm build
 pnpm test:e2e        # playwright against apps/playground-next, builds and starts the app itself
+pnpm test:e2e:packed # same tests against the packed @clera/ui tarball installed outside the workspace
 ```
 
 Scope to one package with `--filter`:
@@ -93,6 +94,8 @@ Chart conventions:
 - Tests mock `echarts/core`, `echarts/charts`, `echarts/components`, `echarts/renderers` (and `echarts/features` when used), plus `ResizeObserver`. Assert on the option passed to `setOption` or test `buildOption` directly.
 
 ### UI components (`packages/ui`)
+
+The package is published from `dist/`. `scripts/generate-package.ts` writes its `package.json` (`exports` for `es` ESM and `lib` CommonJS, runtime-only peers) and `scripts/babel-plugin-fully-specified.cjs` adds `.js` extensions to the ESM build. Keep CSS imports out of component JS (put them in `src/styles/globals.css`) so Node can load the package.
 
 Each component lives in `src/components/<name>/` with `styles.ts` (`cva` variants composed with `@/utils/tailwind`), `index.ts`, `__tests__`, `__stories__`. Shared sizing and padding scales live in `src/components/_core/`. Docs pages do not live here, they belong in `packages/docs`.
 

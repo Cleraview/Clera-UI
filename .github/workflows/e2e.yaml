@@ -1,0 +1,55 @@
+name: e2e
+
+on:
+  push:
+    branches:
+      - main
+      - 'feat/**'
+      - 'fix/**'
+      - 'hotfix/**'
+
+  pull_request:
+    branches:
+      - main
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    name: e2e (${{ matrix.mode }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [source, packed]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup
+        uses: itsferdiardiansa/ci-toolbox/actions/setup-node@v1.1.2
+
+      - name: Install Playwright browser
+        run: pnpm --filter @clera/playground-next exec playwright install --with-deps chromium
+
+      - name: Test against source
+        if: matrix.mode == 'source'
+        run: pnpm test:e2e
+
+      - name: Test against packed tarball
+        if: matrix.mode == 'packed'
+        run: pnpm test:e2e:packed
+
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-${{ matrix.mode }}
+          path: apps/playground-next/playwright-report/
+          retention-days: 7

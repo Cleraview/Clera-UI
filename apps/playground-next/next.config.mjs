@@ -20,7 +20,7 @@ const findPackageSrc = dir => {
   return null
 }
 
-const nextConfig = {
+const fromSource = {
   transpilePackages: ['@clera/ui', '@clera/tokens'],
   outputFileTracingRoot: WORKSPACE_ROOT,
   webpack: (config, { webpack }) => {
@@ -36,4 +36,8 @@ const nextConfig = {
   },
 }
 
-export default nextConfig
+const fromPackage = {
+  outputFileTracingRoot: __dirname,
+}
+
+export default process.env.CLERA_UI_PACKED ? fromPackage : fromSource
