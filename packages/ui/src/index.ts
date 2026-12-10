@@ -10,6 +10,7 @@ export * from './components/dropdown-menu'
 export * from './components/fabric-layer'
 export * from './components/form'
 export * from './components/layout'
+export * from './components/progress'
 export * from './components/skeleton'
 
 // Utils

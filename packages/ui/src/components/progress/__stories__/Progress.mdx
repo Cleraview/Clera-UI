@@ -1,0 +1,179 @@
+import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import * as ProgressStories from "./Progress.stories"
+import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera/docs"
+
+<Meta title="UI/Progress" of={ProgressStories} />
+
+<DocsLayout>
+  <div>
+    # Progress
+
+    A bar that shows how far along a task is, or that something is still working when the amount is unknown.
+    <DocInfo
+      importStatement={`import { Progress } from '@clera-ui/progress'`}
+      sourcePath={`components/progress`}
+    />
+
+    <br />
+
+    ## **Purpose and Context**
+
+    Use Progress for tasks that take more than a moment, like uploads, imports or multi step flows. It is built on Radix Progress, so it has the `progressbar` role and the right ARIA values out of the box.
+
+    -   **`value`**: A number between `0` and `max`. Leave it out or pass `null` when you can not measure progress, and the bar animates instead.
+    -   **`label`**: Text above the bar. It also names the bar for screen readers. Without a label, pass `aria-label`.
+    -   **`showValue`**: Shows the value as a percentage, or in your own format with `formatValue`.
+
+    <br />
+
+    ## **Examples**
+
+    ### **Default**
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ProgressStories.Default} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { Progress } from '@clera-ui/progress'
+
+          const ProgressExample = () => {
+            return <Progress value={40} aria-label="Upload progress" />
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **With Label**
+
+    Add a label and show the value when people need to read the exact amount.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ProgressStories.WithLabel} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Progress value={64} label="Uploading files" showValue />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Indeterminate**
+
+    Use it while the total is still unknown. The animation stops for people who prefer reduced motion.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ProgressStories.Indeterminate} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Progress label="Preparing upload" />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Variants**
+
+    Match the color to the meaning, for example `success` when a task is done or `destructive` when it is failing.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ProgressStories.Variants} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Progress value={70} variant="primary" />
+          <Progress value={100} variant="success" />
+          <Progress value={55} variant="info" />
+          <Progress value={85} variant="warning" />
+          <Progress value={30} variant="destructive" />
+          <Progress value={45} variant="neutral" />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Sizes**
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ProgressStories.Sizes} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Progress value={60} size="xs" />
+          <Progress value={60} size="sm" />
+          <Progress value={60} size="md" />
+          <Progress value={60} size="lg" />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Custom Format**
+
+    Set `max` and `formatValue` when the progress is counted in steps or items.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ProgressStories.CustomFormat} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Progress
+            label="Steps completed"
+            value={3}
+            max={5}
+            showValue
+            formatValue={(value, max) => \`\${value} of \${max}\`}
+          />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **API**
+
+    <PropsTable />
+
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "purpose-and-context", label: "Purpose and Context" },
+        {
+          id: "examples",
+          label: "Examples",
+          children: [
+            { id: "default", label: "Default" },
+            { id: "with-label", label: "With Label" },
+            { id: "indeterminate", label: "Indeterminate" },
+            { id: "variants", label: "Variants" },
+            { id: "sizes", label: "Sizes" },
+            { id: "custom-format", label: "Custom Format" }
+          ]
+        },
+        { id: "api", label: "API" }
+      ]}
+    />
+  </div>
+</DocsLayout>
