@@ -145,6 +145,7 @@
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-testing-library": "^7.13.3",
     "gsap": "^3.13.0",
+    "next": "^15.0.0 || ^16.0.0",
     "react": "^19.2.3",
     "react-day-picker": "^9.11.1",
     "react-dom": "^19.2.3",
@@ -153,6 +154,11 @@
     "tailwind-merge": "^3.2.0",
     "vercel": "^54.1.0",
     "zod": "^4.0.10"
+  },
+  "peerDependenciesMeta": {
+    "next": {
+      "optional": true
+    }
   },
   "dependencies": {
     "@clera/tokens": "workspace:*",

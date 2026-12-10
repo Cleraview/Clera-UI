@@ -79,6 +79,16 @@ const runtimePeers = (peers: Record<string, string> = {}) =>
     Object.entries(peers).filter(([name]) => isImportedAtRuntime(name))
   )
 
+const runtimePeersMeta = (
+  meta: Record<string, { optional?: boolean }> = {},
+  peers: Record<string, string>
+) => {
+  const kept = Object.entries(meta).filter(([name]) => name in peers)
+  return kept.length ? Object.fromEntries(kept) : undefined
+}
+
+const peerDependencies = runtimePeers(rootPackageJson.peerDependencies)
+
 const entry = (subpath: string) => ({
   types: `./es/${subpath}.d.ts`,
   import: `./es/${subpath}.js`,
@@ -112,7 +122,11 @@ const distPackageJson = {
   },
   sideEffects: ['**/*.css'],
   dependencies: resolveDependencies(rootPackageJson.dependencies),
-  peerDependencies: runtimePeers(rootPackageJson.peerDependencies),
+  peerDependencies,
+  peerDependenciesMeta: runtimePeersMeta(
+    rootPackageJson.peerDependenciesMeta,
+    peerDependencies
+  ),
   scripts: undefined,
   devDependencies: undefined,
   pnpm: undefined,
