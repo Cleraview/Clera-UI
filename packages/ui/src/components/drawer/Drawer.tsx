@@ -1,3 +1,5 @@
+'use client'
+
 import { ReactNode, useEffect, useRef, useState } from 'react'
 import * as Portal from '@radix-ui/react-portal'
 import { FiX } from 'react-icons/fi'

@@ -1,3 +1,5 @@
+'use client'
+
 import React, { useEffect, useRef } from 'react'
 import { Command as CommandPrimitive } from 'cmdk'
 import { FiCheck } from 'react-icons/fi'
