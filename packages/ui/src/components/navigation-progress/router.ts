@@ -1,6 +1,6 @@
 import { navigationProgress } from './store'
 
-type NavigateMethod = (href: unknown, ...rest: never[]) => unknown
+type NavigateMethod = (...args: never[]) => unknown
 
 export interface NavigableRouter {
   push: NavigateMethod
@@ -22,9 +22,9 @@ const isThenable = (value: unknown): value is PromiseLike<unknown> =>
 
 const navigateWithProgress =
   (router: NavigableRouter, method: keyof NavigableRouter) =>
-  (...args: Parameters<NavigateMethod>) => {
+  (...args: unknown[]) => {
     const finish = leadsElsewhere(args[0]) ? navigationProgress.start() : null
-    const result = router[method](...args)
+    const result = (router[method] as (...input: unknown[]) => unknown)(...args)
     if (finish && isThenable(result)) result.then(finish, finish)
     return result
   }

@@ -58,3 +58,21 @@ describe('navigation-progress/withNavigationProgress', () => {
     expect(withNavigationProgress(router)).toBe(wrapped)
   })
 })
+
+describe('navigation-progress/withNavigationProgress strict routers', () => {
+  it('accepts routers with strictly typed push and replace', () => {
+    const strict = {
+      push: (href: string, options?: { scroll?: boolean }) => {
+        void href
+        void options
+      },
+      replace: (href: string) => {
+        void href
+      },
+      refresh: () => {},
+    }
+    const wrapped: typeof strict = withNavigationProgress(strict)
+    wrapped.push('/typed', { scroll: false })
+    expect(navigationProgress.isActive()).toBe(true)
+  })
+})
