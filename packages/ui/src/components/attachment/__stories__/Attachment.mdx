@@ -1,0 +1,489 @@
+import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import * as AttachmentStories from "./Attachment.stories"
+import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera/docs"
+
+<Meta title="UI/Attachment" of={AttachmentStories} />
+
+<DocsLayout>
+  <div>
+    # Attachment
+
+    A row that shows one file with its icon, size and upload state.
+    <DocInfo
+      importStatement={`import { Attachment } from '@clera-ui/attachment'`}
+      sourcePath={`components/attachment`}
+    />
+
+    <br />
+
+    ## **Purpose and Context**
+
+    Use Attachment to list files that are being uploaded or are already attached, for example in a form, a message or a ticket. `Upload` uses it for its file list, and you can also use it on its own.
+
+    -   **`status`**: `idle`, `uploading`, `success` or `error`. While uploading, a spinner takes the place of the icon and the progress is drawn as a border around it. Error shows the `error` message.
+    -   **`layout`**: A full width `row`, or a compact `card` with a large thumbnail. Put them in an `AttachmentGroup` to scroll them sideways or up and down.
+    -   **`shape`** and **`rounded`**: Pick a `circle` or rounded icon area, and set the corners to `none`, `sm`, `md` or `lg`. The progress border always follows the shape.
+    -   **`onRemove`** and **`onRetry`**: Each one adds its button only when you pass it. Retry only shows in the error state.
+    -   **Icons**: The icon is picked from the MIME `type` and the file extension. Pass `previewUrl` to show an image instead, or `icon` for your own.
+
+    <br />
+
+    ## **Examples**
+
+    ### **Default**
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AttachmentStories.Default} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { Attachment } from '@clera-ui/attachment'
+
+          const AttachmentExample = () => {
+            return (
+              <Attachment
+                name="quarterly-report.pdf"
+                fileSize={2400000}
+                type="application/pdf"
+                onRemove={() => removeFile()}
+              />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Uploading**
+
+    Pass `progress` from 0 to 100 and the border fills up around the icon. Leave it out when the progress is unknown and only the spinner shows.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AttachmentStories.Uploading} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Attachment name="product-shot.png" type="image/png" fileSize={840000} status="uploading" progress={62} />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Success**
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AttachmentStories.Success} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Attachment name="contract-signed.pdf" fileSize={2400000} status="success" />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Error**
+
+    The message is announced to screen readers. Add `onRetry` to let people try again.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AttachmentStories.Error} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Attachment
+            name="raw-footage.mov"
+            type="video/quicktime"
+            fileSize={1800000000}
+            status="error"
+            error="Upload failed. Check your connection and try again."
+            onRetry={() => retryUpload()}
+            onRemove={() => removeFile()}
+          />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **With Confirmation**
+
+    Actions run right away by default. Set `confirmRemove` or `confirmRetry` to ask first. Pass `true` for the default dialog, or an object with `title`, `message`, `okText`, `cancelText`, `okButtonVariant` and `cancelButtonVariant` to write your own. If the handler returns a promise, the confirm button shows a spinner and the dialog stays open until it settles. While a file uploads, the remove button becomes a cancel button labelled with `cancelLabel` (default "Cancel upload"), and its default dialog asks to cancel the upload.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AttachmentStories.WithConfirmation} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Attachment
+            name="raw-footage.mov"
+            status="error"
+            error="Upload failed. Check your connection and try again."
+            onRemove={() => removeFile()}
+            onRetry={() => retryUpload()}
+            confirmRemove
+            confirmRetry={{
+              title: "Upload again?",
+              message: "raw-footage.mov is 1.8 GB and will upload from the start.",
+              okText: "Upload",
+              cancelText: "Not now",
+            }}
+          />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **File Types**
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AttachmentStories.FileTypes} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Attachment name="cover.jpg" type="image/jpeg" fileSize={320000} />
+          <Attachment name="intro.mp4" type="video/mp4" fileSize={48000000} />
+          <Attachment name="podcast.mp3" type="audio/mpeg" fileSize={9400000} />
+          <Attachment name="invoice.pdf" fileSize={120000} />
+          <Attachment name="assets.zip" fileSize={86000000} />
+          <Attachment name="notes.docx" fileSize={24000} />
+          <Attachment name="LICENSE" fileSize={1100} />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **With Preview and Link**
+
+    Show a thumbnail for images and let people download the file from its name.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AttachmentStories.WithPreviewAndLink} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Attachment
+            name="team-photo.jpg"
+            type="image/jpeg"
+            fileSize={512000}
+            previewUrl={thumbnailUrl}
+            href={fileUrl}
+          />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Shapes**
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AttachmentStories.Shapes} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Attachment name="design-review.pdf" fileSize={2400000} status="uploading" progress={35} />
+          <Attachment name="voice-note.mp3" type="audio/mpeg" fileSize={3100000} status="uploading" progress={72} shape="circle" />
+          <Attachment name="avatar.png" type="image/png" fileSize={210000} shape="circle" previewUrl={avatarUrl} status="uploading" progress={50} />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Bar Progress**
+
+    Set `progressDisplay="bar"` to show a bar under the name instead of the border.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AttachmentStories.BarProgress} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Attachment name="product-shot.png" type="image/png" fileSize={840000} status="uploading" progress={62} progressDisplay="bar" />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Card**
+
+    Cards show a large thumbnail, like the Card component. The remove and retry buttons sit on top of the thumbnail, and the progress border runs around the whole card.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AttachmentStories.Card} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Attachment layout="card" name="team-photo.jpg" previewUrl={photoUrl} status="success" onRemove={remove} />
+          <Attachment layout="card" name="dashboard.png" previewUrl={dashboardUrl} status="uploading" progress={58} onRemove={remove} />
+          <Attachment layout="card" name="brief.pdf" status="error" error="Upload failed" onRetry={retry} onRemove={remove} />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Sizes**
+
+    Set `size` to `sm`, `md` or `lg`. Rows scale their padding, icon area, name and spinner. Cards change width, the thumbnail keeps a 4:3 ratio, and the icon and spinner scale with it. The file size in bytes goes in `fileSize`. Inside an `AttachmentGroup` with `itemsPerView`, the group sets the card size and `size` only sets the text. See Items Per View below.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AttachmentStories.Sizes} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Attachment size="sm" name="photo.jpg" fileSize={512000} />
+          <Attachment layout="card" size="sm" name="photo.jpg" previewUrl={photoUrl} />
+          <Attachment layout="card" size="md" name="photo.jpg" previewUrl={photoUrl} />
+          <Attachment layout="card" size="lg" name="photo.jpg" previewUrl={photoUrl} />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Horizontal Card**
+
+    Set `cardOrientation="horizontal"` to put the thumbnail on the left and the actions on the right. `size` sets the width to 224px, 256px or 288px. Long error messages stay on one line and show in full on hover.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AttachmentStories.HorizontalCard} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Attachment
+            layout="card"
+            cardOrientation="horizontal"
+            size="md"
+            name="photo.jpg"
+            previewUrl={photoUrl}
+            onRemove={() => removeFile()}
+          />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Rounded**
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AttachmentStories.Rounded} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Attachment layout="card" rounded="none" name="photo.jpg" previewUrl={photoUrl} />
+          <Attachment layout="card" rounded="sm" name="photo.jpg" previewUrl={photoUrl} />
+          <Attachment layout="card" rounded="md" name="photo.jpg" previewUrl={photoUrl} />
+          <Attachment layout="card" rounded="lg" name="photo.jpg" previewUrl={photoUrl} />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Group**
+
+    `AttachmentGroup` lines cards up in a row. Each side that has more to see fades out over half a card, so it is clear the list goes on. Page scrolling is never blocked.
+
+    Pick how people move through it with `navigation`.
+
+    -   **`scroll`** (default): scroll by hand with a trackpad swipe, touch, or Shift and the mouse wheel. No arrows show.
+    -   **`buttons`**: arrows appear when you hover the group. Each click moves one card, lining the next card up with the start edge, so 1, 2, 3 (half) becomes 2, 3, 4 (half). Previous does the reverse. Scrolling by hand is turned off.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AttachmentStories.Group} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { Attachment, AttachmentGroup } from '@clera-ui/attachment'
+
+          const AttachmentGroupExample = () => {
+            return (
+              <AttachmentGroup>
+                {files.map(file => (
+                  <Attachment
+                    key={file.id}
+                    layout="card"
+                    name={file.name}
+                    fileSize={file.size}
+                    previewUrl={file.previewUrl}
+                    onRemove={() => remove(file.id)}
+                  />
+                ))}
+              </AttachmentGroup>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Group With Buttons**
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AttachmentStories.GroupWithButtons} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <AttachmentGroup navigation="buttons">
+            {files.map(file => (
+              <Attachment key={file.id} layout="card" name={file.name} previewUrl={file.previewUrl} />
+            ))}
+          </AttachmentGroup>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Vertical Group**
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AttachmentStories.VerticalGroup} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <AttachmentGroup orientation="vertical" maxHeight={260}>
+            {files.map(file => (
+              <Attachment
+                key={file.id}
+                layout="card"
+                cardOrientation="horizontal"
+                name={file.name}
+                previewUrl={file.previewUrl}
+                onRemove={() => remove(file.id)}
+              />
+            ))}
+          </AttachmentGroup>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Items Per View**
+
+    Set `itemsPerView` on a horizontal group to size cards from the group width instead of `size`. The whole number is how many cards show in full and the fraction is how much of the next one peeks in, so `2.5` shows two cards and half of the third, and `1.5` shows one and a half. The edge fade covers the half card, and the arrows still move one card at a time. Card width, height, thumbnail, icon and spinner all scale with the group. Vertical cards keep a 4:3 thumbnail, horizontal cards get a square thumbnail at 32% of the card width, and `size` only sets the text. Rows keep their padding and icon area from `size`. Leave `itemsPerView` off when you want `size` to set the card width.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AttachmentStories.ItemsPerView} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <AttachmentGroup itemsPerView={2.5} navigation="buttons">
+            {files.map(file => (
+              <Attachment key={file.id} layout="card" name={file.name} previewUrl={file.previewUrl} />
+            ))}
+          </AttachmentGroup>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Fill Height**
+
+    Pass `maxHeight="100%"` to a vertical group to fill the height of its parent. The parent needs a set height, and the group scrolls inside it.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AttachmentStories.FillHeight} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <div className="h-72">
+            <AttachmentGroup orientation="vertical" maxHeight="100%">
+              {files.map(file => (
+                <Attachment key={file.id} layout="card" cardOrientation="horizontal" name={file.name} />
+              ))}
+            </AttachmentGroup>
+          </div>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **API**
+
+    <PropsTable />
+
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "purpose-and-context", label: "Purpose and Context" },
+        {
+          id: "examples",
+          label: "Examples",
+          children: [
+            { id: "default", label: "Default" },
+            { id: "uploading", label: "Uploading" },
+            { id: "success", label: "Success" },
+            { id: "error", label: "Error" },
+            { id: "with-confirmation", label: "With Confirmation" },
+            { id: "file-types", label: "File Types" },
+            { id: "with-preview-and-link", label: "With Preview and Link" },
+            { id: "shapes", label: "Shapes" },
+            { id: "bar-progress", label: "Bar Progress" },
+            { id: "card", label: "Card" },
+            { id: "sizes", label: "Sizes" },
+            { id: "horizontal-card", label: "Horizontal Card" },
+            { id: "rounded", label: "Rounded" },
+            { id: "group", label: "Group" },
+            { id: "group-with-buttons", label: "Group With Buttons" },
+            { id: "vertical-group", label: "Vertical Group" },
+            { id: "items-per-view", label: "Items Per View" },
+            { id: "fill-height", label: "Fill Height" }
+          ]
+        },
+        { id: "api", label: "API" }
+      ]}
+    />
+  </div>
+</DocsLayout>

@@ -1,5 +1,6 @@
 export * from './components/alert'
 export * from './components/alert-dialog'
+export * from './components/attachment'
 export * from './components/badge'
 export * from './components/brand-logo'
 export * from './components/button'

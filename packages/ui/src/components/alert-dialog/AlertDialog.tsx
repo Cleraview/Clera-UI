@@ -182,3 +182,5 @@ const AlertDialog: React.FC<AlertDialogWrapperProps> = ({
 }
 
 export default AlertDialog
+
+export { BaseAlertDialog }
