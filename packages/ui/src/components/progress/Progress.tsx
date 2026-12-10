@@ -5,6 +5,7 @@ import * as ProgressPrimitive from '@radix-ui/react-progress'
 import { type VariantProps } from 'class-variance-authority'
 import { cn } from '@/utils/tailwind/tailwind'
 import { styles } from './styles'
+import { defaultFormat, resolveProgress } from './shared'
 
 export type ProgressVariant = NonNullable<
   VariantProps<typeof styles.indicator>['variant']
@@ -26,11 +27,6 @@ export interface ProgressProps extends Omit<
   formatValue?: (value: number, max: number) => string
 }
 
-const clamp = (value: number, max: number) => Math.min(Math.max(value, 0), max)
-
-const defaultFormat = (value: number, max: number) =>
-  `${Math.round((value / max) * 100)}%`
-
 export const Progress = forwardRef<
   React.ElementRef<typeof ProgressPrimitive.Root>,
   ProgressProps
@@ -50,10 +46,10 @@ export const Progress = forwardRef<
     ref
   ) => {
     const labelId = useId()
-    const safeMax = max > 0 ? max : 100
-    const indeterminate = value === null || Number.isNaN(value)
-    const current = indeterminate ? 0 : clamp(value, safeMax)
-    const percent = (current / safeMax) * 100
+    const { safeMax, indeterminate, current, percent } = resolveProgress(
+      value,
+      max
+    )
     const hasHeader = Boolean(label) || (showValue && !indeterminate)
 
     return (

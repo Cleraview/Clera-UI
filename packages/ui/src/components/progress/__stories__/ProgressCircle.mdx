@@ -1,0 +1,173 @@
+import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import * as ProgressCircleStories from "./ProgressCircle.stories"
+import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera/docs"
+
+<Meta title="UI/Progress/Progress Circle" of={ProgressCircleStories} />
+
+<DocsLayout>
+  <div>
+    # Progress Circle
+
+    A ring that fills as a task moves along, with room for the value or an icon in the middle.
+    <DocInfo
+      importStatement={`import { ProgressCircle } from '@clera-ui/progress'`}
+      sourcePath={`components/progress`}
+    />
+
+    <br />
+
+    ## **Purpose and Context**
+
+    Use Progress Circle where a bar does not fit, like inside a card, a table cell or next to a button. It takes the same `value`, `max`, `variant`, `label`, `showValue` and `formatValue` props as Progress and is built on Radix Progress, so screen readers get the same `progressbar` role and values.
+
+    -   **`size`**: The ring is 24px, 32px, 48px or 64px wide. The value in the middle is hidden at `xs` because it would not fit.
+    -   **`thickness`**: Stroke width in px when the default for the size is not right.
+    -   **`children`**: Your own content for the middle, like an icon when the task is done.
+
+    <br />
+
+    ## **Examples**
+
+    ### **Default**
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ProgressCircleStories.Default} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { ProgressCircle } from '@clera-ui/progress'
+
+          const ProgressCircleExample = () => {
+            return <ProgressCircle value={64} showValue aria-label="Upload progress" />
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **With Label**
+
+    The label sits next to the ring and names it for screen readers.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ProgressCircleStories.WithLabel} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <ProgressCircle value={64} showValue label="Uploading files" />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Indeterminate**
+
+    Leave out `value` while the total is unknown and a short arc spins. The spin stops for people who prefer reduced motion.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ProgressCircleStories.Indeterminate} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <ProgressCircle label="Preparing upload" />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Variants**
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ProgressCircleStories.Variants} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <ProgressCircle value={64} variant="primary" />
+          <ProgressCircle value={64} variant="success" />
+          <ProgressCircle value={64} variant="info" />
+          <ProgressCircle value={64} variant="warning" />
+          <ProgressCircle value={64} variant="destructive" />
+          <ProgressCircle value={64} variant="neutral" />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Sizes**
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ProgressCircleStories.Sizes} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <ProgressCircle value={64} size="xs" />
+          <ProgressCircle value={64} size="sm" showValue />
+          <ProgressCircle value={64} size="md" showValue />
+          <ProgressCircle value={64} size="lg" showValue />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Custom Content**
+
+    Pass children to put your own content in the middle. It replaces the value from `showValue`.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ProgressCircleStories.CustomContent} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <ProgressCircle value={100} size="lg" variant="success" aria-label="Upload complete">
+            <FiCheck aria-hidden="true" />
+          </ProgressCircle>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **API**
+
+    <PropsTable />
+
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "purpose-and-context", label: "Purpose and Context" },
+        {
+          id: "examples",
+          label: "Examples",
+          children: [
+            { id: "default", label: "Default" },
+            { id: "with-label", label: "With Label" },
+            { id: "indeterminate", label: "Indeterminate" },
+            { id: "variants", label: "Variants" },
+            { id: "sizes", label: "Sizes" },
+            { id: "custom-content", label: "Custom Content" }
+          ]
+        },
+        { id: "api", label: "API" }
+      ]}
+    />
+  </div>
+</DocsLayout>

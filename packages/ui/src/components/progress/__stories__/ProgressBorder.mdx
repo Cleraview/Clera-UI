@@ -1,0 +1,141 @@
+import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import * as ProgressBorderStories from "./ProgressBorder.stories"
+import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera/docs"
+
+<Meta title="UI/Progress/Progress Border" of={ProgressBorderStories} />
+
+<DocsLayout>
+  <div>
+    # Progress Border
+
+    Wraps an element and fills its outline as a task moves along, following the element size and corner radius.
+    <DocInfo
+      importStatement={`import { ProgressBorder } from '@clera-ui/progress'`}
+      sourcePath={`components/progress`}
+    />
+
+    <br />
+
+    ## **Purpose and Context**
+
+    Use Progress Border when the progress belongs to a thing on the page, like a card that is exporting, a button that is syncing or an avatar that is uploading. The stroke starts at the top center and runs clockwise. It is built on Radix Progress, so screen readers get the `progressbar` role and values. Name it with `aria-label`.
+
+    -   **Shape**: It reads the `border-radius` of the wrapped element, one value per corner, and redraws when the element resizes. Rounded, square, pill and circle shapes all work. Shapes made with `clip-path` can not be traced.
+    -   **`radius`**: Set it when you want a different radius than the element has, as one number or `{ tl, tr, br, bl }`.
+    -   **`placement`**: `inside` keeps the stroke within the element edge, which is safe inside containers that clip. `center` draws it on the edge.
+    -   **Wrap one element**: The border reads the first child, so wrap a single element.
+
+    <br />
+
+    ## **Examples**
+
+    ### **Default**
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ProgressBorderStories.Default} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { ProgressBorder } from '@clera-ui/progress'
+
+          const ProgressBorderExample = () => {
+            return (
+              <ProgressBorder value={40} aria-label="Export progress">
+                <div className="rounded-xl border p-4">Quarterly report</div>
+              </ProgressBorder>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Shapes**
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ProgressBorderStories.Shapes} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <ProgressBorder value={40} aria-label="Sync progress">
+            <button className="rounded-full px-5 py-2">Syncing</button>
+          </ProgressBorder>
+
+          <ProgressBorder value={40} aria-label="Avatar upload">
+            <img className="size-14 rounded-full" src={avatarUrl} alt="" />
+          </ProgressBorder>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Indeterminate**
+
+    Leave out `value` while the total is unknown and a segment runs around the border. It stops for people who prefer reduced motion.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ProgressBorderStories.Indeterminate} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <ProgressBorder aria-label="Syncing">
+            <button className="rounded-full px-5 py-2">Syncing</button>
+          </ProgressBorder>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Placement**
+
+    The left card uses `inside` and the right card uses `center`, both with a 4px stroke.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ProgressBorderStories.Placement} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <ProgressBorder value={40} thickness={4} placement="inside">{card}</ProgressBorder>
+          <ProgressBorder value={40} thickness={4} placement="center">{card}</ProgressBorder>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **API**
+
+    <PropsTable />
+
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "purpose-and-context", label: "Purpose and Context" },
+        {
+          id: "examples",
+          label: "Examples",
+          children: [
+            { id: "default", label: "Default" },
+            { id: "shapes", label: "Shapes" },
+            { id: "indeterminate", label: "Indeterminate" },
+            { id: "placement", label: "Placement" }
+          ]
+        },
+        { id: "api", label: "API" }
+      ]}
+    />
+  </div>
+</DocsLayout>

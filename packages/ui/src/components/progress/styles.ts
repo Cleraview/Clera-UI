@@ -2,6 +2,23 @@ import { cva } from 'class-variance-authority'
 
 export const styles = {
   root: 'flex w-full flex-col gap-space-xs',
+  circleRoot: 'inline-flex items-center gap-space-sm',
+  circle: 'relative inline-flex shrink-0 items-center justify-center',
+  circleSvg: 'absolute inset-0 size-full',
+  circleValue: cva('relative font-medium tabular-nums text-ds-default', {
+    variants: {
+      size: {
+        xs: 'text-label-xxs',
+        sm: 'text-label-xxs',
+        md: 'text-label-xs',
+        lg: 'text-label-sm',
+      },
+    },
+    defaultVariants: { size: 'md' },
+  }),
+  border: 'relative w-fit',
+  borderContent: 'contents',
+  borderSvg: 'absolute inset-0 size-full',
   header: 'flex items-center justify-between gap-space-sm text-label-sm',
   label: 'font-medium text-ds-default',
   value: 'tabular-nums text-ds-subtle',

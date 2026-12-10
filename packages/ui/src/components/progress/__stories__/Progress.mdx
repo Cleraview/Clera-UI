@@ -2,11 +2,11 @@ import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import * as ProgressStories from "./Progress.stories"
 import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera/docs"
 
-<Meta title="UI/Progress" of={ProgressStories} />
+<Meta title="UI/Progress/Progress Bar" of={ProgressStories} />
 
 <DocsLayout>
   <div>
-    # Progress
+    # Progress Bar
 
     A bar that shows how far along a task is, or that something is still working when the amount is unknown.
     <DocInfo
@@ -23,6 +23,8 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
     -   **`value`**: A number between `0` and `max`. Leave it out or pass `null` when you can not measure progress, and the bar animates instead.
     -   **`label`**: Text above the bar. It also names the bar for screen readers. Without a label, pass `aria-label`.
     -   **`showValue`**: Shows the value as a percentage, or in your own format with `formatValue`.
+
+    For a ring, use Progress Circle. To fill the outline of a card, button or avatar, use Progress Border. Both take the same value props.
 
     <br />
 
