@@ -1,6 +1,7 @@
 'use client'
 
-import { forwardRef, useLayoutEffect, useRef, useState } from 'react'
+import { forwardRef, useRef, useState } from 'react'
+import { observeResize, useIsomorphicLayoutEffect } from '@/hooks'
 import * as ProgressPrimitive from '@radix-ui/react-progress'
 import { cn } from '@/utils/tailwind/tailwind'
 import { BorderTrace, type Corners, type TracePlacement } from './traces'
@@ -87,7 +88,7 @@ export const ProgressBorder = forwardRef<
       max
     )
 
-    useLayoutEffect(() => {
+    useIsomorphicLayoutEffect(() => {
       if (radius !== undefined) return
       const target = wrapperRef.current?.firstElementChild
       if (!target) return
@@ -97,10 +98,7 @@ export const ProgressBorder = forwardRef<
           return sameCorners(prev, next) ? prev : next
         })
       update()
-      if (typeof ResizeObserver === 'undefined') return
-      const observer = new ResizeObserver(update)
-      observer.observe(target)
-      return () => observer.disconnect()
+      return observeResize(target, update)
     }, [radius, children])
 
     return (

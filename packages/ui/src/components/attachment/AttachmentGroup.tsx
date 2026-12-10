@@ -11,6 +11,7 @@ import {
   useRef,
   useState,
 } from 'react'
+import { observeResize } from '@/hooks'
 import {
   FiChevronDown,
   FiChevronLeft,
@@ -160,14 +161,10 @@ export const AttachmentGroup = forwardRef<HTMLDivElement, AttachmentGroupProps>(
       if (!el) return
       measure()
       el.addEventListener('scroll', scheduleMeasure, { passive: true })
-      const observer =
-        typeof ResizeObserver !== 'undefined'
-          ? new ResizeObserver(scheduleMeasure)
-          : null
-      observer?.observe(el)
+      const stopObserving = observeResize(el, scheduleMeasure)
       return () => {
         el.removeEventListener('scroll', scheduleMeasure)
-        observer?.disconnect()
+        stopObserving()
         if (frame.current !== null) cancelAnimationFrame(frame.current)
         frame.current = null
       }

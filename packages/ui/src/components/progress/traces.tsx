@@ -1,6 +1,6 @@
 'use client'
 
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useElementSize } from '@/hooks'
 import { cn } from '@/utils/tailwind/tailwind'
 import { strokeVariants, type StrokeVariant } from './shared'
 
@@ -56,30 +56,6 @@ export const borderPath = (
     `A ${tl} ${tl} 0 0 1 ${x(tl)} ${y(0)}`,
     'Z',
   ].join(' ')
-}
-
-const useSize = <T extends Element>() => {
-  const ref = useRef<T>(null)
-  const [size, setSize] = useState({ width: 0, height: 0 })
-
-  useLayoutEffect(() => {
-    const el = ref.current
-    if (!el || typeof ResizeObserver === 'undefined') return
-    const update = () => {
-      const rect = el.getBoundingClientRect()
-      setSize(prev =>
-        prev.width === rect.width && prev.height === rect.height
-          ? prev
-          : { width: rect.width, height: rect.height }
-      )
-    }
-    update()
-    const observer = new ResizeObserver(update)
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [])
-
-  return [ref, size] as const
 }
 
 interface TraceProps {
@@ -154,7 +130,7 @@ export const BorderTrace = ({
   className,
   testId,
 }: TraceProps & { radius: number | Corners; placement?: TracePlacement }) => {
-  const [ref, { width, height }] = useSize<SVGSVGElement>()
+  const [ref, { width, height }] = useElementSize<SVGSVGElement>()
   const inset = placement === 'inside' ? thickness / 2 : 0
   const measured = width > 0 && height > 0
   const corners = toCorners(radius)

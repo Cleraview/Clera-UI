@@ -3,6 +3,7 @@
 import { useRef, useEffect, useState } from 'react'
 import * as echarts from 'echarts/core'
 import type { ECharts, EChartsCoreOption } from 'echarts/core'
+import { observeResize } from '@clera/ui/hooks'
 import { setColorScope, syncCustomLegendIconOpacity } from '@/utils'
 
 export interface EChartBuildContext {
@@ -153,8 +154,7 @@ export function useEChart({
       }
     }
 
-    const observer = new ResizeObserver(resizeIfChanged)
-    observer.observe(el)
+    const stopObserving = observeResize(el, resizeIfChanged)
     resizeIfChanged()
 
     if (typeof document !== 'undefined' && 'fonts' in document) {
@@ -162,7 +162,7 @@ export function useEChart({
     }
 
     return () => {
-      observer.disconnect()
+      stopObserving()
       chart.dispose()
       chartRef.current = null
     }
