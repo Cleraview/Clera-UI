@@ -1,0 +1,282 @@
+import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import * as NavigationProgressStories from "./NavigationProgress.stories"
+import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera/docs"
+
+<Meta title="UI/Progress/Navigation Progress" of={NavigationProgressStories} />
+
+<DocsLayout>
+  <div>
+    # Navigation Progress
+
+    A thin bar across the top of the window that shows a page is loading after someone follows a link.
+    <DocInfo
+      importStatement={`import { NavigationProgress } from '@clera-ui/navigation-progress'`}
+      sourcePath={`components/navigation-progress`}
+    />
+
+    <br />
+
+    ## **Purpose and Context**
+
+    Use Navigation Progress in apps where moving between pages can take a moment, like client side routing that waits for data. Render it once near the root of the app and it works with any router.
+
+    -   **Automatic**: It starts when someone clicks a link to another page in the same app and finishes when the url changes. Next.js, React Router, TanStack Router and other routers all update the url through the browser history, so no router code is needed.
+    -   **No flashing**: The bar waits 150ms before it shows, so fast navigations never flash it. Once it shows, it stays for at least 300ms.
+    -   **Safe**: If a click never leads to a url change, the bar gives up after 10 seconds instead of getting stuck. It also clears when the page is hidden, so it never comes back stuck from the back and forward cache.
+    -   **Looks**: A soft glow at the leading edge by default, an optional spinner in the corner and a choice of the top or bottom edge.
+
+    Every Navigation Progress without `active` reads the same shared state, so render one per app.
+
+    <br />
+
+    ## **Setup**
+
+    Add the bar to the root layout of your app. This is the whole setup for most apps.
+
+    <Source className="my-0!" dark code={`
+      // Next.js App Router: app/layout.tsx
+      // Next.js Pages Router: pages/_app.tsx
+      // React Router, TanStack Router or Vite: your root component
+      import { NavigationProgress } from '@clera-ui/navigation-progress'
+
+      export default function RootLayout({ children }) {
+        return (
+          <html lang="en">
+            <body>
+              <NavigationProgress />
+              {children}
+            </body>
+          </html>
+        )
+      }
+    `} />
+
+    <br />
+
+    ## **Examples**
+
+    ### **Default**
+
+    Slow and fast navigations side by side. The examples use `strategy="absolute"` so the bar stays inside the frame instead of the top of the window.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={NavigationProgressStories.Default} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { NavigationProgress, navigationProgress } from '@clera-ui/navigation-progress'
+
+          const Example = () => {
+            const navigate = () => navigationProgress.track(loadNextPage())
+
+            return (
+              <>
+                <NavigationProgress />
+                <Button onClick={navigate}>Next page</Button>
+              </>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Auto Detect**
+
+    The links below act like a router that takes a moment to load. The bar follows them without any code in the links.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={NavigationProgressStories.AutoDetect} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <NavigationProgress />
+          <Link href="/pricing">Pricing</Link>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Controlled**
+
+    Pass `active` when your router already knows when it is loading. Automatic detection turns off and the bar follows the prop.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={NavigationProgressStories.Controlled} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <NavigationProgress active={isLoading} />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Placement and Spinner**
+
+    Set `placement="bottom"` to move the bar to the bottom edge and `spinner` to add a small ring in the corner. Turn off the glow with `glow={false}`.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={NavigationProgressStories.PlacementAndSpinner} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <NavigationProgress placement="bottom" spinner />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Variants**
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={NavigationProgressStories.Variants} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <NavigationProgress variant="primary" />
+          <NavigationProgress variant="success" />
+          <NavigationProgress variant="info" />
+          <NavigationProgress variant="warning" />
+          <NavigationProgress variant="destructive" />
+          <NavigationProgress variant="neutral" />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Sizes**
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={NavigationProgressStories.Sizes} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <NavigationProgress size="sm" />
+          <NavigationProgress size="md" />
+          <NavigationProgress size="lg" />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **Starting It From Code**
+
+    Navigation that does not come from a link click, like `router.push()` after a form submit, needs a way to start the bar. The simplest is to wrap your router once with `withNavigationProgress`. Its `push` and `replace` start the bar when they lead to another page, and everything else on the router works as before.
+
+    <Source className="my-0!" dark code={`
+      'use client'
+
+      import { useRouter } from 'next/navigation'
+      import { withNavigationProgress } from '@clera-ui/navigation-progress'
+
+      export const useProgressRouter = () => withNavigationProgress(useRouter())
+
+      const SaveButton = () => {
+        const router = useProgressRouter()
+        return <Button onClick={() => router.push('/dashboard')}>Save</Button>
+      }
+    `} />
+
+    It works with any router object that has `push` and `replace`, like the Next.js App Router and Pages Router. When `push` returns a promise, as in the Pages Router, the bar finishes when it settles. Otherwise it finishes when the url changes.
+
+    For everything else, drive the bar through `navigationProgress`. It works anywhere, even outside React components.
+
+    <Source className="my-0!" dark code={`
+      import { navigationProgress } from '@clera-ui/navigation-progress'
+
+      navigationProgress.start()
+      router.push('/dashboard')
+
+      await navigationProgress.track(saveDraft())
+
+      navigationProgress.done()
+      navigationProgress.reset()
+    `} />
+
+    -   **`start()`**: Shows the bar until `done()` is called or the url changes. It returns a function that finishes this one call.
+    -   **`track(promise)`**: Shows the bar until the promise settles and returns the same promise.
+    -   **`done()`**: Finishes the most recent `start()`. Overlapping calls keep the bar running until each one is done.
+    -   **`reset()`**: Finishes everything at once.
+
+    Inside components, `useNavigationProgress()` returns the same functions plus `active`, which is `true` while the bar is running.
+
+    <br />
+
+    ## **Router Recipes**
+
+    The root layout setup above covers link clicks and url changes with every router. These recipes are optional and make the bar more precise.
+
+    -   **Next.js App Router**: Nothing else is needed for links. Wrap `useRouter()` with `withNavigationProgress` for navigation from code.
+    -   **Next.js Pages Router**: Same as the App Router.
+    -   **React Router**: Use the router's own loading state so form submissions and loaders count too.
+    -   **TanStack Router**: Same idea with its router state.
+
+    <Source className="my-0!" dark code={`
+      // React Router
+      const navigation = useNavigation()
+      <NavigationProgress active={navigation.state !== 'idle'} />
+
+      // TanStack Router
+      const pending = useRouterState({ select: state => state.status === 'pending' })
+      <NavigationProgress active={pending} />
+    `} />
+
+    <br />
+
+    ## **Accessibility**
+
+    -   The bar has the `progressbar` role with the name from `label`, which defaults to "Loading page". It does not report a fake percentage to screen readers.
+    -   For people who prefer reduced motion, the bar shows as a full line without the growing animation and disappears without fading.
+
+    <br />
+
+    ## **API**
+
+    <PropsTable />
+
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "purpose-and-context", label: "Purpose and Context" },
+        { id: "setup", label: "Setup" },
+        {
+          id: "examples",
+          label: "Examples",
+          children: [
+            { id: "default", label: "Default" },
+            { id: "auto-detect", label: "Auto Detect" },
+            { id: "controlled", label: "Controlled" },
+            { id: "placement-and-spinner", label: "Placement and Spinner" },
+            { id: "variants", label: "Variants" },
+            { id: "sizes", label: "Sizes" }
+          ]
+        },
+        { id: "starting-it-from-code", label: "Starting It From Code" },
+        { id: "router-recipes", label: "Router Recipes" },
+        { id: "accessibility", label: "Accessibility" },
+        { id: "api", label: "API" }
+      ]}
+    />
+  </div>
+</DocsLayout>
