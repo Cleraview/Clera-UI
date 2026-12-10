@@ -21,7 +21,11 @@ describe('components/Upload', () => {
   it('renders the default prompt and hints', () => {
     render(<Upload maxSize={5 * 1024 * 1024} maxFiles={3} />)
     expect(screen.getByText(/Drag and drop files here/)).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'browse' })).toBeInTheDocument()
+    expect(
+      screen.getByRole('button', {
+        name: 'Drag and drop files here, or browse',
+      })
+    ).toHaveAccessibleDescription('Up to 5 MB · 3 files max')
     expect(screen.getByText('Up to 5 MB · 3 files max')).toBeInTheDocument()
     expect(screen.getByTestId('upload-input')).toHaveAttribute('multiple')
   })
@@ -50,13 +54,60 @@ describe('components/Upload', () => {
     expect(screen.getByTestId('upload-input')).toHaveValue('')
   })
 
-  it('opens the file picker from the dropzone and the browse button', () => {
+  it('opens the file picker by click, browse text and keyboard', () => {
     render(<Upload />)
     const input = screen.getByTestId('upload-input') as HTMLInputElement
     const click = jest.spyOn(input, 'click')
-    fireEvent.click(screen.getByTestId('upload-dropzone'))
-    fireEvent.click(screen.getByRole('button', { name: 'browse' }))
-    expect(click).toHaveBeenCalledTimes(2)
+    const zone = screen.getByTestId('upload-dropzone')
+    expect(zone).toHaveAttribute('tabindex', '0')
+    fireEvent.click(zone)
+    fireEvent.click(screen.getByText('browse'))
+    fireEvent.keyDown(zone, { key: 'Enter' })
+    fireEvent.keyDown(zone, { key: ' ' })
+    fireEvent.keyDown(zone, { key: 'a' })
+    expect(click).toHaveBeenCalledTimes(4)
+  })
+
+  it('passes the browse text to a title function', () => {
+    const title = jest.fn(({ browse }) => <>Drop your CV or {browse}</>)
+    render(<Upload title={title} multiple={false} browseLabel="choose" />)
+    expect(title).toHaveBeenCalledWith(
+      expect.objectContaining({ multiple: false, disabled: false })
+    )
+    expect(
+      screen.getByRole('button', { name: 'Drop your CV or choose' })
+    ).toBeInTheDocument()
+  })
+
+  it('applies the border variant and per part classes', () => {
+    render(
+      <Upload
+        variant="ghost"
+        maxSize={1024}
+        classNames={{
+          dropzone: 'bg-ds-success data-dragging:border-ds-success',
+          icon: 'icon-class',
+          title: 'title-class',
+          description: 'description-class',
+          browse: 'browse-class',
+          errors: 'errors-class',
+        }}
+      />
+    )
+    const zone = screen.getByTestId('upload-dropzone')
+    expect(zone).toHaveClass(
+      'border-transparent',
+      'bg-ds-success',
+      'data-dragging:border-ds-success',
+      'data-dragging:bg-ds-primary'
+    )
+    expect(zone).not.toHaveClass('bg-ds-elevation-surface-sunken')
+    expect(screen.getByText('browse')).toHaveClass('browse-class')
+    expect(screen.getByText(/Drag and drop/)).toHaveClass('title-class')
+    expect(screen.getByText('Up to 1 KB')).toHaveClass('description-class')
+    expect(zone.firstElementChild).toHaveClass('icon-class')
+    drop([makeFile('big.png', 'image/png', 4096)])
+    expect(screen.getByRole('alert')).toHaveClass('errors-class')
   })
 
   it('tracks drag state and accepts dropped files', () => {
@@ -124,12 +175,15 @@ describe('components/Upload', () => {
     const input = screen.getByTestId('upload-input') as HTMLInputElement
     const click = jest.spyOn(input, 'click')
     fireEvent.click(zone)
+    fireEvent.keyDown(zone, { key: 'Enter' })
     fireEvent.dragEnter(zone)
     drop([makeFile('a.png')])
     pick([])
     expect(click).not.toHaveBeenCalled()
     expect(zone).not.toHaveAttribute('data-dragging')
     expect(zone).toHaveAttribute('aria-disabled', 'true')
+    expect(zone).toHaveAttribute('data-disabled', 'true')
+    expect(zone).toHaveAttribute('tabindex', '-1')
     expect(onFilesAdded).not.toHaveBeenCalled()
   })
 

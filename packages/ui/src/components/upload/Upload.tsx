@@ -35,6 +35,24 @@ export type UploadConfirm =
   | AttachmentConfirm
   | ((item: UploadItem) => AttachmentConfirm)
 
+export type UploadVariant = 'dashed' | 'solid' | 'ghost'
+
+export type UploadSlot =
+  | 'dropzone'
+  | 'icon'
+  | 'title'
+  | 'description'
+  | 'browse'
+  | 'errors'
+
+export type UploadClassNames = Partial<Record<UploadSlot, string>>
+
+export interface UploadTitleContext {
+  browse: React.ReactNode
+  multiple: boolean
+  disabled: boolean
+}
+
 export interface UploadProps extends Omit<
   React.HTMLAttributes<HTMLDivElement>,
   'title' | 'children'
@@ -45,6 +63,8 @@ export interface UploadProps extends Omit<
   maxFiles?: number
   disabled?: boolean
   size?: AttachmentSize
+  variant?: UploadVariant
+  classNames?: UploadClassNames
   layout?: 'list' | 'cards'
   progressDisplay?: AttachmentProgressDisplay
   rounded?: AttachmentRounded
@@ -54,7 +74,7 @@ export interface UploadProps extends Omit<
   listMaxHeight?: number | string
   itemsPerView?: number
   name?: string
-  title?: React.ReactNode
+  title?: React.ReactNode | ((context: UploadTitleContext) => React.ReactNode)
   description?: React.ReactNode
   browseLabel?: string
   icon?: React.ReactNode
@@ -78,6 +98,8 @@ export const Upload = forwardRef<HTMLDivElement, UploadProps>(
       maxFiles,
       disabled = false,
       size = 'md',
+      variant = 'dashed',
+      classNames,
       layout = 'list',
       progressDisplay = 'border',
       rounded = 'lg',
@@ -109,6 +131,7 @@ export const Upload = forwardRef<HTMLDivElement, UploadProps>(
     const dragDepth = useRef(0)
     const [dragging, setDragging] = useState(false)
     const [rejections, setRejections] = useState<UploadRejection[]>([])
+    const titleId = useId()
     const descriptionId = useId()
     const errorsId = useId()
 
@@ -168,22 +191,26 @@ export const Upload = forwardRef<HTMLDivElement, UploadProps>(
       handleFiles(event.dataTransfer?.files ?? null)
     }
 
-    const defaultTitle = (
-      <>
-        Drag and drop {multiple ? 'files' : 'a file'} here, or{' '}
-        <button
-          type="button"
-          className={styles.browse}
-          onClick={event => {
-            event.stopPropagation()
-            openPicker()
-          }}
-          disabled={disabled}
-        >
-          {browseLabel}
-        </button>
-      </>
+    const onKeyDown = (event: React.KeyboardEvent) => {
+      if (event.key !== 'Enter' && event.key !== ' ') return
+      event.preventDefault()
+      openPicker()
+    }
+
+    const browse = (
+      <span className={cn(styles.browse, classNames?.browse)}>
+        {browseLabel}
+      </span>
     )
+
+    const titleContent =
+      typeof title === 'function'
+        ? title({ browse, multiple, disabled })
+        : (title ?? (
+            <>
+              Drag and drop {multiple ? 'files' : 'a file'} here, or {browse}
+            </>
+          ))
 
     const cards = layout === 'cards'
     const itemLayout = cards ? 'card' : 'row'
@@ -230,8 +257,12 @@ export const Upload = forwardRef<HTMLDivElement, UploadProps>(
       <div ref={ref} className={cn(styles.root, className)} {...props}>
         <div
           data-testid="upload-dropzone"
+          role="button"
+          tabIndex={disabled ? -1 : 0}
           data-dragging={dragging || undefined}
+          data-disabled={disabled || undefined}
           aria-disabled={disabled || undefined}
+          aria-labelledby={titleId}
           aria-describedby={
             [
               descriptionContent ? descriptionId : null,
@@ -240,19 +271,31 @@ export const Upload = forwardRef<HTMLDivElement, UploadProps>(
               .filter(Boolean)
               .join(' ') || undefined
           }
-          className={styles.dropzone({ size, dragging, disabled })}
+          className={cn(
+            styles.dropzone({ size, variant }),
+            classNames?.dropzone
+          )}
           onClick={openPicker}
+          onKeyDown={onKeyDown}
           onDragEnter={onDragEnter}
           onDragLeave={onDragLeave}
           onDragOver={onDragOver}
           onDrop={onDrop}
         >
-          <span className={styles.icon} aria-hidden="true">
+          <span
+            className={cn(styles.icon, classNames?.icon)}
+            aria-hidden="true"
+          >
             {icon ?? <FiUploadCloud />}
           </span>
-          <span className={styles.title}>{title ?? defaultTitle}</span>
+          <span id={titleId} className={cn(styles.title, classNames?.title)}>
+            {titleContent}
+          </span>
           {descriptionContent && (
-            <span id={descriptionId} className={styles.description}>
+            <span
+              id={descriptionId}
+              className={cn(styles.description, classNames?.description)}
+            >
               {descriptionContent}
             </span>
           )}
@@ -275,7 +318,11 @@ export const Upload = forwardRef<HTMLDivElement, UploadProps>(
         </div>
 
         {rejections.length > 0 && (
-          <ul id={errorsId} role="alert" className={styles.errors}>
+          <ul
+            id={errorsId}
+            role="alert"
+            className={cn(styles.errors, classNames?.errors)}
+          >
             {rejections.map((rejection, i) => (
               <li key={`${rejection.file.name}-${i}`}>
                 {rejectionMessage(rejection)}

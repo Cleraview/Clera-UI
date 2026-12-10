@@ -20,7 +20,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     Upload handles choosing files. It does not send them anywhere, so it works with any backend, like presigned S3 URLs, a REST endpoint or resumable uploads.
 
-    -   **Picking files**: People can drop files on the area, click it, or use the browse button with the keyboard.
+    -   **Picking files**: People can drop files on the area or click it. The area is a single tab stop and opens the file picker with Enter or Space.
     -   **Checks**: `accept`, `maxSize` and `maxFiles` run before your code sees the files. Files that pass go to `onFilesAdded`. Files that fail go to `onFilesRejected` and get a message under the area.
     -   **Showing progress**: Keep your own list of files and pass it as `items`. Update each item's `status` and `progress` as the upload runs, and each one renders as an `Attachment`.
 
@@ -147,6 +147,63 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
             accept=".pdf"
             title="Upload your resume"
             description="PDF only"
+          />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Variants**
+
+    `variant` sets the border of the drop area. `dashed` is the default, `solid` draws a full outline and `ghost` drops the outline for a tinted background.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={UploadStories.Variants} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Upload variant="dashed" />
+          <Upload variant="solid" />
+          <Upload variant="ghost" />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Customized**
+
+    Change the content with `icon`, `title`, `description` and `browseLabel`, and the look of each part with `classNames`.
+
+    -   **Copy that keeps the browse text**: Pass `title` as a function. It gets the styled `browse` node, so custom copy still points people to the picker.
+    -   **Per part classes**: `classNames` takes `dropzone`, `icon`, `title`, `description`, `browse` and `errors`. Classes merge with the defaults, so a class only replaces what it sets.
+    -   **Drag and disabled states**: The drop area carries `data-dragging` and `data-disabled`. Style them with `data-dragging:` and `data-disabled:` classes inside `classNames.dropzone`.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={UploadStories.Customized} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { FiImage } from 'react-icons/fi'
+
+          <Upload
+            variant="solid"
+            icon={<FiImage />}
+            title={({ browse }) => <>Drop your design files or {browse}</>}
+            description="Figma, Sketch or PNG files"
+            browseLabel="pick them"
+            classNames={{
+              dropzone: 'border-ds-brand bg-ds-elevation-surface-sunken data-dragging:bg-ds-success',
+              icon: 'bg-ds-primary text-ds-brand',
+              title: 'text-ds-brand',
+              description: 'text-ds-subtlest',
+              browse: 'text-ds-brand underline',
+            }}
           />
         `} />
       </Canvas.Source>
@@ -288,6 +345,8 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
             { id: "interactive", label: "Interactive" },
             { id: "restricted", label: "Restricted" },
             { id: "single-file", label: "Single File" },
+            { id: "variants", label: "Variants" },
+            { id: "customized", label: "Customized" },
             { id: "with-files", label: "With Files" },
             { id: "cards", label: "Cards" },
             { id: "horizontal-cards", label: "Horizontal Cards" },

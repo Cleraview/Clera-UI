@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { FiFilePlus, FiImage, FiPaperclip } from 'react-icons/fi'
+import type { UploadTitleContext } from '..'
 import {
   Upload,
   type UploadItem,
@@ -33,6 +34,19 @@ const confirmControl = (custom: Record<string, string>) => ({
     }),
   },
 })
+
+const titleWithBrowse = ({ browse }: UploadTitleContext) => (
+  <>Drop your design files or {browse}</>
+)
+
+const brandClassNames = {
+  dropzone:
+    'border-ds-brand bg-ds-elevation-surface-sunken data-dragging:bg-ds-success',
+  icon: 'bg-ds-primary text-ds-brand',
+  title: 'text-ds-brand',
+  description: 'text-ds-subtlest',
+  browse: 'text-ds-brand underline',
+}
 
 const meta: Meta<typeof Upload> = {
   title: 'UI/Upload',
@@ -96,6 +110,29 @@ const meta: Meta<typeof Upload> = {
       table: {
         type: { summary: "'sm' | 'md' | 'lg'" },
         defaultValue: { summary: 'md' },
+      },
+    },
+    variant: {
+      control: { type: 'select' },
+      options: ['dashed', 'solid', 'ghost'],
+      description:
+        'Border of the drop area. `dashed` and `solid` draw an outline, `ghost` drops the outline and tints the background.',
+      table: {
+        type: { summary: "'dashed' | 'solid' | 'ghost'" },
+        defaultValue: { summary: 'dashed' },
+      },
+    },
+    classNames: {
+      control: { type: 'select' },
+      options: ['none', 'brand'],
+      mapping: { none: undefined, brand: brandClassNames },
+      description:
+        'Extra classes for each part of the drop area: `dropzone`, `icon`, `title`, `description`, `browse` and `errors`. They merge with the defaults, so a class only replaces what it sets. The drop area carries `data-dragging` and `data-disabled`, so `data-dragging:bg-ds-success` styles the drag state.',
+      table: {
+        type: {
+          summary:
+            'Partial<Record<"dropzone" | "icon" | "title" | "description" | "browse" | "errors", string>>',
+        },
       },
     },
     layout: {
@@ -185,11 +222,20 @@ const meta: Meta<typeof Upload> = {
       },
     },
     title: {
-      control: 'text',
+      control: { type: 'select' },
+      options: ['default', 'resume', 'with browse'],
+      mapping: {
+        default: undefined,
+        resume: 'Upload your resume',
+        'with browse': titleWithBrowse,
+      },
       description:
-        'Replaces the default prompt. The default includes a browse button.',
+        'Replaces the default prompt. Pass a function to get the styled `browse` text along with `multiple` and `disabled`, so custom copy can keep it.',
       table: {
-        type: { summary: 'ReactNode' },
+        type: {
+          summary:
+            'ReactNode | ((context: { browse: ReactNode, multiple: boolean, disabled: boolean }) => ReactNode)',
+        },
       },
     },
     description: {
@@ -202,7 +248,8 @@ const meta: Meta<typeof Upload> = {
     },
     browseLabel: {
       control: 'text',
-      description: 'Text of the browse button in the default prompt.',
+      description:
+        'Text of the browse link in the default prompt, and of the `browse` node passed to a `title` function.',
       table: {
         type: { summary: 'string' },
         defaultValue: { summary: 'browse' },
@@ -321,6 +368,9 @@ const meta: Meta<typeof Upload> = {
     multiple: true,
     disabled: false,
     size: 'md',
+    variant: 'dashed',
+    classNames: 'none' as never,
+    title: 'default' as never,
     layout: 'list',
     progressDisplay: 'border',
     rounded: 'lg',
@@ -357,8 +407,50 @@ export const SingleFile: Story = {
     multiple: false,
     size: 'sm',
     accept: '.pdf',
-    title: 'Upload your resume',
+    title: 'resume' as never,
     description: 'PDF only',
+  },
+}
+
+export const Variants: Story = {
+  render: args => (
+    <div className="flex flex-col gap-space-md">
+      {(['dashed', 'solid', 'ghost'] as const).map(variant => (
+        <Upload
+          key={variant}
+          {...args}
+          variant={variant}
+          size="sm"
+          description={`variant="${variant}"`}
+        />
+      ))}
+    </div>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story: 'The three border styles of the drop area.',
+      },
+    },
+  },
+}
+
+export const Customized: Story = {
+  args: {
+    variant: 'solid',
+    icon: 'image' as never,
+    title: 'with browse' as never,
+    description: 'Figma, Sketch or PNG files',
+    browseLabel: 'pick them',
+    classNames: 'brand' as never,
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'A solid border, a custom icon, copy from a `title` function that keeps the browse text, and brand colors through `classNames`. Drag a file over it to see the custom drag color.',
+      },
+    },
   },
 }
 
