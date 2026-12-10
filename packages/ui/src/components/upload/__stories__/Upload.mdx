@@ -1,0 +1,302 @@
+import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import * as UploadStories from "./Upload.stories"
+import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera/docs"
+
+<Meta title="UI/Upload" of={UploadStories} />
+
+<DocsLayout>
+  <div>
+    # Upload
+
+    A drop area for picking files, with type, size and count checks and a list of the files being uploaded.
+    <DocInfo
+      importStatement={`import { Upload } from '@clera-ui/upload'`}
+      sourcePath={`components/upload`}
+    />
+
+    <br />
+
+    ## **Purpose and Context**
+
+    Upload handles choosing files. It does not send them anywhere, so it works with any backend, like presigned S3 URLs, a REST endpoint or resumable uploads.
+
+    -   **Picking files**: People can drop files on the area, click it, or use the browse button with the keyboard.
+    -   **Checks**: `accept`, `maxSize` and `maxFiles` run before your code sees the files. Files that pass go to `onFilesAdded`. Files that fail go to `onFilesRejected` and get a message under the area.
+    -   **Showing progress**: Keep your own list of files and pass it as `items`. Update each item's `status` and `progress` as the upload runs, and each one renders as an `Attachment`.
+
+    <br />
+
+    ## **Examples**
+
+    ### **Default**
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={UploadStories.Default} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { Upload } from '@clera-ui/upload'
+
+          const UploadExample = () => {
+            return (
+              <Upload
+                maxSize={10 * 1024 * 1024}
+                maxFiles={5}
+                onFilesAdded={files => startUploads(files)}
+              />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Interactive**
+
+    A full flow with simulated uploads. Your app updates `items` the same way as real uploads report progress.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={UploadStories.Interactive} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { useState } from 'react'
+          import { Upload, type UploadItem } from '@clera-ui/upload'
+
+          const UploadExample = () => {
+            const [items, setItems] = useState<UploadItem[]>([])
+
+            const update = (id: string, patch: Partial<UploadItem>) =>
+              setItems(current => current.map(i => (i.id === id ? { ...i, ...patch } : i)))
+
+            const upload = async (id: string, file: File) => {
+              try {
+                await uploadFile(file, progress => update(id, { progress }))
+                update(id, { status: 'success' })
+              } catch {
+                update(id, { status: 'error', error: 'Upload failed. Try again.' })
+              }
+            }
+
+            return (
+              <Upload
+                items={items}
+                onFilesAdded={files => {
+                  files.forEach(file => {
+                    const id = crypto.randomUUID()
+                    setItems(current => [
+                      ...current,
+                      { id, name: file.name, size: file.size, type: file.type, status: 'uploading', progress: 0 },
+                    ])
+                    upload(id, file)
+                  })
+                }}
+                onRemove={item => setItems(current => current.filter(i => i.id !== item.id))}
+              />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Restricted**
+
+    Limit the type, size and number of files. Rejected files show a message and are passed to `onFilesRejected`.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={UploadStories.Restricted} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Upload
+            accept="image/*,.pdf"
+            maxSize={2 * 1024 * 1024}
+            maxFiles={3}
+            description="PNG, JPG or PDF, up to 2 MB each"
+            onFilesRejected={rejections => logRejections(rejections)}
+          />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Single File**
+
+    With `multiple` off, only the first file is kept. Use `size="sm"` for tighter spaces like forms.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={UploadStories.SingleFile} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Upload
+            multiple={false}
+            size="sm"
+            accept=".pdf"
+            title="Upload your resume"
+            description="PDF only"
+          />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **With Files**
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={UploadStories.WithFiles} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Upload
+            items={[
+              { id: '1', name: 'brand-guidelines.pdf', size: 3200000, status: 'success' },
+              { id: '2', name: 'hero-banner.png', type: 'image/png', size: 1400000, status: 'uploading', progress: 48 },
+              { id: '3', name: 'launch-video.mp4', type: 'video/mp4', size: 92000000, status: 'error', error: 'Upload failed. Try again.' },
+            ]}
+            onRemove={item => removeFile(item.id)}
+            onRetry={item => retryUpload(item.id)}
+          />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Cards**
+
+    Set `layout="cards"` to show files as thumbnails in a row that scrolls sideways.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={UploadStories.Cards} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Upload
+            layout="cards"
+            rounded="md"
+            items={items}
+            onRemove={item => removeFile(item.id)}
+            onRetry={item => retryUpload(item.id)}
+          />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Horizontal Cards**
+
+    `cardOrientation` sets the shape of each card and `orientation` sets the direction the group scrolls. Mix them freely, for example horizontal cards in a vertical list.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={UploadStories.HorizontalCards} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Upload
+            layout="cards"
+            cardOrientation="horizontal"
+            orientation="vertical"
+            items={items}
+            onRemove={item => removeFile(item.id)}
+          />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **With Confirmation**
+
+    Remove and retry run right away by default. Set `confirmRemove` or `confirmRetry` to ask first. Each takes `true`, an object with your own copy, or a function that gets the item so the dialog can name the file.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={UploadStories.WithConfirmation} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Upload
+            items={items}
+            onRemove={item => removeFile(item.id)}
+            onRetry={item => retryUpload(item.id)}
+            confirmRemove={item => ({
+              title: "Remove file?",
+              message: \`\${item.name} will be removed and you will need to upload it again.\`,
+              okText: "Remove",
+            })}
+            confirmRetry
+          />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Disabled**
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={UploadStories.Disabled} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Upload disabled />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **API**
+
+    <PropsTable />
+
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "purpose-and-context", label: "Purpose and Context" },
+        {
+          id: "examples",
+          label: "Examples",
+          children: [
+            { id: "default", label: "Default" },
+            { id: "interactive", label: "Interactive" },
+            { id: "restricted", label: "Restricted" },
+            { id: "single-file", label: "Single File" },
+            { id: "with-files", label: "With Files" },
+            { id: "cards", label: "Cards" },
+            { id: "horizontal-cards", label: "Horizontal Cards" },
+            { id: "with-confirmation", label: "With Confirmation" },
+            { id: "disabled", label: "Disabled" }
+          ]
+        },
+        { id: "api", label: "API" }
+      ]}
+    />
+  </div>
+</DocsLayout>

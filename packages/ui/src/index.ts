@@ -13,6 +13,7 @@ export * from './components/form'
 export * from './components/layout'
 export * from './components/progress'
 export * from './components/skeleton'
+export * from './components/upload'
 
 // Utils
 export * from './utils'
