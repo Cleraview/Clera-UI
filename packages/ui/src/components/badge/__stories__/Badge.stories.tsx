@@ -32,7 +32,7 @@ const meta: Meta<typeof Badge> = {
         "Defines the badge's size to match different contexts (small, medium, or large).",
       table: {
         type: { summary: elementPaddingKeys.join(' | ') },
-        defaultValue: { summary: 'md' },
+        defaultValue: { summary: 'xs' },
       },
     },
     rounded: {

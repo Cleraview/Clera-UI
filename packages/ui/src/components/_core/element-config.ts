@@ -1,7 +1,6 @@
 import {
   tokenRadii,
   tokenPaddings,
-  tokenBadgePaddings,
   tokenTextSizes,
   tokenHeadingSizes,
 } from './tokens'
@@ -28,8 +27,6 @@ export const elementVariants = {
 export const elementRadius = tokenRadii
 
 export const elementPaddings = tokenPaddings
-
-export const elementBadgePaddings = tokenBadgePaddings
 
 export const elementTextHeadingSizes = {
   xs: tokenHeadingSizes.sm,

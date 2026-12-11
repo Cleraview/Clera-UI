@@ -9,12 +9,8 @@ import {
 import { type VariantProps } from 'class-variance-authority'
 import { Slot, Slottable } from '@radix-ui/react-slot'
 import { cn } from '@/utils/tailwind/tailwind'
-import {
-  type ElementSize,
-  elementPaddings,
-  elementTextSizes,
-} from '@/components/_core/element-config'
-import { styles } from './styles'
+import { type ElementSize } from '@/components/_core/element-config'
+import { buttonContentSizes, styles } from './styles'
 
 export interface ButtonProps
   extends
@@ -51,10 +47,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     const Comp = asChild ? Slot : 'button'
 
     const childContentStyles = useMemo(
-      () => [
-        elementPaddings[size as ElementSize],
-        elementTextSizes[size as ElementSize],
-      ],
+      () => buttonContentSizes[size as ElementSize],
       [size]
     )
 
@@ -65,7 +58,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         data-testid="btn"
         disabled={disabled || loading}
         className={cn(
-          styles.button({ variant, fullWidth, rounded, disabled }),
+          styles.button({ variant, size, fullWidth, rounded, disabled }),
           asChild && childContentStyles,
           className
         )}

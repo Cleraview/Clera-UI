@@ -29,11 +29,3 @@ export const tokenPaddings = {
   lg: 'p-3',
   xl: 'p-4',
 } as const
-
-export const tokenBadgePaddings = {
-  xs: 'p-0.5',
-  sm: 'p-1',
-  md: 'p-1.5',
-  lg: 'p-2',
-  xl: tokenPaddings.xl,
-} as const

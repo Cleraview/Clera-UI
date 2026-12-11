@@ -1,11 +1,16 @@
 import { cva } from 'class-variance-authority'
 import {
   elementRadius,
-  elementBadgePaddings,
   elementVariants,
-  elementTextSizes,
 } from '@/components/_core/element-config'
-import { composeStyles } from '@/utils/tailwind/tailwind'
+
+const sizes = {
+  xs: 'h-4 px-1.5 text-label-xs',
+  sm: 'h-4.5 px-1.5 text-label-sm',
+  md: 'h-5 px-2 text-label-sm',
+  lg: 'h-6 px-2.5 text-label-md',
+  xl: 'h-7 px-3 text-label-lg',
+}
 
 export const styles = {
   badge: cva(
@@ -14,7 +19,7 @@ export const styles = {
       variants: {
         variant: elementVariants,
         rounded: elementRadius,
-        size: composeStyles(elementBadgePaddings, elementTextSizes),
+        size: sizes,
       },
       defaultVariants: {
         variant: 'primary',

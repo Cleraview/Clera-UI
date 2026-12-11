@@ -1,9 +1,20 @@
 import { cva } from 'class-variance-authority'
-import { composeStyles } from '@/utils/tailwind'
-import {
-  elementPaddings,
-  elementTextSizes,
-} from '@/components/_core/element-config'
+
+const heights = {
+  xs: 'h-5',
+  sm: 'h-6',
+  md: 'h-7',
+  lg: 'h-8',
+  xl: 'h-10',
+}
+
+export const buttonContentSizes = {
+  xs: 'px-1.5 text-label-xs',
+  sm: 'px-2 text-label-sm',
+  md: 'px-2.5 text-label-sm',
+  lg: 'px-3 text-label-md',
+  xl: 'px-4 text-label-lg',
+}
 
 export const styles = {
   button: cva(
@@ -47,10 +58,7 @@ export const styles = {
 
           ghost: 'text-ds-default bg-transparent',
         },
-        size: composeStyles(elementPaddings, elementTextSizes) as Record<
-          string,
-          string
-        >,
+        size: heights,
         rounded: {
           none: 'rounded-none',
           sm: 'rounded-sm',
@@ -112,6 +120,7 @@ export const styles = {
       ],
       defaultVariants: {
         variant: 'primary',
+        size: 'md',
         fullWidth: false,
         disabled: false,
         rounded: 'md',
