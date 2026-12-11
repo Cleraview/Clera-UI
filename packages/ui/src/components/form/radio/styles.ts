@@ -32,7 +32,7 @@ export const styles = {
     ),
   disabledContainer: 'cursor-not-allowed opacity-60',
 
-  labelBase: 'text-ds-default text-label-sm select-none',
+  labelBase: 'text-ds-default text-label-md select-none',
   labelDisabledCursor: 'pointer-events-none [&>*]:text-ds-disabled!',
   labelDefaultCursor: 'cursor-pointer text-ds-default',
 }

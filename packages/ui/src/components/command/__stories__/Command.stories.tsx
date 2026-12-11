@@ -154,7 +154,7 @@ export const Playground: Story = {
         <Button onClick={() => setOpen(true)} className="mt-space-sm">
           Open Command
         </Button>
-        <p className="text-body-sm text-ds-subtle">
+        <p className="text-body-md text-ds-subtle">
           Selected Value: {selectedValue || 'None'}
         </p>
         <CommandDialog
@@ -272,17 +272,17 @@ export const Default: Story = {
 
     return (
       <div className="flex flex-col items-center gap-space-sm">
-        <p className="text-body-md text-ds-subtle">
+        <p className="text-body-lg text-ds-subtle">
           Press{' '}
-          <kbd className="pointer-events-none inline-flex h-5 select-none items-center gap-1 rounded border border-ds-default bg-ds-inverse-subtle px-space-xs font-mono text-body-xs font-medium text-ds-default">
-            <span className="text-body-sm">⌘</span>K
+          <kbd className="pointer-events-none inline-flex h-5 select-none items-center gap-1 rounded border border-ds-default bg-ds-inverse-subtle px-space-xs font-mono text-body-sm font-medium text-ds-default">
+            <span className="text-body-md">⌘</span>K
           </kbd>{' '}
           or click button
         </p>
         <Button onClick={() => setOpen(true)} className="mt-space-sm">
           Open Command
         </Button>
-        <p className="text-body-sm text-ds-subtle">
+        <p className="text-body-md text-ds-subtle">
           Selected Value: {selectedValue || 'None'}
         </p>
         <CommandDialog open={open} onOpenChange={setOpen} title="Command Menu">
@@ -339,7 +339,7 @@ export const AsStaticMenu: Story = {
             value={selectedValue}
           />
         </Command>
-        <p className="text-body-sm text-ds-subtle">
+        <p className="text-body-md text-ds-subtle">
           Selected Value: {selectedValue || 'None'}
         </p>
       </div>
@@ -390,7 +390,7 @@ export const SizedItems: Story = {
             value={selectedValue}
           />
         </Command>
-        <p className="text-body-sm text-ds-subtle text-center">
+        <p className="text-body-md text-ds-subtle text-center">
           Selected Value: {selectedValue || 'None'}
         </p>
       </div>
@@ -452,7 +452,7 @@ export const ControlledSelection: Story = {
             value={selectedValue}
           />
         </Command>
-        <p className="text-body-sm text-ds-subtle">
+        <p className="text-body-md text-ds-subtle">
           Selected Value: {selectedValue || 'None'}
         </p>
       </div>
@@ -651,17 +651,17 @@ export const KeyboardShortcuts: Story = {
 
     return (
       <div className="flex flex-col items-center gap-space-sm">
-        <p className="text-body-md text-ds-subtle">
+        <p className="text-body-lg text-ds-subtle">
           Press{' '}
-          <kbd className="pointer-events-none inline-flex h-5 select-none items-center gap-1 rounded border border-ds-default bg-inverse px-space-xs font-mono text-body-xs font-medium text-ds-default">
-            <span className="text-body-sm">⌘</span>C
+          <kbd className="pointer-events-none inline-flex h-5 select-none items-center gap-1 rounded border border-ds-default bg-inverse px-space-xs font-mono text-body-sm font-medium text-ds-default">
+            <span className="text-body-md">⌘</span>C
           </kbd>{' '}
           or click button
         </p>
         <Button onClick={() => setOpen(true)} className="mt-space-sm">
           Open Command
         </Button>
-        <p className="text-body-sm text-ds-subtle">
+        <p className="text-body-md text-ds-subtle">
           Selected Value: {selectedValue || 'None'}
         </p>
 

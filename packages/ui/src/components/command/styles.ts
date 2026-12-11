@@ -64,7 +64,7 @@ export const styles = {
     ),
     itemContent: 'ml-auto flex items-center gap-space-sm',
     shortcut:
-      'h-5 select-none items-center gap-1 rounded bg-ds-inverse-subtle px-space-xs font-mono text-label-xs text-ds-default sm:inline-flex',
+      'h-5 select-none items-center gap-1 rounded bg-ds-inverse-subtle px-space-xs font-mono text-label-sm text-ds-default sm:inline-flex',
     checkIcon: elementIconSizes.md,
   },
 }

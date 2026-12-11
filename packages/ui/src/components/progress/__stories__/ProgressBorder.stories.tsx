@@ -13,30 +13,30 @@ const VARIANTS = [
 
 const cardContent = (
   <div className="w-64 rounded-xl border border-ds-default bg-ds-elevation-surface p-4">
-    <p className="text-label-sm font-medium text-ds-default">
+    <p className="text-label-md font-medium text-ds-default">
       Quarterly report
     </p>
-    <p className="text-label-xs text-ds-subtle">Exporting to PDF</p>
+    <p className="text-label-sm text-ds-subtle">Exporting to PDF</p>
   </div>
 )
 
 const buttonContent = (
   <button
     type="button"
-    className="rounded-full bg-ds-neutral px-5 py-2 text-label-sm font-medium text-ds-default"
+    className="rounded-full bg-ds-neutral px-5 py-2 text-label-md font-medium text-ds-default"
   >
     Syncing
   </button>
 )
 
 const avatarContent = (
-  <div className="flex size-14 items-center justify-center rounded-full bg-ds-neutral text-label-md font-medium text-ds-default">
+  <div className="flex size-14 items-center justify-center rounded-full bg-ds-neutral text-label-lg font-medium text-ds-default">
     FA
   </div>
 )
 
 const squareContent = (
-  <div className="flex size-20 items-center justify-center bg-ds-neutral text-label-xs text-ds-subtle">
+  <div className="flex size-20 items-center justify-center bg-ds-neutral text-label-sm text-ds-subtle">
     Square
   </div>
 )

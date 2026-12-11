@@ -53,7 +53,7 @@ export const Toast: React.FC<ToastProps> = ({
   const sideAction = action && !isBottom && (
     <div
       className={cn(
-        'flex items-center text-body-sm border-ds-default/20',
+        'flex items-center text-body-md border-ds-default/20',
         actionPlacement === 'left' && 'border-r pr-space-sm',
         actionPlacement === 'right' && 'border-l pl-space-sm'
       )}

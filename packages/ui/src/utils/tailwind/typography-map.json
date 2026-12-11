@@ -15,20 +15,20 @@
     "text-heading-sm"
   ],
   "body": [
+    "text-body-3xl",
     "text-body-2xl",
     "text-body-xl",
     "text-body-lg",
     "text-body-md",
-    "text-body-sm",
-    "text-body-xs"
+    "text-body-sm"
   ],
   "label": [
+    "text-label-2xl",
     "text-label-xl",
     "text-label-lg",
     "text-label-md",
     "text-label-sm",
-    "text-label-xs",
-    "text-label-xxs"
+    "text-label-xs"
   ],
   "helper": [
     "text-helper-text",

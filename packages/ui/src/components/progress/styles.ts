@@ -8,10 +8,10 @@ export const styles = {
   circleValue: cva('relative font-medium tabular-nums text-ds-default', {
     variants: {
       size: {
-        xs: 'text-label-xxs',
-        sm: 'text-label-xxs',
-        md: 'text-label-xs',
-        lg: 'text-label-sm',
+        xs: 'text-label-xs',
+        sm: 'text-label-xs',
+        md: 'text-label-sm',
+        lg: 'text-label-md',
       },
     },
     defaultVariants: { size: 'md' },
@@ -19,7 +19,7 @@ export const styles = {
   border: 'relative w-fit',
   borderContent: 'contents',
   borderSvg: 'absolute inset-0 size-full',
-  header: 'flex items-center justify-between gap-space-sm text-label-sm',
+  header: 'flex items-center justify-between gap-space-sm text-label-md',
   label: 'font-medium text-ds-default',
   value: 'tabular-nums text-ds-subtle',
   track: cva('relative w-full overflow-hidden rounded-full bg-ds-neutral', {

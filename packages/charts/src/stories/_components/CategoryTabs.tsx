@@ -83,7 +83,7 @@ export const CategoryTabs = ({
               onClick={() => onChange(group.id)}
               className={cn(
                 'shrink-0 cursor-pointer whitespace-nowrap px-space-md py-space-sm',
-                'border-b-2 text-body-md transition-colors',
+                'border-b-2 text-body-lg transition-colors',
                 selected
                   ? 'border-ds-primary font-semibold text-ds-default'
                   : 'border-transparent text-ds-subtle hover:text-ds-default'

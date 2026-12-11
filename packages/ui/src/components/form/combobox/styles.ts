@@ -18,7 +18,7 @@ export const styles = {
 
   command: 'flex flex-col overflow-hidden rounded-md',
   commandInputBase:
-    'w-full border-b border-ds-default bg-transparent outline-none text-body-sm text-ds-default placeholder:text-ds-subtlest',
+    'w-full border-b border-ds-default bg-transparent outline-none text-body-md text-ds-default placeholder:text-ds-subtlest',
   commandList: 'max-h-60 overflow-y-auto scrollbar p-space-xs',
 
   commandItem: cn(
@@ -31,11 +31,11 @@ export const styles = {
 
   group: cn(
     'overflow-hidden text-ds-default',
-    '[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-body-xs [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:text-ds-subtle',
+    '[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-body-sm [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:text-ds-subtle',
     '[&+cmdk-group]:relative [&+cmdk-group]:after:content-[""] [&+cmdk-group]:after:absolute [&+cmdk-group]:after:top-0 [&+cmdk-group]:after:left-0 [&+cmdk-group]:after:w-full [&+cmdk-group]:after:h-px [&+cmdk-group]:after:bg-ds-accent-gray-subtlest'
   ),
 
-  empty: 'py-6 text-center text-body-sm text-ds-subtle',
+  empty: 'py-6 text-center text-body-md text-ds-subtle',
   loadingRow: 'flex items-center space-x-2 px-2 py-2',
 
   optionLabel: 'truncate flex-1',

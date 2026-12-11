@@ -41,9 +41,9 @@ export const styles = {
     'data-[state=checked]:bg-ds-disabled data-[state=checked]:border-ds-disabled cursor-not-allowed',
   rootDefaultCursor: 'cursor-pointer',
 
-  indicatorIcon: 'pl-[1px] text-ds-inverse dark:text-ds-default text-label-sm',
+  indicatorIcon: 'pl-[1px] text-ds-inverse dark:text-ds-default text-label-md',
 
-  labelBase: 'text-ds-disabled text-label-sm select-none',
+  labelBase: 'text-ds-disabled text-label-md select-none',
   labelDisabledCursor: 'pointer-events-none [&>*]:text-ds-disabled!',
   labelDefaultCursor: 'cursor-pointer text-ds-default ',
 }

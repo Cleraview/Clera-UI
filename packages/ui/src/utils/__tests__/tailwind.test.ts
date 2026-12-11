@@ -54,17 +54,17 @@ describe('utils/tailwind (cn)', () => {
   })
 
   it('keeps text size and design-system color classes together', () => {
-    const classes = cn('text-ds-default text-label-sm')
+    const classes = cn('text-ds-default text-label-md')
 
-    expect(classes).toMatch(/text-label-sm/)
+    expect(classes).toMatch(/text-label-md/)
     expect(classes).toMatch(/text-ds-default/)
   })
 
   it('should remove duplication classes', () => {
-    const classes = cn('text-ds-default text-label-sm text-ds-destructive')
+    const classes = cn('text-ds-default text-label-md text-ds-destructive')
 
     console.log(classes)
-    expect(classes).toMatch(/text-label-sm/)
+    expect(classes).toMatch(/text-label-md/)
     expect(classes).toMatch(/text-ds-destructive/)
     expect(classes).not.toMatch(/text-ds-default/)
   })
@@ -72,7 +72,7 @@ describe('utils/tailwind (cn)', () => {
   it('prefers state-prefixed `text-ds-*` tokens over base tokens', () => {
     const classes = cn([
       'relative flex items-center',
-      'text-label-sm',
+      'text-label-md',
       'text-ds-default',
       'text-ds-destructive',
       'hover:text-ds-destructive',
@@ -83,7 +83,7 @@ describe('utils/tailwind (cn)', () => {
     expect(classes).toMatch(/text-ds-destructive/)
     expect(classes).toMatch(/hover:text-ds-destructive/)
     expect(classes).not.toMatch(/(?:^|\s)text-ds-default(?:$|\s)/)
-    expect(classes).toMatch(/text-label-sm/)
+    expect(classes).toMatch(/text-label-md/)
     expect(classes).toMatch(/focus:bg-ds-destructive-subtle/)
   })
 

@@ -76,7 +76,7 @@ export const ChartsLanding = () => {
           Beautiful charts. Built for your design system.
         </h1>
 
-        <p className="max-w-2xl text-center text-body-md text-ds-subtle">
+        <p className="max-w-2xl text-center text-body-lg text-ds-subtle">
           A collection of chart components built on Apache ECharts and driven by
           Clera design tokens. Copy and paste into your apps, and they adapt to
           light and dark mode out of the box.

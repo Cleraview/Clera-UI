@@ -123,7 +123,7 @@ export const LeftPosition: Story = {
             unCheckedChildren="Right"
           />
 
-          <p className="text-ds-default text-body-sm">Change Position</p>
+          <p className="text-ds-default text-body-md">Change Position</p>
         </div>
 
         <Button onClick={() => setOpen(true)}>Open Drawer</Button>

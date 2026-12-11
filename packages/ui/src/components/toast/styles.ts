@@ -27,11 +27,11 @@ export const toastStyles = {
       ],
     }
   ),
-  icon: 'mt-[4px] shrink-0 text-label-md',
+  icon: 'mt-[4px] shrink-0 text-label-lg',
   content: 'flex-1 flex flex-col',
-  title: 'text-body-sm',
-  description: 'text-body-sm mt-space font-light',
-  action: 'mt-space-sm text-body-sm',
+  title: 'text-body-md',
+  description: 'text-body-md mt-space font-light',
+  action: 'mt-space-sm text-body-md',
   close:
     'p-0! ml-space-sm opacity-70 hover:opacity-100 transition cursor-pointer',
 }

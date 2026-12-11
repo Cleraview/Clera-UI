@@ -84,7 +84,7 @@ export const styles = {
 
   shortcut: 'ml-auto text-xs tracking-widest opacity-60',
   chevronSmall: 'h-4 w-4 text-ds-subtle',
-  chevronLarge: 'ml-auto text-label-md text-ds-subtle',
+  chevronLarge: 'ml-auto text-label-lg text-ds-subtle',
   itemSelected:
     'data-[state=checked]:bg-ds-selected data-[state=checked]:text-ds-default data-[state=checked]:hover:bg-ds-selected data-[state=checked]:focus:bg-ds-selected',
   contentPadding: 'p-space-xs',

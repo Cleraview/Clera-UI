@@ -3,11 +3,11 @@ export const styles = {
   content: 'flex flex-row items-center gap-1',
   item: '',
   linkBase:
-    'flex items-center justify-center rounded-md text-label-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ds-brand/20 select-none',
+    'flex items-center justify-center rounded-md text-label-md font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ds-brand/20 select-none',
   linkTextDefault: 'text-ds-default',
   linkSizeDefault: 'h-9 w-9',
-  linkSizeSm: 'h-8 w-8 text-label-xs',
-  linkSizeLg: 'h-10 w-10 text-label-md',
+  linkSizeSm: 'h-8 w-8 text-label-sm',
+  linkSizeLg: 'h-10 w-10 text-label-lg',
   linkActive:
     'bg-ds-selected-bold text-ds-inverse dark:text-ds-default cursor-default',
   linkDisabled: 'cursor-not-allowed opacity-50',

@@ -239,7 +239,7 @@ export const CVCCode: Story = {
           </Button>
         </div>
 
-        <p className="text-body-xs text-ds-subtlest">
+        <p className="text-body-sm text-ds-subtlest">
           Raw: {raw ? raw.replace(/.(?=.{1,}$)/g, '*') : '(empty)'}
         </p>
       </div>
@@ -295,7 +295,7 @@ export const ControlledExample: Story = {
           rawValue={raw}
           onRawChange={setRaw}
         />
-        <p className="text-body-xs text-ds-subtlest">Raw: {raw}</p>
+        <p className="text-body-sm text-ds-subtlest">Raw: {raw}</p>
       </div>
     )
   },

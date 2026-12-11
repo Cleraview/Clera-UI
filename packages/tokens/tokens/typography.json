@@ -16,20 +16,20 @@
       "sm": { "$value": "text-sm md:text-base font-semibold leading-4" }
     },
     "body": {
-      "2xl": { "$value": "text-2xl md:text-2xl leading-relaxed" },
-      "xl": { "$value": "text-xl md:text-xl leading-relaxed" },
-      "lg": { "$value": "text-lg md:text-lg leading-relaxed" },
-      "md": { "$value": "text-base md:text-base leading-relaxed" },
-      "sm": { "$value": "text-sm md:text-sm leading-relaxed" },
-      "xs": { "$value": "text-xs md:text-xs leading-normal" }
+      "3xl": { "$value": "text-2xl md:text-2xl leading-relaxed" },
+      "2xl": { "$value": "text-xl md:text-xl leading-relaxed" },
+      "xl": { "$value": "text-lg md:text-lg leading-relaxed" },
+      "lg": { "$value": "text-base md:text-base leading-relaxed" },
+      "md": { "$value": "text-sm md:text-sm leading-relaxed" },
+      "sm": { "$value": "text-xs md:text-xs leading-normal" }
     },
     "label": {
-      "xl": { "$value": "text-xl md:text-xl leading-7 tracking-tight" },
-      "lg": { "$value": "text-lg md:text-lg leading-6 tracking-tight" },
-      "md": { "$value": "text-base md:text-base leading-5" },
-      "sm": { "$value": "text-sm md:text-sm leading-4" },
-      "xs": { "$value": "text-xs md:text-xs leading-3" },
-      "xxs": { "$value": "text-2xs md:text-2xs leading-none" }
+      "2xl": { "$value": "text-xl md:text-xl leading-7 tracking-tight" },
+      "xl": { "$value": "text-lg md:text-lg leading-6 tracking-tight" },
+      "lg": { "$value": "text-base md:text-base leading-5" },
+      "md": { "$value": "text-sm md:text-sm leading-4" },
+      "sm": { "$value": "text-xs md:text-xs leading-3" },
+      "xs": { "$value": "text-2xs md:text-2xs leading-none" }
     },
     "helper": {
       "text": { "$value": "text-xs text-ds-subtle leading-normal" },

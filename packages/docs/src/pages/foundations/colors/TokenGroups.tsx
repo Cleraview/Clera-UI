@@ -20,7 +20,7 @@ export const TokenGroups = ({ group, tokenIdx, token }: TokenGroupsProps) => {
         isLastInGroup ? 'border-b border-ds-default' : ''
       }`}
     >
-      <div className="col-span-1 flex flex-col justify-center text-body-sm px-space-sm">
+      <div className="col-span-1 flex flex-col justify-center text-body-md px-space-sm">
         <CodeToken token={token.name} />
         <span className="block">{token.description}</span>
       </div>

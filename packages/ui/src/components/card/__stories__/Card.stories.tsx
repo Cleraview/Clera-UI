@@ -284,7 +284,7 @@ export const WithCustomContent: Story = {
           <h3 className="text-heading-md text-ds-default font-bold mb-space-xs">
             Custom Title
           </h3>
-          <p className="text-body-md text-ds-subtlest">
+          <p className="text-body-lg text-ds-subtlest">
             This is a custom body. You can place any content you want here.
           </p>
         </Card.Content>
@@ -400,7 +400,7 @@ export const CustomNode: Story = {
         <AiFillStar className="text-ds-primary" />
         <AiFillStar className="text-ds-primary" />
         <AiOutlineStar className="text-ds-subtlest" />
-        <span className="text-body-sm text-ds-subtlest ml-2">4.0 ratings</span>
+        <span className="text-body-md text-ds-subtlest ml-2">4.0 ratings</span>
       </div>
     ),
     description:

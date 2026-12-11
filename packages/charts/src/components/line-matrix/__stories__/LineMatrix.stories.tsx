@@ -414,7 +414,7 @@ function PlaygroundDemo() {
         <div className="mb-1 text-heading-sm font-semibold text-ds-default">
           Market matrix
         </div>
-        <p className="mb-4 text-body-sm text-ds-subtle">
+        <p className="mb-4 text-body-md text-ds-subtle">
           Switch datasets, tweak the rendering, and click an instrument chip to
           show or hide its row.
         </p>
@@ -525,7 +525,7 @@ function PlaygroundDemo() {
           height={dataset.key === 'sectors' ? 380 : 520}
         />
       ) : (
-        <div className="flex h-[200px] items-center justify-center text-body-sm text-ds-subtle">
+        <div className="flex h-[200px] items-center justify-center text-body-md text-ds-subtle">
           All rows hidden. Click a chip to bring one back.
         </div>
       )}

@@ -36,7 +36,7 @@ export const FoundationalGuidelines = () => (
 
         <div className="flex flex-col py-space-md">
           <h4 className="text-heading-4 font-semibold">{principle.title}</h4>
-          <p className="m-0! text-body-md">{principle.description}</p>
+          <p className="m-0! text-body-lg">{principle.description}</p>
         </div>
       </a>
     ))}

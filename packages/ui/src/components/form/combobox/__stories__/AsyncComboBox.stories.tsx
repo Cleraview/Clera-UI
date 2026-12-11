@@ -534,8 +534,8 @@ const ImageSlider = ({
         </button>
       </div>
       <div className="mt-2 text-center">
-        <p className="text-body-sm font-semibold">{categories[index].title}</p>
-        <p className="text-body-xs text-ds-subtle">
+        <p className="text-body-md font-semibold">{categories[index].title}</p>
+        <p className="text-body-sm text-ds-subtle">
           Shop all {categories[index].title}
         </p>
       </div>
@@ -555,7 +555,7 @@ export const ECommerceSearch: Story = {
           return (
             <div className="flex items-center gap-space-sm p-space-sm">
               <FiShoppingBag className="w-4 h-4 shrink-0" />
-              <span className="text-label-sm font-semibold">
+              <span className="text-label-md font-semibold">
                 {option.label}
               </span>
             </div>
@@ -570,14 +570,14 @@ export const ECommerceSearch: Story = {
                 height={80}
                 className="w-8 h-8 rounded-md object-cover"
               />
-              <span className="text-body-sm font-semibold">{option.label}</span>
+              <span className="text-body-md font-semibold">{option.label}</span>
             </div>
           )
         case 'trend':
           return (
             <div className="flex items-center gap-3 p-space-sm">
               <FiTrendingUp className="w-4 h-4 text-ds-subtle shrink-0" />
-              <span className="text-body-sm font-semibold">{option.label}</span>
+              <span className="text-body-md font-semibold">{option.label}</span>
             </div>
           )
         case 'slider':
@@ -597,14 +597,14 @@ export const ECommerceSearch: Story = {
                 height={80}
               />
               <div className="flex flex-col w-full truncate">
-                <span className="text-body-sm font-semibold truncate">
+                <span className="text-body-md font-semibold truncate">
                   {option.label}
                 </span>
                 <div className="flex justify-between w-full">
-                  <span className="text-body-xs text-ds-subtle">
+                  <span className="text-body-sm text-ds-subtle">
                     {option.category as ReactNode}
                   </span>
-                  <span className="text-body-sm font-bold text-ds-accent-green-intense">
+                  <span className="text-body-md font-bold text-ds-accent-green-intense">
                     ${option.price as ReactNode}
                   </span>
                 </div>
@@ -633,8 +633,8 @@ export const CustomNotFound: Story = {
       <div className="flex items-center gap-3 p-space-sm">
         <FiMapPin className="w-4 h-4 text-ds-subtle shrink-0" />
         <div className="flex flex-col">
-          <span className="text-body-sm font-semibold">{option.label}</span>
-          <span className="text-body-xs text-ds-subtle">
+          <span className="text-body-md font-semibold">{option.label}</span>
+          <span className="text-body-sm text-ds-subtle">
             {option.region as ReactNode}
           </span>
         </div>
@@ -643,8 +643,8 @@ export const CustomNotFound: Story = {
     notFoundContent: (
       <div className="flex flex-col items-center justify-center p-space-lg text-ds-subtle gap-2">
         <FiDatabase className="w-8 h-8" />
-        <span className="text-body-sm font-semibold">No Data</span>
-        <p className="text-body-xs text-center">
+        <span className="text-body-md font-semibold">No Data</span>
+        <p className="text-body-sm text-center">
           We couldn&apos;t find any destinations matching your search.
         </p>
       </div>
@@ -674,8 +674,8 @@ export const CustomLoadingSkeletons: Story = {
           height={80}
         />
         <div className="flex flex-col">
-          <span className="text-body-sm font-semibold">{option.label}</span>
-          <span className="text-body-xs text-ds-subtle">
+          <span className="text-body-md font-semibold">{option.label}</span>
+          <span className="text-body-sm text-ds-subtle">
             {option.airline as ReactNode}
           </span>
         </div>

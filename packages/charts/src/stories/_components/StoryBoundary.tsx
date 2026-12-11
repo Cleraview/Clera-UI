@@ -35,10 +35,10 @@ export class StoryBoundary extends Component<Props, State> {
 
     return (
       <div className="flex h-[220px] flex-col items-center justify-center gap-space-xs p-space-md text-center">
-        <p className="m-0! text-body-sm font-semibold text-ds-destructive">
+        <p className="m-0! text-body-md font-semibold text-ds-destructive">
           This story failed to render
         </p>
-        <p className="m-0! text-body-sm! text-ds-subtle">{error.message}</p>
+        <p className="m-0! text-body-md! text-ds-subtle">{error.message}</p>
       </div>
     )
   }

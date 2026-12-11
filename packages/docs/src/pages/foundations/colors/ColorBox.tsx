@@ -24,7 +24,7 @@ export const ColorBox = ({ color, value, theme = 'light' }: ColorBoxProps) => {
       />
       <p
         className={cn(
-          'm-0! text-body-sm! text-center pointer-events-none font-(--font-code)',
+          'm-0! text-body-md! text-center pointer-events-none font-(--font-code)',
           theme === 'dark' ? 'text-[#ffffff]!' : 'text-[#262626]!'
         )}
       >

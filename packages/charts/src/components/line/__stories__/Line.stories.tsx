@@ -781,12 +781,12 @@ export const Sparkline: Story = {
           key={card.label}
           className="rounded-lg border border-ds-default bg-ds-surface p-4"
         >
-          <div className="text-body-sm text-ds-subtle">{card.label}</div>
+          <div className="text-body-md text-ds-subtle">{card.label}</div>
           <div className="mt-1 flex items-baseline gap-2">
             <span className="text-heading-sm font-semibold text-ds-default">
               {card.value}
             </span>
-            <span className="text-body-sm text-ds-subtle">{card.delta}</span>
+            <span className="text-body-md text-ds-subtle">{card.delta}</span>
           </div>
           <div className="mt-3">
             <Line

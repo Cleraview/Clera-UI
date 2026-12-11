@@ -33,7 +33,7 @@ export const styles = {
   ),
   innerContainer: cva(
     cn(
-      'w-full h-full text-center text-label-xs font-semibold overflow-hidden',
+      'w-full h-full text-center text-label-sm font-semibold overflow-hidden',
       'pointer-events-none select-none',
       'transition-padding-inline-start transition-padding-inline-end duration-200 ease-in-out'
     ),

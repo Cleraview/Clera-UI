@@ -61,7 +61,7 @@ export const ChartCard = ({
               {title}
             </p>
             {description && (
-              <p className="m-0! truncate text-body-sm! text-ds-subtle">
+              <p className="m-0! truncate text-body-md! text-ds-subtle">
                 {description}
               </p>
             )}
@@ -105,7 +105,7 @@ export const ChartCard = ({
             <div className="flex shrink-0 items-center justify-between gap-space-sm border-b border-ds-default p-space-md">
               <div className="flex min-w-0 items-center gap-space-sm">
                 <LuFileCode2 className="shrink-0 text-(--text-color-ds-accent-blue)" />
-                <p className="m-0! truncate font-mono text-body-sm! text-ds-default">
+                <p className="m-0! truncate font-mono text-body-md! text-ds-default">
                   {snakeCase(title)}.tsx
                 </p>
               </div>

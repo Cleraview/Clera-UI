@@ -100,7 +100,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
                     <img src={option.img} className="w-10 h-10 rounded-md" />
                     <div className="flex flex-col">
                       <span>{option.label}</span>
-                      <span className="text-body-xs text-ds-subtle">{option.category}</span>
+                      <span className="text-body-sm text-ds-subtle">{option.category}</span>
                     </div>
                   </div>
                 )
@@ -147,8 +147,8 @@ import { DocsLayout, PropsTable } from "@clera/docs"
           const MyCustomNotFound = () => (
             <div className="flex flex-col items-center justify-center p-space-lg text-ds-subtle gap-2">
               <FiDatabase className="w-8 h-8" />
-              <span className="text-body-sm font-semibold">No Data</span>
-              <p className="text-body-xs text-center">
+              <span className="text-body-md font-semibold">No Data</span>
+              <p className="text-body-sm text-center">
                 We couldn't find any destinations matching your search.
               </p>
             </div>

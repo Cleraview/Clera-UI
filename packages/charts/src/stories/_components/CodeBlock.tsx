@@ -70,7 +70,7 @@ export const CodeBlock = ({ code }: { code: string }) => {
   const lines = code.split('\n')
 
   return (
-    <pre className="m-0! overflow-x-auto bg-transparent p-0! text-body-sm [scrollbar-color:color-mix(in_srgb,var(--text-color-ds-subtle)_50%,transparent)_transparent] [scrollbar-width:thin]">
+    <pre className="m-0! overflow-x-auto bg-transparent p-0! text-body-md [scrollbar-color:color-mix(in_srgb,var(--text-color-ds-subtle)_50%,transparent)_transparent] [scrollbar-width:thin]">
       <code className="grid">
         {lines.map((line, i) => (
           <span key={i} className="grid grid-cols-[2.5rem_1fr] gap-space-sm">

@@ -7,12 +7,12 @@ export const tokenHeadingSizes = {
 }
 
 export const tokenTextSizes = {
-  xl: 'text-label-xl',
-  lg: 'text-label-lg',
-  md: 'text-label-md',
-  sm: 'text-label-sm',
-  xs: 'text-label-xs',
-  xxs: 'text-label-xxs',
+  xl: 'text-label-2xl',
+  lg: 'text-label-xl',
+  md: 'text-label-lg',
+  sm: 'text-label-md',
+  xs: 'text-label-sm',
+  xxs: 'text-label-xs',
 }
 
 export const tokenRadii = {

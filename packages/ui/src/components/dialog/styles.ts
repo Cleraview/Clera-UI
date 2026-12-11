@@ -63,7 +63,7 @@ export const closeButton = (loading?: boolean) =>
 export const closeIcon = 'w-5 h-5 text-(--fill-ds-icon-subtle)'
 
 export const description =
-  'px-space-md py-space-xs text-body-sm text-ds-subtle border-b border-ds-default'
+  'px-space-md py-space-xs text-body-md text-ds-subtle border-b border-ds-default'
 
 export const head = 'border-b p-space-sm text-heading-md font-medium'
 

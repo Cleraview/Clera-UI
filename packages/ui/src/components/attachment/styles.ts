@@ -352,9 +352,9 @@ export const styles = {
   name: cva('truncate font-medium text-ds-default', {
     variants: {
       size: {
-        sm: 'text-label-xs',
-        md: 'text-label-sm',
-        lg: 'text-label-md',
+        sm: 'text-label-sm',
+        md: 'text-label-md',
+        lg: 'text-label-lg',
       },
     },
     defaultVariants: { size: 'md' },
@@ -365,9 +365,9 @@ export const styles = {
     {
       variants: {
         size: {
-          sm: 'text-label-xxs',
-          md: 'text-label-xs',
-          lg: 'text-label-sm',
+          sm: 'text-label-xs',
+          md: 'text-label-sm',
+          lg: 'text-label-md',
         },
       },
       defaultVariants: { size: 'md' },
@@ -379,9 +379,9 @@ export const styles = {
   error: cva('text-ds-destructive', {
     variants: {
       size: {
-        sm: 'text-label-xxs',
-        md: 'text-label-xs',
-        lg: 'text-label-sm',
+        sm: 'text-label-xs',
+        md: 'text-label-sm',
+        lg: 'text-label-md',
       },
     },
     defaultVariants: { size: 'md' },

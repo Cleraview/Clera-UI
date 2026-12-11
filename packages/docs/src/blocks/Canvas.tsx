@@ -90,7 +90,7 @@ export const Canvas = ({ children }: CanvasProps) => {
 
   const themeSelectionItem = (
     <div key="theme-selector" className="min-w-[230px] p-space-sm">
-      <h2 className="text-body-sm text-ds-default font-semibold">
+      <h2 className="text-body-md text-ds-default font-semibold">
         Color Theme
       </h2>
 
@@ -234,14 +234,14 @@ export const Canvas = ({ children }: CanvasProps) => {
           <div className="relative">
             <Button
               className="hover:bg-ds-neutral-hovered/30! border-2 border-transparent focus:border-ds-selected rounded-tl-none rounded-tr-none"
-              innerClassName="py-space-xs [&>*]:text-body-sm!"
+              innerClassName="py-space-xs [&>*]:text-body-md!"
               onClick={() => setIsExpanded(!isExpanded)}
               variant="ghost"
               icon={
                 isExpanded ? (
-                  <RiArrowUpSLine className="text-body-lg" />
+                  <RiArrowUpSLine className="text-body-xl" />
                 ) : (
-                  <RiArrowDownSLine className="text-body-lg" />
+                  <RiArrowDownSLine className="text-body-xl" />
                 )
               }
               iconPosition="right"

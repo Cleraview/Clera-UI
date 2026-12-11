@@ -179,7 +179,7 @@ export const WithFooter: Story = {
 
         <Dialog {...args} open={open} onOpenChange={setOpen} loading={loading}>
           <Dialog.Content>
-            <p className="text-body-md text-ds-default">
+            <p className="text-body-lg text-ds-default">
               This dialog includes a footer with two action buttons.
             </p>
           </Dialog.Content>

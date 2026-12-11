@@ -32,11 +32,11 @@ export const styles = {
     }
   ),
   icon: 'mb-space-xs flex size-10 items-center justify-center rounded-full bg-ds-neutral text-xl text-ds-subtle',
-  title: 'text-label-md font-medium text-ds-default',
-  description: 'text-label-sm text-ds-subtle',
+  title: 'text-label-lg font-medium text-ds-default',
+  description: 'text-label-md text-ds-subtle',
   browse: 'font-medium text-ds-link underline-offset-4 hover:underline',
   input: 'sr-only',
-  errors: 'flex shrink-0 flex-col gap-1 text-label-xs text-ds-destructive',
+  errors: 'flex shrink-0 flex-col gap-1 text-label-sm text-ds-destructive',
 }
 
 export default styles

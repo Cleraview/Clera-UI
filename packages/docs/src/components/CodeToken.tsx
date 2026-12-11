@@ -38,7 +38,7 @@ export const CodeToken = ({ token }: { token: string }) => {
     >
       <code
         onClick={() => handleCopy(token)}
-        className="self-start text-body-xs! text-ds-default font-(family-name:--font-code) bg-ds-neutral hover:bg-ds-neutral-hovered border border-ds-default py-[2px] px-space-sm rounded-md cursor-pointer"
+        className="self-start text-body-sm! text-ds-default font-(family-name:--font-code) bg-ds-neutral hover:bg-ds-neutral-hovered border border-ds-default py-[2px] px-space-sm rounded-md cursor-pointer"
       >
         {token}
       </code>

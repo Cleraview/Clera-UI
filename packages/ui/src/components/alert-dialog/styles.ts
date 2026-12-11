@@ -59,7 +59,7 @@ export const alertDialogStyles = {
     },
   }),
   closeIcon: 'w-5 h-5 text-(--fill-ds-icon-subtlest)',
-  description: 'pt-space-xs text-body-sm text-ds-subtle',
+  description: 'pt-space-xs text-body-md text-ds-subtle',
   contentWrapper: cn('overflow-auto', elementPaddings.sm),
   footer: 'pt-space-sm flex justify-end gap-space-sm',
 }

@@ -389,9 +389,9 @@ describe('components/Attachment rounded', () => {
 
 describe('components/Attachment size', () => {
   it.each([
-    ['sm', 'text-label-xs', 'text-label-xxs'],
-    ['md', 'text-label-sm', 'text-label-xs'],
-    ['lg', 'text-label-md', 'text-label-sm'],
+    ['sm', 'text-label-sm', 'text-label-xs'],
+    ['md', 'text-label-md', 'text-label-sm'],
+    ['lg', 'text-label-lg', 'text-label-md'],
   ] as const)('scales the %s card text', (size, nameText, smallText) => {
     render(
       <Attachment
@@ -427,9 +427,9 @@ describe('components/Attachment size', () => {
   )
 
   it.each([
-    ['sm', 'p-1.5', 'size-8', 'text-label-xs', 'size-4'],
-    ['md', 'p-2', 'size-10', 'text-label-sm', 'size-5'],
-    ['lg', 'p-2.5', 'size-12', 'text-label-md', 'size-6'],
+    ['sm', 'p-1.5', 'size-8', 'text-label-sm', 'size-4'],
+    ['md', 'p-2', 'size-10', 'text-label-md', 'size-5'],
+    ['lg', 'p-2.5', 'size-12', 'text-label-lg', 'size-6'],
   ] as const)(
     'scales the %s row padding, icon area, name and spinner',
     (size, padding, media, text, spinner) => {

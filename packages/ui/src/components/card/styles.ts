@@ -10,9 +10,9 @@ export const textHeadingSizeMap = {
 }
 
 export const textSizeMap = {
-  sm: 'text-body-sm',
-  md: 'text-body-md',
-  lg: 'text-body-lg',
+  sm: 'text-body-md',
+  md: 'text-body-lg',
+  lg: 'text-body-xl',
 }
 
 export const styles = {

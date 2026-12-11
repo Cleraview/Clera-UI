@@ -57,7 +57,7 @@ export const CodeTabs = ({ data, className = '' }: CodeTabsProps) => {
                   aria-selected={isActive}
                   className={cn(
                     'px-space-sm py-space-xs',
-                    'text-body-sm font-(font-family:--font-code) text-ds-default transition-colors focus:outline-none rounded-md',
+                    'text-body-md font-(font-family:--font-code) text-ds-default transition-colors focus:outline-none rounded-md',
                     'border border-transparent cursor-pointer',
                     isActive
                       ? 'border-ds-accent-gray/10! dark:border-ds-accent-gray!'
@@ -94,7 +94,7 @@ export const CodeTabs = ({ data, className = '' }: CodeTabsProps) => {
 
       <div className="relative">
         <div className="p-space-sm overflow-x-auto">
-          <pre className="text-body-sm! leading-relaxed">
+          <pre className="text-body-md! leading-relaxed">
             <code className="border-0! bg-transparent!">
               {activeItem?.content}
             </code>

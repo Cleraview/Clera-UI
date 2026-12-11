@@ -13,15 +13,15 @@ export const labelFocusedPositions: Record<InputSize, string> = {
 }
 
 export const labelSizes: Record<InputSize, string> = {
-  sm: 'text-body-sm leading-4',
-  md: 'text-body-md leading-5',
-  lg: 'text-body-lg leading-6',
+  sm: 'text-body-md leading-4',
+  md: 'text-body-lg leading-5',
+  lg: 'text-body-xl leading-6',
 }
 
 export const labelFocusedSizes: Record<InputSize, string> = {
-  sm: 'text-body-xs',
-  md: 'text-body-sm',
-  lg: 'text-body-md',
+  sm: 'text-body-sm',
+  md: 'text-body-md',
+  lg: 'text-body-lg',
 }
 
 export const inputSizes: Record<InputSize, string> = {

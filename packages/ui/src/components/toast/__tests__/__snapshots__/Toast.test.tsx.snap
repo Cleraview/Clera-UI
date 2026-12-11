@@ -13,12 +13,12 @@ exports[`components/Toast renders title and description correctly 1`] = `
           class="flex-1 flex flex-col"
         >
           <div
-            class="text-body-sm font-semibold"
+            class="text-body-md font-semibold"
           >
             Heads up
           </div>
           <div
-            class="text-body-sm mt-space font-light"
+            class="text-body-md mt-space font-light"
           >
             Something happened.
           </div>
@@ -35,12 +35,12 @@ exports[`components/Toast renders title and description correctly 1`] = `
         class="flex-1 flex flex-col"
       >
         <div
-          class="text-body-sm font-semibold"
+          class="text-body-md font-semibold"
         >
           Heads up
         </div>
         <div
-          class="text-body-sm mt-space font-light"
+          class="text-body-md mt-space font-light"
         >
           Something happened.
         </div>

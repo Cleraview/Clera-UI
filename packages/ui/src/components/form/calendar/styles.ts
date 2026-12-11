@@ -20,7 +20,7 @@ export const dropdownSelect =
 
 export const weekday = (isSun?: boolean) =>
   cn(
-    'text-center font-medium text-body-sm',
+    'text-center font-medium text-body-md',
     isSun ? 'text-ds-destructive' : 'text-ds-subtle'
   )
 
@@ -37,7 +37,7 @@ export const chevronIcon = 'h-6 w-6 text-(--fill-ds-icon-subtle)'
 
 export const selectBase = (className?: string) =>
   cn(
-    'bg-transparent text-label-sm text-ds-default hover:bg-ds-input-hovered focus:outline-none cursor-pointer',
+    'bg-transparent text-label-md text-ds-default hover:bg-ds-input-hovered focus:outline-none cursor-pointer',
     className
   )
 
@@ -54,7 +54,7 @@ export const getClassNamesCommon = (
   disabled:
     'hover:bg-transparent text-ds-subtle/30! [&>button]:cursor-not-allowed!',
   day: cn(
-    'h-9 w-9 text-label-sm text-ds-default transition font-semibold',
+    'h-9 w-9 text-label-md text-ds-default transition font-semibold',
     'hover:bg-ds-neutral-subtle-hovered',
     isSameDayInRange ? 'rounded-md!' : 'rounded-md'
   ),
