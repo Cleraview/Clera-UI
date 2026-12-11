@@ -23,7 +23,7 @@ export type {
 } from './combobox'
 
 export { Switch } from './switch'
-export type { SwitchProps } from './switch'
+export type { SwitchProps, SwitchSize, SwitchVariant } from './switch'
 
 export { default as Calendar } from './calendar'
 export type { CalendarProps } from './calendar'

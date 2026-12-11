@@ -3,16 +3,30 @@ import * as SwitchPrimitives from '@radix-ui/react-switch'
 import { cn } from '@/utils/tailwind'
 import { styles } from './styles'
 
-export type SwitchProps = {
-  checked?: boolean
-  defaultChecked?: boolean
-  disabled?: boolean
+export type SwitchSize = 'sm' | 'md' | 'lg'
+
+export type SwitchVariant =
+  | 'primary'
+  | 'secondary'
+  | 'success'
+  | 'info'
+  | 'warning'
+  | 'destructive'
+  | 'light'
+
+export type SwitchProps = Omit<
+  React.ComponentPropsWithoutRef<typeof SwitchPrimitives.Root>,
+  'onChange' | 'onCheckedChange' | 'children'
+> & {
+  size?: SwitchSize
+  variant?: SwitchVariant
   checkedChildren?: React.ReactNode
   unCheckedChildren?: React.ReactNode
-  className?: string
-  autoFocus?: boolean
   onChange?: (checked: boolean) => void
 }
+
+const hasContent = (node: React.ReactNode) =>
+  node !== undefined && node !== null && node !== false
 
 export const Switch = forwardRef<
   React.ElementRef<typeof SwitchPrimitives.Root>,
@@ -21,64 +35,32 @@ export const Switch = forwardRef<
   (
     {
       className,
-      checked,
-      defaultChecked,
-      disabled,
+      size = 'md',
+      variant = 'primary',
       checkedChildren,
       unCheckedChildren,
-      autoFocus,
       onChange,
       ...props
     },
     ref
   ) => {
-    const hasCheckedChild =
-      checkedChildren !== undefined && checkedChildren !== null
-    const hasUncheckedChild =
-      unCheckedChildren !== undefined && unCheckedChildren !== null
-    const fixedWidth = !hasCheckedChild || !hasUncheckedChild
-    const hasBothChildren = hasCheckedChild && hasUncheckedChild
+    const showLabels =
+      hasContent(checkedChildren) || hasContent(unCheckedChildren)
 
     return (
       <SwitchPrimitives.Root
         ref={ref}
-        className={cn(
-          styles.root({
-            checked: checked ?? false,
-            disabled: disabled ?? false,
-            fixedWidth,
-            hasBothChildren,
-          }),
-          className
-        )}
-        checked={checked}
-        defaultChecked={defaultChecked}
-        disabled={disabled}
-        autoFocus={autoFocus}
+        className={cn(styles.root({ size, variant }), className)}
         onCheckedChange={state => onChange?.(state)}
         {...props}
       >
-        <div
-          className={styles.innerContainer({
-            checked: checked ?? false,
-            hasBothChildren,
-          })}
-        >
-          <span
-            className={styles.checkedChildren({ checked: checked ?? false })}
-          >
-            {checkedChildren}
+        {showLabels && (
+          <span className={styles.labels}>
+            <span className={styles.checkedLabel}>{checkedChildren}</span>
+            <span className={styles.uncheckedLabel}>{unCheckedChildren}</span>
           </span>
-          <span
-            className={styles.unCheckedChildren({ checked: checked ?? false })}
-          >
-            {unCheckedChildren}
-          </span>
-        </div>
-
-        <SwitchPrimitives.Thumb
-          className={styles.thumb({ checked: checked ?? false })}
-        />
+        )}
+        <SwitchPrimitives.Thumb className={styles.thumb({ variant })} />
       </SwitchPrimitives.Root>
     )
   }

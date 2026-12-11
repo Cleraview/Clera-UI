@@ -40,7 +40,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     ### **Basic Switch**
 
-    A simple switch with a label.
+    A controlled switch. Pass `checked` and `onChange`, or use `defaultChecked` to let it manage its own state.
 
     <Canvas>
       <Canvas.Story>
@@ -49,17 +49,78 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import { useState } from 'react'
           import { Switch } from '@clera-ui/form'
 
           const SwitchExample = () => {
-            return <Switch 
-              label="Enable feature"
-              name="featureToggle"
-              value="enabled"
-            />
+            const [checked, setChecked] = useState(false)
+            return <Switch checked={checked} onChange={setChecked} />
           }
 
           export default SwitchExample
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Sizes**
+
+    `size` sets the track and thumb. `sm` is 16px tall, `md` is 20px and the default, and `lg` is 24px.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={Switch.Sizes} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Switch size="sm" />
+          <Switch size="md" />
+          <Switch size="lg" />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Variants**
+
+    `variant` sets the track color when the switch is on. The off state stays neutral.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={Switch.Variants} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Switch variant="primary" defaultChecked />
+          <Switch variant="secondary" defaultChecked />
+          <Switch variant="success" defaultChecked />
+          <Switch variant="info" defaultChecked />
+          <Switch variant="warning" defaultChecked />
+          <Switch variant="destructive" defaultChecked />
+          <Switch variant="light" defaultChecked />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **With Labels**
+
+    `checkedChildren` and `unCheckedChildren` put text or icons inside the track. Both share one space, so the switch keeps its width when it toggles.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={Switch.WithLabels} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Switch checkedChildren="On" unCheckedChildren="Off" />
+          <Switch checkedChildren={<FaCheck />} unCheckedChildren={<HiXMark />} />
         `} />
       </Canvas.Source>
     </Canvas>
@@ -136,7 +197,13 @@ import { DocsLayout, PropsTable } from "@clera/docs"
             },
             {
               id: "examples",
-              label: "Examples"
+              label: "Examples",
+              children: [
+                { id: "basic-switch", label: "Basic Switch" },
+                { id: "sizes", label: "Sizes" },
+                { id: "variants", label: "Variants" },
+                { id: "with-labels", label: "With Labels" }
+              ]
             },
           ]
         },

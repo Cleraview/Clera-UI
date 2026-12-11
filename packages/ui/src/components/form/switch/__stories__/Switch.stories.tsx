@@ -32,6 +32,36 @@ const meta: Meta<typeof Switch> = {
       description: 'Disable switch',
       table: { defaultValue: { summary: 'false' } },
     },
+    size: {
+      control: { type: 'inline-radio' },
+      options: ['sm', 'md', 'lg'],
+      description:
+        'Size of the track and thumb. `sm` is 16px tall, `md` 20px and `lg` 24px.',
+      table: {
+        type: { summary: "'sm' | 'md' | 'lg'" },
+        defaultValue: { summary: 'md' },
+      },
+    },
+    variant: {
+      control: { type: 'select' },
+      options: [
+        'primary',
+        'secondary',
+        'success',
+        'info',
+        'warning',
+        'destructive',
+        'light',
+      ],
+      description: 'Color of the track when the switch is on.',
+      table: {
+        type: {
+          summary:
+            "'primary' | 'secondary' | 'success' | 'info' | 'warning' | 'destructive' | 'light'",
+        },
+        defaultValue: { summary: 'primary' },
+      },
+    },
     checkedChildren: {
       control: 'text',
       description: 'The content to be shown when the state is checked',
@@ -54,7 +84,8 @@ const meta: Meta<typeof Switch> = {
     },
   },
   args: {
-    checked: false,
+    size: 'md',
+    variant: 'primary',
     disabled: false,
     checkedChildren: <FaCheck />,
     unCheckedChildren: <HiXMark />,
@@ -76,4 +107,79 @@ export const Default: Story = {
 
 export const Playground: Story = {
   render: args => <Switch {...args} />,
+}
+
+export const Sizes: Story = {
+  render: args => (
+    <div className="flex items-center gap-space-md">
+      <Switch {...args} size="sm" defaultChecked />
+      <Switch {...args} size="md" defaultChecked />
+      <Switch {...args} size="lg" defaultChecked />
+    </div>
+  ),
+  args: {
+    checkedChildren: undefined,
+    unCheckedChildren: undefined,
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'The three sizes. `md` is the default and fits next to body text.',
+      },
+    },
+  },
+}
+
+export const Variants: Story = {
+  render: args => (
+    <div className="flex items-center gap-space-md">
+      {(
+        [
+          'primary',
+          'secondary',
+          'success',
+          'info',
+          'warning',
+          'destructive',
+          'light',
+        ] as const
+      ).map(variant => (
+        <Switch key={variant} {...args} variant={variant} defaultChecked />
+      ))}
+    </div>
+  ),
+  args: {
+    checkedChildren: undefined,
+    unCheckedChildren: undefined,
+  },
+  parameters: {
+    docs: {
+      description: {
+        story: 'The track color when the switch is on.',
+      },
+    },
+  },
+}
+
+export const WithLabels: Story = {
+  render: args => (
+    <div className="flex items-center gap-space-md">
+      <Switch {...args} size="sm" defaultChecked />
+      <Switch {...args} size="md" defaultChecked />
+      <Switch {...args} size="lg" defaultChecked />
+    </div>
+  ),
+  args: {
+    checkedChildren: 'On',
+    unCheckedChildren: 'Off',
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Text or icons inside the track. Both labels share one space, so the width stays the same when it toggles.',
+      },
+    },
+  },
 }

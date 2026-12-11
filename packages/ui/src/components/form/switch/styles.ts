@@ -1,105 +1,71 @@
 import { cva } from 'class-variance-authority'
-import { cn } from '@/utils/tailwind/tailwind'
 
 export const styles = {
   root: cva(
-    'h-7 relative inline-flex cursor-pointer items-center rounded-full transition-colors',
+    [
+      'group relative inline-flex shrink-0 cursor-pointer items-center rounded-full bg-ds-control text-ds-default transition-colors duration-200',
+      'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--border-color-ds-focused)',
+      'disabled:cursor-not-allowed disabled:opacity-50',
+    ],
     {
       variants: {
-        checked: {
-          true: 'bg-ds-selected-bold',
-          false: 'bg-ds-neutral-bold',
+        size: {
+          sm: 'h-4 min-w-7 text-label-xs [--switch-edge:4px] [--switch-thumb:12px]',
+          md: 'h-5 min-w-9 text-label-xs [--switch-edge:6px] [--switch-thumb:16px]',
+          lg: 'h-6 min-w-11 text-label-sm [--switch-edge:8px] [--switch-thumb:20px]',
         },
-        disabled: {
-          true: 'opacity-50 cursor-not-allowed',
-          false: '',
-        },
-        fixedWidth: {
-          true: 'min-w-[50px]',
-          false: '',
-        },
-        hasBothChildren: {
-          true: 'min-w-[calc(9px+21px+20px)]',
-          false: '',
+        variant: {
+          primary:
+            'data-[state=checked]:bg-ds-primary-bold data-[state=checked]:text-ds-inverse dark:data-[state=checked]:text-ds-default',
+          secondary:
+            'data-[state=checked]:bg-ds-neutral-bold data-[state=checked]:text-ds-inverse',
+          success:
+            'data-[state=checked]:bg-ds-success-bold data-[state=checked]:text-ds-inverse dark:data-[state=checked]:text-ds-default',
+          info: 'data-[state=checked]:bg-ds-info-bold data-[state=checked]:text-ds-inverse dark:data-[state=checked]:text-ds-default',
+          warning:
+            'data-[state=checked]:bg-ds-warning-bold data-[state=checked]:text-ds-warning-inverse',
+          destructive:
+            'data-[state=checked]:bg-ds-destructive-bold data-[state=checked]:text-ds-inverse dark:data-[state=checked]:text-ds-default',
+          light:
+            'data-[state=checked]:bg-ds-neutral data-[state=checked]:text-ds-default data-[state=checked]:shadow-[inset_0_0_0_1px_var(--border-color-ds-input)]',
         },
       },
       defaultVariants: {
-        checked: false,
-        disabled: false,
-        fixedWidth: false,
-        hasBothChildren: false,
+        size: 'md',
+        variant: 'primary',
       },
     }
   ),
-  innerContainer: cva(
-    cn(
-      'w-full h-full text-center text-label-sm font-semibold overflow-hidden',
-      'pointer-events-none select-none',
-      'transition-padding-inline-start transition-padding-inline-end duration-200 ease-in-out'
-    ),
-    {
-      variants: {
-        checked: {
-          true: 'ps-[9px] pe-[28px]',
-          false: 'ps-[28px] pe-[9px]',
-        },
-        hasBothChildren: {
-          true: '',
-          false: '',
-        },
-      },
-      defaultVariants: {
-        checked: false,
-        hasBothChildren: false,
-      },
-    }
-  ),
-  checkedChildren: cva(
-    cn(
-      'w-full h-full block leading-[28px] text-ds-inverse dark:text-ds-default! [&>*]:inline-flex [&>*]:self-center',
-      'transition-margin-inline-start transition-margin-inline-end duration-200 ease-in-out'
-    ),
-    {
-      variants: {
-        checked: {
-          true: '',
-          false:
-            'ms-[calc(-100%+calc(10px*2)-calc(24px*2))] me-[calc(100%-calc(10px*2)+calc(24px*2))]',
-        },
-      },
-      defaultVariants: {
-        checked: false,
-      },
-    }
-  ),
-  unCheckedChildren: cva(
-    cn(
-      'w-full h-full block mt-[-28px] leading-[28px] text-ds-inverse [&>*]:inline-flex [&>*]:self-center',
-      'transition-margin-inline-start transition-margin-inline-end duration-200 ease-in-out'
-    ),
-    {
-      variants: {
-        checked: {
-          true: 'ms-[calc(100%-calc(4px+2px*2)+calc(24px*2))] me-[calc(-100%+calc(4px+2px*2)-calc(24px*2))]',
-          false: 'ms-[0px] me-[0px]',
-        },
-      },
-      defaultVariants: {
-        checked: false,
-      },
-    }
-  ),
+  labels: [
+    'pointer-events-none grid select-none font-semibold leading-none',
+    'ps-[calc(var(--switch-thumb)+6px)] pe-(--switch-edge)',
+    'group-data-[state=checked]:ps-(--switch-edge) group-data-[state=checked]:pe-[calc(var(--switch-thumb)+6px)]',
+    'transition-[padding] duration-200',
+  ].join(' '),
+  checkedLabel:
+    'col-start-1 row-start-1 inline-flex items-center justify-center group-data-[state=unchecked]:invisible',
+  uncheckedLabel:
+    'col-start-1 row-start-1 inline-flex items-center justify-center group-data-[state=checked]:invisible',
   thumb: cva(
-    'w-5 h-5 absolute bg-ds-input rounded-full shadow transition-all duration-200 ease-in-out',
+    [
+      'pointer-events-none absolute start-0.5 size-(--switch-thumb) rounded-full bg-ds-input shadow dark:bg-ds-neutral-bold',
+      'transition-[inset-inline-start,background-color] duration-200 ease-in-out',
+      'data-[state=checked]:start-[calc(100%-var(--switch-thumb)-2px)]',
+    ],
     {
       variants: {
-        checked: {
-          true: 'start-[calc(100%-calc(23px))] dark:bg-ds-neutral-bold',
-          false: 'start-[3px]',
+        variant: {
+          primary: '',
+          secondary: 'dark:data-[state=checked]:bg-ds-input',
+          success: '',
+          info: '',
+          warning: '',
+          destructive: '',
+          light: 'data-[state=checked]:bg-ds-neutral-bold',
         },
       },
       defaultVariants: {
-        checked: false,
+        variant: 'primary',
       },
     }
   ),
