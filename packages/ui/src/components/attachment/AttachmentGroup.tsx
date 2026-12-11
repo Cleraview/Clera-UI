@@ -2,6 +2,7 @@
 
 import {
   Children,
+  Fragment,
   forwardRef,
   isValidElement,
   useCallback,
@@ -21,18 +22,57 @@ import {
 import { cn } from '@/utils/tailwind/tailwind'
 import { styles } from './styles'
 import { AttachmentGroupContext } from './groupContext'
+import { Attachment, type AttachmentProps } from './Attachment'
 
 export type AttachmentGroupOrientation = 'horizontal' | 'vertical'
 export type AttachmentGroupNavigation = 'scroll' | 'buttons'
 
-export interface AttachmentGroupProps extends React.HTMLAttributes<HTMLDivElement> {
+export type AttachmentGroupItem = AttachmentProps & { id: string }
+
+export type AttachmentItemSettings = Pick<
+  AttachmentProps,
+  | 'layout'
+  | 'shape'
+  | 'rounded'
+  | 'size'
+  | 'cardOrientation'
+  | 'progressDisplay'
+  | 'confirmRemove'
+  | 'confirmRetry'
+  | 'disabled'
+  | 'removeLabel'
+  | 'cancelLabel'
+  | 'retryLabel'
+>
+
+export interface AttachmentGroupProps
+  extends React.HTMLAttributes<HTMLDivElement>, AttachmentItemSettings {
   orientation?: AttachmentGroupOrientation
   navigation?: AttachmentGroupNavigation
   maxHeight?: number | string
   itemsPerView?: number
   scrollPrevLabel?: string
   scrollNextLabel?: string
-  children: React.ReactNode
+  items?: AttachmentGroupItem[]
+  renderItem?: (
+    item: AttachmentGroupItem,
+    props: AttachmentProps
+  ) => React.ReactNode
+  children?: React.ReactNode
+}
+
+const withSettings = (
+  settings: AttachmentItemSettings,
+  item: AttachmentGroupItem
+): AttachmentProps => {
+  const props: Record<string, unknown> = {}
+  Object.entries(settings).forEach(([key, value]) => {
+    if (value !== undefined) props[key] = value
+  })
+  Object.entries(item).forEach(([key, value]) => {
+    if (key !== 'id' && value !== undefined) props[key] = value
+  })
+  return props as unknown as AttachmentProps
 }
 
 const AXIS = {
@@ -92,6 +132,20 @@ export const AttachmentGroup = forwardRef<HTMLDivElement, AttachmentGroupProps>(
       itemsPerView,
       scrollPrevLabel = 'Scroll to previous files',
       scrollNextLabel = 'Scroll to next files',
+      items,
+      renderItem,
+      layout,
+      shape,
+      rounded,
+      size,
+      cardOrientation,
+      progressDisplay,
+      confirmRemove,
+      confirmRetry,
+      disabled,
+      removeLabel,
+      cancelLabel,
+      retryLabel,
       className,
       children,
       'aria-label': ariaLabel = 'Attachments',
@@ -113,6 +167,30 @@ export const AttachmentGroup = forwardRef<HTMLDivElement, AttachmentGroupProps>(
         ? itemsPerView
         : undefined
     const context = useMemo(() => ({ fluid: Boolean(perView) }), [perView])
+    const settings: AttachmentItemSettings = {
+      layout,
+      shape,
+      rounded,
+      size,
+      cardOrientation,
+      progressDisplay,
+      confirmRemove,
+      confirmRetry,
+      disabled,
+      removeLabel,
+      cancelLabel,
+      retryLabel,
+    }
+    const content = items
+      ? items.map(item => {
+          const itemProps = withSettings(settings, item)
+          return renderItem ? (
+            <Fragment key={item.id}>{renderItem(item, itemProps)}</Fragment>
+          ) : (
+            <Attachment key={item.id} {...itemProps} />
+          )
+        })
+      : children
 
     const measure = useCallback(() => {
       frame.current = null
@@ -168,7 +246,7 @@ export const AttachmentGroup = forwardRef<HTMLDivElement, AttachmentGroupProps>(
         if (frame.current !== null) cancelAnimationFrame(frame.current)
         frame.current = null
       }
-    }, [measure, scheduleMeasure, children])
+    }, [measure, scheduleMeasure, children, items])
 
     const scrollToNeighbor = (direction: 1 | -1) => {
       const el = scrollerRef.current
@@ -220,7 +298,7 @@ export const AttachmentGroup = forwardRef<HTMLDivElement, AttachmentGroupProps>(
             tabIndex={buttons ? undefined : 0}
           >
             <AttachmentGroupContext.Provider value={context}>
-              {Children.toArray(children)
+              {Children.toArray(content)
                 .filter(isValidElement)
                 .map((child, i) => (
                   <li

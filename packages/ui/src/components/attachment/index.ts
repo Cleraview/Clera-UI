@@ -16,6 +16,8 @@ export type {
   AttachmentGroupProps,
   AttachmentGroupOrientation,
   AttachmentGroupNavigation,
+  AttachmentGroupItem,
+  AttachmentItemSettings,
 } from './AttachmentGroup'
 export { formatFileSize, fileKind } from './utils'
 export type { FileKind } from './utils'

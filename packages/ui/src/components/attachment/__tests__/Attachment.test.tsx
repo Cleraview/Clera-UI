@@ -888,3 +888,55 @@ describe('attachment utils', () => {
     expect(fileKind('README')).toBe('file')
   })
 })
+
+describe('components/AttachmentGroup items', () => {
+  const items = [
+    { id: 'a', name: 'a.png', status: 'success' as const },
+    {
+      id: 'b',
+      name: 'b.pdf',
+      layout: 'row' as const,
+      status: 'error' as const,
+    },
+  ]
+
+  it('renders attachments from items with shared settings', () => {
+    const onRemove = jest.fn()
+    render(
+      <AttachmentGroup
+        items={[...items, { id: 'c', name: 'c.txt', onRemove }]}
+        layout="card"
+        removeLabel="Delete"
+      />
+    )
+    const rendered = screen.getAllByTestId('attachment')
+    expect(rendered).toHaveLength(3)
+    expect(screen.getAllByRole('listitem')).toHaveLength(3)
+    expect(rendered[0]).toHaveAttribute('data-layout', 'card')
+    expect(rendered[1]).toHaveAttribute('data-layout', 'row')
+    expect(rendered[2]).toHaveAttribute('data-layout', 'card')
+    fireEvent.click(screen.getByRole('button', { name: 'Delete c.txt' }))
+    expect(onRemove).toHaveBeenCalledTimes(1)
+  })
+
+  it('lets renderItem change the markup of each item', () => {
+    render(
+      <AttachmentGroup
+        items={items}
+        layout="card"
+        renderItem={(item, props) =>
+          item.id === 'a' ? (
+            <span data-testid="custom">{props.name}</span>
+          ) : (
+            <Attachment {...props} />
+          )
+        }
+      />
+    )
+    expect(screen.getByTestId('custom')).toHaveTextContent('a.png')
+    expect(screen.getByTestId('attachment')).toHaveAttribute(
+      'data-layout',
+      'row'
+    )
+  })
+})
