@@ -16,6 +16,7 @@ export type DialogProps = {
   position?: 'center' | 'top' | 'bottom'
   showCloseButton?: boolean
   loading?: boolean
+  blur?: boolean
   onOpenAutoFocus?: (event: Event) => void
   headerClassName?: string
   headerStyle?: React.CSSProperties
@@ -37,6 +38,7 @@ const Dialog: React.FC<DialogProps> & DialogSubcomponents = ({
   position = 'center',
   showCloseButton = true,
   loading = false,
+  blur = true,
   onOpenAutoFocus,
   headerClassName,
   headerStyle,
@@ -50,10 +52,13 @@ const Dialog: React.FC<DialogProps> & DialogSubcomponents = ({
     <DialogPrimitive.Root open={open} onOpenChange={handleOpenChange}>
       <DialogPrimitive.Portal>
         <DialogPrimitive.Overlay
+          data-testid="dialog-overlay"
           onPointerDown={e => {
             if (loading) e.preventDefault()
           }}
-          className={cn(styles.overlay({ state: open ? 'open' : 'closed' }))}
+          className={cn(
+            styles.overlay({ state: open ? 'open' : 'closed', blur })
+          )}
         />
 
         <DialogPrimitive.Content

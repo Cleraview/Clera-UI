@@ -45,6 +45,23 @@ const meta: Meta<typeof Drawer> = {
         defaultValue: { summary: '600' },
       },
     },
+    overlayOpacity: {
+      control: { type: 'range', min: 0, max: 1, step: 0.1 },
+      description: 'Strength of the tint over the page, from 0 to 1.',
+      table: {
+        type: { summary: 'number' },
+        defaultValue: { summary: '0.5' },
+      },
+    },
+    blur: {
+      control: 'boolean',
+      description:
+        'Blurs the page behind the drawer overlay. Turn it off for a plain tinted overlay.',
+      table: {
+        type: { summary: 'boolean' },
+        defaultValue: { summary: 'true' },
+      },
+    },
     title: {
       control: 'text',
       description: 'The title of the drawer',
@@ -67,6 +84,8 @@ const meta: Meta<typeof Drawer> = {
     position: 'bottom',
     fullScreen: false,
     duration: 600,
+    overlayOpacity: 0.5,
+    blur: true,
     title: 'Menu',
     children: '<h1>Drawer Content</h1>',
   },

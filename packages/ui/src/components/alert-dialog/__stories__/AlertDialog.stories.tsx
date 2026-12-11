@@ -63,6 +63,15 @@ const meta: Meta<typeof AlertDialog> = {
         defaultValue: { summary: 'Cancel' },
       },
     },
+    blur: {
+      control: 'boolean',
+      description:
+        'Blurs the page behind the alert dialog overlay. Turn it off for a plain tinted overlay.',
+      table: {
+        type: { summary: 'boolean' },
+        defaultValue: { summary: 'true' },
+      },
+    },
   },
   args: {
     title: 'Delete Project',
@@ -70,6 +79,7 @@ const meta: Meta<typeof AlertDialog> = {
       'Are you sure you want to delete this project? This action cannot be undone.',
     okText: 'Delete',
     cancelText: 'Cancel',
+    blur: true,
   },
 }
 

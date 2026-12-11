@@ -17,6 +17,7 @@ export type AlertDialogProps = {
   position?: 'center' | 'top'
   showCloseButton?: boolean
   loading?: boolean
+  blur?: boolean
 }
 
 type AlertDialogSubcomponents = {
@@ -35,6 +36,7 @@ const BaseAlertDialog: React.FC<AlertDialogProps> &
   position = 'center',
   showCloseButton = false,
   loading = false,
+  blur = true,
 }) => {
   const handleOpenChange = (nextOpen: boolean) => {
     if (loading && !nextOpen) return
@@ -45,8 +47,10 @@ const BaseAlertDialog: React.FC<AlertDialogProps> &
     <AlertDialogPrimitive.Root open={open} onOpenChange={handleOpenChange}>
       <AlertDialogPrimitive.Portal>
         <AlertDialogPrimitive.Overlay
+          data-testid="alert-dialog-overlay"
           className={alertDialogStyles.overlay({
             state: open ? 'open' : 'closed',
+            blur,
           })}
         />
         <AlertDialogPrimitive.Content
@@ -119,6 +123,7 @@ type AlertDialogWrapperProps = {
   cancelText?: string
   trigger?: React.ReactNode
   loading?: boolean
+  blur?: boolean
 }
 
 const AlertDialog: React.FC<AlertDialogWrapperProps> = ({
@@ -131,6 +136,7 @@ const AlertDialog: React.FC<AlertDialogWrapperProps> = ({
   cancelText = 'Cancel',
   trigger,
   loading: externalLoading,
+  blur = true,
 }) => {
   const [open, setOpen] = useState(false)
   const [loading, setLoading] = useState(false)
@@ -159,6 +165,7 @@ const AlertDialog: React.FC<AlertDialogWrapperProps> = ({
         title={title}
         description={message}
         loading={loading || externalLoading}
+        blur={blur}
       >
         <BaseAlertDialog.Footer>
           <Button

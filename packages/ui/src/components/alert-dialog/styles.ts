@@ -11,9 +11,14 @@ export const alertDialogStyles = {
           open: 'opacity-100',
           closed: 'opacity-0 pointer-events-none',
         },
+        blur: {
+          true: 'backdrop-blur-ds-overlay',
+          false: '',
+        },
       },
       defaultVariants: {
         state: 'closed',
+        blur: true,
       },
     }
   ),

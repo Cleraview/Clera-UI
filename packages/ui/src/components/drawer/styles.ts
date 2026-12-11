@@ -1,6 +1,8 @@
 export const styles = {
   portal: 'fixed inset-0 z-[9999]',
-  overlay: 'absolute inset-0 bg-ds-elevation-surface-overlay',
+  overlay: 'absolute inset-0',
+  overlayBlur: 'backdrop-blur-ds-overlay',
+  overlayTint: 'absolute inset-0 bg-ds-elevation-surface-overlay',
   drawer: 'absolute bg-ds-elevation-surface shadow-2xl flex flex-col',
   header: 'flex items-center gap-2 p-space-md border-b border-ds-default',
   closeButton:

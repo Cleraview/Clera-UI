@@ -62,6 +62,15 @@ const meta: Meta<typeof Dialog> = {
         defaultValue: { summary: 'true' },
       },
     },
+    blur: {
+      control: 'boolean',
+      description:
+        'Blurs the page behind the dialog overlay. Turn it off for a plain tinted overlay.',
+      table: {
+        type: { summary: 'boolean' },
+        defaultValue: { summary: 'true' },
+      },
+    },
     children: {
       control: 'text',
       description: 'Content rendered inside the dialog',
@@ -78,6 +87,7 @@ const meta: Meta<typeof Dialog> = {
     size: 'lg',
     position: 'center',
     showCloseButton: true,
+    blur: true,
     children: '<p>This is a sample dialog content body.</p>',
   },
 }

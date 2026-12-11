@@ -15,6 +15,7 @@ export type DrawerProps = {
   size?: string | number
   duration?: number
   overlayOpacity?: number
+  blur?: boolean
   title?: string
   showCloseButton?: boolean
   closeIcon?: ReactNode
@@ -38,6 +39,7 @@ const Drawer: React.FC<DrawerProps> & DrawerSubcomponents = ({
   size,
   duration = 300,
   overlayOpacity = 0.5,
+  blur = true,
   title,
   showCloseButton = true,
   closeIcon,
@@ -101,14 +103,20 @@ const Drawer: React.FC<DrawerProps> & DrawerSubcomponents = ({
   return (
     <Portal.Root className={styles.portal}>
       <div
-        className={styles.overlay}
+        data-testid="drawer-overlay"
+        className={cn(styles.overlay, blur && styles.overlayBlur)}
         style={{
-          opacity: isVisible ? overlayOpacity : 0,
+          opacity: isVisible ? 1 : 0,
           transition: `opacity ${duration}ms ease-out`,
           pointerEvents: isVisible ? 'auto' : 'none',
         }}
         onClick={onClose}
-      />
+      >
+        <div
+          className={styles.overlayTint}
+          style={{ opacity: overlayOpacity }}
+        />
+      </div>
 
       <div
         ref={drawerRef}
