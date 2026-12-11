@@ -7,10 +7,14 @@ export type {
   UploadSlot,
   UploadClassNames,
   UploadTitleContext,
-} from './Upload'
-export { validateFiles, matchesAccept } from './validate'
-export type {
+  UploadItemsPlacement,
+  UploadSource,
+  UploadSourceContext,
   UploadRejection,
-  UploadRejectionReason,
-  UploadRules,
-} from './validate'
+} from './Upload'
+export {
+  validateFiles,
+  matchesAccept,
+  type FileRejectionReason as UploadRejectionReason,
+  type FileRules as UploadRules,
+} from '@/hooks/use-file-picker'

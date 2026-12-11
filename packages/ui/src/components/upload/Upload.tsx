@@ -16,8 +16,11 @@ import {
   type AttachmentCardOrientation,
   type AttachmentGroupOrientation,
 } from '@/components/attachment'
-import { validateFiles, type UploadRejection } from './validate'
+import { Button } from '@/components/button'
+import { useFilePicker, type FileRejection } from '@/hooks/use-file-picker'
 import { styles } from './styles'
+
+export type UploadRejection = FileRejection
 
 export interface UploadItem {
   id: string
@@ -44,8 +47,23 @@ export type UploadSlot =
   | 'description'
   | 'browse'
   | 'errors'
+  | 'sources'
 
 export type UploadClassNames = Partial<Record<UploadSlot, string>>
+
+export type UploadItemsPlacement = 'top' | 'bottom' | 'start' | 'end'
+
+export interface UploadSourceContext {
+  addFiles: (files: FileList | File[]) => void
+}
+
+export interface UploadSource {
+  id: string
+  label: string
+  icon?: React.ReactNode
+  disabled?: boolean
+  onSelect: (context: UploadSourceContext) => void
+}
 
 export interface UploadTitleContext {
   browse: React.ReactNode
@@ -66,6 +84,9 @@ export interface UploadProps extends Omit<
   variant?: UploadVariant
   classNames?: UploadClassNames
   layout?: 'list' | 'cards'
+  itemsPlacement?: UploadItemsPlacement
+  sources?: UploadSource[]
+  sourcesLabel?: React.ReactNode
   progressDisplay?: AttachmentProgressDisplay
   rounded?: AttachmentRounded
   cardOrientation?: AttachmentCardOrientation
@@ -101,6 +122,9 @@ export const Upload = forwardRef<HTMLDivElement, UploadProps>(
       variant = 'dashed',
       classNames,
       layout = 'list',
+      itemsPlacement = 'bottom',
+      sources = [],
+      sourcesLabel = 'Or import from',
       progressDisplay = 'border',
       rounded = 'lg',
       cardOrientation = 'vertical',
@@ -127,10 +151,20 @@ export const Upload = forwardRef<HTMLDivElement, UploadProps>(
     },
     ref
   ) => {
-    const inputRef = useRef<HTMLInputElement>(null)
     const dragDepth = useRef(0)
     const [dragging, setDragging] = useState(false)
-    const [rejections, setRejections] = useState<UploadRejection[]>([])
+    const picker = useFilePicker({
+      accept,
+      multiple,
+      maxSize,
+      maxFiles,
+      currentCount: items.length,
+      disabled,
+      name,
+      onFilesAdded,
+      onFilesRejected,
+    })
+    const { rejections } = picker
     const titleId = useId()
     const descriptionId = useId()
     const errorsId = useId()
@@ -145,25 +179,7 @@ export const Upload = forwardRef<HTMLDivElement, UploadProps>(
     }
     const rejectionMessage = formatRejection ?? defaultRejectionMessage
 
-    const handleFiles = (list: FileList | File[] | null) => {
-      if (disabled || !list) return
-      const files = Array.from(list)
-      if (files.length === 0) return
-      const { accepted, rejected } = validateFiles(files, {
-        accept,
-        maxSize,
-        maxFiles,
-        multiple,
-        currentCount: items.length,
-      })
-      setRejections(rejected)
-      if (accepted.length > 0) onFilesAdded?.(accepted)
-      if (rejected.length > 0) onFilesRejected?.(rejected)
-    }
-
-    const openPicker = () => {
-      if (!disabled) inputRef.current?.click()
-    }
+    const openPicker = picker.open
 
     const onDragEnter = (event: React.DragEvent) => {
       event.preventDefault()
@@ -188,7 +204,7 @@ export const Upload = forwardRef<HTMLDivElement, UploadProps>(
       event.preventDefault()
       dragDepth.current = 0
       setDragging(false)
-      handleFiles(event.dataTransfer?.files ?? null)
+      picker.addFiles(event.dataTransfer?.files)
     }
 
     const onKeyDown = (event: React.KeyboardEvent) => {
@@ -253,101 +269,125 @@ export const Upload = forwardRef<HTMLDivElement, UploadProps>(
     const descriptionContent =
       description ?? (hints.length > 0 ? hints.join(' · ') : null)
 
+    const filesFirst = itemsPlacement === 'top' || itemsPlacement === 'start'
+    const sideBySide = itemsPlacement === 'start' || itemsPlacement === 'end'
+
+    const files = items.length > 0 && (
+      <AttachmentGroup
+        aria-label="Files"
+        className={styles.files({ sideBySide })}
+        orientation={groupOrientation}
+        navigation={navigation}
+        maxHeight={listMaxHeight}
+        itemsPerView={itemsPerView}
+      >
+        {items.map(renderItem)}
+      </AttachmentGroup>
+    )
+
     return (
-      <div ref={ref} className={cn(styles.root, className)} {...props}>
-        <div
-          data-testid="upload-dropzone"
-          role="button"
-          tabIndex={disabled ? -1 : 0}
-          data-dragging={dragging || undefined}
-          data-disabled={disabled || undefined}
-          aria-disabled={disabled || undefined}
-          aria-labelledby={titleId}
-          aria-describedby={
-            [
-              descriptionContent ? descriptionId : null,
-              rejections.length > 0 ? errorsId : null,
-            ]
-              .filter(Boolean)
-              .join(' ') || undefined
-          }
-          className={cn(
-            styles.dropzone({ size, variant }),
-            classNames?.dropzone
-          )}
-          onClick={openPicker}
-          onKeyDown={onKeyDown}
-          onDragEnter={onDragEnter}
-          onDragLeave={onDragLeave}
-          onDragOver={onDragOver}
-          onDrop={onDrop}
-        >
-          <span
-            className={cn(styles.icon, classNames?.icon)}
-            aria-hidden="true"
+      <div
+        ref={ref}
+        data-items-placement={itemsPlacement}
+        className={cn(styles.root({ sideBySide }), className)}
+        {...props}
+      >
+        {filesFirst && files}
+        <div className={styles.main({ sideBySide })}>
+          <div
+            data-testid="upload-dropzone"
+            role="button"
+            tabIndex={disabled ? -1 : 0}
+            data-dragging={dragging || undefined}
+            data-disabled={disabled || undefined}
+            aria-disabled={disabled || undefined}
+            aria-labelledby={titleId}
+            aria-describedby={
+              [
+                descriptionContent ? descriptionId : null,
+                rejections.length > 0 ? errorsId : null,
+              ]
+                .filter(Boolean)
+                .join(' ') || undefined
+            }
+            className={cn(
+              styles.dropzone({ size, variant }),
+              classNames?.dropzone
+            )}
+            onClick={openPicker}
+            onKeyDown={onKeyDown}
+            onDragEnter={onDragEnter}
+            onDragLeave={onDragLeave}
+            onDragOver={onDragOver}
+            onDrop={onDrop}
           >
-            {icon ?? <FiUploadCloud />}
-          </span>
-          <span
-            id={titleId}
-            className={cn(styles.title({ size }), classNames?.title)}
-          >
-            {titleContent}
-          </span>
-          {descriptionContent && (
             <span
-              id={descriptionId}
-              className={cn(
-                styles.description({ size }),
-                classNames?.description
-              )}
+              className={cn(styles.icon, classNames?.icon)}
+              aria-hidden="true"
             >
-              {descriptionContent}
+              {icon ?? <FiUploadCloud />}
             </span>
+            <span
+              id={titleId}
+              className={cn(styles.title({ size }), classNames?.title)}
+            >
+              {titleContent}
+            </span>
+            {descriptionContent && (
+              <span
+                id={descriptionId}
+                className={cn(
+                  styles.description({ size }),
+                  classNames?.description
+                )}
+              >
+                {descriptionContent}
+              </span>
+            )}
+            <input data-testid="upload-input" {...picker.inputProps} />
+          </div>
+
+          {sources.length > 0 && (
+            <div
+              data-testid="upload-sources"
+              className={cn(styles.sources, classNames?.sources)}
+            >
+              <span className={styles.sourcesLabel}>{sourcesLabel}</span>
+              <div className={styles.sourceList}>
+                {sources.map(source => (
+                  <Button
+                    key={source.id}
+                    type="button"
+                    size="sm"
+                    variant="outlineLight"
+                    icon={source.icon}
+                    disabled={disabled || source.disabled}
+                    onClick={() =>
+                      source.onSelect({ addFiles: picker.addFiles })
+                    }
+                  >
+                    {source.label}
+                  </Button>
+                ))}
+              </div>
+            </div>
           )}
-          <input
-            ref={inputRef}
-            data-testid="upload-input"
-            type="file"
-            name={name}
-            accept={accept}
-            multiple={multiple}
-            disabled={disabled}
-            tabIndex={-1}
-            className={styles.input}
-            onClick={event => event.stopPropagation()}
-            onChange={event => {
-              handleFiles(event.target.files)
-              event.target.value = ''
-            }}
-          />
+
+          {rejections.length > 0 && (
+            <ul
+              id={errorsId}
+              role="alert"
+              className={cn(styles.errors, classNames?.errors)}
+            >
+              {rejections.map((rejection, i) => (
+                <li key={`${rejection.file.name}-${i}`}>
+                  {rejectionMessage(rejection)}
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
-
-        {rejections.length > 0 && (
-          <ul
-            id={errorsId}
-            role="alert"
-            className={cn(styles.errors, classNames?.errors)}
-          >
-            {rejections.map((rejection, i) => (
-              <li key={`${rejection.file.name}-${i}`}>
-                {rejectionMessage(rejection)}
-              </li>
-            ))}
-          </ul>
-        )}
-
-        {items.length > 0 && (
-          <AttachmentGroup
-            aria-label="Files"
-            orientation={groupOrientation}
-            navigation={navigation}
-            maxHeight={listMaxHeight}
-            itemsPerView={itemsPerView}
-          >
-            {items.map(renderItem)}
-          </AttachmentGroup>
-        )}
+        {!filesFirst && files}
 
         {children}
       </div>

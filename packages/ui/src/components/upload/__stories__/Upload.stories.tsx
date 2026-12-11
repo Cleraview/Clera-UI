@@ -1,7 +1,13 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
-import { FiFilePlus, FiImage, FiPaperclip } from 'react-icons/fi'
-import type { UploadTitleContext } from '..'
+import { FiFilePlus, FiHardDrive, FiImage, FiPaperclip } from 'react-icons/fi'
+import { SiDropbox, SiGoogledrive } from 'react-icons/si'
+import { Attachment, AttachmentGroup } from '@/components/attachment'
+import { Button } from '@/components/button'
+import Dialog from '@/components/dialog'
+import { Dropdown } from '@/components/dropdown-menu'
+import { useFilePicker } from '@/hooks/use-file-picker'
+import type { UploadSource, UploadSourceContext, UploadTitleContext } from '..'
 import {
   Upload,
   type UploadItem,
@@ -48,6 +54,33 @@ const brandClassNames = {
   browse: 'text-ds-brand underline',
 }
 
+const fakeProviderFiles = (provider: string) => [
+  new File(['x'.repeat(2048)], `${provider}-report.pdf`, {
+    type: 'application/pdf',
+  }),
+  new File(['x'.repeat(4096)], `${provider}-cover.png`, { type: 'image/png' }),
+]
+
+const providerSource =
+  (provider: string) =>
+  ({ addFiles }: UploadSourceContext) =>
+    setTimeout(() => addFiles(fakeProviderFiles(provider)), 400)
+
+const cloudSources: UploadSource[] = [
+  {
+    id: 'drive',
+    label: 'Google Drive',
+    icon: <SiGoogledrive />,
+    onSelect: providerSource('drive'),
+  },
+  {
+    id: 'dropbox',
+    label: 'Dropbox',
+    icon: <SiDropbox />,
+    onSelect: providerSource('dropbox'),
+  },
+]
+
 const meta: Meta<typeof Upload> = {
   title: 'UI/Upload',
   component: Upload,
@@ -55,11 +88,14 @@ const meta: Meta<typeof Upload> = {
     layout: 'centered',
   },
   decorators: [
-    Story => (
-      <div className="w-[28rem]">
+    (Story, { parameters }) =>
+      parameters.freeWidth ? (
         <Story />
-      </div>
-    ),
+      ) : (
+        <div className="w-[28rem]">
+          <Story />
+        </div>
+      ),
   ],
   tags: ['dev'],
   argTypes: {
@@ -143,6 +179,38 @@ const meta: Meta<typeof Upload> = {
       table: {
         type: { summary: "'list' | 'cards'" },
         defaultValue: { summary: 'list' },
+      },
+    },
+    itemsPlacement: {
+      control: { type: 'select' },
+      options: ['bottom', 'top', 'start', 'end'],
+      description:
+        'Where the file list sits around the drop area. `start` and `end` put it beside the drop area and stack again when the container is narrower than about 30rem. The list follows the same order on the page, so keyboard order matches what people see.',
+      table: {
+        type: { summary: "'bottom' | 'top' | 'start' | 'end'" },
+        defaultValue: { summary: 'bottom' },
+      },
+    },
+    sources: {
+      control: { type: 'select' },
+      options: ['none', 'cloud'],
+      mapping: { none: undefined, cloud: cloudSources },
+      description:
+        'Extra places to pick files from, shown as buttons under the drop area. Each `onSelect` gets `addFiles`, so files your code fetches from a provider pass the same type, size and count checks. For links that stay in the provider, add them to `items` yourself.',
+      table: {
+        type: {
+          summary:
+            '{ id: string, label: string, icon?: ReactNode, disabled?: boolean, onSelect: (context: { addFiles }) => void }[]',
+        },
+        defaultValue: { summary: '[]' },
+      },
+    },
+    sourcesLabel: {
+      control: 'text',
+      description: 'Text in front of the source buttons.',
+      table: {
+        type: { summary: 'ReactNode' },
+        defaultValue: { summary: 'Or import from' },
       },
     },
     progressDisplay: {
@@ -369,6 +437,8 @@ const meta: Meta<typeof Upload> = {
     disabled: false,
     size: 'md',
     variant: 'dashed',
+    itemsPlacement: 'bottom',
+    sources: 'none' as never,
     classNames: 'none' as never,
     title: 'default' as never,
     layout: 'list',
@@ -533,7 +603,7 @@ export const WithConfirmation: Story = {
   },
 }
 
-const SimulatedUpload = (args: UploadProps) => {
+const useSimulatedUploads = () => {
   const [items, setItems] = useState<UploadItem[]>([])
   const timers = useRef(new Map<string, ReturnType<typeof setInterval>>())
 
@@ -542,7 +612,7 @@ const SimulatedUpload = (args: UploadProps) => {
     return () => active.forEach(clearInterval)
   }, [])
 
-  const start = (id: string) => {
+  const start = useCallback((id: string) => {
     const timer = setInterval(() => {
       setItems(current =>
         current.map(item => {
@@ -558,50 +628,66 @@ const SimulatedUpload = (args: UploadProps) => {
       )
     }, 250)
     timers.current.set(id, timer)
-  }
+  }, [])
 
+  const add = useCallback(
+    (files: File[]) => {
+      const added = files.map(file => ({
+        id: `${file.name}-${file.lastModified}-${Math.random()}`,
+        name: file.name,
+        size: file.size,
+        type: file.type,
+        status: 'uploading' as const,
+        progress: 0,
+      }))
+      setItems(current => [...current, ...added])
+      added.forEach(item => start(item.id))
+    },
+    [start]
+  )
+
+  const remove = useCallback((item: UploadItem) => {
+    clearInterval(timers.current.get(item.id))
+    setItems(current => current.filter(i => i.id !== item.id))
+  }, [])
+
+  const retry = useCallback(
+    (item: UploadItem) => {
+      setItems(current =>
+        current.map(i =>
+          i.id === item.id
+            ? {
+                ...i,
+                name: i.name.replace(/fail/i, 'retry'),
+                status: 'uploading',
+                progress: 0,
+                error: undefined,
+              }
+            : i
+        )
+      )
+      start(item.id)
+    },
+    [start]
+  )
+
+  const clear = useCallback(() => {
+    timers.current.forEach(clearInterval)
+    setItems([])
+  }, [])
+
+  return { items, add, remove, retry, clear }
+}
+
+const SimulatedUpload = (args: UploadProps) => {
+  const uploads = useSimulatedUploads()
   return (
     <Upload
       {...args}
-      items={items}
-      onFilesAdded={files => {
-        const added = files.map(file => ({
-          id: `${file.name}-${file.lastModified}-${Math.random()}`,
-          name: file.name,
-          size: file.size,
-          type: file.type,
-          status: 'uploading' as const,
-          progress: 0,
-        }))
-        setItems(current => [...current, ...added])
-        added.forEach(item => start(item.id))
-      }}
-      onRemove={
-        args.onRemove &&
-        (item => {
-          clearInterval(timers.current.get(item.id))
-          setItems(current => current.filter(i => i.id !== item.id))
-        })
-      }
-      onRetry={
-        args.onRetry &&
-        (item => {
-          setItems(current =>
-            current.map(i =>
-              i.id === item.id
-                ? {
-                    ...i,
-                    name: i.name.replace(/fail/i, 'retry'),
-                    status: 'uploading',
-                    progress: 0,
-                    error: undefined,
-                  }
-                : i
-            )
-          )
-          start(item.id)
-        })
-      }
+      items={uploads.items}
+      onFilesAdded={uploads.add}
+      onRemove={args.onRemove && uploads.remove}
+      onRetry={args.onRetry && uploads.retry}
     />
   )
 }
@@ -614,6 +700,207 @@ export const Interactive: Story = {
       description: {
         story:
           'Drop or pick files to see them upload. A file with "fail" in its name fails so you can try the retry action.',
+      },
+    },
+  },
+}
+
+export const WithSources: Story = {
+  render: args => <SimulatedUpload {...args} />,
+  args: {
+    sources: 'cloud' as never,
+  },
+  parameters: {
+    chromatic: { disableSnapshot: true },
+    docs: {
+      description: {
+        story:
+          'Buttons for other places to pick files from. The provider buttons here stand in for a real picker and hand two files to `addFiles` after a short wait, so they go through the same checks as local files.',
+      },
+    },
+  },
+}
+
+export const ItemsPlacement: Story = {
+  render: args => (
+    <div className="flex w-[48rem] flex-col gap-space-lg">
+      <Upload {...args} itemsPlacement="end" />
+      <Upload {...args} itemsPlacement="top" />
+    </div>
+  ),
+  args: {
+    ...WithFiles.args,
+    size: 'sm',
+    listMaxHeight: 200,
+  },
+  parameters: {
+    freeWidth: true,
+    docs: {
+      description: {
+        story:
+          'The file list beside the drop area with `end`, and above it with `top`. `start` and `bottom` mirror these. Side placements stack again in narrow containers.',
+      },
+    },
+  },
+}
+
+const UploadDialogRecipe = (args: UploadProps) => {
+  const [open, setOpen] = useState(false)
+  const uploads = useSimulatedUploads()
+  const busy = uploads.items.some(item => item.status === 'uploading')
+
+  const close = () => {
+    setOpen(false)
+    uploads.clear()
+  }
+
+  return (
+    <>
+      <Button icon={<FiFilePlus />} onClick={() => setOpen(true)}>
+        Upload files
+      </Button>
+      <Dialog
+        open={open}
+        onOpenChange={next => (next ? setOpen(true) : close())}
+        title="Upload files"
+        description="Add files from your device or a connected drive."
+        size="md"
+      >
+        <Dialog.Content>
+          <Upload
+            {...args}
+            items={uploads.items}
+            onFilesAdded={uploads.add}
+            onRemove={uploads.remove}
+            onRetry={uploads.retry}
+          />
+        </Dialog.Content>
+        <Dialog.Footer>
+          <Button variant="ghost" onClick={close}>
+            Cancel
+          </Button>
+          <Button
+            disabled={uploads.items.length === 0 || busy}
+            onClick={() => setOpen(false)}
+          >
+            Done
+          </Button>
+        </Dialog.Footer>
+      </Dialog>
+    </>
+  )
+}
+
+export const InDialog: Story = {
+  render: args => <UploadDialogRecipe {...args} />,
+  args: {
+    sources: 'cloud' as never,
+    size: 'sm',
+    listMaxHeight: 240,
+  },
+  parameters: {
+    freeWidth: true,
+    chromatic: { disableSnapshot: true },
+    docs: {
+      description: {
+        story:
+          'Upload inside a `Dialog`. The dialog owns the list of files, Cancel clears it, and Done stays off until every upload finishes.',
+      },
+    },
+  },
+}
+
+const AttachMenuRecipe = () => {
+  const uploads = useSimulatedUploads()
+  const picker = useFilePicker({
+    maxSize: 10 * 1024 * 1024,
+    currentCount: uploads.items.length,
+    maxFiles: 5,
+    onFilesAdded: uploads.add,
+  })
+
+  return (
+    <div className="flex w-[28rem] flex-col gap-space-sm">
+      <div className="flex items-center gap-space-xs">
+        <Dropdown
+          align="start"
+          trigger={
+            <Button
+              variant="outlineLight"
+              size="sm"
+              icon={<FiPaperclip />}
+              aria-label="Attach files"
+            />
+          }
+          items={[
+            {
+              label: 'From this device',
+              icon: FiHardDrive,
+              onClick: picker.open,
+            },
+            { type: 'separator' },
+            {
+              label: 'Google Drive',
+              icon: SiGoogledrive,
+              onClick: () =>
+                providerSource('drive')({ addFiles: picker.addFiles }),
+            },
+            {
+              label: 'Dropbox',
+              icon: SiDropbox,
+              onClick: () =>
+                providerSource('dropbox')({ addFiles: picker.addFiles }),
+            },
+          ]}
+        />
+        <span className="text-label-sm text-ds-subtle">
+          Attach up to 5 files
+        </span>
+        <input {...picker.inputProps} />
+      </div>
+
+      {picker.rejections.length > 0 && (
+        <p role="alert" className="text-label-sm text-ds-destructive">
+          {picker.rejections.length} file(s) could not be attached.
+        </p>
+      )}
+
+      {uploads.items.length > 0 && (
+        <AttachmentGroup
+          aria-label="Attached files"
+          orientation="vertical"
+          maxHeight={240}
+        >
+          {uploads.items.map(item => (
+            <Attachment
+              key={item.id}
+              size="sm"
+              name={item.name}
+              fileSize={item.size}
+              type={item.type}
+              status={item.status}
+              progress={item.progress}
+              error={item.error}
+              onRemove={() => uploads.remove(item)}
+              onRetry={() => uploads.retry(item)}
+            />
+          ))}
+        </AttachmentGroup>
+      )}
+    </div>
+  )
+}
+
+export const FromMenu: Story = {
+  render: () => <AttachMenuRecipe />,
+  parameters: {
+    freeWidth: true,
+    chromatic: { disableSnapshot: true },
+    controls: { disable: true },
+    docs: {
+      description: {
+        story:
+          'No drop area at all. An icon button opens a menu, "From this device" calls `open` from `useFilePicker`, and the drive items pass their files to `addFiles`. The attached files render with `Attachment`.',
       },
     },
   },

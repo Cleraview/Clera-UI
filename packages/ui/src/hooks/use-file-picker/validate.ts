@@ -1,11 +1,11 @@
-export type UploadRejectionReason = 'type' | 'size' | 'count'
+export type FileRejectionReason = 'type' | 'size' | 'count'
 
-export interface UploadRejection {
+export interface FileRejection {
   file: File
-  reason: UploadRejectionReason
+  reason: FileRejectionReason
 }
 
-export interface UploadRules {
+export interface FileRules {
   accept?: string
   maxSize?: number
   maxFiles?: number
@@ -30,10 +30,10 @@ export function matchesAccept(file: File, accept?: string): boolean {
 
 export function validateFiles(
   files: File[],
-  { accept, maxSize, maxFiles, multiple = true, currentCount = 0 }: UploadRules
-): { accepted: File[]; rejected: UploadRejection[] } {
+  { accept, maxSize, maxFiles, multiple = true, currentCount = 0 }: FileRules
+): { accepted: File[]; rejected: FileRejection[] } {
   const accepted: File[] = []
-  const rejected: UploadRejection[] = []
+  const rejected: FileRejection[] = []
   const limit = multiple ? (maxFiles ?? Number.POSITIVE_INFINITY) : 1
   const candidates = multiple ? files : files.slice(0, 1)
 

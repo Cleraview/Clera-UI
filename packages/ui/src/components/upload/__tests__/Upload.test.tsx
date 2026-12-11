@@ -283,6 +283,71 @@ describe('components/Upload', () => {
     )
   })
 
+  it('renders sources that can feed files through the same checks', () => {
+    const onFilesAdded = jest.fn()
+    const onFilesRejected = jest.fn()
+    const picked = makeFile('photo.png', 'image/png')
+    const rejected = makeFile('notes.txt', 'text/plain')
+    const onSelect = jest.fn(({ addFiles }) => addFiles([picked, rejected]))
+    render(
+      <Upload
+        accept="image/*"
+        onFilesAdded={onFilesAdded}
+        onFilesRejected={onFilesRejected}
+        sources={[
+          { id: 'drive', label: 'Google Drive', onSelect },
+          {
+            id: 'dropbox',
+            label: 'Dropbox',
+            onSelect: jest.fn(),
+            disabled: true,
+          },
+        ]}
+      />
+    )
+    expect(screen.getByText('Or import from')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Dropbox' })).toBeDisabled()
+    fireEvent.click(screen.getByRole('button', { name: 'Google Drive' }))
+    expect(onSelect).toHaveBeenCalledTimes(1)
+    expect(onFilesAdded).toHaveBeenCalledWith([picked])
+    expect(onFilesRejected).toHaveBeenCalledWith([
+      { file: rejected, reason: 'type' },
+    ])
+  })
+
+  it('disables every source while the upload is disabled', () => {
+    render(
+      <Upload
+        disabled
+        sources={[{ id: 'drive', label: 'Google Drive', onSelect: jest.fn() }]}
+      />
+    )
+    expect(screen.getByRole('button', { name: 'Google Drive' })).toBeDisabled()
+  })
+
+  it.each([
+    ['bottom', 'after'],
+    ['end', 'after'],
+    ['top', 'before'],
+    ['start', 'before'],
+  ] as const)('places files %s of the drop area', (placement, order) => {
+    render(
+      <Upload
+        itemsPlacement={placement}
+        items={[{ id: '1', name: 'a.png', status: 'success' }]}
+      />
+    )
+    const zone = screen.getByTestId('upload-dropzone')
+    const group = screen.getByRole('group', { name: 'Files' })
+    const following =
+      zone.compareDocumentPosition(group) & Node.DOCUMENT_POSITION_FOLLOWING
+    expect(Boolean(following)).toBe(order === 'after')
+    expect(zone.closest('[data-items-placement]')).toHaveAttribute(
+      'data-items-placement',
+      placement
+    )
+  })
+
   it('renders children below the dropzone', () => {
     render(
       <Upload>
