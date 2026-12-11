@@ -122,4 +122,11 @@ describe('components/Button', () => {
     expect(link).toHaveTextContent('Custom Link')
     expect(element).toMatchSnapshot()
   })
+
+  it('renders a square button with only an icon', () => {
+    render(<Button icon={<svg data-testid="icon" />} aria-label="Attach" />)
+    const button = screen.getByRole('button', { name: 'Attach' })
+    expect(button).toHaveClass('aspect-square')
+    expect(button.querySelectorAll('span')).toHaveLength(1)
+  })
 })

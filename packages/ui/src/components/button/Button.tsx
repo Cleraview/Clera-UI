@@ -45,6 +45,10 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     ref
   ) => {
     const Comp = asChild ? Slot : 'button'
+    const iconOnly =
+      !asChild &&
+      Boolean(icon) &&
+      (children === undefined || children === null || children === false)
 
     const childContentStyles = useMemo(
       () => buttonContentSizes[size as ElementSize],
@@ -59,6 +63,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         disabled={disabled || loading}
         className={cn(
           styles.button({ variant, size, fullWidth, rounded, disabled }),
+          iconOnly && styles.iconOnly,
           asChild && childContentStyles,
           className
         )}
@@ -89,13 +94,14 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
                 loading && styles.contentHidden,
                 iconPosition === 'right' && styles.contentReverse,
                 childContentStyles,
+                iconOnly && styles.iconOnlyContent,
                 innerClassName
               )}
             >
               {!loading && icon && (
                 <span className={styles.iconSpan}>{icon}</span>
               )}
-              <span>{children}</span>
+              {!iconOnly && <span>{children}</span>}
             </div>
           )}
         </Slottable>
