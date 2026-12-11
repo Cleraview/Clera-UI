@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { FiPaperclip, FiStar, FiUser } from 'react-icons/fi'
 import TeamImage from '@/assets/images/team-sharing.jpg'
@@ -848,6 +849,115 @@ export const ItemsPerView: GroupStory = {
       description: {
         story:
           'Cards size themselves to fit the group. Try `1.5`, `2.5` or `3` in the panel and resize the window to see the widths follow. Changing `size` here only changes the text, because the group sets the card size.',
+      },
+    },
+  },
+}
+
+const itemsArgTypes: GroupStory['argTypes'] = {
+  ...groupArgTypes,
+  items: {
+    control: false,
+    description:
+      'Group prop. Files to render, each with an `id` and the props of one `Attachment`. Use it instead of children. `queue.attachments` from `useUploadQueue` fits as it is.',
+    table: {
+      category: 'AttachmentGroup',
+      type: { summary: 'AttachmentGroupItem[]' },
+    },
+  },
+  renderItem: {
+    control: false,
+    description:
+      'Group prop. Renders one item from `items` your own way. Gets the item and its props with the group settings applied. The group adds the key.',
+    table: {
+      category: 'AttachmentGroup',
+      type: {
+        summary:
+          '(item: AttachmentGroupItem, props: AttachmentProps) => ReactNode',
+      },
+    },
+  },
+}
+
+const groupItems = galleryFiles.map((file, i) => ({
+  ...file,
+  id: `file-${i}`,
+}))
+
+const ItemsPreview = ({
+  navigation,
+  groupOrientation,
+  maxHeight,
+  itemsPerView,
+  layout,
+  size,
+  rounded,
+  progressDisplay,
+  cardOrientation,
+  custom,
+}: GroupArgs & { custom?: boolean }) => {
+  const [items, setItems] = useState(groupItems)
+  const listed = items.map(item => ({
+    ...item,
+    onRemove: () =>
+      setItems(current => current.filter(entry => entry.id !== item.id)),
+  }))
+
+  return (
+    <AttachmentGroup
+      items={listed}
+      navigation={navigation}
+      orientation={groupOrientation}
+      maxHeight={maxHeight}
+      itemsPerView={itemsPerView}
+      layout={layout}
+      size={size}
+      rounded={rounded}
+      progressDisplay={progressDisplay}
+      cardOrientation={cardOrientation}
+      renderItem={
+        custom
+          ? (item, props) => (
+              <div className="flex flex-col gap-space-xs">
+                <Attachment {...props} />
+                <span className="text-label-xs text-ds-subtle">
+                  Shared by Dana
+                </span>
+              </div>
+            )
+          : undefined
+      }
+    />
+  )
+}
+
+export const GroupFromItems: GroupStory = {
+  args: {
+    ...Group.args,
+  },
+  argTypes: itemsArgTypes,
+  render: args => <ItemsPreview {...args} />,
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'The same group built from `items` with no `map` in your markup. `layout`, `size`, `rounded` and the other item settings on the group apply to every file, and a value on one item wins. Remove a file to see the list update.',
+      },
+    },
+  },
+}
+
+export const CustomItems: GroupStory = {
+  args: {
+    ...Group.args,
+  },
+  argTypes: itemsArgTypes,
+  render: args => <ItemsPreview {...args} custom />,
+  parameters: {
+    docs: {
+      description: {
+        story:
+          '`renderItem` wraps each card with a caption. It gets the props with the group settings already applied, so the card still follows `layout` and `size`.',
       },
     },
   },

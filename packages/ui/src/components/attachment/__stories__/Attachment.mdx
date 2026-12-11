@@ -1,14 +1,19 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import * as AttachmentStories from "./Attachment.stories"
-import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera/docs"
+import * as QueueStories from "../../../hooks/use-upload-queue/__stories__/useUploadQueue.stories"
+import QueueDoc, { toc as queueToc } from "../../../hooks/use-upload-queue/__stories__/_useUploadQueue.mdx"
+import { Canvas, DocInfo, DocsLayout, DocSeparator, DocTab, DocTabs, NestedDoc, PropsTable, TableOfContents, prefixToc } from "@clera/docs"
 
 <Meta title="UI/Attachment" of={AttachmentStories} />
 
+<DocTabs>
+# Attachment
+
+A row that shows one file with its icon, size and upload state.
+
+<DocTab id="component" label="Component">
 <DocsLayout>
   <div>
-    # Attachment
-
-    A row that shows one file with its icon, size and upload state.
     <DocInfo
       importStatement={`import { Attachment } from '@clera-ui/attachment'`}
       sourcePath={`components/attachment`}
@@ -448,6 +453,56 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     <br />
 
+    ### **Group From Items**
+
+    Pass `items` instead of children and the group renders each file for you. Item settings like `layout`, `size`, `rounded` and `confirmRemove` go on the group once and apply to every file. A value on one item wins over the group.
+
+    `items` takes plain data, an `id` plus the props of one `Attachment`, so it works for saved files as well as uploads. `queue.attachments` from `useUploadQueue` fits as it is.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AttachmentStories.GroupFromItems} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <AttachmentGroup items={files.map(toAttachment)} layout="card" size="md" />
+
+          const queue = useUploadQueue({ upload, toAttachment })
+          <AttachmentGroup items={queue.attachments} layout="card" />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Custom Items**
+
+    `renderItem` changes the markup of each file without a `map`. It gets the item and its props with the group settings applied, and the group adds the key.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AttachmentStories.CustomItems} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <AttachmentGroup
+            items={files}
+            layout="card"
+            renderItem={(item, props) => (
+              <div>
+                <Attachment {...props} />
+                <span>Shared by {item.owner}</span>
+              </div>
+            )}
+          />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
     ## **API**
 
     <PropsTable />
@@ -479,7 +534,9 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
             { id: "group-with-buttons", label: "Group With Buttons" },
             { id: "vertical-group", label: "Vertical Group" },
             { id: "items-per-view", label: "Items Per View" },
-            { id: "fill-height", label: "Fill Height" }
+            { id: "fill-height", label: "Fill Height" },
+            { id: "group-from-items", label: "Group From Items" },
+            { id: "custom-items", label: "Custom Items" }
           ]
         },
         { id: "api", label: "API" }
@@ -487,3 +544,29 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="hooks" label="Hooks">
+<DocsLayout>
+  <div>
+    ## **useUploadQueue**
+
+    `useUploadQueue` keeps a list of uploads and gives it back as `attachments`, ready for `AttachmentGroup items`. It also has its own <a href="./?path=/docs/hooks-useuploadqueue--docs" target="_top">page in Hooks</a>.
+    <DocInfo
+      importStatement={`import { useUploadQueue, createXhrUploader } from '@clera/ui/hooks'`}
+      sourcePath={`hooks/use-upload-queue`}
+    />
+
+    <NestedDoc doc={QueueDoc} idPrefix="useuploadqueue" headingShift={1} />
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "useuploadqueue", label: "useUploadQueue", children: prefixToc(queueToc, "useuploadqueue") }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+</DocTabs>

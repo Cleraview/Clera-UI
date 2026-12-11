@@ -1,0 +1,301 @@
+import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import * as QueueStories from "./useUploadQueue.stories"
+import { Canvas, PropsTable } from "@clera/docs"
+
+<Meta title="Partials/useUploadQueue" tags={["!dev", "!test"]} />
+
+export const toc = [
+  { id: "purpose-and-context", label: "Purpose and Context" },
+  { id: "usage", label: "Usage" },
+  {
+    id: "examples",
+    label: "Examples",
+    children: [
+      { id: "default", label: "Default" },
+      { id: "one-at-a-time", label: "One at a Time" }
+    ]
+  },
+  { id: "your-response-shape", label: "Your Response Shape" },
+  {
+    id: "backends",
+    label: "Backends",
+    children: [
+      { id: "presigned-s3-urls", label: "Presigned S3 URLs" },
+      { id: "rest-endpoint", label: "REST Endpoint" },
+      { id: "graphql", label: "GraphQL" },
+      { id: "aws-sdk", label: "AWS SDK" },
+      { id: "local-state", label: "Local State" }
+    ]
+  },
+  {
+    id: "api",
+    label: "API",
+    children: [
+      { id: "options", label: "Options" },
+      { id: "returns", label: "Returns" },
+      { id: "items", label: "Items" },
+      { id: "createxhruploader", label: "createXhrUploader" }
+    ]
+  },
+  { id: "accessibility", label: "Accessibility" }
+]
+
+## **Purpose and Context**
+
+Every upload screen needs the same state: a list of files, the progress of each one, failures, retry, cancel and a limit on how many run at once. `useUploadQueue` keeps that state. You give it one function that sends a file to your backend, and it does the rest.
+
+-   **Any backend**: The queue never talks to a server. Your `upload` function does, with `fetch`, `XMLHttpRequest`, GraphQL or an SDK.
+-   **Your response, typed**: The queue keeps what your API returns in `item.result` and `results`. A `toAttachment` function decides what the list shows, so the response never has to match component props.
+-   **Ready for the list**: `attachments` is the list already shaped for `AttachmentGroup items`, with remove, retry and cancel wired up.
+-   **One state, many places**: Pass the same queue to `Upload queue`, an `AttachmentGroup`, a Save button or a progress counter.
+
+<br />
+
+## **Usage**
+
+<Source className="my-0!" dark code={`
+  import { useUploadQueue } from '@clera/ui/hooks'
+
+  const queue = useUploadQueue<FileRecord>({
+    upload: (file, { onProgress, signal }) => api.uploadFile(file, { onProgress, signal }),
+    toAttachment: record => ({ name: record.fileName, href: record.url }),
+  })
+
+  <Upload queue={queue} />
+  <AttachmentGroup items={queue.attachments} />
+  <Button disabled={queue.isUploading} onClick={() => save(queue.results)}>Save</Button>
+`} />
+
+<br />
+
+## **Examples**
+
+### **Default**
+
+A queue fed by `useFilePicker` and shown with `AttachmentGroup`. The buttons call `cancelAll` and `retryAll`.
+
+<Canvas>
+  <Canvas.Story>
+    <Story of={QueueStories.Default} />
+  </Canvas.Story>
+
+  <Canvas.Source>
+    <Source className="my-0!" dark code={`
+      const queue = useUploadQueue({ upload, toAttachment })
+      const picker = useFilePicker({ onFilesAdded: queue.add })
+
+      <Button onClick={picker.open}>Add files</Button>
+      <input {...picker.inputProps} />
+      <Button disabled={!queue.isUploading} onClick={queue.cancelAll}>Cancel all</Button>
+      <Button disabled={!queue.hasErrors} onClick={queue.retryAll}>Retry failed</Button>
+
+      <output>{queue.isUploading ? \`Uploading, \${queue.progress}% done\` : \`\${queue.results.length} uploaded\`}</output>
+      <AttachmentGroup items={queue.attachments} orientation="vertical" size="sm" />
+    `} />
+  </Canvas.Source>
+</Canvas>
+
+<br />
+
+### **One at a Time**
+
+`concurrency` limits how many files upload together and `autoRetry` starts a failed upload again before showing an error.
+
+<Canvas>
+  <Canvas.Story>
+    <Story of={QueueStories.OneAtATime} />
+  </Canvas.Story>
+
+  <Canvas.Source>
+    <Source className="my-0!" dark code={`
+      const queue = useUploadQueue({ upload, toAttachment, concurrency: 1, autoRetry: 1 })
+    `} />
+  </Canvas.Source>
+</Canvas>
+
+<br />
+
+## **Your Response Shape**
+
+Your API decides its own field names. `toAttachment` is the only place that knows both shapes, so a renamed field on the server is a one line change.
+
+<Source className="my-0!" dark code={`
+  type FileRecord = { fileId: string; fileName: string; url: string; bytes: number; thumb?: string }
+
+  const queue = useUploadQueue<FileRecord>({
+    upload,
+    toAttachment: record => ({
+      id: record.fileId,
+      name: record.fileName,
+      href: record.url,
+      fileSize: record.bytes,
+      previewUrl: record.thumb,
+    }),
+    initial: savedRecords,
+    onRemove: item => api.deleteFile(item.result?.fileId),
+  })
+
+  queue.results
+`} />
+
+-   **While a file uploads**, there is no response yet. The name, size, type and an image preview come from the `File`.
+-   **When it finishes**, `toAttachment` runs and its fields replace those. Fields you leave out keep their value.
+-   **Saved files** passed as `initial` go through the same `toAttachment` and start as uploaded. Here the returned `id` becomes the item id.
+-   **Status, progress and errors** always come from the queue. Your API never sends them.
+
+For a plain list with no uploads, keep the same function next to your API code and pass `records.map(toAttachment)` to `AttachmentGroup items`.
+
+<br />
+
+## **Backends**
+
+The `upload` function is the only backend code. These cover the common setups.
+
+### **Presigned S3 URLs**
+
+The most common setup. Your API returns a short lived URL and the browser sends the file straight to S3. `createXhrUploader` sends it with `XMLHttpRequest`, because `fetch` does not report upload progress. Anything extra you return from `getTarget`, like the object key, comes back on `response.target`.
+
+<Source className="my-0!" dark code={`
+  import { createXhrUploader, useUploadQueue } from '@clera/ui/hooks'
+
+  const upload = createXhrUploader({
+    getTarget: async file => {
+      const { url, key } = await api.presign({ name: file.name, type: file.type })
+      return { url, key }
+    },
+  })
+
+  const queue = useUploadQueue({
+    upload,
+    toAttachment: ({ target }) => ({ href: \`https://cdn.example.com/\${target.key}\` }),
+  })
+`} />
+
+For a presigned POST, return `method: 'POST'` and the policy as `fields`. The file is added after the fields, as S3 expects.
+
+### **REST Endpoint**
+
+Post the file as form data to your own API and read its JSON reply with `parseResponse`.
+
+<Source className="my-0!" dark code={`
+  const upload = createXhrUploader({
+    getTarget: () => ({
+      url: '/api/files',
+      method: 'POST',
+      fields: { folder: 'invoices' },
+      headers: { Authorization: \`Bearer \${token}\` },
+    }),
+    parseResponse: response => response.body as FileRecord,
+  })
+`} />
+
+### **GraphQL**
+
+Avoid sending the file through GraphQL itself. Ask for an upload URL with one mutation, send the file to it, then save it with a second mutation.
+
+<Source className="my-0!" dark code={`
+  const upload = createXhrUploader({
+    getTarget: async file => {
+      const { data } = await client.mutate({
+        mutation: CREATE_UPLOAD,
+        variables: { name: file.name, type: file.type, size: file.size },
+      })
+      return { url: data.createUpload.url, key: data.createUpload.key }
+    },
+    parseResponse: async ({ target }) => {
+      const { data } = await client.mutate({ mutation: CONFIRM_UPLOAD, variables: { key: target.key } })
+      return data.confirmUpload
+    },
+  })
+`} />
+
+### **AWS SDK**
+
+`Upload` from `@aws-sdk/lib-storage` reports progress and can stop. Only use the SDK in the browser with temporary credentials, for example from Cognito.
+
+<Source className="my-0!" dark code={`
+  import { Upload as S3Upload } from '@aws-sdk/lib-storage'
+
+  const upload = async (file: File, { onProgress, signal }: UploadQueueContext) => {
+    const task = new S3Upload({
+      client: s3,
+      params: { Bucket: 'my-bucket', Key: \`uploads/\${file.name}\`, Body: file, ContentType: file.type },
+    })
+    task.on('httpUploadProgress', ({ loaded, total }) => total && onProgress((loaded / total) * 100))
+    signal.addEventListener('abort', () => task.abort())
+    return task.done()
+  }
+`} />
+
+### **Local State**
+
+When the files go with the form instead of uploading one by one, resolve right away and send `results` on submit.
+
+<Source className="my-0!" dark code={`
+  const queue = useUploadQueue({ upload: async file => file })
+
+  const submit = () => {
+    const form = new FormData()
+    queue.results.forEach(file => form.append('files', file))
+    return fetch('/api/records', { method: 'POST', body: form })
+  }
+`} />
+
+Check type and size on the server too. The checks in the browser are only there to help people, and they are easy to get around.
+
+<br />
+
+## **API**
+
+### **Options**
+
+<PropsTable of={QueueStories} />
+
+### **Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `items` | `UploadQueueItem[]` | Every file in order, with its status, progress and your response. |
+| `attachments` | `UploadQueueAttachment[]` | The items shaped for `AttachmentGroup items`, with remove and retry wired up. |
+| `results` | `TResult[]` | The responses of every finished upload and every `initial` record. |
+| `isUploading` | `boolean` | Whether any file is uploading or waiting. |
+| `hasErrors` | `boolean` | Whether any file failed or was cancelled. |
+| `progress` | `number \| null` | The overall percentage while files upload, `null` otherwise. |
+| `add` | `(files: FileList \| File[]) => void` | Adds files and starts them. Pass it to `onFilesAdded`. |
+| `retry` / `retryAll` | `(id: string) => void` / `() => void` | Starts failed files again. |
+| `cancel` / `cancelAll` | `(id: string) => void` / `() => void` | Stops files and marks them as cancelled so they can be retried. |
+| `remove` | `(id: string) => Promise<void>` | Takes a file out. Aborts it while it uploads, or calls `onRemove` once it finished. |
+| `reset` | `() => void` | Stops everything and empties the list. |
+| `getAttachmentProps` | `(item: UploadQueueItem) => UploadQueueAttachment` | Props for one `Attachment`, for custom markup. |
+
+### **Items**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `id` | `string` | Stays the same for the life of the item. |
+| `status` | `'queued' \| 'uploading' \| 'success' \| 'error'` | Where the file is. Queued files show as uploading with no progress yet. |
+| `progress` | `number \| null` | From 0 to 100. |
+| `error` | `ReactNode` | The message from `formatError`. |
+| `cause` | `unknown` | The error your `upload` threw. |
+| `file` | `File` | The picked file. Missing for `initial` records. |
+| `result` | `TResult` | Your API response once the upload finished. |
+| `name`, `fileSize`, `type`, `href`, `previewUrl` | | What the list shows. |
+
+### **createXhrUploader**
+
+Builds an `upload` function that sends files with `XMLHttpRequest` and reports real progress.
+
+| Option | Type | Description |
+| --- | --- | --- |
+| `getTarget` | `(file: File) => XhrUploadTarget \| Promise<XhrUploadTarget>` | Where to send the file. Returns `url`, and optionally `method` (`PUT` by default), `headers`, `fields`, `fileField` (`file` by default) and `withCredentials`. Extra fields come back on `response.target`. |
+| `parseResponse` | `(response, file) => TResult` | Turns `{ target, status, body, headers }` into your result. Without it the whole response is the result. |
+
+A `PUT` with no `fields` sends the file as the body with its content type, which is what presigned URLs expect. Otherwise the file is sent as form data after the fields. Responses outside 2xx reject with an `XhrUploadError` that has `status` and `body`.
+
+<br />
+
+## **Accessibility**
+
+-   The queue has no markup of its own. `Attachment` announces progress through its progress bar and shows errors next to each file.
+-   Put a short summary like `Uploading, 40% done` in an `output` or another live region when the list is far from the trigger.
+-   Removing a file while it uploads uses the cancel label of `Attachment`, so screen reader users hear that it stops the upload.

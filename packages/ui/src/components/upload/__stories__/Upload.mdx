@@ -2,12 +2,17 @@ import { Meta, Story, Source } from '@storybook/addon-docs/blocks'
 import * as UploadStories from './Upload.stories'
 import * as FilePickerStories from '../../../hooks/use-file-picker/__stories__/useFilePicker.stories'
 import FilePickerDoc, { toc as filePickerToc } from '../../../hooks/use-file-picker/__stories__/_useFilePicker.mdx'
+import * as QueueStories from '../../../hooks/use-upload-queue/__stories__/useUploadQueue.stories'
+import QueueDoc, { toc as queueToc } from '../../../hooks/use-upload-queue/__stories__/_useUploadQueue.mdx'
 import {
   Canvas,
   DocInfo,
   DocsLayout,
+  DocSeparator,
   DocTab,
   DocTabs,
+  NestedDoc,
+  prefixToc,
   PropsTable,
   TableOfContents,
 } from '@clera/docs'
@@ -31,11 +36,11 @@ A drop area for picking files, with type, size and count checks and a list of th
 
     ## **Purpose and Context**
 
-    Upload handles choosing files. It does not send them anywhere, so it works with any backend, like presigned S3 URLs, a REST endpoint or resumable uploads.
+    Upload handles choosing files and showing their progress. It never talks to a server itself. You give it one function that sends a file, so it works with any backend, like presigned S3 URLs, a REST endpoint, GraphQL or the AWS SDK.
 
     -   **Picking files**: People can drop files on the area or click it. The area is a single tab stop and opens the file picker with Enter or Space.
     -   **Checks**: `accept`, `maxSize` and `maxFiles` run before your code sees the files. Files that pass go to `onFilesAdded`. Files that fail go to `onFilesRejected` and get a message under the area.
-    -   **Showing progress**: Keep your own list of files and pass it as `items`. Update each item's `status` and `progress` as the upload runs, and each one renders as an `Attachment`.
+    -   **Uploading**: Pass `upload` and Upload keeps the list, progress, retry and cancel for you. Pass a `queue` from `useUploadQueue` when other parts of the page need the same state, or keep the list yourself with `items`.
 
     <br />
 
@@ -69,7 +74,7 @@ A drop area for picking files, with type, size and count checks and a list of th
 
     ### **Interactive**
 
-    A full flow with simulated uploads. Your app updates `items` the same way as real uploads report progress.
+    Pass `upload`, a function that sends one file and returns your API response. Upload calls it for each file that passes the checks, shows the progress it reports and handles retry and cancel. Removing a file while it uploads aborts the request through `signal`.
 
     <Canvas>
       <Canvas.Story>
@@ -78,41 +83,14 @@ A drop area for picking files, with type, size and count checks and a list of th
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { useState } from 'react'
-          import { Upload, type UploadItem } from '@clera-ui/upload'
+          import { Upload } from '@clera-ui/upload'
+          import { createXhrUploader } from '@clera/ui/hooks'
 
-          const UploadExample = () => {
-            const [items, setItems] = useState<UploadItem[]>([])
+          const upload = createXhrUploader({
+            getTarget: async file => api.presign(file.name, file.type),
+          })
 
-            const update = (id: string, patch: Partial<UploadItem>) =>
-              setItems(current => current.map(i => (i.id === id ? { ...i, ...patch } : i)))
-
-            const upload = async (id: string, file: File) => {
-              try {
-                await uploadFile(file, progress => update(id, { progress }))
-                update(id, { status: 'success' })
-              } catch {
-                update(id, { status: 'error', error: 'Upload failed. Try again.' })
-              }
-            }
-
-            return (
-              <Upload
-                items={items}
-                onFilesAdded={files => {
-                  files.forEach(file => {
-                    const id = crypto.randomUUID()
-                    setItems(current => [
-                      ...current,
-                      { id, name: file.name, size: file.size, type: file.type, status: 'uploading', progress: 0 },
-                    ])
-                    upload(id, file)
-                  })
-                }}
-                onRemove={item => setItems(current => current.filter(i => i.id !== item.id))}
-              />
-            )
-          }
+          <Upload upload={upload} onUploaded={response => console.log(response)} />
         `} />
       </Canvas.Source>
     </Canvas>
@@ -399,13 +377,84 @@ A drop area for picking files, with type, size and count checks and a list of th
 
     <br />
 
+    ## **Uploading**
+
+    There are three ways to connect Upload to a backend. They all render the same list.
+
+    | Pass | Who keeps the list | Use it when |
+    | --- | --- | --- |
+    | `upload` | Upload | Nothing else on the page needs the upload state. |
+    | `queue` | `useUploadQueue` in your component | A button, a counter or another list needs the same state. |
+    | `items` | Your own state | You already track uploads, for example in a store. |
+
+    The queue keeps your API response as it is. A `toAttachment` function turns it into what the list shows, so the response does not need to match `Attachment` props. Recipes for S3, GraphQL, the AWS SDK and local state are in the <a href="./?path=/docs/hooks-useuploadqueue--docs" target="_top">useUploadQueue docs</a>, and in the Hooks tab above.
+
+    ### **Shared Queue**
+
+    One queue drives the drop area and a list somewhere else. `hideItems` turns off the list inside Upload, and `AttachmentGroup` renders `queue.attachments` instead, with no mapping.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={UploadStories.SharedQueue} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { useUploadQueue } from '@clera/ui/hooks'
+
+          const queue = useUploadQueue({ upload, toAttachment, concurrency: 2 })
+
+          <Upload queue={queue} hideItems />
+
+          <p>{queue.items.length} files{queue.isUploading && \`, \${queue.progress}% done\`}</p>
+          <AttachmentGroup items={queue.attachments} orientation="vertical" size="sm" />
+          <Button disabled={!queue.isUploading} onClick={queue.cancelAll}>Cancel all</Button>
+          <Button disabled={!queue.hasErrors} onClick={queue.retryAll}>Retry failed</Button>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Editing Saved Files**
+
+    When a record already has files, pass the saved records as `initial`. The same `toAttachment` turns them into rows. Removing a saved file calls `onRemove`, where your delete request goes. If it throws, the file stays in the list. `results` holds every saved and newly uploaded record, ready to send with the form.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={UploadStories.EditingSavedFiles} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          const queue = useUploadQueue<StoredFile>({
+            upload,
+            initial: record.files,
+            toAttachment: file => ({
+              id: file.key,
+              name: file.fileName,
+              fileSize: file.bytes,
+              href: file.url,
+            }),
+            onRemove: file => api.deleteFile(file.id),
+          })
+
+          <Upload queue={queue} />
+
+          const save = () => api.saveRecord({ ...record, files: queue.results.map(file => file.key) })
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
     ## **Recipes**
 
-    Upload and the `useFilePicker` hook combine with other components for common layouts. These are patterns to copy, not extra components. The hook has its own <a href="./?path=/docs/hooks-usefilepicker--docs" target="_top">useFilePicker page</a>, and its full docs are also in the Hooks tab above.
+    Upload, `useUploadQueue` and `useFilePicker` combine with other components for common layouts. These are patterns to copy, not extra components. Both hooks have their own pages, <a href="./?path=/docs/hooks-useuploadqueue--docs" target="_top">useUploadQueue</a> and <a href="./?path=/docs/hooks-usefilepicker--docs" target="_top">useFilePicker</a>, and their full docs are also in the Hooks tab above.
 
     ### **In a Dialog**
 
-    Put Upload inside a `Dialog` when picking files is a step in a bigger flow. Keep the list of files in the component that owns the dialog, clear it on Cancel, and turn Done on once every upload finishes.
+    Put Upload inside a `Dialog` when picking files is a step in a bigger flow. The dialog owns a queue, Cancel stops every upload and clears it with `reset`, and Done shows the overall progress until every upload finishes.
 
     <Canvas>
       <Canvas.Story>
@@ -415,17 +464,22 @@ A drop area for picking files, with type, size and count checks and a list of th
       <Canvas.Source>
         <Source className="my-0!" dark code={`
           const [open, setOpen] = useState(false)
-          const busy = items.some(item => item.status === 'uploading')
+          const queue = useUploadQueue({ upload, toAttachment })
+
+          const close = () => {
+            setOpen(false)
+            queue.reset()
+          }
 
           <Button onClick={() => setOpen(true)}>Upload files</Button>
-          <Dialog open={open} onOpenChange={setOpen} title="Upload files">
+          <Dialog open={open} onOpenChange={next => (next ? setOpen(true) : close())} title="Upload files">
             <Dialog.Content>
-              <Upload items={items} onFilesAdded={startUploads} onRemove={removeFile} />
+              <Upload queue={queue} />
             </Dialog.Content>
             <Dialog.Footer>
-              <Button variant="ghost" onClick={cancel}>Cancel</Button>
-              <Button disabled={items.length === 0 || busy} onClick={() => setOpen(false)}>
-                Done
+              <Button variant="ghost" onClick={close}>Cancel</Button>
+              <Button disabled={queue.results.length === 0 || queue.isUploading} onClick={() => setOpen(false)}>
+                {queue.isUploading ? \`Uploading \${queue.progress}%\` : 'Done'}
               </Button>
             </Dialog.Footer>
           </Dialog>
@@ -435,9 +489,9 @@ A drop area for picking files, with type, size and count checks and a list of th
 
     <br />
 
-    ### **From a Menu**
+    ### **Chat Composer**
 
-    When there is no room for a drop area, open the picker from any button or menu item with `useFilePicker`. It runs the same checks as Upload. Render its `inputProps` on a hidden input once, then call `open` from the trigger.
+    When there is no room for a drop area, open the picker from a button or menu item with `useFilePicker` and send its files to the queue. The attached files render as cards from `queue.attachments`, a pasted image goes through the same checks, and Send waits until every upload finishes.
 
     <Canvas>
       <Canvas.Story>
@@ -446,15 +500,18 @@ A drop area for picking files, with type, size and count checks and a list of th
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { useFilePicker } from '@clera/ui/hooks'
+          import { useFilePicker, useUploadQueue } from '@clera/ui/hooks'
 
+          const queue = useUploadQueue({ upload, toAttachment })
           const picker = useFilePicker({
             maxSize: 10 * 1024 * 1024,
             maxFiles: 5,
-            currentCount: items.length,
-            onFilesAdded: startUploads,
+            currentCount: queue.items.length,
+            onFilesAdded: queue.add,
           })
 
+          <AttachmentGroup items={queue.attachments} layout="card" size="sm" />
+          <textarea onPaste={event => picker.addFiles(event.clipboardData.files)} />
           <Dropdown
             trigger={<Button icon={<FiPaperclip />} aria-label="Attach files" />}
             items={[
@@ -463,6 +520,7 @@ A drop area for picking files, with type, size and count checks and a list of th
             ]}
           />
           <input {...picker.inputProps} />
+          <Button disabled={queue.isUploading || queue.hasErrors} onClick={send}>Send</Button>
         `} />
       </Canvas.Source>
     </Canvas>
@@ -499,11 +557,19 @@ A drop area for picking files, with type, size and count checks and a list of th
           ]
         },
         {
+          id: "uploading",
+          label: "Uploading",
+          children: [
+            { id: "shared-queue", label: "Shared Queue" },
+            { id: "editing-saved-files", label: "Editing Saved Files" }
+          ]
+        },
+        {
           id: "recipes",
           label: "Recipes",
           children: [
             { id: "in-a-dialog", label: "In a Dialog" },
-            { id: "from-a-menu", label: "From a Menu" }
+            { id: "chat-composer", label: "Chat Composer" }
           ]
         },
         { id: "api", label: "API" }
@@ -516,6 +582,18 @@ A drop area for picking files, with type, size and count checks and a list of th
 <DocTab id="hooks" label="Hooks">
 <DocsLayout>
   <div>
+    ## **useUploadQueue**
+
+    Upload keeps its list with `useUploadQueue` when you pass `upload`. Use the hook yourself to share one upload state between Upload, an `AttachmentGroup` and the rest of the page. It also has its own <a href="./?path=/docs/hooks-useuploadqueue--docs" target="_top">page in Hooks</a>.
+    <DocInfo
+      importStatement={`import { useUploadQueue, createXhrUploader } from '@clera/ui/hooks'`}
+      sourcePath={`hooks/use-upload-queue`}
+    />
+
+    <NestedDoc doc={QueueDoc} idPrefix="useuploadqueue" headingShift={1} />
+
+    <DocSeparator />
+
     ## **useFilePicker**
 
     Upload is built on `useFilePicker`. Use the hook on its own to open the native file dialog from any element and check the picked files against type, size and count rules. It also has its own <a href="./?path=/docs/hooks-usefilepicker--docs" target="_top">page in Hooks</a>.
@@ -524,14 +602,15 @@ A drop area for picking files, with type, size and count checks and a list of th
       sourcePath={`hooks/use-file-picker`}
     />
 
-    <br />
-
-    <FilePickerDoc />
+    <NestedDoc doc={FilePickerDoc} idPrefix="usefilepicker" headingShift={1} />
   </div>
 
   <div>
     <TableOfContents
-      items={[{ id: "usefilepicker", label: "useFilePicker", children: filePickerToc }]}
+      items={[
+        { id: "useuploadqueue", label: "useUploadQueue", children: prefixToc(queueToc, "useuploadqueue") },
+        { id: "usefilepicker", label: "useFilePicker", children: prefixToc(filePickerToc, "usefilepicker") }
+      ]}
     />
   </div>
 </DocsLayout>

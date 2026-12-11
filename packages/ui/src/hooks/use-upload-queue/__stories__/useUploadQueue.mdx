@@ -1,0 +1,26 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import * as QueueStories from "./useUploadQueue.stories"
+import QueueDoc, { toc } from "./_useUploadQueue.mdx"
+import { DocInfo, DocsLayout, TableOfContents } from "@clera/docs"
+
+<Meta title="Hooks/useUploadQueue" of={QueueStories} />
+
+<DocsLayout>
+  <div>
+    # useUploadQueue
+
+    Keeps a list of uploads with progress, retry, cancel and a concurrency limit, around one function that sends a file to your backend.
+    <DocInfo
+      importStatement={`import { useUploadQueue, createXhrUploader } from '@clera/ui/hooks'`}
+      sourcePath={`hooks/use-upload-queue`}
+    />
+
+    <br />
+
+    <QueueDoc />
+  </div>
+
+  <div>
+    <TableOfContents items={toc} />
+  </div>
+</DocsLayout>

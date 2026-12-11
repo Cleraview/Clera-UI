@@ -72,6 +72,7 @@ export const DocTabs: React.FC<DocTabsProps> = ({
           <div
             ref={listRef}
             role="tablist"
+            aria-orientation="horizontal"
             className="mb-space-xl mt-space-lg flex gap-space-lg border-b border-ds-default"
           >
             {tabs.map((tab, index) => {

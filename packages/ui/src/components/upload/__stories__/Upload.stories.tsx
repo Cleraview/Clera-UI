@@ -1,12 +1,16 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { FiFilePlus, FiHardDrive, FiImage, FiPaperclip } from 'react-icons/fi'
 import { SiDropbox, SiGoogledrive } from 'react-icons/si'
-import { Attachment, AttachmentGroup } from '@/components/attachment'
+import { AttachmentGroup } from '@/components/attachment'
 import { Button } from '@/components/button'
 import Dialog from '@/components/dialog'
 import { Dropdown } from '@/components/dropdown-menu'
 import { useFilePicker } from '@/hooks/use-file-picker'
+import {
+  useUploadQueue,
+  type UploadQueueUploadFn,
+} from '@/hooks/use-upload-queue'
 import type { UploadSource, UploadSourceContext, UploadTitleContext } from '..'
 import {
   Upload,
@@ -78,6 +82,68 @@ const cloudSources: UploadSource[] = [
     label: 'Dropbox',
     icon: <SiDropbox />,
     onSelect: providerSource('dropbox'),
+  },
+]
+
+interface StoredFile {
+  key: string
+  fileName: string
+  bytes: number
+  url: string
+}
+
+const failedOnce = new Set<string>()
+
+const fakeUpload: UploadQueueUploadFn<StoredFile> = (
+  file,
+  { onProgress, signal }
+) =>
+  new Promise((resolve, reject) => {
+    let progress = 0
+    const timer = setInterval(() => {
+      progress += 10
+      onProgress(progress)
+      if (progress < 100) return
+      clearInterval(timer)
+      const shouldFail =
+        file.name.toLowerCase().includes('fail') && !failedOnce.has(file.name)
+      if (shouldFail) {
+        failedOnce.add(file.name)
+        reject(new Error('Upload failed. Try again.'))
+        return
+      }
+      resolve({
+        key: `uploads/${file.name}`,
+        fileName: file.name,
+        bytes: file.size,
+        url: '#',
+      })
+    }, 250)
+    signal.addEventListener('abort', () => {
+      clearInterval(timer)
+      reject(new Error('Upload aborted'))
+    })
+  })
+
+const toAttachment = (record: StoredFile) => ({
+  id: record.key,
+  name: record.fileName,
+  fileSize: record.bytes,
+  href: record.url,
+})
+
+const savedFiles: StoredFile[] = [
+  {
+    key: 'uploads/contract.pdf',
+    fileName: 'contract.pdf',
+    bytes: 1_840_000,
+    url: '#',
+  },
+  {
+    key: 'uploads/site-photo.jpg',
+    fileName: 'site-photo.jpg',
+    bytes: 3_100_000,
+    url: '#',
   },
 ]
 
@@ -340,10 +406,55 @@ const meta: Meta<typeof Upload> = {
     items: {
       control: 'object',
       description:
-        'Files to list under the drop area. Each one renders as an `Attachment`.',
+        'Files to list under the drop area. Each one renders as an `Attachment`. Use it when you keep the list yourself. When set, it wins over `upload` and `queue`.',
       table: {
         type: { summary: 'UploadItem[]' },
-        defaultValue: { summary: '[]' },
+      },
+    },
+    upload: {
+      control: false,
+      description:
+        'Uploads each file that passes the checks. Upload then keeps the list, progress, retry and cancel by itself. Gets the file and `{ onProgress, signal }` and returns a promise with your API response.',
+      table: {
+        type: {
+          summary:
+            '(file: File, context: { onProgress: (percent: number) => void, signal: AbortSignal }) => Promise<unknown>',
+        },
+      },
+    },
+    uploadOptions: {
+      control: false,
+      description:
+        'Settings for the list Upload keeps when `upload` is set, like `concurrency`, `autoRetry`, `toAttachment`, `initial` and `onRemove`. Takes the same options as `useUploadQueue`.',
+      table: {
+        type: { summary: 'UploadOptions' },
+      },
+    },
+    onUploaded: {
+      control: false,
+      description:
+        'Runs with your API response each time a file from `upload` finishes.',
+      table: {
+        type: {
+          summary: '(result: unknown, item: UploadQueueItem) => void',
+        },
+      },
+    },
+    queue: {
+      control: false,
+      description:
+        'A queue from `useUploadQueue`. Pass it when something outside Upload needs the upload state, like a Save button or a list shown somewhere else. Props you pass directly, like `onRemove`, win over the queue.',
+      table: {
+        type: { summary: 'UploadQueue' },
+      },
+    },
+    hideItems: {
+      control: 'boolean',
+      description:
+        'Hides the file list so you can show the files somewhere else, for example with `AttachmentGroup items={queue.attachments}`.',
+      table: {
+        type: { summary: 'boolean' },
+        defaultValue: { summary: 'false' },
       },
     },
     onFilesAdded: {
@@ -435,6 +546,7 @@ const meta: Meta<typeof Upload> = {
   args: {
     multiple: true,
     disabled: false,
+    hideItems: false,
     size: 'md',
     variant: 'dashed',
     itemsPlacement: 'bottom',
@@ -603,110 +715,30 @@ export const WithConfirmation: Story = {
   },
 }
 
-const useSimulatedUploads = () => {
-  const [items, setItems] = useState<UploadItem[]>([])
-  const timers = useRef(new Map<string, ReturnType<typeof setInterval>>())
-
-  useEffect(() => {
-    const active = timers.current
-    return () => active.forEach(clearInterval)
-  }, [])
-
-  const start = useCallback((id: string) => {
-    const timer = setInterval(() => {
-      setItems(current =>
-        current.map(item => {
-          if (item.id !== id || item.status !== 'uploading') return item
-          const next = (item.progress ?? 0) + 10
-          if (next < 100) return { ...item, progress: next }
-          clearInterval(timers.current.get(id))
-          const failed = item.name.toLowerCase().includes('fail')
-          return failed
-            ? { ...item, status: 'error', error: 'Upload failed. Try again.' }
-            : { ...item, status: 'success', progress: 100 }
-        })
-      )
-    }, 250)
-    timers.current.set(id, timer)
-  }, [])
-
-  const add = useCallback(
-    (files: File[]) => {
-      const added = files.map(file => ({
-        id: `${file.name}-${file.lastModified}-${Math.random()}`,
-        name: file.name,
-        size: file.size,
-        type: file.type,
-        status: 'uploading' as const,
-        progress: 0,
-      }))
-      setItems(current => [...current, ...added])
-      added.forEach(item => start(item.id))
-    },
-    [start]
-  )
-
-  const remove = useCallback((item: UploadItem) => {
-    clearInterval(timers.current.get(item.id))
-    setItems(current => current.filter(i => i.id !== item.id))
-  }, [])
-
-  const retry = useCallback(
-    (item: UploadItem) => {
-      setItems(current =>
-        current.map(i =>
-          i.id === item.id
-            ? {
-                ...i,
-                name: i.name.replace(/fail/i, 'retry'),
-                status: 'uploading',
-                progress: 0,
-                error: undefined,
-              }
-            : i
-        )
-      )
-      start(item.id)
-    },
-    [start]
-  )
-
-  const clear = useCallback(() => {
-    timers.current.forEach(clearInterval)
-    setItems([])
-  }, [])
-
-  return { items, add, remove, retry, clear }
-}
-
-const SimulatedUpload = (args: UploadProps) => {
-  const uploads = useSimulatedUploads()
-  return (
-    <Upload
-      {...args}
-      items={uploads.items}
-      onFilesAdded={uploads.add}
-      onRemove={args.onRemove && uploads.remove}
-      onRetry={args.onRetry && uploads.retry}
-    />
-  )
-}
+const QueuedUpload = ({ onRemove, onRetry, ...args }: UploadProps) => (
+  <Upload
+    {...args}
+    upload={fakeUpload}
+    onRemove={onRemove === noop ? undefined : onRemove}
+    onRetry={onRetry === noop ? undefined : onRetry}
+  />
+)
 
 export const Interactive: Story = {
-  render: args => <SimulatedUpload {...args} />,
+  render: args => <QueuedUpload {...args} />,
   parameters: {
     chromatic: { disableSnapshot: true },
     docs: {
       description: {
         story:
-          'Drop or pick files to see them upload. A file with "fail" in its name fails so you can try the retry action.',
+          'Drop or pick files to see them upload. `upload` gets each file and Upload keeps the list, progress, retry and cancel. A file with "fail" in its name fails once so you can try the retry action.',
       },
     },
   },
 }
 
 export const WithSources: Story = {
-  render: args => <SimulatedUpload {...args} />,
+  render: args => <QueuedUpload {...args} />,
   args: {
     sources: 'cloud' as never,
   },
@@ -746,12 +778,11 @@ export const ItemsPlacement: Story = {
 
 const UploadDialogRecipe = (args: UploadProps) => {
   const [open, setOpen] = useState(false)
-  const uploads = useSimulatedUploads()
-  const busy = uploads.items.some(item => item.status === 'uploading')
+  const queue = useUploadQueue({ upload: fakeUpload, toAttachment })
 
   const close = () => {
     setOpen(false)
-    uploads.clear()
+    queue.reset()
   }
 
   return (
@@ -767,23 +798,17 @@ const UploadDialogRecipe = (args: UploadProps) => {
         size="md"
       >
         <Dialog.Content>
-          <Upload
-            {...args}
-            items={uploads.items}
-            onFilesAdded={uploads.add}
-            onRemove={uploads.remove}
-            onRetry={uploads.retry}
-          />
+          <Upload {...args} queue={queue} />
         </Dialog.Content>
         <Dialog.Footer>
           <Button variant="ghost" onClick={close}>
             Cancel
           </Button>
           <Button
-            disabled={uploads.items.length === 0 || busy}
+            disabled={queue.results.length === 0 || queue.isUploading}
             onClick={() => setOpen(false)}
           >
-            Done
+            {queue.isUploading ? `Uploading ${queue.progress}%` : 'Done'}
           </Button>
         </Dialog.Footer>
       </Dialog>
@@ -804,23 +829,55 @@ export const InDialog: Story = {
     docs: {
       description: {
         story:
-          'Upload inside a `Dialog`. The dialog owns the list of files, Cancel clears it, and Done stays off until every upload finishes.',
+          'Upload inside a `Dialog` with a queue from `useUploadQueue`. Cancel stops every upload and clears the list with `reset`, and Done shows the overall progress until every upload finishes.',
       },
     },
   },
 }
 
 const AttachMenuRecipe = () => {
-  const uploads = useSimulatedUploads()
+  const [message, setMessage] = useState('')
+  const queue = useUploadQueue({ upload: fakeUpload, toAttachment })
   const picker = useFilePicker({
-    maxSize: 10 * 1024 * 1024,
-    currentCount: uploads.items.length,
+    maxSize: 10 * MB,
     maxFiles: 5,
-    onFilesAdded: uploads.add,
+    currentCount: queue.items.length,
+    onFilesAdded: queue.add,
   })
 
+  const send = () => {
+    setMessage('')
+    queue.reset()
+  }
+
   return (
-    <div className="flex w-[28rem] flex-col gap-space-sm">
+    <div className="flex w-[32rem] flex-col gap-space-sm rounded-lg border border-ds-default p-space-sm">
+      {queue.items.length > 0 && (
+        <AttachmentGroup
+          aria-label="Attached files"
+          items={queue.attachments}
+          layout="card"
+          size="sm"
+        />
+      )}
+      <textarea
+        aria-label="Message"
+        rows={2}
+        value={message}
+        placeholder="Write a message or paste an image"
+        className="w-full resize-none bg-transparent text-body-md outline-none"
+        onChange={event => setMessage(event.target.value)}
+        onPaste={event => {
+          if (event.clipboardData.files.length === 0) return
+          event.preventDefault()
+          picker.addFiles(event.clipboardData.files)
+        }}
+      />
+      {picker.rejections.length > 0 && (
+        <p role="alert" className="text-label-sm text-ds-destructive">
+          {picker.rejections.length} file(s) could not be attached.
+        </p>
+      )}
       <div className="flex items-center gap-space-xs">
         <Dropdown
           align="start"
@@ -853,40 +910,22 @@ const AttachMenuRecipe = () => {
             },
           ]}
         />
-        <span className="text-label-sm text-ds-subtle">
-          Attach up to 5 files
-        </span>
         <input {...picker.inputProps} />
-      </div>
-
-      {picker.rejections.length > 0 && (
-        <p role="alert" className="text-label-sm text-ds-destructive">
-          {picker.rejections.length} file(s) could not be attached.
-        </p>
-      )}
-
-      {uploads.items.length > 0 && (
-        <AttachmentGroup
-          aria-label="Attached files"
-          orientation="vertical"
-          maxHeight={240}
+        <span className="flex-1 text-label-sm text-ds-subtle">
+          {queue.isUploading ? `Uploading ${queue.progress}%` : null}
+        </span>
+        <Button
+          size="sm"
+          disabled={
+            queue.isUploading ||
+            queue.hasErrors ||
+            (!message && queue.results.length === 0)
+          }
+          onClick={send}
         >
-          {uploads.items.map(item => (
-            <Attachment
-              key={item.id}
-              size="sm"
-              name={item.name}
-              fileSize={item.size}
-              type={item.type}
-              status={item.status}
-              progress={item.progress}
-              error={item.error}
-              onRemove={() => uploads.remove(item)}
-              onRetry={() => uploads.retry(item)}
-            />
-          ))}
-        </AttachmentGroup>
-      )}
+          Send
+        </Button>
+      </div>
     </div>
   )
 }
@@ -900,7 +939,111 @@ export const FromMenu: Story = {
     docs: {
       description: {
         story:
-          'No drop area at all. An icon button opens a menu, "From this device" calls `open` from `useFilePicker`, and the drive items pass their files to `addFiles`. The attached files render with `Attachment`.',
+          'A chat composer with no drop area. The paperclip menu opens the picker or a drive, a pasted image is attached too, and the files show as cards above the message from `queue.attachments`. Send waits until every upload finishes.',
+      },
+    },
+  },
+}
+
+const SharedQueueRecipe = (args: UploadProps) => {
+  const queue = useUploadQueue({
+    upload: fakeUpload,
+    toAttachment,
+    concurrency: 2,
+  })
+
+  return (
+    <div className="flex w-[48rem] items-start gap-space-lg">
+      <Upload {...args} queue={queue} hideItems className="flex-1" />
+      <div className="flex w-64 flex-col gap-space-sm">
+        <span className="text-label-md font-semibold text-ds-default">
+          {queue.items.length} files
+          {queue.isUploading ? `, ${queue.progress}% done` : ''}
+        </span>
+        <AttachmentGroup
+          aria-label="Uploaded files"
+          orientation="vertical"
+          maxHeight={240}
+          items={queue.attachments}
+          size="sm"
+        />
+        <div className="flex gap-space-xs">
+          <Button
+            size="sm"
+            variant="outlineLight"
+            disabled={!queue.isUploading}
+            onClick={queue.cancelAll}
+          >
+            Cancel all
+          </Button>
+          <Button
+            size="sm"
+            variant="outlineLight"
+            disabled={!queue.hasErrors}
+            onClick={queue.retryAll}
+          >
+            Retry failed
+          </Button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export const SharedQueue: Story = {
+  render: args => <SharedQueueRecipe {...args} />,
+  args: {
+    size: 'sm',
+  },
+  parameters: {
+    freeWidth: true,
+    chromatic: { disableSnapshot: true },
+    docs: {
+      description: {
+        story:
+          'One queue drives the drop area and a list beside it. `hideItems` turns off the list inside Upload, and `AttachmentGroup` renders `queue.attachments` instead. Two files upload at a time.',
+      },
+    },
+  },
+}
+
+const SavedFilesRecipe = (args: UploadProps) => {
+  const [log, setLog] = useState<string[]>([])
+  const queue = useUploadQueue({
+    upload: fakeUpload,
+    toAttachment,
+    initial: savedFiles,
+    onRemove: async record => {
+      await new Promise(resolve => setTimeout(resolve, 300))
+      setLog(current => [...current, `Deleted ${record.name}`])
+    },
+  })
+
+  return (
+    <div className="flex w-[28rem] flex-col gap-space-sm">
+      <Upload {...args} queue={queue} />
+      <code className="text-body-sm text-ds-subtle">
+        Keys to save: {queue.results.map(record => record.key).join(', ')}
+      </code>
+      {log.length > 0 && (
+        <span className="text-label-sm text-ds-subtle">{log.join(', ')}</span>
+      )}
+    </div>
+  )
+}
+
+export const EditingSavedFiles: Story = {
+  render: args => <SavedFilesRecipe {...args} />,
+  args: {
+    size: 'sm',
+  },
+  parameters: {
+    freeWidth: true,
+    chromatic: { disableSnapshot: true },
+    docs: {
+      description: {
+        story:
+          'A record that already has files. `initial` takes the saved records and `toAttachment` turns them into rows, the same function used for new uploads. Removing a saved file calls `onRemove`, where your delete request goes, and `results` holds what to save.',
       },
     },
   },
