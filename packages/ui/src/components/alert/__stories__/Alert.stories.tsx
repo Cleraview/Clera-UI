@@ -90,17 +90,19 @@ const meta: Meta<typeof Alert> = {
     },
     icon: {
       control: { type: 'select' },
-      options: ['none', 'info'],
+      options: ['none', 'info', 'account', 'disabled'],
       description: 'Use <code>react-icons</code> as a based lib',
       mapping: {
         none: null,
         info: <AiOutlineInfoCircle />,
+        account: <AiFillAccountBook />,
+        disabled: <MdDisabledByDefault />,
       },
       labels: {
         none: 'None',
-        user: 'User Icon',
-        arrow: 'Arrow Right Icon',
-        description: 'Description Icon',
+        info: 'Info Icon',
+        account: 'Account Icon',
+        disabled: 'Disabled Icon',
       },
     },
   },
@@ -110,81 +112,66 @@ export default meta
 type Story = StoryObj<typeof Alert>
 
 export const Solid: Story = {
-  render: args => {
-    return (
-      <Alert
-        {...args}
-        title="This is an alert"
-        description="Here is the description text for the alert."
-        variant="primary"
-        closable
-      />
-    )
+  args: {
+    title: 'This is an alert',
+    description: 'Here is the description text for the alert.',
+    closable: true,
   },
 }
 
 export const Success: Story = {
-  render: args => {
-    return (
-      <Alert
-        {...args}
-        title="Your data has been successfully saved."
-        variant="success"
-        icon={<AiFillAccountBook />}
-        closable
-      />
-    )
+  args: {
+    title: 'Your data has been successfully saved.',
+    variant: 'success',
+    icon: 'account' as never,
+    closable: true,
   },
 }
 
 export const Warning: Story = {
-  render: args => {
-    return (
-      <Alert
-        {...args}
-        title="Account under review"
-        description={
-          <p>
-            Your account is being reviewd by our{' '}
-            <strong className="font-bold underline">Technical Support.</strong>
-          </p>
-        }
-        variant="warning"
-        closable
-      />
-    )
+  args: {
+    title: 'Account under review',
+    variant: 'warning',
+    closable: true,
   },
+  render: args => (
+    <Alert
+      description={
+        <p>
+          Your account is being reviewed by our{' '}
+          <strong className="font-bold underline">Technical Support.</strong>
+        </p>
+      }
+      {...args}
+    />
+  ),
 }
 
 export const Info: Story = {
-  render: () => {
-    return (
-      <Alert
-        description={
-          <p>
-            We just updated our terms and condition,{' '}
-            <a href="javascript:void(0);" className="underline font-semibold">
-              learn more
-            </a>
-          </p>
-        }
-        variant="info"
-        closable
-      />
-    )
+  args: {
+    variant: 'info',
+    closable: true,
   },
+  render: args => (
+    <Alert
+      description={
+        <p>
+          We just updated our terms and condition,{' '}
+          <a href="javascript:void(0);" className="underline font-semibold">
+            learn more
+          </a>
+        </p>
+      }
+      {...args}
+    />
+  ),
 }
 
 export const Destructive: Story = {
-  render: args => {
-    return (
-      <Alert
-        {...args}
-        title="Your account has been disabled"
-        variant="destructive"
-        icon={<MdDisabledByDefault />}
-      />
-    )
+  args: {
+    title: 'Your account has been disabled',
+    variant: 'destructive',
+    icon: 'disabled' as never,
   },
 }
 
