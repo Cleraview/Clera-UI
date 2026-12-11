@@ -82,11 +82,35 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
       const linkRect = activeLink.getBoundingClientRect()
       const navRect = nav.getBoundingClientRect()
 
-      setIndicatorY(linkRect.top - navRect.top)
+      setIndicatorY(linkRect.top - navRect.top + nav.scrollTop)
       setIndicatorHeight(linkRect.height)
     }
 
+    const revealActive = () => {
+      const activeLink = nav.querySelector<HTMLAnchorElement>(
+        `a[href="#${activeId}"]`
+      )
+      if (!activeLink || nav.scrollHeight <= nav.clientHeight) return
+
+      const linkRect = activeLink.getBoundingClientRect()
+      const navRect = nav.getBoundingClientRect()
+      const top = linkRect.top - navRect.top + nav.scrollTop
+      const margin = linkRect.height * 2
+      const visibleTop = nav.scrollTop + margin
+      const visibleBottom = nav.scrollTop + nav.clientHeight - margin
+      if (top >= visibleTop && top + linkRect.height <= visibleBottom) return
+
+      const reduceMotion =
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      nav.scrollTo({
+        top: Math.max(0, top - nav.clientHeight / 2 + linkRect.height / 2),
+        behavior: reduceMotion ? 'auto' : 'smooth',
+      })
+    }
+
     updateIndicator()
+    revealActive()
     nav.addEventListener('scroll', updateIndicator, { passive: true })
     window.addEventListener('resize', updateIndicator)
 
