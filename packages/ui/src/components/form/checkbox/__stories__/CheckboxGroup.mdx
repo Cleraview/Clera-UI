@@ -45,15 +45,15 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-import CheckboxGroup from '@clera-ui/form'
+          import CheckboxGroup from '@clera-ui/form'
 
-const options = [
-  { value: 'a', label: 'Alpha' },
-  { value: 'b', label: 'Bravo' },
-  { value: 'c', label: 'Charlie', disabled: true },
-]
+          const options = [
+            { value: 'a', label: 'Alpha' },
+            { value: 'b', label: 'Bravo' },
+            { value: 'c', label: 'Charlie', disabled: true },
+          ]
 
-<CheckboxGroup name="basic" options={options} layout="horizontal" />
+          <CheckboxGroup name="basic" options={options} layout="horizontal" />
         `} />
       </Canvas.Source>
     </Canvas>
@@ -71,20 +71,20 @@ const options = [
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-import { useState } from 'react'
-import CheckboxGroup from '@clera-ui/form'
+          import { useState } from 'react'
+          import CheckboxGroup from '@clera-ui/form'
 
-const options = [
-  { value: 'x', label: 'X' },
-  { value: 'y', label: 'Y' },
-]
+          const options = [
+            { value: 'x', label: 'X' },
+            { value: 'y', label: 'Y' },
+          ]
 
-function ControlledExample() {
-  const [vals, setVals] = useState(['y'])
-  return <CheckboxGroup options={options} value={vals} onChange={setVals} />
-}
+          function ControlledExample() {
+            const [vals, setVals] = useState(['y'])
+            return <CheckboxGroup options={options} value={vals} onChange={setVals} />
+          }
 
-<ControlledExample />
+          <ControlledExample />
         `} />
       </Canvas.Source>
     </Canvas>
@@ -105,21 +105,21 @@ function ControlledExample() {
 
     <Canvas.Source>
       <Source className="my-0!" dark code={`
-// Pseudocode with react-hook-form
-import { useForm } from 'react-hook-form'
-import CheckboxGroup from '@clera-ui/form'
+        // Pseudocode with react-hook-form
+        import { useForm } from 'react-hook-form'
+        import CheckboxGroup from '@clera-ui/form'
 
-function FormExample() {
-  const { control, setValue } = useForm()
+        function FormExample() {
+          const { control, setValue } = useForm()
 
-  // when CheckboxGroup changes, call setValue('selectedOptions', values)
-  return (
-    <CheckboxGroup
-      options={[{value:'a', label:'A'}]}
-      onChange={(vals) => setValue('selectedOptions', vals)}
-    />
-  )
-}
+          // when CheckboxGroup changes, call setValue('selectedOptions', values)
+          return (
+            <CheckboxGroup
+              options={[{value:'a', label:'A'}]}
+              onChange={(vals) => setValue('selectedOptions', vals)}
+            />
+          )
+        }
       `} />
     </Canvas.Source>
   </div>
