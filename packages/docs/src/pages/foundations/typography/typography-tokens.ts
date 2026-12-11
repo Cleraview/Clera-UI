@@ -67,14 +67,14 @@ export const typographyTokens: TypographyToken[] = [
       {
         name: 'Heading / LG',
         token: 'text-heading-lg',
-        fontSize: '1rem / 16px',
-        lineHeight: '1.5rem / 24px',
+        fontSize: '1.125rem / 18px, 1.25rem / 20px from md',
+        lineHeight: '1.75rem / 28px',
       },
       {
         name: 'Heading / MD',
         token: 'text-heading-md',
-        fontSize: '0.9375rem / 15px',
-        lineHeight: '1.4rem / 22px',
+        fontSize: '1rem / 16px',
+        lineHeight: '1.5rem / 24px',
       },
       {
         name: 'Heading / SM',

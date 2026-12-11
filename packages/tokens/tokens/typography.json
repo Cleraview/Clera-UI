@@ -11,9 +11,9 @@
       "3xl": { "$value": "text-2xl md:text-4xl font-bold tracking-tight leading-snug" },
       "2xl": { "$value": "text-xl md:text-3xl font-bold tracking-tight leading-snug" },
       "xl": { "$value": "text-lg md:text-2xl font-semibold tracking-tight leading-7" },
-      "lg": { "$value": "text-base md:text-xl font-semibold leading-6" },
-      "md": { "$value": "text-base md:text-lg font-semibold leading-5" },
-      "sm": { "$value": "text-sm md:text-base font-semibold leading-4" }
+      "lg": { "$value": "text-lg md:text-xl font-semibold leading-7" },
+      "md": { "$value": "text-base font-semibold leading-6" },
+      "sm": { "$value": "text-sm font-semibold leading-5" }
     },
     "body": {
       "3xl": { "$value": "text-2xl md:text-2xl leading-relaxed" },
