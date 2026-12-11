@@ -1,0 +1,7 @@
+{
+  "blur": {
+    "ds": {
+      "overlay": { "$type": "blur", "$value": "8px" }
+    }
+  }
+}
