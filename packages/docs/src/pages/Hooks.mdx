@@ -1,0 +1,12 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import config from '@ui/config/site'
+import { ComponentIndex } from '../components/ComponentIndex'
+import { listHooks } from '../utils/storyIndex'
+
+<Meta title="Hooks/Overview" />
+
+# Hooks
+
+<p className="text-xl text-ds-subtle mb-10!">The React hooks {config.title} components are built on, exported for your own components. Import them from <code>@clera/ui/hooks</code>. New hooks show up here as soon as they are added to Storybook.</p>
+
+<ComponentIndex list={listHooks} linkClassName="font-(family-name:--font-code)" />

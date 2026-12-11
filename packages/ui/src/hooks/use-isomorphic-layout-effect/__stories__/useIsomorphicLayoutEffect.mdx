@@ -1,0 +1,78 @@
+import { Meta, Source } from "@storybook/addon-docs/blocks"
+import { DocInfo, DocsLayout, TableOfContents } from "@clera/docs"
+
+<Meta title="Hooks/useIsomorphicLayoutEffect" />
+
+<DocsLayout>
+  <div>
+    # useIsomorphicLayoutEffect
+
+    `useLayoutEffect` in the browser and `useEffect` on the server.
+    <DocInfo
+      importStatement={`import { useIsomorphicLayoutEffect } from '@clera/ui/hooks'`}
+      sourcePath={`hooks/use-isomorphic-layout-effect`}
+    />
+
+    <br />
+
+    ## **Purpose and Context**
+
+    A layout effect runs after React updates the page but before the browser paints, so a measurement taken there can adjust the layout without a visible jump. On the server there is no layout, and React warns when `useLayoutEffect` is used during server rendering.
+
+    This hook picks the right one for where the code runs. Use it in components that measure or position elements and also render on the server, like in a Next.js app. `useElementSize` and Progress Border use it for that reason.
+
+    It takes exactly the same arguments as `useEffect` and `useLayoutEffect`.
+
+    <br />
+
+    ## **Usage**
+
+    <Source className="my-0!" dark code={`
+      import { useRef, useState } from 'react'
+      import { useIsomorphicLayoutEffect } from '@clera/ui/hooks'
+
+      const Tooltip = ({ anchor, children }) => {
+        const ref = useRef<HTMLDivElement>(null)
+        const [top, setTop] = useState(0)
+
+        useIsomorphicLayoutEffect(() => {
+          const height = ref.current?.offsetHeight ?? 0
+          setTop(anchor.getBoundingClientRect().top - height)
+        }, [anchor])
+
+        return <div ref={ref} style={{ top }}>{children}</div>
+      }
+    `} />
+
+    <br />
+
+    ## **When to Use It**
+
+    -   **Use it** to read the size or position of an element and set state from it before the first paint.
+    -   **Use `useEffect` instead** for anything that does not affect layout, like data fetching, subscriptions or analytics. Layout effects block painting, so keep them short.
+
+    <br />
+
+    ## **API**
+
+    <Source className="my-0!" dark code={`
+      useIsomorphicLayoutEffect(effect: EffectCallback, deps?: DependencyList): void
+    `} />
+
+    | Parameter | Type | Description |
+    | --- | --- | --- |
+    | `effect` | `EffectCallback` | Runs after the update and before paint in the browser. Can return a cleanup function. |
+    | `deps` | `DependencyList` | Runs the effect again when any of these values change. |
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "purpose-and-context", label: "Purpose and Context" },
+        { id: "usage", label: "Usage" },
+        { id: "when-to-use-it", label: "When to Use It" },
+        { id: "api", label: "API" }
+      ]}
+    />
+  </div>
+</DocsLayout>

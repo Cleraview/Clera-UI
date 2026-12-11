@@ -1,0 +1,26 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import * as FilePickerStories from "./useFilePicker.stories"
+import FilePickerDoc, { toc } from "./_useFilePicker.mdx"
+import { DocInfo, DocsLayout, TableOfContents } from "@clera/docs"
+
+<Meta title="Hooks/useFilePicker" of={FilePickerStories} />
+
+<DocsLayout>
+  <div>
+    # useFilePicker
+
+    Opens the native file dialog from any element and checks the picked files against type, size and count rules.
+    <DocInfo
+      importStatement={`import { useFilePicker } from '@clera/ui/hooks'`}
+      sourcePath={`hooks/use-file-picker`}
+    />
+
+    <br />
+
+    <FilePickerDoc />
+  </div>
+
+  <div>
+    <TableOfContents items={toc} />
+  </div>
+</DocsLayout>

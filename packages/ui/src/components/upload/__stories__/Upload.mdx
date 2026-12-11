@@ -1,14 +1,27 @@
-import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
-import * as UploadStories from "./Upload.stories"
-import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera/docs"
+import { Meta, Story, Source } from '@storybook/addon-docs/blocks'
+import * as UploadStories from './Upload.stories'
+import * as FilePickerStories from '../../../hooks/use-file-picker/__stories__/useFilePicker.stories'
+import FilePickerDoc, { toc as filePickerToc } from '../../../hooks/use-file-picker/__stories__/_useFilePicker.mdx'
+import {
+  Canvas,
+  DocInfo,
+  DocsLayout,
+  DocTab,
+  DocTabs,
+  PropsTable,
+  TableOfContents,
+} from '@clera/docs'
 
 <Meta title="UI/Upload" of={UploadStories} />
 
+<DocTabs>
+# Upload
+
+A drop area for picking files, with type, size and count checks and a list of the files being uploaded.
+
+<DocTab id="component" label="Component">
 <DocsLayout>
   <div>
-    # Upload
-
-    A drop area for picking files, with type, size and count checks and a list of the files being uploaded.
     <DocInfo
       importStatement={`import { Upload } from '@clera-ui/upload'`}
       sourcePath={`components/upload`}
@@ -100,6 +113,46 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
               />
             )
           }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Sources**
+
+    Add buttons for other places to pick files from with `sources`. Upload does not talk to any provider itself. Your app opens the provider's own picker in `onSelect`, which keeps keys, sign in and provider code out of the component library.
+
+    -   **Files you fetch**: Pass them to `addFiles` from the context. They go through the same `accept`, `maxSize` and `maxFiles` checks as local files and arrive in `onFilesAdded`.
+    -   **Links that stay in the provider**: Add them straight to `items` with an `href`. Nothing is downloaded.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={UploadStories.WithSources} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { SiDropbox, SiGoogledrive } from 'react-icons/si'
+
+          <Upload
+            items={items}
+            onFilesAdded={files => startUploads(files)}
+            sources={[
+              {
+                id: 'drive',
+                label: 'Google Drive',
+                icon: <SiGoogledrive />,
+                onSelect: async ({ addFiles }) => addFiles(await openGooglePicker()),
+              },
+              {
+                id: 'dropbox',
+                label: 'Dropbox',
+                icon: <SiDropbox />,
+                onSelect: async () => addLinks(await openDropboxChooser()),
+              },
+            ]}
+          />
         `} />
       </Canvas.Source>
     </Canvas>
@@ -283,6 +336,25 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     <br />
 
+    ### **Items Placement**
+
+    `itemsPlacement` moves the file list around the drop area. `bottom` is the default, `top` puts it above, and `start` and `end` put it beside the drop area. Side placements stack again when the container gets narrower than about 30rem.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={UploadStories.ItemsPlacement} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Upload itemsPlacement="end" items={items} onRemove={removeFile} />
+          <Upload itemsPlacement="top" items={items} onRemove={removeFile} />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
     ### **With Confirmation**
 
     Remove and retry run right away by default. Set `confirmRemove` or `confirmRetry` to ask first. Each takes `true`, an object with your own copy, or a function that gets the item so the dialog can name the file.
@@ -327,6 +399,76 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     <br />
 
+    ## **Recipes**
+
+    Upload and the `useFilePicker` hook combine with other components for common layouts. These are patterns to copy, not extra components. The hook has its own <a href="./?path=/docs/hooks-usefilepicker--docs" target="_top">useFilePicker page</a>, and its full docs are also in the Hooks tab above.
+
+    ### **In a Dialog**
+
+    Put Upload inside a `Dialog` when picking files is a step in a bigger flow. Keep the list of files in the component that owns the dialog, clear it on Cancel, and turn Done on once every upload finishes.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={UploadStories.InDialog} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          const [open, setOpen] = useState(false)
+          const busy = items.some(item => item.status === 'uploading')
+
+          <Button onClick={() => setOpen(true)}>Upload files</Button>
+          <Dialog open={open} onOpenChange={setOpen} title="Upload files">
+            <Dialog.Content>
+              <Upload items={items} onFilesAdded={startUploads} onRemove={removeFile} />
+            </Dialog.Content>
+            <Dialog.Footer>
+              <Button variant="ghost" onClick={cancel}>Cancel</Button>
+              <Button disabled={items.length === 0 || busy} onClick={() => setOpen(false)}>
+                Done
+              </Button>
+            </Dialog.Footer>
+          </Dialog>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **From a Menu**
+
+    When there is no room for a drop area, open the picker from any button or menu item with `useFilePicker`. It runs the same checks as Upload. Render its `inputProps` on a hidden input once, then call `open` from the trigger.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={UploadStories.FromMenu} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { useFilePicker } from '@clera/ui/hooks'
+
+          const picker = useFilePicker({
+            maxSize: 10 * 1024 * 1024,
+            maxFiles: 5,
+            currentCount: items.length,
+            onFilesAdded: startUploads,
+          })
+
+          <Dropdown
+            trigger={<Button icon={<FiPaperclip />} aria-label="Attach files" />}
+            items={[
+              { label: 'From this device', icon: FiHardDrive, onClick: picker.open },
+              { label: 'Google Drive', icon: SiGoogledrive, onClick: async () => picker.addFiles(await openGooglePicker()) },
+            ]}
+          />
+          <input {...picker.inputProps} />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
     ## **API**
 
     <PropsTable />
@@ -343,6 +485,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
           children: [
             { id: "default", label: "Default" },
             { id: "interactive", label: "Interactive" },
+            { id: "sources", label: "Sources" },
             { id: "restricted", label: "Restricted" },
             { id: "single-file", label: "Single File" },
             { id: "variants", label: "Variants" },
@@ -350,8 +493,17 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
             { id: "with-files", label: "With Files" },
             { id: "cards", label: "Cards" },
             { id: "horizontal-cards", label: "Horizontal Cards" },
+            { id: "items-placement", label: "Items Placement" },
             { id: "with-confirmation", label: "With Confirmation" },
             { id: "disabled", label: "Disabled" }
+          ]
+        },
+        {
+          id: "recipes",
+          label: "Recipes",
+          children: [
+            { id: "in-a-dialog", label: "In a Dialog" },
+            { id: "from-a-menu", label: "From a Menu" }
           ]
         },
         { id: "api", label: "API" }
@@ -359,3 +511,29 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="hooks" label="Hooks">
+<DocsLayout>
+  <div>
+    ## **useFilePicker**
+
+    Upload is built on `useFilePicker`. Use the hook on its own to open the native file dialog from any element and check the picked files against type, size and count rules. It also has its own <a href="./?path=/docs/hooks-usefilepicker--docs" target="_top">page in Hooks</a>.
+    <DocInfo
+      importStatement={`import { useFilePicker } from '@clera/ui/hooks'`}
+      sourcePath={`hooks/use-file-picker`}
+    />
+
+    <br />
+
+    <FilePickerDoc />
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[{ id: "usefilepicker", label: "useFilePicker", children: filePickerToc }]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+</DocTabs>

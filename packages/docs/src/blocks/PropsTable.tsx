@@ -39,7 +39,7 @@ const RichText: React.FC<{ text: string }> = ({ text }) => {
         i % 2 === 1 ? (
           <code
             key={i}
-            className="text-body-sm bg-ds-elevation-surface-sunken rounded-sm px-space-2xs py-px font-(family-name:--font-code)"
+            className="text-body-sm bg-ds-elevation-surface-sunken rounded-sm px-space-xs py-px font-(family-name:--font-code)"
           >
             {part}
           </code>
@@ -66,8 +66,12 @@ function collectRows(argTypes: Record<string, ArgType | undefined>): Row[] {
     }))
 }
 
-export const PropsTable: React.FC = () => {
-  const resolved = useOf('meta') as ResolvedMeta
+export interface PropsTableProps {
+  of?: Parameters<typeof useOf>[0]
+}
+
+export const PropsTable: React.FC<PropsTableProps> = ({ of = 'meta' }) => {
+  const resolved = useOf(of, ['meta']) as ResolvedMeta
   const argTypes = resolved.preparedMeta?.argTypes ?? {}
   const rows = collectRows(argTypes)
 

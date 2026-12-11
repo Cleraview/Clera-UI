@@ -1,0 +1,124 @@
+import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import * as MediaQueryStories from "./useMediaQuery.stories"
+import { Canvas, DocInfo, DocsLayout, TableOfContents } from "@clera/docs"
+
+<Meta title="Hooks/useMediaQuery" of={MediaQueryStories} />
+
+<DocsLayout>
+  <div>
+    # useMediaQuery
+
+    Returns whether a CSS media query matches and updates when it starts or stops matching.
+    <DocInfo
+      importStatement={`import { useMediaQuery } from '@clera/ui/hooks'`}
+      sourcePath={`hooks/use-media-query`}
+    />
+
+    <br />
+
+    ## **Purpose and Context**
+
+    Use it when something has to change in JavaScript, not only in CSS, based on the screen or the user's settings. Rendering a drawer instead of a dialog on small screens is a common case. For pure styling, Tailwind's responsive and `motion-safe` variants are simpler and render no differently on the server.
+
+    -   **Live**: It subscribes to the query's `change` event, so it follows window resizes and changes to system settings.
+    -   **Server safe**: On the server and during hydration it returns `serverValue`, so the first client render matches the server HTML. It then switches to the real value.
+    -   **One subscription per query**: Built on `useSyncExternalStore`, so there is no flash of a stale value from an effect.
+
+    <br />
+
+    ## **Usage**
+
+    <Source className="my-0!" dark code={`
+      import { useMediaQuery } from '@clera/ui/hooks'
+
+      const ShareMenu = () => {
+        const isDesktop = useMediaQuery('(min-width: 768px)')
+        return isDesktop ? <Dropdown items={actions} /> : <Drawer>{actions}</Drawer>
+      }
+    `} />
+
+    <br />
+
+    ## **Examples**
+
+    ### **Default**
+
+    Change the query in the controls, or resize the window, to see it update.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={MediaQueryStories.Default} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          const matches = useMediaQuery('(min-width: 768px)')
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Common Queries**
+
+    Screen width, the color scheme set in the system, whether the main pointer can hover, and orientation.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={MediaQueryStories.CommonQueries} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          useMediaQuery('(min-width: 768px)')
+          useMediaQuery('(prefers-color-scheme: dark)')
+          useMediaQuery('(hover: hover) and (pointer: fine)')
+          useMediaQuery('(orientation: portrait)')
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **Server Rendering**
+
+    The server cannot know the screen, so pick the `serverValue` that matches most of your visitors. A mobile first app might pass `false` for a desktop query, and a desktop tool might pass `true`. Whatever you choose, the real value takes over right after hydration.
+
+    <Source className="my-0!" dark code={`
+      const isDesktop = useMediaQuery('(min-width: 768px)', true)
+    `} />
+
+    <br />
+
+    ## **API**
+
+    <Source className="my-0!" dark code={`
+      useMediaQuery(query: string, serverValue?: boolean): boolean
+    `} />
+
+    | Parameter | Type | Default | Description |
+    | --- | --- | --- | --- |
+    | `query` | `string` | | Any CSS media query, the same as in a `@media` rule. |
+    | `serverValue` | `boolean` | `false` | Returned on the server, during hydration and in environments without `matchMedia`. |
+    | Returns | `boolean` | | Whether the query matches right now. |
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "purpose-and-context", label: "Purpose and Context" },
+        { id: "usage", label: "Usage" },
+        {
+          id: "examples",
+          label: "Examples",
+          children: [
+            { id: "default", label: "Default" },
+            { id: "common-queries", label: "Common Queries" }
+          ]
+        },
+        { id: "server-rendering", label: "Server Rendering" },
+        { id: "api", label: "API" }
+      ]}
+    />
+  </div>
+</DocsLayout>

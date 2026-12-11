@@ -1,0 +1,95 @@
+import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import * as ReducedMotionStories from "./useReducedMotion.stories"
+import { Canvas, DocInfo, DocsLayout, TableOfContents } from "@clera/docs"
+
+<Meta title="Hooks/useReducedMotion" of={ReducedMotionStories} />
+
+<DocsLayout>
+  <div>
+    # useReducedMotion
+
+    Returns `true` when the user asked their system to reduce motion.
+    <DocInfo
+      importStatement={`import { useReducedMotion, REDUCED_MOTION_QUERY } from '@clera/ui/hooks'`}
+      sourcePath={`hooks/use-reduced-motion`}
+    />
+
+    <br />
+
+    ## **Purpose and Context**
+
+    Some people get dizzy or distracted by movement on screen and turn on "Reduce motion" in their system settings. Respect that setting for any motion driven from JavaScript, like scroll animations, auto playing carousels or an animated progress value. Navigation Progress already uses it to show a still bar instead of an animated one.
+
+    For CSS transitions and animations, Tailwind's `motion-safe:` and `motion-reduce:` variants do the same job without JavaScript.
+
+    The hook is `useMediaQuery` with the `(prefers-reduced-motion: reduce)` query, exported as `REDUCED_MOTION_QUERY`. It returns `false` on the server and during hydration.
+
+    <br />
+
+    ## **Usage**
+
+    Swap motion for an instant change rather than removing feedback completely.
+
+    <Source className="my-0!" dark code={`
+      import { useReducedMotion } from '@clera/ui/hooks'
+
+      const ScrollToTop = () => {
+        const reduced = useReducedMotion()
+        return (
+          <Button onClick={() => window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' })}>
+            Back to top
+          </Button>
+        )
+      }
+    `} />
+
+    <br />
+
+    ## **Example**
+
+    The dot bounces unless reduced motion is on. Turn the setting on in your system to see it stop.
+
+    -   **macOS**: System Settings, Accessibility, Display, Reduce motion
+    -   **Windows**: Settings, Accessibility, Visual effects, Animation effects
+    -   **iOS and Android**: Accessibility settings, Reduce motion or Remove animations
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ReducedMotionStories.Default} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          const reduced = useReducedMotion()
+
+          <div className={reduced ? 'dot' : 'dot animate-bounce'} />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **API**
+
+    <Source className="my-0!" dark code={`
+      useReducedMotion(): boolean
+      REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
+    `} />
+
+    | Name | Type | Description |
+    | --- | --- | --- |
+    | `useReducedMotion()` | `boolean` | Whether reduced motion is on. `false` on the server and during hydration. |
+    | `REDUCED_MOTION_QUERY` | `string` | The media query the hook uses, for `useMediaQuery` or `matchMedia` calls of your own. |
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "purpose-and-context", label: "Purpose and Context" },
+        { id: "usage", label: "Usage" },
+        { id: "example", label: "Example" },
+        { id: "api", label: "API" }
+      ]}
+    />
+  </div>
+</DocsLayout>

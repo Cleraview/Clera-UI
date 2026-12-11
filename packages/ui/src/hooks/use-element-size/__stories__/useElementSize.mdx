@@ -1,0 +1,148 @@
+import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import * as ElementSizeStories from "./useElementSize.stories"
+import { Canvas, DocInfo, DocsLayout, TableOfContents } from "@clera/docs"
+
+<Meta title="Hooks/useElementSize" of={ElementSizeStories} />
+
+<DocsLayout>
+  <div>
+    # useElementSize
+
+    Tracks the rendered width and height of an element and updates whenever it changes size.
+    <DocInfo
+      importStatement={`import { useElementSize, observeResize } from '@clera/ui/hooks'`}
+      sourcePath={`hooks/use-element-size`}
+    />
+
+    <br />
+
+    ## **Purpose and Context**
+
+    Use it when a layout depends on the size of its own container instead of the window, like fitting a number of cards to the width of a panel. The size comes from a `ResizeObserver`, so it follows changes from any cause: a window resize, a sidebar opening or content growing.
+
+    -   **Measured before paint**: The first size is read in a layout effect, so the first visible frame already uses it.
+    -   **No extra renders**: The state only changes when the width or height actually changes.
+    -   **Safe everywhere**: On the server, and in browsers without `ResizeObserver`, the size stays `{ width: 0, height: 0 }`.
+
+    The same folder exports `observeResize`, the plain function the hook is built on, for code outside React components.
+
+    <br />
+
+    ## **Usage**
+
+    <Source className="my-0!" dark code={`
+      import { useElementSize } from '@clera/ui/hooks'
+
+      const Gallery = ({ images }) => {
+        const [ref, { width }] = useElementSize<HTMLDivElement>()
+        const columns = Math.max(1, Math.floor(width / 200))
+
+        return (
+          <div ref={ref} style={{ gridTemplateColumns: \`repeat(\${columns}, 1fr)\` }}>
+            {images.map(image => <img key={image.id} src={image.src} />)}
+          </div>
+        )
+      }
+    `} />
+
+    <br />
+
+    ## **Examples**
+
+    ### **Default**
+
+    Drag the bottom right corner of the box to resize it.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ElementSizeStories.Default} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          const [ref, size] = useElementSize<HTMLDivElement>()
+
+          <div ref={ref} className="resize overflow-auto">
+            {Math.round(size.width)} × {Math.round(size.height)}
+          </div>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Watching Without State**
+
+    `observeResize` calls a function every time an element changes size and returns a function that stops watching. Use it when you need the callback but not React state, like resizing a chart instance. The charts package uses it this way.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ElementSizeStories.ObserveResize} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { observeResize } from '@clera/ui/hooks'
+
+          useEffect(() => {
+            const el = ref.current
+            if (!el) return
+            return observeResize(el, () => chart.resize())
+          }, [])
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **API**
+
+    ### **useElementSize**
+
+    <Source className="my-0!" dark code={`
+      useElementSize<T extends Element>(): readonly [RefObject<T | null>, ElementSize]
+    `} />
+
+    | Returns | Type | Description |
+    | --- | --- | --- |
+    | `[0]` | `RefObject<T \| null>` | Attach to the element to measure. |
+    | `[1]` | `{ width: number, height: number }` | The border box size in pixels. Starts at `0` until the element mounts. |
+
+    ### **observeResize**
+
+    <Source className="my-0!" dark code={`
+      observeResize(target: Element, onResize: () => void): () => void
+    `} />
+
+    | Parameter | Type | Description |
+    | --- | --- | --- |
+    | `target` | `Element` | The element to watch. |
+    | `onResize` | `() => void` | Runs every time the element changes size, including once right after it starts watching. |
+    | Returns | `() => void` | Stops watching. Return it from an effect to clean up. |
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "purpose-and-context", label: "Purpose and Context" },
+        { id: "usage", label: "Usage" },
+        {
+          id: "examples",
+          label: "Examples",
+          children: [
+            { id: "default", label: "Default" },
+            { id: "watching-without-state", label: "Watching Without State" }
+          ]
+        },
+        {
+          id: "api",
+          label: "API",
+          children: [
+            { id: "useelementsize", label: "useElementSize" },
+            { id: "observeresize", label: "observeResize" }
+          ]
+        }
+      ]}
+    />
+  </div>
+</DocsLayout>

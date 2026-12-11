@@ -1,4 +1,4 @@
-import { listComponents } from '../storyIndex'
+import { listComponents, listHooks } from '../storyIndex'
 import type { StoryIndex } from '../storyIndex'
 
 const index: StoryIndex = {
@@ -53,5 +53,49 @@ describe('listComponents', () => {
 
   it('returns an empty list for an empty index', () => {
     expect(listComponents({ entries: {} })).toEqual([])
+  })
+})
+
+describe('listHooks', () => {
+  const hooks: StoryIndex = {
+    entries: {
+      'hooks-overview--docs': {
+        id: 'hooks-overview--docs',
+        title: 'Hooks/Overview',
+        type: 'docs',
+      },
+      'hooks-usemediaquery--default': {
+        id: 'hooks-usemediaquery--default',
+        title: 'Hooks/useMediaQuery',
+        type: 'story',
+      },
+      'hooks-usemediaquery--docs': {
+        id: 'hooks-usemediaquery--docs',
+        title: 'Hooks/useMediaQuery',
+        type: 'docs',
+      },
+      'hooks-useelementsize--docs': {
+        id: 'hooks-useelementsize--docs',
+        title: 'Hooks/useElementSize',
+        type: 'docs',
+      },
+      'ui-button--docs': {
+        id: 'ui-button--docs',
+        title: 'UI/Button',
+        type: 'docs',
+      },
+    },
+  }
+
+  it('lists hooks by their code name and skips the overview page', () => {
+    expect(listHooks(hooks).map(h => h.name)).toEqual([
+      'useElementSize',
+      'useMediaQuery',
+    ])
+  })
+
+  it('links to the docs page of each hook', () => {
+    const hook = listHooks(hooks).find(h => h.name === 'useMediaQuery')
+    expect(hook?.href).toBe('./?path=/docs/hooks-usemediaquery--docs')
   })
 })

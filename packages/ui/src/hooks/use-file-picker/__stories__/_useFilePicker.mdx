@@ -1,0 +1,189 @@
+import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import * as FilePickerStories from "./useFilePicker.stories"
+import { Canvas, PropsTable } from "@clera/docs"
+
+<Meta title="Partials/useFilePicker" tags={["!dev", "!test"]} />
+
+export const toc = [
+  { id: "purpose-and-context", label: "Purpose and Context" },
+  { id: "usage", label: "Usage" },
+  {
+    id: "examples",
+    label: "Examples",
+    children: [
+      { id: "default", label: "Default" },
+      { id: "paste", label: "Paste" },
+      { id: "cloud-drives", label: "Cloud Drives" }
+    ]
+  },
+  { id: "checking-files-without-the-hook", label: "Checking Files Without the Hook" },
+  {
+    id: "api",
+    label: "API",
+    children: [
+      { id: "options", label: "Options" },
+      { id: "returns", label: "Returns" }
+    ]
+  },
+  { id: "accessibility", label: "Accessibility" }
+]
+
+## **Purpose and Context**
+
+Browsers only open the file dialog from a file input. `useFilePicker` owns that input for you and gives back an `open` function, so a button, an icon button, a menu item or a keyboard shortcut can all open the same dialog. `Upload` uses this hook internally.
+
+-   **Any trigger**: Call `open` from anything people can click. The input stays hidden.
+-   **One set of rules**: `accept`, `maxSize` and `maxFiles` apply to every file, whether it came from the dialog, a drop, a paste or a cloud drive.
+-   **Other sources**: `addFiles` takes a `FileList` or an array of files from anywhere, like a paste event or a file your code downloaded from a provider.
+-   **Rejections you can show**: The files that failed a check from the latest batch stay in `rejections` until the next batch or `clearRejections`.
+
+<br />
+
+## **Usage**
+
+Render `inputProps` on an input once, then call `open` from the trigger. Files that pass arrive in `onFilesAdded`.
+
+<Source className="my-0!" dark code={`
+  import { useFilePicker } from '@clera/ui/hooks'
+
+  const AttachButton = ({ files, onAdd }) => {
+    const picker = useFilePicker({
+      accept: 'image/*,.pdf',
+      maxSize: 5 * 1024 * 1024,
+      maxFiles: 3,
+      currentCount: files.length,
+      onFilesAdded: onAdd,
+    })
+
+    return (
+      <>
+        <Button onClick={picker.open}>Choose files</Button>
+        <input {...picker.inputProps} />
+      </>
+    )
+  }
+`} />
+
+<br />
+
+## **Examples**
+
+### **Default**
+
+A button that opens the dialog. Try a file over 5 MB, a file that is not an image or PDF, or more than three files to see the rejections.
+
+<Canvas>
+  <Canvas.Story>
+    <Story of={FilePickerStories.Default} />
+  </Canvas.Story>
+
+  <Canvas.Source>
+    <Source className="my-0!" dark code={`
+      const picker = useFilePicker({
+        accept: 'image/*,.pdf',
+        maxSize: 5 * 1024 * 1024,
+        maxFiles: 3,
+        currentCount: files.length,
+        onFilesAdded: added => setFiles(current => [...current, ...added]),
+      })
+
+      <Button icon={<FiPaperclip />} onClick={picker.open}>Choose files</Button>
+      <input {...picker.inputProps} />
+
+      {picker.rejections.map(rejection => (
+        <p key={rejection.file.name}>{rejection.file.name} was rejected ({rejection.reason})</p>
+      ))}
+    `} />
+  </Canvas.Source>
+</Canvas>
+
+<br />
+
+### **Paste**
+
+`addFiles` accepts files from any source. Here a pasted image goes through the same checks as a picked one.
+
+<Canvas>
+  <Canvas.Story>
+    <Story of={FilePickerStories.Paste} />
+  </Canvas.Story>
+
+  <Canvas.Source>
+    <Source className="my-0!" dark code={`
+      const picker = useFilePicker({ accept: 'image/*', onFilesAdded: attach })
+
+      <textarea
+        onPaste={event => {
+          if (event.clipboardData.files.length === 0) return
+          event.preventDefault()
+          picker.addFiles(event.clipboardData.files)
+        }}
+      />
+    `} />
+  </Canvas.Source>
+</Canvas>
+
+<br />
+
+### **Cloud Drives**
+
+The hook does not talk to any provider. Open the provider's own picker in your code and pass the files it returns to `addFiles`, so they get the same checks. For a full drop area with source buttons, see the <a href="./?path=/docs/ui-upload--docs" target="_top">Sources example on the Upload page</a>.
+
+<Source className="my-0!" dark code={`
+  const picker = useFilePicker({ maxSize: 10 * 1024 * 1024, onFilesAdded: startUploads })
+
+  <Dropdown
+    trigger={<Button icon={<FiPaperclip />} aria-label="Attach files" />}
+    items={[
+      { label: 'From this device', onClick: picker.open },
+      { label: 'Google Drive', onClick: async () => picker.addFiles(await openGooglePicker()) },
+    ]}
+  />
+  <input {...picker.inputProps} />
+`} />
+
+<br />
+
+## **Checking Files Without the Hook**
+
+The rules are also exported as plain functions, for checks on the server or in tests.
+
+<Source className="my-0!" dark code={`
+  import { validateFiles, matchesAccept } from '@clera/ui/hooks'
+
+  const { accepted, rejected } = validateFiles(files, {
+    accept: 'image/*',
+    maxSize: 5 * 1024 * 1024,
+    maxFiles: 3,
+    currentCount: 1,
+  })
+
+  matchesAccept(file, '.pdf,image/*')
+`} />
+
+Files are checked in order. A file fails on its type first, then its size, then the count, so each rejection has a single reason.
+
+<br />
+
+## **API**
+
+### **Options**
+
+<PropsTable of={FilePickerStories} />
+
+### **Returns**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `open` | `() => void` | Opens the native file dialog. Does nothing while `disabled`. |
+| `addFiles` | `(files: FileList \| File[] \| null \| undefined) => void` | Checks files from any source and passes the ones that pass to `onFilesAdded`. |
+| `inputProps` | `FilePickerInputProps` | Props for the hidden file input. Spread them on an `input` once. |
+| `rejections` | `FileRejection[]` | Files that failed a check in the latest batch, each with a `reason` of `type`, `size` or `count`. |
+| `clearRejections` | `() => void` | Empties `rejections`. |
+
+<br />
+
+## **Accessibility**
+
+-   The input is hidden and left out of the tab order, so keyboard users reach the trigger you provide instead. Use a real button or menu item, and give an icon-only trigger an `aria-label`.
+-   Show `rejections` in an element with `role="alert"` so screen readers announce why a file was not added.

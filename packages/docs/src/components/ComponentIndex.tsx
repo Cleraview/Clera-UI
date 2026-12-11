@@ -1,10 +1,19 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { cn } from '@ui/utils/tailwind'
 import { listComponents } from '../utils/storyIndex'
 import type { ComponentLink, StoryIndex } from '../utils/storyIndex'
 
-export const ComponentIndex = () => {
+interface ComponentIndexProps {
+  list?: (index: StoryIndex) => ComponentLink[]
+  linkClassName?: string
+}
+
+export const ComponentIndex = ({
+  list = listComponents,
+  linkClassName,
+}: ComponentIndexProps) => {
   const [components, setComponents] = useState<ComponentLink[] | null>(null)
 
   useEffect(() => {
@@ -12,7 +21,7 @@ export const ComponentIndex = () => {
     fetch('./index.json')
       .then(res => (res.ok ? (res.json() as Promise<StoryIndex>) : null))
       .then(index => {
-        if (active) setComponents(index ? listComponents(index) : [])
+        if (active) setComponents(index ? list(index) : [])
       })
       .catch(() => {
         if (active) setComponents([])
@@ -20,7 +29,7 @@ export const ComponentIndex = () => {
     return () => {
       active = false
     }
-  }, [])
+  }, [list])
 
   if (!components) return null
 
@@ -31,7 +40,10 @@ export const ComponentIndex = () => {
           key={component.href}
           href={component.href}
           target="_top"
-          className="sb-unstyled text-lg! leading-relaxed! font-semibold! tracking-tight text-ds-default! no-underline! hover:underline! underline-offset-4"
+          className={cn(
+            'sb-unstyled text-lg! leading-relaxed! font-semibold! tracking-tight text-ds-default! no-underline! hover:underline! underline-offset-4',
+            linkClassName
+          )}
         >
           {component.name}
         </a>
