@@ -2924,6 +2924,15 @@
             }
           }
         },
+        "control": {
+          "$type": "color",
+          "$value": "{color.neutral.400}",
+          "$extensions": {
+            "mode": {
+              "dark": "{color.neutral.600}"
+            }
+          }
+        },
         "input": {
           "$type": "color",
           "$value": "rgb(255, 255, 255)",

@@ -317,6 +317,7 @@
   --background-color-ds-info-bold-pressed: oklch(37.9% 0.146 265.522);
   --background-color-ds-info-pressed: oklch(80.9% 0.105 251.813);
   --background-color-ds-disabled: oklch(87% 0 0);
+  --background-color-ds-control: oklch(70.8% 0 0);
   --background-color-ds-input: rgb(255, 255, 255);
   --background-color-ds-input-hovered: oklch(97% 0 0);
   --background-color-ds-input-pressed: rgb(255, 255, 255);
@@ -775,6 +776,7 @@
   --background-color-ds-info-bold-pressed: oklch(80.9% 0.105 251.813);
   --background-color-ds-info-pressed: oklch(37.9% 0.146 265.522);
   --background-color-ds-disabled: oklch(37.1% 0 0);
+  --background-color-ds-control: oklch(43.9% 0 0);
   --background-color-ds-input: oklch(26.9% 0 0);
   --background-color-ds-input-hovered: oklch(20.5% 0 0);
   --background-color-ds-input-pressed: oklch(26.9% 0 0);

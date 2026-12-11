@@ -317,6 +317,7 @@
   --background-color-ds-info-bold-pressed: theme(colors.blue.900);
   --background-color-ds-info-pressed: theme(colors.blue.300);
   --background-color-ds-disabled: theme(colors.neutral.300);
+  --background-color-ds-control: theme(colors.neutral.400);
   --background-color-ds-input: rgb(255, 255, 255);
   --background-color-ds-input-hovered: theme(colors.neutral.100);
   --background-color-ds-input-pressed: rgb(255, 255, 255);
@@ -776,6 +777,7 @@
   --background-color-ds-info-bold-pressed: theme(colors.blue.300);
   --background-color-ds-info-pressed: theme(colors.blue.900);
   --background-color-ds-disabled: theme(colors.neutral.700);
+  --background-color-ds-control: theme(colors.neutral.600);
   --background-color-ds-input: theme(colors.neutral.800);
   --background-color-ds-input-hovered: theme(colors.neutral.900);
   --background-color-ds-input-pressed: theme(colors.neutral.800);
