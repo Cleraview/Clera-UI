@@ -288,13 +288,19 @@ export const Upload = forwardRef<HTMLDivElement, UploadProps>(
           >
             {icon ?? <FiUploadCloud />}
           </span>
-          <span id={titleId} className={cn(styles.title, classNames?.title)}>
+          <span
+            id={titleId}
+            className={cn(styles.title({ size }), classNames?.title)}
+          >
             {titleContent}
           </span>
           {descriptionContent && (
             <span
               id={descriptionId}
-              className={cn(styles.description, classNames?.description)}
+              className={cn(
+                styles.description({ size }),
+                classNames?.description
+              )}
             >
               {descriptionContent}
             </span>

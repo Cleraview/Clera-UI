@@ -32,8 +32,26 @@ export const styles = {
     }
   ),
   icon: 'mb-space-xs flex size-10 items-center justify-center rounded-full bg-ds-neutral text-xl text-ds-subtle',
-  title: 'text-label-lg font-medium text-ds-default',
-  description: 'text-label-md text-ds-subtle',
+  title: cva('font-medium text-ds-default', {
+    variants: {
+      size: {
+        sm: 'text-label-sm',
+        md: 'text-label-md',
+        lg: 'text-label-lg',
+      },
+    },
+    defaultVariants: { size: 'md' },
+  }),
+  description: cva('text-ds-subtle', {
+    variants: {
+      size: {
+        sm: 'text-label-sm',
+        md: 'text-label-sm',
+        lg: 'text-label-md',
+      },
+    },
+    defaultVariants: { size: 'md' },
+  }),
   browse: 'font-medium text-ds-link underline-offset-4 hover:underline',
   input: 'sr-only',
   errors: 'flex shrink-0 flex-col gap-1 text-label-sm text-ds-destructive',
