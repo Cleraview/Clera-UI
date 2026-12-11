@@ -57,7 +57,9 @@ export const Alert: React.FC<AlertProps> = ({
       <div className={alertStyles.content}>
         {title && <div className={alertStyles.title}>{title}</div>}
         {description && (
-          <div className={alertStyles.description}>{description}</div>
+          <div className={alertStyles.description({ variant })}>
+            {description}
+          </div>
         )}
       </div>
 
