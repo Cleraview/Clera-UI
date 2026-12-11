@@ -4,8 +4,8 @@ import { forwardRef, useId, useRef, useState } from 'react'
 import { FiUploadCloud } from 'react-icons/fi'
 import { cn } from '@/utils/tailwind/tailwind'
 import {
-  Attachment,
   AttachmentGroup,
+  type AttachmentGroupItem,
   type AttachmentGroupNavigation,
   formatFileSize,
   type AttachmentProgressDisplay,
@@ -18,6 +18,13 @@ import {
 } from '@/components/attachment'
 import { Button } from '@/components/button'
 import { useFilePicker, type FileRejection } from '@/hooks/use-file-picker'
+import {
+  useUploadQueue,
+  type UploadQueue,
+  type UploadQueueItem,
+  type UploadQueueUploadFn,
+  type UseUploadQueueOptions,
+} from '@/hooks/use-upload-queue'
 import { styles } from './styles'
 
 export type UploadRejection = FileRejection
@@ -65,6 +72,11 @@ export interface UploadSource {
   onSelect: (context: UploadSourceContext) => void
 }
 
+export type UploadOptions = Omit<
+  UseUploadQueueOptions<unknown>,
+  'upload' | 'onUploaded'
+>
+
 export interface UploadTitleContext {
   browse: React.ReactNode
   multiple: boolean
@@ -100,6 +112,11 @@ export interface UploadProps extends Omit<
   browseLabel?: string
   icon?: React.ReactNode
   items?: UploadItem[]
+  upload?: UploadQueueUploadFn<unknown>
+  uploadOptions?: UploadOptions
+  onUploaded?: (result: unknown, item: UploadQueueItem<unknown>) => void
+  queue?: UploadQueue<unknown>
+  hideItems?: boolean
   onFilesAdded?: (files: File[]) => void
   onFilesRejected?: (rejections: UploadRejection[]) => void
   onRemove?: (item: UploadItem) => void | Promise<void>
@@ -109,6 +126,21 @@ export interface UploadProps extends Omit<
   formatRejection?: (rejection: UploadRejection) => string
   children?: React.ReactNode
 }
+
+const noUpload: UploadQueueUploadFn<unknown> = () =>
+  Promise.reject(new Error('Upload has no upload function'))
+
+const fromQueue = (item: UploadQueueItem<unknown>): UploadItem => ({
+  id: item.id,
+  name: item.name,
+  size: item.fileSize,
+  type: item.type,
+  status: item.status === 'queued' ? 'uploading' : item.status,
+  progress: item.status === 'queued' ? null : item.progress,
+  error: item.error,
+  href: item.href,
+  previewUrl: item.previewUrl,
+})
 
 export const Upload = forwardRef<HTMLDivElement, UploadProps>(
   (
@@ -137,7 +169,12 @@ export const Upload = forwardRef<HTMLDivElement, UploadProps>(
       description,
       browseLabel = 'browse',
       icon,
-      items = [],
+      items: itemsProp,
+      upload,
+      uploadOptions,
+      onUploaded,
+      queue,
+      hideItems = false,
       onFilesAdded,
       onFilesRejected,
       onRemove,
@@ -151,6 +188,25 @@ export const Upload = forwardRef<HTMLDivElement, UploadProps>(
     },
     ref
   ) => {
+    const internalQueue = useUploadQueue<unknown>({
+      ...uploadOptions,
+      upload: upload ?? noUpload,
+      onUploaded,
+    })
+    const activeQueue = queue ?? (upload ? internalQueue : undefined)
+    const items =
+      itemsProp ?? (activeQueue ? activeQueue.items.map(fromQueue) : [])
+    const addFiles = onFilesAdded ?? activeQueue?.add
+    const removeItem =
+      onRemove ??
+      (activeQueue
+        ? (item: UploadItem) => activeQueue.remove(item.id)
+        : undefined)
+    const retryItem =
+      onRetry ??
+      (activeQueue
+        ? (item: UploadItem) => activeQueue.retry(item.id)
+        : undefined)
     const dragDepth = useRef(0)
     const [dragging, setDragging] = useState(false)
     const picker = useFilePicker({
@@ -161,7 +217,7 @@ export const Upload = forwardRef<HTMLDivElement, UploadProps>(
       currentCount: items.length,
       disabled,
       name,
-      onFilesAdded,
+      onFilesAdded: addFiles,
       onFilesRejected,
     })
     const { rejections } = picker
@@ -232,35 +288,25 @@ export const Upload = forwardRef<HTMLDivElement, UploadProps>(
     const itemLayout = cards ? 'card' : 'row'
     const groupOrientation = orientation ?? (cards ? 'horizontal' : 'vertical')
 
-    const renderItem = (item: UploadItem) => (
-      <Attachment
-        key={item.id}
-        layout={itemLayout}
-        cardOrientation={cardOrientation}
-        progressDisplay={progressDisplay}
-        rounded={rounded}
-        size={size}
-        name={item.name}
-        fileSize={item.size}
-        type={item.type}
-        status={item.status}
-        progress={item.progress}
-        error={item.error}
-        href={item.href}
-        previewUrl={item.previewUrl}
-        disabled={disabled}
-        onRemove={onRemove ? () => onRemove(item) : undefined}
-        onRetry={onRetry ? () => onRetry(item) : undefined}
-        confirmRemove={
-          typeof confirmRemove === 'function'
-            ? confirmRemove(item)
-            : confirmRemove
-        }
-        confirmRetry={
-          typeof confirmRetry === 'function' ? confirmRetry(item) : confirmRetry
-        }
-      />
-    )
+    const attachmentItems = items.map<AttachmentGroupItem>(item => ({
+      id: item.id,
+      name: item.name,
+      fileSize: item.size,
+      type: item.type,
+      status: item.status,
+      progress: item.progress,
+      error: item.error,
+      href: item.href,
+      previewUrl: item.previewUrl,
+      onRemove: removeItem ? () => removeItem(item) : undefined,
+      onRetry: retryItem ? () => retryItem(item) : undefined,
+      confirmRemove:
+        typeof confirmRemove === 'function'
+          ? confirmRemove(item)
+          : confirmRemove,
+      confirmRetry:
+        typeof confirmRetry === 'function' ? confirmRetry(item) : confirmRetry,
+    }))
 
     const hints = [
       maxSize !== undefined ? `Up to ${formatFileSize(maxSize)}` : null,
@@ -272,7 +318,7 @@ export const Upload = forwardRef<HTMLDivElement, UploadProps>(
     const filesFirst = itemsPlacement === 'top' || itemsPlacement === 'start'
     const sideBySide = itemsPlacement === 'start' || itemsPlacement === 'end'
 
-    const files = items.length > 0 && (
+    const files = !hideItems && items.length > 0 && (
       <AttachmentGroup
         aria-label="Files"
         className={styles.files({ sideBySide })}
@@ -280,9 +326,14 @@ export const Upload = forwardRef<HTMLDivElement, UploadProps>(
         navigation={navigation}
         maxHeight={listMaxHeight}
         itemsPerView={itemsPerView}
-      >
-        {items.map(renderItem)}
-      </AttachmentGroup>
+        items={attachmentItems}
+        layout={itemLayout}
+        cardOrientation={cardOrientation}
+        progressDisplay={progressDisplay}
+        rounded={rounded}
+        size={size}
+        disabled={disabled}
+      />
     )
 
     return (

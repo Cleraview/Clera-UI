@@ -11,6 +11,7 @@ export type {
   UploadSource,
   UploadSourceContext,
   UploadRejection,
+  UploadOptions,
 } from './Upload'
 export {
   validateFiles,

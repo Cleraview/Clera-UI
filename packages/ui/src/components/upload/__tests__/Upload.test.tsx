@@ -1,4 +1,5 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
+import { useUploadQueue } from '@/hooks/use-upload-queue'
 import { Upload, matchesAccept, validateFiles, type UploadItem } from '..'
 
 const makeFile = (name: string, type = '', size = 100) => {
@@ -378,5 +379,80 @@ describe('upload validation', () => {
       accepted: [a],
       rejected: [],
     })
+  })
+})
+
+describe('components/Upload with a queue', () => {
+  it('uploads picked files with the upload prop and lists them', async () => {
+    let finish: (value: unknown) => void = () => {}
+    const upload = jest.fn(
+      () =>
+        new Promise(resolve => {
+          finish = resolve
+        })
+    )
+    const onUploaded = jest.fn()
+    render(<Upload upload={upload} onUploaded={onUploaded} />)
+
+    pick([makeFile('a.txt')])
+    expect(upload).toHaveBeenCalledTimes(1)
+    expect(screen.getByTestId('attachment')).toHaveAttribute(
+      'data-status',
+      'uploading'
+    )
+
+    await act(async () => finish({ id: 'f1' }))
+    expect(screen.getByTestId('attachment')).toHaveAttribute(
+      'data-status',
+      'success'
+    )
+    expect(onUploaded).toHaveBeenCalledWith(
+      { id: 'f1' },
+      expect.objectContaining({ name: 'a.txt' })
+    )
+  })
+
+  it('renders a shared queue and lets props override its actions', async () => {
+    const Harness = ({
+      onRemove,
+    }: {
+      onRemove?: (item: UploadItem) => void
+    }) => {
+      const queue = useUploadQueue<{ id: string }>({
+        upload: jest.fn(),
+        initial: [{ id: 'f1' }],
+        toAttachment: record => ({ id: record.id, name: 'saved.pdf' }),
+      })
+      return (
+        <>
+          <Upload queue={queue} onRemove={onRemove} />
+          <output>{queue.items.length}</output>
+        </>
+      )
+    }
+
+    const onRemove = jest.fn()
+    const { unmount } = render(<Harness onRemove={onRemove} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Remove saved.pdf' }))
+    expect(onRemove).toHaveBeenCalledWith(
+      expect.objectContaining({ id: 'f1', name: 'saved.pdf' })
+    )
+    unmount()
+
+    render(<Harness />)
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Remove saved.pdf' }))
+    })
+    expect(screen.getByRole('status')).toHaveTextContent('0')
+  })
+
+  it('hides its own list with hideItems', () => {
+    render(
+      <Upload
+        hideItems
+        items={[{ id: '1', name: 'a.txt', status: 'success' }]}
+      />
+    )
+    expect(screen.queryByTestId('attachment')).not.toBeInTheDocument()
   })
 })
