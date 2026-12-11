@@ -333,7 +333,7 @@
           "$value": "{color.neutral.500}",
           "$extensions": {
             "mode": {
-              "dark": "{color.neutral.300}"
+              "dark": "{color.neutral.500}"
             }
           }
         },

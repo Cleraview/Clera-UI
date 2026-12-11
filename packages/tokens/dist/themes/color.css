@@ -494,7 +494,7 @@
   --text-color-ds-discovery: theme(colors.purple.300);
   --text-color-ds-info: theme(colors.blue.300);
   --text-color-ds-subtle: theme(colors.neutral.400);
-  --text-color-ds-subtlest: theme(colors.neutral.300);
+  --text-color-ds-subtlest: theme(colors.neutral.500);
   --text-color-ds-link: theme(colors.teal.400);
   --text-color-ds-link-pressed: theme(colors.teal.300);
   --text-color-ds-link-visited: theme(colors.neutral.400);
