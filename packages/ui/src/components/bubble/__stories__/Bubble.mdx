@@ -1,0 +1,792 @@
+import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import * as BubbleStories from "./Bubble.stories"
+import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera/docs"
+import { bubbleGroupArgTypes } from "./bubbleGroupArgTypes"
+import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes, videoArgTypes } from "./partsArgTypes"
+
+<Meta title="UI/Bubble" of={BubbleStories} />
+
+<DocsLayout>
+  <div>
+    # Bubble
+
+    A chat message with its sender, time, delivery status and any files sent with it.
+    <DocInfo
+      importStatement={`import { Bubble, BubbleGroup, BubbleImage, BubbleAudio } from '@clera-ui/bubble'`}
+      sourcePath={`components/bubble`}
+    />
+
+    <br />
+
+    ## **Purpose and Context**
+
+    Use bubbles for conversations, like direct messages, support chat, comment threads that read like chat, or an assistant.
+
+    -   **Two sides**: `start` for messages from others and `end` for your own, each with its own color by default.
+    -   **Runs of messages**: `BubbleGroup` joins messages from the same sender, shows the name once on top and the avatar and time once at the bottom.
+    -   **Delivery**: `status` shows sending, sent, delivered and read, and a failed message gets "Not sent" with a retry button.
+    -   **More than text**: `attachments` takes files or media, `actions` adds buttons like reply, and `typing` shows that someone is writing.
+
+    <br />
+
+    ## **Examples**
+
+    ### **Default**
+
+    A message from someone else, with the sender, an avatar and the time.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={BubbleStories.Default} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { Bubble } from '@clera-ui/bubble'
+          import { Avatar } from '@clera-ui/avatar'
+
+          <Bubble
+            name="Daniela Moore"
+            avatar={<Avatar name="Daniela Moore" src={src} size="sm" />}
+            time="9:41"
+          >
+            Are we still on for the design review at 3?
+          </Bubble>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Sent**
+
+    Your own message sits on the `end` side in the primary color, with its delivery status next to the time.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={BubbleStories.Sent} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Bubble side="end" time="9:41" status="read">
+            Yes, I booked the small room.
+          </Bubble>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Variants**
+
+    `light` and `primary` are the defaults for each side. `outline` suits quieter messages like system notes. `success`, `info`, `warning` and `destructive` are bold colors for messages from a bot or the system.
+
+    Bold colors share one set of color roles. Text and icons are light, subtitles like a quoted line are a slightly dimmer light, and the side bar of a quote or link preview is a darker shade of the bubble color. Only `warning` uses dark text, so it stays readable on orange. Parts inside the bubble pick these roles up on their own, in light and dark themes.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={BubbleStories.Variants} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Bubble variant="light">Light, the default for messages from others.</Bubble>
+          <Bubble side="end" variant="primary">Primary, the default for your own messages.</Bubble>
+          <Bubble variant="outline">Outline, for quieter messages like system notes.</Bubble>
+          <Bubble variant="success">
+            <BubbleQuote author="Payments">Invoice #2041</BubbleQuote>
+            Success, for confirmations like a payment received.
+          </Bubble>
+          <Bubble variant="info">Info, for neutral notices from a bot or the system.</Bubble>
+          <Bubble variant="warning">Warning keeps dark text so it stays readable on orange.</Bubble>
+          <Bubble variant="destructive">Destructive, for failures that need attention.</Bubble>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Statuses**
+
+    The icon next to the time shows where your message is. Read turns it to the selected color. A failed message always shows its error, even in the middle of a run, and a retry button when you pass `onRetry`. See Error Messages below to change the text or icon.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={BubbleStories.Statuses} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Bubble side="end" status="sending">Status: sending</Bubble>
+          <Bubble side="end" status="sent">Status: sent</Bubble>
+          <Bubble side="end" status="delivered">Status: delivered</Bubble>
+          <Bubble side="end" status="read">Status: read</Bubble>
+          <Bubble side="end" status="error" onRetry={() => resend(message)}>This one did not go through.</Bubble>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Error Messages**
+
+    Say why a message failed with `errorMessage`, and swap the alert icon with `statusIcons.error`. `statusIcons` takes your own icon for any status, like a custom read receipt. Pass `errorMessage={false}` to show only the icon. Screen readers still hear "Not sent", or `statusLabels.error` when you set it.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={BubbleStories.ErrorMessages} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { WifiOff, OctagonX } from 'lucide-react'
+
+          <Bubble side="end" status="error" errorMessage="File is over 25 MB" onRetry={retry}>
+            Here is the full recording.
+          </Bubble>
+          <Bubble side="end" status="error" errorMessage="No connection" statusIcons={{ error: <WifiOff /> }} onRetry={retry}>
+            Running a bit late.
+          </Bubble>
+          <Bubble side="end" status="error" errorMessage={false} statusIcons={{ error: <OctagonX /> }}>
+            Only the icon shows here.
+          </Bubble>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Grouped**
+
+    Wrap messages from the same sender in a `BubbleGroup`. It passes the side, name and avatar to each message and works out which one is first, in the middle and last.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={BubbleStories.Grouped} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { Bubble, BubbleGroup } from '@clera-ui/bubble'
+
+          <BubbleGroup name="Daniela Moore" avatar={<Avatar name="Daniela Moore" src={src} size="sm" />}>
+            <Bubble>Morning!</Bubble>
+            <Bubble>I pushed the new avatar sizes.</Bubble>
+            <Bubble time="9:41">Can you take a look before lunch?</Bubble>
+          </BubbleGroup>
+
+          <BubbleGroup side="end">
+            <Bubble>Sure, looking now.</Bubble>
+            <Bubble time="9:43" status="read">The xl size feels right.</Bubble>
+          </BubbleGroup>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Tail**
+
+    Set `tail` on a message or a `BubbleGroup` to point the bubble at the sender. Only a single message or the last one in a run gets the tail, so a run reads as one speech bubble. Every message in the run keeps room for the tail, with or without an avatar, so the run stays lined up. It mirrors for your own messages and keeps the border on `outline`.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={BubbleStories.Tail} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <BubbleGroup name="Daniela Moore" avatar={<Avatar name="Daniela Moore" src={src} size="sm" />} tail>
+            <Bubble>Morning!</Bubble>
+            <Bubble time="9:41">Can you take a look before lunch?</Bubble>
+          </BubbleGroup>
+          <BubbleGroup side="end" tail>
+            <Bubble>Sure, looking now.</Bubble>
+            <Bubble time="9:43" status="read">The xl size feels right.</Bubble>
+          </BubbleGroup>
+          <Bubble variant="outline" tail>Outline keeps its border around the tail.</Bubble>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **With Attachments**
+
+    Anything in `attachments` sits above the message. An `AttachmentGroup` fits, and so does a queue from `useUploadQueue` while files upload.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={BubbleStories.WithAttachments} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Bubble
+            name="Daniela Moore"
+            time="9:41"
+            attachments={<AttachmentGroup layout="card" size="sm" items={message.files} />}
+          >
+            Photos and notes from Friday.
+          </Bubble>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **With Actions**
+
+    `actions` shows on hover and when focus is inside the message, on the outer side of the bubble.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={BubbleStories.WithActions} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Bubble
+            name="Daniela Moore"
+            time="9:41"
+            actions={
+              <>
+                <Button size="xs" variant="ghost" icon={<FiCornerUpLeft />} aria-label="Reply" />
+                <Button size="xs" variant="ghost" icon={<FiSmile />} aria-label="React" />
+              </>
+            }
+          >
+            Are we still on for the design review at 3?
+          </Bubble>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Inside Actions**
+
+    With `actionsPlacement="inside"` the actions line up with the content inside the bubble and stay visible. Use one icon button or several, including a dropdown menu.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={BubbleStories.InsideActions} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Bubble
+            actionsPlacement="inside"
+            actions={
+              <>
+                <Button size="xs" variant="ghost" icon={<FiDownload />} aria-label="Download" />
+                <Dropdown
+                  align="end"
+                  width={180}
+                  trigger={<Button size="xs" variant="ghost" icon={<FiMoreHorizontal />} aria-label="More actions" />}
+                  items={['Reply', 'Forward', { type: 'separator' }, 'Delete']}
+                />
+              </>
+            }
+          >
+            Here are the signed contracts.
+          </Bubble>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Corner Actions**
+
+    Set `actionsPlacement` to `top-left`, `top-right`, `bottom-left` or `bottom-right` to float the actions in a small toolbar on that corner of the bubble. It shows on hover and when focus is inside the message.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={BubbleStories.CornerActions} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          const toolbar = (
+            <>
+              <Button size="xs" variant="ghost" icon={<FiSmile />} aria-label="React" />
+              <Button size="xs" variant="ghost" icon={<FiCornerUpLeft />} aria-label="Reply" />
+              <Button size="xs" variant="ghost" icon={<FiMoreHorizontal />} aria-label="More actions" />
+            </>
+          )
+
+          <Bubble actionsPlacement="top-right" actions={toolbar}>Toolbar on the top right corner.</Bubble>
+          <Bubble side="end" actionsPlacement="top-left" actions={toolbar}>Top left suits your own messages.</Bubble>
+          <Bubble actionsPlacement="bottom-right" actions={toolbar}>Or along the bottom edge.</Bubble>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Uploading**
+
+    Pass `progress` from 0 to 100 while a message uploads, or `null` when the size is not known yet. Pick how it looks with `progressVariant`. A thin `bar` sits at the bottom of the bubble, `border` traces its outline, and `skeleton` covers it with a shimmer and the percent, for media that is not ready yet. Pair it with an inside cancel button.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={BubbleStories.Uploading} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Bubble
+            side="end"
+            progress={progress}
+            actionsPlacement="inside"
+            actions={<Button size="xs" variant="ghost" icon={<FiX />} aria-label="Cancel upload" onClick={cancel} />}
+          >
+            quarterly-report.pdf
+          </Bubble>
+          <Bubble side="end" progress={progress} progressVariant="border">Sending the recording now.</Bubble>
+          <Bubble side="end" progress={progress} progressVariant="skeleton">
+            <img src={preview} alt="Team photo" className="h-32 w-48 object-cover" />
+          </Bubble>
+          <Bubble side="end" variant="light" progress={null}>Preparing the upload.</Bubble>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Reactions**
+
+    `reactions` pins emoji under the bubble, one or several. An `emoji` can be text or any element, like a custom image. `count` shows when it is above one, and `selected` marks your own. Add `onReactionClick` to make each one a toggle button.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={BubbleStories.Reactions} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Bubble reactions={[{ emoji: '❤️', label: 'Heart' }]}>See you at 3.</Bubble>
+
+          const [reactions, setReactions] = useState([
+            { emoji: '👍', count: 3, label: 'Thumbs up' },
+            { emoji: '🎉', count: 1, selected: true, label: 'Party' },
+            { emoji: '❤️', count: 2, label: 'Heart' },
+          ])
+
+          <Bubble
+            side="end"
+            reactions={reactions}
+            onReactionClick={(reaction, index) => toggleReaction(index)}
+          >
+            Shipped the new avatar badge.
+          </Bubble>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Many Reactions**
+
+    Past `maxReactions`, 4 by default, the rest collapse into a `+N` chip and the row never wraps. Your own reactions always keep a visible slot so you can take them back in one click. Counts above a thousand are shortened, like `1.2K`. Open `+N` to see the rest in a dropdown menu, where you can also toggle them when `onReactionClick` is set. Pass `renderReactionsOverflow` to use your own popover or dialog instead. It gets the trigger button and the hidden reactions.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={BubbleStories.ManyReactions} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Bubble
+            reactions={reactions}
+            maxReactions={4}
+            onReactionClick={(reaction, index) => toggleReaction(index)}
+          >
+            Design review moved to Thursday.
+          </Bubble>
+
+          <Bubble
+            reactions={reactions}
+            renderReactionsOverflow={(trigger, { hidden }) => (
+              <Popover trigger={trigger}>
+                <WhoReacted reactions={hidden} />
+              </Popover>
+            )}
+          >
+            Your own popover instead of the menu.
+          </Bubble>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Reactions Summary**
+
+    For busy group chats, `reactionsLayout="summary"` shows one pill with the three most used emoji and the total. Screen readers hear every reaction with its count. Open it to see every reaction in a dropdown menu, or replace the menu with `renderReactionsOverflow`.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={BubbleStories.ReactionsSummary} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Bubble reactions={reactions} reactionsLayout="summary">
+            Design review moved to Thursday.
+          </Bubble>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Typing**
+
+    `typing` shows three dots instead of a message. The dots stay still for people who reduce motion.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={BubbleStories.Typing} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Bubble avatar={<Avatar name="Daniela Moore" src={src} size="sm" />} typing typingLabel="Daniela is typing" />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Conversation**
+
+    A thread inside a container with `role="log"`, so new messages are announced. Send a message to see it fail and retry it.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={BubbleStories.Conversation} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <div role="log" aria-label="Conversation">
+            <BubbleGroup name="Daniela Moore" avatar={danielaAvatar}>
+              <Bubble time="9:40">Do you have the latest brand file?</Bubble>
+            </BubbleGroup>
+            <BubbleGroup side="end">
+              {sent.map(message => (
+                <Bubble key={message.id} status={message.status} onRetry={() => resend(message)}>
+                  {message.text}
+                </Bubble>
+              ))}
+            </BubbleGroup>
+            <Bubble avatar={danielaAvatar} typing typingLabel="Daniela is typing" />
+          </div>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **Message Parts**
+
+    Parts go inside a `Bubble` as children, before or after the text. They pick up the bubble colors, so they read well on `primary`, `light` and `outline`, in light and dark themes.
+
+    <br />
+
+    ### **Image Message**
+
+    `BubbleImage` shows one photo or a grid of up to four. Past `max` the last tile counts the rest. Put the caption in `caption` so it sits under the photos with the right spacing, and use `onImageClick` to open a viewer.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={BubbleStories.ImageMessage} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Bubble name="Daniela Moore" avatar={avatar}>
+            <BubbleImage
+              images={[{ src: offsite, alt: 'Team sharing ideas' }]}
+              caption="From the offsite on Friday."
+            />
+          </Bubble>
+          <Bubble side="end">
+            <BubbleImage images={photos} onImageClick={index => openViewer(index)} />
+          </Bubble>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Audio Message**
+
+    `BubbleAudio` plays a voice message. Click the waveform or use the arrow keys to seek, and switch the speed between 1x, 1.5x and 2x. Set `showStop` for a stop button that appears once playback starts and goes back to the beginning. Pass your own `waveform` levels from 0 to 1, or one is drawn from the source.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={BubbleStories.AudioMessage} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Bubble name="Daniela Moore" avatar={avatar}>
+            <BubbleAudio src={voiceNote} duration={8} />
+          </Bubble>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Video Message**
+
+    `BubbleVideo` shows the poster, a play button and the length, then plays inline. Add a `caption` under it, or pass `onPlay` to open your own player.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={BubbleStories.VideoMessage} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Bubble name="Daniela Moore" avatar={avatar}>
+            <BubbleVideo src={clip} poster={poster} duration={5} caption="Short clip from the walk." />
+          </Bubble>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **File Message**
+
+    `BubbleFile` shows the type icon, name, size and a download link. Pair it with `progress` and an inside cancel button while it uploads.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={BubbleStories.FileMessage} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Bubble name="Daniela Moore" avatar={avatar}>
+            <BubbleFile name="quarterly-report.pdf" size={2_400_000} href={reportUrl} />
+          </Bubble>
+          <Bubble
+            side="end"
+            progress={64}
+            actionsPlacement="inside"
+            actions={<Button size="xs" variant="ghost" icon={<FiX />} aria-label="Cancel upload" />}
+          >
+            <BubbleFile name="brand-assets.zip" size={48_000_000} />
+          </Bubble>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Link Preview**
+
+    `BubbleLinkPreview` shows the site, title, description and image of a shared link, and opens it in a new tab.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={BubbleStories.LinkPreview} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Bubble side="end">
+            Our new dashboard is live clera.dev/dashboard
+            <BubbleLinkPreview
+              href="https://clera.dev/dashboard"
+              siteName="Clera"
+              title="Dashboard overview"
+              description="Track every project, team and release in one place."
+              image={preview}
+            />
+          </Bubble>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Quote**
+
+    `BubbleQuote` shows the message being replied to above the reply. Add `onClick` to jump to the original.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={BubbleStories.Quote} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Bubble side="end">
+            <BubbleQuote author="Daniela Moore" onClick={() => scrollTo(original)}>
+              Are we still on for the design review at 3?
+            </BubbleQuote>
+            Yes, I booked the small room.
+          </Bubble>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Custom Icons**
+
+    Every built in icon can be swapped. Parts take an `icons` object, like `{ play, pause, stop }` on `BubbleAudio`, `{ play }` on `BubbleVideo` and `{ file, download }` on `BubbleFile`. `BubbleQuote` and `BubbleLinkPreview` take an `icon`, and `Bubble` takes `statusIcons` for any status.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={BubbleStories.CustomIcons} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { MdPlayArrow, MdPause, MdStop } from 'react-icons/md'
+          import { FileCode, CircleArrowDown, Reply, Eye } from 'lucide-react'
+
+          <Bubble side="end">
+            <BubbleAudio
+              src={voiceNote}
+              duration={6}
+              showStop
+              icons={{ play: <MdPlayArrow />, pause: <MdPause />, stop: <MdStop /> }}
+            />
+          </Bubble>
+          <Bubble side="end">
+            <BubbleFile
+              name="design-tokens.json"
+              size={18_000}
+              href={tokensUrl}
+              icons={{ file: <FileCode />, download: <CircleArrowDown /> }}
+            />
+          </Bubble>
+          <Bubble side="end">
+            <BubbleQuote author="Daniela Moore" icon={<Reply />}>Are we still on for the design review at 3?</BubbleQuote>
+            Yes, see you there.
+          </Bubble>
+          <Bubble side="end" status="read" statusIcons={{ read: <Eye /> }} time="9:41">
+            Your own read receipt icon.
+          </Bubble>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **Accessibility**
+
+    -   Put the conversation in a container with `role="log"` and a label, so screen readers announce new messages without moving focus.
+    -   Each `BubbleGroup` is a group named after the sender when `name` is text.
+    -   Status icons have hidden text, like "Read", and a failed message is announced as an alert.
+    -   Reactions are a group named by `reactionsLabel`. Each reads its `label` and count, and becomes a toggle button with `aria-pressed` when you pass `onReactionClick`. The `+N` chip reads "N more reactions", and the summary pill reads every reaction.
+    -   Upload progress is a `progressbar` named by `progressLabel` with its current value, or no value while indeterminate.
+    -   Images keep their `alt` text, and the last tile of a grid reads how many photos are hidden.
+    -   The voice message player is a group with a play button, a seek slider that reads "0:05 of 0:42" and a speed button.
+    -   File downloads and link previews are real links, and link previews open in a new tab.
+    -   The typing indicator has `role="status"` and reads `typingLabel`.
+    -   Actions stay in the tab order even while hidden, and show as soon as focus reaches them.
+
+    <br />
+
+    ## **API**
+
+    <PropsTable />
+
+    ### **BubbleGroup**
+
+    <PropsTable argTypes={bubbleGroupArgTypes} />
+
+    ### **BubbleImage**
+
+    <PropsTable argTypes={imageArgTypes} />
+
+    ### **BubbleAudio**
+
+    <PropsTable argTypes={audioArgTypes} />
+
+    ### **BubbleVideo**
+
+    <PropsTable argTypes={videoArgTypes} />
+
+    ### **BubbleFile**
+
+    <PropsTable argTypes={fileArgTypes} />
+
+    ### **BubbleLinkPreview**
+
+    <PropsTable argTypes={linkArgTypes} />
+
+    ### **BubbleQuote**
+
+    <PropsTable argTypes={quoteArgTypes} />
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "purpose-and-context", label: "Purpose and Context" },
+        {
+          id: "examples",
+          label: "Examples",
+          children: [
+            { id: "default", label: "Default" },
+            { id: "sent", label: "Sent" },
+            { id: "variants", label: "Variants" },
+            { id: "statuses", label: "Statuses" },
+            { id: "error-messages", label: "Error Messages" },
+            { id: "grouped", label: "Grouped" },
+            { id: "tail", label: "Tail" },
+            { id: "with-attachments", label: "With Attachments" },
+            { id: "with-actions", label: "With Actions" },
+            { id: "inside-actions", label: "Inside Actions" },
+            { id: "corner-actions", label: "Corner Actions" },
+            { id: "uploading", label: "Uploading" },
+            { id: "reactions", label: "Reactions" },
+            { id: "many-reactions", label: "Many Reactions" },
+            { id: "reactions-summary", label: "Reactions Summary" },
+            { id: "typing", label: "Typing" },
+            { id: "conversation", label: "Conversation" }
+          ]
+        },
+        {
+          id: "message-parts",
+          label: "Message Parts",
+          children: [
+            { id: "image-message", label: "Image Message" },
+            { id: "audio-message", label: "Audio Message" },
+            { id: "video-message", label: "Video Message" },
+            { id: "file-message", label: "File Message" },
+            { id: "link-preview", label: "Link Preview" },
+            { id: "quote", label: "Quote" },
+            { id: "custom-icons", label: "Custom Icons" }
+          ]
+        },
+        { id: "accessibility", label: "Accessibility" },
+        {
+          id: "api",
+          label: "API",
+          children: [
+            { id: "bubblegroup", label: "BubbleGroup" },
+            { id: "bubbleimage", label: "BubbleImage" },
+            { id: "bubbleaudio", label: "BubbleAudio" },
+            { id: "bubblevideo", label: "BubbleVideo" },
+            { id: "bubblefile", label: "BubbleFile" },
+            { id: "bubblelinkpreview", label: "BubbleLinkPreview" },
+            { id: "bubblequote", label: "BubbleQuote" }
+          ]
+        }
+      ]}
+    />
+  </div>
+</DocsLayout>

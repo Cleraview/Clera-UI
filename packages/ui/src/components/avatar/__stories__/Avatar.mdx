@@ -1,0 +1,293 @@
+import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import * as AvatarStories from "./Avatar.stories"
+import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera/docs"
+import { avatarGroupArgTypes } from "./avatarGroupArgTypes"
+
+<Meta title="UI/Avatar" of={AvatarStories} />
+
+<DocsLayout>
+  <div>
+    # Avatar
+
+    A picture, initials or icon that stands for a person, a team or a thing.
+    <DocInfo
+      importStatement={`import { Avatar, AvatarGroup } from '@clera-ui/avatar'`}
+      sourcePath={`components/avatar`}
+    />
+
+    <br />
+
+    ## **Purpose and Context**
+
+    Avatars help people recognize who did something, who is in a conversation or who owns an item. They show up in comments, chat, lists of members and account menus.
+
+    -   **Always something to show**: The image shows when it loads. Before that, and if it fails, the initials from `name` show, and without a name a person icon does.
+    -   **Stable colors**: The color behind the initials comes from the name, so the same person gets the same color everywhere.
+    -   **Groups**: `AvatarGroup` overlaps avatars, shares their size and collapses the rest into `+N`.
+
+    <br />
+
+    ## **Examples**
+
+    ### **Default**
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AvatarStories.Default} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { Avatar } from '@clera-ui/avatar'
+
+          <Avatar name="Daniela Moore" src="/people/daniela.jpg" />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Fallbacks**
+
+    An image, initials when there is no image, initials again when the image fails, a custom `icon`, and the person icon when there is no name. Give an avatar with no name an `aria-label` so it still has an accessible name.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AvatarStories.Fallbacks} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Avatar name="Daniela Moore" src="/people/daniela.jpg" />
+          <Avatar name="Rafael Ortiz" />
+          <Avatar name="Mei Tanaka" src="/missing-image.png" />
+          <Avatar name="Assistant" icon={<FiCpu />} />
+          <Avatar aria-label="Guest" />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Sizes**
+
+    `xs` is 20px, `sm` 24px, `md` 32px and the default, `lg` 40px and `xl` 56px. Use `xs` and `sm` inside text and tables, `md` in lists and chat, and `lg` or `xl` on profile pages.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AvatarStories.Sizes} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Avatar size="xs" name="Daniela Moore" src={src} />
+          <Avatar size="sm" name="Daniela Moore" src={src} />
+          <Avatar size="md" name="Daniela Moore" src={src} />
+          <Avatar size="lg" name="Daniela Moore" src={src} />
+          <Avatar size="xl" name="Daniela Moore" src={src} />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Shapes**
+
+    Circles stand for people. Squares stand for teams, projects and organizations, so the two are easy to tell apart in the same list.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AvatarStories.Shapes} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Avatar name="Daniela Moore" src={src} />
+          <Avatar shape="square" name="Design Team" icon={<FiUsers />} />
+          <Avatar shape="square" name="Clera Labs" />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Colors**
+
+    Set `color` to pick one yourself. Each color pairs a soft background with a strong text color, so initials stay readable in both themes.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AvatarStories.Colors} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Avatar name="Rafael Ortiz" color="teal" />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Status**
+
+    `status` adds a presence dot and reads the status after the name, like "Daniela Moore, Online". Change the words with `statusLabel`.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AvatarStories.Status} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Avatar name="Daniela Moore" src={src} status="online" />
+          <Avatar name="Daniela Moore" src={src} status="away" />
+          <Avatar name="Daniela Moore" src={src} status="busy" />
+          <Avatar name="Daniela Moore" src={src} status="offline" statusLabel="Last seen yesterday" />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Badge**
+
+    `badge` takes any icon or element, from `react-icons`, `lucide-react` or your own JSX, and shows it in a small circle on a corner. Restyle it with `badgeClassName` and describe it with `badgeLabel`, which is read after the name. A badge takes the place of the status dot, and the status stays in the accessible name.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AvatarStories.Badge} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { Check, Star } from 'lucide-react'
+
+          <Avatar
+            name="Daniela Moore"
+            src={src}
+            badge={<Check strokeWidth={3} />}
+            badgeLabel="Verified"
+            badgeClassName="bg-ds-selected-bold text-ds-inverse"
+          />
+          <Avatar name="Daniela Moore" src={src} badge={<Star />} badgeLabel="Favorite" badgeClassName="text-ds-warning" />
+          <Avatar
+            name="Mei Tanaka"
+            badge={<img src={inviterSrc} alt="" className="size-full object-cover" />}
+            badgeLabel="Invited by James Carter"
+            badgeClassName="size-5 p-0"
+          />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Badge Placement**
+
+    `badgePlacement` puts the badge or the status dot on `bottom-right`, `bottom-left`, `top-right` or `top-left`.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AvatarStories.BadgePlacement} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Avatar name="Daniela Moore" src={src} status="online" badgePlacement="bottom-right" />
+          <Avatar name="Daniela Moore" src={src} status="online" badgePlacement="bottom-left" />
+          <Avatar name="Daniela Moore" src={src} status="online" badgePlacement="top-right" />
+          <Avatar name="Daniela Moore" src={src} status="online" badgePlacement="top-left" />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Group**
+
+    Avatars in a group overlap with a ring in the surface color. `size` and `shape` on the group apply to every avatar, and the people past `max` collapse into `+N`.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AvatarStories.Group} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { Avatar, AvatarGroup } from '@clera-ui/avatar'
+
+          <AvatarGroup max={4}>
+            <Avatar name="Daniela Moore" src={daniela} />
+            <Avatar name="James Carter" src={james} />
+            <Avatar name="Christina Wocin" src={christina} />
+            <Avatar name="Anthony White" src={anthony} />
+            <Avatar name="Sarah Corneli" src={sarah} />
+          </AvatarGroup>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Group From Items**
+
+    Pass `items` instead of children to skip the `map`. When you only load the first few people, set `total` so `+N` counts everyone else.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AvatarStories.GroupFromItems} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <AvatarGroup size="sm" items={members.slice(0, 3)} total={members.length} />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **Accessibility**
+
+    -   Each avatar has `role="img"` with the name as its label, so screen readers read one name instead of the initials.
+    -   The `+N` avatar reads "N more people". Change it with `overflowLabel`, and set the group label with `aria-label`.
+    -   Status is never shown by color alone to screen readers. It is part of the accessible name.
+
+    <br />
+
+    ## **API**
+
+    <PropsTable />
+
+    ### **AvatarGroup**
+
+    <PropsTable argTypes={avatarGroupArgTypes} />
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "purpose-and-context", label: "Purpose and Context" },
+        {
+          id: "examples",
+          label: "Examples",
+          children: [
+            { id: "default", label: "Default" },
+            { id: "fallbacks", label: "Fallbacks" },
+            { id: "sizes", label: "Sizes" },
+            { id: "shapes", label: "Shapes" },
+            { id: "colors", label: "Colors" },
+            { id: "status", label: "Status" },
+            { id: "badge", label: "Badge" },
+            { id: "badge-placement", label: "Badge Placement" },
+            { id: "group", label: "Group" },
+            { id: "group-from-items", label: "Group From Items" }
+          ]
+        },
+        { id: "accessibility", label: "Accessibility" },
+        { id: "api", label: "API", children: [{ id: "avatargroup", label: "AvatarGroup" }] }
+      ]}
+    />
+  </div>
+</DocsLayout>

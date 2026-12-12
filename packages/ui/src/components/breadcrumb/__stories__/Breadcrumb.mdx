@@ -1,0 +1,206 @@
+import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import * as BreadcrumbStories from "./Breadcrumb.stories"
+import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera/docs"
+
+<Meta title="UI/Breadcrumb" of={BreadcrumbStories} />
+
+<DocsLayout>
+  <div>
+    # Breadcrumb
+
+    A trail of links that shows where the current page sits and lets people go back up.
+    <DocInfo
+      importStatement={`import { Breadcrumb } from '@clera-ui/breadcrumb'`}
+      sourcePath={`components/breadcrumb`}
+    />
+
+    <br />
+
+    ## **Purpose and Context**
+
+    Use a breadcrumb on pages that sit inside a hierarchy, like a file inside folders or a setting inside a project. It answers "where am I" and gives a one click way back to any level above.
+
+    -   **Data in, trail out**: Pass the pages as `items`. The last one is the current page and is not a link.
+    -   **Works with your router**: `renderLink` renders each link, so Next.js `Link` or any router link fits.
+    -   **Long trails**: `maxItems` moves the middle pages into a menu so the trail stays on one line.
+
+    Skip it on top level pages and in flat apps with only one or two levels, where it repeats the main navigation.
+
+    <br />
+
+    ## **Examples**
+
+    ### **Default**
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={BreadcrumbStories.Default} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { Breadcrumb } from '@clera-ui/breadcrumb'
+
+          <Breadcrumb
+            items={[
+              { label: 'Home', href: '/' },
+              { label: 'Projects', href: '/projects' },
+              { label: 'Clera Design System', href: '/projects/clera' },
+              { label: 'Settings', href: '/projects/clera/settings' },
+              { label: 'Members' },
+            ]}
+          />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **With Icons**
+
+    Add an `icon` to an item. Keep icons to the first item or to items whose type matters, like folders and files.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={BreadcrumbStories.WithIcons} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Breadcrumb
+            items={[
+              { label: 'Home', href: '/', icon: <FiHome /> },
+              { label: 'Documents', href: '/documents', icon: <FiFolder /> },
+              { label: 'Quarterly report.pdf' },
+            ]}
+          />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Collapsed**
+
+    With more items than `maxItems`, the middle ones move into a menu behind a "more" button. `itemsBeforeCollapse` and `itemsAfterCollapse` set how many stay on each side.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={BreadcrumbStories.Collapsed} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Breadcrumb items={pages} maxItems={3} itemsAfterCollapse={2} />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Separators**
+
+    The default is a chevron. Pass text or any icon as `separator`.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={BreadcrumbStories.Separators} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Breadcrumb items={pages} />
+          <Breadcrumb items={pages} separator="/" />
+          <Breadcrumb items={pages} separator={<FiSlash />} />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Sizes**
+
+    `sm` is 12px for dense headers and `md` is 14px and the default.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={BreadcrumbStories.Sizes} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Breadcrumb size="sm" items={pages} />
+          <Breadcrumb size="md" items={pages} />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Long Labels**
+
+    Labels longer than 240px end with an ellipsis, and the trail wraps when it runs out of room.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={BreadcrumbStories.LongLabels} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: folder.name, href: folder.url }, { label: file.name }]} />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **Router Links**
+
+    By default links are plain `a` elements. Pass `renderLink` to use your router, and spread the props it gets.
+
+    <Source className="my-0!" dark code={`
+      import Link from 'next/link'
+
+      <Breadcrumb items={pages} renderLink={(item, props) => <Link {...props} />} />
+    `} />
+
+    <br />
+
+    ## **Accessibility**
+
+    -   The trail is a `nav` labelled "Breadcrumb" with an ordered list inside. Change the label with `aria-label` when a page has more than one.
+    -   The last item has `aria-current="page"` and is plain text.
+    -   Separators are hidden from screen readers, so the list reads as links only.
+    -   The collapsed menu opens from a button named "Show hidden pages", and its items are reachable with the arrow keys.
+
+    <br />
+
+    ## **API**
+
+    <PropsTable />
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "purpose-and-context", label: "Purpose and Context" },
+        {
+          id: "examples",
+          label: "Examples",
+          children: [
+            { id: "default", label: "Default" },
+            { id: "with-icons", label: "With Icons" },
+            { id: "collapsed", label: "Collapsed" },
+            { id: "separators", label: "Separators" },
+            { id: "sizes", label: "Sizes" },
+            { id: "long-labels", label: "Long Labels" }
+          ]
+        },
+        { id: "router-links", label: "Router Links" },
+        { id: "accessibility", label: "Accessibility" },
+        { id: "api", label: "API" }
+      ]}
+    />
+  </div>
+</DocsLayout>

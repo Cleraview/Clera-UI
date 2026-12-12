@@ -1,17 +1,7 @@
 'use client'
 
 import { forwardRef } from 'react'
-import {
-  FiArchive,
-  FiCheckCircle,
-  FiFile,
-  FiFileText,
-  FiFilm,
-  FiImage,
-  FiMusic,
-  FiRotateCw,
-  FiX,
-} from 'react-icons/fi'
+import { FiCheckCircle, FiRotateCw, FiX } from 'react-icons/fi'
 import { cn } from '@/utils/tailwind/tailwind'
 import { Progress } from '@/components/progress'
 import { BorderTrace } from '@/components/progress/traces'
@@ -29,7 +19,8 @@ import {
   type AttachmentRounded,
   type AttachmentShape,
 } from './AttachmentMedia'
-import { fileKind, formatFileSize, type FileKind } from './utils'
+import { fileKind, formatFileSize } from './utils'
+import { KIND_ICONS } from './kindIcons'
 import { styles } from './styles'
 import { useAttachmentGroup } from './groupContext'
 
@@ -72,16 +63,6 @@ export interface AttachmentProps extends Omit<
   removeLabel?: string
   cancelLabel?: string
   retryLabel?: string
-}
-
-const KIND_ICONS: Record<FileKind, React.ComponentType> = {
-  image: FiImage,
-  video: FiFilm,
-  audio: FiMusic,
-  pdf: FiFileText,
-  archive: FiArchive,
-  document: FiFileText,
-  file: FiFile,
 }
 
 export const Attachment = forwardRef<HTMLDivElement, AttachmentProps>(
