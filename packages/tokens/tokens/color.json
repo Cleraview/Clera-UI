@@ -243,7 +243,7 @@
           "$value": "{color.violet.700}",
           "$extensions": {
             "mode": {
-              "dark": "{color.violet.700}"
+              "dark": "{color.violet.300}"
             }
           }
         },

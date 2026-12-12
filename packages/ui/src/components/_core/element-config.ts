@@ -7,7 +7,7 @@ import {
 
 export const elementVariants = {
   primary: 'bg-ds-primary-bold',
-  outlinePrimary: 'border border-ds-primary text-ds-primary bg-transparent',
+  outlinePrimary: 'border border-ds-brand text-ds-primary bg-transparent',
   secondary: 'bg-ds-neutral-bold text-ds-inverse',
   outlineSecondary: 'border border-ds-bold text-ds-default bg-transparent',
   success: 'bg-ds-success-bold',

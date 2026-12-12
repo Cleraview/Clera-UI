@@ -485,7 +485,7 @@
   --text-color-ds-accent-gray-bolder: theme(colors.gray.100);
   --text-color-ds-disabled: theme(colors.neutral.700);
   --text-color-ds-inverse: theme(colors.neutral.800);
-  --text-color-ds-primary: theme(colors.violet.700);
+  --text-color-ds-primary: theme(colors.violet.300);
   --text-color-ds-selected: theme(colors.violet.500);
   --text-color-ds-brand: theme(colors.violet.400);
   --text-color-ds-destructive: theme(colors.red.300);

@@ -25,7 +25,7 @@ export const styles = {
           primary:
             'bg-ds-primary-bold hover:bg-ds-primary-bold-hovered active:bg-ds-primary-bold-pressed',
           outlinePrimary:
-            'bg-transparent hover:bg-ds-primary active:bg-ds-primary-pressed/40 border-ds-primary text-ds-primary',
+            'bg-transparent hover:bg-ds-primary active:bg-ds-primary-pressed/40 border-ds-brand text-ds-primary',
 
           secondary:
             'bg-ds-neutral-bold hover:bg-ds-neutral-bold-hovered active:bg-ds-neutral-bold-pressed text-ds-inverse',
