@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { FiFolder, FiHome, FiSlash } from 'react-icons/fi'
-import { Breadcrumb, type BreadcrumbItem } from '..'
+import { action } from 'storybook/actions'
+import { Breadcrumb, type BreadcrumbItem, type BreadcrumbLinkProps } from '..'
 
 const noop = (event: React.MouseEvent<HTMLElement>) => event.preventDefault()
 
@@ -17,6 +18,17 @@ const withIcons: BreadcrumbItem[] = [
   { label: 'Documents', href: '#documents', icon: <FiFolder />, onClick: noop },
   { label: 'Quarterly report.pdf' },
 ]
+
+const routerLink = (item: BreadcrumbItem, props: BreadcrumbLinkProps) => (
+  <a
+    {...props}
+    data-router-link=""
+    onClick={event => {
+      event.preventDefault()
+      action('navigate')(item.href)
+    }}
+  />
+)
 
 const meta: Meta<typeof Breadcrumb> = {
   title: 'UI/Breadcrumb',
@@ -85,7 +97,9 @@ const meta: Meta<typeof Breadcrumb> = {
       },
     },
     renderLink: {
-      control: false,
+      control: { type: 'inline-radio' },
+      options: ['anchor', 'router link'],
+      mapping: { anchor: undefined, 'router link': routerLink },
       description:
         'Renders each link, for a router link like Next.js `Link`. Gets the item and the props to spread, `href`, `className`, `onClick` and `children`.',
       table: {
