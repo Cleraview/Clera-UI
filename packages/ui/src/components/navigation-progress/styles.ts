@@ -40,26 +40,11 @@ export const styles = {
       },
     }
   ),
-  bar: cva(
-    'relative h-full rounded-r-full transition-[width] duration-300 ease-out motion-reduce:transition-none',
-    {
-      variants: {
-        variant: {
-          primary: 'bg-ds-primary-bold',
-          success: 'bg-ds-success-bold',
-          info: 'bg-ds-info-bold',
-          warning: 'bg-ds-warning-bold',
-          destructive: 'bg-ds-destructive-bold',
-          neutral: 'bg-ds-neutral-bold',
-        },
-      },
-      defaultVariants: {
-        variant: 'primary',
-      },
-    }
-  ),
+  progress: 'h-full',
+  track: 'h-full rounded-none bg-transparent',
+  indicator: 'rounded-l-none motion-reduce:transition-none',
   glow: cva(
-    'absolute inset-y-0 right-0 w-12 rounded-full shadow-[2px_0_8px_-1px_currentColor]',
+    'absolute inset-y-0 w-12 -translate-x-full rounded-full shadow-[2px_0_8px_-1px_currentColor] transition-[left] duration-300 ease-out motion-reduce:transition-none',
     {
       variants: {
         variant: glowColors,

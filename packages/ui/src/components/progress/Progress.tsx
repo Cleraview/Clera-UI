@@ -14,6 +14,11 @@ export type ProgressSize = NonNullable<
   VariantProps<typeof styles.track>['size']
 >
 
+export interface ProgressClassNames {
+  track?: string
+  indicator?: string
+}
+
 export interface ProgressProps extends Omit<
   React.ComponentPropsWithoutRef<typeof ProgressPrimitive.Root>,
   'value' | 'max' | 'children'
@@ -25,6 +30,7 @@ export interface ProgressProps extends Omit<
   label?: React.ReactNode
   showValue?: boolean
   formatValue?: (value: number, max: number) => string
+  classNames?: ProgressClassNames
 }
 
 export const Progress = forwardRef<
@@ -41,6 +47,7 @@ export const Progress = forwardRef<
       showValue = false,
       formatValue = defaultFormat,
       className,
+      classNames,
       ...props
     },
     ref
@@ -73,12 +80,15 @@ export const Progress = forwardRef<
           value={indeterminate ? null : current}
           max={safeMax}
           aria-labelledby={label ? labelId : undefined}
-          className={styles.track({ size })}
+          className={cn(styles.track({ size }), classNames?.track)}
           {...props}
         >
           <ProgressPrimitive.Indicator
             data-testid="progress-indicator"
-            className={styles.indicator({ variant, indeterminate })}
+            className={cn(
+              styles.indicator({ variant, indeterminate }),
+              classNames?.indicator
+            )}
             style={
               indeterminate
                 ? undefined

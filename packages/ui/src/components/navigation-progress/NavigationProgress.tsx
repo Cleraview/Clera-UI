@@ -2,19 +2,16 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import * as ProgressPrimitive from '@radix-ui/react-progress'
 import { type VariantProps } from 'class-variance-authority'
 import { useReducedMotion } from '@/hooks'
 import { cn } from '@/utils/tailwind/tailwind'
-import { ProgressCircle } from '../progress'
+import { Progress, ProgressCircle, type ProgressVariant } from '../progress'
 import { isNavigationClick, watchUrl } from './detect'
 import { navigationProgress, navigationStore } from './store'
 import { useNavigationProgress } from './useNavigationProgress'
 import { styles } from './styles'
 
-export type NavigationProgressVariant = NonNullable<
-  VariantProps<typeof styles.bar>['variant']
->
+export type NavigationProgressVariant = ProgressVariant
 export type NavigationProgressSize = NonNullable<
   VariantProps<typeof styles.root>['size']
 >
@@ -177,9 +174,7 @@ export const NavigationProgress = ({
 
   const shown = reducedMotion ? 100 : value
   const bar = (
-    <ProgressPrimitive.Root
-      value={null}
-      aria-label={label}
+    <div
       data-testid="navigation-progress"
       className={cn(
         styles.root({
@@ -191,19 +186,21 @@ export const NavigationProgress = ({
         className
       )}
     >
-      <ProgressPrimitive.Indicator
-        data-testid="navigation-progress-bar"
-        data-value={Math.round(shown)}
-        className={styles.bar({ variant })}
-        style={{ width: `${shown}%` }}
-      >
-        {glow && (
-          <span
-            data-testid="navigation-progress-glow"
-            className={styles.glow({ variant })}
-          />
-        )}
-      </ProgressPrimitive.Indicator>
+      <Progress
+        value={shown}
+        variant={variant}
+        aria-label={label}
+        className={styles.progress}
+        classNames={{ track: styles.track, indicator: styles.indicator }}
+      />
+      {glow && (
+        <span
+          aria-hidden
+          data-testid="navigation-progress-glow"
+          className={styles.glow({ variant })}
+          style={{ left: `${shown}%` }}
+        />
+      )}
       {spinner && (
         <ProgressCircle
           aria-hidden
@@ -214,7 +211,7 @@ export const NavigationProgress = ({
           data-testid="navigation-progress-spinner"
         />
       )}
-    </ProgressPrimitive.Root>
+    </div>
   )
 
   return strategy === 'fixed' ? createPortal(bar, document.body) : bar

@@ -23,6 +23,9 @@ const advance = (ms: number) =>
 
 const bar = () => screen.queryByTestId('navigation-progress')
 
+const valueOf = () =>
+  screen.getByRole('progressbar').getAttribute('aria-valuenow')
+
 const clickLink = (href: string) => {
   const link = document.createElement('a')
   link.href = href
@@ -63,18 +66,20 @@ describe('components/NavigationProgress', () => {
       navigationProgress.start()
     })
     advance(150)
-    const root = screen.getByRole('progressbar', { name: 'Loading page' })
-    expect(root.parentElement).toBe(document.body)
+    expect(
+      screen.getByRole('progressbar', { name: 'Loading page' })
+    ).toBeInTheDocument()
+    const root = bar()
+    expect(root?.parentElement).toBe(document.body)
     expect(root).toHaveClass('fixed', 'h-[3px]', 'opacity-100')
-    const indicator = screen.getByTestId('navigation-progress-bar')
-    const first = Number(indicator.dataset.value)
+    const first = Number(valueOf())
     advance(1200)
-    expect(Number(indicator.dataset.value)).toBeGreaterThan(first)
-    expect(Number(indicator.dataset.value)).toBeLessThan(100)
+    expect(Number(valueOf())).toBeGreaterThan(first)
+    expect(Number(valueOf())).toBeLessThan(100)
 
     act(() => navigationProgress.done())
     advance(0)
-    expect(indicator.dataset.value).toBe('100')
+    expect(valueOf()).toBe('100')
     advance(200)
     expect(root).toHaveClass('opacity-0')
     advance(300)
@@ -90,13 +95,9 @@ describe('components/NavigationProgress', () => {
     advance(100)
     act(() => navigationProgress.done())
     advance(300)
-    expect(
-      screen.getByTestId('navigation-progress-bar').dataset.value
-    ).not.toBe('100')
+    expect(valueOf()).not.toBe('100')
     advance(100)
-    expect(screen.getByTestId('navigation-progress-bar').dataset.value).toBe(
-      '100'
-    )
+    expect(valueOf()).toBe('100')
   })
 
   it('follows the active prop and ignores the shared store', () => {
@@ -152,8 +153,8 @@ describe('components/NavigationProgress', () => {
     advance(0)
     const root = screen.getByRole('progressbar', { name: 'Loading report' })
     expect(container).toContainElement(root)
-    expect(root).toHaveClass('absolute', 'h-1')
-    expect(screen.getByTestId('navigation-progress-bar')).toHaveClass(
+    expect(bar()).toHaveClass('absolute', 'h-1')
+    expect(screen.getByTestId('progress-indicator')).toHaveClass(
       'bg-ds-success-bold'
     )
   })
@@ -162,9 +163,7 @@ describe('components/NavigationProgress', () => {
     mockReducedMotion(true)
     render(<NavigationProgress active delay={0} />)
     advance(2000)
-    expect(screen.getByTestId('navigation-progress-bar').dataset.value).toBe(
-      '100'
-    )
+    expect(valueOf()).toBe('100')
   })
   it('moves the bar and spinner to the bottom', () => {
     render(<NavigationProgress active delay={0} placement="bottom" spinner />)

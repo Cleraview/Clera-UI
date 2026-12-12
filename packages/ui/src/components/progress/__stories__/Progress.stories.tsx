@@ -100,6 +100,14 @@ const meta: Meta<typeof Progress> = {
         type: { summary: 'string' },
       },
     },
+    classNames: {
+      control: 'object',
+      description:
+        'Additional classes for the inner parts. `track` is the progressbar element and `indicator` is the filled bar.',
+      table: {
+        type: { summary: '{ track?: string; indicator?: string }' },
+      },
+    },
   },
   args: {
     value: 40,

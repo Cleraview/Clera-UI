@@ -72,4 +72,20 @@ describe('components/Progress', () => {
       'bg-ds-success-bold'
     )
   })
+
+  it('merges classNames into the track and indicator', () => {
+    render(
+      <Progress
+        value={10}
+        classNames={{
+          track: 'h-full bg-transparent',
+          indicator: 'rounded-none',
+        }}
+      />
+    )
+    const track = screen.getByRole('progressbar')
+    expect(track).toHaveClass('h-full', 'bg-transparent')
+    expect(track).not.toHaveClass('h-2', 'bg-ds-neutral')
+    expect(screen.getByTestId('progress-indicator')).toHaveClass('rounded-none')
+  })
 })
