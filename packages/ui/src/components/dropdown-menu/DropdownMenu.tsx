@@ -360,19 +360,13 @@ const Dropdown = ({
     propsObj: ItemProps | undefined
   ) => {
     return (e: MouseEvent) => {
-      const nextCheckedState = !Boolean(itemNode.checked)
-      if (propsObj?.onCheckedChange) {
-        propsObj.onCheckedChange(nextCheckedState)
-      } else if (itemNode.groupId && onGroupSelect && itemNode.value) {
+      const ownsChange = Boolean(propsObj?.onCheckedChange)
+      if (!ownsChange && itemNode.groupId && onGroupSelect && itemNode.value) {
         onGroupSelect(itemNode.groupId, itemNode.value, itemNode)
-      } else if (onSelect && itemNode.value) {
+      } else if (!ownsChange && onSelect && itemNode.value) {
         onSelect(itemNode.value, itemNode)
       }
       invokeOnClick(propsObj, e)
-      if (!closeOnSelect) {
-        e.preventDefault()
-        e.stopPropagation()
-      }
     }
   }
 

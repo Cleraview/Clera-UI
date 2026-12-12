@@ -33,17 +33,17 @@ export function makeCheckboxClickHandler(
   }
 ) {
   return (e: MouseEvent) => {
-    const nextChecked = !Boolean(itemNode.checked)
-    if (propsObj?.onCheckedChange) propsObj.onCheckedChange(nextChecked)
-    else if (itemNode.groupId && options.onGroupSelect && itemNode.value)
+    const ownsChange = Boolean(propsObj?.onCheckedChange)
+    if (
+      !ownsChange &&
+      itemNode.groupId &&
+      options.onGroupSelect &&
+      itemNode.value
+    )
       options.onGroupSelect(itemNode.groupId, itemNode.value, itemNode)
-    else if (options.onSelect && itemNode.value)
+    else if (!ownsChange && options.onSelect && itemNode.value)
       options.onSelect(itemNode.value, itemNode)
     propsObj?.onClick?.(e as unknown as MouseEvent<HTMLDivElement>)
-    if (!options.closeOnSelect) {
-      e.preventDefault()
-      e.stopPropagation()
-    }
   }
 }
 
@@ -65,7 +65,7 @@ export function makeRadioClickHandler(
       propsObj.onClick(e as unknown as MouseEvent<HTMLDivElement>)
     else if (itemNode.groupId && options.onGroupSelect && itemNode.value)
       options.onGroupSelect(itemNode.groupId, itemNode.value, itemNode)
-    else if (options.onSelect && itemNode.value)
+    else if (options.onSelect && itemNode.value && !propsObj?.onCheckedChange)
       options.onSelect(itemNode.value, itemNode)
     if (!options.closeOnSelect) {
       e.preventDefault()

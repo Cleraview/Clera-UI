@@ -1,0 +1,81 @@
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { Dropdown } from '..'
+
+const renderMenu = (onCheckedChange: jest.Mock, checked = false) =>
+  render(
+    <Dropdown
+      trigger={<button type="button">Open</button>}
+      items={[
+        { type: 'checkbox', label: 'Show grid', checked, onCheckedChange },
+      ]}
+    />
+  )
+
+describe('components/Dropdown', () => {
+  it('calls onCheckedChange once per click on a checkbox item', async () => {
+    const onCheckedChange = jest.fn()
+    renderMenu(onCheckedChange)
+    await userEvent.click(screen.getByRole('button', { name: 'Open' }))
+    await userEvent.click(
+      await screen.findByRole('menuitemcheckbox', { name: 'Show grid' })
+    )
+    expect(onCheckedChange).toHaveBeenCalledTimes(1)
+    expect(onCheckedChange).toHaveBeenCalledWith(true)
+  })
+
+  it('calls onCheckedChange once when a checkbox item is picked with the keyboard', async () => {
+    const onCheckedChange = jest.fn()
+    renderMenu(onCheckedChange, true)
+    await userEvent.click(screen.getByRole('button', { name: 'Open' }))
+    const item = await screen.findByRole('menuitemcheckbox', {
+      name: 'Show grid',
+    })
+    item.focus()
+    await userEvent.keyboard('{Enter}')
+    expect(onCheckedChange).toHaveBeenCalledTimes(1)
+    expect(onCheckedChange).toHaveBeenCalledWith(false)
+  })
+
+  it('still reports checkbox picks through onSelect when there is no onCheckedChange', async () => {
+    const onSelect = jest.fn()
+    render(
+      <Dropdown
+        trigger={<button type="button">Open</button>}
+        onSelect={onSelect}
+        items={[{ type: 'checkbox', label: 'Show grid', value: 'grid' }]}
+      />
+    )
+    await userEvent.click(screen.getByRole('button', { name: 'Open' }))
+    await userEvent.click(
+      await screen.findByRole('menuitemcheckbox', { name: 'Show grid' })
+    )
+    expect(onSelect).toHaveBeenCalledTimes(1)
+    expect(onSelect).toHaveBeenCalledWith('grid', expect.anything())
+  })
+
+  it('toggles a checkbox and keeps the menu open when closeOnSelect is off', async () => {
+    const onCheckedChange = jest.fn()
+    render(
+      <Dropdown
+        closeOnSelect={false}
+        trigger={<button type="button">Open</button>}
+        items={[
+          {
+            type: 'checkbox',
+            label: 'Show grid',
+            checked: false,
+            onCheckedChange,
+          },
+        ]}
+      />
+    )
+    await userEvent.click(screen.getByRole('button', { name: 'Open' }))
+    await userEvent.click(
+      await screen.findByRole('menuitemcheckbox', { name: 'Show grid' })
+    )
+    expect(onCheckedChange).toHaveBeenCalledTimes(1)
+    expect(onCheckedChange).toHaveBeenCalledWith(true)
+    expect(screen.getByRole('menu')).toBeInTheDocument()
+  })
+})
