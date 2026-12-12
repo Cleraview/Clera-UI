@@ -452,10 +452,6 @@ div[orientation="vertical"] + section > #storybook-panel-root {
 div[orientation="horizontal"]::after {
   background-color: unset;
 }
-.tabbutton-active {
-  color: var(--text-color-ds-accent-violet)!important;
-  border-bottom-color: var(--border-color-ds-selected)!important;
-}
 div[data-key="addon-controls"] > div > div[class*="css-"] {
   background-color: var(--background-color-ds-selected);
   color: var(--text-color-ds-accent-violet);
@@ -472,70 +468,86 @@ div[data-key="addon-controls"] > div > div[class*="css-"] {
 div:has(> div[orientation]) [data-radix-scroll-area-viewport] {
   overflow-x: auto !important;
 }
-#panel-tab-content .docblock-argstable {
+#storybook-panel-root .docblock-argstable {
   width: 100% !important;
   table-layout: fixed !important;
 }
-#panel-tab-content .docblock-argstable th,
-#panel-tab-content .docblock-argstable td {
+#storybook-panel-root .docblock-argstable th,
+#storybook-panel-root .docblock-argstable td {
   overflow-wrap: anywhere;
   word-break: break-word;
 }
 
 /* Panel Tab */
-#panel-tab-content input,
-#panel-tab-content select,
-#panel-tab-content textarea {
+#storybook-panel-root input,
+#storybook-panel-root select,
+#storybook-panel-root textarea {
   box-shadow: unset;
   border: 1px solid var(--border-color-ds-default);
 }
-#panel-tab-content input:focus,
-#panel-tab-content select:focus,
-#panel-tab-content textarea:focus {
+#storybook-panel-root input:focus,
+#storybook-panel-root select:focus,
+#storybook-panel-root textarea:focus {
   box-shadow: unset;
   border-color: var(--border-color-ds-selected);
 }
-#panel-tab-content label:has(> input[type="checkbox"]),
-#panel-tab-content button[class*="css-"] {
+#storybook-panel-root label:has(> input[type="checkbox"]),
+#storybook-panel-root button[class*="css-"]:not([aria-label]) {
   background-color: var(--background-color-ds-neutral);
   color: var(--text-color-ds-default);
 }
-#panel-tab-content button[class*="css-"]:focus {
+#storybook-panel-root button[class*="css-"]:not([aria-label]):focus {
   box-shadow: unset;
 }
-#panel-tab-content input[type="radio"] {
+#storybook-panel-root input[type="radio"] {
   appearance: none;
-    -webkit-appearance: none;
-  margin: 0;
+  -webkit-appearance: none;
   position: relative;
-  width: 1em;
-  height: 1em;
-  border: 2px solid var(--border-color-ds-input);
-  border-radius: 50%;
-  background-color: var(--background-color-ds-neutral);
-  margin-right: 8px;
-  display: grid;
-  place-content: center;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin: 0 8px 0 0;
+  border: 1px solid var(--border-color-ds-input);
+  border-radius: 9999px;
+  background-color: transparent;
   cursor: pointer;
-  transition: all 0.2s ease-in-out;
+  transition: border-color 0.15s ease-out;
 }
-#panel-tab-content input[type="radio"]::before {
+#storybook-panel-root input[type="radio"]::before {
   content: "";
-  width: 0.4em;
-  height: 0.4em;
   position: absolute;
-  left: 2px;
-  top: 2px;
-  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
   background-color: var(--background-color-ds-selected-bold);
-  transform: scale(0);
-  transition: 0.2s transform ease-in-out;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.2s ease-out;
 }
-#panel-tab-content input[type="radio"]:checked {
+#storybook-panel-root input[type="radio"]:hover:not(:checked) {
+  border-color: color-mix(in oklab, var(--border-color-ds-selected) 40%, transparent);
+}
+#storybook-panel-root input[type="radio"]:checked {
   border-color: var(--border-color-ds-selected);
 }
-#panel-tab-content input[type="radio"]:checked::before {
-  transform: scale(1);
+#storybook-panel-root input[type="radio"]:checked::before {
+  opacity: 1;
+}
+#storybook-panel-root input[type="radio"]:focus-visible {
+  outline: 2px solid var(--border-color-ds-focused);
+  outline-offset: 2px;
+}
+#storybook-panel-root input[type="radio"]:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+#storybook-panel-root label:has(> input[type="radio"]) {
+  display: inline-flex;
+  align-items: center;
+  color: var(--text-color-ds-default);
+  cursor: pointer;
 }
 
 /* Table in docblock */

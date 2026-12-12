@@ -51,8 +51,8 @@ export const dark = create({
   textInverseColor: '#0B0D0E',
   textColor: '#E5E5E5',
   
-  barTextColor: '#E5E5E5',
-  barSelectedColor: '#808080',
+  barTextColor: '#A3A3A3',
+  barSelectedColor: '#C4B5FD',
   barBg: '#404040',
   barHoverColor: '#CBD5E1',
   
