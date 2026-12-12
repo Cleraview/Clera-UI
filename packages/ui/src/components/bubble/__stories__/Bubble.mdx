@@ -26,6 +26,8 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
     -   **Runs of messages**: `BubbleGroup` joins messages from the same sender, shows the name once on top and the avatar and time once at the bottom.
     -   **Delivery**: `status` shows sending, sent, delivered and read, and a failed message gets "Not sent" with a retry button.
     -   **More than text**: `attachments` takes files or media, `actions` adds buttons like reply, and `typing` shows that someone is writing.
+    -   **Reacting**: `onReact` adds a reaction picker that opens on hover, click, long press or double click, and reactions pop with a burst when you add one.
+    -   **Motion**: `animate` pops new messages in from the sender side. Every animation turns off when the user asks their system to reduce motion.
 
     <br />
 
@@ -443,6 +445,170 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
     <br />
 
+    ### **Reaction Animation**
+
+    Adding one of your reactions pops the emoji and, with the default `reactionAnimation="burst"`, sends out a ring and confetti dots like a like button on social apps. Removing it plays a small shrink. Counts roll up or down, new reactions scale in and reactions that drop to zero scale out. Use `pop` for a quieter bounce or `none` to keep the emoji still.
+
+    The animation follows `selected`, so it plays the same whether the change comes from a click on the chip, the picker or a double click.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={BubbleStories.ReactionAnimation} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          const toggleReaction = (reactions, emoji, onlyAdd = false) => {
+            const found = reactions.find(reaction => reaction.emoji === emoji)
+            if (!found) return [...reactions, { emoji, count: 1, selected: true }]
+            if (found.selected && onlyAdd) return reactions
+            return reactions.flatMap(reaction => {
+              if (reaction.emoji !== emoji) return [reaction]
+              const count = (reaction.count ?? 1) + (reaction.selected ? -1 : 1)
+              return count <= 0 ? [] : [{ ...reaction, selected: !reaction.selected, count }]
+            })
+          }
+
+          const [reactions, setReactions] = useState(initial)
+
+          <Bubble
+            reactions={reactions}
+            reactionAnimation="burst"
+            onReactionClick={reaction =>
+              setReactions(current => toggleReaction(current, reaction.emoji))
+            }
+          >
+            Shipped the new avatar badge.
+          </Bubble>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Reaction Picker**
+
+    Pass `onReact` to turn on the picker, then choose how it opens with `reactionTrigger`. Pass one trigger or several.
+
+    -   **`hover`**: opens after the mouse rests on the reaction button beside the bubble for a moment, and closes once the pointer leaves both the button and the picker. Hovering the message itself does not open it. Touch and pen ignore it, and it needs `reactionButton` on.
+    -   **`click`**: a click or tap on the bubble toggles it. Clicks on buttons and links inside the bubble are left alone.
+    -   **`longpress`**: opens after a press and hold, the usual pattern on phones. The click that ends the press is ignored.
+    -   **`doubleclick`**: reacts with `doubleClickReaction` right away and floats it over the bubble. Combined with `click`, a single click waits a moment to tell the two apart.
+    -   **`manual`**: only `reactionPickerOpen` opens it.
+
+    `onReact` receives the emoji and its source, `picker` or `doubleclick`, so a double click can add a reaction without removing it again. The default triggers are `hover` and `longpress`.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={BubbleStories.ReactionPicker} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Bubble
+            reactions={reactions}
+            reactionTrigger={['hover', 'longpress', 'doubleclick']}
+            onReact={(emoji, source) =>
+              setReactions(current =>
+                toggleReaction(current, emoji, source === 'doubleclick')
+              )
+            }
+          >
+            Hover the smiley button
+          </Bubble>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Custom Reaction Picker**
+
+    Swap the emoji with `quickReactions`, add your own content at the end with `reactionPickerExtra`, for example a button that opens a full emoji picker, and change the icon of the reaction button with `reactionButtonIcon`.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={BubbleStories.ReactionPickerCustom} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Bubble
+            reactions={reactions}
+            onReact={onReact}
+            quickReactions={[
+              { emoji: '🔥', label: 'Fire' },
+              { emoji: '🚀', label: 'Rocket' },
+              { emoji: '👀', label: 'Eyes' },
+              { emoji: '✅', label: 'Done' },
+            ]}
+            reactionButtonIcon={<FiPlus />}
+            reactionPickerExtra={
+              <button type="button" aria-label="More emoji">
+                <FiPlus />
+              </button>
+            }
+          >
+            Release notes are up.
+          </Bubble>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Reaction Picker Placement**
+
+    `reactionPickerPlacement` opens the picker on the `top` (the default), `bottom`, `left` or `right`. What it is placed against depends on what opened it.
+
+    -   **The reaction button**, by hover or click: the picker is centered on the button, so the pointer moves straight from the button into the picker.
+    -   **The bubble**, by click, long press or `reactionPickerOpen`: `top` and `bottom` line up with the sender side of the message, and `left` and `right` sit beside it.
+
+    Emoji that are already your reaction are highlighted in the picker and read as pressed, so people know picking them again removes them. Set `reactionPickerHighlight={false}` when picking should only add, for example when a double click or a separate menu handles removing.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={BubbleStories.ReactionPickerPlacement} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Bubble
+            reactions={reactions}
+            onReact={onReact}
+            reactionPickerPlacement="bottom"
+            reactionPickerHighlight={false}
+          >
+            Release notes are up.
+          </Bubble>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Live Messages**
+
+    Set `animate` on messages that arrive while the chat is open. They pop in from the side of their sender. Leave it off for history that loads with the page, so a long thread does not animate all at once.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={BubbleStories.LiveMessages} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          {messages.map(message => (
+            <Bubble key={message.id} side={message.side} animate={message.isNew}>
+              {message.text}
+            </Bubble>
+          ))}
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
     ### **Typing**
 
     `typing` shows three dots instead of a message. The dots stay still for people who reduce motion.
@@ -696,6 +862,9 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
     -   File downloads and link previews are real links, and link previews open in a new tab.
     -   The typing indicator has `role="status"` and reads `typingLabel`.
     -   Actions stay in the tab order even while hidden, and show as soon as focus reaches them.
+    -   With `onReact`, a reaction button named by `reactionPickerLabel` sits beside the bubble and opens the picker for keyboard users. It reports `aria-expanded`, focus moves to the first emoji, the arrow keys, Home and End move between emoji and Escape closes the picker and returns focus to the button.
+    -   The picker is a toolbar, and each emoji is a toggle button named by its `label` that reads pressed when the reaction is already yours. With `reactionPickerHighlight={false}` they are plain buttons.
+    -   Bursts, rolling counts and the floating double click emoji are hidden from screen readers, and every animation turns off with the reduced motion setting.
 
     <br />
 
@@ -755,6 +924,11 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
             { id: "reactions", label: "Reactions" },
             { id: "many-reactions", label: "Many Reactions" },
             { id: "reactions-summary", label: "Reactions Summary" },
+            { id: "reaction-animation", label: "Reaction Animation" },
+            { id: "reaction-picker", label: "Reaction Picker" },
+            { id: "custom-reaction-picker", label: "Custom Reaction Picker" },
+            { id: "reaction-picker-placement", label: "Reaction Picker Placement" },
+            { id: "live-messages", label: "Live Messages" },
             { id: "typing", label: "Typing" },
             { id: "conversation", label: "Conversation" }
           ]

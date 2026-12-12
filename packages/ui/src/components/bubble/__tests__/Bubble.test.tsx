@@ -256,6 +256,22 @@ describe('components/Bubble errors in a group', () => {
       )
     })
 
+    it('sizes each summary emoji on its own so the stack does not overlap the total', () => {
+      render(
+        <Bubble reactions={many} reactionsLayout="summary">
+          Hi
+        </Bubble>
+      )
+      const summary = screen.getByTestId('bubble-reactions-summary')
+      const thumbs = within(summary).getByText('👍')
+      expect(thumbs).toHaveClass('size-3')
+      let wrapper = thumbs.parentElement
+      while (wrapper && wrapper !== summary) {
+        expect(wrapper).not.toHaveClass('size-3')
+        wrapper = wrapper.parentElement
+      }
+    })
+
     it('shortens large counts', () => {
       render(
         <Bubble reactions={[{ emoji: '👍', count: 1250, label: 'Like' }]}>

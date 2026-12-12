@@ -1,12 +1,15 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
-import { useEffect, useMemo, useState } from 'react'
+import { cloneElement, useEffect, useMemo, useState } from 'react'
+import { action } from 'storybook/actions'
 import {
   FiArrowDownCircle,
   FiCode,
   FiCornerUpLeft,
   FiEye,
+  FiHeart,
   FiDownload,
   FiMoreHorizontal,
+  FiPlus,
   FiSmile,
   FiWifiOff,
   FiX,
@@ -44,6 +47,85 @@ const urlOf = (image: unknown) =>
 const danielaAvatar = (
   <Avatar name="Daniela Moore" src={urlOf(Daniela)} size="sm" />
 )
+
+const sampleAttachments = {
+  none: undefined,
+  files: (
+    <AttachmentGroup
+      layout="card"
+      size="sm"
+      items={[
+        {
+          id: 'photo',
+          name: 'team-offsite.jpg',
+          type: 'image/jpeg',
+          fileSize: 512_000,
+          previewUrl: urlOf(TeamImage),
+        },
+        { id: 'notes', name: 'review-notes.pdf', fileSize: 180_000 },
+      ]}
+    />
+  ),
+  photo: (
+    <BubbleImage
+      images={[{ src: urlOf(Collaboration), alt: 'Team at the whiteboard' }]}
+    />
+  ),
+}
+
+const sampleActions = {
+  none: undefined,
+  reply: (
+    <Button
+      size="xs"
+      variant="ghost"
+      icon={<FiCornerUpLeft />}
+      aria-label="Reply"
+      onClick={action('reply')}
+    />
+  ),
+  'reply and more': (
+    <>
+      <Button
+        size="xs"
+        variant="ghost"
+        icon={<FiCornerUpLeft />}
+        aria-label="Reply"
+        onClick={action('reply')}
+      />
+      <Dropdown
+        align="end"
+        trigger={
+          <Button
+            size="xs"
+            variant="ghost"
+            icon={<FiMoreHorizontal />}
+            aria-label="More actions"
+          />
+        }
+        items={['Forward', 'Copy', { type: 'separator' }, 'Delete']}
+        onSelect={action('menu')}
+      />
+    </>
+  ),
+}
+
+const moreButton = (
+  <button
+    type="button"
+    aria-label="More emoji"
+    onClick={action('more emoji')}
+    className="inline-flex size-8 cursor-pointer items-center justify-center rounded-full text-ds-subtle hover:bg-ds-neutral-subtle-hovered"
+  >
+    <FiPlus aria-hidden="true" />
+  </button>
+)
+
+const callback = (name: string) => ({
+  options: ['off', 'on'],
+  mapping: { off: undefined, on: action(name) },
+  control: { type: 'inline-radio' as const },
+})
 
 const meta: Meta<typeof Bubble> = {
   title: 'UI/Bubble',
@@ -169,13 +251,17 @@ const meta: Meta<typeof Bubble> = {
       },
     },
     attachments: {
-      control: false,
+      control: { type: 'inline-radio' },
+      options: ['none', 'files', 'photo'],
+      mapping: sampleAttachments,
       description:
         'Files or media above the message, for example an `AttachmentGroup`.',
       table: { type: { summary: 'ReactNode' } },
     },
     actions: {
-      control: false,
+      control: { type: 'inline-radio' },
+      options: ['none', 'reply', 'reply and more'],
+      mapping: sampleActions,
       description:
         'Buttons beside the bubble, like reply or react. They show on hover and when focus is inside the message.',
       table: { type: { summary: 'ReactNode' } },
@@ -255,7 +341,12 @@ const meta: Meta<typeof Bubble> = {
       table: { type: { summary: 'number' }, defaultValue: { summary: '4' } },
     },
     reactionsOverflowLabel: {
-      control: false,
+      control: { type: 'inline-radio' },
+      options: ['default', 'short'],
+      mapping: {
+        default: undefined,
+        short: (count: number) => `+${count} hidden`,
+      },
       description: 'Accessible name of the `+N` chip.',
       table: {
         type: { summary: '(count: number) => string' },
@@ -263,7 +354,20 @@ const meta: Meta<typeof Bubble> = {
       },
     },
     renderReactionsOverflow: {
-      control: false,
+      control: { type: 'inline-radio' },
+      options: ['menu', 'log'],
+      mapping: {
+        menu: undefined,
+        log: (
+          trigger: React.ReactElement<
+            React.ButtonHTMLAttributes<HTMLButtonElement>
+          >,
+          context: { hidden: BubbleReaction[] }
+        ) =>
+          cloneElement(trigger, {
+            onClick: () => action('open overflow')(context.hidden),
+          }),
+      },
       description:
         'Replaces the built in dropdown menu of the `+N` chip and the summary pill, for example with your own popover or dialog. Receives the trigger button and `{ hidden, reactions }`.',
       table: {
@@ -274,7 +378,7 @@ const meta: Meta<typeof Bubble> = {
       },
     },
     onReactionClick: {
-      control: false,
+      ...callback('onReactionClick'),
       description:
         'Makes each reaction a toggle button. Called with the reaction and its index.',
       table: {
@@ -291,7 +395,15 @@ const meta: Meta<typeof Bubble> = {
       },
     },
     statusIcons: {
-      control: false,
+      control: { type: 'inline-radio' },
+      options: ['default', 'custom'],
+      mapping: {
+        default: undefined,
+        custom: {
+          read: <FiEye />,
+          error: <FiWifiOff />,
+        },
+      },
       description:
         'Your own icons for any status, for example `{ read: <CheckCheck />, error: <WifiOff /> }`. Statuses you leave out keep the default icon.',
       table: {
@@ -299,7 +411,7 @@ const meta: Meta<typeof Bubble> = {
       },
     },
     onRetry: {
-      control: false,
+      ...callback('onRetry'),
       description: 'Shows a retry button when `status` is `error`.',
       table: { type: { summary: '() => void' } },
     },
@@ -309,6 +421,131 @@ const meta: Meta<typeof Bubble> = {
       table: {
         type: { summary: 'string' },
         defaultValue: { summary: 'Retry' },
+      },
+    },
+    animate: {
+      control: 'boolean',
+      description:
+        'Plays a short pop in from the sender side when the message mounts. Set it on messages that arrive live, not on history that loads with the page.',
+      table: {
+        type: { summary: 'boolean' },
+        defaultValue: { summary: 'false' },
+      },
+    },
+    reactionAnimation: {
+      control: { type: 'inline-radio' },
+      options: ['burst', 'pop', 'none'],
+      description:
+        'What plays when one of your reactions turns on. `burst` pops the emoji with a ring and confetti dots, `pop` only bounces the emoji and `none` keeps it still. Turning a reaction off always plays a small shrink unless this is `none`. Counts roll up or down either way.',
+      table: {
+        type: { summary: "'burst' | 'pop' | 'none'" },
+        defaultValue: { summary: "'burst'" },
+      },
+    },
+    onReact: {
+      ...callback('onReact'),
+      description:
+        'Turns on the reaction picker. Called with the emoji and where it came from, `picker` or `doubleclick`, so you can add the reaction to `reactions`.',
+      table: {
+        type: {
+          summary: "(emoji: string, source: 'picker' | 'doubleclick') => void",
+        },
+      },
+    },
+    quickReactions: {
+      control: 'object',
+      description:
+        'Emoji shown in the picker. Plain strings or `{ emoji, label }` objects, where `label` is the accessible name.',
+      table: {
+        type: { summary: 'Array<string | { emoji: string, label?: string }>' },
+        defaultValue: { summary: '👍 ❤️ 😂 😮 😢 🙏' },
+      },
+    },
+    reactionTrigger: {
+      control: { type: 'check' },
+      options: ['hover', 'click', 'longpress', 'doubleclick', 'manual'],
+      description:
+        'How the picker opens. `hover` opens after the mouse rests on the reaction button for a moment and closes when it leaves the button and the picker, `click` toggles on a click or tap of the bubble, `longpress` opens on a press and hold, `doubleclick` reacts with `doubleClickReaction` right away and `manual` leaves it to `reactionPickerOpen`. Pass one or an array.',
+      table: {
+        type: {
+          summary: 'BubbleReactionTrigger | BubbleReactionTrigger[]',
+        },
+        defaultValue: { summary: "['hover', 'longpress']" },
+      },
+    },
+    doubleClickReaction: {
+      control: 'text',
+      description:
+        'Emoji sent by a double click or double tap. It also floats over the bubble for a moment.',
+      table: { type: { summary: 'string' }, defaultValue: { summary: '❤️' } },
+    },
+    reactionPickerOpen: {
+      control: 'boolean',
+      description: 'Controls the picker from outside.',
+      table: { type: { summary: 'boolean' } },
+    },
+    onReactionPickerOpenChange: {
+      ...callback('onReactionPickerOpenChange'),
+      description: 'Called when the picker opens or closes.',
+      table: { type: { summary: '(open: boolean) => void' } },
+    },
+    reactionPickerLabel: {
+      control: 'text',
+      description:
+        'Accessible name of the picker and of the button that opens it.',
+      table: {
+        type: { summary: 'string' },
+        defaultValue: { summary: 'Add reaction' },
+      },
+    },
+    reactionPickerPlacement: {
+      control: { type: 'inline-radio' },
+      options: ['top', 'bottom', 'left', 'right'],
+      description:
+        'Where the picker opens. When the reaction button opens it, by hover or click, the picker is centered on the button, and `left` and `right` sit beside the button. When the bubble opens it, by click, long press or `reactionPickerOpen`, `top` and `bottom` line up with the sender side of the bubble and `left` and `right` sit beside the bubble.',
+      table: {
+        type: { summary: "'top' | 'bottom' | 'left' | 'right'" },
+        defaultValue: { summary: "'top'" },
+      },
+    },
+    reactionPickerHighlight: {
+      control: 'boolean',
+      description:
+        'Highlights emoji in the picker that are already your reaction, so people know picking them again removes them. Turn it off when the picker only ever adds reactions.',
+      table: {
+        type: { summary: 'boolean' },
+        defaultValue: { summary: 'true' },
+      },
+    },
+    reactionPickerExtra: {
+      control: { type: 'inline-radio' },
+      options: ['none', 'more button'],
+      mapping: { none: undefined, 'more button': moreButton },
+      description:
+        'Extra content at the end of the picker, for example a button that opens a full emoji picker.',
+      table: { type: { summary: 'ReactNode' } },
+    },
+    reactionButton: {
+      control: 'boolean',
+      description:
+        'Shows a button next to the bubble on hover or focus that opens the picker on click, and on hover with the `hover` trigger. Keep it on so keyboard users can react, and because `hover` needs it.',
+      table: {
+        type: { summary: 'boolean' },
+        defaultValue: { summary: 'true' },
+      },
+    },
+    reactionButtonIcon: {
+      control: { type: 'inline-radio' },
+      options: ['smile', 'plus', 'heart'],
+      mapping: {
+        smile: undefined,
+        plus: <FiPlus aria-hidden="true" />,
+        heart: <FiHeart aria-hidden="true" />,
+      },
+      description: 'Your own icon for the reaction button.',
+      table: {
+        type: { summary: 'ReactNode' },
+        defaultValue: { summary: '<FiSmile />' },
       },
     },
     className: {
@@ -332,7 +569,9 @@ const meta: Meta<typeof Bubble> = {
 export default meta
 type Story = StoryObj<typeof Bubble>
 
-export const Default: Story = {}
+export const Default: Story = {
+  render: args => <ReactiveBubble {...args} />,
+}
 
 export const Sent: Story = {
   args: {
@@ -574,6 +813,248 @@ export const Reactions: Story = {
       description: {
         story:
           'A single reaction or several. With `onReactionClick` each one becomes a toggle button, so click them to add or remove your own.',
+      },
+    },
+  },
+}
+
+const toggleReaction = (
+  reactions: BubbleReaction[],
+  emoji: string,
+  onlyAdd = false
+): BubbleReaction[] => {
+  const found = reactions.find(reaction => reaction.emoji === emoji)
+  if (!found) return [...reactions, { emoji, count: 1, selected: true }]
+  if (found.selected && onlyAdd) return reactions
+  return reactions.flatMap(reaction => {
+    if (reaction.emoji !== emoji) return [reaction]
+    const count = (reaction.count ?? 1) + (reaction.selected ? -1 : 1)
+    return count <= 0
+      ? []
+      : [{ ...reaction, selected: !reaction.selected, count }]
+  })
+}
+
+const ReactiveBubble = ({
+  reactions: initial,
+  onReact,
+  onReactionClick,
+  ...args
+}: React.ComponentProps<typeof Bubble>) => {
+  const [source, setSource] = useState(initial)
+  const [reactions, setReactions] = useState(initial ?? [])
+  if (initial !== source) {
+    setSource(initial)
+    setReactions(initial ?? [])
+  }
+  return (
+    <Bubble
+      {...args}
+      reactions={reactions}
+      onReact={
+        onReact &&
+        ((emoji, from) => {
+          onReact(emoji, from)
+          setReactions(current =>
+            toggleReaction(current, emoji, from === 'doubleclick')
+          )
+        })
+      }
+      onReactionClick={
+        onReactionClick &&
+        ((reaction, index) => {
+          onReactionClick(reaction, index)
+          if (typeof reaction.emoji === 'string')
+            setReactions(current =>
+              toggleReaction(current, reaction.emoji as string)
+            )
+        })
+      }
+    />
+  )
+}
+
+export const ReactionAnimation: Story = {
+  render: args => (
+    <div className="pt-space-lg">
+      <ReactiveBubble {...args} />
+    </div>
+  ),
+  args: {
+    onReact: 'on' as never,
+    onReactionClick: 'on' as never,
+    name: undefined,
+    time: undefined,
+    children: 'Click a reaction to toggle it',
+    reactionAnimation: 'burst',
+    reactions: [
+      { emoji: '❤️', count: 12, label: 'Heart' },
+      { emoji: '😂', count: 3, label: 'Laugh' },
+    ],
+  },
+  parameters: {
+    chromatic: { disableSnapshot: true },
+    docs: {
+      description: {
+        story:
+          'Click a reaction to toggle it. Turning it on pops the emoji and, with `burst`, sends out a ring and confetti dots. Turning it off shrinks it. The count rolls up or down, and a new reaction scales in while one that drops to zero scales out. Switch `reactionAnimation` to `pop` or `none` in the controls.',
+      },
+    },
+  },
+}
+
+export const ReactionPicker: Story = {
+  render: args => (
+    <div className="pt-space-2xl">
+      <ReactiveBubble {...args} />
+    </div>
+  ),
+  args: {
+    onReact: 'on' as never,
+    onReactionClick: 'on' as never,
+    name: undefined,
+    time: undefined,
+    children: 'Hover the smiley button, or change reactionTrigger',
+    reactionTrigger: ['hover', 'longpress'],
+    reactions: [{ emoji: '👍', count: 2, label: 'Thumbs up' }],
+  },
+  parameters: {
+    chromatic: { disableSnapshot: true },
+    docs: {
+      description: {
+        story:
+          'Pick the triggers in `reactionTrigger`. With `hover` the picker opens when the mouse rests on the smiley button beside the bubble, with `click` a click toggles it, with `longpress` press and hold the bubble and with `doubleclick` a double click reacts with `doubleClickReaction`. A click on the smiley button always opens the picker, and it is how keyboard users react. Use the arrow keys to move through the emoji and Escape to close.',
+      },
+    },
+  },
+}
+
+export const ReactionPickerCustom: Story = {
+  render: args => (
+    <div className="pt-space-2xl">
+      <ReactiveBubble {...args} />
+    </div>
+  ),
+  args: {
+    onReact: 'on' as never,
+    onReactionClick: 'on' as never,
+    name: undefined,
+    time: undefined,
+    children: 'Release notes are up.',
+    reactionPickerOpen: true,
+    reactionTrigger: 'manual',
+    quickReactions: [
+      { emoji: '🔥', label: 'Fire' },
+      { emoji: '🚀', label: 'Rocket' },
+      { emoji: '👀', label: 'Eyes' },
+      { emoji: '✅', label: 'Done' },
+    ],
+    reactionButtonIcon: 'plus' as never,
+    reactionPickerExtra: 'more button' as never,
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Your own emoji with `quickReactions`, an extra button at the end with `reactionPickerExtra` and a custom icon for the reaction button. The picker is held open with `reactionPickerOpen` and `reactionTrigger="manual"`. Turn `reactionPickerOpen` off in the controls to close it.',
+      },
+    },
+  },
+}
+
+export const ReactionPickerPlacement: Story = {
+  render: args => (
+    <div className="w-[44rem] px-60 py-24">
+      <ReactiveBubble {...args} />
+    </div>
+  ),
+  args: {
+    onReact: 'on' as never,
+    onReactionClick: 'on' as never,
+    name: undefined,
+    time: undefined,
+    children: 'Change the placement in the controls',
+    reactionTrigger: 'manual',
+    reactionPickerOpen: true,
+    reactionButton: false,
+    reactionPickerPlacement: 'top',
+    reactionPickerHighlight: true,
+    reactions: [{ emoji: '❤️', count: 1, selected: true, label: 'Heart' }],
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Switch `reactionPickerPlacement` and `side` in the controls to move the picker around the bubble. ❤️ is already your reaction, so it is highlighted. Turn `reactionPickerHighlight` off to remove that.',
+      },
+    },
+  },
+}
+
+const incoming = [
+  'Did you see the new build?',
+  'The reactions feel so much better now',
+  'Shipping it after lunch',
+]
+
+const LiveMessagesDemo = (args: React.ComponentProps<typeof Bubble>) => {
+  const [messages, setMessages] = useState<
+    { id: number; text: string; side: 'start' | 'end' }[]
+  >([{ id: 0, text: 'Morning! Ready for the release?', side: 'start' }])
+  const add = (side: 'start' | 'end') =>
+    setMessages(current => [
+      ...current,
+      {
+        id: current.length,
+        side,
+        text:
+          side === 'end'
+            ? 'Looks good to me'
+            : incoming[current.length % incoming.length],
+      },
+    ])
+
+  return (
+    <div className="flex flex-col gap-space-sm">
+      <div
+        role="log"
+        aria-label="Conversation"
+        className="flex flex-col gap-space-sm"
+      >
+        {messages.map(message => (
+          <Bubble
+            {...args}
+            key={message.id}
+            animate={message.id > 0}
+            side={message.side}
+            avatar={message.side === 'start' ? danielaAvatar : undefined}
+          >
+            {message.text}
+          </Bubble>
+        ))}
+      </div>
+      <div className="flex gap-space-sm">
+        <Button size="sm" variant="outlineLight" onClick={() => add('start')}>
+          Receive a message
+        </Button>
+        <Button size="sm" variant="outlineLight" onClick={() => add('end')}>
+          Send a message
+        </Button>
+      </div>
+    </div>
+  )
+}
+
+export const LiveMessages: Story = {
+  render: args => <LiveMessagesDemo {...args} />,
+  args: { name: undefined, time: undefined },
+  parameters: {
+    chromatic: { disableSnapshot: true },
+    controls: { exclude: ['side', 'avatar', 'children', 'animate'] },
+    docs: {
+      description: {
+        story:
+          'New messages pop in from the side of their sender with `animate`. The first message loaded with the page stays still.',
       },
     },
   },
@@ -1075,7 +1556,18 @@ export const Typing: Story = {
   },
 }
 
-const ConversationDemo = () => {
+const ConversationDemo = ({
+  side: _side,
+  avatar: _avatar,
+  name: _name,
+  children: _children,
+  time: _time,
+  status: _status,
+  typing: _typing,
+  typingLabel: _typingLabel,
+  onRetry: _onRetry,
+  ...args
+}: React.ComponentProps<typeof Bubble>) => {
   const [sent, setSent] = useState<
     { id: number; text: string; status: BubbleStatus }[]
   >([{ id: 1, text: 'Sending the file now', status: 'read' }])
@@ -1111,11 +1603,14 @@ const ConversationDemo = () => {
       className="flex flex-col gap-space-md"
     >
       <BubbleGroup name="Daniela Moore" avatar={danielaAvatar}>
-        <Bubble time="9:40">Do you have the latest brand file?</Bubble>
+        <Bubble {...args} time="9:40">
+          Do you have the latest brand file?
+        </Bubble>
       </BubbleGroup>
       <BubbleGroup side="end">
         {sent.map((message, index) => (
           <Bubble
+            {...args}
             key={message.id}
             time={index === sent.length - 1 ? '9:41' : undefined}
             status={message.status}
@@ -1139,10 +1634,23 @@ const ConversationDemo = () => {
 }
 
 export const Conversation: Story = {
-  render: () => <ConversationDemo />,
+  render: args => <ConversationDemo {...args} />,
+  args: { name: undefined, time: undefined },
   parameters: {
     chromatic: { disableSnapshot: true },
-    controls: { disable: true },
+    controls: {
+      exclude: [
+        'side',
+        'avatar',
+        'name',
+        'children',
+        'time',
+        'status',
+        'typing',
+        'typingLabel',
+        'onRetry',
+      ],
+    },
     docs: {
       description: {
         story:

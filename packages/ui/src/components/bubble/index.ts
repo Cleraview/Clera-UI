@@ -6,14 +6,22 @@ export type {
   BubblePosition,
   BubbleStatus,
   BubbleActionsPlacement,
+  BubbleReactSource,
 } from './Bubble'
 export { BubbleGroup } from './BubbleGroup'
 export type { BubbleGroupProps } from './BubbleGroup'
 export { formatReactionCount } from './BubbleReactions'
 export type {
   BubbleReaction,
+  BubbleReactionAnimation,
   BubbleReactionsLayout,
   BubbleReactionsOverflowContext,
 } from './BubbleReactions'
+export { DEFAULT_QUICK_REACTIONS } from './BubbleReactionPicker'
+export type {
+  BubbleQuickReaction,
+  BubbleReactionPickerPlacement,
+} from './BubbleReactionPicker'
+export type { BubbleReactionTrigger } from './hooks/useReactionPicker'
 export type { BubbleProgressVariant } from './BubbleProgress'
 export * from './parts'

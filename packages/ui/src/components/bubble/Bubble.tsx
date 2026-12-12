@@ -1,7 +1,7 @@
 'use client'
 
-import { forwardRef } from 'react'
-import { FiAlertCircle, FiCheck, FiClock } from 'react-icons/fi'
+import { forwardRef, useId } from 'react'
+import { FiAlertCircle, FiCheck, FiClock, FiSmile } from 'react-icons/fi'
 import { IoCheckmarkDone } from 'react-icons/io5'
 import { cn } from '@/utils/tailwind/tailwind'
 import { BUBBLE_VARIANTS, styles } from './styles'
@@ -16,9 +16,23 @@ import { BubbleTail } from './BubbleTail'
 import {
   BubbleReactions,
   type BubbleReaction,
+  type BubbleReactionAnimation,
   type BubbleReactionsLayout,
   type BubbleReactionsOverflowContext,
 } from './BubbleReactions'
+import {
+  BubbleReactionPicker,
+  DEFAULT_QUICK_REACTIONS,
+  toQuickReaction,
+  type BubbleQuickReaction,
+  type BubbleReactionPickerPlacement,
+} from './BubbleReactionPicker'
+import {
+  useReactionPicker,
+  type BubbleReactionTrigger,
+  type ReactionPickerAnchor,
+} from './hooks/useReactionPicker'
+import { useBurst } from '@/hooks/use-burst'
 
 export type BubbleSide = 'start' | 'end'
 export type BubbleVariant = (typeof BUBBLE_VARIANTS)[number]
@@ -30,6 +44,7 @@ export type BubbleActionsPlacement =
   | 'top-right'
   | 'bottom-left'
   | 'bottom-right'
+export type BubbleReactSource = 'picker' | 'doubleclick'
 export type BubbleStatus = 'sending' | 'sent' | 'delivered' | 'read' | 'error'
 
 export interface BubbleProps extends Omit<
@@ -56,6 +71,20 @@ export interface BubbleProps extends Omit<
   reactions?: BubbleReaction[]
   reactionsLabel?: string
   reactionsLayout?: BubbleReactionsLayout
+  reactionAnimation?: BubbleReactionAnimation
+  onReact?: (emoji: string, source: BubbleReactSource) => void
+  quickReactions?: Array<string | BubbleQuickReaction>
+  reactionTrigger?: BubbleReactionTrigger | BubbleReactionTrigger[]
+  doubleClickReaction?: string
+  reactionPickerOpen?: boolean
+  onReactionPickerOpenChange?: (open: boolean) => void
+  reactionPickerLabel?: string
+  reactionPickerPlacement?: BubbleReactionPickerPlacement
+  reactionPickerHighlight?: boolean
+  reactionPickerExtra?: React.ReactNode
+  reactionButton?: boolean
+  reactionButtonIcon?: React.ReactNode
+  animate?: boolean
   maxReactions?: number
   reactionsOverflowLabel?: (count: number) => string
   onReactionClick?: (reaction: BubbleReaction, index: number) => void
@@ -68,6 +97,8 @@ export interface BubbleProps extends Omit<
   onRetry?: () => void
   retryLabel?: string
 }
+
+const DEFAULT_TRIGGERS: BubbleReactionTrigger[] = ['hover', 'longpress']
 
 const PROGRESS_VARIANTS: Record<BubbleVariant, ProgressVariant> = {
   primary: 'primary',
@@ -121,6 +152,20 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
       reactions,
       reactionsLabel,
       reactionsLayout,
+      reactionAnimation = 'burst',
+      onReact,
+      quickReactions,
+      reactionTrigger = DEFAULT_TRIGGERS,
+      doubleClickReaction = '❤️',
+      reactionPickerOpen,
+      onReactionPickerOpenChange,
+      reactionPickerLabel = 'Add reaction',
+      reactionPickerPlacement = 'top',
+      reactionPickerHighlight = true,
+      reactionPickerExtra,
+      reactionButton = true,
+      reactionButtonIcon,
+      animate = false,
       maxReactions,
       reactionsOverflowLabel,
       onReactionClick,
@@ -170,6 +215,64 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
     const visibleStatusText =
       hasErrorMessage && !hideErrorText ? errorMessage : statusText
     const customStatusIcon = status ? statusIcons?.[status] : undefined
+    const pickerId = useId()
+    const triggers = Array.isArray(reactionTrigger)
+      ? reactionTrigger
+      : [reactionTrigger]
+    const pickerEnabled = Boolean(onReact) && !typing
+    const heart = useBurst({ duration: 900 })
+    const picker = useReactionPicker({
+      enabled: pickerEnabled,
+      triggers,
+      open: reactionPickerOpen,
+      onOpenChange: onReactionPickerOpenChange,
+      onDoubleClick: () => {
+        heart.fire()
+        onReact?.(doubleClickReaction, 'doubleclick')
+      },
+    })
+    const showReactionButton = pickerEnabled && reactionButton
+    const reactionButtonNode = showReactionButton && (
+      <button
+        type="button"
+        aria-label={reactionPickerLabel}
+        aria-controls={picker.open ? `${pickerId}-${picker.anchor}` : undefined}
+        data-testid="bubble-reaction-button"
+        className={styles.reactionButton}
+        {...picker.buttonProps}
+      >
+        {reactionButtonIcon ?? <FiSmile aria-hidden="true" />}
+      </button>
+    )
+    const pickerOptions = (quickReactions ?? DEFAULT_QUICK_REACTIONS).map(
+      toQuickReaction
+    )
+    const renderPicker = (anchor: ReactionPickerAnchor) => (
+      <BubbleReactionPicker
+        id={`${pickerId}-${anchor}`}
+        open={picker.open && picker.anchor === anchor}
+        side={side}
+        anchor={anchor}
+        placement={reactionPickerPlacement}
+        highlight={reactionPickerHighlight}
+        options={pickerOptions}
+        selected={selectedEmoji}
+        label={reactionPickerLabel}
+        extra={reactionPickerExtra}
+        focusOnOpen={picker.focusOnOpen}
+        {...picker.hoverProps}
+        onPick={emoji => {
+          picker.pick()
+          onReact?.(emoji, 'picker')
+        }}
+      />
+    )
+    const selectedEmoji = new Set(
+      (reactions ?? [])
+        .filter(reaction => reaction.selected)
+        .map(reaction => reaction.emoji)
+        .filter((emoji): emoji is string => typeof emoji === 'string')
+    )
     const statusIcon =
       customStatusIcon !== undefined ? (
         <span aria-hidden="true" className={styles.statusIcon}>
@@ -192,6 +295,7 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
           tailSpace: tailEnabled,
         })}
         {...(typing ? { role: 'status', 'aria-label': typingLabel } : {})}
+        {...(pickerEnabled ? picker.bodyProps : {})}
       >
         {typing ? (
           <span aria-hidden="true" className={styles.typing}>
@@ -228,6 +332,16 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
           />
         )}
         {showTail && <BubbleTail side={side} variant={variant} />}
+        {heart.playing && (
+          <span
+            key={heart.count}
+            aria-hidden="true"
+            data-testid="bubble-heart"
+            className={styles.heart}
+          >
+            {doubleClickReaction}
+          </span>
+        )}
       </div>
     )
 
@@ -253,7 +367,15 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
           </div>
         )}
 
-        <div className={styles.column({ side })}>
+        <div
+          className={styles.column({
+            side,
+            animate,
+            longPress: pickerEnabled && triggers.includes('longpress'),
+          })}
+          {...(pickerEnabled ? picker.containerProps : {})}
+        >
+          {pickerEnabled && renderPicker('bubble')}
           {name && opensGroup && <span className={styles.name}>{name}</span>}
           {attachments}
           {(children || typing) &&
@@ -277,6 +399,7 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
               layout={reactionsLayout}
               max={maxReactions}
               label={reactionsLabel}
+              animation={reactionAnimation}
               overflowLabel={reactionsOverflowLabel}
               onReactionClick={onReactionClick}
               renderOverflow={renderReactionsOverflow}
@@ -312,7 +435,17 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
           )}
         </div>
 
-        {actionsOutside && <div className={styles.actions}>{actions}</div>}
+        {(actionsOutside || showReactionButton) && (
+          <div className={styles.actions({ pinned: picker.open })}>
+            {showReactionButton && (
+              <div className={styles.pickerAnchor} {...picker.anchorProps}>
+                {reactionButtonNode}
+                {renderPicker('button')}
+              </div>
+            )}
+            {actionsOutside && actions}
+          </div>
+        )}
       </div>
     )
   }

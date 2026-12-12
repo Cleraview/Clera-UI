@@ -42,14 +42,26 @@ export const styles = {
       },
     },
   }),
-  column: cva('flex min-w-0 max-w-[min(75%,36rem)] flex-col gap-space-xs', {
-    variants: {
-      side: {
-        start: 'items-start',
-        end: 'items-end',
+  column: cva(
+    'relative flex min-w-0 max-w-[min(75%,36rem)] flex-col gap-space-xs',
+    {
+      variants: {
+        side: {
+          start: 'items-start origin-bottom-left',
+          end: 'items-end origin-bottom-right',
+        },
+        animate: {
+          true: 'animate-ds-bubble-in motion-reduce:animate-none',
+          false: '',
+        },
+        longPress: {
+          true: '[-webkit-touch-callout:none]',
+          false: '',
+        },
       },
-    },
-  }),
+      defaultVariants: { animate: false, longPress: false },
+    }
+  ),
   name: 'px-space-sm text-label-sm font-semibold text-ds-subtle',
   body: cva(
     'relative max-w-full whitespace-pre-wrap break-words rounded-2xl px-3 py-2 text-body-md',
@@ -181,7 +193,7 @@ export const styles = {
     },
   }),
   reaction: cva(
-    'inline-flex h-5 items-center gap-0.5 rounded-full border px-1 text-label-xs font-semibold shadow-[0_0_0_2px_var(--background-color-ds-elevation-surface)]',
+    'inline-flex h-5 items-center gap-0.5 rounded-full border px-1 text-label-xs font-semibold shadow-[0_0_0_2px_var(--background-color-ds-elevation-surface)] transition-colors duration-(--duration-ds-fast) data-[state=entering]:animate-ds-pop-in data-[state=exiting]:pointer-events-none data-[state=exiting]:animate-ds-scale-out motion-reduce:animate-none!',
     {
       variants: {
         selected: {
@@ -213,10 +225,104 @@ export const styles = {
   summaryEmoji: 'inline-flex items-center -space-x-0.5',
   emoji:
     'inline-flex size-3 items-center justify-center text-xs leading-none [&>img]:size-full [&>svg]:size-full',
+  emojiWrap: 'relative inline-flex',
+  emojiMotion: cva('inline-flex items-center motion-reduce:animate-none', {
+    variants: {
+      motion: {
+        react: 'animate-ds-react',
+        unreact: 'animate-ds-unreact',
+        none: '',
+      },
+    },
+    defaultVariants: { motion: 'none' },
+  }),
+  picker: cva(
+    'group/picker absolute z-20 flex items-center gap-0.5 rounded-full border border-ds-default bg-ds-elevation-surface p-1 shadow-(--shadow-ds-elevation-overlay) data-[state=entering]:animate-ds-pop-in data-[state=exiting]:animate-ds-scale-out motion-reduce:animate-none!',
+    {
+      variants: {
+        placement: {
+          top: 'bottom-full mb-1',
+          bottom: 'top-full mt-1',
+          left: 'right-full top-1/2 mr-1 -translate-y-1/2 origin-right',
+          right: 'left-full top-1/2 ml-1 -translate-y-1/2 origin-left',
+        },
+        side: {
+          start: '',
+          end: '',
+        },
+        anchor: {
+          bubble: '',
+          button: '',
+        },
+      },
+      compoundVariants: [
+        {
+          anchor: 'bubble',
+          placement: 'top',
+          side: 'start',
+          className: 'start-0 origin-bottom-left',
+        },
+        {
+          anchor: 'bubble',
+          placement: 'top',
+          side: 'end',
+          className: 'end-0 origin-bottom-right',
+        },
+        {
+          anchor: 'bubble',
+          placement: 'bottom',
+          side: 'start',
+          className: 'start-0 origin-top-left',
+        },
+        {
+          anchor: 'bubble',
+          placement: 'bottom',
+          side: 'end',
+          className: 'end-0 origin-top-right',
+        },
+        {
+          anchor: 'button',
+          placement: ['top', 'bottom'],
+          className: 'left-1/2 -translate-x-1/2',
+        },
+        { anchor: 'button', placement: 'top', className: 'origin-bottom' },
+        { anchor: 'button', placement: 'bottom', className: 'origin-top' },
+      ],
+      defaultVariants: { placement: 'top', side: 'start', anchor: 'bubble' },
+    }
+  ),
+  pickerAnchor: 'relative flex',
+  pickerOption: cva(
+    'inline-flex size-8 cursor-pointer items-center justify-center rounded-full text-xl leading-none transition-[scale,translate,background-color] duration-(--duration-ds-fast) ease-(--ease-ds-spring) hover:-translate-y-1 hover:scale-125 focus-visible:-translate-y-1 focus-visible:scale-125 focus-visible:outline-2 focus-visible:outline-(--border-color-ds-focused) group-data-[state=entering]/picker:animate-ds-pop-in motion-reduce:animate-none! motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100',
+    {
+      variants: {
+        selected: {
+          true: 'bg-ds-selected',
+          false: 'hover:bg-ds-neutral-subtle-hovered',
+        },
+      },
+    }
+  ),
+  pickerEmoji:
+    'inline-flex size-6 items-center justify-center [&>img]:size-full [&>svg]:size-full',
+  reactionButton:
+    'inline-flex size-7 cursor-pointer items-center justify-center rounded-full text-ds-subtle hover:bg-ds-neutral-subtle-hovered hover:text-ds-default focus-visible:outline-2 focus-visible:outline-(--border-color-ds-focused) aria-expanded:bg-ds-neutral-subtle aria-expanded:text-ds-default [&>svg]:size-4',
+  heart:
+    'pointer-events-none absolute inset-0 z-10 flex items-center justify-center text-4xl leading-none drop-shadow-md animate-ds-heart motion-reduce:hidden',
   retry:
     'cursor-pointer rounded-sm font-semibold text-ds-destructive underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--border-color-ds-focused)',
-  actions:
+  actions: cva(
     'flex shrink-0 items-center gap-1 self-center opacity-0 transition-opacity group-hover/bubble:opacity-100 group-focus-within/bubble:opacity-100',
+    {
+      variants: {
+        pinned: {
+          true: 'opacity-100',
+          false: '',
+        },
+      },
+      defaultVariants: { pinned: false },
+    }
+  ),
   inlineRow: 'flex items-center gap-space-sm',
   inlineContent: 'min-w-0 flex-1',
   innerActions:
