@@ -1,0 +1,152 @@
+import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import * as PresenceStories from "./usePresence.stories"
+import { Canvas, DocInfo, DocsLayout, TableOfContents } from "@clera/docs"
+
+<Meta title="Hooks/usePresence" of={PresenceStories} />
+
+<DocsLayout>
+  <div>
+    # usePresence
+
+    Keeps an element mounted until its exit animation ends, and tells you which phase it is in.
+    <DocInfo
+      importStatement={`import { usePresence, usePresenceList } from '@clera/ui/hooks'`}
+      sourcePath={`hooks/use-presence`}
+    />
+
+    <br />
+
+    ## **Purpose and Context**
+
+    React removes an element the moment you stop rendering it, so there is no time for an exit animation. `usePresence` holds the element back until the animation ends. Spread its `props` on the element and style the phases with `data-state`.
+
+    -   **`entering`**: just mounted or shown again. Play the enter animation.
+    -   **`entered`**: the enter animation ended.
+    -   **`exiting`**: `present` turned `false`. Play the exit animation, and the element unmounts when it ends.
+
+    A timeout settles the phase if no animation runs, and with reduced motion exits finish at once. `usePresenceList` does the same for each item of a list. The `Animate` component wraps `usePresence` if you would rather not wire it up yourself.
+
+    <br />
+
+    ## **Usage**
+
+    <Source className="my-0!" dark code={`
+      import { usePresence } from '@clera/ui/hooks'
+
+      const Panel = ({ open }) => {
+        const presence = usePresence(open)
+        if (!presence.mounted) return null
+        return (
+          <div
+            {...presence.props}
+            className="data-[state=entering]:animate-ds-scale-in data-[state=exiting]:animate-ds-scale-out"
+          >
+            Settings
+          </div>
+        )
+      }
+    `} />
+
+    <br />
+
+    ## **Examples**
+
+    ### **Single element**
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={PresenceStories.Default} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          const [open, setOpen] = useState(true)
+          const presence = usePresence(open)
+
+          {presence.mounted && (
+            <div {...presence.props} className="data-[state=entering]:animate-ds-scale-in data-[state=exiting]:animate-ds-scale-out">
+              State is {presence.state}
+            </div>
+          )}
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **List**
+
+    Removed items stay where they were until their exit ends, and new items animate in. The first render does not animate unless you pass `appear: true`.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={PresenceStories.List} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          const entries = usePresenceList(tags, tag => tag)
+
+          <ul>
+            {entries.map(entry => (
+              <li
+                key={entry.key}
+                {...entry.props}
+                className="data-[state=entering]:animate-ds-pop-in data-[state=exiting]:animate-ds-scale-out"
+              >
+                {entry.item}
+              </li>
+            ))}
+          </ul>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **API**
+
+    <Source className="my-0!" dark code={`
+      usePresence(present: boolean, options?: {
+        appear?: boolean
+        timeout?: number
+        onExited?: () => void
+      }): { mounted: boolean, state: PresenceState, props: PresenceProps }
+
+      usePresenceList<T>(items: T[], getKey: (item: T) => string, options?: {
+        appear?: boolean
+        timeout?: number
+      }): Array<{ key: string, item: T, state: PresenceState, props: PresenceProps }>
+
+      type PresenceState = 'entering' | 'entered' | 'exiting'
+    `} />
+
+    | Name | Type | Description |
+    | --- | --- | --- |
+    | `present` | `boolean` | Whether the element should be shown. |
+    | `appear` | `boolean` | Plays the enter phase on the first render. `true` for `usePresence` and `false` for `usePresenceList`. |
+    | `timeout` | `number` | Milliseconds before a phase settles if no animation ends it. Defaults to `600`. |
+    | `onExited` | `() => void` | Called after the element unmounts. |
+    | `mounted` | `boolean` | Render the element only while this is `true`. |
+    | `state` | `PresenceState` | The current phase. |
+    | `props` | `{ 'data-state', onAnimationEnd }` | Spread on the animated element. Animations of its children are ignored. |
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "purpose-and-context", label: "Purpose and Context" },
+        { id: "usage", label: "Usage" },
+        {
+          id: "examples",
+          label: "Examples",
+          children: [
+            { id: "single-element", label: "Single element" },
+            { id: "list", label: "List" }
+          ]
+        },
+        { id: "api", label: "API" }
+      ]}
+    />
+  </div>
+</DocsLayout>

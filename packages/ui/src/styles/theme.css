@@ -3,3 +3,5 @@
 @import '@clera/tokens/themes/font-size.css';
 @import '@clera/tokens/themes/line-height.css';
 @import '@clera/tokens/themes/blur.css';
+@import '@clera/tokens/themes/duration.css';
+@import '@clera/tokens/themes/ease.css';

@@ -1,0 +1,236 @@
+import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import * as AnimateStories from "./Animate.stories"
+import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera/docs"
+import { animatedNumberArgTypes, burstArgTypes } from "./animateArgTypes"
+
+<Meta title="UI/Animate" of={AnimateStories} />
+
+<DocsLayout>
+  <div>
+    # Animate
+
+    Enter and exit animations, rolling numbers and a burst effect, built on CSS and the motion tokens.
+    <DocInfo
+      importStatement={`import { Animate, AnimatedNumber, Burst } from '@clera-ui/animate'`}
+      sourcePath={`components/animate`}
+    />
+
+    <br />
+
+    ## **Purpose and Context**
+
+    Motion helps people follow what changed, like a message that arrived, a menu that opened or a count that went up. Clera keeps it in two layers.
+
+    -   **Hooks** do the work. `usePresence` keeps an element mounted until its exit animation ends, `usePresenceList` does the same for each item of a list and `useBurst` plays a one off effect on demand. Components like Bubble use them directly.
+    -   **`Animate`** wraps `usePresence` for everyday use. Give it `show` and a `preset` and it handles the rest.
+    -   **Tokens** set the timing. Durations live in `--duration-ds-*` and curves in `--ease-ds-*`, so every component moves the same way.
+    -   **Reduced motion** is respected everywhere. Animations turn off and exits finish at once when the user asks their system to reduce motion.
+
+    The animations are plain CSS keyframes driven by a `data-state` attribute, so nothing extra ships to the browser and server rendering works as usual.
+
+    <br />
+
+    ## **Examples**
+
+    ### **Default**
+
+    Toggle `show` to play the enter and exit animation. The content stays mounted until the exit ends.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AnimateStories.Default} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { Animate } from '@clera-ui/animate'
+
+          const [show, setShow] = useState(true)
+
+          <Button onClick={() => setShow(!show)}>Toggle</Button>
+          <Animate show={show} preset="pop">
+            Hello there
+          </Animate>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Presets**
+
+    `fade`, `scale`, `pop`, `slide-up`, `slide-down`, `slide-left` and `slide-right`.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AnimateStories.Presets} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Animate show={show} preset="slide-up">
+            Saved
+          </Animate>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Staggered**
+
+    Use `asChild` to animate an element of your own without a wrapper, and a growing `delay` to stagger a list.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AnimateStories.Staggered} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <ul>
+            {items.map((item, index) => (
+              <Animate key={item} asChild preset="slide-up" delay={index * 60}>
+                <li>{item}</li>
+              </Animate>
+            ))}
+          </ul>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Rolling Number**
+
+    `AnimatedNumber` rolls up when the value grows and down when it shrinks. The old value is hidden from screen readers while it leaves.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AnimateStories.RollingNumber} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { AnimatedNumber } from '@clera-ui/animate'
+
+          <AnimatedNumber value={count} format={value => value.toLocaleString('en')} />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Like Button**
+
+    `useBurst` gives you a `fire` function and a `count` that changes on every fire. Use the count as a `key` to restart an animation, and render `Burst` while `playing` is true. The `animate-ds-react` class gives the icon the same pop that Bubble reactions use.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AnimateStories.LikeButton} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { AnimatedNumber, Burst } from '@clera-ui/animate'
+          import { useBurst } from '@clera/ui/hooks'
+
+          const LikeButton = () => {
+            const [liked, setLiked] = useState(false)
+            const [count, setCount] = useState(41)
+            const burst = useBurst()
+
+            const toggle = () => {
+              if (!liked) burst.fire()
+              setLiked(!liked)
+              setCount(count + (liked ? -1 : 1))
+            }
+
+            return (
+              <button type="button" aria-pressed={liked} aria-label={\`Like, \${count}\`} onClick={toggle}>
+                <span className="relative inline-flex size-5">
+                  <FiHeart key={burst.count} className={burst.playing ? 'animate-ds-react' : ''} />
+                  {burst.playing && <Burst key={\`burst-\${burst.count}\`} />}
+                </span>
+                <AnimatedNumber aria-hidden="true" value={count} />
+              </button>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **Motion Tokens**
+
+    Use the tokens in your own Tailwind classes, for example `duration-(--duration-ds-fast)` or `ease-(--ease-ds-spring)`.
+
+    | Token | Value | Use it for |
+    | --- | --- | --- |
+    | `--duration-ds-instant` | 80ms | Color and opacity feedback |
+    | `--duration-ds-fast` | 150ms | Exits and small hovers |
+    | `--duration-ds-normal` | 220ms | Most entrances |
+    | `--duration-ds-slow` | 320ms | Pops and springy entrances |
+    | `--duration-ds-slower` | 480ms | Celebrations like the reaction burst |
+    | `--ease-ds-standard` | `cubic-bezier(0.2, 0, 0, 1)` | Movement within the screen |
+    | `--ease-ds-enter` | `cubic-bezier(0, 0, 0.2, 1)` | Things arriving |
+    | `--ease-ds-exit` | `cubic-bezier(0.4, 0, 1, 1)` | Things leaving |
+    | `--ease-ds-spring` | `cubic-bezier(0.34, 1.56, 0.64, 1)` | A small overshoot that feels playful |
+    | `--ease-ds-bounce` | `cubic-bezier(0.68, -0.6, 0.32, 1.6)` | A bigger overshoot, use sparingly |
+
+    The keyframes are available as Tailwind classes too: `animate-ds-fade-in`, `animate-ds-scale-in`, `animate-ds-pop-in`, `animate-ds-slide-in`, `animate-ds-react`, `animate-ds-unreact` and their exit pairs.
+
+    <br />
+
+    ## **Accessibility**
+
+    -   Every animation stops when the user turns on reduced motion, and exits finish at once so nothing waits on an animation that never runs.
+    -   Content that is leaving gets `aria-hidden`, so screen readers skip it.
+    -   `Burst` is decoration and is always hidden from screen readers. Give the control that fires it a proper name and state, like `aria-pressed`.
+    -   Keep motion short and tied to something the user did or needs to notice.
+
+    <br />
+
+    ## **API**
+
+    <PropsTable />
+
+    ### **AnimatedNumber**
+
+    <PropsTable argTypes={animatedNumberArgTypes} />
+
+    ### **Burst**
+
+    <PropsTable argTypes={burstArgTypes} />
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "purpose-and-context", label: "Purpose and Context" },
+        {
+          id: "examples",
+          label: "Examples",
+          children: [
+            { id: "default", label: "Default" },
+            { id: "presets", label: "Presets" },
+            { id: "staggered", label: "Staggered" },
+            { id: "rolling-number", label: "Rolling Number" },
+            { id: "like-button", label: "Like Button" }
+          ]
+        },
+        { id: "motion-tokens", label: "Motion Tokens" },
+        { id: "accessibility", label: "Accessibility" },
+        {
+          id: "api",
+          label: "API",
+          children: [
+            { id: "animatednumber", label: "AnimatedNumber" },
+            { id: "burst", label: "Burst" }
+          ]
+        }
+      ]}
+    />
+  </div>
+</DocsLayout>

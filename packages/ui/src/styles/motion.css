@@ -1,0 +1,175 @@
+@theme {
+  --animate-ds-fade-in: ds-fade-in var(--duration-ds-normal) var(--ease-ds-enter) both;
+  --animate-ds-fade-out: ds-fade-out var(--duration-ds-fast) var(--ease-ds-exit) both;
+  --animate-ds-scale-in: ds-scale-in var(--duration-ds-normal) var(--ease-ds-enter) both;
+  --animate-ds-scale-out: ds-scale-out var(--duration-ds-fast) var(--ease-ds-exit) both;
+  --animate-ds-pop-in: ds-pop-in var(--duration-ds-slow) var(--ease-ds-spring) both;
+  --animate-ds-slide-in: ds-slide-in var(--duration-ds-normal) var(--ease-ds-enter) both;
+  --animate-ds-slide-out: ds-slide-out var(--duration-ds-fast) var(--ease-ds-exit) both;
+  --animate-ds-bubble-in: ds-bubble-in var(--duration-ds-slow) var(--ease-ds-spring) both;
+  --animate-ds-react: ds-react var(--duration-ds-slower) var(--ease-ds-standard) both;
+  --animate-ds-unreact: ds-unreact var(--duration-ds-normal) var(--ease-ds-standard) both;
+  --animate-ds-burst-ring: ds-burst-ring var(--duration-ds-slower) var(--ease-ds-enter) both;
+  --animate-ds-burst-dot: ds-burst-dot var(--duration-ds-slower) var(--ease-ds-enter) both;
+  --animate-ds-heart: ds-heart 900ms var(--ease-ds-standard) both;
+  --animate-ds-roll-in: ds-roll-in var(--duration-ds-normal) var(--ease-ds-enter) both;
+  --animate-ds-roll-out: ds-roll-out var(--duration-ds-normal) var(--ease-ds-exit) both;
+
+  @keyframes ds-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes ds-fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes ds-scale-in {
+    from {
+      opacity: 0;
+      scale: 0.92;
+    }
+  }
+
+  @keyframes ds-scale-out {
+    to {
+      opacity: 0;
+      scale: 0.92;
+    }
+  }
+
+  @keyframes ds-pop-in {
+    from {
+      opacity: 0;
+      scale: 0.5;
+    }
+  }
+
+  @keyframes ds-slide-in {
+    from {
+      opacity: 0;
+      translate: var(--ds-motion-x, 0) var(--ds-motion-y, 0);
+    }
+  }
+
+  @keyframes ds-slide-out {
+    to {
+      opacity: 0;
+      translate: var(--ds-motion-x, 0) var(--ds-motion-y, 0);
+    }
+  }
+
+  @keyframes ds-bubble-in {
+    from {
+      opacity: 0;
+      scale: 0.85;
+      translate: 0 8px;
+    }
+  }
+
+  @keyframes ds-react {
+    0% {
+      scale: 1;
+      rotate: 0deg;
+    }
+    15% {
+      scale: 0.55;
+    }
+    45% {
+      scale: 1.45;
+      rotate: -12deg;
+    }
+    70% {
+      scale: 0.9;
+      rotate: 6deg;
+    }
+    100% {
+      scale: 1;
+      rotate: 0deg;
+    }
+  }
+
+  @keyframes ds-unreact {
+    0% {
+      scale: 1;
+    }
+    40% {
+      scale: 0.7;
+    }
+    100% {
+      scale: 1;
+    }
+  }
+
+  @keyframes ds-burst-ring {
+    0% {
+      opacity: 0.9;
+      scale: 0.3;
+      border-width: 4px;
+    }
+    100% {
+      opacity: 0;
+      scale: 2.4;
+      border-width: 0;
+    }
+  }
+
+  @keyframes ds-burst-dot {
+    0% {
+      opacity: 1;
+      transform: rotate(var(--ds-burst-angle)) translateY(0) scale(1);
+    }
+    65% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: rotate(var(--ds-burst-angle))
+        translateY(calc(var(--ds-burst-distance, 16px) * -1)) scale(0.3);
+    }
+  }
+
+  @keyframes ds-heart {
+    0% {
+      opacity: 0;
+      scale: 0.2;
+    }
+    15% {
+      opacity: 1;
+      scale: 1.25;
+    }
+    30% {
+      scale: 0.95;
+    }
+    45% {
+      scale: 1.05;
+    }
+    75% {
+      opacity: 1;
+      scale: 1;
+      translate: 0 0;
+    }
+    100% {
+      opacity: 0;
+      scale: 1.1;
+      translate: 0 -8px;
+    }
+  }
+
+  @keyframes ds-roll-in {
+    from {
+      opacity: 0;
+      translate: 0 calc(var(--ds-roll, 1) * 100%);
+    }
+  }
+
+  @keyframes ds-roll-out {
+    to {
+      opacity: 0;
+      translate: 0 calc(var(--ds-roll, 1) * -100%);
+    }
+  }
+}
