@@ -1,0 +1,7 @@
+:root {
+  --duration-ds-instant: 80ms;
+  --duration-ds-fast: 150ms;
+  --duration-ds-normal: 220ms;
+  --duration-ds-slow: 320ms;
+  --duration-ds-slower: 480ms;
+}

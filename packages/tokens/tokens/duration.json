@@ -1,0 +1,26 @@
+{
+  "duration": {
+    "ds": {
+      "instant": {
+        "$type": "duration",
+        "$value": "80ms"
+      },
+      "fast": {
+        "$type": "duration",
+        "$value": "150ms"
+      },
+      "normal": {
+        "$type": "duration",
+        "$value": "220ms"
+      },
+      "slow": {
+        "$type": "duration",
+        "$value": "320ms"
+      },
+      "slower": {
+        "$type": "duration",
+        "$value": "480ms"
+      }
+    }
+  }
+}
