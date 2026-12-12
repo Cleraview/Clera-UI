@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import { usePresence } from '@/hooks/use-presence'
+import { Popover, type PopoverAlign } from '@/components/popover'
 import { styles } from './styles'
 
 export interface BubbleQuickReaction {
@@ -30,6 +30,7 @@ export interface BubbleReactionPickerProps {
   open: boolean
   side: 'start' | 'end'
   anchor: 'bubble' | 'button'
+  anchorRef: React.RefObject<HTMLElement | null>
   placement: BubbleReactionPickerPlacement
   highlight: boolean
   options: BubbleQuickReaction[]
@@ -38,17 +39,30 @@ export interface BubbleReactionPickerProps {
   extra?: React.ReactNode
   focusOnOpen: boolean
   onPick: (emoji: string) => void
+  onClose: (restoreFocus: boolean) => void
+  isInside: (target: EventTarget | null) => boolean
   onPointerEnter?: (event: React.PointerEvent) => void
   onPointerLeave?: (event: React.PointerEvent) => void
 }
 
 const STAGGER = 30
 
+const alignFor = (
+  anchor: 'bubble' | 'button',
+  placement: BubbleReactionPickerPlacement,
+  side: 'start' | 'end'
+): PopoverAlign => {
+  if (anchor === 'button') return 'center'
+  if (placement === 'left' || placement === 'right') return 'center'
+  return side === 'end' ? 'end' : 'start'
+}
+
 export const BubbleReactionPicker = ({
   id,
   open,
   side,
   anchor,
+  anchorRef,
   placement,
   highlight,
   options,
@@ -57,17 +71,16 @@ export const BubbleReactionPicker = ({
   extra,
   focusOnOpen,
   onPick,
+  onClose,
+  isInside,
   onPointerEnter,
   onPointerLeave,
 }: BubbleReactionPickerProps) => {
-  const presence = usePresence(open, { timeout: 400 })
   const ref = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     if (open && focusOnOpen) ref.current?.querySelector('button')?.focus()
   }, [open, focusOnOpen])
-
-  if (!presence.mounted) return null
 
   const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     const buttons = Array.from(
@@ -87,8 +100,18 @@ export const BubbleReactionPicker = ({
   }
 
   return (
-    <div
+    <Popover
       ref={ref}
+      open={open}
+      onOpenChange={next => {
+        if (!next) onClose(false)
+      }}
+      anchor={anchorRef}
+      side={placement}
+      align={alignFor(anchor, placement, side)}
+      sideOffset={4}
+      padding="none"
+      radius="full"
       id={id}
       role="toolbar"
       aria-label={label}
@@ -96,11 +119,21 @@ export const BubbleReactionPicker = ({
       data-testid="bubble-reaction-picker"
       data-placement={placement}
       data-anchor={anchor}
-      className={styles.picker({ side, placement, anchor })}
+      className={styles.picker}
       onKeyDown={onKeyDown}
       onPointerEnter={onPointerEnter}
       onPointerLeave={onPointerLeave}
-      {...presence.props}
+      onOpenAutoFocus={event => {
+        if (!focusOnOpen) event.preventDefault()
+      }}
+      onCloseAutoFocus={event => event.preventDefault()}
+      onEscapeKeyDown={event => {
+        event.preventDefault()
+        onClose(true)
+      }}
+      onInteractOutside={event => {
+        if (isInside(event.target)) event.preventDefault()
+      }}
     >
       {options.map((option, index) => {
         const isSelected = highlight && selected.has(option.emoji)
@@ -110,7 +143,6 @@ export const BubbleReactionPicker = ({
             type="button"
             aria-label={option.label ?? option.emoji}
             aria-pressed={highlight ? isSelected : undefined}
-            tabIndex={presence.state === 'exiting' ? -1 : undefined}
             className={styles.pickerOption({ selected: isSelected })}
             style={{ animationDelay: `${index * STAGGER}ms` }}
             onClick={() => onPick(option.emoji)}
@@ -122,6 +154,6 @@ export const BubbleReactionPicker = ({
         )
       })}
       {extra}
-    </div>
+    </Popover>
   )
 }

@@ -14,9 +14,13 @@ import {
   FiWifiOff,
   FiX,
   FiXOctagon,
+  FiZap,
 } from 'react-icons/fi'
 import { MdPause, MdPlayArrow, MdStop } from 'react-icons/md'
 import Daniela from '@/assets/images/leaders/daniela-moore.jpg'
+import James from '@/assets/images/leaders/james-carter.jpg'
+import Sarah from '@/assets/images/leaders/sarah-corneli.jpg'
+import Anthony from '@/assets/images/leaders/anthony-white.jpg'
 import TeamImage from '@/assets/images/team-sharing.jpg'
 import Collaboration from '@/assets/images/collaboration.jpg'
 import CatchUp from '@/assets/images/catch-up-outside.jpg'
@@ -72,6 +76,20 @@ const sampleAttachments = {
     />
   ),
 }
+
+const readAt = new Date(2026, 0, 5, 16, 32)
+
+const sampleStatusTimes = {
+  none: undefined,
+  date: readAt,
+  text: 'Seen just now',
+}
+
+const shortStatusTime = (time: Date, _status: BubbleStatus, label: string) =>
+  `${label} ${time.toLocaleTimeString(undefined, {
+    hour: 'numeric',
+    minute: '2-digit',
+  })}`
 
 const sampleActions = {
   none: undefined,
@@ -224,6 +242,28 @@ const meta: Meta<typeof Bubble> = {
         'Words for each status, read by screen readers and shown for `error`. Defaults to Sending, Sent, Delivered, Read and Not sent.',
       table: { type: { summary: 'Partial<Record<BubbleStatus, string>>' } },
     },
+    statusTime: {
+      control: { type: 'inline-radio' },
+      options: Object.keys(sampleStatusTimes),
+      mapping: sampleStatusTimes,
+      description:
+        'When the message reached its `status`. Hover the status icon to see it, like "Read on Jan 5, 2026 at 4:32 PM", and screen readers hear the same sentence. Takes a `Date`, a timestamp or a date string. A string that is not a date is shown as it is.',
+      table: { type: { summary: 'Date | number | string' } },
+    },
+    formatStatusTime: {
+      control: { type: 'inline-radio' },
+      options: ['default', 'time only'],
+      mapping: { default: undefined, 'time only': shortStatusTime },
+      description:
+        'Writes the sentence for `statusTime`. Receives the date, the status and its label from `statusLabels`. The default reads "Read on Jan 5, 2026 at 4:32 PM" in the reader\'s locale and is exported as `formatBubbleStatusTime`.',
+      table: {
+        type: {
+          summary:
+            '(time: Date, status: BubbleStatus, label: string) => string',
+        },
+        defaultValue: { summary: 'formatBubbleStatusTime' },
+      },
+    },
     tail: {
       control: 'boolean',
       description:
@@ -313,7 +353,7 @@ const meta: Meta<typeof Bubble> = {
     reactions: {
       control: 'object',
       description:
-        'Emoji reactions pinned under the bubble. Pass one for a single reaction or several. Each has an `emoji` (text or any element), an optional `count`, `selected` for your own reaction and a `label` for screen readers.',
+        'Emoji reactions pinned under the bubble. Pass one for a single reaction or several. Each has an `emoji` (text or any element), an optional `count`, `selected` for your own reaction, a `label` for screen readers and an optional `users` list of `{ name, avatar, time }` for who reacted.',
       table: { type: { summary: 'BubbleReaction[]' } },
     },
     reactionsLabel: {
@@ -353,11 +393,43 @@ const meta: Meta<typeof Bubble> = {
         defaultValue: { summary: '"N more reactions"' },
       },
     },
+    reactionsOthersLabel: {
+      control: { type: 'inline-radio' },
+      options: ['default', 'short'],
+      mapping: {
+        default: undefined,
+        short: (count: number) => `+${count} more`,
+      },
+      description:
+        'Text under a reaction in the details when its `users` list is shorter than its `count`.',
+      table: {
+        type: { summary: '(count: number) => string' },
+        defaultValue: { summary: '"and N others"' },
+      },
+    },
+    reactionsTooltip: {
+      control: { type: 'inline-radio' },
+      options: ['on', 'off', 'count'],
+      mapping: {
+        on: undefined,
+        off: false,
+        count: (reaction: BubbleReaction) =>
+          `${reaction.count ?? 1} people reacted`,
+      },
+      description:
+        'Hovering a chip that has `users` shows who reacted, like "James Carter, Sarah Corneli and 3 others", with the reaction name on top. Pass `false` to turn it off or a function to write your own content.',
+      table: {
+        type: {
+          summary: 'boolean | ((reaction: BubbleReaction) => ReactNode)',
+        },
+        defaultValue: { summary: 'true' },
+      },
+    },
     renderReactionsOverflow: {
       control: { type: 'inline-radio' },
-      options: ['menu', 'log'],
+      options: ['details', 'log'],
       mapping: {
-        menu: undefined,
+        details: undefined,
         log: (
           trigger: React.ReactElement<
             React.ButtonHTMLAttributes<HTMLButtonElement>
@@ -369,7 +441,7 @@ const meta: Meta<typeof Bubble> = {
           }),
       },
       description:
-        'Replaces the built in dropdown menu of the `+N` chip and the summary pill, for example with your own popover or dialog. Receives the trigger button and `{ hidden, reactions }`.',
+        'Replaces the built in details popover of the `+N` chip and the summary pill, for example with your own dialog. Receives the trigger button and `{ hidden, reactions }`.',
       table: {
         type: {
           summary:
@@ -380,7 +452,7 @@ const meta: Meta<typeof Bubble> = {
     onReactionClick: {
       ...callback('onReactionClick'),
       description:
-        'Makes each reaction a toggle button. Called with the reaction and its index.',
+        'Makes each reaction a toggle button, in the chips and in the details popover. Called with the reaction and its index. Without it, a chip that has `users` opens its details instead.',
       table: {
         type: { summary: '(reaction: BubbleReaction, index: number) => void' },
       },
@@ -1082,7 +1154,7 @@ export const ManyReactions: Story = {
     docs: {
       description: {
         story:
-          'Past `maxReactions` the rest collapse into `+N`. Your own reaction, 👀 here, keeps a visible slot. Open `+N` to see the rest in a dropdown menu.',
+          'Past `maxReactions` the rest collapse into `+N`. Your own reaction, 👀 here, keeps a visible slot. Open `+N` to see the rest in the details popover.',
       },
     },
   },
@@ -1098,7 +1170,119 @@ export const ReactionsSummary: Story = {
     docs: {
       description: {
         story:
-          'One pill with the three most used emoji and the total, for busy group chats. Open it to see every reaction in a dropdown menu.',
+          'One pill with the three most used emoji and the total, for busy group chats. Open it to see every reaction in the details popover.',
+      },
+    },
+  },
+}
+
+const people = {
+  daniela: { name: 'Daniela Moore', avatar: urlOf(Daniela) },
+  james: { name: 'James Carter', avatar: urlOf(James) },
+  sarah: { name: 'Sarah Corneli', avatar: urlOf(Sarah) },
+  anthony: { name: 'Anthony White', avatar: urlOf(Anthony) },
+}
+
+const detailedReactions: BubbleReaction[] = [
+  {
+    emoji: '👍',
+    count: 5,
+    label: 'Thumbs up',
+    users: [
+      { ...people.james, time: '9:43' },
+      { ...people.sarah, time: '9:45' },
+      { ...people.anthony, time: '10:02' },
+    ],
+  },
+  {
+    emoji: '❤️',
+    count: 2,
+    label: 'Heart',
+    users: [
+      { ...people.daniela, time: '9:44' },
+      { name: 'Priya Nair', time: '9:50' },
+    ],
+  },
+  {
+    emoji: '🎉',
+    count: 1,
+    label: 'Party',
+    users: [{ ...people.sarah, time: '9:46' }],
+  },
+]
+
+export const ReactionDetails: Story = {
+  render: args => (
+    <div className="flex flex-col gap-space-xl">
+      <Bubble {...args}>Design review moved to Thursday.</Bubble>
+      <Bubble {...args} reactionsLayout="summary">
+        Slides are in the shared folder.
+      </Bubble>
+    </div>
+  ),
+  args: { reactions: detailedReactions },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Give each reaction a `users` list to show who reacted. Click a chip to see the people behind that emoji, or the summary pill to see everyone. When `count` is higher than the people listed, the rest show as "and N others". Turn on `onReactionClick` in the panel and the chips go back to toggles, while the summary details let you toggle from each row.',
+      },
+    },
+  },
+}
+
+const shipIt: BubbleReaction = {
+  id: 'ship-it',
+  emoji: (
+    <span className="inline-flex size-full items-center justify-center rounded-full bg-ds-primary-bold text-ds-inverse">
+      <FiZap className="size-2" />
+    </span>
+  ),
+  label: 'Ship it',
+  count: 5,
+  users: [
+    { ...people.james, time: '9:43' },
+    { ...people.sarah, time: '9:45' },
+    { ...people.anthony, time: '10:02' },
+    { ...people.daniela, time: '10:05' },
+  ],
+}
+
+export const CustomReaction: Story = {
+  render: args => <Bubble {...args}>Release 2.4 is ready for review.</Bubble>,
+  args: { reactions: [shipIt] },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'A reaction can be any element, like this team "Ship it" badge. Hover it to see who reacted in a tooltip, and click it to open the details popover with every person and when they reacted.',
+      },
+    },
+  },
+}
+
+export const StatusTime: Story = {
+  render: args => (
+    <div className="flex flex-col gap-space-sm">
+      {(['sent', 'delivered', 'read'] as BubbleStatus[]).map(status => (
+        <Bubble key={status} {...args} status={status}>
+          {`Status: ${status}`}
+        </Bubble>
+      ))}
+    </div>
+  ),
+  args: {
+    side: 'end',
+    name: undefined,
+    avatar: 'none' as never,
+    time: '4:32 PM',
+    statusTime: 'date' as never,
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Hover a status icon to see when it happened. Pick `text` in `statusTime` to show your own words, or `time only` in `formatStatusTime` for a shorter sentence.',
       },
     },
   },

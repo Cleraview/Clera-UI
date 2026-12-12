@@ -1,4 +1,4 @@
-export { Bubble } from './Bubble'
+export { Bubble, formatBubbleStatusTime } from './Bubble'
 export type {
   BubbleProps,
   BubbleSide,
@@ -13,9 +13,11 @@ export type { BubbleGroupProps } from './BubbleGroup'
 export { formatReactionCount } from './BubbleReactions'
 export type {
   BubbleReaction,
+  BubbleReactionUser,
   BubbleReactionAnimation,
   BubbleReactionsLayout,
   BubbleReactionsOverflowContext,
+  BubbleReactionsTooltip,
 } from './BubbleReactions'
 export { DEFAULT_QUICK_REACTIONS } from './BubbleReactionPicker'
 export type {

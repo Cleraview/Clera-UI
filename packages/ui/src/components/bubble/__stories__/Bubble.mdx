@@ -131,6 +131,38 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
     <br />
 
+    ### **Status Time**
+
+    Pass `statusTime` with the moment the message reached its status. Hovering the status icon shows a tooltip like "Read on Jan 5, 2026 at 4:32 PM", written in the reader's locale. Screen readers hear the same sentence in place of the plain status word, so it does not depend on hover.
+
+    -   `statusTime` takes a `Date`, a timestamp or a date string. A string that is not a date is shown as it is, like "Seen just now".
+    -   `formatStatusTime` writes your own sentence. It receives the date, the status and its label from `statusLabels`, so translated labels carry over. The default is exported as `formatBubbleStatusTime`.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={BubbleStories.StatusTime} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Bubble side="end" status="read" statusTime={message.readAt} time="4:32 PM">
+            Status: read
+          </Bubble>
+
+          <Bubble
+            side="end"
+            status="read"
+            statusTime={message.readAt}
+            formatStatusTime={(time, status, label) => \`\${label} \${time.toLocaleTimeString()}\`}
+          >
+            Shorter sentence
+          </Bubble>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
     ### **Error Messages**
 
     Say why a message failed with `errorMessage`, and swap the alert icon with `statusIcons.error`. `statusIcons` takes your own icon for any status, like a custom read receipt. Pass `errorMessage={false}` to show only the icon. Screen readers still hear "Not sent", or `statusLabels.error` when you set it.
@@ -392,7 +424,7 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
     ### **Many Reactions**
 
-    Past `maxReactions`, 4 by default, the rest collapse into a `+N` chip and the row never wraps. Your own reactions always keep a visible slot so you can take them back in one click. Counts above a thousand are shortened, like `1.2K`. Open `+N` to see the rest in a dropdown menu, where you can also toggle them when `onReactionClick` is set. Pass `renderReactionsOverflow` to use your own popover or dialog instead. It gets the trigger button and the hidden reactions.
+    Past `maxReactions`, 4 by default, the rest collapse into a `+N` chip and the row never wraps. Your own reactions always keep a visible slot so you can take them back in one click. Counts above a thousand are shortened, like `1.2K`. Open `+N` to see the rest in the details popover, where you can also toggle them when `onReactionClick` is set. Pass `renderReactionsOverflow` to use your own dialog instead. It gets the trigger button and the hidden reactions.
 
     <Canvas>
       <Canvas.Story>
@@ -412,12 +444,12 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
           <Bubble
             reactions={reactions}
             renderReactionsOverflow={(trigger, { hidden }) => (
-              <Popover trigger={trigger}>
+              <Dialog trigger={trigger}>
                 <WhoReacted reactions={hidden} />
-              </Popover>
+              </Dialog>
             )}
           >
-            Your own popover instead of the menu.
+            Your own dialog instead of the details popover.
           </Bubble>
         `} />
       </Canvas.Source>
@@ -427,7 +459,7 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
     ### **Reactions Summary**
 
-    For busy group chats, `reactionsLayout="summary"` shows one pill with the three most used emoji and the total. Screen readers hear every reaction with its count. Open it to see every reaction in a dropdown menu, or replace the menu with `renderReactionsOverflow`.
+    For busy group chats, `reactionsLayout="summary"` shows one pill with the three most used emoji and the total. Screen readers hear every reaction with its count. Open it to see every reaction in the details popover, or replace it with `renderReactionsOverflow`.
 
     <Canvas>
       <Canvas.Story>
@@ -439,6 +471,74 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
           <Bubble reactions={reactions} reactionsLayout="summary">
             Design review moved to Thursday.
           </Bubble>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Reaction Details**
+
+    Give a reaction a `users` list to show who reacted. Each person has a `name` and an optional `avatar` image and `time`. The details open in a popover that flips to stay on screen.
+
+    -   **Summary pill and `+N`**: open the details for every reaction they hold. Each reaction is a row with its emoji, name and count, followed by the people. With `onReactionClick` the rows are toggles, so people can still add or remove their own reaction from here.
+    -   **Chips**: a chip with `users` opens the details for that one emoji. When `onReactionClick` is set, chips stay toggles and the details are reached through `+N` or the summary.
+    -   **Partial lists**: when `count` is higher than the people listed, the rest show as "and N others". Change the words with `reactionsOthersLabel`.
+    -   **Tooltip**: hovering a chip with `users` names the first three people, like "James Carter, Sarah Corneli and 3 others". Pass `reactionsTooltip={false}` to turn it off or a function for your own content.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={BubbleStories.ReactionDetails} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          const reactions = [
+            {
+              emoji: '👍',
+              count: 5,
+              label: 'Thumbs up',
+              users: [
+                { name: 'James Carter', avatar: james, time: '9:43' },
+                { name: 'Sarah Corneli', avatar: sarah, time: '9:45' },
+              ],
+            },
+            { emoji: '❤️', count: 1, label: 'Heart', users: [{ name: 'Priya Nair' }] },
+          ]
+
+          <Bubble reactions={reactions}>Design review moved to Thursday.</Bubble>
+          <Bubble reactions={reactions} reactionsLayout="summary">
+            Slides are in the shared folder.
+          </Bubble>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Custom Reaction**
+
+    `emoji` can be any element, so teams can add their own reactions like a "Ship it" badge. With `users` it gets the same tooltip on hover and details on click as any emoji.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={BubbleStories.CustomReaction} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          const shipIt = {
+            id: 'ship-it',
+            emoji: <ShipItBadge />,
+            label: 'Ship it',
+            count: 5,
+            users: [
+              { name: 'James Carter', avatar: james, time: '9:43' },
+              { name: 'Sarah Corneli', avatar: sarah, time: '9:45' },
+            ],
+          }
+
+          <Bubble reactions={[shipIt]}>Release 2.4 is ready for review.</Bubble>
         `} />
       </Canvas.Source>
     </Canvas>
@@ -563,6 +663,8 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
     -   **The reaction button**, by hover or click: the picker is centered on the button, so the pointer moves straight from the button into the picker.
     -   **The bubble**, by click, long press or `reactionPickerOpen`: `top` and `bottom` line up with the sender side of the message, and `left` and `right` sit beside it.
+
+    The picker is a popover, so it floats above the page and is never cut off by a scrolling container. When there is no room on the chosen side, it flips to the other side.
 
     Emoji that are already your reaction are highlighted in the picker and read as pressed, so people know picking them again removes them. Set `reactionPickerHighlight={false}` when picking should only add, for example when a double click or a separate menu handles removing.
 
@@ -854,8 +956,8 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
     -   Put the conversation in a container with `role="log"` and a label, so screen readers announce new messages without moving focus.
     -   Each `BubbleGroup` is a group named after the sender when `name` is text.
-    -   Status icons have hidden text, like "Read", and a failed message is announced as an alert.
-    -   Reactions are a group named by `reactionsLabel`. Each reads its `label` and count, and becomes a toggle button with `aria-pressed` when you pass `onReactionClick`. The `+N` chip reads "N more reactions", and the summary pill reads every reaction.
+    -   Status icons have hidden text, like "Read", and a failed message is announced as an alert. With `statusTime` the hidden text is the full sentence, like "Read on Jan 5, 2026 at 4:32 PM", and the tooltip shows the same words.
+    -   Reactions are a group named by `reactionsLabel`. Each reads its `label` and count, and becomes a toggle button with `aria-pressed` when you pass `onReactionClick`. The `+N` chip reads "N more reactions", and the summary pill reads every reaction. The details popover is a dialog named by `reactionsLabel`. Focus moves into it when it opens, Escape closes it and returns focus to the chip, and each reaction's people are a list named after the reaction. The who reacted tooltip is linked to its chip with `aria-describedby` while it shows, and also opens on keyboard focus.
     -   Upload progress is a `progressbar` named by `progressLabel` with its current value, or no value while indeterminate.
     -   Images keep their `alt` text, and the last tile of a grid reads how many photos are hidden.
     -   The voice message player is a group with a play button, a seek slider that reads "0:05 of 0:42" and a speed button.
@@ -913,6 +1015,7 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
             { id: "sent", label: "Sent" },
             { id: "variants", label: "Variants" },
             { id: "statuses", label: "Statuses" },
+            { id: "status-time", label: "Status Time" },
             { id: "error-messages", label: "Error Messages" },
             { id: "grouped", label: "Grouped" },
             { id: "tail", label: "Tail" },
@@ -924,6 +1027,8 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
             { id: "reactions", label: "Reactions" },
             { id: "many-reactions", label: "Many Reactions" },
             { id: "reactions-summary", label: "Reactions Summary" },
+            { id: "reaction-details", label: "Reaction Details" },
+            { id: "custom-reaction", label: "Custom Reaction" },
             { id: "reaction-animation", label: "Reaction Animation" },
             { id: "reaction-picker", label: "Reaction Picker" },
             { id: "custom-reaction-picker", label: "Custom Reaction Picker" },

@@ -69,8 +69,6 @@ describe('components/Bubble motion', () => {
       expect(reactionButton()).toHaveAttribute('aria-expanded', 'true')
       fireEvent.pointerLeave(reactionButton())
       advance(HOVER_CLOSE_DELAY)
-      expect(picker()).toHaveAttribute('data-state', 'exiting')
-      fireEvent.animationEnd(picker() as HTMLElement)
       expect(picker()).not.toBeInTheDocument()
     })
 
@@ -90,10 +88,10 @@ describe('components/Bubble motion', () => {
       advance(HOVER_CLOSE_DELAY - 50)
       fireEvent.pointerEnter(picker() as HTMLElement)
       advance(HOVER_CLOSE_DELAY)
-      expect(picker()).not.toHaveAttribute('data-state', 'exiting')
+      expect(picker()).toBeInTheDocument()
       fireEvent.pointerLeave(picker() as HTMLElement)
       advance(HOVER_CLOSE_DELAY)
-      expect(picker()).toHaveAttribute('data-state', 'exiting')
+      expect(picker()).not.toBeInTheDocument()
     })
 
     it('keeps a hover opened picker open and focuses it when the button is clicked', () => {
@@ -106,7 +104,7 @@ describe('components/Bubble motion', () => {
       ).toHaveFocus()
       fireEvent.pointerLeave(reactionButton())
       advance(HOVER_CLOSE_DELAY)
-      expect(picker()).not.toHaveAttribute('data-state', 'exiting')
+      expect(picker()).toBeInTheDocument()
     })
 
     it('anchors the picker to the reaction button when the button opens it', () => {
@@ -116,12 +114,8 @@ describe('components/Bubble motion', () => {
       advance(HOVER_OPEN_DELAY)
       const toolbar = picker() as HTMLElement
       expect(toolbar).toHaveAttribute('data-anchor', 'button')
-      expect(toolbar).toHaveClass(
-        'left-1/2',
-        '-translate-x-1/2',
-        'origin-bottom'
-      )
-      expect(reactionButton().parentElement).toContainElement(toolbar)
+      expect(toolbar).toHaveAttribute('data-side', 'top')
+      expect(toolbar).toHaveAttribute('data-align', 'center')
       expect(reactionButton()).toHaveAttribute('aria-controls', toolbar.id)
 
       const love = within(toolbar).getByRole('button', { name: 'Love' })
@@ -139,11 +133,10 @@ describe('components/Bubble motion', () => {
       fireEvent.click(reactionButton())
       expect(picker()).toHaveAttribute('data-anchor', 'button')
       fireEvent.click(reactionButton())
-      fireEvent.animationEnd(picker() as HTMLElement)
+      expect(picker()).not.toBeInTheDocument()
       fireEvent.click(body())
       expect(picker()).toHaveAttribute('data-anchor', 'bubble')
-      expect(column()).toContainElement(picker())
-      expect(picker()).toHaveClass('start-0', 'origin-bottom-left')
+      expect(picker()).toHaveAttribute('data-align', 'start')
     })
 
     it('keeps the bubble anchor for a controlled picker', () => {
@@ -211,7 +204,7 @@ describe('components/Bubble motion', () => {
       fireEvent.click(body())
       expect(picker()).toBeInTheDocument()
       fireEvent.click(body())
-      expect(picker()).toHaveAttribute('data-state', 'exiting')
+      expect(picker()).not.toBeInTheDocument()
     })
 
     it('ignores clicks on interactive content inside the bubble', () => {
@@ -331,6 +324,9 @@ describe('components/Bubble motion', () => {
       expect(button).toHaveFocus()
 
       fireEvent.click(button)
+      advance(1)
+      fireEvent.pointerDown(body())
+      expect(button).toHaveAttribute('aria-expanded', 'true')
       fireEvent.pointerDown(screen.getByText('Outside'))
       expect(button).toHaveAttribute('aria-expanded', 'false')
     })
@@ -388,15 +384,15 @@ describe('components/Bubble motion', () => {
     })
 
     it.each([
-      ['top', 'start', ['bottom-full', 'start-0', 'origin-bottom-left']],
-      ['top', 'end', ['bottom-full', 'end-0', 'origin-bottom-right']],
-      ['bottom', 'start', ['top-full', 'start-0', 'origin-top-left']],
-      ['bottom', 'end', ['top-full', 'end-0', 'origin-top-right']],
-      ['left', 'start', ['right-full', 'top-1/2', 'origin-right']],
-      ['right', 'end', ['left-full', 'top-1/2', 'origin-left']],
+      ['top', 'start', 'start'],
+      ['top', 'end', 'end'],
+      ['bottom', 'start', 'start'],
+      ['bottom', 'end', 'end'],
+      ['left', 'start', 'center'],
+      ['right', 'end', 'center'],
     ] as const)(
       'places the picker on the %s of a %s bubble',
-      (placement, side, classes) => {
+      (placement, side, align) => {
         render(
           <Bubble
             side={side}
@@ -409,7 +405,8 @@ describe('components/Bubble motion', () => {
         )
         const toolbar = screen.getByRole('toolbar')
         expect(toolbar).toHaveAttribute('data-placement', placement)
-        expect(toolbar).toHaveClass(...classes)
+        expect(toolbar).toHaveAttribute('data-side', placement)
+        expect(toolbar).toHaveAttribute('data-align', align)
       }
     )
 

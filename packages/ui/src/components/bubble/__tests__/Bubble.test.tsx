@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { Bubble, BubbleGroup } from '..'
+import { Bubble, BubbleGroup, formatBubbleStatusTime } from '..'
 
 describe('components/Bubble', () => {
   it('renders a received message with name, time and avatar', () => {
@@ -219,7 +219,7 @@ describe('components/Bubble errors in a group', () => {
       )
     })
 
-    it('opens the hidden reactions in a dropdown menu by default', async () => {
+    it('opens the hidden reactions in a details popover by default', async () => {
       const onReactionClick = jest.fn()
       render(
         <Bubble
@@ -233,13 +233,96 @@ describe('components/Bubble errors in a group', () => {
       await userEvent.click(
         screen.getByRole('button', { name: '4 more reactions' })
       )
-      const menu = await screen.findByRole('menu')
-      const party = within(menu).getByRole('menuitemcheckbox', {
-        name: /Party/,
-      })
+      const details = await screen.findByRole('dialog', { name: 'Reactions' })
+      expect(within(details).queryByText('Thumbs up')).not.toBeInTheDocument()
+      const party = within(details).getByRole('button', { name: /Party/ })
+      expect(party).toHaveAttribute('aria-pressed', 'false')
       await userEvent.click(party)
       expect(onReactionClick).toHaveBeenCalledTimes(1)
       expect(onReactionClick).toHaveBeenCalledWith(many[3], 3)
+      expect(screen.getByRole('dialog')).toBeInTheDocument()
+    })
+
+    it('lists who reacted in the summary details with the rest counted', async () => {
+      render(
+        <Bubble
+          reactionsLayout="summary"
+          reactions={[
+            {
+              emoji: '👍',
+              count: 4,
+              label: 'Like',
+              users: [
+                { name: 'Ana Lopez', time: '9:40' },
+                { id: 'ben', name: 'Ben Ito' },
+              ],
+            },
+            { emoji: '❤️', count: 1, label: 'Love', users: [{ name: 'Cy' }] },
+          ]}
+        >
+          Hi
+        </Bubble>
+      )
+      await userEvent.click(screen.getByTestId('bubble-reactions-summary'))
+      const details = await screen.findByRole('dialog', { name: 'Reactions' })
+      const likes = within(details).getByRole('list', { name: 'Like' })
+      expect(within(likes).getAllByRole('listitem')).toHaveLength(3)
+      expect(likes).toHaveTextContent('Ana Lopez9:40')
+      expect(likes).toHaveTextContent('Ben Ito')
+      expect(likes).toHaveTextContent('and 2 others')
+      expect(
+        within(details).getByRole('list', { name: 'Love' })
+      ).not.toHaveTextContent('other')
+      expect(within(details).queryByRole('button')).not.toBeInTheDocument()
+    })
+
+    it('takes a custom label for the people not listed', async () => {
+      render(
+        <Bubble
+          reactionsLayout="summary"
+          reactionsOthersLabel={count => `+${count} lainnya`}
+          reactions={[{ emoji: '👍', count: 2, users: [{ name: 'Ana' }] }]}
+        >
+          Hi
+        </Bubble>
+      )
+      await userEvent.click(screen.getByTestId('bubble-reactions-summary'))
+      expect(await screen.findByRole('dialog')).toHaveTextContent('+1 lainnya')
+    })
+
+    it('opens the details of one chip when it has users and is not clickable', async () => {
+      render(
+        <Bubble
+          reactions={[
+            { emoji: '👍', count: 2, label: 'Like', users: [{ name: 'Ana' }] },
+            { emoji: '❤️', label: 'Love' },
+          ]}
+        >
+          Hi
+        </Bubble>
+      )
+      expect(screen.getByRole('img', { name: 'Love' })).toBeInTheDocument()
+      const like = screen.getByRole('button', { name: 'Like, 2' })
+      expect(like).toHaveAttribute('aria-haspopup', 'dialog')
+      await userEvent.click(like)
+      const details = await screen.findByRole('dialog', { name: 'Reactions' })
+      expect(details).toHaveTextContent('Ana')
+      expect(details).not.toHaveTextContent('Love')
+    })
+
+    it('keeps chips as toggles when onReactionClick is set even with users', async () => {
+      const onReactionClick = jest.fn()
+      render(
+        <Bubble
+          onReactionClick={onReactionClick}
+          reactions={[{ emoji: '👍', label: 'Like', users: [{ name: 'Ana' }] }]}
+        >
+          Hi
+        </Bubble>
+      )
+      await userEvent.click(screen.getByRole('button', { name: 'Like' }))
+      expect(onReactionClick).toHaveBeenCalledTimes(1)
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     })
 
     it('summarises every reaction in one pill with the top three and the total', () => {
@@ -388,6 +471,209 @@ describe('components/Bubble errors in a group', () => {
     const toolbar = screen.getByTestId('bubble-corner-actions')
     expect(toolbar).toHaveClass('-top-4', 'left-2')
     expect(screen.getByText('Hi')).toContainElement(toolbar)
+  })
+
+  describe('reaction tooltip', () => {
+    beforeAll(() => {
+      global.ResizeObserver = class {
+        observe() {}
+        unobserve() {}
+        disconnect() {}
+      } as unknown as typeof ResizeObserver
+    })
+
+    afterAll(() => {
+      delete (global as { ResizeObserver?: unknown }).ResizeObserver
+    })
+
+    const liked = {
+      emoji: '👍',
+      count: 5,
+      label: 'Like',
+      users: [
+        { name: 'Ana' },
+        { name: 'Ben' },
+        { name: 'Cy' },
+        { name: 'Dee' },
+      ],
+    }
+
+    it('names who reacted on hover and opens the details on click', async () => {
+      render(<Bubble reactions={[liked]}>Hi</Bubble>)
+      const chip = screen.getByRole('button', { name: 'Like, 5' })
+      await userEvent.hover(chip)
+      const tooltip = await screen.findByRole('tooltip')
+      expect(tooltip).toHaveTextContent('LikeAna, Ben, Cy and 2 others')
+      await userEvent.click(chip)
+      expect(
+        await screen.findByRole('dialog', { name: 'Reactions' })
+      ).toHaveTextContent('Dee')
+    })
+
+    it('joins short lists with and', async () => {
+      render(
+        <Bubble
+          reactions={[
+            {
+              emoji: '❤️',
+              count: 2,
+              users: [{ name: 'Ana' }, { name: 'Ben' }],
+            },
+          ]}
+        >
+          Hi
+        </Bubble>
+      )
+      await userEvent.hover(screen.getByRole('button', { name: '❤️, 2' }))
+      expect(await screen.findByRole('tooltip')).toHaveTextContent(
+        '❤️Ana and Ben'
+      )
+    })
+
+    it('shows the tooltip on toggle chips too', async () => {
+      const onReactionClick = jest.fn()
+      render(
+        <Bubble reactions={[liked]} onReactionClick={onReactionClick}>
+          Hi
+        </Bubble>
+      )
+      const chip = screen.getByRole('button', { name: 'Like, 5' })
+      await userEvent.hover(chip)
+      expect(await screen.findByRole('tooltip')).toHaveTextContent('Ana')
+      await userEvent.click(chip)
+      expect(onReactionClick).toHaveBeenCalledTimes(1)
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    })
+
+    it('can be turned off or replaced', async () => {
+      const { rerender } = render(
+        <Bubble reactions={[liked]} reactionsTooltip={false}>
+          Hi
+        </Bubble>
+      )
+      await userEvent.hover(screen.getByRole('button', { name: 'Like, 5' }))
+      expect(screen.queryByRole('tooltip')).not.toBeInTheDocument()
+      rerender(
+        <Bubble
+          reactions={[liked]}
+          reactionsTooltip={reaction => `${reaction.users?.length} people`}
+        >
+          Hi
+        </Bubble>
+      )
+      await userEvent.unhover(screen.getByRole('button', { name: 'Like, 5' }))
+      await userEvent.hover(screen.getByRole('button', { name: 'Like, 5' }))
+      expect(await screen.findByRole('tooltip')).toHaveTextContent('4 people')
+    })
+
+    it('has no tooltip for reactions without users', async () => {
+      render(<Bubble reactions={[{ emoji: '👍', label: 'Like' }]}>Hi</Bubble>)
+      await userEvent.hover(screen.getByRole('img', { name: 'Like' }))
+      expect(screen.queryByRole('tooltip')).not.toBeInTheDocument()
+    })
+  })
+
+  describe('status time', () => {
+    beforeAll(() => {
+      global.ResizeObserver = class {
+        observe() {}
+        unobserve() {}
+        disconnect() {}
+      } as unknown as typeof ResizeObserver
+    })
+
+    afterAll(() => {
+      delete (global as { ResizeObserver?: unknown }).ResizeObserver
+    })
+
+    const readAt = new Date(2026, 0, 5, 16, 32)
+
+    it('shows when the status changed in a tooltip and to screen readers', async () => {
+      render(
+        <Bubble side="end" status="read" statusTime={readAt} time="9:42">
+          Hi
+        </Bubble>
+      )
+      const status = screen.getByTestId('bubble-status')
+      expect(status).toHaveTextContent(/^Read on .*2026 at /)
+      await userEvent.hover(status)
+      const tooltip = await screen.findByRole('tooltip')
+      expect(tooltip).toHaveTextContent(/^Read on .*2026 at /)
+      expect(formatBubbleStatusTime(readAt, 'read', 'Read')).toBe(
+        tooltip.textContent
+      )
+    })
+
+    it('accepts timestamps and date strings', () => {
+      const { rerender } = render(
+        <Bubble status="sent" statusTime={readAt.getTime()}>
+          Hi
+        </Bubble>
+      )
+      expect(screen.getByTestId('bubble-status')).toHaveTextContent(
+        /^Sent on .*2026/
+      )
+      rerender(
+        <Bubble status="delivered" statusTime={readAt.toISOString()}>
+          Hi
+        </Bubble>
+      )
+      expect(screen.getByTestId('bubble-status')).toHaveTextContent(
+        /^Delivered on .*2026/
+      )
+    })
+
+    it('shows a string that is not a date as it is', () => {
+      render(
+        <Bubble status="read" statusTime="Seen yesterday">
+          Hi
+        </Bubble>
+      )
+      expect(screen.getByTestId('bubble-status')).toHaveTextContent(
+        'Seen yesterday'
+      )
+    })
+
+    it('uses a custom formatter and the custom status labels', () => {
+      const format = jest.fn(
+        (_time: Date, status: string, label: string) => `${label}|${status}`
+      )
+      render(
+        <Bubble
+          status="read"
+          statusLabels={{ read: 'Dibaca' }}
+          statusTime={readAt}
+          formatStatusTime={format}
+        >
+          Hi
+        </Bubble>
+      )
+      expect(format).toHaveBeenCalledWith(readAt, 'read', 'Dibaca')
+      expect(screen.getByTestId('bubble-status')).toHaveTextContent(
+        'Dibaca|read'
+      )
+    })
+
+    it('keeps the visible error text and adds the time in a tooltip', async () => {
+      render(
+        <Bubble status="error" statusTime={readAt}>
+          Hi
+        </Bubble>
+      )
+      const status = screen.getByRole('alert')
+      expect(status).toHaveTextContent('Not sent')
+      expect(status).not.toHaveTextContent('2026')
+      await userEvent.hover(status)
+      expect(await screen.findByRole('tooltip')).toHaveTextContent(
+        /^Not sent on /
+      )
+    })
+
+    it('has no tooltip without a status time', async () => {
+      render(<Bubble status="read">Hi</Bubble>)
+      await userEvent.hover(screen.getByTestId('bubble-status'))
+      expect(screen.queryByRole('tooltip')).not.toBeInTheDocument()
+    })
   })
 
   it('uses custom icons for any status', () => {

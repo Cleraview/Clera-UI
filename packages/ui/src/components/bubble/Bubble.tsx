@@ -7,6 +7,7 @@ import { cn } from '@/utils/tailwind/tailwind'
 import { BUBBLE_VARIANTS, styles } from './styles'
 import { useBubbleGroup } from './context'
 import { ProgressBorder, type ProgressVariant } from '@/components/progress'
+import { Tooltip } from '@/components/tooltip'
 import {
   BubbleProgressBar,
   BubbleProgressSkeleton,
@@ -19,6 +20,7 @@ import {
   type BubbleReactionAnimation,
   type BubbleReactionsLayout,
   type BubbleReactionsOverflowContext,
+  type BubbleReactionsTooltip,
 } from './BubbleReactions'
 import {
   BubbleReactionPicker,
@@ -30,7 +32,6 @@ import {
 import {
   useReactionPicker,
   type BubbleReactionTrigger,
-  type ReactionPickerAnchor,
 } from './hooks/useReactionPicker'
 import { useBurst } from '@/hooks/use-burst'
 
@@ -59,6 +60,8 @@ export interface BubbleProps extends Omit<
   time?: React.ReactNode
   status?: BubbleStatus
   statusLabels?: Partial<Record<BubbleStatus, string>>
+  statusTime?: Date | number | string
+  formatStatusTime?: (time: Date, status: BubbleStatus, label: string) => string
   tail?: boolean
   typing?: boolean
   typingLabel?: string
@@ -87,6 +90,8 @@ export interface BubbleProps extends Omit<
   animate?: boolean
   maxReactions?: number
   reactionsOverflowLabel?: (count: number) => string
+  reactionsOthersLabel?: (count: number) => string
+  reactionsTooltip?: BubbleReactionsTooltip
   onReactionClick?: (reaction: BubbleReaction, index: number) => void
   renderReactionsOverflow?: (
     trigger: React.ReactElement,
@@ -118,6 +123,28 @@ const STATUS_LABELS: Record<BubbleStatus, string> = {
   error: 'Not sent',
 }
 
+const statusDate = new Intl.DateTimeFormat(undefined, {
+  month: 'short',
+  day: 'numeric',
+  year: 'numeric',
+})
+
+const statusClock = new Intl.DateTimeFormat(undefined, {
+  hour: 'numeric',
+  minute: '2-digit',
+})
+
+export const formatBubbleStatusTime = (
+  time: Date,
+  _status: BubbleStatus,
+  label: string
+) => `${label} on ${statusDate.format(time)} at ${statusClock.format(time)}`
+
+const toDate = (value: Date | number | string) => {
+  const date = value instanceof Date ? value : new Date(value)
+  return Number.isNaN(date.getTime()) ? null : date
+}
+
 const STATUS_ICONS: Record<
   BubbleStatus,
   React.ComponentType<{ className?: string }>
@@ -140,6 +167,8 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
       time,
       status,
       statusLabels,
+      statusTime,
+      formatStatusTime = formatBubbleStatusTime,
       tail: tailProp,
       typing = false,
       typingLabel = 'Typing',
@@ -168,6 +197,8 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
       animate = false,
       maxReactions,
       reactionsOverflowLabel,
+      reactionsOthersLabel,
+      reactionsTooltip,
       onReactionClick,
       renderReactionsOverflow,
       errorMessage,
@@ -215,6 +246,16 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
     const visibleStatusText =
       hasErrorMessage && !hideErrorText ? errorMessage : statusText
     const customStatusIcon = status ? statusIcons?.[status] : undefined
+    const statusTimeDate =
+      statusTime === undefined || statusTime === null
+        ? null
+        : toDate(statusTime)
+    const statusTooltip =
+      status && statusText && statusTime !== undefined && statusTime !== null
+        ? statusTimeDate
+          ? formatStatusTime(statusTimeDate, status, statusText)
+          : String(statusTime)
+        : null
     const pickerId = useId()
     const triggers = Array.isArray(reactionTrigger)
       ? reactionTrigger
@@ -236,7 +277,7 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
       <button
         type="button"
         aria-label={reactionPickerLabel}
-        aria-controls={picker.open ? `${pickerId}-${picker.anchor}` : undefined}
+        aria-controls={picker.open ? pickerId : undefined}
         data-testid="bubble-reaction-button"
         className={styles.reactionButton}
         {...picker.buttonProps}
@@ -247,12 +288,19 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
     const pickerOptions = (quickReactions ?? DEFAULT_QUICK_REACTIONS).map(
       toQuickReaction
     )
-    const renderPicker = (anchor: ReactionPickerAnchor) => (
+    const selectedEmoji = new Set(
+      (reactions ?? [])
+        .filter(reaction => reaction.selected)
+        .map(reaction => reaction.emoji)
+        .filter((emoji): emoji is string => typeof emoji === 'string')
+    )
+    const reactionPicker = pickerEnabled && (
       <BubbleReactionPicker
-        id={`${pickerId}-${anchor}`}
-        open={picker.open && picker.anchor === anchor}
+        id={pickerId}
+        open={picker.open}
         side={side}
-        anchor={anchor}
+        anchor={picker.anchor}
+        anchorRef={picker.anchorRef}
         placement={reactionPickerPlacement}
         highlight={reactionPickerHighlight}
         options={pickerOptions}
@@ -260,18 +308,14 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
         label={reactionPickerLabel}
         extra={reactionPickerExtra}
         focusOnOpen={picker.focusOnOpen}
+        onClose={picker.close}
+        isInside={picker.isInside}
         {...picker.hoverProps}
         onPick={emoji => {
           picker.pick()
           onReact?.(emoji, 'picker')
         }}
       />
-    )
-    const selectedEmoji = new Set(
-      (reactions ?? [])
-        .filter(reaction => reaction.selected)
-        .map(reaction => reaction.emoji)
-        .filter((emoji): emoji is string => typeof emoji === 'string')
     )
     const statusIcon =
       customStatusIcon !== undefined ? (
@@ -282,6 +326,16 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
         StatusIcon && (
           <StatusIcon aria-hidden="true" className={styles.statusIcon} />
         )
+      )
+
+    const statusTextShown = failed && !hideErrorText
+    const withStatusTooltip = (node: React.ReactElement) =>
+      statusTooltip ? (
+        <Tooltip content={statusTooltip} size="xs">
+          {node}
+        </Tooltip>
+      ) : (
+        node
       )
 
     const body = (
@@ -375,7 +429,7 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
           })}
           {...(pickerEnabled ? picker.containerProps : {})}
         >
-          {pickerEnabled && renderPicker('bubble')}
+          {reactionPicker}
           {name && opensGroup && <span className={styles.name}>{name}</span>}
           {attachments}
           {(children || typing) &&
@@ -401,6 +455,8 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
               label={reactionsLabel}
               animation={reactionAnimation}
               overflowLabel={reactionsOverflowLabel}
+              othersLabel={reactionsOthersLabel}
+              tooltip={reactionsTooltip}
               onReactionClick={onReactionClick}
               renderOverflow={renderReactionsOverflow}
             />
@@ -408,20 +464,21 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
           {showMeta && (
             <div className={styles.meta({ side })}>
               {showTime && <span>{time}</span>}
-              {showStatus && (
-                <span
-                  role={failed ? 'alert' : undefined}
-                  data-testid="bubble-status"
-                  className={styles.status({ status })}
-                >
-                  {statusIcon}
+              {showStatus &&
+                withStatusTooltip(
                   <span
-                    className={failed && !hideErrorText ? undefined : 'sr-only'}
+                    role={failed ? 'alert' : undefined}
+                    data-testid="bubble-status"
+                    className={styles.status({ status })}
                   >
-                    {visibleStatusText}
+                    {statusIcon}
+                    <span className={statusTextShown ? undefined : 'sr-only'}>
+                      {statusTextShown
+                        ? visibleStatusText
+                        : (statusTooltip ?? visibleStatusText)}
+                    </span>
                   </span>
-                </span>
-              )}
+                )}
               {failed && onRetry && (
                 <button
                   type="button"
@@ -437,12 +494,7 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
 
         {(actionsOutside || showReactionButton) && (
           <div className={styles.actions({ pinned: picker.open })}>
-            {showReactionButton && (
-              <div className={styles.pickerAnchor} {...picker.anchorProps}>
-                {reactionButtonNode}
-                {renderPicker('button')}
-              </div>
-            )}
+            {reactionButtonNode}
             {actionsOutside && actions}
           </div>
         )}

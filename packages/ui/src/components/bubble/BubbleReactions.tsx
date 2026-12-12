@@ -1,22 +1,36 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import { Dropdown, type DropdownItemDef } from '@/components/dropdown-menu'
 import { AnimatedNumber, Burst } from '@/components/animate'
+import { Tooltip } from '@/components/tooltip'
 import { useBurst } from '@/hooks/use-burst'
 import { usePresenceList, type PresenceProps } from '@/hooks/use-presence'
 import { styles } from './styles'
+import { BubbleReactionDetails } from './BubbleReactionDetails'
+import {
+  countOf,
+  defaultOthersLabel,
+  describeReaction,
+  formatReactionCount,
+  nameOf,
+  reactionKey,
+  whoReacted,
+  type BubbleReaction,
+  type IndexedReaction,
+} from './reactionUtils'
 
-export interface BubbleReaction {
-  id?: string
-  emoji: React.ReactNode
-  count?: number
-  selected?: boolean
-  label?: string
-}
+export {
+  formatReactionCount,
+  reactionKey,
+  type BubbleReaction,
+  type BubbleReactionUser,
+} from './reactionUtils'
 
 export type BubbleReactionsLayout = 'chips' | 'summary'
 export type BubbleReactionAnimation = 'burst' | 'pop' | 'none'
+export type BubbleReactionsTooltip =
+  | boolean
+  | ((reaction: BubbleReaction) => React.ReactNode)
 
 export interface BubbleReactionsOverflowContext {
   hidden: BubbleReaction[]
@@ -32,6 +46,8 @@ export interface BubbleReactionsProps {
   label?: string
   animation?: BubbleReactionAnimation
   overflowLabel?: (count: number) => string
+  othersLabel?: (count: number) => string
+  tooltip?: BubbleReactionsTooltip
   onReactionClick?: (reaction: BubbleReaction, index: number) => void
   renderOverflow?: (
     trigger: React.ReactElement,
@@ -40,21 +56,6 @@ export interface BubbleReactionsProps {
 }
 
 const SUMMARY_EMOJI = 3
-
-const compact = new Intl.NumberFormat('en', {
-  notation: 'compact',
-  maximumFractionDigits: 1,
-})
-
-export const formatReactionCount = (count: number) => compact.format(count)
-
-const countOf = (reaction: BubbleReaction) => reaction.count ?? 1
-
-const nameOf = (reaction: BubbleReaction) =>
-  reaction.label ?? (typeof reaction.emoji === 'string' ? reaction.emoji : '')
-
-export const reactionKey = (reaction: BubbleReaction, index: number) =>
-  reaction.id ?? (nameOf(reaction) || String(index))
 
 type ReactMotion = 'react' | 'unreact'
 
@@ -105,15 +106,6 @@ const ReactEmoji = ({
   </span>
 )
 
-const describe = (reaction: BubbleReaction) => {
-  const count = countOf(reaction)
-  return (
-    [nameOf(reaction), count > 1 ? String(count) : null]
-      .filter(Boolean)
-      .join(', ') || undefined
-  )
-}
-
 export const pickVisibleReactions = (
   reactions: BubbleReaction[],
   max: number
@@ -129,56 +121,11 @@ export const pickVisibleReactions = (
   return [...chosen].sort((a, b) => a - b)
 }
 
-interface Indexed {
-  reaction: BubbleReaction
-  index: number
-}
+type Indexed = IndexedReaction
 
-const ReactionsMenu = ({
-  trigger,
-  items,
-  title,
-  side,
-  onReactionClick,
-}: {
-  trigger: React.ReactElement
-  items: Indexed[]
-  title: string
-  side: 'start' | 'end'
-  onReactionClick?: (reaction: BubbleReaction, index: number) => void
-}) => {
-  const menuItems: DropdownItemDef[] = [
-    { type: 'label', label: title },
-    ...items.map(({ reaction, index }) => ({
-      id: String(index),
-      type: onReactionClick ? ('checkbox' as const) : ('item' as const),
-      checked: Boolean(reaction.selected),
-      onCheckedChange: onReactionClick
-        ? () => onReactionClick(reaction, index)
-        : undefined,
-      label: (
-        <span className={styles.menuRow}>
-          <span aria-hidden="true" className={styles.emoji}>
-            {reaction.emoji}
-          </span>
-          <span className={styles.menuName}>{nameOf(reaction)}</span>
-          <span className={styles.menuCount}>
-            {formatReactionCount(countOf(reaction))}
-          </span>
-        </span>
-      ),
-    })),
-  ]
-  return (
-    <Dropdown
-      trigger={trigger}
-      items={menuItems}
-      align={side === 'end' ? 'end' : 'start'}
-      width="auto"
-      closeOnSelect={!onReactionClick}
-    />
-  )
-}
+type Wrap = (trigger: React.ReactElement, items: Indexed[]) => React.ReactNode
+
+type TipFor = (reaction: BubbleReaction) => React.ReactNode
 
 const defaultOverflowLabel = (count: number) =>
   `${count} more ${count === 1 ? 'reaction' : 'reactions'}`
@@ -192,24 +139,41 @@ export const BubbleReactions = ({
   label = 'Reactions',
   animation = 'burst',
   overflowLabel = defaultOverflowLabel,
+  othersLabel = defaultOthersLabel,
+  tooltip = true,
   onReactionClick,
   renderOverflow,
 }: BubbleReactionsProps) => {
-  const wrap = (trigger: React.ReactElement, items: Indexed[]) =>
-    renderOverflow ? (
-      renderOverflow(trigger, {
-        hidden: items.map(item => item.reaction),
-        reactions,
-      })
-    ) : (
-      <ReactionsMenu
-        trigger={trigger}
-        items={items}
-        title={label}
-        side={side}
-        onReactionClick={onReactionClick}
-      />
+  const tipFor: TipFor = reaction => {
+    if (tooltip === false) return null
+    if (typeof tooltip === 'function') return tooltip(reaction)
+    const people = whoReacted(reaction, othersLabel)
+    if (!people) return null
+    const name = nameOf(reaction)
+    return (
+      <span className={styles.tip}>
+        {name && <span className={styles.tipName}>{name}</span>}
+        <span>{people}</span>
+      </span>
     )
+  }
+  const details: Wrap = (trigger, items) => (
+    <BubbleReactionDetails
+      trigger={trigger}
+      items={items}
+      title={label}
+      side={side}
+      othersLabel={othersLabel}
+      onReactionClick={onReactionClick}
+    />
+  )
+  const wrap: Wrap = (trigger, items) =>
+    renderOverflow
+      ? renderOverflow(trigger, {
+          hidden: items.map(item => item.reaction),
+          reactions,
+        })
+      : details(trigger, items)
   const indexed = reactions.map((reaction, index) => ({ reaction, index }))
 
   if (layout === 'summary') {
@@ -222,7 +186,7 @@ export const BubbleReactions = ({
       (sum, reaction) => sum + countOf(reaction),
       0
     )
-    const accessibleName = [label, ...reactions.map(describe)]
+    const accessibleName = [label, ...reactions.map(describeReaction)]
       .filter(Boolean)
       .join(', ')
 
@@ -258,6 +222,8 @@ export const BubbleReactions = ({
       overflowLabel={overflowLabel}
       onReactionClick={onReactionClick}
       wrap={wrap}
+      details={details}
+      tipFor={tipFor}
     />
   )
 }
@@ -313,6 +279,8 @@ interface ReactionChipProps {
   animation: BubbleReactionAnimation
   presence: PresenceProps
   onReactionClick?: (reaction: BubbleReaction, index: number) => void
+  details: Wrap
+  tipFor: TipFor
 }
 
 const ReactionChip = ({
@@ -321,6 +289,8 @@ const ReactionChip = ({
   animation,
   presence,
   onReactionClick,
+  details,
+  tipFor,
 }: ReactionChipProps) => {
   const selected = Boolean(reaction.selected)
   const exiting = presence['data-state'] === 'exiting'
@@ -346,28 +316,57 @@ const ReactionChip = ({
       )}
     </>
   )
+  const showsDetails = !onReactionClick && Boolean(reaction.users?.length)
   const className = styles.reaction({
     selected,
-    interactive: Boolean(onReactionClick),
+    interactive: Boolean(onReactionClick) || showsDetails,
   })
+  const tip = exiting ? null : tipFor(reaction)
+  const withTip = (node: React.ReactElement) =>
+    tip ? (
+      <Tooltip content={tip} size="xs">
+        {node}
+      </Tooltip>
+    ) : (
+      node
+    )
+  if (showsDetails)
+    return details(
+      withTip(
+        <button
+          type="button"
+          aria-label={describeReaction(reaction)}
+          aria-hidden={exiting || undefined}
+          tabIndex={exiting ? -1 : undefined}
+          data-testid="bubble-reaction"
+          className={className}
+          {...presence}
+        >
+          {content}
+        </button>
+      ),
+      [{ reaction, index }]
+    )
   return onReactionClick ? (
-    <button
-      type="button"
-      aria-label={describe(reaction)}
-      aria-pressed={selected}
-      aria-hidden={exiting || undefined}
-      tabIndex={exiting ? -1 : undefined}
-      data-testid="bubble-reaction"
-      className={className}
-      onClick={() => onReactionClick(reaction, index)}
-      {...presence}
-    >
-      {content}
-    </button>
+    withTip(
+      <button
+        type="button"
+        aria-label={describeReaction(reaction)}
+        aria-pressed={selected}
+        aria-hidden={exiting || undefined}
+        tabIndex={exiting ? -1 : undefined}
+        data-testid="bubble-reaction"
+        className={className}
+        onClick={() => onReactionClick(reaction, index)}
+        {...presence}
+      >
+        {content}
+      </button>
+    )
   ) : (
     <span
       role="img"
-      aria-label={describe(reaction)}
+      aria-label={describeReaction(reaction)}
       aria-hidden={exiting || undefined}
       data-testid="bubble-reaction"
       className={className}
@@ -388,7 +387,9 @@ interface ReactionChipsProps {
   animation: BubbleReactionAnimation
   overflowLabel: (count: number) => string
   onReactionClick?: (reaction: BubbleReaction, index: number) => void
-  wrap: (trigger: React.ReactElement, items: Indexed[]) => React.ReactNode
+  wrap: Wrap
+  details: Wrap
+  tipFor: TipFor
 }
 
 const keyOfIndexed = ({ reaction, index }: Indexed) =>
@@ -405,6 +406,8 @@ const ReactionChips = ({
   overflowLabel,
   onReactionClick,
   wrap,
+  details,
+  tipFor,
 }: ReactionChipsProps) => {
   const visible = pickVisibleReactions(reactions, max)
   const visibleSet = new Set(visible)
@@ -430,6 +433,8 @@ const ReactionChips = ({
           animation={animation}
           presence={entry.props}
           onReactionClick={onReactionClick}
+          details={details}
+          tipFor={tipFor}
         />
       ))}
       {hidden.length > 0 &&

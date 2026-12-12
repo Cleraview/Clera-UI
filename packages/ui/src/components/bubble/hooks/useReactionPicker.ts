@@ -49,7 +49,6 @@ export const useReactionPicker = ({
   const open = enabled && (openProp ?? openState)
   const opener = useRef<Opener | null>(null)
   const containerRef = useRef<HTMLDivElement>(null)
-  const anchorRef = useRef<HTMLDivElement>(null)
   const buttonRef = useRef<HTMLButtonElement>(null)
   const timers = useRef<Record<string, ReturnType<typeof setTimeout>>>({})
   const pressStart = useRef<{ x: number; y: number } | null>(null)
@@ -89,27 +88,14 @@ export const useReactionPicker = ({
     return () => Object.values(pending).forEach(clearTimeout)
   }, [])
 
-  useEffect(() => {
-    if (!open) return
-    const onPointerDown = (event: PointerEvent) => {
-      if (containerRef.current?.contains(event.target as Node)) return
-      if (anchorRef.current?.contains(event.target as Node)) return
-      if (buttonRef.current?.contains(event.target as Node)) return
-      close()
-    }
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') close(true)
-    }
-    document.addEventListener('pointerdown', onPointerDown)
-    document.addEventListener('keydown', onKeyDown)
-    return () => {
-      document.removeEventListener('pointerdown', onPointerDown)
-      document.removeEventListener('keydown', onKeyDown)
-    }
-  }, [open, close])
+  const isInside = (target: EventTarget | null) =>
+    target instanceof Node &&
+    Boolean(
+      containerRef.current?.contains(target) ||
+      buttonRef.current?.contains(target)
+    )
 
   const containerProps = { ref: containerRef }
-  const anchorProps = { ref: anchorRef }
 
   const hoverProps = {
     onPointerEnter: (event: React.PointerEvent) => {
@@ -216,9 +202,10 @@ export const useReactionPicker = ({
     anchor,
     focusOnOpen,
     close,
+    isInside,
     pick: () => close(opener.current === 'button'),
+    anchorRef: anchor === 'button' ? buttonRef : containerRef,
     containerProps,
-    anchorProps,
     bodyProps,
     buttonProps,
     hoverProps,

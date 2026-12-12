@@ -219,9 +219,48 @@ export const styles = {
       ],
     }
   ),
-  menuRow: 'flex w-full min-w-40 items-center gap-space-sm',
-  menuName: 'flex-1 truncate',
-  menuCount: 'text-label-sm text-ds-subtle tabular-nums',
+  details: 'max-h-80 w-64 overflow-y-auto',
+  tip: 'flex max-w-56 flex-col gap-0.5',
+  tipName: 'font-semibold',
+  detailsList: 'flex flex-col gap-space-xs',
+  detailsGroup: 'flex flex-col gap-0.5',
+  detailsHead: cva(
+    'flex w-full items-center gap-space-sm rounded-md px-space-xs py-1 text-start text-label-sm',
+    {
+      variants: {
+        selected: {
+          true: 'bg-ds-selected text-ds-selected',
+          false: 'text-ds-default',
+        },
+        interactive: {
+          true: 'cursor-pointer transition-colors duration-(--duration-ds-fast) focus-visible:outline-2 focus-visible:outline-(--border-color-ds-focused)',
+          false: '',
+        },
+      },
+      compoundVariants: [
+        {
+          selected: false,
+          interactive: true,
+          className: 'hover:bg-ds-neutral-subtle-hovered',
+        },
+        {
+          selected: true,
+          interactive: true,
+          className: 'hover:bg-ds-selected-hovered',
+        },
+      ],
+    }
+  ),
+  detailsEmoji:
+    'inline-flex size-4 shrink-0 items-center justify-center text-sm leading-none [&>img]:size-full [&>svg]:size-full',
+  detailsName: 'flex-1 truncate font-semibold',
+  detailsCount: 'text-label-sm text-ds-subtle tabular-nums',
+  detailsUsers: 'flex flex-col gap-0.5 ps-space-sm',
+  detailsUser:
+    'flex items-center gap-space-sm px-space-xs py-0.5 text-body-sm text-ds-default',
+  detailsUserName: 'min-w-0 flex-1 truncate',
+  detailsTime: 'shrink-0 text-label-xs text-ds-subtle',
+  detailsOthers: 'px-space-xs py-0.5 text-label-xs text-ds-subtle',
   summaryEmoji: 'inline-flex items-center -space-x-0.5',
   emoji:
     'inline-flex size-3 items-center justify-center text-xs leading-none [&>img]:size-full [&>svg]:size-full',
@@ -236,64 +275,9 @@ export const styles = {
     },
     defaultVariants: { motion: 'none' },
   }),
-  picker: cva(
-    'group/picker absolute z-20 flex items-center gap-0.5 rounded-full border border-ds-default bg-ds-elevation-surface p-1 shadow-(--shadow-ds-elevation-overlay) data-[state=entering]:animate-ds-pop-in data-[state=exiting]:animate-ds-scale-out motion-reduce:animate-none!',
-    {
-      variants: {
-        placement: {
-          top: 'bottom-full mb-1',
-          bottom: 'top-full mt-1',
-          left: 'right-full top-1/2 mr-1 -translate-y-1/2 origin-right',
-          right: 'left-full top-1/2 ml-1 -translate-y-1/2 origin-left',
-        },
-        side: {
-          start: '',
-          end: '',
-        },
-        anchor: {
-          bubble: '',
-          button: '',
-        },
-      },
-      compoundVariants: [
-        {
-          anchor: 'bubble',
-          placement: 'top',
-          side: 'start',
-          className: 'start-0 origin-bottom-left',
-        },
-        {
-          anchor: 'bubble',
-          placement: 'top',
-          side: 'end',
-          className: 'end-0 origin-bottom-right',
-        },
-        {
-          anchor: 'bubble',
-          placement: 'bottom',
-          side: 'start',
-          className: 'start-0 origin-top-left',
-        },
-        {
-          anchor: 'bubble',
-          placement: 'bottom',
-          side: 'end',
-          className: 'end-0 origin-top-right',
-        },
-        {
-          anchor: 'button',
-          placement: ['top', 'bottom'],
-          className: 'left-1/2 -translate-x-1/2',
-        },
-        { anchor: 'button', placement: 'top', className: 'origin-bottom' },
-        { anchor: 'button', placement: 'bottom', className: 'origin-top' },
-      ],
-      defaultVariants: { placement: 'top', side: 'start', anchor: 'bubble' },
-    }
-  ),
-  pickerAnchor: 'relative flex',
+  picker: 'group/picker flex items-center gap-0.5 p-1',
   pickerOption: cva(
-    'inline-flex size-8 cursor-pointer items-center justify-center rounded-full text-xl leading-none transition-[scale,translate,background-color] duration-(--duration-ds-fast) ease-(--ease-ds-spring) hover:-translate-y-1 hover:scale-125 focus-visible:-translate-y-1 focus-visible:scale-125 focus-visible:outline-2 focus-visible:outline-(--border-color-ds-focused) group-data-[state=entering]/picker:animate-ds-pop-in motion-reduce:animate-none! motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100',
+    'inline-flex size-8 cursor-pointer items-center justify-center rounded-full text-xl leading-none transition-[scale,translate,background-color] duration-(--duration-ds-fast) ease-(--ease-ds-spring) hover:-translate-y-1 hover:scale-125 focus-visible:-translate-y-1 focus-visible:scale-125 focus-visible:outline-2 focus-visible:outline-(--border-color-ds-focused) group-data-[state=open]/picker:animate-ds-pop-in motion-reduce:animate-none! motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100',
     {
       variants: {
         selected: {
