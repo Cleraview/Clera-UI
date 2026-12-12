@@ -17,10 +17,16 @@ export const tooltipVariants = cva(
 )
 
 export const styles = {
-  themeDark: 'bg-ds-neutral-bold text-ds-inverse',
+  themeDark:
+    'bg-ds-neutral-bold text-ds-inverse dark:border dark:border-ds-default dark:bg-ds-elevation-surface-raised dark:text-ds-default',
   themeLight: 'bg-ds-neutral text-ds-default',
-  arrowDark: '-translate-y-px fill-(--background-color-ds-neutral-bold)',
-  arrowLight: '-translate-y-px fill-(--background-color-ds-neutral)',
+  arrow: 'block -translate-y-px overflow-visible',
+  arrowDark:
+    'fill-(--background-color-ds-neutral-bold) dark:fill-(--background-color-ds-elevation-surface-raised)',
+  arrowLight: 'fill-(--background-color-ds-neutral)',
+  arrowStroke: 'fill-none stroke-none',
+  arrowStrokeDark:
+    'fill-none stroke-none dark:stroke-(--border-color-ds-default) [stroke-width:1]',
 }
 
 export default styles

@@ -1,0 +1,261 @@
+import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import * as PopoverStories from "./Popover.stories"
+import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera/docs"
+
+<Meta title="UI/Popover" of={PopoverStories} />
+
+<DocsLayout>
+  <div>
+    # Popover
+
+    A floating panel of rich content, opened from a trigger and placed next to it.
+    <DocInfo
+      importStatement={`import { Popover } from '@clera-ui/popover'`}
+      sourcePath={`components/popover`}
+    />
+
+    <br />
+
+    ## **Purpose and Context**
+
+    A popover shows content that belongs to one element without leaving the page, like a short form, a list of choices or details about who did something. Unlike a tooltip it opens on click, can hold buttons and fields, and stays open until the user is done.
+
+    -   **Trigger or anchor**: pass `trigger` for the usual click to open, or set `openOn="hover"` to also open it when the mouse rests on the trigger. Pass `anchor`, a ref to any element, to place one controlled popover next to different elements.
+    -   **Placement**: `side` and `align` pick where it opens. It flips and shifts to stay on screen, and renders at the end of the page so scrolling containers never cut it off.
+    -   **Focus**: focus moves inside when it opens and back to the trigger when it closes. Escape and a click outside close it.
+    -   **Surface**: `padding`, `radius` and `arrow` cover cards, lists and pill toolbars. It opens with the same pop and scale motion as the rest of Clera, and stays still for people who reduce motion.
+
+    Use a `Tooltip` for a short hint on hover, a `Dropdown` for a menu of actions and a `Dialog` for a task that needs the whole screen.
+
+    <br />
+
+    ## **Examples**
+
+    ### **Default**
+
+    Click the trigger to open the popover. Switch `anchor` to `box` in the panel to place it against the dashed box instead.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={PopoverStories.Default} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { Popover } from '@clera-ui/popover'
+          import { Button } from '@clera-ui/button'
+
+          <Popover
+            title="About popovers"
+            trigger={<Button variant="outlinePrimary">Open popover</Button>}
+          >
+            Popovers hold short, related content next to the element that opened it.
+          </Popover>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Sides**
+
+    `side` opens it on the `top`, `right`, `bottom` or `left`, and `arrow` points back at the trigger.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={PopoverStories.Sides} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Popover side="top" arrow trigger={<Button>top</Button>}>
+            Opens on the top
+          </Popover>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **With Form**
+
+    A short form in a popover keeps people in place. Focus lands on the first field.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={PopoverStories.WithForm} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Popover
+            title="Invite people"
+            align="start"
+            trigger={<Button variant="outlinePrimary" icon={<FiShare2 />}>Share</Button>}
+          >
+            <form onSubmit={invite}>
+              <Input label="Email" type="email" fullWidth inputSize="sm" />
+              <Button size="sm" type="submit">Send invite</Button>
+            </form>
+          </Popover>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Menu**
+
+    Without a `title`, name the popover with `aria-label`. A smaller `padding` suits lists that bring their own spacing.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={PopoverStories.Menu} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Popover
+            aria-label="Sort messages"
+            padding="sm"
+            align="end"
+            trigger={<Button variant="ghost" icon={<FiFilter />}>Sort</Button>}
+          >
+            <SortOptions />
+          </Popover>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Anchored**
+
+    One controlled popover can follow whatever was clicked. Point `anchor` at the element and control `open`. Use `onInteractOutside` to keep it open when the click lands on the anchor itself.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={PopoverStories.Anchored} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          const anchor = useRef(null)
+          const [person, setPerson] = useState(null)
+
+          {people.map(name => (
+            <button onClick={event => {
+              anchor.current = event.currentTarget
+              setPerson(name)
+            }}>
+              {name}
+            </button>
+          ))}
+
+          <Popover
+            anchor={anchor}
+            open={person !== null}
+            onOpenChange={open => !open && setPerson(null)}
+            side="right"
+            align="start"
+            title={person}
+          >
+            Product designer
+          </Popover>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Hover**
+
+    `openOn="hover"` opens the popover after the mouse rests on the trigger for `openDelay`, 200ms by default, and leaves focus where it is. It stays open while the pointer moves into the popover and closes `closeDelay` after the pointer leaves both, 300ms by default. A click still opens it, so keyboard and touch users get the same content, and a click while it is open from hover keeps it open.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={PopoverStories.Hover} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Popover
+            openOn="hover"
+            aria-label="Sarah Corneli"
+            align="start"
+            trigger={<button type="button">@sarah</button>}
+          >
+            <ProfileCard user={sarah} />
+          </Popover>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Toolbar**
+
+    `padding="none"` and `radius="full"` turn the popover into a pill for one row of buttons. The reaction picker of Bubble is built this way.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={PopoverStories.Toolbar} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Popover
+            aria-label="Reactions"
+            side="top"
+            padding="none"
+            radius="full"
+            trigger={<Button variant="ghost" icon={<FiInfo />} aria-label="More info" />}
+          >
+            {emoji.map(item => <button key={item}>{item}</button>)}
+          </Popover>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **Accessibility**
+
+    -   The popover is a `dialog` named by its `title`, or by `aria-label` when there is no title. Pass `role` to change it, for example to `toolbar`.
+    -   The trigger reports `aria-expanded` and points at the popover with `aria-controls`.
+    -   Focus moves to the first focusable element when it opens and back to the trigger when it closes. Use `onOpenAutoFocus` to keep focus in place, for example when something opens it on hover.
+    -   Escape closes it, and so does a click or focus outside.
+    -   With `openOn="hover"` the popover does not take focus when hover opens it, and the trigger still opens it on click or Enter, so nothing depends on a mouse.
+    -   With `modal` on, focus stays inside and the rest of the page is hidden from screen readers until it closes.
+    -   The open and close motion turns off with the reduced motion setting.
+
+    <br />
+
+    ## **API**
+
+    <PropsTable />
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "purpose-and-context", label: "Purpose and Context" },
+        {
+          id: "examples",
+          label: "Examples",
+          children: [
+            { id: "default", label: "Default" },
+            { id: "sides", label: "Sides" },
+            { id: "with-form", label: "With Form" },
+            { id: "menu", label: "Menu" },
+            { id: "anchored", label: "Anchored" },
+            { id: "hover", label: "Hover" },
+            { id: "toolbar", label: "Toolbar" },
+          ],
+        },
+        { id: "accessibility", label: "Accessibility" },
+        { id: "api", label: "API" },
+      ]}
+    />
+  </div>
+</DocsLayout>
