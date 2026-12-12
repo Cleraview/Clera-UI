@@ -8,7 +8,7 @@ type ArgTypeTable = {
   defaultValue?: { summary?: string }
 }
 
-type ArgType = {
+export type ArgType = {
   description?: string
   type?: { name?: string; required?: boolean }
   table?: ArgTypeTable
@@ -68,11 +68,15 @@ function collectRows(argTypes: Record<string, ArgType | undefined>): Row[] {
 
 export interface PropsTableProps {
   of?: Parameters<typeof useOf>[0]
+  argTypes?: Record<string, ArgType | undefined>
 }
 
-export const PropsTable: React.FC<PropsTableProps> = ({ of = 'meta' }) => {
+export const PropsTable: React.FC<PropsTableProps> = ({
+  of = 'meta',
+  argTypes: ownArgTypes,
+}) => {
   const resolved = useOf(of, ['meta']) as ResolvedMeta
-  const argTypes = resolved.preparedMeta?.argTypes ?? {}
+  const argTypes = ownArgTypes ?? resolved.preparedMeta?.argTypes ?? {}
   const rows = collectRows(argTypes)
 
   if (rows.length === 0) return null
