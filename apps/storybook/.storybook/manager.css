@@ -366,8 +366,16 @@ div:has(> nav[aria-label="Global"]) > div:first-child {
   font-weight: 700 !important;
 }
 .sidebar-item[data-nodetype="document"]:not([data-parent-id]) a > *:first-child,
-.sidebar-item[data-parent-id="foundations"] a > *:first-child {
+.sidebar-item[data-parent-id="foundations"] a > *:first-child,
+.sidebar-item[data-nodetype="document"][data-parent-id="hooks"] a > *:first-child {
   display: none !important;
+}
+/* Hooks without stories render as document rows. Indent them past the
+   8px padding, 8px chevron and 24px gap of their sibling component rows so
+   the names line up. */
+.sidebar-item[data-nodetype="document"][data-parent-id="hooks"] a {
+  padding-left: 40px !important;
+  font-weight: 700 !important;
 }
 .sidebar-item:has(.clera-charts-overview) {
   display: none !important;

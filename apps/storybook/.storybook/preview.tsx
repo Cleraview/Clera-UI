@@ -32,18 +32,18 @@ const preview: PreviewConfig = {
       panelPosition: 'bottom',
       bottomPanelHeight: 300,
       storySort: {
-        // A nested array orders that group's children: Hooks and Charts list
-        // their Overview landing page first, then everything else alphabetically.
+        // A nested array orders that group's children: Charts lists its
+        // Overview landing page first, then everything else alphabetically.
         order: [
           'Overview',
           'Components',
+          'Hooks Index',
           'Foundations',
           'Layout',
           'Section',
           'Features',
           'UI',
           'Hooks',
-          ['Overview', '*'],
           'Charts',
           ['Overview', '*'],
         ],

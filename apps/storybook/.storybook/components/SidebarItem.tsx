@@ -74,6 +74,13 @@ const labelClass = (id?: string, parent?: string) =>
     ? 'clera-charts-overview'
     : undefined
 
+const DISPLAY_NAMES: Record<string, string> = {
+  'Hooks Index': 'Hooks',
+}
+
+const displayName = (name: string, parent?: string) =>
+  (!parent && DISPLAY_NAMES[name]) || name
+
 const SidebarItem = ({
   tags,
   children,
@@ -85,6 +92,7 @@ const SidebarItem = ({
 }: SidebarItemProps) => {
   let statusBadge = null
   const className = labelClass(id, parent)
+  const label = displayName(name, parent)
 
   if (tags) {
     for (const tag of tags) {
@@ -108,7 +116,7 @@ const SidebarItem = ({
     ((type === 'docs') && storiesImports?.length)
   ) {
     // console.log(item, children, (type === 'component' && !children?.length))
-    return className ? <span className={className}>{name}</span> : name
+    return className ? <span className={className}>{label}</span> : label
   }
 
   return (
@@ -123,7 +131,7 @@ const SidebarItem = ({
       }}
     >
       <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis' }}>
-        {name}
+        {label}
       </span>
 
       <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
