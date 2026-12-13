@@ -356,6 +356,34 @@ const meta: Meta<typeof Bubble> = {
         'Emoji reactions pinned under the bubble. Pass one for a single reaction or several. Each has an `emoji` (text or any element), an optional `count`, `selected` for your own reaction, a `label` for screen readers and an optional `users` list of `{ name, avatar, time }` for who reacted.',
       table: { type: { summary: 'BubbleReaction[]' } },
     },
+    defaultReactions: {
+      control: 'object',
+      description:
+        'Starting reactions when the bubble keeps its own reactions. With it the picker turns on, chips become toggles and a double click adds `doubleClickReaction`, all animated, with no state of your own. Leave `reactions` unset to use it.',
+      table: { type: { summary: 'BubbleReaction[]' } },
+    },
+    onReactionsChange: {
+      ...callback('onReactionsChange'),
+      description:
+        'Called with the new reactions and what changed, `{ emoji, selected, source }` where `source` is `picker`, `doubleclick` or `chip`. Passing it turns on the picker and toggle chips like `defaultReactions`. Pair it with `reactions` to keep the list in your own state, or use the change to save the reaction.',
+      table: {
+        type: {
+          summary:
+            "(reactions: BubbleReaction[], change: { emoji: ReactNode, selected: boolean, source: 'picker' | 'doubleclick' | 'chip' }) => void",
+        },
+      },
+    },
+    reactionUser: {
+      options: ['none', 'you'],
+      mapping: {
+        none: undefined,
+        you: { id: 'me', name: 'You', avatar: urlOf(Sarah) },
+      },
+      control: { type: 'inline-radio' },
+      description:
+        'You, as `{ id, name, avatar }`. When the bubble updates its own reactions it adds you to `users` when you react and removes you when you take it back, so the tooltip and details popover stay right.',
+      table: { type: { summary: 'BubbleReactionUser' } },
+    },
     reactionsLabel: {
       control: 'text',
       description: 'Accessible name of the reactions group.',
@@ -452,7 +480,7 @@ const meta: Meta<typeof Bubble> = {
     onReactionClick: {
       ...callback('onReactionClick'),
       description:
-        'Makes each reaction a toggle button, in the chips and in the details popover. Called with the reaction and its index. Without it, a chip that has `users` opens its details instead.',
+        'Makes each reaction a toggle button, in the chips and in the details popover. Called with the reaction and its index. Without it, a chip that has `users` opens its details instead. With `defaultReactions` or `onReactionsChange` the chips already toggle themselves and this is only told about the click.',
       table: {
         type: { summary: '(reaction: BubbleReaction, index: number) => void' },
       },
@@ -517,7 +545,7 @@ const meta: Meta<typeof Bubble> = {
     onReact: {
       ...callback('onReact'),
       description:
-        'Turns on the reaction picker. Called with the emoji and where it came from, `picker` or `doubleclick`, so you can add the reaction to `reactions`.',
+        'Turns on the reaction picker. Called with the emoji and where it came from, `picker` or `doubleclick`. Use `defaultReactions` or `onReactionsChange` instead to have the bubble add the reaction for you.',
       table: {
         type: {
           summary: "(emoji: string, source: 'picker' | 'doubleclick') => void",
@@ -642,7 +670,7 @@ export default meta
 type Story = StoryObj<typeof Bubble>
 
 export const Default: Story = {
-  render: args => <ReactiveBubble {...args} />,
+  render: args => <ReactionsDemo {...args} />,
 }
 
 export const Sent: Story = {
@@ -841,125 +869,56 @@ const initialReactions: BubbleReaction[] = [
   { emoji: '❤️', count: 2, label: 'Heart' },
 ]
 
-const ToggleReactions = (args: React.ComponentProps<typeof Bubble>) => {
-  const [reactions, setReactions] = useState(initialReactions)
-  return (
-    <Bubble
-      {...args}
-      reactions={reactions}
-      onReactionClick={(_, index) =>
-        setReactions(current =>
-          current.map((reaction, i) =>
-            i === index
-              ? {
-                  ...reaction,
-                  selected: !reaction.selected,
-                  count: (reaction.count ?? 1) + (reaction.selected ? -1 : 1),
-                }
-              : reaction
-          )
-        )
-      }
-    >
-      Shipped the new avatar badge.
-    </Bubble>
-  )
-}
-
 export const Reactions: Story = {
   render: args => (
     <div className="flex flex-col gap-space-lg">
       <Bubble {...args} reactions={[{ emoji: '❤️', label: 'Heart' }]}>
         See you at 3.
       </Bubble>
-      <ToggleReactions
+      <Bubble
         {...args}
         side="end"
         name={undefined}
         avatar={undefined}
-      />
+        defaultReactions={initialReactions}
+        onReactionsChange={action('onReactionsChange')}
+      >
+        Shipped the new avatar badge.
+      </Bubble>
     </div>
   ),
   parameters: {
     docs: {
       description: {
         story:
-          'A single reaction or several. With `onReactionClick` each one becomes a toggle button, so click them to add or remove your own.',
+          'A single reaction or several. The second bubble is given `defaultReactions`, so each chip is a toggle and the bubble keeps the count itself. Click them to add or remove your own.',
       },
     },
   },
 }
 
-const toggleReaction = (
-  reactions: BubbleReaction[],
-  emoji: string,
-  onlyAdd = false
-): BubbleReaction[] => {
-  const found = reactions.find(reaction => reaction.emoji === emoji)
-  if (!found) return [...reactions, { emoji, count: 1, selected: true }]
-  if (found.selected && onlyAdd) return reactions
-  return reactions.flatMap(reaction => {
-    if (reaction.emoji !== emoji) return [reaction]
-    const count = (reaction.count ?? 1) + (reaction.selected ? -1 : 1)
-    return count <= 0
-      ? []
-      : [{ ...reaction, selected: !reaction.selected, count }]
-  })
-}
-
-const ReactiveBubble = ({
-  reactions: initial,
-  onReact,
-  onReactionClick,
-  ...args
-}: React.ComponentProps<typeof Bubble>) => {
-  const [source, setSource] = useState(initial)
-  const [reactions, setReactions] = useState(initial ?? [])
-  if (initial !== source) {
-    setSource(initial)
-    setReactions(initial ?? [])
-  }
-  return (
-    <Bubble
-      {...args}
-      reactions={reactions}
-      onReact={
-        onReact &&
-        ((emoji, from) => {
-          onReact(emoji, from)
-          setReactions(current =>
-            toggleReaction(current, emoji, from === 'doubleclick')
-          )
-        })
-      }
-      onReactionClick={
-        onReactionClick &&
-        ((reaction, index) => {
-          onReactionClick(reaction, index)
-          if (typeof reaction.emoji === 'string')
-            setReactions(current =>
-              toggleReaction(current, reaction.emoji as string)
-            )
-        })
-      }
-    />
+const reactionsKey = (reactions?: BubbleReaction[]) =>
+  JSON.stringify(reactions ?? null, (key, value) =>
+    key === 'emoji' && typeof value !== 'string' ? 'element' : value
   )
-}
+
+const ReactionsDemo = (args: React.ComponentProps<typeof Bubble>) => (
+  <Bubble key={reactionsKey(args.defaultReactions)} {...args} />
+)
 
 export const ReactionAnimation: Story = {
   render: args => (
     <div className="pt-space-lg">
-      <ReactiveBubble {...args} />
+      <ReactionsDemo {...args} />
     </div>
   ),
   args: {
-    onReact: 'on' as never,
-    onReactionClick: 'on' as never,
+    onReactionsChange: 'on' as never,
     name: undefined,
     time: undefined,
     children: 'Click a reaction to toggle it',
     reactionAnimation: 'burst',
-    reactions: [
+    defaultReactions: [
       { emoji: '❤️', count: 12, label: 'Heart' },
       { emoji: '😂', count: 3, label: 'Laugh' },
     ],
@@ -969,7 +928,7 @@ export const ReactionAnimation: Story = {
     docs: {
       description: {
         story:
-          'Click a reaction to toggle it. Turning it on pops the emoji and, with `burst`, sends out a ring and confetti dots. Turning it off shrinks it. The count rolls up or down, and a new reaction scales in while one that drops to zero scales out. Switch `reactionAnimation` to `pop` or `none` in the controls.',
+          'The bubble only gets `defaultReactions` and `onReactionsChange`, and it keeps the reactions and plays every animation itself. Click a reaction to toggle it. Turning it on pops the emoji and, with `burst`, sends out a ring and confetti dots. Turning it off shrinks it. The count rolls up or down, and a new reaction scales in while one that drops to zero scales out. Switch `reactionAnimation` to `pop` or `none` in the controls.',
       },
     },
   },
@@ -978,17 +937,16 @@ export const ReactionAnimation: Story = {
 export const ReactionPicker: Story = {
   render: args => (
     <div className="pt-space-2xl">
-      <ReactiveBubble {...args} />
+      <ReactionsDemo {...args} />
     </div>
   ),
   args: {
-    onReact: 'on' as never,
-    onReactionClick: 'on' as never,
+    onReactionsChange: 'on' as never,
     name: undefined,
     time: undefined,
     children: 'Hover the smiley button, or change reactionTrigger',
     reactionTrigger: ['hover', 'longpress'],
-    reactions: [{ emoji: '👍', count: 2, label: 'Thumbs up' }],
+    defaultReactions: [{ emoji: '👍', count: 2, label: 'Thumbs up' }],
   },
   parameters: {
     chromatic: { disableSnapshot: true },
@@ -1004,12 +962,11 @@ export const ReactionPicker: Story = {
 export const ReactionPickerCustom: Story = {
   render: args => (
     <div className="pt-space-2xl">
-      <ReactiveBubble {...args} />
+      <ReactionsDemo {...args} />
     </div>
   ),
   args: {
-    onReact: 'on' as never,
-    onReactionClick: 'on' as never,
+    onReactionsChange: 'on' as never,
     name: undefined,
     time: undefined,
     children: 'Release notes are up.',
@@ -1037,12 +994,11 @@ export const ReactionPickerCustom: Story = {
 export const ReactionPickerPlacement: Story = {
   render: args => (
     <div className="w-[44rem] px-60 py-24">
-      <ReactiveBubble {...args} />
+      <ReactionsDemo {...args} />
     </div>
   ),
   args: {
-    onReact: 'on' as never,
-    onReactionClick: 'on' as never,
+    onReactionsChange: 'on' as never,
     name: undefined,
     time: undefined,
     children: 'Change the placement in the controls',
@@ -1051,7 +1007,9 @@ export const ReactionPickerPlacement: Story = {
     reactionButton: false,
     reactionPickerPlacement: 'top',
     reactionPickerHighlight: true,
-    reactions: [{ emoji: '❤️', count: 1, selected: true, label: 'Heart' }],
+    defaultReactions: [
+      { emoji: '❤️', count: 1, selected: true, label: 'Heart' },
+    ],
   },
   parameters: {
     docs: {

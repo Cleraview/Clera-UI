@@ -1,4 +1,5 @@
 export * from './use-burst'
+export * from './use-controllable-state'
 export * from './use-element-size'
 export * from './use-file-picker'
 export * from './use-isomorphic-layout-effect'

@@ -7,10 +7,14 @@ export type {
   BubbleStatus,
   BubbleActionsPlacement,
   BubbleReactSource,
+  BubbleReactionChangeSource,
+  BubbleReactionsChange,
 } from './Bubble'
 export { BubbleGroup } from './BubbleGroup'
 export type { BubbleGroupProps } from './BubbleGroup'
 export { formatReactionCount } from './BubbleReactions'
+export { toggleReaction } from './reactionUtils'
+export type { ToggleReactionOptions } from './reactionUtils'
 export type {
   BubbleReaction,
   BubbleReactionUser,

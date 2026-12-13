@@ -60,3 +60,49 @@ export const whoReacted = (
     ? `${shown.join(', ')} ${othersLabel(others)}`
     : names.format(shown)
 }
+
+export interface ToggleReactionOptions {
+  onlyAdd?: boolean
+  user?: BubbleReactionUser
+  label?: string
+}
+
+const sameUser = (a: BubbleReactionUser, b: BubbleReactionUser) =>
+  a.id !== undefined || b.id !== undefined ? a.id === b.id : a.name === b.name
+
+export const toggleReaction = (
+  reactions: BubbleReaction[],
+  emoji: React.ReactNode,
+  { onlyAdd = false, user, label }: ToggleReactionOptions = {}
+): BubbleReaction[] => {
+  const index = reactions.findIndex(reaction => reaction.emoji === emoji)
+  if (index === -1) {
+    if (typeof emoji !== 'string') return reactions
+    return [
+      ...reactions,
+      {
+        emoji,
+        count: 1,
+        selected: true,
+        ...(label ? { label } : {}),
+        ...(user ? { users: [user] } : {}),
+      },
+    ]
+  }
+  const found = reactions[index]
+  if (found.selected && onlyAdd) return reactions
+  const selected = !found.selected
+  const count = countOf(found) + (selected ? 1 : -1)
+  if (count <= 0) return reactions.filter((_, i) => i !== index)
+  const others = user
+    ? (found.users ?? []).filter(other => !sameUser(other, user))
+    : found.users
+  const users = user && selected ? [user, ...(others ?? [])] : others
+  const next: BubbleReaction = {
+    ...found,
+    selected,
+    count,
+    ...(users !== undefined ? { users } : {}),
+  }
+  return reactions.map((reaction, i) => (i === index ? next : reaction))
+}

@@ -34,6 +34,8 @@ import {
   type BubbleReactionTrigger,
 } from './hooks/useReactionPicker'
 import { useBurst } from '@/hooks/use-burst'
+import { useControllableState } from '@/hooks/use-controllable-state'
+import { toggleReaction, type BubbleReactionUser } from './reactionUtils'
 
 export type BubbleSide = 'start' | 'end'
 export type BubbleVariant = (typeof BUBBLE_VARIANTS)[number]
@@ -46,6 +48,13 @@ export type BubbleActionsPlacement =
   | 'bottom-left'
   | 'bottom-right'
 export type BubbleReactSource = 'picker' | 'doubleclick'
+export type BubbleReactionChangeSource = BubbleReactSource | 'chip'
+
+export interface BubbleReactionsChange {
+  emoji: React.ReactNode
+  selected: boolean
+  source: BubbleReactionChangeSource
+}
 export type BubbleStatus = 'sending' | 'sent' | 'delivered' | 'read' | 'error'
 
 export interface BubbleProps extends Omit<
@@ -72,6 +81,12 @@ export interface BubbleProps extends Omit<
   progressVariant?: BubbleProgressVariant
   progressLabel?: string
   reactions?: BubbleReaction[]
+  defaultReactions?: BubbleReaction[]
+  onReactionsChange?: (
+    reactions: BubbleReaction[],
+    change: BubbleReactionsChange
+  ) => void
+  reactionUser?: BubbleReactionUser
   reactionsLabel?: string
   reactionsLayout?: BubbleReactionsLayout
   reactionAnimation?: BubbleReactionAnimation
@@ -178,7 +193,10 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
       progress,
       progressVariant = 'bar',
       progressLabel = 'Uploading',
-      reactions,
+      reactions: reactionsProp,
+      defaultReactions,
+      onReactionsChange,
+      reactionUser,
       reactionsLabel,
       reactionsLayout,
       reactionAnimation = 'burst',
@@ -260,7 +278,36 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
     const triggers = Array.isArray(reactionTrigger)
       ? reactionTrigger
       : [reactionTrigger]
-    const pickerEnabled = Boolean(onReact) && !typing
+    const reactive =
+      defaultReactions !== undefined || onReactionsChange !== undefined
+    const [reactions, setReactions] = useControllableState<
+      BubbleReaction[],
+      [BubbleReactionsChange]
+    >({
+      value: reactionsProp,
+      defaultValue: defaultReactions ?? [],
+      onChange: onReactionsChange,
+    })
+    const pickerOptions = (quickReactions ?? DEFAULT_QUICK_REACTIONS).map(
+      toQuickReaction
+    )
+    const applyReaction = (
+      emoji: React.ReactNode,
+      source: BubbleReactionChangeSource
+    ) => {
+      if (!reactive) return
+      const label = pickerOptions.find(option => option.emoji === emoji)?.label
+      const next = toggleReaction(reactions, emoji, {
+        onlyAdd: source === 'doubleclick',
+        user: reactionUser,
+        label,
+      })
+      const selected = Boolean(
+        next.find(reaction => reaction.emoji === emoji)?.selected
+      )
+      setReactions(next, { emoji, source, selected })
+    }
+    const pickerEnabled = (Boolean(onReact) || reactive) && !typing
     const heart = useBurst({ duration: 900 })
     const picker = useReactionPicker({
       enabled: pickerEnabled,
@@ -270,6 +317,7 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
       onDoubleClick: () => {
         heart.fire()
         onReact?.(doubleClickReaction, 'doubleclick')
+        applyReaction(doubleClickReaction, 'doubleclick')
       },
     })
     const showReactionButton = pickerEnabled && reactionButton
@@ -285,11 +333,8 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
         {reactionButtonIcon ?? <FiSmile aria-hidden="true" />}
       </button>
     )
-    const pickerOptions = (quickReactions ?? DEFAULT_QUICK_REACTIONS).map(
-      toQuickReaction
-    )
     const selectedEmoji = new Set(
-      (reactions ?? [])
+      reactions
         .filter(reaction => reaction.selected)
         .map(reaction => reaction.emoji)
         .filter((emoji): emoji is string => typeof emoji === 'string')
@@ -314,6 +359,7 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
         onPick={emoji => {
           picker.pick()
           onReact?.(emoji, 'picker')
+          applyReaction(emoji, 'picker')
         }}
       />
     )
@@ -445,7 +491,7 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
             ) : (
               body
             ))}
-          {reactions && reactions.length > 0 && (
+          {reactions.length > 0 && (
             <BubbleReactions
               reactions={reactions}
               side={side}
@@ -457,7 +503,14 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
               overflowLabel={reactionsOverflowLabel}
               othersLabel={reactionsOthersLabel}
               tooltip={reactionsTooltip}
-              onReactionClick={onReactionClick}
+              onReactionClick={
+                reactive
+                  ? (reaction, index) => {
+                      onReactionClick?.(reaction, index)
+                      applyReaction(reaction.emoji, 'chip')
+                    }
+                  : onReactionClick
+              }
               renderOverflow={renderReactionsOverflow}
             />
           )}
