@@ -19,6 +19,7 @@ export * from './components/popover'
 export * from './components/progress'
 export * from './components/reaction-picker'
 export * from './components/skeleton'
+export * from './components/tooltip'
 export * from './components/upload'
 
 // Utils
