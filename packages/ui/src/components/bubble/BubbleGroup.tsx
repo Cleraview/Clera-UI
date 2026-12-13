@@ -2,13 +2,23 @@
 
 import { Children, forwardRef, isValidElement, useMemo } from 'react'
 import { cn } from '@/utils/tailwind/tailwind'
-import type { BubblePosition, BubbleSide, BubbleVariant } from './Bubble'
+import type {
+  BubbleAvatarAlign,
+  BubblePosition,
+  BubbleReactionsPlacement,
+  BubbleSide,
+  BubbleTimePlacement,
+  BubbleVariant,
+} from './Bubble'
 import { BubbleGroupContext } from './context'
 
 export interface BubbleGroupProps extends React.HTMLAttributes<HTMLDivElement> {
   side?: BubbleSide
   variant?: BubbleVariant
   avatar?: React.ReactNode
+  avatarAlign?: BubbleAvatarAlign
+  timePlacement?: BubbleTimePlacement
+  reactionsPlacement?: BubbleReactionsPlacement
   name?: React.ReactNode
   tail?: boolean
   children: React.ReactNode
@@ -27,6 +37,9 @@ export const BubbleGroup = forwardRef<HTMLDivElement, BubbleGroupProps>(
       side = 'start',
       variant,
       avatar,
+      avatarAlign,
+      timePlacement,
+      reactionsPlacement,
       name,
       tail,
       className,
@@ -37,8 +50,26 @@ export const BubbleGroup = forwardRef<HTMLDivElement, BubbleGroupProps>(
   ) => {
     const messages = Children.toArray(children).filter(isValidElement)
     const shared = useMemo(
-      () => ({ side, variant, avatar, name, tail }),
-      [side, variant, avatar, name, tail]
+      () => ({
+        side,
+        variant,
+        avatar,
+        avatarAlign,
+        timePlacement,
+        reactionsPlacement,
+        name,
+        tail,
+      }),
+      [
+        side,
+        variant,
+        avatar,
+        avatarAlign,
+        timePlacement,
+        reactionsPlacement,
+        name,
+        tail,
+      ]
     )
 
     return (

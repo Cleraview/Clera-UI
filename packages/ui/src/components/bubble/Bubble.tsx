@@ -13,7 +13,7 @@ import {
   BubbleProgressSkeleton,
   type BubbleProgressVariant,
 } from './BubbleProgress'
-import { BubbleTail } from './BubbleTail'
+import { BubbleTail, type BubbleTailPlacement } from './BubbleTail'
 import {
   BubbleReactions,
   type BubbleReaction,
@@ -46,6 +46,21 @@ import { toggleReaction, type BubbleReactionUser } from './reactionUtils'
 export type BubbleSide = 'start' | 'end'
 export type BubbleVariant = (typeof BUBBLE_VARIANTS)[number]
 export type BubblePosition = 'single' | 'first' | 'middle' | 'last'
+export type BubbleAvatarAlign = 'bottom' | 'bubble' | 'top'
+export type BubbleReactionsPlacement =
+  | 'bottom'
+  | 'bottom-left'
+  | 'bottom-right'
+  | 'top-left'
+  | 'top-right'
+export type BubbleTimePlacement =
+  | 'bottom'
+  | 'bottom-left'
+  | 'bottom-right'
+  | 'top-left'
+  | 'top-right'
+  | 'name'
+  | 'inside'
 export type BubbleActionsPlacement =
   | 'outside'
   | 'inside'
@@ -71,14 +86,17 @@ export interface BubbleProps extends Omit<
   variant?: BubbleVariant
   position?: BubblePosition
   avatar?: React.ReactNode
+  avatarAlign?: BubbleAvatarAlign
   name?: React.ReactNode
   time?: React.ReactNode
+  timePlacement?: BubbleTimePlacement
   status?: BubbleStatus
   statusLabels?: Partial<Record<BubbleStatus, string>>
   statusTime?: Date | number | string
   formatStatusTime?: (time: Date, status: BubbleStatus, label: string) => string
   tail?: boolean
   typing?: boolean
+  truncate?: boolean | number
   typingLabel?: string
   attachments?: React.ReactNode
   actions?: React.ReactNode
@@ -95,6 +113,7 @@ export interface BubbleProps extends Omit<
   reactionUser?: BubbleReactionUser
   reactionsLabel?: string
   reactionsLayout?: BubbleReactionsLayout
+  reactionsPlacement?: BubbleReactionsPlacement
   reactionAnimation?: BubbleReactionAnimation
   onReact?: (emoji: string, source: BubbleReactSource) => void
   quickReactions?: Array<string | BubbleQuickReaction>
@@ -130,10 +149,36 @@ export interface BubbleProps extends Omit<
 
 const DEFAULT_TRIGGERS: BubbleReactionTrigger[] = ['hover', 'longpress']
 
+type BubbleCorner = Exclude<BubbleActionsPlacement, 'inside' | 'outside'>
+
+const MIRRORED_CORNERS: Record<BubbleCorner, BubbleCorner> = {
+  'top-left': 'top-right',
+  'top-right': 'top-left',
+  'bottom-left': 'bottom-right',
+  'bottom-right': 'bottom-left',
+}
+
+const META_ALIGN: Record<BubbleTimePlacement, 'side' | 'left' | 'right'> = {
+  bottom: 'side',
+  'bottom-left': 'left',
+  'bottom-right': 'right',
+  'top-left': 'side',
+  'top-right': 'side',
+  name: 'side',
+  inside: 'side',
+}
+
+const TAIL_PLACEMENTS: Record<BubbleAvatarAlign, BubbleTailPlacement> = {
+  bottom: 'bottom',
+  bubble: 'center',
+  top: 'top',
+}
+
 const PROGRESS_VARIANTS: Record<BubbleVariant, ProgressVariant> = {
   primary: 'primary',
   light: 'primary',
   outline: 'primary',
+  ghost: 'primary',
   success: 'success',
   info: 'info',
   warning: 'warning',
@@ -188,14 +233,17 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
       variant: variantProp,
       position: positionProp,
       avatar: avatarProp,
+      avatarAlign: avatarAlignProp,
       name: nameProp,
       time,
+      timePlacement: timePlacementProp,
       status,
       statusLabels,
       statusTime,
       formatStatusTime = formatBubbleStatusTime,
       tail: tailProp,
       typing = false,
+      truncate = false,
       typingLabel = 'Typing',
       attachments,
       actions,
@@ -209,6 +257,7 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
       reactionUser,
       reactionsLabel,
       reactionsLayout,
+      reactionsPlacement: reactionsPlacementProp,
       reactionAnimation = 'burst',
       onReact,
       quickReactions,
@@ -256,22 +305,68 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
     const uploading = progress !== undefined
     const actionsInside = Boolean(actions) && actionsPlacement === 'inside'
     const actionsOutside = Boolean(actions) && actionsPlacement === 'outside'
-    const actionsCorner =
+    const reactionsPlacement =
+      reactionsPlacementProp ?? group.reactionsPlacement ?? 'bottom'
+    const reactionsEdge = reactionsPlacement.startsWith('top')
+      ? 'top'
+      : 'bottom'
+    const reactionsSide =
+      reactionsPlacement === 'bottom'
+        ? side === 'start'
+          ? 'left'
+          : 'right'
+        : reactionsPlacement.endsWith('left')
+          ? 'left'
+          : 'right'
+    const preferredCorner =
       Boolean(actions) && !actionsInside && !actionsOutside
-        ? (actionsPlacement as Exclude<
-            BubbleActionsPlacement,
-            'inside' | 'outside'
-          >)
+        ? (actionsPlacement as BubbleCorner)
         : null
+    const avatarAlign = avatarAlignProp ?? group.avatarAlign ?? 'bottom'
+    const tailPlacement = TAIL_PLACEMENTS[avatarAlign]
+    const anchorsGroup = tailPlacement === 'top' ? opensGroup : closesGroup
+    const floatingAvatar = Boolean(avatar) && avatarAlign !== 'bottom'
     const tailEnabled = Boolean(tailProp ?? group.tail)
-    const showTail = tailEnabled && closesGroup
+    const flush = variant === 'ghost'
+    const showTail = tailEnabled && anchorsGroup && !flush
     const StatusIcon = status ? STATUS_ICONS[status] : null
     const statusText = status
       ? (statusLabels?.[status] ?? STATUS_LABELS[status])
       : null
-    const showTime = closesGroup && Boolean(time)
+    const timePlacement = timePlacementProp ?? group.timePlacement ?? 'bottom'
+    const timeOnTop =
+      timePlacement === 'name' ||
+      timePlacement === 'top-left' ||
+      timePlacement === 'top-right'
+    const timeInside = timePlacement === 'inside'
+    const timeMessage = timeOnTop ? opensGroup : timeInside || closesGroup
+    const showTime = timeMessage && Boolean(time)
     const showStatus = Boolean(status) && (closesGroup || failed)
-    const showMeta = showTime || showStatus
+    const statusFollowsTime =
+      showStatus && showTime && !failed && (timeOnTop || timeInside)
+    const insideTime = showTime && timeInside && !typing
+    const truncatedLines =
+      truncate === true
+        ? 1
+        : typeof truncate === 'number' && truncate > 0
+          ? truncate
+          : 0
+    const reactionsOverlap =
+      Boolean(children) && !flush && !(reactionsEdge === 'bottom' && insideTime)
+    const bottomTime = showTime && !timeOnTop && !timeInside
+    const bottomStatus = showStatus && !statusFollowsTime
+    const showMeta = bottomTime || bottomStatus
+    const nameShown = Boolean(name) && opensGroup
+    const nameTitle = typeof name === 'string' ? name : undefined
+    const headerTime = showTime && timeOnTop
+    const nameEdge = side === 'start' ? 'start' : 'end'
+    const timeEdge =
+      timePlacement === 'top-left'
+        ? 'start'
+        : timePlacement === 'top-right'
+          ? 'end'
+          : nameEdge
+    const headerInline = nameShown && timeEdge === nameEdge
     const hasErrorMessage =
       failed && errorMessage !== undefined && errorMessage !== null
     const hideErrorText = failed && errorMessage === false
@@ -305,6 +400,12 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
     const pickerOptions = (quickReactions ?? DEFAULT_QUICK_REACTIONS).map(
       toQuickReaction
     )
+    const actionsCorner =
+      preferredCorner &&
+      reactions.length > 0 &&
+      preferredCorner === `${reactionsEdge}-${reactionsSide}`
+        ? MIRRORED_CORNERS[preferredCorner]
+        : preferredCorner
     const applyReaction = (
       emoji: React.ReactNode,
       source: BubbleReactionChangeSource
@@ -416,6 +517,135 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
         node
       )
 
+    const renderStatus = (inside: boolean) =>
+      withStatusTooltip(
+        <span
+          role={failed ? 'alert' : undefined}
+          data-testid="bubble-status"
+          className={
+            inside ? styles.insideStatus({ status }) : styles.status({ status })
+          }
+        >
+          {statusIcon}
+          <span className={statusTextShown ? undefined : 'sr-only'}>
+            {statusTextShown
+              ? visibleStatusText
+              : (statusTooltip ?? visibleStatusText)}
+          </span>
+        </span>
+      )
+
+    const headerTimeNode = (
+      <span data-testid="bubble-time" className={styles.headerTime}>
+        {time}
+        {statusFollowsTime && renderStatus(false)}
+      </span>
+    )
+
+    const header = headerTime ? (
+      <div
+        data-testid="bubble-header"
+        className={styles.header({
+          flush,
+          justify: nameShown && !headerInline ? 'between' : timeEdge,
+        })}
+      >
+        {nameShown && headerInline && (
+          <>
+            <span className={styles.headerName} title={nameTitle}>
+              {name}
+            </span>
+            <span aria-hidden="true" className={styles.headerDot}>
+              ·
+            </span>
+            {headerTimeNode}
+          </>
+        )}
+        {nameShown && !headerInline && timeEdge === 'start' && (
+          <>
+            {headerTimeNode}
+            <span className={styles.headerName} title={nameTitle}>
+              {name}
+            </span>
+          </>
+        )}
+        {nameShown && !headerInline && timeEdge === 'end' && (
+          <>
+            <span className={styles.headerName} title={nameTitle}>
+              {name}
+            </span>
+            {headerTimeNode}
+          </>
+        )}
+        {!nameShown && headerTimeNode}
+      </div>
+    ) : (
+      nameShown && (
+        <span className={styles.name({ flush })} title={nameTitle}>
+          {name}
+        </span>
+      )
+    )
+
+    const reactionsNode = reactions.length > 0 && (
+      <BubbleReactions
+        reactions={shownReactions}
+        side={side}
+        overlap={reactionsOverlap}
+        flush={flush}
+        align={reactionsPlacement === 'bottom' ? 'side' : reactionsSide}
+        edge={reactionsEdge}
+        layout={reactionsLayout}
+        max={maxReactions}
+        label={reactionsLabel}
+        animation={reactionAnimation}
+        overflowLabel={reactionsOverflowLabel}
+        othersLabel={reactionsOthersLabel}
+        tooltip={reactionsTooltip}
+        onReactionClick={
+          reactive
+            ? (reaction, index) => {
+                onReactionClick?.(reaction, index)
+                applyReaction(reaction.emoji, 'chip')
+              }
+            : onReactionClick
+        }
+        renderOverflow={renderReactionsOverflow}
+      />
+    )
+
+    const withFloatingAvatar = (node: React.ReactNode) =>
+      floatingAvatar ? (
+        <div className={styles.avatarAnchor}>
+          {node}
+          {anchorsGroup && (
+            <div
+              data-testid="bubble-floating-avatar"
+              className={styles.floatingAvatar({
+                side,
+                align: tailPlacement,
+              })}
+            >
+              {avatar}
+            </div>
+          )}
+        </div>
+      ) : (
+        node
+      )
+
+    const content = truncatedLines ? (
+      <span
+        data-testid="bubble-text"
+        className={styles.clampedText}
+        style={{ '--bubble-lines': truncatedLines } as React.CSSProperties}
+      >
+        {children}
+      </span>
+    ) : (
+      children
+    )
+
     const body = (
       <div
         data-tail={showTail || undefined}
@@ -424,7 +654,10 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
           side,
           position,
           tail: showTail,
-          tailSpace: tailEnabled,
+          tailPlacement,
+          tailSpace: tailEnabled && !flush,
+          insideMeta: insideTime && !truncatedLines,
+          inlineMeta: insideTime && Boolean(truncatedLines),
         })}
         {...(typing ? { role: 'status', 'aria-label': typingLabel } : {})}
         {...(pickerEnabled ? picker.bodyProps : {})}
@@ -437,11 +670,20 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
           </span>
         ) : actionsInside ? (
           <div className={styles.inlineRow}>
-            <div className={styles.inlineContent}>{children}</div>
+            <div className={styles.inlineContent}>{content}</div>
             <div className={styles.innerActions}>{actions}</div>
           </div>
         ) : (
-          children
+          content
+        )}
+        {insideTime && (
+          <span
+            data-testid="bubble-inside-meta"
+            className={styles.insideMeta({ float: !truncatedLines })}
+          >
+            <span data-testid="bubble-time">{time}</span>
+            {statusFollowsTime && renderStatus(true)}
+          </span>
         )}
         {actionsCorner && (
           <div
@@ -463,7 +705,9 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
             label={progressLabel}
           />
         )}
-        {showTail && <BubbleTail side={side} variant={variant} />}
+        {showTail && (
+          <BubbleTail side={side} variant={variant} placement={tailPlacement} />
+        )}
         {heart.playing && (
           <span
             key={heart.count}
@@ -484,7 +728,7 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
         data-position={position}
         data-status={status}
         className={cn(
-          styles.root({ side, position }),
+          styles.root({ side, position, flush }),
           'group/bubble',
           className
         )}
@@ -492,8 +736,10 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
       >
         {avatar && (
           <div
-            aria-hidden={closesGroup ? undefined : true}
-            className={styles.avatar({ visible: closesGroup })}
+            aria-hidden={anchorsGroup && !floatingAvatar ? undefined : true}
+            className={styles.avatar({
+              visible: anchorsGroup && !floatingAvatar,
+            })}
           >
             {avatar}
           </div>
@@ -508,62 +754,35 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
           {...(pickerEnabled ? picker.containerProps : {})}
         >
           {reactionPicker}
-          {name && opensGroup && <span className={styles.name}>{name}</span>}
+          {header}
           {attachments}
+          {reactionsEdge === 'top' && reactionsNode}
           {(children || typing) &&
-            (uploading && progressVariant === 'border' ? (
-              <ProgressBorder
-                value={progress ?? null}
-                aria-label={progressLabel}
-                variant={PROGRESS_VARIANTS[variant]}
-                className={styles.progressBorder}
-              >
-                {body}
-              </ProgressBorder>
-            ) : (
-              body
-            ))}
-          {reactions.length > 0 && (
-            <BubbleReactions
-              reactions={shownReactions}
-              side={side}
-              overlap={Boolean(children)}
-              layout={reactionsLayout}
-              max={maxReactions}
-              label={reactionsLabel}
-              animation={reactionAnimation}
-              overflowLabel={reactionsOverflowLabel}
-              othersLabel={reactionsOthersLabel}
-              tooltip={reactionsTooltip}
-              onReactionClick={
-                reactive
-                  ? (reaction, index) => {
-                      onReactionClick?.(reaction, index)
-                      applyReaction(reaction.emoji, 'chip')
-                    }
-                  : onReactionClick
-              }
-              renderOverflow={renderReactionsOverflow}
-            />
-          )}
+            withFloatingAvatar(
+              uploading && progressVariant === 'border' ? (
+                <ProgressBorder
+                  value={progress ?? null}
+                  aria-label={progressLabel}
+                  variant={PROGRESS_VARIANTS[variant]}
+                  className={styles.progressBorder}
+                >
+                  {body}
+                </ProgressBorder>
+              ) : (
+                body
+              )
+            )}
+          {reactionsEdge === 'bottom' && reactionsNode}
           {showMeta && (
-            <div className={styles.meta({ side })}>
-              {showTime && <span>{time}</span>}
-              {showStatus &&
-                withStatusTooltip(
-                  <span
-                    role={failed ? 'alert' : undefined}
-                    data-testid="bubble-status"
-                    className={styles.status({ status })}
-                  >
-                    {statusIcon}
-                    <span className={statusTextShown ? undefined : 'sr-only'}>
-                      {statusTextShown
-                        ? visibleStatusText
-                        : (statusTooltip ?? visibleStatusText)}
-                    </span>
-                  </span>
-                )}
+            <div
+              className={styles.meta({
+                flush,
+                side,
+                align: META_ALIGN[timePlacement],
+              })}
+            >
+              {bottomTime && <span data-testid="bubble-time">{time}</span>}
+              {bottomStatus && renderStatus(false)}
               {failed && onRetry && (
                 <button
                   type="button"

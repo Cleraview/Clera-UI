@@ -21,6 +21,7 @@ import {
   BubbleLinkPreview,
   BubbleQuote,
   BubbleVideo,
+  type BubbleReaction,
   type BubbleStatus,
 } from '..'
 import {
@@ -101,6 +102,9 @@ export const Variants: Story = {
       </Bubble>
       <Bubble {...args} variant="outline">
         Outline, for quieter messages like system notes.
+      </Bubble>
+      <Bubble {...args} variant="ghost">
+        Ghost, plain text with no bubble, like a feed or a thread.
       </Bubble>
       <Bubble {...args} variant="success">
         <BubbleQuote author="Payments">Invoice #2041</BubbleQuote>
@@ -207,6 +211,184 @@ export const Tail: Story = {
       description: {
         story:
           'Set `tail` on a message or a `BubbleGroup` to point the bubble at the sender. Only a single message or the last one in a run gets the tail, so a run reads as one speech bubble.',
+      },
+    },
+  },
+}
+
+export const Ghost: Story = {
+  render: args => (
+    <div className="flex max-w-xl flex-col gap-space-md">
+      <BubbleGroup
+        name="Amara Okafor"
+        avatar={danielaAvatar}
+        variant="ghost"
+        timePlacement={args.timePlacement ?? 'bottom-left'}
+        avatarAlign={args.avatarAlign}
+      >
+        <Bubble>The new onboarding flow is live.</Bubble>
+        <Bubble
+          time="9:36 AM"
+          defaultReactions={[{ emoji: '🎉', count: 3, label: 'Party' }]}
+        >
+          Let me know if anything looks off.
+        </Bubble>
+      </BubbleGroup>
+      <Bubble
+        name="Daniela Moore"
+        avatar={danielaAvatar}
+        time="9:41 AM"
+        timePlacement={args.timePlacement ?? 'bottom-left'}
+        avatarAlign={args.avatarAlign}
+      >
+        A light bubble for comparison.
+      </Bubble>
+    </div>
+  ),
+  args: { timePlacement: undefined, avatarAlign: undefined },
+  parameters: {
+    controls: { include: ['timePlacement', 'avatarAlign'] },
+    docs: {
+      description: {
+        story:
+          'A `ghost` message has no background, so the name, text, time and reactions all start on the same edge. Its text starts where text in a regular bubble does, so both kinds line up in one conversation.',
+      },
+    },
+  },
+}
+
+const REACTIONS_PLACEMENTS = [
+  'bottom',
+  'bottom-left',
+  'bottom-right',
+  'top-left',
+  'top-right',
+] as const
+
+const placementReactions: BubbleReaction[] = [
+  { emoji: '👍', count: 3, label: 'Thumbs up' },
+  { emoji: '❤️', count: 1, label: 'Heart' },
+]
+
+export const ReactionsPlacement: Story = {
+  render: args => (
+    <div className="flex max-w-xl flex-col gap-space-xl">
+      {REACTIONS_PLACEMENTS.map(placement => (
+        <div key={placement} className="flex flex-col gap-space-sm">
+          <code className="text-label-xs text-ds-subtle">{placement}</code>
+          <Bubble
+            name="Amara Okafor"
+            avatar={danielaAvatar}
+            time="9:36 AM"
+            timePlacement={args.timePlacement ?? 'name'}
+            reactionsPlacement={args.reactionsPlacement ?? placement}
+            defaultReactions={placementReactions}
+          >
+            Can you send the slides before the call?
+          </Bubble>
+          <Bubble
+            side="end"
+            time="9:38 AM"
+            status="read"
+            timePlacement={args.timePlacement}
+            reactionsPlacement={args.reactionsPlacement ?? placement}
+            defaultReactions={placementReactions}
+          >
+            Sending them now.
+          </Bubble>
+        </div>
+      ))}
+    </div>
+  ),
+  args: { reactionsPlacement: undefined, timePlacement: undefined },
+  parameters: {
+    controls: { include: ['reactionsPlacement', 'timePlacement'] },
+    docs: {
+      description: {
+        story:
+          'Every `reactionsPlacement` next to a name and a time. Change `timePlacement` to see that the chips never cover the name, the time or the status.',
+      },
+    },
+  },
+}
+
+const TIME_PLACEMENTS = [
+  'bottom',
+  'bottom-left',
+  'bottom-right',
+  'top-left',
+  'top-right',
+  'name',
+  'inside',
+] as const
+
+export const TimePlacement: Story = {
+  render: args => (
+    <div className="flex max-w-xl flex-col gap-space-xl">
+      {TIME_PLACEMENTS.map(placement => (
+        <div key={placement} className="flex flex-col gap-space-sm">
+          <code className="text-label-xs text-ds-subtle">{placement}</code>
+          <Bubble
+            name="Amara Okafor"
+            avatar={danielaAvatar}
+            time="9:36 AM"
+            timePlacement={args.timePlacement ?? placement}
+          >
+            Can you send the slides before the call?
+          </Bubble>
+          <Bubble
+            side="end"
+            time="9:38 AM"
+            status="read"
+            timePlacement={args.timePlacement ?? placement}
+          >
+            Sending them now.
+          </Bubble>
+        </div>
+      ))}
+    </div>
+  ),
+  args: { timePlacement: undefined },
+  parameters: {
+    controls: { include: ['timePlacement'] },
+    docs: {
+      description: {
+        story:
+          'Every `timePlacement`. The status of your own message moves with the time. With `name` the time joins the sender name, and with `inside` it sits in the corner of the bubble like most mobile chats.',
+      },
+    },
+  },
+}
+
+export const AvatarAlign: Story = {
+  render: args => (
+    <div className="flex flex-col gap-space-xl">
+      {(['bottom', 'bubble', 'top'] as const).map(align => (
+        <BubbleGroup
+          key={align}
+          name={`avatarAlign="${align}"`}
+          avatar={danielaAvatar}
+          avatarAlign={args.avatarAlign ?? align}
+          tail={args.tail}
+        >
+          <Bubble>Morning!</Bubble>
+          <Bubble
+            time="9:41"
+            defaultReactions={[{ emoji: '👍', count: 2, label: 'Thumbs up' }]}
+          >
+            Can you take a look before lunch?
+          </Bubble>
+        </BubbleGroup>
+      ))}
+    </div>
+  ),
+  args: { tail: true, avatarAlign: undefined },
+  parameters: {
+    controls: { include: ['avatarAlign', 'tail'] },
+    docs: {
+      description: {
+        story:
+          'Set `avatarAlign` to choose where the avatar sits. `bottom` keeps it under the time and reactions. `bubble` centers it on the bubble with the tail pointing at it from the middle. `top` moves the avatar and the tail to the top of the first message.',
       },
     },
   },

@@ -137,17 +137,18 @@ export const bubbleArgTypes: Partial<ArgTypes<BubbleProps>> = {
       'primary',
       'light',
       'outline',
+      'ghost',
       'success',
       'info',
       'warning',
       'destructive',
     ],
     description:
-      'Color of the bubble. Defaults to `primary` on the `end` side and `light` on the `start` side. Bold colors use light text with a slightly dimmer subtitle, and `warning` uses dark text so it stays readable.',
+      'Color of the bubble. Defaults to `primary` on the `end` side and `light` on the `start` side. Bold colors use light text with a slightly dimmer subtitle, and `warning` uses dark text so it stays readable. `ghost` drops the background and border so the message reads as plain text, and it never shows a tail.',
     table: {
       type: {
         summary:
-          "'primary' | 'light' | 'outline' | 'success' | 'info' | 'warning' | 'destructive'",
+          "'primary' | 'light' | 'outline' | 'ghost' | 'success' | 'info' | 'warning' | 'destructive'",
       },
       defaultValue: { summary: 'from side' },
     },
@@ -170,6 +171,16 @@ export const bubbleArgTypes: Partial<ArgTypes<BubbleProps>> = {
       'Avatar beside the message. In a run it shows on the last message and keeps its space on the others so the bubbles line up.',
     table: { type: { summary: 'ReactNode' } },
   },
+  avatarAlign: {
+    control: { type: 'inline-radio' },
+    options: ['bottom', 'bubble', 'top'],
+    description:
+      'Where the avatar sits next to the message. `bottom` lines it up with the bottom of the whole message, below the time and reactions. `bubble` centers it on the bubble and the tail points at it from the middle of the side. `top` lines it up with the top edge, and the avatar and tail move to the first message of a run. Also works on `BubbleGroup`.',
+    table: {
+      type: { summary: "'bottom' | 'bubble' | 'top'" },
+      defaultValue: { summary: "'bottom'" },
+    },
+  },
   name: {
     control: 'text',
     description: 'Sender name above the first message of a run.',
@@ -177,8 +188,30 @@ export const bubbleArgTypes: Partial<ArgTypes<BubbleProps>> = {
   },
   time: {
     control: 'text',
-    description: 'Time under the last message of a run.',
+    description:
+      'Time of the message. Where it shows depends on `timePlacement`.',
     table: { type: { summary: 'ReactNode' } },
+  },
+  timePlacement: {
+    control: { type: 'select' },
+    options: [
+      'bottom',
+      'bottom-left',
+      'bottom-right',
+      'top-left',
+      'top-right',
+      'name',
+      'inside',
+    ],
+    description:
+      'Where the time and status sit. Bottom places show on the last message of a run, top places and `name` on the first one, and `inside` on every message with a `time`. `name` reads "Amara Okafor · 9:36 AM". When a top time lands on the same side as the name it joins the name the same way, so they never overlap. A failed status and its retry button always stay under the bubble. Also works on `BubbleGroup`.',
+    table: {
+      type: {
+        summary:
+          "'bottom' | 'bottom-left' | 'bottom-right' | 'top-left' | 'top-right' | 'name' | 'inside'",
+      },
+      defaultValue: { summary: "'bottom'" },
+    },
   },
   status: {
     control: { type: 'select' },
@@ -222,9 +255,18 @@ export const bubbleArgTypes: Partial<ArgTypes<BubbleProps>> = {
   tail: {
     control: 'boolean',
     description:
-      'Adds a tail on the sender side that points at the avatar. It shows on a single message or the last one in a run.',
+      'Adds a tail on the sender side that points at the avatar. It shows on a single message or the last one in a run, or on the first one when `avatarAlign` is `top`.',
     table: {
       type: { summary: 'boolean' },
+      defaultValue: { summary: 'false' },
+    },
+  },
+  truncate: {
+    control: { type: 'number', min: 0 },
+    description:
+      'Shortens the message with an ellipsis instead of wrapping it. `true` keeps one line and a number keeps that many lines. The bubble follows the width of its container, so this suits previews like a conversation list or a reply. Names always stay on one line and show the full name on hover.',
+    table: {
+      type: { summary: 'boolean | number' },
       defaultValue: { summary: 'false' },
     },
   },
@@ -355,6 +397,19 @@ export const bubbleArgTypes: Partial<ArgTypes<BubbleProps>> = {
     table: {
       type: { summary: "'chips' | 'summary'" },
       defaultValue: { summary: "'chips'" },
+    },
+  },
+  reactionsPlacement: {
+    control: { type: 'select' },
+    options: ['bottom', 'bottom-left', 'bottom-right', 'top-left', 'top-right'],
+    description:
+      'Where the reaction chips sit. `bottom` hangs them on the bottom edge on the sender side. The other values pin them to a corner. Top chips sit between the name and the bubble so they never cover the name or a top time. Bottom chips stay above the time row and stop overlapping the bubble when the time is `inside` it. Corner actions on the same corner move to the other side. Also works on `BubbleGroup`.',
+    table: {
+      type: {
+        summary:
+          "'bottom' | 'bottom-left' | 'bottom-right' | 'top-left' | 'top-right'",
+      },
+      defaultValue: { summary: "'bottom'" },
     },
   },
   maxReactions: {

@@ -42,6 +42,9 @@ export interface BubbleReactionsProps {
   reactions: BubbleReaction[]
   side: 'start' | 'end'
   overlap: boolean
+  flush?: boolean
+  align?: 'side' | 'left' | 'right'
+  edge?: 'top' | 'bottom'
   layout?: BubbleReactionsLayout
   max?: number
   label?: string
@@ -135,6 +138,9 @@ export const BubbleReactions = ({
   reactions,
   side,
   overlap,
+  flush = false,
+  align = 'side',
+  edge = 'bottom',
   layout = 'chips',
   max = 4,
   label = 'Reactions',
@@ -195,7 +201,7 @@ export const BubbleReactions = ({
       <div
         data-testid="bubble-reactions"
         data-layout="summary"
-        className={styles.reactions({ side, overlap })}
+        className={styles.reactions({ side, overlap, flush, align, edge })}
       >
         {wrap(
           <SummaryPill
@@ -217,6 +223,9 @@ export const BubbleReactions = ({
       indexed={indexed}
       side={side}
       overlap={overlap}
+      flush={flush}
+      align={align}
+      edge={edge}
       max={max}
       label={label}
       animation={animation}
@@ -383,6 +392,9 @@ interface ReactionChipsProps {
   indexed: Indexed[]
   side: 'start' | 'end'
   overlap: boolean
+  flush: boolean
+  align: 'side' | 'left' | 'right'
+  edge: 'top' | 'bottom'
   max: number
   label: string
   animation: BubbleReactionAnimation
@@ -401,6 +413,9 @@ const ReactionChips = ({
   indexed,
   side,
   overlap,
+  flush,
+  align,
+  edge,
   max,
   label,
   animation,
@@ -424,7 +439,7 @@ const ReactionChips = ({
       aria-label={label}
       data-testid="bubble-reactions"
       data-layout="chips"
-      className={styles.reactions({ side, overlap })}
+      className={styles.reactions({ side, overlap, flush, align, edge })}
     >
       {shown.map(entry => (
         <ReactionChip

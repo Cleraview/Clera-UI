@@ -49,6 +49,7 @@ export const BubbleVideo = forwardRef<HTMLDivElement, BubbleVideoProps>(
     return (
       <div
         ref={ref}
+        data-bubble-media=""
         className={cn(
           styles.media({ captioned: caption !== undefined }),
           className

@@ -686,4 +686,38 @@ describe('components/Bubble errors in a group', () => {
       screen.getByTestId('seen')
     )
   })
+
+  it('renders the ghost variant without a tail', () => {
+    render(
+      <Bubble variant="ghost" tail>
+        Plain text
+      </Bubble>
+    )
+    expect(screen.getByText('Plain text')).toHaveClass('bg-transparent')
+    expect(screen.queryByTestId('bubble-tail')).not.toBeInTheDocument()
+  })
+
+  it('lines the name, text, time and reactions up on one edge for ghost', () => {
+    render(
+      <Bubble
+        variant="ghost"
+        name="Amara Okafor"
+        time="9:36 AM"
+        timePlacement="bottom-left"
+        tail
+        reactions={[{ emoji: '👍', count: 1, label: 'Thumbs up' }]}
+      >
+        Plain text
+      </Bubble>
+    )
+    expect(screen.getByText('Amara Okafor')).not.toHaveClass('px-space-sm')
+    expect(screen.getByText('Plain text')).not.toHaveClass('px-3')
+    expect(screen.getByText('Plain text')).not.toHaveClass('ms-2')
+    expect(screen.getByTestId('bubble-time').parentElement).not.toHaveClass(
+      'px-space-xs'
+    )
+    const chips = screen.getByTestId('bubble-reactions')
+    expect(chips).not.toHaveClass('px-space-sm')
+    expect(chips).not.toHaveClass('-mt-2.5')
+  })
 })

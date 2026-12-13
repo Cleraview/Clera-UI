@@ -1,12 +1,22 @@
 'use client'
 
 import { createContext, useContext } from 'react'
-import type { BubblePosition, BubbleSide, BubbleVariant } from './Bubble'
+import type {
+  BubbleAvatarAlign,
+  BubblePosition,
+  BubbleReactionsPlacement,
+  BubbleSide,
+  BubbleTimePlacement,
+  BubbleVariant,
+} from './Bubble'
 
 export interface BubbleGroupContextValue {
   side?: BubbleSide
   variant?: BubbleVariant
   avatar?: React.ReactNode
+  avatarAlign?: BubbleAvatarAlign
+  timePlacement?: BubbleTimePlacement
+  reactionsPlacement?: BubbleReactionsPlacement
   name?: React.ReactNode
   position?: BubblePosition
   tail?: boolean

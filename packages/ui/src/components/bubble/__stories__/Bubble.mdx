@@ -91,7 +91,7 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
     ### **Variants**
 
-    `light` and `primary` are the defaults for each side. `outline` suits quieter messages like system notes. `success`, `info`, `warning` and `destructive` are bold colors for messages from a bot or the system.
+    `light` and `primary` are the defaults for each side. `outline` suits quieter messages like system notes. `ghost` drops the background and border so a message reads as plain text, for feeds and threads, and it never shows a tail. `success`, `info`, `warning` and `destructive` are bold colors for messages from a bot or the system.
 
     Bold colors share one set of color roles. Text and icons are light, subtitles like a quoted line are a slightly dimmer light, and the side bar of a quote or link preview is a darker shade of the bubble color. Only `warning` uses dark text, so it stays readable on orange. Parts inside the bubble pick these roles up on their own, in light and dark themes.
 
@@ -112,6 +112,7 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
                   Primary, the default for your own messages.
                 </Bubble>
                 <Bubble variant="outline">Outline, for quieter messages like system notes.</Bubble>
+                <Bubble variant="ghost">Ghost, plain text with no bubble, like a feed or a thread.</Bubble>
                 <Bubble variant="success">
                   <BubbleQuote author="Payments">Invoice #2041</BubbleQuote>
                   Success, for confirmations like a payment received.
@@ -120,6 +121,38 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
                 <Bubble variant="warning">Warning keeps dark text so it stays readable on orange.</Bubble>
                 <Bubble variant="destructive">Destructive, for failures that need attention.</Bubble>
               </div>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Ghost**
+
+    `ghost` drops the background and border so a message reads as plain text, for feeds and threads. The name, text, time and reactions all start on the same edge, and the text starts where text in a regular bubble does, so both kinds line up in one conversation. A ghost message never shows a tail.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={BubbleStories.Ghost} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { Avatar, Bubble, BubbleGroup, type BubbleReaction } from '@clera/ui'
+
+          const AMARA_AVATAR = <Avatar name="Amara Okafor" src="/avatars/amara.jpg" size="sm" />
+          const INITIAL_REACTIONS: BubbleReaction[] = [{ emoji: '🎉', count: 3, label: 'Party' }]
+
+          export function ThreadReply() {
+            return (
+              <BubbleGroup name="Amara Okafor" avatar={AMARA_AVATAR} variant="ghost" timePlacement="bottom-left">
+                <Bubble>The new onboarding flow is live.</Bubble>
+                <Bubble time="9:36 AM" defaultReactions={INITIAL_REACTIONS}>
+                  Let me know if anything looks off.
+                </Bubble>
+              </BubbleGroup>
             )
           }
         `} />
@@ -316,6 +349,72 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
                   Outline keeps its border around the tail.
                 </Bubble>
               </div>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Time Placement**
+
+    Set `timePlacement` on a message or a `BubbleGroup` to move the time. The default `bottom` keeps it under the bubble on the sender side, and `bottom-left` or `bottom-right` pin it to one edge. `top-left` and `top-right` put it above the bubble, and `name` joins it to the sender name as "Amara Okafor · 9:36 AM". When a top time lands on the same side as the name it joins the name, so the two never overlap, and a long name is shortened before the time is. `inside` tucks the time into the corner of the bubble like most mobile chats.
+
+    The status of your own message moves with the time. A failed status and its retry button always stay under the bubble so they are easy to spot. In a run, bottom places show on the last message, top places and `name` on the first one, and `inside` on every message that has a `time`.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={BubbleStories.TimePlacement} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { Bubble, BubbleGroup } from '@clera/ui'
+
+          export function TimedMessages() {
+            return (
+              <div className="flex flex-col gap-space-md">
+                <BubbleGroup name="Amara Okafor" timePlacement="name">
+                  <Bubble time="9:36 AM">Can you send the slides before the call?</Bubble>
+                  <Bubble>The latest ones from Friday.</Bubble>
+                </BubbleGroup>
+                <BubbleGroup side="end" timePlacement="inside">
+                  <Bubble time="9:38 AM">Sending them now.</Bubble>
+                  <Bubble time="9:38 AM" status="read">
+                    Check your inbox.
+                  </Bubble>
+                </BubbleGroup>
+              </div>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Avatar Alignment**
+
+    Set `avatarAlign` on a message or a `BubbleGroup` to choose where the avatar sits. The default `bottom` lines it up with the bottom of the whole message, below the time and reactions. With `bubble` it is centered on the bubble and the tail points at it from the middle of the side. With `top` the avatar and the tail move to the top of the first message in the run, the way many group chats show them.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={BubbleStories.AvatarAlign} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { Avatar, Bubble, BubbleGroup, type BubbleAvatarAlign } from '@clera/ui'
+
+          const DANIELA_AVATAR = <Avatar name="Daniela Moore" src="/avatars/daniela.jpg" size="sm" />
+
+          export function AlignedMessages({ align }: { align: BubbleAvatarAlign }) {
+            return (
+              <BubbleGroup name="Daniela Moore" avatar={DANIELA_AVATAR} avatarAlign={align} tail>
+                <Bubble>Morning!</Bubble>
+                <Bubble time="9:41">Can you take a look before lunch?</Bubble>
+              </BubbleGroup>
             )
           }
         `} />
@@ -700,6 +799,44 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
                   </ul>
                 </Dialog>
               </div>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Reactions Placement**
+
+    Set `reactionsPlacement` on a message or a `BubbleGroup` to move the reaction chips. The default `bottom` hangs them on the bottom edge on the sender side, and the other values pin them to a corner. Top chips sit between the name and the bubble, so they never cover the name or a time placed on top. Bottom chips stay above the time row, and they stop overlapping the bubble when the time is `inside` it. If corner actions share a corner with the chips, the actions move to the other side.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={BubbleStories.ReactionsPlacement} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { Bubble, type BubbleProps, type BubbleReaction } from '@clera/ui'
+
+          const INITIAL_REACTIONS: BubbleReaction[] = [
+            { emoji: '👍', count: 3, label: 'Thumbs up' },
+            { emoji: '❤️', count: 1, label: 'Heart' },
+          ]
+
+          export function TopReactions({ onReactionsChange }: Pick<BubbleProps, 'onReactionsChange'>) {
+            return (
+              <Bubble
+                name="Amara Okafor"
+                time="9:36 AM"
+                timePlacement="name"
+                reactionsPlacement="top-right"
+                defaultReactions={INITIAL_REACTIONS}
+                onReactionsChange={onReactionsChange}
+              >
+                Can you send the slides before the call?
+              </Bubble>
             )
           }
         `} />
@@ -1481,11 +1618,14 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
             { id: "default", label: "Default" },
             { id: "sent", label: "Sent" },
             { id: "variants", label: "Variants" },
+            { id: "ghost", label: "Ghost" },
             { id: "statuses", label: "Statuses" },
             { id: "status-time", label: "Status Time" },
             { id: "error-messages", label: "Error Messages" },
             { id: "grouped", label: "Grouped" },
             { id: "tail", label: "Tail" },
+            { id: "time-placement", label: "Time Placement" },
+            { id: "avatar-alignment", label: "Avatar Alignment" },
             { id: "with-attachments", label: "With Attachments" },
             { id: "with-actions", label: "With Actions" },
             { id: "inside-actions", label: "Inside Actions" },
@@ -1494,6 +1634,7 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
             { id: "reactions", label: "Reactions" },
             { id: "controlled-reactions", label: "Controlled Reactions" },
             { id: "many-reactions", label: "Many Reactions" },
+            { id: "reactions-placement", label: "Reactions Placement" },
             { id: "reactions-summary", label: "Reactions Summary" },
             { id: "reaction-details", label: "Reaction Details" },
             { id: "custom-reaction", label: "Custom Reaction" },

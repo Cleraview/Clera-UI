@@ -17,6 +17,7 @@ export const bubbleGroupArgTypes: Partial<ArgTypes<BubbleGroupProps>> = {
       'primary',
       'light',
       'outline',
+      'ghost',
       'success',
       'info',
       'warning',
@@ -27,7 +28,7 @@ export const bubbleGroupArgTypes: Partial<ArgTypes<BubbleGroupProps>> = {
     table: {
       type: {
         summary:
-          "'primary' | 'light' | 'outline' | 'success' | 'info' | 'warning' | 'destructive'",
+          "'primary' | 'light' | 'outline' | 'ghost' | 'success' | 'info' | 'warning' | 'destructive'",
       },
       defaultValue: { summary: 'from side' },
     },

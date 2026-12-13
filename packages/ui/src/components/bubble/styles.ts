@@ -11,6 +11,7 @@ export const BUBBLE_VARIANTS = [
   'primary',
   'light',
   'outline',
+  'ghost',
   'success',
   'info',
   'warning',
@@ -18,8 +19,12 @@ export const BUBBLE_VARIANTS = [
 ] as const
 
 export const styles = {
-  root: cva('flex w-full items-end gap-space-xs', {
+  root: cva('flex w-full items-end gap-(--bubble-avatar-gap)', {
     variants: {
+      flush: {
+        true: '[--bubble-avatar-gap:var(--spacing-space-md)]',
+        false: '[--bubble-avatar-gap:calc(var(--spacing)*2)]',
+      },
       side: {
         start: 'flex-row',
         end: 'flex-row-reverse',
@@ -32,13 +37,27 @@ export const styles = {
       },
     },
     compoundVariants: [{ position: ['middle', 'last'], className: 'mt-0.5' }],
-    defaultVariants: { side: 'start', position: 'single' },
+    defaultVariants: { side: 'start', position: 'single', flush: false },
   }),
   avatar: cva('flex shrink-0', {
     variants: {
       visible: {
         true: '',
         false: 'invisible',
+      },
+    },
+  }),
+  avatarAnchor: 'relative max-w-full',
+  floatingAvatar: cva('absolute flex', {
+    variants: {
+      side: {
+        start: 'end-[calc(100%+var(--bubble-avatar-gap))]',
+        end: 'start-[calc(100%+var(--bubble-avatar-gap))]',
+      },
+      align: {
+        bottom: 'bottom-0',
+        center: 'top-1/2 -translate-y-1/2',
+        top: 'top-0',
       },
     },
   }),
@@ -62,9 +81,49 @@ export const styles = {
       defaultVariants: { animate: false, longPress: false },
     }
   ),
-  name: 'px-space-sm text-label-sm font-semibold text-ds-subtle',
+  name: cva('max-w-full truncate text-label-sm font-semibold text-ds-subtle', {
+    variants: { flush: { true: '', false: 'px-space-sm' } },
+    defaultVariants: { flush: false },
+  }),
+  header: cva('flex min-w-0 items-center gap-space-xs self-stretch', {
+    variants: {
+      flush: { true: '', false: 'px-space-sm' },
+      justify: {
+        start: 'justify-start',
+        end: 'justify-end',
+        between: 'justify-between',
+      },
+    },
+  }),
+  headerName: 'min-w-0 truncate text-label-sm font-semibold text-ds-subtle',
+  headerDot: 'shrink-0 text-label-xs text-ds-subtlest',
+  headerTime:
+    'inline-flex shrink-0 items-center gap-space-xs whitespace-nowrap text-label-xs text-ds-subtlest',
+  insideMeta: cva(
+    'inline-flex items-center gap-1 whitespace-nowrap text-label-xs leading-5 text-(--bubble-fg-subtle)',
+    {
+      variants: {
+        float: {
+          true: 'relative top-1.5 float-end ms-space-sm',
+          false: 'shrink-0',
+        },
+      },
+    }
+  ),
+  clampedText: 'line-clamp-(--bubble-lines) min-w-0',
+  insideStatus: cva('inline-flex items-center gap-1', {
+    variants: {
+      status: {
+        sending: '',
+        sent: '',
+        delivered: '',
+        read: 'text-(--bubble-accent)',
+        error: '',
+      },
+    },
+  }),
   body: cva(
-    'relative max-w-full whitespace-pre-wrap break-words rounded-2xl px-3 py-2 text-body-md',
+    'relative max-w-full whitespace-pre-wrap break-words rounded-2xl text-body-md',
     {
       variants: {
         variant: {
@@ -75,6 +134,7 @@ export const styles = {
           warning: `[--bubble-bg:var(--background-color-ds-warning-bold)] [--bubble-fg:var(--text-color-ds-warning-inverse)] ${boldRoles}`,
           light: `bg-(--bubble-bg) [--bubble-bg:var(--background-color-ds-neutral)] ${softRoles}`,
           outline: `border border-ds-default bg-transparent [--bubble-bg:var(--background-color-ds-elevation-surface)] ${softRoles}`,
+          ghost: `bg-transparent py-0.5 [&>[data-bubble-media]]:mx-0 [--bubble-bg:var(--background-color-ds-elevation-surface)] ${softRoles}`,
         },
         side: {
           start: '',
@@ -90,12 +150,37 @@ export const styles = {
           true: '',
           false: '',
         },
+        tailPlacement: {
+          bottom: '',
+          center: '',
+          top: '',
+        },
         tailSpace: {
           true: '',
           false: '',
         },
+        insideMeta: {
+          true: 'flow-root',
+          false: '',
+        },
+        inlineMeta: {
+          true: 'flex items-end gap-space-sm',
+          false: '',
+        },
       },
       compoundVariants: [
+        {
+          variant: [
+            'primary',
+            'light',
+            'outline',
+            'success',
+            'info',
+            'warning',
+            'destructive',
+          ],
+          className: 'px-3 py-2',
+        },
         { tailSpace: true, side: 'start', className: 'ms-2' },
         { tailSpace: true, side: 'end', className: 'me-2' },
         { side: 'start', position: 'first', className: 'rounded-bl-sm' },
@@ -114,15 +199,27 @@ export const styles = {
         { side: 'end', position: 'last', className: 'rounded-tr-sm' },
         {
           tail: true,
+          tailPlacement: 'bottom',
           side: 'start',
-          position: ['single', 'last'],
           className: 'rounded-bl-none',
         },
         {
           tail: true,
+          tailPlacement: 'bottom',
           side: 'end',
-          position: ['single', 'last'],
           className: 'rounded-br-none',
+        },
+        {
+          tail: true,
+          tailPlacement: 'top',
+          side: 'start',
+          className: 'rounded-tl-none',
+        },
+        {
+          tail: true,
+          tailPlacement: 'top',
+          side: 'end',
+          className: 'rounded-tr-none',
         },
         {
           tail: true,
@@ -135,7 +232,10 @@ export const styles = {
         side: 'start',
         position: 'single',
         tail: false,
+        tailPlacement: 'bottom',
         tailSpace: false,
+        insideMeta: false,
+        inlineMeta: false,
       },
     }
   ),
@@ -145,29 +245,41 @@ export const styles = {
         start: '',
         end: '-scale-x-100',
       },
+      placement: {
+        bottom: '',
+        center: 'top-1/2 -translate-y-1/2',
+        top: '-scale-y-100',
+      },
       outline: {
-        true: '-bottom-px w-2.5 fill-(--bubble-bg) stroke-(--border-color-ds-default)',
-        false: 'bottom-0 w-[9px] fill-(--bubble-bg)',
+        true: 'w-2.5 fill-(--bubble-bg) stroke-(--border-color-ds-default)',
+        false: 'w-[9px] fill-(--bubble-bg)',
       },
     },
     compoundVariants: [
+      { outline: true, placement: 'bottom', className: '-bottom-px' },
+      { outline: true, placement: 'top', className: '-top-px' },
+      { outline: false, placement: 'bottom', className: 'bottom-0' },
+      { outline: false, placement: 'top', className: 'top-0' },
       { outline: false, side: 'start', className: '-left-2' },
       { outline: false, side: 'end', className: '-right-2' },
       { outline: true, side: 'start', className: '-left-[9px]' },
       { outline: true, side: 'end', className: '-right-[9px]' },
     ],
   }),
-  meta: cva(
-    'flex items-center gap-space-xs px-space-xs text-label-xs text-ds-subtlest',
-    {
-      variants: {
-        side: {
-          start: 'flex-row',
-          end: 'flex-row-reverse',
-        },
+  meta: cva('flex items-center gap-space-xs text-label-xs text-ds-subtlest', {
+    variants: {
+      flush: { true: '', false: 'px-space-xs' },
+      side: {
+        start: 'flex-row',
+        end: 'flex-row-reverse',
       },
-    }
-  ),
+      align: {
+        side: '',
+        left: 'self-start rtl:self-end',
+        right: 'self-end rtl:self-start',
+      },
+    },
+  }),
   status: cva('inline-flex items-center gap-1', {
     variants: {
       status: {
@@ -180,17 +292,32 @@ export const styles = {
     },
   }),
   statusIcon: 'inline-flex size-3.5 shrink-0 [&>svg]:size-full',
-  reactions: cva('relative flex flex-nowrap gap-0.5 px-space-sm', {
+  reactions: cva('relative flex flex-nowrap gap-0.5', {
     variants: {
+      flush: { true: '', false: 'px-space-sm' },
       side: {
         start: 'justify-start',
         end: 'justify-end',
       },
+      align: {
+        side: '',
+        left: 'self-start rtl:self-end',
+        right: 'self-end rtl:self-start',
+      },
+      edge: {
+        top: 'z-[1]',
+        bottom: '',
+      },
       overlap: {
-        true: '-mt-2.5',
+        true: '',
         false: '',
       },
     },
+    compoundVariants: [
+      { overlap: true, edge: 'bottom', className: '-mt-2.5' },
+      { overlap: true, edge: 'top', className: '-mb-2.5' },
+    ],
+    defaultVariants: { align: 'side', edge: 'bottom' },
   }),
   reaction: cva(
     'inline-flex h-5 items-center gap-0.5 rounded-full border px-1 text-label-xs font-semibold shadow-[0_0_0_2px_var(--background-color-ds-elevation-surface)] transition-colors duration-(--duration-ds-fast) data-[state=entering]:animate-ds-pop-in data-[state=exiting]:pointer-events-none data-[state=exiting]:animate-ds-scale-out motion-reduce:animate-none!',
