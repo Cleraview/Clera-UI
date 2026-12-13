@@ -1,4 +1,4 @@
-import React, { isValidElement, useState, useRef, useEffect } from 'react'
+import React, { isValidElement, useLayoutEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import {
   RiListSettingsLine,
@@ -12,6 +12,9 @@ import { Button } from '@ui/components/button'
 import { Tooltip } from '@ui/components/tooltip'
 import { useTheme } from '@ui/theme'
 import { cn } from '@ui/utils/tailwind'
+
+export const COLLAPSED_HEIGHT = 230
+export const COLLAPSE_TOLERANCE = 48
 
 type CanvasProps = {
   children: React.ReactNode
@@ -48,8 +51,8 @@ export const Canvas = ({ children }: CanvasProps) => {
   const [isCopied, setIsCopied] = useState(false)
 
   const [isExpanded, setIsExpanded] = useState(false)
-  const [showExpandButton, setShowExpandButton] = useState(true)
-  const sourceRef = useRef<HTMLDivElement>(null)
+  const [isOverflowing, setIsOverflowing] = useState<boolean | null>(null)
+  const sourceContentRef = useRef<HTMLDivElement>(null)
 
   const story = React.Children.toArray(children).find(
     (child: ReactNode) =>
@@ -62,17 +65,21 @@ export const Canvas = ({ children }: CanvasProps) => {
       (child.type as ComponentWithDisplayName).displayName === 'Canvas.Source'
   )
 
-  useEffect(() => {
-    setTimeout(() => {
-      if (sourceRef.current) {
-        if (sourceRef.current.scrollHeight > 230) {
-          setShowExpandButton(true)
-        } else {
-          setShowExpandButton(false)
-        }
-      }
-    }, 300)
-  }, [source])
+  useLayoutEffect(() => {
+    const content = sourceContentRef.current
+    if (!content) return
+    const measure = () =>
+      setIsOverflowing(
+        content.scrollHeight > COLLAPSED_HEIGHT + COLLAPSE_TOLERANCE
+      )
+    measure()
+    if (typeof ResizeObserver === 'undefined') return
+    const observer = new ResizeObserver(measure)
+    observer.observe(content)
+    return () => observer.disconnect()
+  }, [])
+
+  const isCollapsed = !isExpanded && isOverflowing !== false
 
   const handleCopy = () => {
     const sourceElement = source as React.ReactElement<
@@ -219,18 +226,18 @@ export const Canvas = ({ children }: CanvasProps) => {
 
       <div className="bg-ds-elevation-surface-sunken">
         <div
-          ref={sourceRef}
+          data-testid="canvas-source"
           className={cn(
             'relative overflow-hidden',
-            !isExpanded && showExpandButton ? 'max-h-[230px]' : 'h-auto'
+            isCollapsed ? 'max-h-[230px]' : 'h-auto'
           )}
         >
-          {source}
-          {!isExpanded && showExpandButton && (
+          <div ref={sourceContentRef}>{source}</div>
+          {isCollapsed && isOverflowing && (
             <div className="absolute -bottom-10 left-0 w-full h-18 blur-lg bg-ds-elevation-surface-sunken"></div>
           )}
         </div>
-        {showExpandButton && (
+        {isOverflowing && (
           <div className="relative">
             <Button
               className="hover:bg-ds-neutral-hovered/30! border-2 border-transparent focus:border-ds-selected rounded-tl-none rounded-tr-none"
