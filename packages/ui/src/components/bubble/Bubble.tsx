@@ -29,6 +29,12 @@ import {
   type BubbleQuickReaction,
   type BubbleReactionPickerPlacement,
 } from './BubbleReactionPicker'
+import type {
+  ReactionPickerAnimation,
+  ReactionPickerHoverEffect,
+  ReactionPickerSize,
+  ReactionPickerTooltip,
+} from '@/components/reaction-picker'
 import {
   useReactionPicker,
   type BubbleReactionTrigger,
@@ -100,6 +106,10 @@ export interface BubbleProps extends Omit<
   reactionPickerPlacement?: BubbleReactionPickerPlacement
   reactionPickerHighlight?: boolean
   reactionPickerExtra?: React.ReactNode
+  reactionPickerSize?: ReactionPickerSize
+  reactionPickerAnimation?: ReactionPickerAnimation
+  reactionPickerHoverEffect?: ReactionPickerHoverEffect
+  reactionPickerTooltip?: ReactionPickerTooltip
   reactionButton?: boolean
   reactionButtonIcon?: React.ReactNode
   animate?: boolean
@@ -210,6 +220,10 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
       reactionPickerPlacement = 'top',
       reactionPickerHighlight = true,
       reactionPickerExtra,
+      reactionPickerSize,
+      reactionPickerAnimation,
+      reactionPickerHoverEffect,
+      reactionPickerTooltip,
       reactionButton = true,
       reactionButtonIcon,
       animate = false,
@@ -333,6 +347,20 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
         {reactionButtonIcon ?? <FiSmile aria-hidden="true" />}
       </button>
     )
+    const iconFor = new Map(
+      pickerOptions
+        .filter(option => option.icon !== undefined)
+        .map(option => [option.emoji, option.icon])
+    )
+    const shownReactions = iconFor.size
+      ? reactions.map(reaction =>
+          reaction.icon === undefined &&
+          typeof reaction.emoji === 'string' &&
+          iconFor.has(reaction.emoji)
+            ? { ...reaction, icon: iconFor.get(reaction.emoji) }
+            : reaction
+        )
+      : reactions
     const selectedEmoji = new Set(
       reactions
         .filter(reaction => reaction.selected)
@@ -352,6 +380,10 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
         selected={selectedEmoji}
         label={reactionPickerLabel}
         extra={reactionPickerExtra}
+        size={reactionPickerSize}
+        animation={reactionPickerAnimation}
+        hoverEffect={reactionPickerHoverEffect}
+        tooltip={reactionPickerTooltip}
         focusOnOpen={picker.focusOnOpen}
         onClose={picker.close}
         isInside={picker.isInside}
@@ -439,7 +471,7 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
             data-testid="bubble-heart"
             className={styles.heart}
           >
-            {doubleClickReaction}
+            {iconFor.get(doubleClickReaction) ?? doubleClickReaction}
           </span>
         )}
       </div>
@@ -493,7 +525,7 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
             ))}
           {reactions.length > 0 && (
             <BubbleReactions
-              reactions={reactions}
+              reactions={shownReactions}
               side={side}
               overlap={Boolean(children)}
               layout={reactionsLayout}

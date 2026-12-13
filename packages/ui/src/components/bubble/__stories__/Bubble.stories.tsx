@@ -364,12 +364,7 @@ export const ReactionPickerCustom: Story = {
     children: 'Release notes are up.',
     reactionPickerOpen: true,
     reactionTrigger: 'manual',
-    quickReactions: [
-      { emoji: '🔥', label: 'Fire' },
-      { emoji: '🚀', label: 'Rocket' },
-      { emoji: '👀', label: 'Eyes' },
-      { emoji: '✅', label: 'Done' },
-    ],
+    quickReactions: 'custom' as never,
     reactionButtonIcon: 'plus' as never,
     reactionPickerExtra: 'more button' as never,
   },
@@ -378,6 +373,36 @@ export const ReactionPickerCustom: Story = {
       description: {
         story:
           'Your own emoji with `quickReactions`, an extra button at the end with `reactionPickerExtra` and a custom icon for the reaction button. The picker is held open with `reactionPickerOpen` and `reactionTrigger="manual"`. Turn `reactionPickerOpen` off in the controls to close it.',
+      },
+    },
+  },
+}
+
+export const AnimatedEmoji: Story = {
+  render: args => (
+    <div className="pt-space-2xl">
+      <ReactionsDemo {...args} />
+    </div>
+  ),
+  args: {
+    onReactionsChange: 'on' as never,
+    name: undefined,
+    time: undefined,
+    children: 'Hover the smiley button or double click the message',
+    quickReactions: 'animated' as never,
+    reactionPickerTooltip: 'on' as never,
+    reactionTrigger: ['hover', 'longpress', 'doubleclick'],
+    defaultReactions: [
+      { emoji: '❤️', count: 5, label: 'Love' },
+      { emoji: '😂', count: 2, label: 'Haha' },
+    ],
+  },
+  parameters: {
+    chromatic: { disableSnapshot: true },
+    docs: {
+      description: {
+        story:
+          'Each quick reaction has an `icon` with an animated image and `reactionPickerTooltip` shows its name, so the picker, the chips, the details popover and the double click heart all animate. The reactions themselves are plain `{ emoji, count }` data. Animated emoji from Noto Animated Emoji by Google, CC BY 4.0.',
       },
     },
   },

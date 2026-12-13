@@ -15,8 +15,20 @@ import Collaboration from '@/assets/images/collaboration.jpg'
 import { AttachmentGroup } from '@/components/attachment'
 import { Button } from '@/components/button'
 import { Dropdown } from '@/components/dropdown-menu'
-import { BubbleImage, type BubbleReaction, type BubbleProps } from '..'
-import { danielaAvatar, readAt, shortStatusTime, urlOf } from './bubbleSamples'
+import {
+  BubbleImage,
+  type BubbleProps,
+  type BubbleQuickReaction,
+  type BubbleReaction,
+} from '..'
+import {
+  animatedQuickReactions,
+  customQuickReactions,
+  danielaAvatar,
+  readAt,
+  shortStatusTime,
+  urlOf,
+} from './bubbleSamples'
 
 const sampleAttachments = {
   none: undefined,
@@ -296,7 +308,7 @@ export const bubbleArgTypes: Partial<ArgTypes<BubbleProps>> = {
   reactions: {
     control: 'object',
     description:
-      'Emoji reactions pinned under the bubble. Pass one for a single reaction or several. Each has an `emoji` (text or any element), an optional `count`, `selected` for your own reaction, a `label` for screen readers and an optional `users` list of `{ name, avatar, time }` for who reacted.',
+      'Emoji reactions pinned under the bubble. Pass one for a single reaction or several. Each has an `emoji` (text or any element), an optional `icon` shown in its place, like an animated image, an optional `count`, `selected` for your own reaction, a `label` for screen readers and an optional `users` list of `{ name, avatar, time }` for who reacted.',
     table: { type: { summary: 'BubbleReaction[]' } },
   },
   defaultReactions: {
@@ -496,11 +508,20 @@ export const bubbleArgTypes: Partial<ArgTypes<BubbleProps>> = {
     },
   },
   quickReactions: {
-    control: 'object',
+    options: ['default', 'custom', 'animated'],
+    mapping: {
+      default: undefined,
+      custom: customQuickReactions,
+      animated: animatedQuickReactions,
+    },
+    control: { type: 'inline-radio' },
     description:
-      'Emoji shown in the picker. Plain strings or `{ emoji, label }` objects, where `label` is the accessible name.',
+      'Emoji shown in the picker. Plain strings or `{ emoji, label, icon }` objects, where `label` is the accessible name and `icon` is shown in place of the emoji, like an animated image. Reactions with the same `emoji` show that `icon` too, so the saved data stays plain text. Try `animated` for animated emoji.',
     table: {
-      type: { summary: 'Array<string | { emoji: string, label?: string }>' },
+      type: {
+        summary:
+          'Array<string | { emoji: string, label?: string, icon?: ReactNode }>',
+      },
       defaultValue: { summary: '👍 ❤️ 😂 😮 😢 🙏' },
     },
   },
@@ -567,6 +588,52 @@ export const bubbleArgTypes: Partial<ArgTypes<BubbleProps>> = {
     description:
       'Extra content at the end of the picker, for example a button that opens a full emoji picker.',
     table: { type: { summary: 'ReactNode' } },
+  },
+  reactionPickerSize: {
+    control: { type: 'inline-radio' },
+    options: ['sm', 'md', 'lg'],
+    description:
+      'Size of the picker. Scales the emoji, the buttons and the padding together, from 20px emoji at `sm` to 32px at `lg`.',
+    table: {
+      type: { summary: "'sm' | 'md' | 'lg'" },
+      defaultValue: { summary: "'md'" },
+    },
+  },
+  reactionPickerAnimation: {
+    control: { type: 'inline-radio' },
+    options: ['pop', 'none'],
+    description:
+      '`pop` pops the picker in and the emoji one after another. `none` shows it at once.',
+    table: {
+      type: { summary: "'pop' | 'none'" },
+      defaultValue: { summary: "'pop'" },
+    },
+  },
+  reactionPickerHoverEffect: {
+    control: { type: 'inline-radio' },
+    options: ['lift', 'none'],
+    description:
+      '`lift` grows and lifts an emoji when hovered or focused. `none` keeps it still.',
+    table: {
+      type: { summary: "'lift' | 'none'" },
+      defaultValue: { summary: "'lift'" },
+    },
+  },
+  reactionPickerTooltip: {
+    control: { type: 'inline-radio' },
+    options: ['off', 'on', 'custom'],
+    mapping: {
+      off: undefined,
+      on: true,
+      custom: (option: BubbleQuickReaction) =>
+        `React with ${option.label ?? option.emoji}`,
+    },
+    description:
+      'Shows a tooltip over each emoji in the picker. `true` uses its `label`, and a function returns your own content. Off by default.',
+    table: {
+      type: { summary: 'boolean | (option: BubbleQuickReaction) => ReactNode' },
+      defaultValue: { summary: 'false' },
+    },
   },
   reactionButton: {
     control: 'boolean',

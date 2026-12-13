@@ -17,6 +17,7 @@ export * from './components/layout'
 export * from './components/navigation-progress'
 export * from './components/popover'
 export * from './components/progress'
+export * from './components/reaction-picker'
 export * from './components/skeleton'
 export * from './components/upload'
 

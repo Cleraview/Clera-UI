@@ -275,24 +275,10 @@ export const styles = {
     },
     defaultVariants: { motion: 'none' },
   }),
-  picker: 'group/picker flex items-center gap-0.5 p-1',
-  pickerOption: cva(
-    'inline-flex size-8 cursor-pointer items-center justify-center rounded-full text-xl leading-none transition-[scale,translate,background-color] duration-(--duration-ds-fast) ease-(--ease-ds-spring) hover:-translate-y-1 hover:scale-125 focus-visible:-translate-y-1 focus-visible:scale-125 focus-visible:outline-2 focus-visible:outline-(--border-color-ds-focused) group-data-[state=open]/picker:animate-ds-pop-in motion-reduce:animate-none! motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100',
-    {
-      variants: {
-        selected: {
-          true: 'bg-ds-selected',
-          false: 'hover:bg-ds-neutral-subtle-hovered',
-        },
-      },
-    }
-  ),
-  pickerEmoji:
-    'inline-flex size-6 items-center justify-center [&>img]:size-full [&>svg]:size-full',
   reactionButton:
     'inline-flex size-7 cursor-pointer items-center justify-center rounded-full text-ds-subtle hover:bg-ds-neutral-subtle-hovered hover:text-ds-default focus-visible:outline-2 focus-visible:outline-(--border-color-ds-focused) aria-expanded:bg-ds-neutral-subtle aria-expanded:text-ds-default [&>svg]:size-4',
   heart:
-    'pointer-events-none absolute inset-0 z-10 flex items-center justify-center text-4xl leading-none drop-shadow-md animate-ds-heart motion-reduce:hidden',
+    'pointer-events-none absolute inset-0 z-10 flex items-center justify-center text-4xl leading-none drop-shadow-md animate-ds-heart motion-reduce:hidden [&>img]:size-10 [&>svg]:size-10',
   retry:
     'cursor-pointer rounded-sm font-semibold text-ds-destructive underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--border-color-ds-focused)',
   actions: cva(

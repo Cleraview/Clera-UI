@@ -8,6 +8,7 @@ export interface BubbleReactionUser {
 export interface BubbleReaction {
   id?: string
   emoji: React.ReactNode
+  icon?: React.ReactNode
   count?: number
   selected?: boolean
   label?: string
@@ -25,6 +26,9 @@ const compact = new Intl.NumberFormat('en', {
 })
 
 export const formatReactionCount = (count: number) => compact.format(count)
+
+export const iconOf = (reaction: BubbleReaction) =>
+  reaction.icon ?? reaction.emoji
 
 export const countOf = (reaction: BubbleReaction) => reaction.count ?? 1
 

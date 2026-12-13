@@ -641,6 +641,8 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
     Swap the emoji with `quickReactions`, add your own content at the end with `reactionPickerExtra`, for example a button that opens a full emoji picker, and change the icon of the reaction button with `reactionButtonIcon`.
 
+    The picker is the shared Reaction Picker, so it has the same options. `reactionPickerSize` sets `sm`, `md` or `lg`, `reactionPickerAnimation` and `reactionPickerHoverEffect` turn the pop in and the hover lift on or off, and `reactionPickerTooltip` shows the name of each emoji when hovered or focused.
+
     <Canvas>
       <Canvas.Story>
         <Story of={BubbleStories.ReactionPickerCustom} />
@@ -664,6 +666,53 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
             }
           >
             Release notes are up.
+          </Bubble>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Animated Emoji**
+
+    Give a quick reaction an `icon` to show it in place of the emoji, for example an animated image. The icon shows in the picker, in the chips, in the details popover and in the double click heart. Reactions only store the `emoji`, so chips with the same emoji pick up its `icon` and the data you save stays plain text.
+
+    Use an image with an empty `alt`, since the reaction is already named by its `label`. Clera does not ship emoji images, so host your own, and keep them small, about 96px for the picker. Large animated images make the browser decode every frame at full size and the picker stutters. The example uses WebP files from [Noto Animated Emoji](https://googlefonts.github.io/noto-emoji-animation/) by Google, resized to 96px and licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), which asks you to credit Google wherever you use them.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={BubbleStories.AnimatedEmoji} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { Bubble, DEFAULT_QUICK_REACTIONS } from '@clera/ui'
+
+          const animated = {
+            '👍': '/emoji/like.webp',
+            '❤️': '/emoji/love.webp',
+            '😂': '/emoji/haha.webp',
+            '😮': '/emoji/wow.webp',
+            '😢': '/emoji/sad.webp',
+            '🙏': '/emoji/thanks.webp',
+          }
+
+          const quickReactions = DEFAULT_QUICK_REACTIONS.map(option => ({
+            ...option,
+            icon: <img alt="" src={animated[option.emoji]} />,
+          }))
+
+          <Bubble
+            quickReactions={quickReactions}
+            reactionPickerTooltip
+            reactionTrigger={['hover', 'longpress', 'doubleclick']}
+            defaultReactions={[
+              { emoji: '❤️', count: 5, label: 'Love' },
+              { emoji: '😂', count: 2, label: 'Haha' },
+            ]}
+            onReactionsChange={onReactionsChange}
+          >
+            Hover the smiley button or double click the message
           </Bubble>
         `} />
       </Canvas.Source>
@@ -1047,6 +1096,7 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
             { id: "reaction-animation", label: "Reaction Animation" },
             { id: "reaction-picker", label: "Reaction Picker" },
             { id: "custom-reaction-picker", label: "Custom Reaction Picker" },
+            { id: "animated-emoji", label: "Animated Emoji" },
             { id: "reaction-picker-placement", label: "Reaction Picker Placement" },
             { id: "live-messages", label: "Live Messages" },
             { id: "typing", label: "Typing" },

@@ -5,6 +5,7 @@ import { Popover } from '@/components/popover'
 import {
   countOf,
   formatReactionCount,
+  iconOf,
   nameOf,
   reactionKey,
   type BubbleReaction,
@@ -32,7 +33,7 @@ const ReactionHead = ({
   const content = (
     <>
       <span aria-hidden="true" className={styles.detailsEmoji}>
-        {reaction.emoji}
+        {iconOf(reaction)}
       </span>
       <span className={styles.detailsName}>{nameOf(reaction)}</span>
       <span className={styles.detailsCount}>

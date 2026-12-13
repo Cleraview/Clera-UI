@@ -1,0 +1,298 @@
+import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import * as ReactionPickerStories from "./ReactionPicker.stories"
+import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera/docs"
+
+<Meta title="UI/Reaction Picker" of={ReactionPickerStories} />
+
+<DocsLayout>
+  <div>
+    # Reaction Picker
+
+    A row of emoji that pops up from a button or any element so people can react with one tap.
+    <DocInfo
+      importStatement={`import { ReactionPicker } from '@clera-ui/reaction-picker'`}
+      sourcePath={`components/reaction-picker`}
+    />
+
+    <br />
+
+    ## **Purpose and Context**
+
+    Feeds, comments and chats let people react with more than a like. The picker wraps the element people already use, like a Like button, and opens a strip of reactions above it without taking over its click.
+
+    -   **Opening**: `openOn` picks how it opens. `hover` when the mouse rests on the trigger, `longpress` for a press and hold on phones, `click` to toggle it, or `manual` to control it with `open`. The default is `hover` and `longpress`, so a click on the trigger still does its own thing.
+    -   **Any emoji**: `options` are plain strings or objects with an `icon`, which can be a GIF, WebP or PNG image, an SVG icon, an animation component or a native emoji. `emoji` stays the plain text you save.
+    -   **Look and motion**: `size` scales everything together. `animation` and `hoverEffect` turn the pop in and the hover lift on or off, and `tooltip` shows a label over each reaction.
+    -   **Placement**: built on Popover, so `side`, `align` and the offsets work the same way. Pass `anchor` to open it against something other than the trigger.
+
+    Bubble uses this picker for its reactions. Use a `Dropdown` for a menu of actions and a `Popover` for other floating content.
+
+    <br />
+
+    ## **Examples**
+
+    ### **Default**
+
+    Rest the mouse on the Like button, or press and hold it on a touch screen.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ReactionPickerStories.Default} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { ReactionPicker } from '@clera-ui/reaction-picker'
+          import { Button } from '@clera-ui/button'
+
+          <ReactionPicker
+            trigger={<Button variant="ghost" size="sm" icon={<FiThumbsUp />}>Like</Button>}
+            onPick={emoji => react(emoji)}
+          />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Like Button**
+
+    The pattern from social feeds. A click on Like likes the post right away, and resting on it or a long press opens the picker. Pass the current reaction in `selected` so it is highlighted, and show it on the button.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ReactionPickerStories.LikeButton} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          const [reaction, setReaction] = useState(null)
+
+          <Card
+            title="Sprint planning recap"
+            footer={
+              <ReactionPicker
+                selected={reaction ? [reaction.emoji] : []}
+                onPick={(emoji, option) =>
+                  setReaction(current => (current?.emoji === emoji ? null : option))
+                }
+                trigger={
+                  <Button
+                    variant="ghost"
+                    aria-pressed={Boolean(reaction)}
+                    icon={reaction ? reaction.icon ?? reaction.emoji : <FiThumbsUp />}
+                    onClick={() => setReaction(current => (current ? null : like))}
+                  >
+                    {reaction?.label ?? 'Like'}
+                  </Button>
+                }
+              />
+            }
+          />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Sizes**
+
+    `sm`, `md` and `lg` show 20px, 24px and 32px emoji, and the buttons and padding grow with them.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ReactionPickerStories.Sizes} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <ReactionPicker size="sm" trigger={trigger} />
+          <ReactionPicker size="md" trigger={trigger} />
+          <ReactionPicker size="lg" trigger={trigger} />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Animated Emoji**
+
+    Give each option an `icon` with an animated image. Use an empty `alt`, since the button is already named by its `label`.
+
+    Keep the files small, about two to four times the size they are shown at, so 96px for the 24px `md` size. The browser decodes every frame of an animated image at its full size, and a few 512px files are enough to make the picker stutter. Clera does not ship emoji images. The example uses files from [Noto Animated Emoji](https://googlefonts.github.io/noto-emoji-animation/) by Google, resized to 96px and licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), which asks you to credit Google wherever you use them.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ReactionPickerStories.AnimatedEmoji} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { DEFAULT_REACTIONS, ReactionPicker } from '@clera-ui/reaction-picker'
+
+          const images = {
+            '👍': '/emoji/like.webp',
+            '❤️': '/emoji/love.webp',
+            '😂': '/emoji/haha.webp',
+            '😮': '/emoji/wow.webp',
+            '😢': '/emoji/sad.webp',
+            '🙏': '/emoji/thanks.webp',
+          }
+
+          const options = DEFAULT_REACTIONS.map(option => ({
+            ...option,
+            icon: <img alt="" src={images[option.emoji]} />,
+          }))
+
+          <ReactionPicker options={options} trigger={trigger} />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Mixed Formats**
+
+    `icon` takes any element, and the picker sizes images, SVG and video to fit the emoji box. Mix them freely.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ReactionPickerStories.MixedFormats} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <ReactionPicker
+            tooltip
+            trigger={trigger}
+            options={[
+              { emoji: '🔥', label: 'Fire', icon: <img alt="" src="/emoji/fire.gif" /> },
+              { emoji: '❤️', label: 'Love', icon: <img alt="" src="/emoji/love.webp" /> },
+              { emoji: '⚡', label: 'Zap', icon: <FiZap /> },
+              { emoji: '🎉', label: 'Party' },
+            ]}
+          />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Tooltips**
+
+    `tooltip` shows each reaction's `label` over it when hovered or focused. Pass a function to write your own content, or set `tooltip` on one option to change only that one. They are off by default.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ReactionPickerStories.Tooltips} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <ReactionPicker tooltip trigger={trigger} />
+
+          <ReactionPicker
+            tooltip={option => \`React with \${option.label}\`}
+            trigger={trigger}
+          />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Without Motion**
+
+    `animation="none"` shows the picker at once and `hoverEffect="none"` keeps the reactions still when hovered.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ReactionPickerStories.WithoutMotion} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <ReactionPicker animation="none" hoverEffect="none" trigger={trigger} />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Anchored**
+
+    Leave out `trigger`, pass `anchor` and control `open` to open the picker against any element. Bubble opens its picker on a long press of the message this way.
+
+    When a separate button toggles the picker, ignore that button in `onInteractOutside`. Otherwise pressing it counts as a click outside, which closes the picker, and the click that follows opens it again.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ReactionPickerStories.Anchored} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          const card = useRef(null)
+          const toggle = useRef(null)
+          const [open, setOpen] = useState(false)
+
+          <Card ref={card} title="Design review moved to Thursday" />
+          <Button ref={toggle} onClick={() => setOpen(!open)}>
+            {open ? 'Close picker' : 'Open picker on the card'}
+          </Button>
+          <ReactionPicker
+            anchor={card}
+            openOn="manual"
+            open={open}
+            onOpenChange={setOpen}
+            onInteractOutside={event => {
+              if (toggle.current?.contains(event.target)) event.preventDefault()
+            }}
+            align="start"
+          />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **Accessibility**
+
+    -   The picker is a `toolbar` named by `label`. Each reaction is a button named by its `label`, or its emoji when there is none, and the emoji or icon inside is hidden from screen readers.
+    -   With `selected`, reactions report `aria-pressed`, so people hear which one is theirs.
+    -   The trigger reports `aria-haspopup` and `aria-expanded`. Hover never moves focus. To open it from the keyboard, press the arrow key toward the picker, ArrowUp when it opens on top, and focus moves to the first reaction. With `click` in `openOn`, Enter and Space open it too.
+    -   Inside, the arrow keys, Home and End move between reactions, and Escape closes the picker and returns focus to the trigger.
+    -   Tooltips also open on keyboard focus.
+    -   Animations and the hover lift turn off with the reduced motion setting.
+
+    <br />
+
+    ## **API**
+
+    <PropsTable />
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "purpose-and-context", label: "Purpose and Context" },
+        {
+          id: "examples",
+          label: "Examples",
+          children: [
+            { id: "default", label: "Default" },
+            { id: "like-button", label: "Like Button" },
+            { id: "sizes", label: "Sizes" },
+            { id: "animated-emoji", label: "Animated Emoji" },
+            { id: "mixed-formats", label: "Mixed Formats" },
+            { id: "tooltips", label: "Tooltips" },
+            { id: "without-motion", label: "Without Motion" },
+            { id: "anchored", label: "Anchored" },
+          ],
+        },
+        { id: "accessibility", label: "Accessibility" },
+        { id: "api", label: "API" },
+      ]}
+    />
+  </div>
+</DocsLayout>

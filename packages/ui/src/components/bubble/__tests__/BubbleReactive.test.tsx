@@ -212,3 +212,106 @@ describe('components/Bubble reactive mode', () => {
     expect(chip('Heart')).not.toHaveAttribute('aria-pressed')
   })
 })
+
+describe('components/Bubble reaction icons', () => {
+  const likeIcon = <img alt="" src="like.webp" data-testid="like-icon" />
+  const quick = [{ emoji: '👍', label: 'Like', icon: likeIcon }]
+
+  it('shows the icon in the picker', () => {
+    render(
+      <Bubble defaultReactions={[]} quickReactions={quick}>
+        Hello
+      </Bubble>
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Add reaction' }))
+    const toolbar = screen.getByRole('toolbar', { name: 'Add reaction' })
+    expect(
+      within(within(toolbar).getByRole('button', { name: 'Like' })).getByTestId(
+        'like-icon'
+      )
+    ).toBeInTheDocument()
+  })
+
+  it('uses the picker icon for chips with the same emoji and keeps the data plain', () => {
+    const onReactionsChange = jest.fn()
+    render(
+      <Bubble
+        defaultReactions={[{ emoji: '👍', count: 2, label: 'Like' }]}
+        quickReactions={quick}
+        onReactionsChange={onReactionsChange}
+      >
+        Hello
+      </Bubble>
+    )
+    expect(within(chip('Like')).getByTestId('like-icon')).toBeInTheDocument()
+    expect(chip('Like')).not.toHaveTextContent('👍')
+    fireEvent.click(chip('Like'))
+    expect(onReactionsChange.mock.calls[0][0]).toEqual([
+      { emoji: '👍', count: 3, label: 'Like', selected: true },
+    ])
+  })
+
+  it('prefers the icon set on a reaction', () => {
+    render(
+      <Bubble
+        reactions={[
+          {
+            emoji: '👍',
+            label: 'Like',
+            icon: <img alt="" src="own.webp" data-testid="own-icon" />,
+          },
+        ]}
+        quickReactions={quick}
+        onReact={jest.fn()}
+      >
+        Hello
+      </Bubble>
+    )
+    expect(within(chip('Like')).getByTestId('own-icon')).toBeInTheDocument()
+    expect(within(chip('Like')).queryByTestId('like-icon')).toBeNull()
+  })
+
+  it('floats the icon on double click', () => {
+    render(
+      <Bubble
+        defaultReactions={[]}
+        reactionTrigger="doubleclick"
+        doubleClickReaction="👍"
+        quickReactions={quick}
+      >
+        Hello
+      </Bubble>
+    )
+    fireEvent.click(screen.getByText('Hello'), { detail: 2 })
+    expect(
+      within(screen.getByTestId('bubble-heart')).getByTestId('like-icon')
+    ).toBeInTheDocument()
+    act(() => {
+      jest.advanceTimersByTime(900)
+    })
+  })
+
+  it('shows the icon in the details popover', () => {
+    render(
+      <Bubble
+        reactions={[
+          {
+            emoji: '👍',
+            label: 'Like',
+            count: 2,
+            users: [{ name: 'Ana' }, { name: 'Ben' }],
+          },
+        ]}
+        quickReactions={quick}
+      >
+        Hello
+      </Bubble>
+    )
+    fireEvent.click(chip('Like'))
+    expect(
+      within(screen.getByTestId('bubble-reaction-details')).getByTestId(
+        'like-icon'
+      )
+    ).toBeInTheDocument()
+  })
+})

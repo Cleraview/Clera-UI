@@ -12,6 +12,7 @@ import {
   defaultOthersLabel,
   describeReaction,
   formatReactionCount,
+  iconOf,
   nameOf,
   reactionKey,
   whoReacted,
@@ -257,7 +258,7 @@ const SummaryPill = ({
         <span aria-hidden="true" className={styles.summaryEmoji}>
           {top.map((reaction, index) => (
             <span key={reactionKey(reaction, index)} className={styles.emoji}>
-              {reaction.emoji}
+              {iconOf(reaction)}
             </span>
           ))}
         </span>
@@ -304,7 +305,7 @@ const ReactionChip = ({
     <>
       <ReactEmoji motion={motion} animation={animation}>
         <span aria-hidden="true" className={styles.emoji}>
-          {reaction.emoji}
+          {iconOf(reaction)}
         </span>
       </ReactEmoji>
       {count > 1 && (

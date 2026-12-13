@@ -16,8 +16,13 @@ import Regrouping from '@/assets/images/regrouping.jpg'
 import Dedicated from '@/assets/images/dedicated.jpg'
 import Agile from '@/assets/images/agile-methodology.jpg'
 import { Avatar } from '@/components/avatar'
+import { animatedReactions } from '../../reaction-picker/__stories__/reactionPickerSamples'
 import { Button } from '@/components/button'
-import type { BubbleReaction, BubbleStatus } from '..'
+import {
+  type BubbleQuickReaction,
+  type BubbleReaction,
+  type BubbleStatus,
+} from '..'
 
 export const urlOf = (image: unknown) =>
   typeof image === 'string' ? image : (image as { src: string }).src
@@ -25,6 +30,15 @@ export const urlOf = (image: unknown) =>
 export const danielaAvatar = (
   <Avatar name="Daniela Moore" src={urlOf(Daniela)} size="sm" />
 )
+
+export const animatedQuickReactions = animatedReactions
+
+export const customQuickReactions: BubbleQuickReaction[] = [
+  { emoji: '🔥', label: 'Fire' },
+  { emoji: '🚀', label: 'Rocket' },
+  { emoji: '👀', label: 'Eyes' },
+  { emoji: '✅', label: 'Done' },
+]
 
 export const readAt = new Date(2026, 0, 5, 16, 32)
 
