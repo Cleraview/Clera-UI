@@ -12,7 +12,7 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
     A chat message with its sender, time, delivery status and any files sent with it.
     <DocInfo
-      importStatement={`import { Bubble, BubbleGroup, BubbleImage, BubbleAudio } from '@clera-ui/bubble'`}
+      importStatement={`import { Bubble, BubbleGroup, BubbleImage, BubbleAudio } from '@clera/ui'`}
       sourcePath={`components/bubble`}
     />
 
@@ -44,16 +44,19 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Bubble } from '@clera-ui/bubble'
-          import { Avatar } from '@clera-ui/avatar'
+          import { Avatar, Bubble } from '@clera/ui'
 
-          <Bubble
-            name="Daniela Moore"
-            avatar={<Avatar name="Daniela Moore" src={src} size="sm" />}
-            time="9:41"
-          >
-            Are we still on for the design review at 3?
-          </Bubble>
+          export function IncomingMessage() {
+            return (
+              <Bubble
+                name="Daniela Moore"
+                avatar={<Avatar name="Daniela Moore" src="/avatars/daniela.jpg" size="sm" />}
+                time="9:41"
+              >
+                Are we still on for the design review at 3?
+              </Bubble>
+            )
+          }
         `} />
       </Canvas.Source>
     </Canvas>
@@ -71,9 +74,15 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          <Bubble side="end" time="9:41" status="read">
-            Yes, I booked the small room.
-          </Bubble>
+          import { Bubble } from '@clera/ui'
+
+          export function SentMessage() {
+            return (
+              <Bubble side="end" time="9:41" status="read">
+                Yes, I booked the small room.
+              </Bubble>
+            )
+          }
         `} />
       </Canvas.Source>
     </Canvas>
@@ -93,16 +102,26 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          <Bubble variant="light">Light, the default for messages from others.</Bubble>
-          <Bubble side="end" variant="primary">Primary, the default for your own messages.</Bubble>
-          <Bubble variant="outline">Outline, for quieter messages like system notes.</Bubble>
-          <Bubble variant="success">
-            <BubbleQuote author="Payments">Invoice #2041</BubbleQuote>
-            Success, for confirmations like a payment received.
-          </Bubble>
-          <Bubble variant="info">Info, for neutral notices from a bot or the system.</Bubble>
-          <Bubble variant="warning">Warning keeps dark text so it stays readable on orange.</Bubble>
-          <Bubble variant="destructive">Destructive, for failures that need attention.</Bubble>
+          import { Bubble, BubbleQuote } from '@clera/ui'
+
+          export function BubbleVariants() {
+            return (
+              <div className="flex flex-col gap-space-sm">
+                <Bubble variant="light">Light, the default for messages from others.</Bubble>
+                <Bubble side="end" variant="primary">
+                  Primary, the default for your own messages.
+                </Bubble>
+                <Bubble variant="outline">Outline, for quieter messages like system notes.</Bubble>
+                <Bubble variant="success">
+                  <BubbleQuote author="Payments">Invoice #2041</BubbleQuote>
+                  Success, for confirmations like a payment received.
+                </Bubble>
+                <Bubble variant="info">Info, for neutral notices from a bot or the system.</Bubble>
+                <Bubble variant="warning">Warning keeps dark text so it stays readable on orange.</Bubble>
+                <Bubble variant="destructive">Destructive, for failures that need attention.</Bubble>
+              </div>
+            )
+          }
         `} />
       </Canvas.Source>
     </Canvas>
@@ -120,11 +139,21 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          <Bubble side="end" status="sending">Status: sending</Bubble>
-          <Bubble side="end" status="sent">Status: sent</Bubble>
-          <Bubble side="end" status="delivered">Status: delivered</Bubble>
-          <Bubble side="end" status="read">Status: read</Bubble>
-          <Bubble side="end" status="error" onRetry={() => resend(message)}>This one did not go through.</Bubble>
+          import { Bubble } from '@clera/ui'
+
+          export function MessageStatuses({ onRetry }: { onRetry: () => void }) {
+            return (
+              <div className="flex flex-col gap-space-sm">
+                <Bubble side="end" status="sending">Status: sending</Bubble>
+                <Bubble side="end" status="sent">Status: sent</Bubble>
+                <Bubble side="end" status="delivered">Status: delivered</Bubble>
+                <Bubble side="end" status="read">Status: read</Bubble>
+                <Bubble side="end" status="error" onRetry={onRetry}>
+                  This one did not go through.
+                </Bubble>
+              </div>
+            )
+          }
         `} />
       </Canvas.Source>
     </Canvas>
@@ -145,18 +174,28 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          <Bubble side="end" status="read" statusTime={message.readAt} time="4:32 PM">
-            Status: read
-          </Bubble>
+          import { Bubble, type BubbleProps } from '@clera/ui'
 
-          <Bubble
-            side="end"
-            status="read"
-            statusTime={message.readAt}
-            formatStatusTime={(time, status, label) => \`\${label} \${time.toLocaleTimeString()}\`}
-          >
-            Shorter sentence
-          </Bubble>
+          const formatReadTime: BubbleProps['formatStatusTime'] = (time, _status, label) =>
+            \`\${label} \${time.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}\`
+
+          export function ReadReceipt({ readAt }: { readAt: Date }) {
+            return (
+              <div className="flex flex-col gap-space-sm">
+                <Bubble side="end" status="read" statusTime={readAt} time="4:32 PM">
+                  Status: read
+                </Bubble>
+                <Bubble
+                  side="end"
+                  status="read"
+                  statusTime={readAt}
+                  formatStatusTime={formatReadTime}
+                >
+                  Shorter sentence
+                </Bubble>
+              </div>
+            )
+          }
         `} />
       </Canvas.Source>
     </Canvas>
@@ -174,17 +213,33 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { WifiOff, OctagonX } from 'lucide-react'
+          import { FiWifiOff, FiXOctagon } from 'react-icons/fi'
+          import { Bubble } from '@clera/ui'
 
-          <Bubble side="end" status="error" errorMessage="File is over 25 MB" onRetry={retry}>
-            Here is the full recording.
-          </Bubble>
-          <Bubble side="end" status="error" errorMessage="No connection" statusIcons={{ error: <WifiOff /> }} onRetry={retry}>
-            Running a bit late.
-          </Bubble>
-          <Bubble side="end" status="error" errorMessage={false} statusIcons={{ error: <OctagonX /> }}>
-            Only the icon shows here.
-          </Bubble>
+          const OFFLINE_ICONS = { error: <FiWifiOff /> }
+          const BLOCKED_ICONS = { error: <FiXOctagon /> }
+
+          export function FailedMessages({ onRetry }: { onRetry: () => void }) {
+            return (
+              <div className="flex flex-col gap-space-sm">
+                <Bubble side="end" status="error" errorMessage="File is over 25 MB" onRetry={onRetry}>
+                  Here is the full recording.
+                </Bubble>
+                <Bubble
+                  side="end"
+                  status="error"
+                  errorMessage="No connection"
+                  statusIcons={OFFLINE_ICONS}
+                  onRetry={onRetry}
+                >
+                  Running a bit late.
+                </Bubble>
+                <Bubble side="end" status="error" errorMessage={false} statusIcons={BLOCKED_ICONS}>
+                  Only the icon shows here.
+                </Bubble>
+              </div>
+            )
+          }
         `} />
       </Canvas.Source>
     </Canvas>
@@ -202,18 +257,27 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Bubble, BubbleGroup } from '@clera-ui/bubble'
+          import { Avatar, Bubble, BubbleGroup } from '@clera/ui'
 
-          <BubbleGroup name="Daniela Moore" avatar={<Avatar name="Daniela Moore" src={src} size="sm" />}>
-            <Bubble>Morning!</Bubble>
-            <Bubble>I pushed the new avatar sizes.</Bubble>
-            <Bubble time="9:41">Can you take a look before lunch?</Bubble>
-          </BubbleGroup>
+          const DANIELA_AVATAR = <Avatar name="Daniela Moore" src="/avatars/daniela.jpg" size="sm" />
 
-          <BubbleGroup side="end">
-            <Bubble>Sure, looking now.</Bubble>
-            <Bubble time="9:43" status="read">The xl size feels right.</Bubble>
-          </BubbleGroup>
+          export function GroupedMessages() {
+            return (
+              <div className="flex flex-col gap-space-md">
+                <BubbleGroup name="Daniela Moore" avatar={DANIELA_AVATAR}>
+                  <Bubble>Morning!</Bubble>
+                  <Bubble>I pushed the new avatar sizes.</Bubble>
+                  <Bubble time="9:41">Can you take a look before lunch?</Bubble>
+                </BubbleGroup>
+                <BubbleGroup side="end">
+                  <Bubble>Sure, looking now.</Bubble>
+                  <Bubble time="9:43" status="read">
+                    The xl size feels right.
+                  </Bubble>
+                </BubbleGroup>
+              </div>
+            )
+          }
         `} />
       </Canvas.Source>
     </Canvas>
@@ -231,15 +295,29 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          <BubbleGroup name="Daniela Moore" avatar={<Avatar name="Daniela Moore" src={src} size="sm" />} tail>
-            <Bubble>Morning!</Bubble>
-            <Bubble time="9:41">Can you take a look before lunch?</Bubble>
-          </BubbleGroup>
-          <BubbleGroup side="end" tail>
-            <Bubble>Sure, looking now.</Bubble>
-            <Bubble time="9:43" status="read">The xl size feels right.</Bubble>
-          </BubbleGroup>
-          <Bubble variant="outline" tail>Outline keeps its border around the tail.</Bubble>
+          import { Avatar, Bubble, BubbleGroup } from '@clera/ui'
+
+          const DANIELA_AVATAR = <Avatar name="Daniela Moore" src="/avatars/daniela.jpg" size="sm" />
+
+          export function TailMessages() {
+            return (
+              <div className="flex flex-col gap-space-md">
+                <BubbleGroup name="Daniela Moore" avatar={DANIELA_AVATAR} tail>
+                  <Bubble>Morning!</Bubble>
+                  <Bubble time="9:41">Can you take a look before lunch?</Bubble>
+                </BubbleGroup>
+                <BubbleGroup side="end" tail>
+                  <Bubble>Sure, looking now.</Bubble>
+                  <Bubble time="9:43" status="read">
+                    The xl size feels right.
+                  </Bubble>
+                </BubbleGroup>
+                <Bubble variant="outline" tail>
+                  Outline keeps its border around the tail.
+                </Bubble>
+              </div>
+            )
+          }
         `} />
       </Canvas.Source>
     </Canvas>
@@ -257,13 +335,19 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          <Bubble
-            name="Daniela Moore"
-            time="9:41"
-            attachments={<AttachmentGroup layout="card" size="sm" items={message.files} />}
-          >
-            Photos and notes from Friday.
-          </Bubble>
+          import { AttachmentGroup, Bubble, type AttachmentGroupProps } from '@clera/ui'
+
+          export function MessageWithFiles({ files }: { files: AttachmentGroupProps['items'] }) {
+            return (
+              <Bubble
+                name="Daniela Moore"
+                time="9:41"
+                attachments={<AttachmentGroup layout="card" size="sm" items={files} />}
+              >
+                Photos and notes from Friday.
+              </Bubble>
+            )
+          }
         `} />
       </Canvas.Source>
     </Canvas>
@@ -281,18 +365,30 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          <Bubble
-            name="Daniela Moore"
-            time="9:41"
-            actions={
-              <>
-                <Button size="xs" variant="ghost" icon={<FiCornerUpLeft />} aria-label="Reply" />
-                <Button size="xs" variant="ghost" icon={<FiSmile />} aria-label="React" />
-              </>
-            }
-          >
-            Are we still on for the design review at 3?
-          </Bubble>
+          import { FiCornerUpLeft, FiSmile } from 'react-icons/fi'
+          import { Bubble, Button } from '@clera/ui'
+
+          interface MessageActionsProps {
+            onReply: () => void
+            onReact: () => void
+          }
+
+          export function MessageWithActions({ onReply, onReact }: MessageActionsProps) {
+            return (
+              <Bubble
+                name="Daniela Moore"
+                time="9:41"
+                actions={
+                  <>
+                    <Button size="xs" variant="ghost" icon={<FiCornerUpLeft />} aria-label="Reply" onClick={onReply} />
+                    <Button size="xs" variant="ghost" icon={<FiSmile />} aria-label="React" onClick={onReact} />
+                  </>
+                }
+              >
+                Are we still on for the design review at 3?
+              </Bubble>
+            )
+          }
         `} />
       </Canvas.Source>
     </Canvas>
@@ -310,22 +406,33 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          <Bubble
-            actionsPlacement="inside"
-            actions={
-              <>
-                <Button size="xs" variant="ghost" icon={<FiDownload />} aria-label="Download" />
-                <Dropdown
-                  align="end"
-                  width={180}
-                  trigger={<Button size="xs" variant="ghost" icon={<FiMoreHorizontal />} aria-label="More actions" />}
-                  items={['Reply', 'Forward', { type: 'separator' }, 'Delete']}
-                />
-              </>
-            }
-          >
-            Here are the signed contracts.
-          </Bubble>
+          import { FiDownload, FiMoreHorizontal } from 'react-icons/fi'
+          import { Bubble, Button, Dropdown } from '@clera/ui'
+
+          const MENU_ITEMS = ['Reply', 'Forward', { type: 'separator' as const }, 'Delete']
+
+          export function MessageWithMenu({ onDownload }: { onDownload: () => void }) {
+            return (
+              <Bubble
+                actionsPlacement="inside"
+                actions={
+                  <>
+                    <Button size="xs" variant="ghost" icon={<FiDownload />} aria-label="Download" onClick={onDownload} />
+                    <Dropdown
+                      align="end"
+                      width={180}
+                      items={MENU_ITEMS}
+                      trigger={
+                        <Button size="xs" variant="ghost" icon={<FiMoreHorizontal />} aria-label="More actions" />
+                      }
+                    />
+                  </>
+                }
+              >
+                Here are the signed contracts.
+              </Bubble>
+            )
+          }
         `} />
       </Canvas.Source>
     </Canvas>
@@ -343,7 +450,10 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          const toolbar = (
+          import { FiCornerUpLeft, FiMoreHorizontal, FiSmile } from 'react-icons/fi'
+          import { Bubble, Button } from '@clera/ui'
+
+          const TOOLBAR = (
             <>
               <Button size="xs" variant="ghost" icon={<FiSmile />} aria-label="React" />
               <Button size="xs" variant="ghost" icon={<FiCornerUpLeft />} aria-label="Reply" />
@@ -351,9 +461,21 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
             </>
           )
 
-          <Bubble actionsPlacement="top-right" actions={toolbar}>Toolbar on the top right corner.</Bubble>
-          <Bubble side="end" actionsPlacement="top-left" actions={toolbar}>Top left suits your own messages.</Bubble>
-          <Bubble actionsPlacement="bottom-right" actions={toolbar}>Or along the bottom edge.</Bubble>
+          export function CornerToolbars() {
+            return (
+              <div className="flex flex-col gap-space-lg">
+                <Bubble actionsPlacement="top-right" actions={TOOLBAR}>
+                  Toolbar on the top right corner.
+                </Bubble>
+                <Bubble side="end" actionsPlacement="top-left" actions={TOOLBAR}>
+                  Top left suits your own messages.
+                </Bubble>
+                <Bubble actionsPlacement="bottom-right" actions={TOOLBAR}>
+                  Or along the bottom edge.
+                </Bubble>
+              </div>
+            )
+          }
         `} />
       </Canvas.Source>
     </Canvas>
@@ -371,19 +493,40 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          <Bubble
-            side="end"
-            progress={progress}
-            actionsPlacement="inside"
-            actions={<Button size="xs" variant="ghost" icon={<FiX />} aria-label="Cancel upload" onClick={cancel} />}
-          >
-            quarterly-report.pdf
-          </Bubble>
-          <Bubble side="end" progress={progress} progressVariant="border">Sending the recording now.</Bubble>
-          <Bubble side="end" progress={progress} progressVariant="skeleton">
-            <img src={preview} alt="Team photo" className="h-32 w-48 object-cover" />
-          </Bubble>
-          <Bubble side="end" variant="light" progress={null}>Preparing the upload.</Bubble>
+          import { FiX } from 'react-icons/fi'
+          import { Bubble, Button } from '@clera/ui'
+
+          interface UploadingMessagesProps {
+            progress: number
+            preview: string
+            onCancel: () => void
+          }
+
+          export function UploadingMessages({ progress, preview, onCancel }: UploadingMessagesProps) {
+            return (
+              <div className="flex flex-col gap-space-sm">
+                <Bubble
+                  side="end"
+                  progress={progress}
+                  actionsPlacement="inside"
+                  actions={
+                    <Button size="xs" variant="ghost" icon={<FiX />} aria-label="Cancel upload" onClick={onCancel} />
+                  }
+                >
+                  quarterly-report.pdf
+                </Bubble>
+                <Bubble side="end" progress={progress} progressVariant="border">
+                  Sending the recording now.
+                </Bubble>
+                <Bubble side="end" progress={progress} progressVariant="skeleton">
+                  <img src={preview} alt="Team photo" className="h-32 w-48 object-cover" />
+                </Bubble>
+                <Bubble side="end" variant="light" progress={null}>
+                  Preparing the upload.
+                </Bubble>
+              </div>
+            )
+          }
         `} />
       </Canvas.Source>
     </Canvas>
@@ -401,21 +544,34 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          <Bubble reactions={[{ emoji: '❤️', label: 'Heart' }]}>See you at 3.</Bubble>
+          import { Bubble, type BubbleReaction, type BubbleReactionsChange } from '@clera/ui'
 
-          <Bubble
-            side="end"
-            defaultReactions={[
-              { emoji: '👍', count: 3, label: 'Thumbs up' },
-              { emoji: '🎉', count: 1, selected: true, label: 'Party' },
-              { emoji: '❤️', count: 2, label: 'Heart' },
-            ]}
-            onReactionsChange={(reactions, { emoji, selected }) =>
-              api.react(messageId, emoji, selected)
-            }
-          >
-            Shipped the new avatar badge.
-          </Bubble>
+          const READ_ONLY: BubbleReaction[] = [{ emoji: '❤️', label: 'Heart' }]
+
+          const INITIAL_REACTIONS: BubbleReaction[] = [
+            { emoji: '👍', count: 3, label: 'Thumbs up' },
+            { emoji: '🎉', count: 1, selected: true, label: 'Party' },
+            { emoji: '❤️', count: 2, label: 'Heart' },
+          ]
+
+          interface ReactionMessagesProps {
+            onReact: (change: BubbleReactionsChange) => void
+          }
+
+          export function ReactionMessages({ onReact }: ReactionMessagesProps) {
+            return (
+              <div className="flex flex-col gap-space-md">
+                <Bubble reactions={READ_ONLY}>See you at 3.</Bubble>
+                <Bubble
+                  side="end"
+                  defaultReactions={INITIAL_REACTIONS}
+                  onReactionsChange={(_reactions, change) => onReact(change)}
+                >
+                  Shipped the new avatar badge.
+                </Bubble>
+              </div>
+            )
+          }
         `} />
       </Canvas.Source>
     </Canvas>
@@ -429,26 +585,65 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
     Add `reactionUser` and you are added to `users` when you react and removed when you take it back, so the who reacted tooltip and the details popover stay right.
 
     <Source className="my-0!" dark code={`
-      const [reactions, setReactions] = useState(message.reactions)
+      import { useState } from 'react'
+      import {
+        Bubble,
+        type BubbleReaction,
+        type BubbleReactionsChange,
+        type BubbleReactionUser,
+      } from '@clera/ui'
 
-      <Bubble
-        reactions={reactions}
-        reactionUser={{ id: me.id, name: me.name, avatar: me.avatar }}
-        onReactionsChange={(next, change) => {
-          setReactions(next)
-          api.react(message.id, change.emoji, change.selected)
-        }}
-      >
-        {message.text}
-      </Bubble>
+      interface ChatMessageProps {
+        text: string
+        initialReactions: BubbleReaction[]
+        me: BubbleReactionUser
+        onReact: (change: BubbleReactionsChange) => void
+      }
+
+      export function ChatMessage({ text, initialReactions, me, onReact }: ChatMessageProps) {
+        const [reactions, setReactions] = useState(initialReactions)
+
+        return (
+          <Bubble
+            reactions={reactions}
+            reactionUser={me}
+            onReactionsChange={(next, change) => {
+              setReactions(next)
+              onReact(change)
+            }}
+          >
+            {text}
+          </Bubble>
+        )
+      }
     `} />
 
     To update reactions outside the bubble, like applying a reaction from the server, use `toggleReaction`. It is the same pure function the bubble uses. It adds a new emoji, flips `selected` and the count of an existing one, and removes it when the count reaches zero. Pass `onlyAdd` to skip removing, `user` to update `users` and `label` for a new reaction.
 
     <Source className="my-0!" dark code={`
-      import { toggleReaction } from '@clera/ui'
+      import { useState } from 'react'
+      import { Bubble, Button, toggleReaction, type BubbleReaction } from '@clera/ui'
 
-      setReactions(current => toggleReaction(current, '🎉', { user: ana }))
+      const ANA = { id: 'ana', name: 'Ana Lopez' }
+
+      export function LiveReactions() {
+        const [reactions, setReactions] = useState<BubbleReaction[]>([])
+
+        const receiveParty = () => {
+          setReactions(current => toggleReaction(current, '🎉', { user: ANA }))
+        }
+
+        return (
+          <div className="flex flex-col items-start gap-space-sm">
+            <Bubble reactions={reactions} onReactionsChange={setReactions}>
+              Release 2.4 is out.
+            </Bubble>
+            <Button size="sm" variant="outlinePrimary" onClick={receiveParty}>
+              Ana reacts with 🎉
+            </Button>
+          </div>
+        )
+      }
     `} />
 
     <br />
@@ -464,24 +659,49 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          <Bubble
-            reactions={reactions}
-            maxReactions={4}
-            onReactionsChange={setReactions}
-          >
-            Design review moved to Thursday.
-          </Bubble>
+          import { cloneElement, useState } from 'react'
+          import { Avatar, Bubble, Dialog, type BubbleProps, type BubbleReaction } from '@clera/ui'
 
-          <Bubble
-            reactions={reactions}
-            renderReactionsOverflow={(trigger, { hidden }) => (
-              <Dialog trigger={trigger}>
-                <WhoReacted reactions={hidden} />
-              </Dialog>
-            )}
-          >
-            Your own dialog instead of the details popover.
-          </Bubble>
+          type ButtonElement = React.ReactElement<React.ButtonHTMLAttributes<HTMLButtonElement>>
+
+          export function BusyMessage({ initialReactions }: { initialReactions: BubbleReaction[] }) {
+            const [reactions, setReactions] = useState(initialReactions)
+            const [hidden, setHidden] = useState<BubbleReaction[] | null>(null)
+
+            const renderOverflow: BubbleProps['renderReactionsOverflow'] = (trigger, context) =>
+              cloneElement(trigger as ButtonElement, { onClick: () => setHidden(context.hidden) })
+
+            return (
+              <div className="flex flex-col gap-space-md">
+                <Bubble reactions={reactions} maxReactions={4} onReactionsChange={setReactions}>
+                  Design review moved to Thursday.
+                </Bubble>
+                <Bubble reactions={reactions} maxReactions={4} renderReactionsOverflow={renderOverflow}>
+                  Your own dialog instead of the details popover.
+                </Bubble>
+                <Dialog
+                  open={hidden !== null}
+                  onOpenChange={open => !open && setHidden(null)}
+                  title="More reactions"
+                  size="sm"
+                >
+                  <ul className="flex flex-col gap-space-sm">
+                    {hidden?.flatMap(reaction =>
+                      (reaction.users ?? []).map(user => (
+                        <li key={\`\${reaction.label}-\${user.name}\`} className="flex items-center gap-space-sm">
+                          <Avatar name={user.name} src={user.avatar} size="sm" />
+                          <span className="flex-1">{user.name}</span>
+                          <span role="img" aria-label={reaction.label}>
+                            {reaction.emoji}
+                          </span>
+                        </li>
+                      ))
+                    )}
+                  </ul>
+                </Dialog>
+              </div>
+            )
+          }
         `} />
       </Canvas.Source>
     </Canvas>
@@ -499,9 +719,15 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          <Bubble reactions={reactions} reactionsLayout="summary">
-            Design review moved to Thursday.
-          </Bubble>
+          import { Bubble, type BubbleReaction } from '@clera/ui'
+
+          export function ReactionSummary({ reactions }: { reactions: BubbleReaction[] }) {
+            return (
+              <Bubble reactions={reactions} reactionsLayout="summary">
+                Design review moved to Thursday.
+              </Bubble>
+            )
+          }
         `} />
       </Canvas.Source>
     </Canvas>
@@ -524,23 +750,31 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          const reactions = [
+          import { Bubble, type BubbleReaction } from '@clera/ui'
+
+          const REACTIONS: BubbleReaction[] = [
             {
               emoji: '👍',
               count: 5,
               label: 'Thumbs up',
               users: [
-                { name: 'James Carter', avatar: james, time: '9:43' },
-                { name: 'Sarah Corneli', avatar: sarah, time: '9:45' },
+                { name: 'James Carter', avatar: '/avatars/james.jpg', time: '9:43' },
+                { name: 'Sarah Corneli', avatar: '/avatars/sarah.jpg', time: '9:45' },
               ],
             },
             { emoji: '❤️', count: 1, label: 'Heart', users: [{ name: 'Priya Nair' }] },
           ]
 
-          <Bubble reactions={reactions}>Design review moved to Thursday.</Bubble>
-          <Bubble reactions={reactions} reactionsLayout="summary">
-            Slides are in the shared folder.
-          </Bubble>
+          export function ReactionDetails() {
+            return (
+              <div className="flex flex-col gap-space-md">
+                <Bubble reactions={REACTIONS}>Design review moved to Thursday.</Bubble>
+                <Bubble reactions={REACTIONS} reactionsLayout="summary">
+                  Slides are in the shared folder.
+                </Bubble>
+              </div>
+            )
+          }
         `} />
       </Canvas.Source>
     </Canvas>
@@ -558,18 +792,25 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          const shipIt = {
+          import { FiZap } from 'react-icons/fi'
+          import { Bubble, type BubbleReaction } from '@clera/ui'
+
+          const SHIP_IT: BubbleReaction = {
             id: 'ship-it',
-            emoji: <ShipItBadge />,
+            emoji: <FiZap aria-hidden="true" />,
             label: 'Ship it',
             count: 5,
             users: [
-              { name: 'James Carter', avatar: james, time: '9:43' },
-              { name: 'Sarah Corneli', avatar: sarah, time: '9:45' },
+              { name: 'James Carter', avatar: '/avatars/james.jpg', time: '9:43' },
+              { name: 'Sarah Corneli', avatar: '/avatars/sarah.jpg', time: '9:45' },
             ],
           }
 
-          <Bubble reactions={[shipIt]}>Release 2.4 is ready for review.</Bubble>
+          const REACTIONS = [SHIP_IT]
+
+          export function CustomReaction() {
+            return <Bubble reactions={REACTIONS}>Release 2.4 is ready for review.</Bubble>
+          }
         `} />
       </Canvas.Source>
     </Canvas>
@@ -589,16 +830,24 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          <Bubble
-            defaultReactions={[
-              { emoji: '❤️', count: 12, label: 'Heart' },
-              { emoji: '😂', count: 3, label: 'Laugh' },
-            ]}
-            reactionAnimation="burst"
-            onReactionsChange={onReactionsChange}
-          >
-            Click a reaction to toggle it
-          </Bubble>
+          import { Bubble, type BubbleProps, type BubbleReaction } from '@clera/ui'
+
+          const INITIAL_REACTIONS: BubbleReaction[] = [
+            { emoji: '❤️', count: 12, label: 'Heart' },
+            { emoji: '😂', count: 3, label: 'Laugh' },
+          ]
+
+          export function BurstReactions({ onReactionsChange }: Pick<BubbleProps, 'onReactionsChange'>) {
+            return (
+              <Bubble
+                defaultReactions={INITIAL_REACTIONS}
+                reactionAnimation="burst"
+                onReactionsChange={onReactionsChange}
+              >
+                Click a reaction to toggle it
+              </Bubble>
+            )
+          }
         `} />
       </Canvas.Source>
     </Canvas>
@@ -624,13 +873,22 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          <Bubble
-            defaultReactions={[{ emoji: '👍', count: 2, label: 'Thumbs up' }]}
-            reactionTrigger={['hover', 'longpress', 'doubleclick']}
-            onReactionsChange={onReactionsChange}
-          >
-            Hover the smiley button
-          </Bubble>
+          import { Bubble, type BubbleProps, type BubbleReaction, type BubbleReactionTrigger } from '@clera/ui'
+
+          const INITIAL_REACTIONS: BubbleReaction[] = [{ emoji: '👍', count: 2, label: 'Thumbs up' }]
+          const TRIGGERS: BubbleReactionTrigger[] = ['hover', 'longpress', 'doubleclick']
+
+          export function PickerMessage({ onReactionsChange }: Pick<BubbleProps, 'onReactionsChange'>) {
+            return (
+              <Bubble
+                defaultReactions={INITIAL_REACTIONS}
+                reactionTrigger={TRIGGERS}
+                onReactionsChange={onReactionsChange}
+              >
+                Hover the smiley button
+              </Bubble>
+            )
+          }
         `} />
       </Canvas.Source>
     </Canvas>
@@ -650,23 +908,34 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          <Bubble
-            onReactionsChange={onReactionsChange}
-            quickReactions={[
-              { emoji: '🔥', label: 'Fire' },
-              { emoji: '🚀', label: 'Rocket' },
-              { emoji: '👀', label: 'Eyes' },
-              { emoji: '✅', label: 'Done' },
-            ]}
-            reactionButtonIcon={<FiPlus />}
-            reactionPickerExtra={
-              <button type="button" aria-label="More emoji">
-                <FiPlus />
-              </button>
-            }
-          >
-            Release notes are up.
-          </Bubble>
+          import { FiPlus } from 'react-icons/fi'
+          import { Bubble, Button, type BubbleProps, type BubbleQuickReaction } from '@clera/ui'
+
+          const QUICK_REACTIONS: BubbleQuickReaction[] = [
+            { emoji: '🔥', label: 'Fire' },
+            { emoji: '🚀', label: 'Rocket' },
+            { emoji: '👀', label: 'Eyes' },
+            { emoji: '✅', label: 'Done' },
+          ]
+
+          interface TeamMessageProps extends Pick<BubbleProps, 'onReactionsChange'> {
+            onMoreEmoji: () => void
+          }
+
+          export function TeamMessage({ onReactionsChange, onMoreEmoji }: TeamMessageProps) {
+            return (
+              <Bubble
+                quickReactions={QUICK_REACTIONS}
+                reactionButtonIcon={<FiPlus />}
+                reactionPickerExtra={
+                  <Button size="xs" variant="ghost" icon={<FiPlus />} aria-label="More emoji" onClick={onMoreEmoji} />
+                }
+                onReactionsChange={onReactionsChange}
+              >
+                Release notes are up.
+              </Bubble>
+            )
+          }
         `} />
       </Canvas.Source>
     </Canvas>
@@ -686,9 +955,15 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Bubble, DEFAULT_QUICK_REACTIONS } from '@clera/ui'
+          import {
+            Bubble,
+            DEFAULT_QUICK_REACTIONS,
+            type BubbleProps,
+            type BubbleReaction,
+            type BubbleReactionTrigger,
+          } from '@clera/ui'
 
-          const animated = {
+          const IMAGES: Record<string, string> = {
             '👍': '/emoji/like.webp',
             '❤️': '/emoji/love.webp',
             '😂': '/emoji/haha.webp',
@@ -697,23 +972,31 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
             '🙏': '/emoji/thanks.webp',
           }
 
-          const quickReactions = DEFAULT_QUICK_REACTIONS.map(option => ({
+          const QUICK_REACTIONS = DEFAULT_QUICK_REACTIONS.map(option => ({
             ...option,
-            icon: <img alt="" src={animated[option.emoji]} />,
+            icon: <img alt="" src={IMAGES[option.emoji]} width={96} height={96} />,
           }))
 
-          <Bubble
-            quickReactions={quickReactions}
-            reactionPickerTooltip
-            reactionTrigger={['hover', 'longpress', 'doubleclick']}
-            defaultReactions={[
-              { emoji: '❤️', count: 5, label: 'Love' },
-              { emoji: '😂', count: 2, label: 'Haha' },
-            ]}
-            onReactionsChange={onReactionsChange}
-          >
-            Hover the smiley button or double click the message
-          </Bubble>
+          const TRIGGERS: BubbleReactionTrigger[] = ['hover', 'longpress', 'doubleclick']
+
+          const INITIAL_REACTIONS: BubbleReaction[] = [
+            { emoji: '❤️', count: 5, label: 'Love' },
+            { emoji: '😂', count: 2, label: 'Haha' },
+          ]
+
+          export function AnimatedReactions({ onReactionsChange }: Pick<BubbleProps, 'onReactionsChange'>) {
+            return (
+              <Bubble
+                quickReactions={QUICK_REACTIONS}
+                reactionPickerTooltip
+                reactionTrigger={TRIGGERS}
+                defaultReactions={INITIAL_REACTIONS}
+                onReactionsChange={onReactionsChange}
+              >
+                Hover the smiley button or double click the message
+              </Bubble>
+            )
+          }
         `} />
       </Canvas.Source>
     </Canvas>
@@ -738,14 +1021,22 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          <Bubble
-            defaultReactions={reactions}
-            onReactionsChange={onReactionsChange}
-            reactionPickerPlacement="bottom"
-            reactionPickerHighlight={false}
-          >
-            Release notes are up.
-          </Bubble>
+          import { Bubble, type BubbleProps, type BubbleReaction } from '@clera/ui'
+
+          const INITIAL_REACTIONS: BubbleReaction[] = [{ emoji: '🎉', count: 4, label: 'Party' }]
+
+          export function BottomPicker({ onReactionsChange }: Pick<BubbleProps, 'onReactionsChange'>) {
+            return (
+              <Bubble
+                defaultReactions={INITIAL_REACTIONS}
+                onReactionsChange={onReactionsChange}
+                reactionPickerPlacement="bottom"
+                reactionPickerHighlight={false}
+              >
+                Release notes are up.
+              </Bubble>
+            )
+          }
         `} />
       </Canvas.Source>
     </Canvas>
@@ -763,11 +1054,26 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          {messages.map(message => (
-            <Bubble key={message.id} side={message.side} animate={message.isNew}>
-              {message.text}
-            </Bubble>
-          ))}
+          import { Bubble, type BubbleSide } from '@clera/ui'
+
+          interface LiveMessage {
+            id: string
+            side: BubbleSide
+            text: string
+            isNew: boolean
+          }
+
+          export function LiveMessages({ messages }: { messages: LiveMessage[] }) {
+            return (
+              <div role="log" aria-live="polite" className="flex flex-col gap-space-sm">
+                {messages.map(message => (
+                  <Bubble key={message.id} side={message.side} animate={message.isNew}>
+                    {message.text}
+                  </Bubble>
+                ))}
+              </div>
+            )
+          }
         `} />
       </Canvas.Source>
     </Canvas>
@@ -785,7 +1091,13 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          <Bubble avatar={<Avatar name="Daniela Moore" src={src} size="sm" />} typing typingLabel="Daniela is typing" />
+          import { Avatar, Bubble } from '@clera/ui'
+
+          const DANIELA_AVATAR = <Avatar name="Daniela Moore" src="/avatars/daniela.jpg" size="sm" />
+
+          export function TypingIndicator() {
+            return <Bubble avatar={DANIELA_AVATAR} typing typingLabel="Daniela is typing" />
+          }
         `} />
       </Canvas.Source>
     </Canvas>
@@ -803,19 +1115,42 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          <div role="log" aria-label="Conversation">
-            <BubbleGroup name="Daniela Moore" avatar={danielaAvatar}>
-              <Bubble time="9:40">Do you have the latest brand file?</Bubble>
-            </BubbleGroup>
-            <BubbleGroup side="end">
-              {sent.map(message => (
-                <Bubble key={message.id} status={message.status} onRetry={() => resend(message)}>
-                  {message.text}
-                </Bubble>
-              ))}
-            </BubbleGroup>
-            <Bubble avatar={danielaAvatar} typing typingLabel="Daniela is typing" />
-          </div>
+          import { Avatar, Bubble, BubbleGroup, type BubbleStatus } from '@clera/ui'
+
+          interface SentMessage {
+            id: string
+            text: string
+            status: BubbleStatus
+          }
+
+          interface ConversationProps {
+            sent: SentMessage[]
+            onResend: (message: SentMessage) => void
+          }
+
+          const DANIELA_AVATAR = <Avatar name="Daniela Moore" src="/avatars/daniela.jpg" size="sm" />
+
+          export function Conversation({ sent, onResend }: ConversationProps) {
+            return (
+              <div role="log" aria-label="Conversation" className="flex flex-col gap-space-md">
+                <BubbleGroup name="Daniela Moore" avatar={DANIELA_AVATAR}>
+                  <Bubble time="9:40">Do you have the latest brand file?</Bubble>
+                </BubbleGroup>
+                <BubbleGroup side="end">
+                  {sent.map(message => (
+                    <Bubble
+                      key={message.id}
+                      status={message.status}
+                      onRetry={message.status === 'error' ? () => onResend(message) : undefined}
+                    >
+                      {message.text}
+                    </Bubble>
+                  ))}
+                </BubbleGroup>
+                <Bubble avatar={DANIELA_AVATAR} typing typingLabel="Daniela is typing" />
+              </div>
+            )
+          }
         `} />
       </Canvas.Source>
     </Canvas>
@@ -839,15 +1174,29 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          <Bubble name="Daniela Moore" avatar={avatar}>
-            <BubbleImage
-              images={[{ src: offsite, alt: 'Team sharing ideas' }]}
-              caption="From the offsite on Friday."
-            />
-          </Bubble>
-          <Bubble side="end">
-            <BubbleImage images={photos} onImageClick={index => openViewer(index)} />
-          </Bubble>
+          import { Avatar, Bubble, BubbleImage, type BubbleImageItem } from '@clera/ui'
+
+          const OFFSITE: BubbleImageItem[] = [{ src: '/photos/offsite.jpg', alt: 'Team sharing ideas' }]
+
+          const DANIELA_AVATAR = <Avatar name="Daniela Moore" src="/avatars/daniela.jpg" size="sm" />
+
+          interface PhotoMessagesProps {
+            photos: BubbleImageItem[]
+            onOpenPhoto: (index: number) => void
+          }
+
+          export function PhotoMessages({ photos, onOpenPhoto }: PhotoMessagesProps) {
+            return (
+              <div className="flex flex-col gap-space-md">
+                <Bubble name="Daniela Moore" avatar={DANIELA_AVATAR}>
+                  <BubbleImage images={OFFSITE} caption="From the offsite on Friday." />
+                </Bubble>
+                <Bubble side="end">
+                  <BubbleImage images={photos} onImageClick={onOpenPhoto} />
+                </Bubble>
+              </div>
+            )
+          }
         `} />
       </Canvas.Source>
     </Canvas>
@@ -865,9 +1214,17 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          <Bubble name="Daniela Moore" avatar={avatar}>
-            <BubbleAudio src={voiceNote} duration={8} />
-          </Bubble>
+          import { Avatar, Bubble, BubbleAudio } from '@clera/ui'
+
+          const DANIELA_AVATAR = <Avatar name="Daniela Moore" src="/avatars/daniela.jpg" size="sm" />
+
+          export function VoiceNote({ src }: { src: string }) {
+            return (
+              <Bubble name="Daniela Moore" avatar={DANIELA_AVATAR}>
+                <BubbleAudio src={src} duration={8} />
+              </Bubble>
+            )
+          }
         `} />
       </Canvas.Source>
     </Canvas>
@@ -885,9 +1242,17 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          <Bubble name="Daniela Moore" avatar={avatar}>
-            <BubbleVideo src={clip} poster={poster} duration={5} caption="Short clip from the walk." />
-          </Bubble>
+          import { Avatar, Bubble, BubbleVideo } from '@clera/ui'
+
+          const DANIELA_AVATAR = <Avatar name="Daniela Moore" src="/avatars/daniela.jpg" size="sm" />
+
+          export function VideoClip({ src, poster }: { src: string; poster: string }) {
+            return (
+              <Bubble name="Daniela Moore" avatar={DANIELA_AVATAR}>
+                <BubbleVideo src={src} poster={poster} duration={5} caption="Short clip from the walk." />
+              </Bubble>
+            )
+          }
         `} />
       </Canvas.Source>
     </Canvas>
@@ -905,17 +1270,36 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          <Bubble name="Daniela Moore" avatar={avatar}>
-            <BubbleFile name="quarterly-report.pdf" size={2_400_000} href={reportUrl} />
-          </Bubble>
-          <Bubble
-            side="end"
-            progress={64}
-            actionsPlacement="inside"
-            actions={<Button size="xs" variant="ghost" icon={<FiX />} aria-label="Cancel upload" />}
-          >
-            <BubbleFile name="brand-assets.zip" size={48_000_000} />
-          </Bubble>
+          import { FiX } from 'react-icons/fi'
+          import { Avatar, Bubble, BubbleFile, Button } from '@clera/ui'
+
+          const DANIELA_AVATAR = <Avatar name="Daniela Moore" src="/avatars/daniela.jpg" size="sm" />
+
+          interface FileMessagesProps {
+            reportUrl: string
+            uploadProgress: number
+            onCancelUpload: () => void
+          }
+
+          export function FileMessages({ reportUrl, uploadProgress, onCancelUpload }: FileMessagesProps) {
+            return (
+              <div className="flex flex-col gap-space-md">
+                <Bubble name="Daniela Moore" avatar={DANIELA_AVATAR}>
+                  <BubbleFile name="quarterly-report.pdf" size={2_400_000} href={reportUrl} />
+                </Bubble>
+                <Bubble
+                  side="end"
+                  progress={uploadProgress}
+                  actionsPlacement="inside"
+                  actions={
+                    <Button size="xs" variant="ghost" icon={<FiX />} aria-label="Cancel upload" onClick={onCancelUpload} />
+                  }
+                >
+                  <BubbleFile name="brand-assets.zip" size={48_000_000} />
+                </Bubble>
+              </div>
+            )
+          }
         `} />
       </Canvas.Source>
     </Canvas>
@@ -933,16 +1317,22 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          <Bubble side="end">
-            Our new dashboard is live clera.dev/dashboard
-            <BubbleLinkPreview
-              href="https://clera.dev/dashboard"
-              siteName="Clera"
-              title="Dashboard overview"
-              description="Track every project, team and release in one place."
-              image={preview}
-            />
-          </Bubble>
+          import { Bubble, BubbleLinkPreview } from '@clera/ui'
+
+          export function SharedLink() {
+            return (
+              <Bubble side="end">
+                Our new dashboard is live clera.dev/dashboard
+                <BubbleLinkPreview
+                  href="https://clera.dev/dashboard"
+                  siteName="Clera"
+                  title="Dashboard overview"
+                  description="Track every project, team and release in one place."
+                  image="/previews/dashboard.png"
+                />
+              </Bubble>
+            )
+          }
         `} />
       </Canvas.Source>
     </Canvas>
@@ -960,12 +1350,18 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          <Bubble side="end">
-            <BubbleQuote author="Daniela Moore" onClick={() => scrollTo(original)}>
-              Are we still on for the design review at 3?
-            </BubbleQuote>
-            Yes, I booked the small room.
-          </Bubble>
+          import { Bubble, BubbleQuote } from '@clera/ui'
+
+          export function QuotedReply({ onOpenOriginal }: { onOpenOriginal: () => void }) {
+            return (
+              <Bubble side="end">
+                <BubbleQuote author="Daniela Moore" onClick={onOpenOriginal}>
+                  Are we still on for the design review at 3?
+                </BubbleQuote>
+                Yes, I booked the small room.
+              </Bubble>
+            )
+          }
         `} />
       </Canvas.Source>
     </Canvas>
@@ -983,32 +1379,40 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { MdPlayArrow, MdPause, MdStop } from 'react-icons/md'
-          import { FileCode, CircleArrowDown, Reply, Eye } from 'lucide-react'
+          import { FiCode, FiCornerUpLeft, FiDownloadCloud, FiEye } from 'react-icons/fi'
+          import { MdPause, MdPlayArrow, MdStop } from 'react-icons/md'
+          import { Bubble, BubbleAudio, BubbleFile, BubbleQuote } from '@clera/ui'
 
-          <Bubble side="end">
-            <BubbleAudio
-              src={voiceNote}
-              duration={6}
-              showStop
-              icons={{ play: <MdPlayArrow />, pause: <MdPause />, stop: <MdStop /> }}
-            />
-          </Bubble>
-          <Bubble side="end">
-            <BubbleFile
-              name="design-tokens.json"
-              size={18_000}
-              href={tokensUrl}
-              icons={{ file: <FileCode />, download: <CircleArrowDown /> }}
-            />
-          </Bubble>
-          <Bubble side="end">
-            <BubbleQuote author="Daniela Moore" icon={<Reply />}>Are we still on for the design review at 3?</BubbleQuote>
-            Yes, see you there.
-          </Bubble>
-          <Bubble side="end" status="read" statusIcons={{ read: <Eye /> }} time="9:41">
-            Your own read receipt icon.
-          </Bubble>
+          const AUDIO_ICONS = { play: <MdPlayArrow />, pause: <MdPause />, stop: <MdStop /> }
+          const FILE_ICONS = { file: <FiCode />, download: <FiDownloadCloud /> }
+          const STATUS_ICONS = { read: <FiEye /> }
+
+          interface CustomIconMessagesProps {
+            voiceNote: string
+            tokensUrl: string
+          }
+
+          export function CustomIconMessages({ voiceNote, tokensUrl }: CustomIconMessagesProps) {
+            return (
+              <div className="flex flex-col gap-space-sm">
+                <Bubble side="end">
+                  <BubbleAudio src={voiceNote} duration={6} showStop icons={AUDIO_ICONS} />
+                </Bubble>
+                <Bubble side="end">
+                  <BubbleFile name="design-tokens.json" size={18_000} href={tokensUrl} icons={FILE_ICONS} />
+                </Bubble>
+                <Bubble side="end">
+                  <BubbleQuote author="Daniela Moore" icon={<FiCornerUpLeft />}>
+                    Are we still on for the design review at 3?
+                  </BubbleQuote>
+                  Yes, see you there.
+                </Bubble>
+                <Bubble side="end" status="read" statusIcons={STATUS_ICONS} time="9:41">
+                  Your own read receipt icon.
+                </Bubble>
+              </div>
+            )
+          }
         `} />
       </Canvas.Source>
     </Canvas>

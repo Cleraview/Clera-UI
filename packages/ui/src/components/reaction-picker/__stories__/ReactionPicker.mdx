@@ -10,7 +10,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     A row of emoji that pops up from a button or any element so people can react with one tap.
     <DocInfo
-      importStatement={`import { ReactionPicker } from '@clera-ui/reaction-picker'`}
+      importStatement={`import { ReactionPicker } from '@clera/ui'`}
       sourcePath={`components/reaction-picker`}
     />
 
@@ -42,13 +42,21 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { ReactionPicker } from '@clera-ui/reaction-picker'
-          import { Button } from '@clera-ui/button'
+          import { FiThumbsUp } from 'react-icons/fi'
+          import { Button, ReactionPicker } from '@clera/ui'
 
-          <ReactionPicker
-            trigger={<Button variant="ghost" size="sm" icon={<FiThumbsUp />}>Like</Button>}
-            onPick={emoji => react(emoji)}
-          />
+          export function ReactButton({ onReact }: { onReact: (emoji: string) => void }) {
+            return (
+              <ReactionPicker
+                onPick={onReact}
+                trigger={
+                  <Button variant="ghost" size="sm" icon={<FiThumbsUp aria-hidden="true" />}>
+                    Like
+                  </Button>
+                }
+              />
+            )
+          }
         `} />
       </Canvas.Source>
     </Canvas>
@@ -66,29 +74,60 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          const [reaction, setReaction] = useState(null)
+          import { useState } from 'react'
+          import { FiThumbsUp } from 'react-icons/fi'
+          import {
+            Button,
+            Card,
+            DEFAULT_REACTIONS,
+            ReactionPicker,
+            type ReactionPickerOption,
+          } from '@clera/ui'
 
-          <Card
-            title="Sprint planning recap"
-            footer={
-              <ReactionPicker
-                selected={reaction ? [reaction.emoji] : []}
-                onPick={(emoji, option) =>
-                  setReaction(current => (current?.emoji === emoji ? null : option))
-                }
-                trigger={
-                  <Button
-                    variant="ghost"
-                    aria-pressed={Boolean(reaction)}
-                    icon={reaction ? reaction.icon ?? reaction.emoji : <FiThumbsUp />}
-                    onClick={() => setReaction(current => (current ? null : like))}
-                  >
-                    {reaction?.label ?? 'Like'}
-                  </Button>
+          const LIKE = DEFAULT_REACTIONS[0]
+
+          export function LikePost() {
+            const [reaction, setReaction] = useState<ReactionPickerOption | null>(null)
+
+            const handlePick = (emoji: string, option: ReactionPickerOption) => {
+              setReaction(current => (current?.emoji === emoji ? null : option))
+            }
+
+            const toggleLike = () => {
+              setReaction(current => (current ? null : LIKE))
+            }
+
+            return (
+              <Card
+                title="Sprint planning recap"
+                description="We picked the next three goals and split the work across squads."
+                footer={
+                  <ReactionPicker
+                    options={DEFAULT_REACTIONS}
+                    selected={reaction ? [reaction.emoji] : []}
+                    onPick={handlePick}
+                    trigger={
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        aria-pressed={Boolean(reaction)}
+                        icon={
+                          reaction ? (
+                            <span aria-hidden="true">{reaction.icon ?? reaction.emoji}</span>
+                          ) : (
+                            <FiThumbsUp aria-hidden="true" />
+                          )
+                        }
+                        onClick={toggleLike}
+                      >
+                        {reaction?.label ?? 'Like'}
+                      </Button>
+                    }
+                  />
                 }
               />
-            }
-          />
+            )
+          }
         `} />
       </Canvas.Source>
     </Canvas>
@@ -106,9 +145,21 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          <ReactionPicker size="sm" trigger={trigger} />
-          <ReactionPicker size="md" trigger={trigger} />
-          <ReactionPicker size="lg" trigger={trigger} />
+          import { Button, REACTION_PICKER_SIZES, ReactionPicker } from '@clera/ui'
+
+          export function ReactionPickerSizes() {
+            return (
+              <div className="flex gap-space-md">
+                {REACTION_PICKER_SIZES.map(size => (
+                  <ReactionPicker
+                    key={size}
+                    size={size}
+                    trigger={<Button variant="outlinePrimary">{size}</Button>}
+                  />
+                ))}
+              </div>
+            )
+          }
         `} />
       </Canvas.Source>
     </Canvas>
@@ -128,9 +179,9 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { DEFAULT_REACTIONS, ReactionPicker } from '@clera-ui/reaction-picker'
+          import { Button, DEFAULT_REACTIONS, ReactionPicker } from '@clera/ui'
 
-          const images = {
+          const IMAGES: Record<string, string> = {
             '👍': '/emoji/like.webp',
             '❤️': '/emoji/love.webp',
             '😂': '/emoji/haha.webp',
@@ -139,12 +190,19 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
             '🙏': '/emoji/thanks.webp',
           }
 
-          const options = DEFAULT_REACTIONS.map(option => ({
+          const ANIMATED_REACTIONS = DEFAULT_REACTIONS.map(option => ({
             ...option,
-            icon: <img alt="" src={images[option.emoji]} />,
+            icon: <img alt="" src={IMAGES[option.emoji]} width={96} height={96} />,
           }))
 
-          <ReactionPicker options={options} trigger={trigger} />
+          export function AnimatedReactions() {
+            return (
+              <ReactionPicker
+                options={ANIMATED_REACTIONS}
+                trigger={<Button variant="outlinePrimary">React</Button>}
+              />
+            )
+          }
         `} />
       </Canvas.Source>
     </Canvas>
@@ -162,16 +220,25 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          <ReactionPicker
-            tooltip
-            trigger={trigger}
-            options={[
-              { emoji: '🔥', label: 'Fire', icon: <img alt="" src="/emoji/fire.gif" /> },
-              { emoji: '❤️', label: 'Love', icon: <img alt="" src="/emoji/love.webp" /> },
-              { emoji: '⚡', label: 'Zap', icon: <FiZap /> },
-              { emoji: '🎉', label: 'Party' },
-            ]}
-          />
+          import { FiZap } from 'react-icons/fi'
+          import { Button, ReactionPicker, type ReactionPickerOption } from '@clera/ui'
+
+          const MIXED_REACTIONS: ReactionPickerOption[] = [
+            { emoji: '🔥', label: 'Fire', icon: <img alt="" src="/emoji/fire.gif" /> },
+            { emoji: '❤️', label: 'Love', icon: <img alt="" src="/emoji/love.webp" /> },
+            { emoji: '⚡', label: 'Zap', icon: <FiZap /> },
+            { emoji: '🎉', label: 'Party' },
+          ]
+
+          export function MixedReactions() {
+            return (
+              <ReactionPicker
+                tooltip
+                options={MIXED_REACTIONS}
+                trigger={<Button variant="outlinePrimary">React</Button>}
+              />
+            )
+          }
         `} />
       </Canvas.Source>
     </Canvas>
@@ -189,12 +256,24 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          <ReactionPicker tooltip trigger={trigger} />
+          import { Button, ReactionPicker, type ReactionPickerOption } from '@clera/ui'
 
-          <ReactionPicker
-            tooltip={option => \`React with \${option.label}\`}
-            trigger={trigger}
-          />
+          const reactWith = (option: ReactionPickerOption) => \`React with \${option.label}\`
+
+          export function ReactionTooltips() {
+            return (
+              <div className="flex gap-space-md">
+                <ReactionPicker
+                  tooltip
+                  trigger={<Button variant="outlinePrimary">Labels</Button>}
+                />
+                <ReactionPicker
+                  tooltip={reactWith}
+                  trigger={<Button variant="outlinePrimary">Custom text</Button>}
+                />
+              </div>
+            )
+          }
         `} />
       </Canvas.Source>
     </Canvas>
@@ -212,7 +291,17 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          <ReactionPicker animation="none" hoverEffect="none" trigger={trigger} />
+          import { Button, ReactionPicker } from '@clera/ui'
+
+          export function StillReactionPicker() {
+            return (
+              <ReactionPicker
+                animation="none"
+                hoverEffect="none"
+                trigger={<Button variant="outlinePrimary">React</Button>}
+              />
+            )
+          }
         `} />
       </Canvas.Source>
     </Canvas>
@@ -232,24 +321,37 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          const card = useRef(null)
-          const toggle = useRef(null)
-          const [open, setOpen] = useState(false)
+          import { useRef, useState } from 'react'
+          import { Button, Card, ReactionPicker, type ReactionPickerProps } from '@clera/ui'
 
-          <Card ref={card} title="Design review moved to Thursday" />
-          <Button ref={toggle} onClick={() => setOpen(!open)}>
-            {open ? 'Close picker' : 'Open picker on the card'}
-          </Button>
-          <ReactionPicker
-            anchor={card}
-            openOn="manual"
-            open={open}
-            onOpenChange={setOpen}
-            onInteractOutside={event => {
-              if (toggle.current?.contains(event.target)) event.preventDefault()
-            }}
-            align="start"
-          />
+          type InteractOutside = NonNullable<ReactionPickerProps['onInteractOutside']>
+
+          export function AnchoredPicker() {
+            const cardRef = useRef<HTMLDivElement>(null)
+            const toggleRef = useRef<HTMLButtonElement>(null)
+            const [open, setOpen] = useState(false)
+
+            const ignoreToggle: InteractOutside = event => {
+              if (toggleRef.current?.contains(event.target as Node)) event.preventDefault()
+            }
+
+            return (
+              <div className="flex flex-col items-start gap-space-md">
+                <Card ref={cardRef} title="Design review moved to Thursday" />
+                <Button ref={toggleRef} onClick={() => setOpen(current => !current)}>
+                  {open ? 'Close picker' : 'Open picker on the card'}
+                </Button>
+                <ReactionPicker
+                  anchor={cardRef}
+                  openOn="manual"
+                  open={open}
+                  onOpenChange={setOpen}
+                  onInteractOutside={ignoreToggle}
+                  align="start"
+                />
+              </div>
+            )
+          }
         `} />
       </Canvas.Source>
     </Canvas>

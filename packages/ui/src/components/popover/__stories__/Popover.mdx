@@ -10,7 +10,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     A floating panel of rich content, opened from a trigger and placed next to it.
     <DocInfo
-      importStatement={`import { Popover } from '@clera-ui/popover'`}
+      importStatement={`import { Popover } from '@clera/ui'`}
       sourcePath={`components/popover`}
     />
 
@@ -42,15 +42,21 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Popover } from '@clera-ui/popover'
-          import { Button } from '@clera-ui/button'
+          import { Button, Popover } from '@clera/ui'
 
-          <Popover
-            title="About popovers"
-            trigger={<Button variant="outlinePrimary">Open popover</Button>}
-          >
-            Popovers hold short, related content next to the element that opened it.
-          </Popover>
+          export function AboutPopover() {
+            return (
+              <Popover
+                title="About popovers"
+                trigger={<Button variant="outlinePrimary">Open popover</Button>}
+              >
+                <p className="max-w-60 text-body-sm text-ds-subtle">
+                  Popovers hold short, related content next to the element that opened it.
+                  Click outside or press Escape to close.
+                </p>
+              </Popover>
+            )
+          }
         `} />
       </Canvas.Source>
     </Canvas>
@@ -68,9 +74,24 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          <Popover side="top" arrow trigger={<Button>top</Button>}>
-            Opens on the top
-          </Popover>
+          import { Button, Popover, POPOVER_SIDES } from '@clera/ui'
+
+          export function PopoverSides() {
+            return (
+              <div className="grid grid-cols-2 gap-space-md">
+                {POPOVER_SIDES.map(side => (
+                  <Popover
+                    key={side}
+                    side={side}
+                    arrow
+                    trigger={<Button variant="outlinePrimary">{side}</Button>}
+                  >
+                    Opens on the {side}
+                  </Popover>
+                ))}
+              </div>
+            )
+          }
         `} />
       </Canvas.Source>
     </Canvas>
@@ -88,16 +109,36 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          <Popover
-            title="Invite people"
-            align="start"
-            trigger={<Button variant="outlinePrimary" icon={<FiShare2 />}>Share</Button>}
-          >
-            <form onSubmit={invite}>
-              <Input label="Email" type="email" fullWidth inputSize="sm" />
-              <Button size="sm" type="submit">Send invite</Button>
-            </form>
-          </Popover>
+          import { FiShare2 } from 'react-icons/fi'
+          import { Button, Input, Popover } from '@clera/ui'
+
+          export function SharePopover({ onInvite }: { onInvite: (email: string) => void }) {
+            const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+              event.preventDefault()
+              const email = new FormData(event.currentTarget).get('email')
+              if (typeof email === 'string' && email) onInvite(email)
+              event.currentTarget.reset()
+            }
+
+            return (
+              <Popover
+                title="Invite people"
+                align="start"
+                trigger={
+                  <Button variant="outlinePrimary" icon={<FiShare2 aria-hidden="true" />}>
+                    Share
+                  </Button>
+                }
+              >
+                <form className="flex w-64 flex-col gap-space-sm" onSubmit={handleSubmit}>
+                  <Input name="email" label="Email" type="email" required fullWidth inputSize="sm" />
+                  <Button size="sm" type="submit">
+                    Send invite
+                  </Button>
+                </form>
+              </Popover>
+            )
+          }
         `} />
       </Canvas.Source>
     </Canvas>
@@ -115,14 +156,51 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          <Popover
-            aria-label="Sort messages"
-            padding="sm"
-            align="end"
-            trigger={<Button variant="ghost" icon={<FiFilter />}>Sort</Button>}
-          >
-            <SortOptions />
-          </Popover>
+          import { useState } from 'react'
+          import { FiFilter } from 'react-icons/fi'
+          import { Button, Popover } from '@clera/ui'
+
+          const SORT_OPTIONS = ['Newest first', 'Oldest first', 'Most liked'] as const
+
+          type SortOption = (typeof SORT_OPTIONS)[number]
+
+          export function SortMenu({ onSort }: { onSort: (option: SortOption) => void }) {
+            const [open, setOpen] = useState(false)
+
+            const choose = (option: SortOption) => {
+              onSort(option)
+              setOpen(false)
+            }
+
+            return (
+              <Popover
+                aria-label="Sort messages"
+                padding="sm"
+                align="end"
+                open={open}
+                onOpenChange={setOpen}
+                trigger={
+                  <Button variant="ghost" icon={<FiFilter aria-hidden="true" />}>
+                    Sort
+                  </Button>
+                }
+              >
+                <ul className="flex w-48 flex-col text-body-sm">
+                  {SORT_OPTIONS.map(option => (
+                    <li key={option}>
+                      <button
+                        type="button"
+                        className="w-full rounded-md px-space-xs py-1 text-start hover:bg-ds-neutral-subtle-hovered"
+                        onClick={() => choose(option)}
+                      >
+                        {option}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </Popover>
+            )
+          }
         `} />
       </Canvas.Source>
     </Canvas>
@@ -140,28 +218,48 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          const anchor = useRef(null)
-          const [person, setPerson] = useState(null)
+          import { useRef, useState } from 'react'
+          import { Popover } from '@clera/ui'
 
-          {people.map(name => (
-            <button onClick={event => {
+          const PEOPLE = ['Daniela Moore', 'James Carter', 'Sarah Corneli']
+
+          export function PeopleList() {
+            const anchor = useRef<HTMLElement | null>(null)
+            const [person, setPerson] = useState<string | null>(null)
+
+            const show = (event: React.MouseEvent<HTMLButtonElement>, name: string) => {
               anchor.current = event.currentTarget
-              setPerson(name)
-            }}>
-              {name}
-            </button>
-          ))}
+              setPerson(current => (current === name ? null : name))
+            }
 
-          <Popover
-            anchor={anchor}
-            open={person !== null}
-            onOpenChange={open => !open && setPerson(null)}
-            side="right"
-            align="start"
-            title={person}
-          >
-            Product designer
-          </Popover>
+            return (
+              <ul className="flex w-56 flex-col gap-1">
+                {PEOPLE.map(name => (
+                  <li key={name}>
+                    <button
+                      type="button"
+                      className="w-full rounded-md px-space-sm py-space-xs text-start text-ds-default hover:bg-ds-neutral-subtle-hovered"
+                      onClick={event => show(event, name)}
+                    >
+                      {name}
+                    </button>
+                  </li>
+                ))}
+                <Popover
+                  anchor={anchor}
+                  open={person !== null}
+                  onOpenChange={open => {
+                    if (!open) setPerson(null)
+                  }}
+                  side="right"
+                  align="start"
+                  title={person}
+                >
+                  Product designer
+                </Popover>
+              </ul>
+            )
+          }
         `} />
       </Canvas.Source>
     </Canvas>
@@ -179,14 +277,41 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          <Popover
-            openOn="hover"
-            aria-label="Sarah Corneli"
-            align="start"
-            trigger={<button type="button">@sarah</button>}
-          >
-            <ProfileCard user={sarah} />
-          </Popover>
+          import { Avatar, Popover } from '@clera/ui'
+
+          interface Person {
+            name: string
+            role: string
+            avatar: string
+          }
+
+          export function Mention({ person }: { person: Person }) {
+            return (
+              <Popover
+                openOn="hover"
+                aria-label={person.name}
+                align="start"
+                trigger={
+                  <button
+                    type="button"
+                    className="font-semibold text-ds-link hover:underline"
+                  >
+                    @{person.name.split(' ')[0].toLowerCase()}
+                  </button>
+                }
+              >
+                <div className="flex w-56 items-center gap-space-sm">
+                  <Avatar size="md" src={person.avatar} name={person.name} />
+                  <div className="flex min-w-0 flex-col">
+                    <span className="text-label-md font-semibold text-ds-default">
+                      {person.name}
+                    </span>
+                    <span className="text-body-sm text-ds-subtle">{person.role}</span>
+                  </div>
+                </div>
+              </Popover>
+            )
+          }
         `} />
       </Canvas.Source>
     </Canvas>
@@ -204,15 +329,42 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          <Popover
-            aria-label="Reactions"
-            side="top"
-            padding="none"
-            radius="full"
-            trigger={<Button variant="ghost" icon={<FiInfo />} aria-label="More info" />}
-          >
-            {emoji.map(item => <button key={item}>{item}</button>)}
-          </Popover>
+          import { FiInfo } from 'react-icons/fi'
+          import { Button, Popover } from '@clera/ui'
+
+          const EMOJI = ['👍', '❤️', '😂', '😮']
+
+          export function QuickReactions({ onReact }: { onReact: (emoji: string) => void }) {
+            return (
+              <Popover
+                aria-label="Reactions"
+                side="top"
+                padding="none"
+                radius="full"
+                trigger={
+                  <Button
+                    variant="ghost"
+                    aria-label="More info"
+                    icon={<FiInfo aria-hidden="true" />}
+                  />
+                }
+              >
+                <div className="flex gap-0.5 p-1">
+                  {EMOJI.map(emoji => (
+                    <button
+                      key={emoji}
+                      type="button"
+                      aria-label={emoji}
+                      className="inline-flex size-8 items-center justify-center rounded-full text-xl hover:bg-ds-neutral-subtle-hovered"
+                      onClick={() => onReact(emoji)}
+                    >
+                      {emoji}
+                    </button>
+                  ))}
+                </div>
+              </Popover>
+            )
+          }
         `} />
       </Canvas.Source>
     </Canvas>
