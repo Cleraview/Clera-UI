@@ -1,6 +1,7 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import * as ElementSizeStories from "./useElementSize.stories"
 import { Canvas, DocInfo, DocsLayout, TableOfContents } from "@clera/docs"
+import { CodeBlock } from "@clera/docs"
 
 <Meta title="Hooks/useElementSize" of={ElementSizeStories} />
 
@@ -30,7 +31,7 @@ import { Canvas, DocInfo, DocsLayout, TableOfContents } from "@clera/docs"
 
     ## **Usage**
 
-    <Source className="my-0!" dark code={`
+    <CodeBlock code={`
       import { useElementSize } from '@clera/ui/hooks'
 
       const Gallery = ({ images }) => {
@@ -99,7 +100,7 @@ import { Canvas, DocInfo, DocsLayout, TableOfContents } from "@clera/docs"
 
     ### **useElementSize**
 
-    <Source className="my-0!" dark code={`
+    <CodeBlock code={`
       useElementSize<T extends Element>(): readonly [RefObject<T | null>, ElementSize]
     `} />
 
@@ -110,7 +111,7 @@ import { Canvas, DocInfo, DocsLayout, TableOfContents } from "@clera/docs"
 
     ### **observeResize**
 
-    <Source className="my-0!" dark code={`
+    <CodeBlock code={`
       observeResize(target: Element, onResize: () => void): () => void
     `} />
 

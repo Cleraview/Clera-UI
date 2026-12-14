@@ -1,6 +1,7 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import * as QueueStories from "./useUploadQueue.stories"
 import { Canvas, PropsTable } from "@clera/docs"
+import { CodeBlock } from "@clera/docs"
 
 <Meta title="Partials/useUploadQueue" tags={["hidden", "!test"]} />
 
@@ -53,7 +54,7 @@ Every upload screen needs the same state: a list of files, the progress of each 
 
 ## **Usage**
 
-<Source className="my-0!" dark code={`
+<CodeBlock code={`
   import { useUploadQueue } from '@clera/ui/hooks'
 
   const queue = useUploadQueue<FileRecord>({
@@ -119,7 +120,7 @@ A queue fed by `useFilePicker` and shown with `AttachmentGroup`. The buttons cal
 
 Your API decides its own field names. `toAttachment` is the only place that knows both shapes, so a renamed field on the server is a one line change.
 
-<Source className="my-0!" dark code={`
+<CodeBlock code={`
   type FileRecord = { fileId: string; fileName: string; url: string; bytes: number; thumb?: string }
 
   const queue = useUploadQueue<FileRecord>({
@@ -155,7 +156,7 @@ The `upload` function is the only backend code. These cover the common setups.
 
 The most common setup. Your API returns a short lived URL and the browser sends the file straight to S3. `createXhrUploader` sends it with `XMLHttpRequest`, because `fetch` does not report upload progress. Anything extra you return from `getTarget`, like the object key, comes back on `response.target`.
 
-<Source className="my-0!" dark code={`
+<CodeBlock code={`
   import { createXhrUploader, useUploadQueue } from '@clera/ui/hooks'
 
   const upload = createXhrUploader({
@@ -177,7 +178,7 @@ For a presigned POST, return `method: 'POST'` and the policy as `fields`. The fi
 
 Post the file as form data to your own API and read its JSON reply with `parseResponse`.
 
-<Source className="my-0!" dark code={`
+<CodeBlock code={`
   const upload = createXhrUploader({
     getTarget: () => ({
       url: '/api/files',
@@ -193,7 +194,7 @@ Post the file as form data to your own API and read its JSON reply with `parseRe
 
 Avoid sending the file through GraphQL itself. Ask for an upload URL with one mutation, send the file to it, then save it with a second mutation.
 
-<Source className="my-0!" dark code={`
+<CodeBlock code={`
   const upload = createXhrUploader({
     getTarget: async file => {
       const { data } = await client.mutate({
@@ -213,7 +214,7 @@ Avoid sending the file through GraphQL itself. Ask for an upload URL with one mu
 
 `Upload` from `@aws-sdk/lib-storage` reports progress and can stop. Only use the SDK in the browser with temporary credentials, for example from Cognito.
 
-<Source className="my-0!" dark code={`
+<CodeBlock code={`
   import { Upload as S3Upload } from '@aws-sdk/lib-storage'
 
   const upload = async (file: File, { onProgress, signal }: UploadQueueContext) => {
@@ -231,7 +232,7 @@ Avoid sending the file through GraphQL itself. Ask for an upload URL with one mu
 
 When the files go with the form instead of uploading one by one, resolve right away and send `results` on submit.
 
-<Source className="my-0!" dark code={`
+<CodeBlock code={`
   const queue = useUploadQueue({ upload: async file => file })
 
   const submit = () => {

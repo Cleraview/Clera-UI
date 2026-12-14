@@ -1,5 +1,10 @@
 :root {
   --header-height: 70px;
+  --sidebar-width: 240px;
+  --page-gutter: 12px;
+  --sidebar-row-indent: 10px;
+  --sidebar-child-indent: 12px;
+  --font-code: ui-monospace, Menlo, "Segoe UI Mono", "Ubuntu Mono", monospace;
 }
 
 body {
@@ -67,7 +72,7 @@ div:has(> #preview-loader) {
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 16px;
-  padding: 12px 24px;
+  padding: 12px var(--page-gutter);
 }
 .manager-header .manager-header-wrapper .right-section {
   justify-self: end;
@@ -269,7 +274,7 @@ div:has(> .sidebar-header) {
   position: fixed;
   left: 0;
   top: 0;
-  width: 300px;
+  width: var(--sidebar-width);
   height: 100%;
   z-index: 4;
   background: var(--background-color-ds-elevation-surface);
@@ -311,7 +316,7 @@ div:has(> .sidebar-header) {
   mask-image: linear-gradient(to bottom, transparent, #000);
 }
 div:has(> div > nav.container.sidebar-container) {
-  grid-template-columns: 300px minmax(0, 1fr) 0 !important;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr) 0 !important;
   transition: grid-template-columns 0.2s ease;
 }
 body.clera-nav-hidden div:has(> div > nav.container.sidebar-container),
@@ -351,6 +356,7 @@ div:has(> nav[aria-label="Global"]) > div:first-child {
 .sidebar-subheading button[data-action="collapse-root"] {
   color: oklch(55.6% 0 0);
   font-weight: 400!important;
+  font-family: var(--font-code) !important;
 }
 .sidebar-subheading button[data-action="collapse-root"] > div[class*="css-"] {
   display: none !important;
@@ -360,21 +366,23 @@ div:has(> nav[aria-label="Global"]) > div:first-child {
 .sidebar-item button[data-testid="context-menu"] {
   display: none!important;
 }
-.sidebar-item[data-nodetype="document"]:not([data-parent-id]) a,
-.sidebar-item[data-parent-id="foundations"] a {
-  padding-left: 10px !important;
-  font-weight: 700 !important;
-}
-.sidebar-item[data-nodetype="document"]:not([data-parent-id]) a > *:first-child,
-.sidebar-item[data-parent-id="foundations"] a > *:first-child,
-.sidebar-item[data-nodetype="document"][data-parent-id="hooks"] a > *:first-child {
+/* Every row hides its leading icon or chevron and starts at the same edge as
+   the top level pages. Stories and docs inside a component sit one step in.
+   Component ids contain a hyphen (ui-bubble) while section ids do not (ui,
+   foundations, hooks), which is how the two levels are told apart. */
+.sidebar-item a > div:first-child,
+.sidebar-item button > div:first-child {
   display: none !important;
 }
-/* Hooks without stories render as document rows. Indent them past the
-   8px padding, 8px chevron and 24px gap of their sibling component rows so
-   the names line up. */
-.sidebar-item[data-nodetype="document"][data-parent-id="hooks"] a {
-  padding-left: 40px !important;
+.sidebar-item a,
+.sidebar-item button {
+  padding-left: var(--sidebar-row-indent) !important;
+}
+.sidebar-item:is([data-nodetype="story"], [data-nodetype="document"][data-parent-id*="-"]) a,
+.sidebar-item:is([data-nodetype="story"], [data-nodetype="document"][data-parent-id*="-"]) button {
+  padding-left: calc(var(--sidebar-row-indent) + var(--sidebar-child-indent)) !important;
+}
+.sidebar-item[data-nodetype="document"]:not([data-parent-id*="-"]) a {
   font-weight: 700 !important;
 }
 .sidebar-item:has(.clera-charts-overview) {
@@ -407,13 +415,14 @@ div:has(> nav[aria-label="Global"]) > div:first-child {
 }
 .sidebar-item a,
 .sidebar-item button {
-  padding-top: 8px;
-  padding-bottom: 8px;
-  font-size: 12px;
-  letter-spacing: .5px;
+  padding-top: 7px;
+  padding-bottom: 7px;
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: .2px;
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 8px;
   font-weight: 400;
 }
 .sidebar-item[data-nodetype="component"] a,
@@ -578,7 +587,7 @@ body.clera-nav-hidden .container.sidebar-container {
 .sidebar-toggle-handle {
   position: fixed;
   top: 84px;
-  left: 300px;
+  left: var(--sidebar-width);
   transform: translateX(-50%);
   z-index: 10000;
   display: inline-flex;
@@ -631,7 +640,7 @@ a[title="Skip to sidebar"] {
     display: flex;
     justify-content: space-between;
     gap: 6px;
-    padding: 0 10px;
+    padding: 0 var(--page-gutter);
     height: 100%;
   }
   .manager-header .manager-header-wrapper .brand-logo {
@@ -772,13 +781,8 @@ a[title="Skip to sidebar"] {
   min-height: 0;
   overflow-y: auto;
   padding: 8px;
-  /* Match the sidebar's scrollbar (Storybook's ScrollArea uses textMutedColor
-     @ 0.5: #737F8C in light, #95999D in dark). */
   scrollbar-width: thin;
-  scrollbar-color: rgba(115, 127, 140, 0.5) transparent;
-}
-[data-theme='dark'] .clera-search-list {
-  scrollbar-color: rgba(149, 153, 157, 0.5) transparent;
+  scrollbar-color: var(--background-color-ds-scrollbar) transparent;
 }
 .clera-search-empty {
   padding: 24px;

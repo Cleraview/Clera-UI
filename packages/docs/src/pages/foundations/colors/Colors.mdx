@@ -1,9 +1,10 @@
-import { Meta, Canvas, Source } from "@storybook/addon-docs/blocks"
+import { Meta, Canvas } from "@storybook/addon-docs/blocks"
 import config from "@ui/config/site"
 import { ColorList } from "./ColorList"
 import { TableOfContents } from "@clera/docs"
 import { DocsLayout } from "@clera/docs"
 import FoundationColor from "../../../assets/foundation-color.png"
+import { CodeBlock } from "@clera/docs"
 
 <Meta title="Foundations/Colors" />
 
@@ -55,7 +56,7 @@ import FoundationColor from "../../../assets/foundation-color.png"
     | `--background-color-ds-scrim-bold` | `bg-ds-scrim-bold` | Backdrops behind full screen media, like `Lightbox` |
     | `--text-color-ds-on-scrim` | `text-ds-on-scrim` | Text and icons on any scrim |
 
-    <Source dark code={`
+    <CodeBlock code={`
     import { FiPlay } from 'react-icons/fi'
 
     interface VideoThumbnailProps {
@@ -76,6 +77,40 @@ import FoundationColor from "../../../assets/foundation-color.png"
           </span>
         </button>
       )
+    }
+    `} />
+
+    ## **Code Colors**
+
+    **Code color tokens** color the syntax in every code block, from the `CodeBlock` component to the code under each story in these docs. Each kind of code has its own token, so changing one updates every code block at once. They follow the light and dark themes.
+
+    | Token | Class | Colors |
+    | --- | --- | --- |
+    | `--text-color-ds-code` | `text-ds-code` | Plain code |
+    | `--text-color-ds-code-keyword` | `text-ds-code-keyword` | `import`, `const`, `return` |
+    | `--text-color-ds-code-string` | `text-ds-code-string` | Strings and attribute values |
+    | `--text-color-ds-code-component` | `text-ds-code-component` | Components like `Bubble` |
+    | `--text-color-ds-code-function` | `text-ds-code-function` | Functions like `useState` |
+    | `--text-color-ds-code-property` | `text-ds-code-property` | Props and object keys |
+    | `--text-color-ds-code-tag` | `text-ds-code-tag` | HTML tags like `div` |
+    | `--text-color-ds-code-boolean` | `text-ds-code-boolean` | `true` and `false` |
+    | `--text-color-ds-code-number` | `text-ds-code-number` | Numbers |
+    | `--text-color-ds-code-punctuation` | `text-ds-code-punctuation` | Brackets, commas and operators |
+    | `--text-color-ds-code-comment` | `text-ds-code-comment` | Comments |
+    | `--text-color-ds-code-line-number` | `text-ds-code-line-number` | Line numbers |
+    | `--background-color-ds-code-line-highlight` | `bg-ds-code-line-highlight` | Highlighted lines |
+
+    To give code your own palette, set the tokens in your global styles. Set them again under `[data-theme="dark"]` for the dark theme.
+
+    <CodeBlock language="css" title="globals.css" code={`
+    :root {
+      --text-color-ds-code-keyword: oklch(50% 0.2 300);
+      --text-color-ds-code-string: oklch(50% 0.15 150);
+    }
+
+    [data-theme='dark'] {
+      --text-color-ds-code-keyword: oklch(80% 0.12 300);
+      --text-color-ds-code-string: oklch(85% 0.15 150);
     }
     `} />
 
@@ -224,6 +259,10 @@ import FoundationColor from "../../../assets/foundation-color.png"
               id: "background-colors",
               label: "Background",
               children: [{ id: "scrim", label: "Scrim" }],
+            },
+            {
+              id: "code-colors",
+              label: "Code",
             },
             {
               id: "chart-colors",

@@ -12,6 +12,7 @@ import { Button } from '@ui/components/button'
 import { Tooltip } from '@ui/components/tooltip'
 import { useTheme } from '@ui/theme'
 import { cn } from '@ui/utils/tailwind'
+import { dedent } from '@ui/utils/dedent'
 
 export const COLLAPSED_HEIGHT = 230
 export const COLLAPSE_TOLERANCE = 48
@@ -22,25 +23,6 @@ type CanvasProps = {
 
 type ComponentWithDisplayName = {
   displayName?: string
-}
-
-const removeLeadingIndent = (text: string) => {
-  if (!text) return text
-  const lines = text.split('\n')
-
-  const minIndent = lines.reduce((min, line) => {
-    if (line.trim().length === 0) return min
-    const match = line.match(/^(\s+)/)
-    const indent = match ? match[1].length : 0
-    return Math.min(min, indent)
-  }, Infinity)
-
-  if (minIndent === Infinity) return text
-
-  return lines
-    .map(line => (line.length >= minIndent ? line.slice(minIndent) : line))
-    .join('\n')
-    .trim()
 }
 
 export const Canvas = ({ children }: CanvasProps) => {
@@ -88,7 +70,7 @@ export const Canvas = ({ children }: CanvasProps) => {
     let rawCode = sourceElement?.props?.children?.props?.code
 
     if (rawCode) {
-      const cleanCode = removeLeadingIndent(rawCode)
+      const cleanCode = dedent(rawCode)
       navigator.clipboard.writeText(cleanCode)
       setIsCopied(true)
       setTimeout(() => setIsCopied(false), 2000)

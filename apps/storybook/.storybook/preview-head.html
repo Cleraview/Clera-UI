@@ -72,7 +72,7 @@
   .sbdocs.sbdocs-wrapper {
     font-family: var(--font-sans);
     background: var(--background-color-ds-elevation-surface);
-    padding: 1rem 2rem;
+    padding: 1rem 12px 1rem 2rem;
   }
   .sbdocs.sbdocs-wrapper :is(h1, h2, h3, h4, h5, h6, p, a, li, ul, ol, dl, dt, dd, blockquote, table, th, td, div, span, nav, label, button, strong, em):not(.sb-unstyled, .sb-unstyled *, code, code *, pre, pre *, kbd, samp, [class*="font-(family-name"]) {
     font-family: var(--font-sans);
@@ -176,6 +176,9 @@
   .sbdocs.sbdocs-content {
     max-width: 1200px;
   }
+  .sbdocs.sbdocs-content:has([data-docs-layout]) {
+    max-width: none;
+  }
   .sbdocs.sbdocs-content :where(table:not(.sb-anchor, .sb-unstyled, .sb-unstyled table)) tr th,
   .sbdocs.sbdocs-content :where(table:not(.sb-anchor, .sb-unstyled, .sb-unstyled table)) tr td {
     background-color: var(--background-color-ds-elevation-surface)!important;
@@ -192,7 +195,7 @@
     line-height: 1.5;
   }
 
-  .sbdocs.sbdocs-content code,
+  .sbdocs.sbdocs-content code:not([data-code-block] code),
   .sbdocs.sbdocs-content :where(p:not(.sb-anchor, .sb-unstyled, .sb-unstyled p)) code,
   .sbdocs.sbdocs-content :where(li:not(.sb-anchor, .sb-unstyled, .sb-unstyled li)) code {
     background-color: var(--background-color-ds-neutral)!important;
@@ -223,13 +226,13 @@
     font-family: var(--font-code)!important;
   }
 
-  /* DOCS BLOCK  SOURCE*/
+  /* DOCS BLOCK SOURCE: same code tokens as the CodeBlock component */
   .token {
-    color: var(--text-color-ds-default)!important;
+    color: var(--text-color-ds-code)!important;
   }
   span.token.imports,
   span.token.plain-text {
-    color: var(--text-color-ds-default)!important;
+    color: var(--text-color-ds-code)!important;
   }
 
   /* { } ( ) [ ] , : = => < / > */
@@ -241,20 +244,20 @@
   span.token.tag.attr-value.punctuation.attr-equals,
   span.token.tag.attr-value.punctuation,
   span.token.tag.script.language-javascript.script-punctuation.punctuation {
-    color: var(--text-color-ds-accent-neutral)!important;
+    color: var(--text-color-ds-code-punctuation)!important;
   }
 
   /* import, from, const, return, export, default */
   span.token.keyword.module,
   span.token.keyword,
   span.token.keyword.control-flow {
-    color: var(--text-color-ds-accent-violet)!important;
+    color: var(--text-color-ds-code-keyword)!important;
   }
 
   /* 'react', "flex flex-col...", "xs" */
   span.token.string,
   span.token.tag.attr-value {
-    color: var(--text-color-ds-accent-green)!important;
+    color: var(--text-color-ds-code-string)!important;
   }
 
   /* Command, CommandMenu, FiCalendar, SizedItemsExample */
@@ -262,30 +265,41 @@
   span.token.function-variable.function.maybe-class-name,
   span.token.maybe-class-name,
   span.token.tag.class-name {
-    color: var(--text-color-ds-accent-teal)!important;
+    color: var(--text-color-ds-code-component)!important;
   }
 
   /* useState, setSelectedValue, onSelect */
   span.token.function,
   span.token.function-variable.function {
-    color: var(--text-color-ds-accent-blue)!important;
+    color: var(--text-color-ds-code-function)!important;
   }
 
   /* id, heading, items, onSelect, className, groups, menuGroups */
   span.token.literal-property.property,
   span.token.tag.attr-name,
   span.token.tag.script.language-javascript {
-    color: var(--text-color-ds-accent-orange)!important;
+    color: var(--text-color-ds-code-property)!important;
   }
 
   /* the 'div' in <div ...> */
   span.token.tag {
-    color: var(--text-color-ds-accent-red)!important;
+    color: var(--text-color-ds-code-tag)!important;
   }
 
   /* true, false */
   span.token.boolean {
-    color: var(--text-color-ds-accent-magenta)!important;
+    color: var(--text-color-ds-code-boolean)!important;
+  }
+
+  /* 42, 1_000 */
+  span.token.number {
+    color: var(--text-color-ds-code-number)!important;
+  }
+
+  /* // comments */
+  span.token.comment {
+    color: var(--text-color-ds-code-comment)!important;
+    font-style: italic;
   }
 
   /* Keep story content within the viewport on small screens */

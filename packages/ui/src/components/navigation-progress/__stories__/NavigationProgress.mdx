@@ -1,6 +1,7 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import * as NavigationProgressStories from "./NavigationProgress.stories"
 import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera/docs"
+import { CodeBlock } from "@clera/docs"
 
 <Meta title="UI/Progress/Navigation Progress" of={NavigationProgressStories} />
 
@@ -33,7 +34,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     Add the bar to the root layout of your app. This is the whole setup for most apps.
 
-    <Source className="my-0!" dark code={`
+    <CodeBlock code={`
       // Next.js App Router: app/layout.tsx
       // Next.js Pages Router: pages/_app.tsx
       // React Router, TanStack Router or Vite: your root component
@@ -182,7 +183,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     Navigation that does not come from a link click, like `router.push()` after a form submit, needs a way to start the bar. The simplest is to wrap your router once with `withNavigationProgress`. Its `push` and `replace` start the bar when they lead to another page, and everything else on the router works as before.
 
-    <Source className="my-0!" dark code={`
+    <CodeBlock code={`
       'use client'
 
       import { useRouter } from 'next/navigation'
@@ -200,7 +201,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     For everything else, drive the bar through `navigationProgress`. It works anywhere, even outside React components.
 
-    <Source className="my-0!" dark code={`
+    <CodeBlock code={`
       import { navigationProgress } from '@clera-ui/navigation-progress'
 
       navigationProgress.start()
@@ -230,7 +231,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
     -   **React Router**: Use the router's own loading state so form submissions and loaders count too.
     -   **TanStack Router**: Same idea with its router state.
 
-    <Source className="my-0!" dark code={`
+    <CodeBlock code={`
       // React Router
       const navigation = useNavigation()
       <NavigationProgress active={navigation.state !== 'idle'} />

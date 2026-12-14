@@ -1,9 +1,10 @@
-import { Meta, Canvas, Source } from "@storybook/addon-docs/blocks";
+import { Meta, Canvas } from "@storybook/addon-docs/blocks";
 import { SpacingList } from "./SpacingList";
 import { FlexSpacing } from "./FlexSpacing";
 import { LayoutSpacing } from "./LayoutSpacing";
 import { TableOfContents } from "@clera/docs";
 import { DocsLayout } from "@clera/docs";
+import { CodeBlock } from "@clera/docs"
 
 <Meta title="Foundations/Spacing" />
 
@@ -31,10 +32,7 @@ import { DocsLayout } from "@clera/docs";
       - Apply generous spacing around primary actions or focal content to draw attention.
 
     ## **Spacing Code**
-    <Source
-      language="css"
-      dark
-      code={`
+    <CodeBlock language="css" code={`
         --spacing-space-xs: calc(var(--spacing) * 1); 
         --spacing-gap-xs: calc(var(--spacing) * 1); 
         --spacing-space-sm: calc(var(--spacing) * 3); 

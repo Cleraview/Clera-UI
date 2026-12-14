@@ -133,7 +133,7 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
             href={`#${item.id}`}
             target="_self"
             className={cn(
-              'block py-1 text-[13px]! leading-5!',
+              'block py-1 text-body-sm! leading-5!',
               level === 0 && 'font-semibold',
               item.id === activeId && 'text-ds-selected! font-semibold',
               level > 0 && item.id !== activeId && 'text-ds-subtlest!'
@@ -160,10 +160,8 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
       role="navigation"
       aria-label="Table of contents"
       className={cn(
-        'relative w-full max-h-[calc(100vh-5rem)] overflow-y-auto overscroll-contain px-space-md py-space-xs border-l border-ds-default bg-ds-surface rounded-none',
-        // Match the sidebar's scrollbar (Storybook's ScrollArea uses
-        // textMutedColor @ 0.5: #737F8C in light, #95999D in dark).
-        '[scrollbar-width:thin] [scrollbar-color:rgba(115,127,140,0.5)_transparent] dark:[scrollbar-color:rgba(149,153,157,0.5)_transparent]',
+        'relative w-full max-h-[calc(100vh-5rem)] overflow-y-auto overscroll-contain ps-space-md pe-0 py-space-xs border-l border-ds-default bg-ds-surface rounded-none',
+        'scrollbar-thin',
         className
       )}
     >
@@ -171,7 +169,7 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
         className="absolute left-[-2px] w-[4px] bg-ds-selected-bold transition-all duration-200"
         style={{ top: indicatorY, height: indicatorHeight }}
       />
-      <h2 className="text-[13px]! leading-5! font-bold pb-space-sm! mb-space-md border-ds-default!">
+      <h2 className="mb-space-sm border-0! pb-0! font-(family-name:--font-code)! text-body-sm! leading-5! font-bold">
         Contents
       </h2>
       {renderItems(items)}

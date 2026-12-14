@@ -1,6 +1,7 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import * as PresenceStories from "./usePresence.stories"
 import { Canvas, DocInfo, DocsLayout, TableOfContents } from "@clera/docs"
+import { CodeBlock } from "@clera/docs"
 
 <Meta title="Hooks/usePresence" of={PresenceStories} />
 
@@ -30,7 +31,7 @@ import { Canvas, DocInfo, DocsLayout, TableOfContents } from "@clera/docs"
 
     ## **Usage**
 
-    <Source className="my-0!" dark code={`
+    <CodeBlock code={`
       import { usePresence } from '@clera/ui/hooks'
 
       const Panel = ({ open }) => {
@@ -106,7 +107,7 @@ import { Canvas, DocInfo, DocsLayout, TableOfContents } from "@clera/docs"
 
     ## **API**
 
-    <Source className="my-0!" dark code={`
+    <CodeBlock code={`
       usePresence(present: boolean, options?: {
         appear?: boolean
         timeout?: number

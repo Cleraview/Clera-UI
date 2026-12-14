@@ -1,6 +1,7 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import * as BurstStories from "./useBurst.stories"
 import { Canvas, DocInfo, DocsLayout, TableOfContents } from "@clera/docs"
+import { CodeBlock } from "@clera/docs"
 
 <Meta title="Hooks/useBurst" of={BurstStories} />
 
@@ -28,7 +29,7 @@ import { Canvas, DocInfo, DocsLayout, TableOfContents } from "@clera/docs"
 
     ## **Usage**
 
-    <Source className="my-0!" dark code={`
+    <CodeBlock code={`
       import { Burst } from '@clera/ui'
       import { useBurst } from '@clera/ui/hooks'
 
@@ -70,7 +71,7 @@ import { Canvas, DocInfo, DocsLayout, TableOfContents } from "@clera/docs"
 
     ## **API**
 
-    <Source className="my-0!" dark code={`
+    <CodeBlock code={`
       useBurst<K extends string = string>(options?: { duration?: number }): {
         count: number
         kind: K | undefined

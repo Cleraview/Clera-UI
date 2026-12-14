@@ -1,6 +1,7 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import * as ReducedMotionStories from "./useReducedMotion.stories"
 import { Canvas, DocInfo, DocsLayout, TableOfContents } from "@clera/docs"
+import { CodeBlock } from "@clera/docs"
 
 <Meta title="Hooks/useReducedMotion" of={ReducedMotionStories} />
 
@@ -30,7 +31,7 @@ import { Canvas, DocInfo, DocsLayout, TableOfContents } from "@clera/docs"
 
     Swap motion for an instant change rather than removing feedback completely.
 
-    <Source className="my-0!" dark code={`
+    <CodeBlock code={`
       import { useReducedMotion } from '@clera/ui/hooks'
 
       const ScrollToTop = () => {
@@ -71,7 +72,7 @@ import { Canvas, DocInfo, DocsLayout, TableOfContents } from "@clera/docs"
 
     ## **API**
 
-    <Source className="my-0!" dark code={`
+    <CodeBlock code={`
       useReducedMotion(): boolean
       REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
     `} />

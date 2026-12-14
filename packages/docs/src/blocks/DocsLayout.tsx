@@ -15,14 +15,14 @@ export const DocsLayout: React.FC<Props> = ({ children, className }) => {
   const [open, setOpen] = useState(false)
 
   return (
-    <div className={cn('relative', className)}>
-      <div className="@container flex gap-space-lg">
-        <div className="flex-1 min-w-0 max-w-[800px] overflow-x-clip">
+    <div data-docs-layout="" className={cn('relative', className)}>
+      <div className="@container flex justify-between gap-space-lg">
+        <div className="flex-1 min-w-0 max-w-[960px] overflow-x-clip">
           {main}
         </div>
 
         {side.length > 0 && (
-          <div className="@max-2xl:hidden w-[300px] shrink-0">
+          <div className="@max-2xl:hidden w-[220px] shrink-0">
             <div className="sticky top-10">{side}</div>
           </div>
         )}

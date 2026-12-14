@@ -1,6 +1,7 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import * as BreadcrumbStories from "./Breadcrumb.stories"
 import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera/docs"
+import { CodeBlock } from "@clera/docs"
 
 <Meta title="UI/Breadcrumb" of={BreadcrumbStories} />
 
@@ -159,7 +160,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     By default links are plain `a` elements. Pass `renderLink` to use your router, and spread the props it gets.
 
-    <Source className="my-0!" dark code={`
+    <CodeBlock code={`
       import Link from 'next/link'
 
       <Breadcrumb items={pages} renderLink={(item, props) => <Link {...props} />} />

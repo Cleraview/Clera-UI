@@ -3,6 +3,7 @@ import * as BubbleStories from "./Bubble.stories"
 import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera/docs"
 import { bubbleGroupArgTypes } from "./bubbleGroupArgTypes"
 import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes, videoArgTypes } from "./partsArgTypes"
+import { CodeBlock } from "@clera/docs"
 
 <Meta title="UI/Bubble" of={BubbleStories} />
 
@@ -69,7 +70,7 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
     Your own message sits on the `end` side in the primary color, with its delivery status next to the time.
 
-    <Source className="my-0!" dark code={`
+    <CodeBlock code={`
           import { Bubble } from '@clera/ui'
 
           export function SentMessage() {
@@ -127,7 +128,7 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
     `ghost` drops the background and border so a message reads as plain text, for feeds and threads. The name, text, time and reactions all start on the same edge, and the text starts where text in a regular bubble does, so both kinds line up in one conversation. A ghost message never shows a tail.
 
-    <Source className="my-0!" dark code={`
+    <CodeBlock code={`
           import { Avatar, Bubble, BubbleGroup, type BubbleReaction } from '@clera/ui'
 
           const AMARA_AVATAR = <Avatar name="Amara Okafor" src="/avatars/amara.jpg" size="sm" />
@@ -189,7 +190,7 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
     | `warning` | `text-ds-warning` |
     | `destructive` | `text-ds-destructive` |
 
-    <Source className="my-0!" dark code={`
+    <CodeBlock code={`
           import { Bubble } from '@clera/ui'
 
           export function ReadReceipts() {
@@ -229,7 +230,7 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
     | `reactionButton` | The add reaction button, in both placements |
     | `actions` | The actions beside the bubble |
 
-    <Source className="my-0!" dark code={`
+    <CodeBlock code={`
           import { FiEye, FiWifiOff } from 'react-icons/fi'
           import { Bubble, type BubbleClassNames, type BubbleStatus } from '@clera/ui'
 
@@ -268,7 +269,7 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
     Every key works the same way, so you can restyle the name, the bubble or the reaction row too.
 
-    <Source className="my-0!" dark code={`
+    <CodeBlock code={`
           import { Avatar, Bubble, type BubbleClassNames, type BubbleReaction } from '@clera/ui'
 
           const ANNOUNCEMENT_CLASSES: BubbleClassNames = {
@@ -306,7 +307,7 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
     -   `statusTime` takes a `Date`, a timestamp or a date string. A string that is not a date is shown as it is, like "Seen just now".
     -   `formatStatusTime` writes your own sentence. It receives the date, the status and its label from `statusLabels`, so translated labels carry over. The default is exported as `formatBubbleStatusTime`.
 
-    <Source className="my-0!" dark code={`
+    <CodeBlock code={`
           import { Bubble, type BubbleProps } from '@clera/ui'
 
           const formatReadTime: BubbleProps['formatStatusTime'] = (time, _status, label) =>
@@ -337,7 +338,7 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
     Say why a message failed with `errorMessage`, and swap the alert icon with `statusIcons.error`. `statusIcons` takes your own icon for any status, like a custom read receipt. Pass `errorMessage={false}` to show only the icon. Screen readers still hear "Not sent", or `statusLabels.error` when you set it.
 
-    <Source className="my-0!" dark code={`
+    <CodeBlock code={`
           import { FiWifiOff, FiXOctagon } from 'react-icons/fi'
           import { Bubble } from '@clera/ui'
 
@@ -411,7 +412,7 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
     Set `tail` on a message or a `BubbleGroup` to point the bubble at the sender. Only a single message or the last one in a run gets the tail, so a run reads as one speech bubble. Every message in the run keeps room for the tail, with or without an avatar, so the run stays lined up. It mirrors for your own messages and keeps the border on `outline`.
 
-    <Source className="my-0!" dark code={`
+    <CodeBlock code={`
           import { Avatar, Bubble, BubbleGroup } from '@clera/ui'
 
           const DANIELA_AVATAR = <Avatar name="Daniela Moore" src="/avatars/daniela.jpg" size="sm" />
@@ -443,7 +444,7 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
     Set `avatarAlign` on a message or a `BubbleGroup` to choose where the avatar sits. The default `bottom` lines it up with the bottom of the whole message, below the time and reactions. With `bubble` it is centered on the bubble and the tail points at it from the middle of the side. With `top` the avatar and the tail move to the top of the first message in the run, the way many group chats show them.
 
-    <Source className="my-0!" dark code={`
+    <CodeBlock code={`
           import { Avatar, Bubble, BubbleGroup, type BubbleAvatarAlign } from '@clera/ui'
 
           const DANIELA_AVATAR = <Avatar name="Daniela Moore" src="/avatars/daniela.jpg" size="sm" />
@@ -501,7 +502,7 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
     Set `reactionsPlacement` on a message or a `BubbleGroup` to move the reaction chips. The default `bottom` hangs them on the bottom edge on the sender side, and the other values pin them to a corner. Top chips sit between the name and the bubble, so they never cover the name or a time placed on top. Bottom chips stay above the time row, and they stop overlapping the bubble when the time is `inside` it. If corner actions share a corner with the chips, the actions move to the other side.
 
-    <Source className="my-0!" dark code={`
+    <CodeBlock code={`
           import { Bubble, type BubbleProps, type BubbleReaction } from '@clera/ui'
 
           const INITIAL_REACTIONS: BubbleReaction[] = [
@@ -536,7 +537,7 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
     With `reactions` the button follows `reactionsPlacement`, so it moves with the chips to any corner. While a message has no reactions yet there is no row to join, so the button moves back next to the bubble. Change its icon with `reactionButtonIcon` and its look with `classNames.reactionButton`.
 
-    <Source className="my-0!" dark code={`
+    <CodeBlock code={`
           import { FiPlus } from 'react-icons/fi'
           import { Bubble, type BubbleReaction } from '@clera/ui'
 
@@ -607,7 +608,7 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
     With `actionsPlacement="inside"` the actions line up with the content inside the bubble and stay visible. Use one icon button or several, including a dropdown menu.
 
-    <Source className="my-0!" dark code={`
+    <CodeBlock code={`
           import { FiDownload, FiMoreHorizontal } from 'react-icons/fi'
           import { Bubble, Button, Dropdown } from '@clera/ui'
 
@@ -643,7 +644,7 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
     Set `actionsPlacement` to `top-left`, `top-right`, `bottom-left` or `bottom-right` to float the actions in a small toolbar on that corner of the bubble. It shows on hover and when focus is inside the message.
 
-    <Source className="my-0!" dark code={`
+    <CodeBlock code={`
           import { FiCornerUpLeft, FiMoreHorizontal, FiSmile } from 'react-icons/fi'
           import { Bubble, Button } from '@clera/ui'
 
@@ -776,7 +777,7 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
     Add `reactionUser` and you are added to `users` when you react and removed when you take it back, so the who reacted tooltip and the details popover stay right.
 
-    <Source className="my-0!" dark code={`
+    <CodeBlock code={`
       import { useState } from 'react'
       import {
         Bubble,
@@ -812,7 +813,7 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
     To update reactions outside the bubble, like applying a reaction from the server, use `toggleReaction`. It is the same pure function the bubble uses. It adds a new emoji, flips `selected` and the count of an existing one, and removes it when the count reaches zero. Pass `onlyAdd` to skip removing, `user` to update `users` and `label` for a new reaction.
 
-    <Source className="my-0!" dark code={`
+    <CodeBlock code={`
       import { useState } from 'react'
       import { Bubble, Button, toggleReaction, type BubbleReaction } from '@clera/ui'
 
@@ -844,7 +845,7 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
     Past `maxReactions`, 4 by default, the rest collapse into a `+N` chip and the row never wraps. Your own reactions always keep a visible slot so you can take them back in one click. Counts above a thousand are shortened, like `1.2K`. Open `+N` to see the rest in the details popover, where you can also toggle them when the chips are toggles. Pass `renderReactionsOverflow` to use your own dialog instead. It gets the trigger button and the hidden reactions.
 
-    <Source className="my-0!" dark code={`
+    <CodeBlock code={`
           import { cloneElement, useState } from 'react'
           import { Avatar, Bubble, Dialog, type BubbleProps, type BubbleReaction } from '@clera/ui'
 
@@ -896,7 +897,7 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
     For busy group chats, `reactionsLayout="summary"` shows one pill with the three most used emoji and the total. Screen readers hear every reaction with its count. Open it to see every reaction in the details popover, or replace it with `renderReactionsOverflow`.
 
-    <Source className="my-0!" dark code={`
+    <CodeBlock code={`
           import { Bubble, type BubbleReaction } from '@clera/ui'
 
           export function ReactionSummary({ reactions }: { reactions: BubbleReaction[] }) {
@@ -914,7 +915,7 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
     `emoji` can be any element, so teams can add their own reactions like a "Ship it" badge. With `users` it gets the same tooltip on hover and details on click as any emoji.
 
-    <Source className="my-0!" dark code={`
+    <CodeBlock code={`
           import { FiZap } from 'react-icons/fi'
           import { Bubble, type BubbleReaction } from '@clera/ui'
 
@@ -944,7 +945,7 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
     The animation follows `selected`, so it plays the same whether the change comes from a click on the chip, the picker or a double click.
 
-    <Source className="my-0!" dark code={`
+    <CodeBlock code={`
           import { Bubble, type BubbleProps, type BubbleReaction } from '@clera/ui'
 
           const INITIAL_REACTIONS: BubbleReaction[] = [
@@ -991,7 +992,7 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
     Style each reaction in the data:
 
-    <Source className="my-0!" dark code={`
+    <CodeBlock code={`
           import { FaHeart } from 'react-icons/fa'
           import { Bubble, type BubbleReaction } from '@clera/ui'
 
@@ -1021,7 +1022,7 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
     Or keep the saved data plain and put the look on `quickReactions`. Reactions with the same `emoji` pick up its `icon`, `label`, `color`, `variant` and `className`, including ones added from the picker:
 
-    <Source className="my-0!" dark code={`
+    <CodeBlock code={`
           import { FaHeart } from 'react-icons/fa'
           import { Bubble, type BubbleQuickReaction, type BubbleReaction } from '@clera/ui'
 
@@ -1048,7 +1049,7 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
     Set `reactionsVariant` to style every chip, the `+N` chip and the summary pill of a message, or of a whole run with `BubbleGroup`. A `variant` on a single reaction still wins:
 
-    <Source className="my-0!" dark code={`
+    <CodeBlock code={`
           import { Bubble, BubbleGroup, type BubbleReaction } from '@clera/ui'
 
           const REACTIONS: BubbleReaction[] = [
@@ -1070,7 +1071,7 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
     For a look the variants do not cover, like a square chip, add a `className`. It is merged last, so it wins over the color and the variant:
 
-    <Source className="my-0!" dark code={`
+    <CodeBlock code={`
           import { Bubble, type BubbleReaction } from '@clera/ui'
 
           const REACTIONS: BubbleReaction[] = [
@@ -1103,7 +1104,7 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
     A reaction without a `label` takes the one from its quick reaction, so ❤️ shows "Love" with the default picker. A chip with no label and no people has no tooltip.
 
-    <Source className="my-0!" dark code={`
+    <CodeBlock code={`
           import { Bubble, type BubbleReaction } from '@clera/ui'
 
           const REACTIONS: BubbleReaction[] = [
@@ -1229,7 +1230,7 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
     The picker is the shared Reaction Picker, so it has the same options. `reactionPickerSize` sets `sm`, `md` or `lg`, `reactionPickerAnimation` and `reactionPickerHoverEffect` turn the pop in and the hover lift on or off, and `reactionPickerTooltip` shows the name of each emoji when hovered or focused.
 
-    <Source className="my-0!" dark code={`
+    <CodeBlock code={`
           import { FiPlus } from 'react-icons/fi'
           import { Bubble, Button, type BubbleProps, type BubbleQuickReaction } from '@clera/ui'
 
@@ -1268,7 +1269,7 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
     Use an image with an empty `alt`, since the reaction is already named by its `label`. Clera does not ship emoji images, so host your own, and keep them small, about 96px for the picker. Large animated images make the browser decode every frame at full size and the picker stutters. The example uses WebP files from [Noto Animated Emoji](https://googlefonts.github.io/noto-emoji-animation/) by Google, resized to 96px and licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), which asks you to credit Google wherever you use them.
 
-    <Source className="my-0!" dark code={`
+    <CodeBlock code={`
           import {
             Bubble,
             DEFAULT_QUICK_REACTIONS,
@@ -1326,7 +1327,7 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
     Emoji that are already your reaction are highlighted in the picker and read as pressed, so people know picking them again removes them. Set `reactionPickerHighlight={false}` when picking should only add, for example when a double click or a separate menu handles removing.
 
-    <Source className="my-0!" dark code={`
+    <CodeBlock code={`
           import { Bubble, type BubbleProps, type BubbleReaction } from '@clera/ui'
 
           const INITIAL_REACTIONS: BubbleReaction[] = [{ emoji: '🎉', count: 4, label: 'Party' }]
@@ -1404,7 +1405,7 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
     Set `animate` on messages that arrive while the chat is open. They pop in from the side of their sender. Leave it off for history that loads with the page, so a long thread does not animate all at once.
 
-    <Source className="my-0!" dark code={`
+    <CodeBlock code={`
           import { Bubble, type BubbleSide } from '@clera/ui'
 
           interface LiveMessage {
@@ -1433,7 +1434,7 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
     `typing` shows three dots instead of a message. The dots stay still for people who reduce motion.
 
-    <Source className="my-0!" dark code={`
+    <CodeBlock code={`
           import { Avatar, Bubble } from '@clera/ui'
 
           const DANIELA_AVATAR = <Avatar name="Daniela Moore" src="/avatars/daniela.jpg" size="sm" />
@@ -1517,7 +1518,7 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
     Tiles only react to the pointer when they can be clicked. With `onImageClick` each tile zooms in a little, dims with the `bg-ds-scrim` token and shows a view icon on hover or keyboard focus, and the `+N` tile darkens instead. The motion turns off when the user asks their system to reduce motion. Swap the view icon with `icons`.
 
-    <Source className="my-0!" dark code={`
+    <CodeBlock code={`
           import { FiZoomIn } from 'react-icons/fi'
           import { Bubble, BubbleImage, type BubbleImageItem } from '@clera/ui'
 
@@ -1650,7 +1651,7 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
     Anything in `attachments` sits above the message. An `AttachmentGroup` fits, and so does a queue from `useUploadQueue` while files upload.
 
-    <Source className="my-0!" dark code={`
+    <CodeBlock code={`
           import { AttachmentGroup, Bubble, type AttachmentGroupProps } from '@clera/ui'
 
           export function MessageWithFiles({ files }: { files: AttachmentGroupProps['items'] }) {
@@ -1734,7 +1735,7 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
     Every built in icon can be swapped. Parts take an `icons` object, like `{ view }` on `BubbleImage`, `{ play, pause, stop }` on `BubbleAudio`, `{ play }` on `BubbleVideo` and `{ file, download }` on `BubbleFile`. `BubbleQuote` and `BubbleLinkPreview` take an `icon`, and `Bubble` takes `statusIcons` for any status.
 
-    <Source className="my-0!" dark code={`
+    <CodeBlock code={`
           import { FiCode, FiCornerUpLeft, FiDownloadCloud, FiEye } from 'react-icons/fi'
           import { MdPause, MdPlayArrow, MdStop } from 'react-icons/md'
           import { Bubble, BubbleAudio, BubbleFile, BubbleQuote } from '@clera/ui'

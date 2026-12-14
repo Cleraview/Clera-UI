@@ -1,6 +1,7 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import * as LightboxStories from "./Lightbox.stories"
 import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera/docs"
+import { CodeBlock } from "@clera/docs"
 
 <Meta title="UI/Lightbox" of={LightboxStories} />
 
@@ -263,7 +264,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     When you do not need to know which photo is on screen, skip `open` and `index`. `defaultOpen` and `defaultIndex` set where it starts, and the viewer keeps its own state. Listen with `onOpenChange` and `onIndexChange` if you still want to know.
 
-    <Source className="my-0!" dark code={`
+    <CodeBlock code={`
           import { Lightbox, type LightboxImage } from '@clera/ui'
 
           interface ReceiptPreviewProps {
@@ -298,7 +299,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
     | `caption` | `ReactNode` | Shown under the photo |
     | `thumbnail` | `string` | A smaller image for the strip |
 
-    <Source className="my-0!" dark code={`
+    <CodeBlock code={`
           import { useState } from 'react'
           import { Button, Lightbox, type LightboxImage } from '@clera/ui'
 
@@ -344,7 +345,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
     | `thumbnailsLabel` | "All images" |
     | `counterLabel` | "2 / 6" |
 
-    <Source className="my-0!" dark code={`
+    <CodeBlock code={`
           import { useState } from 'react'
           import { Button, Lightbox, type LightboxImage } from '@clera/ui'
 
@@ -382,7 +383,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     The arrow keys move between photos, and they flip in right to left layouts. Home and End jump to the first and last photo, and Escape closes the viewer. A horizontal swipe or drag of at least 48 pixels moves too, while a vertical drag is ignored so the page can still scroll. Turn swiping off with `swipe={false}`, for example when the photos can be zoomed with a pinch.
 
-    <Source className="my-0!" dark code={`
+    <CodeBlock code={`
           import { useState } from 'react'
           import { Button, Lightbox, type LightboxImage } from '@clera/ui'
 
@@ -408,7 +409,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     The viewer is built from design tokens. The backdrop uses `bg-ds-scrim-bold` and the text and buttons use `text-ds-on-scrim`, which stay the same in light and dark themes because photos need a dark frame. Add classes to the panel with `className`, and use the scrim tokens for your own buttons in `actions` so they match.
 
-    <Source className="my-0!" dark code={`
+    <CodeBlock code={`
           import { useState } from 'react'
           import { Button, Lightbox, type LightboxImage } from '@clera/ui'
 

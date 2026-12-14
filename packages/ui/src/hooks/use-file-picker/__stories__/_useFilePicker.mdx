@@ -1,6 +1,7 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import * as FilePickerStories from "./useFilePicker.stories"
 import { Canvas, PropsTable } from "@clera/docs"
+import { CodeBlock } from "@clera/docs"
 
 <Meta title="Partials/useFilePicker" tags={["hidden", "!test"]} />
 
@@ -43,7 +44,7 @@ Browsers only open the file dialog from a file input. `useFilePicker` owns that 
 
 Render `inputProps` on an input once, then call `open` from the trigger. Files that pass arrive in `onFilesAdded`.
 
-<Source className="my-0!" dark code={`
+<CodeBlock code={`
   import { useFilePicker } from '@clera/ui/hooks'
 
   const AttachButton = ({ files, onAdd }) => {
@@ -129,7 +130,7 @@ A button that opens the dialog. Try a file over 5 MB, a file that is not an imag
 
 The hook does not talk to any provider. Open the provider's own picker in your code and pass the files it returns to `addFiles`, so they get the same checks. For a full drop area with source buttons, see the <a href="./?path=/docs/ui-upload--docs" target="_top">Sources example on the Upload page</a>.
 
-<Source className="my-0!" dark code={`
+<CodeBlock code={`
   const picker = useFilePicker({ maxSize: 10 * 1024 * 1024, onFilesAdded: startUploads })
 
   <Dropdown
@@ -148,7 +149,7 @@ The hook does not talk to any provider. Open the provider's own picker in your c
 
 The rules are also exported as plain functions, for checks on the server or in tests.
 
-<Source className="my-0!" dark code={`
+<CodeBlock code={`
   import { validateFiles, matchesAccept } from '@clera/ui/hooks'
 
   const { accepted, rejected } = validateFiles(files, {

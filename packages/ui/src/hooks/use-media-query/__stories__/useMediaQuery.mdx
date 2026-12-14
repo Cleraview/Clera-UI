@@ -1,6 +1,7 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import * as MediaQueryStories from "./useMediaQuery.stories"
 import { Canvas, DocInfo, DocsLayout, TableOfContents } from "@clera/docs"
+import { CodeBlock } from "@clera/docs"
 
 <Meta title="Hooks/useMediaQuery" of={MediaQueryStories} />
 
@@ -28,7 +29,7 @@ import { Canvas, DocInfo, DocsLayout, TableOfContents } from "@clera/docs"
 
     ## **Usage**
 
-    <Source className="my-0!" dark code={`
+    <CodeBlock code={`
       import { useMediaQuery } from '@clera/ui/hooks'
 
       const ShareMenu = () => {
@@ -84,7 +85,7 @@ import { Canvas, DocInfo, DocsLayout, TableOfContents } from "@clera/docs"
 
     The server cannot know the screen, so pick the `serverValue` that matches most of your visitors. A mobile first app might pass `false` for a desktop query, and a desktop tool might pass `true`. Whatever you choose, the real value takes over right after hydration.
 
-    <Source className="my-0!" dark code={`
+    <CodeBlock code={`
       const isDesktop = useMediaQuery('(min-width: 768px)', true)
     `} />
 
@@ -92,7 +93,7 @@ import { Canvas, DocInfo, DocsLayout, TableOfContents } from "@clera/docs"
 
     ## **API**
 
-    <Source className="my-0!" dark code={`
+    <CodeBlock code={`
       useMediaQuery(query: string, serverValue?: boolean): boolean
     `} />
 
