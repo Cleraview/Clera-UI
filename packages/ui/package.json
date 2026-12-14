@@ -164,6 +164,7 @@
     "@clera/tokens": "workspace:*",
     "@radix-ui/react-context-menu": "^2.2.16",
     "@radix-ui/react-progress": "^1.2.2",
+    "prism-react-renderer": "^2.4.1",
     "sonner": "^2.0.7"
   }
 }

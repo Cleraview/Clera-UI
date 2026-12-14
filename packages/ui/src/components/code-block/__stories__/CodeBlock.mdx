@@ -1,0 +1,473 @@
+import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import * as CodeBlockStories from "./CodeBlock.stories"
+import { CodeBlock } from "@clera/docs"
+import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera/docs"
+
+<Meta title="UI/CodeBlock" of={CodeBlockStories} />
+
+<DocsLayout>
+  <div>
+    # CodeBlock
+
+    Shows code with syntax colors, line numbers, a copy button and tabs for each language or framework.
+    <DocInfo
+      importStatement={`import { CodeBlock } from '@clera/ui'`}
+      sourcePath={`components/code-block`}
+    />
+
+    <br />
+
+    ## **Purpose and Context**
+
+    Use a code block wherever people read code to copy it, like documentation, setup guides, API references or a settings page that hands out a snippet.
+
+    -   **Colors from tokens**: every color comes from the `ds-code` tokens, so it follows the light and dark themes and matches the code under every story in these docs.
+    -   **Tabs**: show the same idea in React, Next.js, JavaScript or TypeScript, or the same command for each package manager.
+    -   **Copy**: one click copies the code on screen without the line numbers.
+    -   **Reading help**: line numbers, highlighted lines, a file name in the header and a collapsed view for long code.
+    -   **Indent friendly**: the indent every line shares is removed, so template strings can sit indented in your file.
+
+    <br />
+
+    ## **Examples**
+
+    ### **Default**
+
+    Pass `code` and `language`. The header shows the language and the copy button.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={CodeBlockStories.Default} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { CodeBlock } from '@clera/ui'
+
+          const CODE = \`
+            import { Avatar, Bubble } from '@clera/ui'
+
+            export function IncomingMessage() {
+              return (
+                <Bubble name="Daniela Moore" avatar={<Avatar name="Daniela Moore" size="sm" />} time="9:41">
+                  Is the design review still on for today?
+                </Bubble>
+              )
+            }
+          \`
+
+          export function MessageSample() {
+            return <CodeBlock code={CODE} language="tsx" />
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Tabs**
+
+    Pass `items` to show one tab per language or framework. Each item has its own `label`, `language`, `icon` and `filename`, and the file name of the tab on screen shows next to the tabs. Use `defaultValue` to pick the first tab.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={CodeBlockStories.Tabs} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { SiJavascript, SiNextdotjs, SiReact } from 'react-icons/si'
+          import { CodeBlock, type CodeBlockItem } from '@clera/ui'
+
+          const ITEMS: CodeBlockItem[] = [
+            {
+              value: 'react',
+              label: 'React',
+              language: 'tsx',
+              icon: <SiReact />,
+              filename: 'src/App.tsx',
+              code: \`
+                import { Button } from '@clera/ui'
+
+                export default function App() {
+                  return <Button variant="primary">Get started</Button>
+                }
+              \`,
+            },
+            {
+              value: 'next',
+              label: 'Next.js',
+              language: 'tsx',
+              icon: <SiNextdotjs />,
+              filename: 'app/page.tsx',
+              code: \`
+                'use client'
+
+                import { Button } from '@clera/ui'
+
+                export default function Page() {
+                  return <Button variant="primary">Get started</Button>
+                }
+              \`,
+            },
+            {
+              value: 'js',
+              label: 'JavaScript',
+              language: 'jsx',
+              icon: <SiJavascript />,
+              filename: 'src/App.jsx',
+              code: \`
+                import { Button } from '@clera/ui'
+
+                export default function App() {
+                  return <Button variant="primary">Get started</Button>
+                }
+              \`,
+            },
+          ]
+
+          export function FrameworkSetup() {
+            return <CodeBlock items={ITEMS} defaultValue="react" />
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Install Commands**
+
+    Items without a `value` use their `label`, so short lists stay short. Turn `lineNumbers` off for one line commands and add a header `icon`.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={CodeBlockStories.InstallCommands} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { MdTerminal } from 'react-icons/md'
+          import { CodeBlock, type CodeBlockItem } from '@clera/ui'
+
+          const INSTALL: CodeBlockItem[] = [
+            { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+            { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+            { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+            { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+          ]
+
+          export function InstallCommands() {
+            return <CodeBlock items={INSTALL} icon={<MdTerminal />} lineNumbers={false} />
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Highlight Lines**
+
+    Draw attention to the lines that matter with `highlightLines`. Use `title` for a file name when there are no tabs.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={CodeBlockStories.HighlightLines} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { CodeBlock } from '@clera/ui'
+
+          const CODE = \`
+            import { useState } from 'react'
+            import { Bubble } from '@clera/ui'
+
+            export function ReactionMessage() {
+              const [reactions, setReactions] = useState([{ emoji: '👍', count: 2 }])
+
+              return (
+                <Bubble reactions={reactions} onReactionsChange={setReactions}>
+                  Shipping the release today.
+                </Bubble>
+              )
+            }
+          \`
+
+          export function ReactionSample() {
+            return <CodeBlock code={CODE} title="ReactionMessage.tsx" highlightLines={[5, 8]} />
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Collapsible**
+
+    `collapsible` cuts long code to `collapsedHeight` with a button to show the rest. Code that already fits is never cut.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={CodeBlockStories.Collapsible} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { CodeBlock } from '@clera/ui'
+
+          interface LongSampleProps {
+            code: string
+          }
+
+          export function LongSample({ code }: LongSampleProps) {
+            return <CodeBlock code={code} title="Conversation.tsx" collapsible collapsedHeight={230} />
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Controlled**
+
+    Keep the tab in your own state with `value` and `onValueChange` to move several blocks together, so someone who picks yarn sees yarn everywhere.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={CodeBlockStories.Controlled} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { useState } from 'react'
+          import { CodeBlock, type CodeBlockItem } from '@clera/ui'
+
+          const INSTALL: CodeBlockItem[] = [
+            { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+            { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+            { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+          ]
+
+          const RUN: CodeBlockItem[] = [
+            { label: 'pnpm', language: 'bash', code: 'pnpm dev' },
+            { label: 'npm', language: 'bash', code: 'npm run dev' },
+            { label: 'yarn', language: 'bash', code: 'yarn dev' },
+          ]
+
+          export function SetupSteps() {
+            const [manager, setManager] = useState('pnpm')
+
+            return (
+              <div className="flex flex-col gap-space-md">
+                <CodeBlock items={INSTALL} value={manager} onValueChange={setManager} lineNumbers={false} />
+                <CodeBlock items={RUN} value={manager} onValueChange={setManager} lineNumbers={false} />
+              </div>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Languages**
+
+    Colors come from the Prism grammars that ship with the component. Short names work too, and the header shows a friendly name. Any other language, like Shell, shows as plain text with the same frame, numbers and copy button.
+
+    | `language` | Header | Colored |
+    | --- | --- | --- |
+    | `tsx`, `jsx` | TSX, JSX | Yes |
+    | `ts`, `typescript` | TypeScript | Yes |
+    | `js`, `javascript` | JavaScript | Yes |
+    | `json`, `css` | JSON, CSS | Yes |
+    | `html`, `xml`, `svg` | HTML, XML, SVG | Yes |
+    | `markdown`, `yaml`, `graphql`, `sql`, `python`, `go` | Markdown, YAML, GraphQL, SQL, Python, Go | Yes |
+    | `bash`, `sh`, `shell` | Shell | Plain text |
+
+    <CodeBlock title="TokenLink.tsx" code={`
+      import { CodeBlock } from '@clera/ui'
+
+      const CSS = \`
+        .token-link {
+          color: var(--text-color-ds-link);
+        }
+      \`
+
+      export function TokenLink() {
+        return <CodeBlock code={CSS} language="css" title="link.css" />
+      }
+    `} />
+
+    <br />
+
+    ### **Line Numbers**
+
+    Numbers are on by default and are never copied with the code, by the copy button or by selecting text. Start from another number with `startLineNumber` when you show part of a file, and `highlightLines` counts from there too. Turn on `wrap` to wrap long lines instead of scrolling sideways.
+
+    <CodeBlock title="PartOfAFile.tsx" code={`
+      import { CodeBlock } from '@clera/ui'
+
+      const EXCERPT = \`
+        return (
+          <Bubble time="9:41" status="read">
+            Yes, I booked the small room.
+          </Bubble>
+        )
+      \`
+
+      export function PartOfAFile() {
+        return <CodeBlock code={EXCERPT} startLineNumber={42} highlightLines={[43]} wrap />
+      }
+    `} />
+
+    <br />
+
+    ### **Copying**
+
+    The copy button copies the code of the tab on screen and shows `copiedLabel` for two seconds. `onCopy` gets the code and the `value` of its tab, which is handy for analytics. Hide the button with `copyable={false}`.
+
+    <CodeBlock title="TrackedSnippet.tsx" code={`
+      import { CodeBlock, type CodeBlockItem } from '@clera/ui'
+
+      interface TrackedSnippetProps {
+        items: CodeBlockItem[]
+        onTrack: (event: string, data: Record<string, string>) => void
+      }
+
+      export function TrackedSnippet({ items, onTrack }: TrackedSnippetProps) {
+        return (
+          <CodeBlock
+            items={items}
+            onCopy={(code, value) => onTrack('snippet_copied', { tab: value, size: String(code.length) })}
+          />
+        )
+      }
+    `} />
+
+    <br />
+
+    ### **Labels and Language**
+
+    Every piece of text has a prop, so the block works in any language.
+
+    | Prop | Default |
+    | --- | --- |
+    | `copyLabel` | "Copy code" |
+    | `copiedLabel` | "Copied!" |
+    | `expandLabel` | "Show more" |
+    | `collapseLabel` | "Show less" |
+    | `tabsLabel` | "Code examples" |
+
+    <CodeBlock title="ContohKode.tsx" code={`
+      import { CodeBlock } from '@clera/ui'
+
+      interface ContohKodeProps {
+        code: string
+      }
+
+      export function ContohKode({ code }: ContohKodeProps) {
+        return (
+          <CodeBlock
+            code={code}
+            collapsible
+            copyLabel="Salin kode"
+            copiedLabel="Tersalin!"
+            expandLabel="Lihat semua"
+            collapseLabel="Lebih sedikit"
+            tabsLabel="Contoh kode"
+          />
+        )
+      }
+    `} />
+
+    <br />
+
+    ### **Styling**
+
+    The block is built from design tokens. Each kind of code has its own token, so changing one updates every code block in your app and in these docs.
+
+    | Token | Class | Colors |
+    | --- | --- | --- |
+    | `--text-color-ds-code` | `text-ds-code` | Plain code |
+    | `--text-color-ds-code-keyword` | `text-ds-code-keyword` | `import`, `const`, `return` |
+    | `--text-color-ds-code-string` | `text-ds-code-string` | Strings and attribute values |
+    | `--text-color-ds-code-component` | `text-ds-code-component` | Components like `Bubble` |
+    | `--text-color-ds-code-function` | `text-ds-code-function` | Functions like `useState` |
+    | `--text-color-ds-code-property` | `text-ds-code-property` | Props and object keys |
+    | `--text-color-ds-code-tag` | `text-ds-code-tag` | HTML tags like `div` |
+    | `--text-color-ds-code-boolean` | `text-ds-code-boolean` | `true` and `false` |
+    | `--text-color-ds-code-number` | `text-ds-code-number` | Numbers |
+    | `--text-color-ds-code-punctuation` | `text-ds-code-punctuation` | Brackets, commas and operators |
+    | `--text-color-ds-code-comment` | `text-ds-code-comment` | Comments |
+    | `--text-color-ds-code-line-number` | `text-ds-code-line-number` | Line numbers |
+    | `--background-color-ds-code-line-highlight` | `bg-ds-code-line-highlight` | Highlighted lines |
+
+    Add classes to the frame with `className`, or to each part with `classNames`. The parts are `root`, `header`, `title`, `tabs`, `tab`, `copy`, `body`, `pre`, `line`, `lineNumber` and `toggle`.
+
+    <CodeBlock title="BrandedSnippet.tsx" code={`
+      import { CodeBlock } from '@clera/ui'
+
+      interface BrandedSnippetProps {
+        code: string
+      }
+
+      export function BrandedSnippet({ code }: BrandedSnippetProps) {
+        return (
+          <CodeBlock
+            code={code}
+            classNames={{
+              root: 'border-ds-selected',
+              header: 'bg-ds-elevation-surface',
+              tab: 'data-[state=active]:text-ds-selected',
+              lineNumber: 'text-ds-code-comment',
+            }}
+          />
+        )
+      }
+    `} />
+
+    <br />
+
+    ## **Accessibility**
+
+    -   Tabs follow the tabs pattern. The arrow keys move between tabs and flip in right to left layouts, Home and End jump to the first and last tab, and only the selected tab is in the tab order.
+    -   The tab list is named by `tabsLabel`, and the code is a tab panel linked to its tab.
+    -   The code area can be focused, so people who use a keyboard can scroll long lines.
+    -   The copy button has a visible label, and screen readers announce `copiedLabel` after a copy.
+    -   Line numbers are hidden from screen readers and are never part of a copy.
+    -   The show more button reports whether the code is expanded.
+
+    <br />
+
+    ## **API**
+
+    <PropsTable />
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "purpose-and-context", label: "Purpose and Context" },
+        {
+          id: "examples",
+          label: "Examples",
+          children: [
+            { id: "default", label: "Default" },
+            { id: "tabs", label: "Tabs" },
+            { id: "install-commands", label: "Install Commands" },
+            { id: "highlight-lines", label: "Highlight Lines" },
+            { id: "collapsible", label: "Collapsible" },
+            { id: "controlled", label: "Controlled" },
+            { id: "languages", label: "Languages" },
+            { id: "line-numbers", label: "Line Numbers" },
+            { id: "copying", label: "Copying" },
+            { id: "labels-and-language", label: "Labels and Language" },
+            { id: "styling", label: "Styling" }
+          ]
+        },
+        { id: "accessibility", label: "Accessibility" },
+        { id: "api", label: "API" }
+      ]}
+    />
+  </div>
+</DocsLayout>

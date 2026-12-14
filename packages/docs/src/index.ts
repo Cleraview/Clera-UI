@@ -1,4 +1,5 @@
 export * from './blocks/Canvas'
+export * from './blocks/CodeBlock'
 export * from './blocks/DocsLayout'
 export * from './blocks/TableOfContents'
 export * from './blocks/DocInfo'
