@@ -22,10 +22,11 @@ const meta: Meta<typeof Dialog> = {
     },
     size: {
       control: { type: 'select' },
-      options: ['sm', 'md', 'lg', 'xl'],
-      description: 'Sets the dialog width size',
+      options: ['sm', 'md', 'lg', 'xl', 'full'],
+      description:
+        'Sets the dialog width. `full` fills the whole screen with no corners, for viewers like `Lightbox`.',
       table: {
-        type: { summary: 'sm | md | lg | xl' },
+        type: { summary: 'sm | md | lg | xl | full' },
         defaultValue: { summary: 'md' },
       },
     },
@@ -71,6 +72,34 @@ const meta: Meta<typeof Dialog> = {
         defaultValue: { summary: 'true' },
       },
     },
+    hideTitle: {
+      control: 'boolean',
+      description:
+        'Keeps the `title` as the accessible name for screen readers but hides it from view. Use it when the content explains itself, like a photo viewer.',
+      table: {
+        type: { summary: 'boolean' },
+        defaultValue: { summary: 'false' },
+      },
+    },
+    className: {
+      control: 'text',
+      description: 'Additional classes for the dialog panel.',
+      table: { type: { summary: 'string' } },
+    },
+    overlayClassName: {
+      control: 'text',
+      description:
+        'Additional classes for the overlay behind the dialog, like a darker token background.',
+      table: { type: { summary: 'string' } },
+    },
+    onKeyDown: {
+      control: false,
+      description:
+        'Called for key presses anywhere inside the dialog, for shortcuts like arrow keys.',
+      table: {
+        type: { summary: '(event: KeyboardEvent<HTMLDivElement>) => void' },
+      },
+    },
     children: {
       control: 'text',
       description: 'Content rendered inside the dialog',
@@ -88,6 +117,9 @@ const meta: Meta<typeof Dialog> = {
     position: 'center',
     showCloseButton: true,
     blur: true,
+    hideTitle: false,
+    className: '',
+    overlayClassName: '',
     children: '<p>This is a sample dialog content body.</p>',
   },
 }
@@ -214,5 +246,49 @@ export const WithFooter: Story = {
         </Dialog>
       </>
     )
+  },
+}
+
+export const FullScreen: Story = {
+  render: args => {
+    const [open, setOpen] = useState(false)
+    const [lastKey, setLastKey] = useState('none yet')
+
+    return (
+      <>
+        <Button onClick={() => setOpen(true)}>Open Full Screen</Button>
+
+        <Dialog
+          {...args}
+          open={open}
+          onOpenChange={setOpen}
+          size="full"
+          hideTitle
+          title="Release notes"
+          description={undefined}
+          className="flex flex-col"
+          overlayClassName="bg-ds-scrim-bold"
+          onKeyDown={event => setLastKey(event.key)}
+        >
+          <Dialog.Content className="flex flex-1 flex-col items-center justify-center gap-space-sm">
+            <p className="text-heading-md text-ds-default">
+              Release notes for 2.4
+            </p>
+            <p className="text-body-md text-ds-subtle">
+              Last key pressed: {lastKey}
+            </p>
+          </Dialog.Content>
+        </Dialog>
+      </>
+    )
+  },
+  args: { size: 'full', hideTitle: true },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'A full screen dialog with a hidden title. The title still names the dialog for screen readers. Press any key to see `onKeyDown`, and Escape to close.',
+      },
+    },
   },
 }

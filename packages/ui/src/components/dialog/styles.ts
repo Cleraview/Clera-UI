@@ -30,6 +30,7 @@ export const content = cva(
         md: 'w-[90%] max-w-md',
         lg: 'w-[90%] max-w-2xl',
         xl: 'w-[90%] max-w-4xl',
+        full: 'h-dvh w-screen max-w-none rounded-none shadow-none',
       },
       position: {
         center: 'top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2',
@@ -41,6 +42,12 @@ export const content = cva(
         closed: 'scale-95 opacity-0 pointer-events-none',
       },
     },
+    compoundVariants: [
+      {
+        size: 'full',
+        className: 'inset-0 translate-x-0 translate-y-0',
+      },
+    ],
     defaultVariants: {
       size: 'md',
       position: 'center',

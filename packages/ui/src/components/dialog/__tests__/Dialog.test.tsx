@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import Dialog from '..'
 
 describe('components/Dialog', () => {
@@ -28,5 +28,51 @@ describe('components/Dialog', () => {
     expect(screen.getByTestId('dialog-overlay')).not.toHaveClass(
       'backdrop-blur-ds-overlay'
     )
+  })
+
+  it('keeps a hidden title as the accessible name', () => {
+    render(
+      <Dialog
+        open
+        onOpenChange={jest.fn()}
+        title="Photos"
+        hideTitle
+        showCloseButton={false}
+      >
+        Body
+      </Dialog>
+    )
+    expect(screen.getByRole('dialog', { name: 'Photos' })).toBeVisible()
+    expect(screen.getByText('Photos')).toHaveClass('sr-only')
+  })
+
+  it('fills the screen with the full size and takes extra classes', () => {
+    render(
+      <Dialog
+        open
+        onOpenChange={jest.fn()}
+        title="Photos"
+        size="full"
+        className="content-extra"
+        overlayClassName="overlay-extra"
+      >
+        Body
+      </Dialog>
+    )
+    const dialog = screen.getByRole('dialog')
+    expect(dialog).toHaveClass('w-screen', 'inset-0', 'content-extra')
+    expect(dialog).not.toHaveClass('-translate-x-1/2')
+    expect(screen.getByTestId('dialog-overlay')).toHaveClass('overlay-extra')
+  })
+
+  it('forwards key presses from the content', () => {
+    const onKeyDown = jest.fn()
+    render(
+      <Dialog open onOpenChange={jest.fn()} title="Title" onKeyDown={onKeyDown}>
+        Body
+      </Dialog>
+    )
+    fireEvent.keyDown(screen.getByRole('dialog'), { key: 'ArrowRight' })
+    expect(onKeyDown).toHaveBeenCalled()
   })
 })

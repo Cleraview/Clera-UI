@@ -12,7 +12,7 @@ export type DialogProps = {
   title?: string
   description?: string
   children: React.ReactNode
-  size?: 'sm' | 'md' | 'lg' | 'xl'
+  size?: 'sm' | 'md' | 'lg' | 'xl' | 'full'
   position?: 'center' | 'top' | 'bottom'
   showCloseButton?: boolean
   loading?: boolean
@@ -20,6 +20,10 @@ export type DialogProps = {
   onOpenAutoFocus?: (event: Event) => void
   headerClassName?: string
   headerStyle?: React.CSSProperties
+  hideTitle?: boolean
+  className?: string
+  overlayClassName?: string
+  onKeyDown?: React.KeyboardEventHandler<HTMLDivElement>
 }
 
 type DialogSubcomponents = {
@@ -42,7 +46,12 @@ const Dialog: React.FC<DialogProps> & DialogSubcomponents = ({
   onOpenAutoFocus,
   headerClassName,
   headerStyle,
+  hideTitle = false,
+  className,
+  overlayClassName,
+  onKeyDown,
 }) => {
+  const showHeader = (Boolean(title) && !hideTitle) || showCloseButton
   const handleOpenChange = (nextOpen: boolean) => {
     if (loading && !nextOpen) return
     onOpenChange(nextOpen)
@@ -57,12 +66,15 @@ const Dialog: React.FC<DialogProps> & DialogSubcomponents = ({
             if (loading) e.preventDefault()
           }}
           className={cn(
-            styles.overlay({ state: open ? 'open' : 'closed', blur })
+            styles.overlay({ state: open ? 'open' : 'closed', blur }),
+            overlayClassName
           )}
         />
 
         <DialogPrimitive.Content
           onOpenAutoFocus={onOpenAutoFocus}
+          onKeyDown={onKeyDown}
+          {...(description ? {} : { 'aria-describedby': undefined })}
           onInteractOutside={e => {
             if (loading) e.preventDefault()
           }}
@@ -74,15 +86,21 @@ const Dialog: React.FC<DialogProps> & DialogSubcomponents = ({
               size,
               position,
               state: open ? 'open' : 'closed',
-            })
+            }),
+            className
           )}
         >
-          {(title || showCloseButton) && (
+          {title && hideTitle && (
+            <DialogPrimitive.Title className="sr-only">
+              {title}
+            </DialogPrimitive.Title>
+          )}
+          {showHeader && (
             <div
               className={cn(styles.header, headerClassName)}
               style={headerStyle}
             >
-              {title && (
+              {title && !hideTitle && (
                 <DialogPrimitive.Title className={styles.title}>
                   {title}
                 </DialogPrimitive.Title>

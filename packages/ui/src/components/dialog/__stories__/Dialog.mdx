@@ -26,7 +26,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
     It is typically used to confirm user actions, edit content, display forms, or show detailed information without leaving the current view.
 
     Core capabilities:
-    - Configurable **size** (`sm`, `md`, `lg`, `xl`).
+    - Configurable **size** (`sm`, `md`, `lg`, `xl`, `full`).
     - Flexible **position** (`center`, `top`, `bottom`).
     - Optional **header and footer** structure.
     - **Close control** visibility.
@@ -136,6 +136,60 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
+    ### **Full Screen**
+
+    `size="full"` fills the whole screen with no corners or shadow, for viewers, editors and flows that need all the room. Pair it with these props:
+
+    | Prop | Type | What it does |
+    | --- | --- | --- |
+    | `hideTitle` | `boolean` | Keeps `title` as the accessible name for screen readers but hides it and the header |
+    | `className` | `string` | Classes for the dialog panel |
+    | `overlayClassName` | `string` | Classes for the overlay behind the dialog, like the `bg-ds-scrim-bold` token |
+    | `onKeyDown` | `(event) => void` | Called for key presses anywhere inside the dialog, for shortcuts like arrow keys |
+
+    With `hideTitle` and `showCloseButton={false}` the dialog draws no header at all, so add your own way to close it. `Lightbox` is built this way.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={DialogStories.FullScreen} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { useState } from 'react'
+          import { Button, Dialog } from '@clera/ui'
+
+          export function ReleaseNotes() {
+            const [open, setOpen] = useState(false)
+            const [lastKey, setLastKey] = useState('none yet')
+
+            return (
+              <>
+                <Button onClick={() => setOpen(true)}>Open Full Screen</Button>
+                <Dialog
+                  open={open}
+                  onOpenChange={setOpen}
+                  size="full"
+                  title="Release notes"
+                  hideTitle
+                  className="flex flex-col"
+                  overlayClassName="bg-ds-scrim-bold"
+                  onKeyDown={event => setLastKey(event.key)}
+                >
+                  <Dialog.Content className="flex flex-1 flex-col items-center justify-center gap-space-sm">
+                    <p className="text-heading-md text-ds-default">Release notes for 2.4</p>
+                    <p className="text-body-md text-ds-subtle">Last key pressed: {lastKey}</p>
+                  </Dialog.Content>
+                </Dialog>
+              </>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
     ## **API**
 
     All available props for the Dialog component.
@@ -154,7 +208,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     #### **How can I customize dialog size?**
 
-    Use the `size` prop. The available options are `sm`, `md`, `lg`, and `xl`.
+    Use the `size` prop. The available options are `sm`, `md`, `lg`, `xl` and `full`, which fills the screen.
 
     <Canvas.Source>
       <Source dark code={`<Dialog size="lg" />`} />
@@ -209,6 +263,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
             { id: "position-variants", label: "Position Variants" },
             { id: "large-dialog", label: "Large Dialog" },
             { id: "with-footer", label: "With Footer" },
+            { id: "full-screen", label: "Full Screen" },
           ],
         },
         { id: "api", label: "API" },

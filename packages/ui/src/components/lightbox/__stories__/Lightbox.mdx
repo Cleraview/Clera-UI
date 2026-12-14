@@ -1,0 +1,474 @@
+import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import * as LightboxStories from "./Lightbox.stories"
+import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera/docs"
+
+<Meta title="UI/Lightbox" of={LightboxStories} />
+
+<DocsLayout>
+  <div>
+    # Lightbox
+
+    A full screen viewer that pages through a set of photos.
+    <DocInfo
+      importStatement={`import { Lightbox } from '@clera/ui'`}
+      sourcePath={`components/lightbox`}
+    />
+
+    <br />
+
+    ## **Purpose and Context**
+
+    Use a lightbox when people need to see a photo bigger than the layout allows, like images in a chat, a product gallery, attachments or a media library.
+
+    -   **Moving around**: previous and next buttons, the arrow keys, Home and End, a horizontal swipe and a strip of thumbnails.
+    -   **Context**: a counter like 2 / 6 and a `caption` under each photo.
+    -   **Your actions**: `actions` adds buttons to the top bar for the photo on screen, like download or share.
+    -   **Controlled or not**: pass `open` and `index` with their change handlers, or let it keep its own state with `defaultOpen` and `defaultIndex`.
+    -   **Built on Dialog**: focus stays inside while it is open, Escape closes it and focus goes back to the photo that opened it.
+
+    <br />
+
+    ## **Examples**
+
+    ### **Default**
+
+    Open the viewer on the photo that was clicked. Keep `open` and `index` in your own state so the grid and the viewer agree.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={LightboxStories.Default} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { useState } from 'react'
+          import { Lightbox, type LightboxImage } from '@clera/ui'
+
+          const PHOTOS: LightboxImage[] = [
+            { src: '/photos/kickoff.jpg', alt: 'Team sharing ideas around a table', caption: 'Kickoff on Monday morning' },
+            { src: '/photos/pairing.jpg', alt: 'Two people working at one desk', caption: 'Pairing on the new onboarding flow' },
+            { src: '/photos/outside.jpg', alt: 'Colleagues catching up outside' },
+          ]
+
+          export function PhotoGrid() {
+            const [open, setOpen] = useState(false)
+            const [index, setIndex] = useState(0)
+
+            const openAt = (start: number) => {
+              setIndex(start)
+              setOpen(true)
+            }
+
+            return (
+              <>
+                <div className="grid grid-cols-3 gap-space-xs">
+                  {PHOTOS.map((photo, photoIndex) => (
+                    <button
+                      key={photo.src}
+                      type="button"
+                      aria-label={\`Open \${photo.alt}\`}
+                      className="size-28 overflow-hidden rounded-md"
+                      onClick={() => openAt(photoIndex)}
+                    >
+                      <img src={photo.src} alt="" className="size-full object-cover" />
+                    </button>
+                  ))}
+                </div>
+                <Lightbox
+                  images={PHOTOS}
+                  open={open}
+                  onOpenChange={setOpen}
+                  index={index}
+                  onIndexChange={setIndex}
+                />
+              </>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **With Actions**
+
+    Pass `actions` as a function to get the photo on screen and its index. Use the `bg-ds-scrim` and `text-ds-on-scrim` tokens so the buttons read on the dark backdrop in both themes. `loop` wraps from the last photo back to the first.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={LightboxStories.WithActions} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { useState } from 'react'
+          import { FiDownload } from 'react-icons/fi'
+          import { Button, Lightbox, type LightboxImage } from '@clera/ui'
+
+          const PHOTOS: LightboxImage[] = [
+            { src: '/photos/kickoff.jpg', alt: 'Team sharing ideas around a table' },
+            { src: '/photos/pairing.jpg', alt: 'Two people working at one desk' },
+          ]
+
+          const renderActions = (photo: LightboxImage) => (
+            <Button
+              asChild
+              variant="ghost"
+              size="xl"
+              rounded="full"
+              className="bg-ds-scrim px-space-sm text-ds-on-scrim hover:bg-ds-scrim-hovered"
+            >
+              <a href={photo.src} download aria-label={\`Download \${photo.alt}\`}>
+                <FiDownload aria-hidden="true" />
+              </a>
+            </Button>
+          )
+
+          export function DownloadablePhotos() {
+            const [open, setOpen] = useState(false)
+
+            return (
+              <>
+                <Button onClick={() => setOpen(true)}>View photos</Button>
+                <Lightbox images={PHOTOS} open={open} onOpenChange={setOpen} actions={renderActions} loop />
+              </>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Share Action**
+
+    Any of our buttons fit in the top bar. Here an icon button shares the photo on screen.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={LightboxStories.ShareAction} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { useState } from 'react'
+          import { FiShare2 } from 'react-icons/fi'
+          import { Button, Lightbox, type LightboxImage } from '@clera/ui'
+
+          interface SharePhotosProps {
+            photos: LightboxImage[]
+            onShare: (photo: LightboxImage) => void
+          }
+
+          export function SharePhotos({ photos, onShare }: SharePhotosProps) {
+            const [open, setOpen] = useState(false)
+
+            return (
+              <>
+                <Button onClick={() => setOpen(true)}>View photos</Button>
+                <Lightbox
+                  images={photos}
+                  open={open}
+                  onOpenChange={setOpen}
+                  actions={photo => (
+                    <Button
+                      variant="ghost"
+                      size="xl"
+                      rounded="full"
+                      aria-label={\`Share \${photo.alt}\`}
+                      icon={<FiShare2 aria-hidden="true" />}
+                      className="bg-ds-scrim text-ds-on-scrim hover:bg-ds-scrim-hovered"
+                      onClick={() => onShare(photo)}
+                    />
+                  )}
+                />
+              </>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Single Photo**
+
+    With one photo the counter, the arrows and the thumbnails hide on their own.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={LightboxStories.SinglePhoto} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { useState } from 'react'
+          import { Button, Lightbox, type LightboxImage } from '@clera/ui'
+
+          const COVER: LightboxImage[] = [
+            { src: '/photos/kickoff.jpg', alt: 'Team sharing ideas around a table', caption: 'Kickoff on Monday morning' },
+          ]
+
+          export function CoverPhoto() {
+            const [open, setOpen] = useState(false)
+
+            return (
+              <>
+                <Button onClick={() => setOpen(true)}>View cover</Button>
+                <Lightbox images={COVER} open={open} onOpenChange={setOpen} />
+              </>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Minimal**
+
+    Turn off `thumbnails` and `counter` for a quiet viewer with only the photo and its arrows.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={LightboxStories.Minimal} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { useState } from 'react'
+          import { Button, Lightbox, type LightboxImage } from '@clera/ui'
+
+          interface QuietViewerProps {
+            photos: LightboxImage[]
+          }
+
+          export function QuietViewer({ photos }: QuietViewerProps) {
+            const [open, setOpen] = useState(false)
+
+            return (
+              <>
+                <Button onClick={() => setOpen(true)}>View photos</Button>
+                <Lightbox images={photos} open={open} onOpenChange={setOpen} thumbnails={false} counter={false} />
+              </>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Uncontrolled**
+
+    When you do not need to know which photo is on screen, skip `open` and `index`. `defaultOpen` and `defaultIndex` set where it starts, and the viewer keeps its own state. Listen with `onOpenChange` and `onIndexChange` if you still want to know.
+
+    <Source className="my-0!" dark code={`
+          import { Lightbox, type LightboxImage } from '@clera/ui'
+
+          interface ReceiptPreviewProps {
+            receipts: LightboxImage[]
+            onClose: () => void
+          }
+
+          export function ReceiptPreview({ receipts, onClose }: ReceiptPreviewProps) {
+            return (
+              <Lightbox
+                images={receipts}
+                defaultOpen
+                defaultIndex={receipts.length - 1}
+                onOpenChange={open => {
+                  if (!open) onClose()
+                }}
+              />
+            )
+          }
+        `} />
+
+    <br />
+
+    ### **Thumbnails and Captions**
+
+    Each photo can have a `caption` shown under it and a smaller `thumbnail` for the strip, so the strip does not download full size photos. Without `thumbnail` the strip uses `src`.
+
+    | Field | Type | What it does |
+    | --- | --- | --- |
+    | `src` | `string` | The full photo |
+    | `alt` | `string` | Read by screen readers and used to name the thumbnail button |
+    | `caption` | `ReactNode` | Shown under the photo |
+    | `thumbnail` | `string` | A smaller image for the strip |
+
+    <Source className="my-0!" dark code={`
+          import { useState } from 'react'
+          import { Button, Lightbox, type LightboxImage } from '@clera/ui'
+
+          const PHOTOS: LightboxImage[] = [
+            {
+              src: '/photos/kickoff.jpg',
+              thumbnail: '/photos/kickoff-small.jpg',
+              alt: 'Team sharing ideas around a table',
+              caption: 'Kickoff on Monday morning',
+            },
+            {
+              src: '/photos/pairing.jpg',
+              thumbnail: '/photos/pairing-small.jpg',
+              alt: 'Two people working at one desk',
+              caption: <span>Pairing on the <strong>onboarding</strong> flow</span>,
+            },
+          ]
+
+          export function OffsiteAlbum() {
+            const [open, setOpen] = useState(false)
+
+            return (
+              <>
+                <Button onClick={() => setOpen(true)}>View album</Button>
+                <Lightbox images={PHOTOS} open={open} onOpenChange={setOpen} />
+              </>
+            )
+          }
+        `} />
+
+    <br />
+
+    ### **Labels and Language**
+
+    Every piece of text has a prop, so the viewer works in any language. `counterLabel` gets the index counted from 0 and the total.
+
+    | Prop | Default |
+    | --- | --- |
+    | `label` | "Image viewer" |
+    | `closeLabel` | "Close" |
+    | `previousLabel` | "Previous image" |
+    | `nextLabel` | "Next image" |
+    | `thumbnailsLabel` | "All images" |
+    | `counterLabel` | "2 / 6" |
+
+    <Source className="my-0!" dark code={`
+          import { useState } from 'react'
+          import { Button, Lightbox, type LightboxImage } from '@clera/ui'
+
+          const counterLabel = (index: number, total: number) => 'Foto ' + (index + 1) + ' dari ' + total
+
+          interface GaleriFotoProps {
+            photos: LightboxImage[]
+          }
+
+          export function GaleriFoto({ photos }: GaleriFotoProps) {
+            const [open, setOpen] = useState(false)
+
+            return (
+              <>
+                <Button onClick={() => setOpen(true)}>Lihat foto</Button>
+                <Lightbox
+                  images={photos}
+                  open={open}
+                  onOpenChange={setOpen}
+                  label="Galeri foto"
+                  closeLabel="Tutup"
+                  previousLabel="Foto sebelumnya"
+                  nextLabel="Foto berikutnya"
+                  thumbnailsLabel="Semua foto"
+                  counterLabel={counterLabel}
+                />
+              </>
+            )
+          }
+        `} />
+
+    <br />
+
+    ### **Keyboard and Swipe**
+
+    The arrow keys move between photos, and they flip in right to left layouts. Home and End jump to the first and last photo, and Escape closes the viewer. A horizontal swipe or drag of at least 48 pixels moves too, while a vertical drag is ignored so the page can still scroll. Turn swiping off with `swipe={false}`, for example when the photos can be zoomed with a pinch.
+
+    <Source className="my-0!" dark code={`
+          import { useState } from 'react'
+          import { Button, Lightbox, type LightboxImage } from '@clera/ui'
+
+          interface FloorPlansProps {
+            plans: LightboxImage[]
+          }
+
+          export function FloorPlans({ plans }: FloorPlansProps) {
+            const [open, setOpen] = useState(false)
+
+            return (
+              <>
+                <Button onClick={() => setOpen(true)}>View floor plans</Button>
+                <Lightbox images={plans} open={open} onOpenChange={setOpen} swipe={false} loop />
+              </>
+            )
+          }
+        `} />
+
+    <br />
+
+    ### **Styling**
+
+    The viewer is built from design tokens. The backdrop uses `bg-ds-scrim-bold` and the text and buttons use `text-ds-on-scrim`, which stay the same in light and dark themes because photos need a dark frame. Add classes to the panel with `className`, and use the scrim tokens for your own buttons in `actions` so they match.
+
+    <Source className="my-0!" dark code={`
+          import { useState } from 'react'
+          import { Button, Lightbox, type LightboxImage } from '@clera/ui'
+
+          interface ProductPhotosProps {
+            photos: LightboxImage[]
+          }
+
+          export function ProductPhotos({ photos }: ProductPhotosProps) {
+            const [open, setOpen] = useState(false)
+
+            return (
+              <>
+                <Button onClick={() => setOpen(true)}>View product</Button>
+                <Lightbox images={photos} open={open} onOpenChange={setOpen} className="px-space-xl" />
+              </>
+            )
+          }
+        `} />
+
+    <br />
+
+    ## **Accessibility**
+
+    -   The viewer is a modal dialog named by `label`. Focus moves inside when it opens, stays there, and goes back to the element that opened it on close.
+    -   Every photo keeps its `alt` text, and a `caption` is linked to the photo with `figure` and `figcaption`.
+    -   The arrow keys move between photos, and they flip in right to left layouts. Home and End jump to the first and last photo.
+    -   The counter is a polite live region, so screen readers announce the new position after each move.
+    -   Thumbnails are buttons named after their photo, and the one on screen has `aria-current`.
+    -   Every button has a name you can change, with `closeLabel`, `previousLabel`, `nextLabel` and `thumbnailsLabel`.
+
+    <br />
+
+    ## **API**
+
+    <PropsTable />
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "purpose-and-context", label: "Purpose and Context" },
+        {
+          id: "examples",
+          label: "Examples",
+          children: [
+            { id: "default", label: "Default" },
+            { id: "with-actions", label: "With Actions" },
+            { id: "share-action", label: "Share Action" },
+            { id: "single-photo", label: "Single Photo" },
+            { id: "minimal", label: "Minimal" },
+            { id: "uncontrolled", label: "Uncontrolled" },
+            { id: "thumbnails-and-captions", label: "Thumbnails and Captions" },
+            { id: "labels-and-language", label: "Labels and Language" },
+            { id: "keyboard-and-swipe", label: "Keyboard and Swipe" },
+            { id: "styling", label: "Styling" }
+          ]
+        },
+        { id: "accessibility", label: "Accessibility" },
+        { id: "api", label: "API" }
+      ]}
+    />
+  </div>
+</DocsLayout>
