@@ -7,6 +7,7 @@ const __dirname = path.dirname(__filename)
 const rootDir = path.resolve(__dirname, '..')
 const distDir = path.join(rootDir, 'dist')
 const FORMATS = { es: 'module', lib: 'commonjs' } as const
+const SIDE_EFFECTS = ['**/*.css']
 const ALIAS_PATTERN = /(from\s+|import\(\s*)(['"])@\/([^'"]+)\2/g
 
 const readJson = (file: string) => JSON.parse(fs.readFileSync(file, 'utf-8'))
@@ -99,7 +100,7 @@ Object.entries(FORMATS).forEach(([format, type]) => {
   const formatRoot = path.join(distDir, format)
   fs.writeFileSync(
     path.join(formatRoot, 'package.json'),
-    JSON.stringify({ type }, null, 2)
+    JSON.stringify({ type, sideEffects: SIDE_EFFECTS }, null, 2)
   )
   rewriteDeclarationAliases(formatRoot)
 })
@@ -118,9 +119,10 @@ const distPackageJson = {
     './hooks': entry('hooks/index'),
     './styles.css': './es/clera-ui.css',
     './styles/globals.css': './es/clera-ui.css',
+    './styles/satoshi.css': './es/satoshi.css',
     './package.json': './package.json',
   },
-  sideEffects: ['**/*.css'],
+  sideEffects: SIDE_EFFECTS,
   dependencies: resolveDependencies(rootPackageJson.dependencies),
   peerDependencies,
   peerDependenciesMeta: runtimePeersMeta(

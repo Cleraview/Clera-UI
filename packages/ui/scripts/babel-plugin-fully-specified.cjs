@@ -66,6 +66,12 @@ module.exports = () => ({
           ImportDeclaration: p => update(p.get('source')),
           ExportNamedDeclaration: p => p.node.source && update(p.get('source')),
           ExportAllDeclaration: p => update(p.get('source')),
+          CallExpression: p => {
+            const [argument] = p.get('arguments')
+            if (p.get('callee').isImport() && argument?.isStringLiteral()) {
+              update(argument)
+            }
+          },
         })
       },
     },
