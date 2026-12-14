@@ -37,6 +37,16 @@ const meta: Meta<typeof ReactionPicker> = {
     side: 'top',
     align: 'center',
     sideOffset: 4,
+    alignOffset: 0,
+    collisionPadding: 8,
+    portal: true,
+    selected: [],
+    defaultOpen: false,
+    onOpenChange: 'off' as never,
+    onOpenAutoFocus: 'off' as never,
+    onCloseAutoFocus: 'off' as never,
+    onEscapeKeyDown: 'off' as never,
+    onInteractOutside: 'off' as never,
   },
 }
 
@@ -162,7 +172,7 @@ export const Sizes: Story = {
     </div>
   ),
   parameters: {
-    controls: { exclude: ['size', 'trigger', 'open', 'defaultOpen'] },
+    controls: { exclude: ['size', 'trigger', 'open', 'defaultOpen', 'openOn'] },
     docs: {
       description: {
         story:
@@ -290,11 +300,11 @@ const AnchoredPicker = (args: ReactionPickerProps) => {
           if (toggle.current?.contains(event.target as Node))
             event.preventDefault()
         }}
-        onPick={emoji => {
+        onPick={(emoji, option) => {
+          args.onPick?.(emoji, option)
           setPicked(emoji)
           setOpen(false)
         }}
-        align="start"
       />
     </div>
   )
@@ -302,10 +312,20 @@ const AnchoredPicker = (args: ReactionPickerProps) => {
 
 export const Anchored: Story = {
   render: args => <AnchoredPicker {...args} />,
-  args: { trigger: undefined, options: 'animated' as never },
+  args: { trigger: undefined, options: 'animated' as never, align: 'start' },
   parameters: {
     chromatic: { disableSnapshot: true },
-    controls: { exclude: ['trigger', 'anchor', 'open', 'openOn'] },
+    controls: {
+      exclude: [
+        'trigger',
+        'anchor',
+        'open',
+        'defaultOpen',
+        'openOn',
+        'onOpenChange',
+        'onInteractOutside',
+      ],
+    },
     docs: {
       description: {
         story:

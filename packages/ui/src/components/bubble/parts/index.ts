@@ -1,7 +1,11 @@
 export { BubbleQuote } from './BubbleQuote'
 export type { BubbleQuoteProps } from './BubbleQuote'
 export { BubbleImage } from './BubbleImage'
-export type { BubbleImageProps, BubbleImageItem } from './BubbleImage'
+export type {
+  BubbleImageProps,
+  BubbleImageItem,
+  BubbleImageIcons,
+} from './BubbleImage'
 export { BubbleAudio } from './BubbleAudio'
 export type { BubbleAudioProps, BubbleAudioIcons } from './BubbleAudio'
 export { BubbleVideo } from './BubbleVideo'

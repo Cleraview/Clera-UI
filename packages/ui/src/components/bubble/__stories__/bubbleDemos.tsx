@@ -1,22 +1,15 @@
-import { useEffect, useMemo, useState } from 'react'
-import {
-  FiArrowDownCircle,
-  FiCode,
-  FiCornerUpLeft,
-  FiEye,
-} from 'react-icons/fi'
-import { MdPause, MdPlayArrow, MdStop } from 'react-icons/md'
+import { useEffect, useMemo, useRef, useState } from 'react'
+
 import { Button } from '@/components/button'
+import { Lightbox } from '@/components/lightbox'
 import {
   Bubble,
   BubbleAudio,
-  BubbleFile,
-  BubbleGroup,
-  BubbleQuote,
+  BubbleImage,
   type BubbleReaction,
   type BubbleStatus,
 } from '..'
-import { cancelButton, danielaAvatar, incoming } from './bubbleSamples'
+import { cancelButton, danielaAvatar, incoming, photos } from './bubbleSamples'
 
 const reactionsKey = (reactions?: BubbleReaction[]) =>
   JSON.stringify(reactions ?? null, (key, value) =>
@@ -26,54 +19,6 @@ const reactionsKey = (reactions?: BubbleReaction[]) =>
 export const ReactionsDemo = (args: React.ComponentProps<typeof Bubble>) => (
   <Bubble key={reactionsKey(args.defaultReactions)} {...args} />
 )
-
-export const LiveMessagesDemo = (args: React.ComponentProps<typeof Bubble>) => {
-  const [messages, setMessages] = useState<
-    { id: number; text: string; side: 'start' | 'end' }[]
-  >([{ id: 0, text: 'Morning! Ready for the release?', side: 'start' }])
-  const add = (side: 'start' | 'end') =>
-    setMessages(current => [
-      ...current,
-      {
-        id: current.length,
-        side,
-        text:
-          side === 'end'
-            ? 'Looks good to me'
-            : incoming[current.length % incoming.length],
-      },
-    ])
-
-  return (
-    <div className="flex flex-col gap-space-sm">
-      <div
-        role="log"
-        aria-label="Conversation"
-        className="flex flex-col gap-space-sm"
-      >
-        {messages.map(message => (
-          <Bubble
-            {...args}
-            key={message.id}
-            animate={message.id > 0}
-            side={message.side}
-            avatar={message.side === 'start' ? danielaAvatar : undefined}
-          >
-            {message.text}
-          </Bubble>
-        ))}
-      </div>
-      <div className="flex gap-space-sm">
-        <Button size="sm" variant="outlineLight" onClick={() => add('start')}>
-          Receive a message
-        </Button>
-        <Button size="sm" variant="outlineLight" onClick={() => add('end')}>
-          Send a message
-        </Button>
-      </div>
-    </div>
-  )
-}
 
 const useUploadProgress = () => {
   const [progress, setProgress] = useState(0)
@@ -150,56 +95,37 @@ export const AudioExample = (args: React.ComponentProps<typeof Bubble>) => {
       <Bubble {...args}>
         <BubbleAudio src={src} duration={8} />
       </Bubble>
-      <Bubble {...args} side="end" name={undefined} avatar={undefined}>
+      <Bubble
+        {...args}
+        side="end"
+        variant="primary"
+        name={undefined}
+        avatar={undefined}
+      >
         <BubbleAudio src={src} duration={8} />
       </Bubble>
     </div>
   )
 }
 
-export const CustomIconsExample = (
-  args: React.ComponentProps<typeof Bubble>
-) => {
-  const src = useMemo(() => toneUrl(6), [])
-  useEffect(() => () => URL.revokeObjectURL(src), [src])
-  return (
-    <div className="flex flex-col gap-space-md">
-      <Bubble {...args}>
-        <BubbleAudio
-          src={src}
-          duration={6}
-          showStop
-          icons={{
-            play: <MdPlayArrow />,
-            pause: <MdPause />,
-            stop: <MdStop />,
-          }}
-        />
-      </Bubble>
-      <Bubble {...args}>
-        <BubbleFile
-          name="design-tokens.json"
-          size={18_000}
-          href="#"
-          icons={{ file: <FiCode />, download: <FiArrowDownCircle /> }}
-        />
-      </Bubble>
-      <Bubble {...args}>
-        <BubbleQuote author="Daniela Moore" icon={<FiCornerUpLeft />}>
-          Are we still on for the design review at 3?
-        </BubbleQuote>
-        Yes, see you there.
-      </Bubble>
-      <Bubble
-        {...args}
-        status="read"
-        statusIcons={{ read: <FiEye /> }}
-        time="9:41"
-      >
-        Your own read receipt icon.
-      </Bubble>
-    </div>
-  )
+type ConversationMessage = {
+  id: number
+  side: 'start' | 'end'
+  text: string
+  status?: BubbleStatus
+}
+
+const INITIAL_MESSAGES: ConversationMessage[] = [
+  { id: 1, side: 'start', text: 'Do you have the latest brand file?' },
+  { id: 2, side: 'end', text: 'Sending the file now', status: 'read' },
+]
+
+const positionOf = (messages: ConversationMessage[], index: number) => {
+  const side = messages[index].side
+  const joinsPrevious = messages[index - 1]?.side === side
+  const joinsNext = messages[index + 1]?.side === side
+  if (joinsPrevious) return joinsNext ? 'middle' : 'last'
+  return joinsNext ? 'first' : 'single'
 }
 
 export const ConversationDemo = ({
@@ -212,69 +138,160 @@ export const ConversationDemo = ({
   typing: _typing,
   typingLabel: _typingLabel,
   onRetry: _onRetry,
+  animate: _animate,
+  position: _position,
   ...args
 }: React.ComponentProps<typeof Bubble>) => {
-  const [sent, setSent] = useState<
-    { id: number; text: string; status: BubbleStatus }[]
-  >([{ id: 1, text: 'Sending the file now', status: 'read' }])
+  const [messages, setMessages] = useState(INITIAL_MESSAGES)
+  const [typing, setTyping] = useState(true)
+  const timers = useRef<ReturnType<typeof setTimeout>[]>([])
 
-  const send = () => {
-    const id = Date.now()
-    setSent(current => [
-      ...current,
-      { id, text: 'One more thing', status: 'sending' },
-    ])
-    setTimeout(
-      () =>
-        setSent(current =>
-          current.map(message =>
-            message.id === id ? { ...message, status: 'error' } : message
-          )
-        ),
-      800
-    )
+  useEffect(() => {
+    const pending = timers.current
+    return () => pending.forEach(clearTimeout)
+  }, [])
+
+  const later = (run: () => void, delay: number) => {
+    timers.current.push(setTimeout(run, delay))
   }
 
-  const retry = (id: number) =>
-    setSent(current =>
+  const setStatus = (id: number, status: BubbleStatus) =>
+    setMessages(current =>
       current.map(message =>
-        message.id === id ? { ...message, status: 'delivered' } : message
+        message.id === id ? { ...message, status } : message
       )
     )
 
+  const receive = () => {
+    setTyping(true)
+    later(() => {
+      setTyping(false)
+      setMessages(current => [
+        ...current,
+        {
+          id: Date.now(),
+          side: 'start',
+          text: incoming[current.length % incoming.length],
+        },
+      ])
+    }, 900)
+  }
+
+  const send = (fails: boolean) => {
+    const id = Date.now()
+    setMessages(current => [
+      ...current,
+      {
+        id,
+        side: 'end',
+        text: fails ? 'One more thing' : 'Looks good to me',
+        status: 'sending',
+      },
+    ])
+    later(() => setStatus(id, fails ? 'error' : 'delivered'), 800)
+  }
+
   return (
-    <div
-      role="log"
-      aria-label="Conversation"
-      className="flex flex-col gap-space-md"
-    >
-      <BubbleGroup name="Daniela Moore" avatar={danielaAvatar}>
-        <Bubble {...args} time="9:40">
-          Do you have the latest brand file?
-        </Bubble>
-      </BubbleGroup>
-      <BubbleGroup side="end">
-        {sent.map((message, index) => (
-          <Bubble
-            {...args}
-            key={message.id}
-            time={index === sent.length - 1 ? '9:41' : undefined}
-            status={message.status}
-            onRetry={() => retry(message.id)}
-          >
-            {message.text}
-          </Bubble>
-        ))}
-      </BubbleGroup>
-      <Bubble avatar={danielaAvatar} typing typingLabel="Daniela is typing" />
-      <Button
-        size="sm"
-        variant="outlineLight"
-        className="self-start"
-        onClick={send}
+    <div className="flex flex-col gap-space-md">
+      <div
+        role="log"
+        aria-label="Conversation"
+        className="flex flex-col gap-0.5"
       >
-        Send a message that fails
-      </Button>
+        {messages.map((message, index) => {
+          const position = positionOf(messages, index)
+          const own = message.side === 'end'
+          return (
+            <Bubble
+              {...args}
+              key={message.id}
+              side={message.side}
+              variant={own ? 'primary' : args.variant}
+              position={position}
+              name={own ? undefined : 'Daniela Moore'}
+              avatar={own ? undefined : danielaAvatar}
+              time={index < 2 ? '9:40' : 'now'}
+              status={message.status}
+              animate={message.id > 2}
+              onRetry={() => setStatus(message.id, 'delivered')}
+              className={
+                position === 'first' || position === 'single'
+                  ? 'mt-space-sm first:mt-0'
+                  : undefined
+              }
+            >
+              {message.text}
+            </Bubble>
+          )
+        })}
+        {typing && (
+          <Bubble
+            avatar={danielaAvatar}
+            typing
+            typingLabel="Daniela is typing"
+            className="mt-space-sm"
+          />
+        )}
+      </div>
+      <div className="flex flex-wrap gap-space-sm">
+        <Button size="sm" variant="outlineLight" onClick={receive}>
+          Receive a message
+        </Button>
+        <Button size="sm" variant="outlineLight" onClick={() => send(false)}>
+          Send a message
+        </Button>
+        <Button size="sm" variant="outlineLight" onClick={() => send(true)}>
+          Send one that fails
+        </Button>
+      </div>
+    </div>
+  )
+}
+
+const imagePhotos = photos.map((photo, index) => ({
+  ...photo,
+  caption: index === 0 ? 'From the offsite on Friday' : undefined,
+}))
+
+export const ImageMessageExample = (
+  args: React.ComponentProps<typeof Bubble>
+) => {
+  const [open, setOpen] = useState(false)
+  const [index, setIndex] = useState(0)
+  const show = (start: number) => {
+    setIndex(start)
+    setOpen(true)
+  }
+
+  return (
+    <div className="flex flex-col gap-space-md">
+      <Bubble {...args}>
+        <BubbleImage
+          images={imagePhotos.slice(0, 1)}
+          caption="From the offsite on Friday."
+          onImageClick={show}
+        />
+      </Bubble>
+      <Bubble
+        {...args}
+        side="end"
+        variant="primary"
+        name={undefined}
+        avatar={undefined}
+      >
+        <BubbleImage
+          images={imagePhotos.slice(1)}
+          onImageClick={start => show(start + 1)}
+        />
+      </Bubble>
+      <Lightbox
+        images={imagePhotos}
+        open={open}
+        onOpenChange={setOpen}
+        index={index}
+        onIndexChange={setIndex}
+        label="Chat photos"
+      />
     </div>
   )
 }

@@ -21,6 +21,7 @@ import {
   type BubbleReactionsLayout,
   type BubbleReactionsOverflowContext,
   type BubbleReactionsTooltip,
+  type BubbleReactionVariant,
 } from './BubbleReactions'
 import {
   BubbleReactionPicker,
@@ -68,6 +69,20 @@ export type BubbleActionsPlacement =
   | 'top-right'
   | 'bottom-left'
   | 'bottom-right'
+export type BubbleReactionButtonPlacement = 'actions' | 'reactions'
+export type BubbleSlot =
+  | 'root'
+  | 'avatar'
+  | 'name'
+  | 'body'
+  | 'time'
+  | 'meta'
+  | 'status'
+  | 'statusIcon'
+  | 'reactions'
+  | 'reactionButton'
+  | 'actions'
+export type BubbleClassNames = Partial<Record<BubbleSlot, string>>
 export type BubbleReactSource = 'picker' | 'doubleclick'
 export type BubbleReactionChangeSource = BubbleReactSource | 'chip'
 
@@ -114,6 +129,7 @@ export interface BubbleProps extends Omit<
   reactionsLabel?: string
   reactionsLayout?: BubbleReactionsLayout
   reactionsPlacement?: BubbleReactionsPlacement
+  reactionsVariant?: BubbleReactionVariant
   reactionAnimation?: BubbleReactionAnimation
   onReact?: (emoji: string, source: BubbleReactSource) => void
   quickReactions?: Array<string | BubbleQuickReaction>
@@ -131,6 +147,8 @@ export interface BubbleProps extends Omit<
   reactionPickerTooltip?: ReactionPickerTooltip
   reactionButton?: boolean
   reactionButtonIcon?: React.ReactNode
+  reactionButtonPlacement?: BubbleReactionButtonPlacement
+  classNames?: BubbleClassNames
   animate?: boolean
   maxReactions?: number
   reactionsOverflowLabel?: (count: number) => string
@@ -258,6 +276,7 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
       reactionsLabel,
       reactionsLayout,
       reactionsPlacement: reactionsPlacementProp,
+      reactionsVariant: reactionsVariantProp,
       reactionAnimation = 'burst',
       onReact,
       quickReactions,
@@ -275,6 +294,8 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
       reactionPickerTooltip,
       reactionButton = true,
       reactionButtonIcon,
+      reactionButtonPlacement = 'actions',
+      classNames,
       animate = false,
       maxReactions,
       reactionsOverflowLabel,
@@ -307,6 +328,7 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
     const actionsOutside = Boolean(actions) && actionsPlacement === 'outside'
     const reactionsPlacement =
       reactionsPlacementProp ?? group.reactionsPlacement ?? 'bottom'
+    const reactionsVariant = reactionsVariantProp ?? group.reactionsVariant
     const reactionsEdge = reactionsPlacement.startsWith('top')
       ? 'top'
       : 'bottom'
@@ -436,13 +458,22 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
       },
     })
     const showReactionButton = pickerEnabled && reactionButton
+    const buttonInReactions =
+      showReactionButton &&
+      reactionButtonPlacement === 'reactions' &&
+      reactions.length > 0
+    const buttonInActions = showReactionButton && !buttonInReactions
     const reactionButtonNode = showReactionButton && (
       <button
         type="button"
         aria-label={reactionPickerLabel}
         aria-controls={picker.open ? pickerId : undefined}
         data-testid="bubble-reaction-button"
-        className={styles.reactionButton}
+        data-placement={buttonInReactions ? 'reactions' : 'actions'}
+        className={cn(
+          buttonInReactions ? styles.reactionChipButton : styles.reactionButton,
+          classNames?.reactionButton
+        )}
         {...picker.buttonProps}
       >
         {reactionButtonIcon ?? <FiSmile aria-hidden="true" />}
@@ -453,15 +484,24 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
         .filter(option => option.icon !== undefined)
         .map(option => [option.emoji, option.icon])
     )
-    const shownReactions = iconFor.size
-      ? reactions.map(reaction =>
-          reaction.icon === undefined &&
-          typeof reaction.emoji === 'string' &&
-          iconFor.has(reaction.emoji)
-            ? { ...reaction, icon: iconFor.get(reaction.emoji) }
-            : reaction
-        )
-      : reactions
+    const optionFor = new Map(
+      pickerOptions.map(option => [option.emoji, option])
+    )
+    const shownReactions = reactions.map(reaction => {
+      const option =
+        typeof reaction.emoji === 'string'
+          ? optionFor.get(reaction.emoji)
+          : undefined
+      if (!option) return reaction
+      return {
+        ...reaction,
+        icon: reaction.icon ?? option.icon,
+        color: reaction.color ?? option.color,
+        variant: reaction.variant ?? option.variant,
+        className: reaction.className ?? option.className,
+        label: reaction.label ?? option.label,
+      }
+    })
     const selectedEmoji = new Set(
       reactions
         .filter(reaction => reaction.selected)
@@ -498,12 +538,18 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
     )
     const statusIcon =
       customStatusIcon !== undefined ? (
-        <span aria-hidden="true" className={styles.statusIcon}>
+        <span
+          aria-hidden="true"
+          className={cn(styles.statusIcon, classNames?.statusIcon)}
+        >
           {customStatusIcon}
         </span>
       ) : (
         StatusIcon && (
-          <StatusIcon aria-hidden="true" className={styles.statusIcon} />
+          <StatusIcon
+            aria-hidden="true"
+            className={cn(styles.statusIcon, classNames?.statusIcon)}
+          />
         )
       )
 
@@ -522,9 +568,12 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
         <span
           role={failed ? 'alert' : undefined}
           data-testid="bubble-status"
-          className={
-            inside ? styles.insideStatus({ status }) : styles.status({ status })
-          }
+          className={cn(
+            inside
+              ? styles.insideStatus({ status })
+              : styles.status({ status, variant }),
+            classNames?.status
+          )}
         >
           {statusIcon}
           <span className={statusTextShown ? undefined : 'sr-only'}>
@@ -536,7 +585,10 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
       )
 
     const headerTimeNode = (
-      <span data-testid="bubble-time" className={styles.headerTime}>
+      <span
+        data-testid="bubble-time"
+        className={cn(styles.headerTime, classNames?.time)}
+      >
         {time}
         {statusFollowsTime && renderStatus(false)}
       </span>
@@ -552,7 +604,10 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
       >
         {nameShown && headerInline && (
           <>
-            <span className={styles.headerName} title={nameTitle}>
+            <span
+              className={cn(styles.headerName, classNames?.name)}
+              title={nameTitle}
+            >
               {name}
             </span>
             <span aria-hidden="true" className={styles.headerDot}>
@@ -564,14 +619,20 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
         {nameShown && !headerInline && timeEdge === 'start' && (
           <>
             {headerTimeNode}
-            <span className={styles.headerName} title={nameTitle}>
+            <span
+              className={cn(styles.headerName, classNames?.name)}
+              title={nameTitle}
+            >
               {name}
             </span>
           </>
         )}
         {nameShown && !headerInline && timeEdge === 'end' && (
           <>
-            <span className={styles.headerName} title={nameTitle}>
+            <span
+              className={cn(styles.headerName, classNames?.name)}
+              title={nameTitle}
+            >
               {name}
             </span>
             {headerTimeNode}
@@ -581,7 +642,10 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
       </div>
     ) : (
       nameShown && (
-        <span className={styles.name({ flush })} title={nameTitle}>
+        <span
+          className={cn(styles.name({ flush }), classNames?.name)}
+          title={nameTitle}
+        >
           {name}
         </span>
       )
@@ -611,6 +675,9 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
             : onReactionClick
         }
         renderOverflow={renderReactionsOverflow}
+        className={classNames?.reactions}
+        variant={reactionsVariant}
+        addon={buttonInReactions && reactionButtonNode}
       />
     )
 
@@ -621,10 +688,13 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
           {anchorsGroup && (
             <div
               data-testid="bubble-floating-avatar"
-              className={styles.floatingAvatar({
-                side,
-                align: tailPlacement,
-              })}
+              className={cn(
+                styles.floatingAvatar({
+                  side,
+                  align: tailPlacement,
+                }),
+                classNames?.avatar
+              )}
             >
               {avatar}
             </div>
@@ -649,16 +719,19 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
     const body = (
       <div
         data-tail={showTail || undefined}
-        className={styles.body({
-          variant,
-          side,
-          position,
-          tail: showTail,
-          tailPlacement,
-          tailSpace: tailEnabled && !flush,
-          insideMeta: insideTime && !truncatedLines,
-          inlineMeta: insideTime && Boolean(truncatedLines),
-        })}
+        className={cn(
+          styles.body({
+            variant,
+            side,
+            position,
+            tail: showTail,
+            tailPlacement,
+            tailSpace: tailEnabled && !flush,
+            insideMeta: insideTime && !truncatedLines,
+            inlineMeta: insideTime && Boolean(truncatedLines),
+          }),
+          classNames?.body
+        )}
         {...(typing ? { role: 'status', 'aria-label': typingLabel } : {})}
         {...(pickerEnabled ? picker.bodyProps : {})}
       >
@@ -679,9 +752,14 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
         {insideTime && (
           <span
             data-testid="bubble-inside-meta"
-            className={styles.insideMeta({ float: !truncatedLines })}
+            className={cn(
+              styles.insideMeta({ float: !truncatedLines }),
+              classNames?.meta
+            )}
           >
-            <span data-testid="bubble-time">{time}</span>
+            <span data-testid="bubble-time" className={classNames?.time}>
+              {time}
+            </span>
             {statusFollowsTime && renderStatus(true)}
           </span>
         )}
@@ -730,6 +808,7 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
         className={cn(
           styles.root({ side, position, flush }),
           'group/bubble',
+          classNames?.root,
           className
         )}
         {...props}
@@ -737,9 +816,12 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
         {avatar && (
           <div
             aria-hidden={anchorsGroup && !floatingAvatar ? undefined : true}
-            className={styles.avatar({
-              visible: anchorsGroup && !floatingAvatar,
-            })}
+            className={cn(
+              styles.avatar({
+                visible: anchorsGroup && !floatingAvatar,
+              }),
+              classNames?.avatar
+            )}
           >
             {avatar}
           </div>
@@ -775,13 +857,21 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
           {reactionsEdge === 'bottom' && reactionsNode}
           {showMeta && (
             <div
-              className={styles.meta({
-                flush,
-                side,
-                align: META_ALIGN[timePlacement],
-              })}
+              data-testid="bubble-meta"
+              className={cn(
+                styles.meta({
+                  flush,
+                  side,
+                  align: META_ALIGN[timePlacement],
+                }),
+                classNames?.meta
+              )}
             >
-              {bottomTime && <span data-testid="bubble-time">{time}</span>}
+              {bottomTime && (
+                <span data-testid="bubble-time" className={classNames?.time}>
+                  {time}
+                </span>
+              )}
               {bottomStatus && renderStatus(false)}
               {failed && onRetry && (
                 <button
@@ -796,9 +886,15 @@ export const Bubble = forwardRef<HTMLDivElement, BubbleProps>(
           )}
         </div>
 
-        {(actionsOutside || showReactionButton) && (
-          <div className={styles.actions({ pinned: picker.open })}>
-            {reactionButtonNode}
+        {(actionsOutside || buttonInActions) && (
+          <div
+            data-testid="bubble-actions"
+            className={cn(
+              styles.actions({ pinned: picker.open }),
+              classNames?.actions
+            )}
+          >
+            {buttonInActions && reactionButtonNode}
             {actionsOutside && actions}
           </div>
         )}

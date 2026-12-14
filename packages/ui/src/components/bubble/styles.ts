@@ -18,6 +18,112 @@ export const BUBBLE_VARIANTS = [
   'destructive',
 ] as const
 
+const reactionTones = {
+  neutral: {
+    tint: 'bg-ds-neutral',
+    tintHover: 'hover:bg-ds-neutral-hovered',
+    border: 'border-ds-bold',
+    text: 'text-ds-subtle',
+    bold: 'bg-ds-neutral-bold',
+    boldHover: 'hover:bg-ds-neutral-bold-hovered',
+    onBold: 'text-ds-inverse',
+    ring: 'outline-(--border-color-ds-bold)',
+  },
+  primary: {
+    tint: 'bg-ds-selected',
+    tintHover: 'hover:bg-ds-selected-hovered',
+    border: 'border-ds-selected',
+    text: 'text-ds-selected',
+    bold: 'bg-ds-primary-bold',
+    boldHover: 'hover:bg-ds-primary-bold-hovered',
+    onBold: 'text-ds-inverse dark:text-ds-default',
+    ring: 'outline-(--border-color-ds-selected)',
+  },
+  success: {
+    tint: 'bg-ds-success',
+    tintHover: 'hover:bg-ds-success-hovered',
+    border: 'border-ds-success',
+    text: 'text-ds-success',
+    bold: 'bg-ds-success-bold',
+    boldHover: 'hover:bg-ds-success-bold-hovered',
+    onBold: 'text-ds-inverse dark:text-ds-default',
+    ring: 'outline-(--border-color-ds-success)',
+  },
+  info: {
+    tint: 'bg-ds-info',
+    tintHover: 'hover:bg-ds-info-hovered',
+    border: 'border-ds-info',
+    text: 'text-ds-info',
+    bold: 'bg-ds-info-bold',
+    boldHover: 'hover:bg-ds-info-bold-hovered',
+    onBold: 'text-ds-inverse dark:text-ds-default',
+    ring: 'outline-(--border-color-ds-info)',
+  },
+  warning: {
+    tint: 'bg-ds-warning',
+    tintHover: 'hover:bg-ds-warning-hovered',
+    border: 'border-ds-warning',
+    text: 'text-ds-warning',
+    bold: 'bg-ds-warning-bold',
+    boldHover: 'hover:bg-ds-warning-bold-hovered',
+    onBold: 'text-ds-warning-inverse',
+    ring: 'outline-(--border-color-ds-warning)',
+  },
+  destructive: {
+    tint: 'bg-ds-destructive',
+    tintHover: 'hover:bg-ds-destructive-hovered',
+    border: 'border-ds-destructive',
+    text: 'text-ds-destructive',
+    bold: 'bg-ds-destructive-bold',
+    boldHover: 'hover:bg-ds-destructive-bold-hovered',
+    onBold: 'text-ds-inverse dark:text-ds-default',
+    ring: 'outline-(--border-color-ds-destructive)',
+  },
+} as const
+
+export type ReactionTone = keyof typeof reactionTones
+export type ReactionFill = 'soft' | 'solid' | 'outline' | 'ghost'
+
+export const reactionAppearance = ({
+  color,
+  variant,
+  selected,
+  interactive,
+}: {
+  color?: ReactionTone
+  variant: ReactionFill
+  selected: boolean
+  interactive: boolean
+}) => {
+  const tone = reactionTones[color ?? (selected ? 'primary' : 'neutral')]
+  const looks: Record<ReactionFill, [string, string, string]> = {
+    soft: [
+      `border-transparent ${tone.tint} ${tone.text}`,
+      `${tone.border} ${tone.tint} ${tone.text}`,
+      tone.tintHover,
+    ],
+    solid: [
+      `border-transparent ${tone.bold} ${tone.onBold}`,
+      `border-transparent ${tone.bold} ${tone.onBold} outline-2 outline-offset-1 ${tone.ring}`,
+      tone.boldHover,
+    ],
+    outline: [
+      `${tone.border} bg-ds-elevation-surface ${tone.text}`,
+      `${tone.border} ${tone.tint} ${tone.text}`,
+      tone.tintHover,
+    ],
+    ghost: [
+      `border-transparent bg-transparent shadow-none ${tone.text}`,
+      `border-transparent ${tone.tint} shadow-none ${tone.text}`,
+      tone.tintHover,
+    ],
+  }
+  const [rest, active, hover] = looks[variant]
+  return [selected ? active : rest, interactive ? hover : '']
+    .filter(Boolean)
+    .join(' ')
+}
+
 export const styles = {
   root: cva('flex w-full items-end gap-(--bubble-avatar-gap)', {
     variants: {
@@ -286,10 +392,35 @@ export const styles = {
         sending: 'text-ds-subtlest',
         sent: 'text-ds-subtlest',
         delivered: 'text-ds-subtlest',
-        read: 'text-ds-selected',
+        read: '',
         error: 'text-ds-destructive',
       },
+      variant: {
+        primary: '',
+        success: '',
+        info: '',
+        destructive: '',
+        warning: '',
+        light: '',
+        outline: '',
+        ghost: '',
+      },
     },
+    compoundVariants: [
+      {
+        status: 'read',
+        variant: ['primary', 'light', 'outline', 'ghost'],
+        className: 'text-ds-selected',
+      },
+      { status: 'read', variant: 'success', className: 'text-ds-success' },
+      { status: 'read', variant: 'info', className: 'text-ds-info' },
+      {
+        status: 'read',
+        variant: 'destructive',
+        className: 'text-ds-destructive',
+      },
+      { status: 'read', variant: 'warning', className: 'text-ds-warning' },
+    ],
   }),
   statusIcon: 'inline-flex size-3.5 shrink-0 [&>svg]:size-full',
   reactions: cva('relative flex flex-nowrap gap-0.5', {
@@ -379,7 +510,7 @@ export const styles = {
     }
   ),
   detailsEmoji:
-    'inline-flex size-4 shrink-0 items-center justify-center text-sm leading-none [&>img]:size-full [&>svg]:size-full',
+    'inline-flex size-4 shrink-0 items-center justify-center text-body-md leading-none [&>img]:size-full [&>svg]:size-full',
   detailsName: 'flex-1 truncate font-semibold',
   detailsCount: 'text-label-sm text-ds-subtle tabular-nums',
   detailsUsers: 'flex flex-col gap-0.5 ps-space-sm',
@@ -390,7 +521,7 @@ export const styles = {
   detailsOthers: 'px-space-xs py-0.5 text-label-xs text-ds-subtle',
   summaryEmoji: 'inline-flex items-center -space-x-0.5',
   emoji:
-    'inline-flex size-3 items-center justify-center text-xs leading-none [&>img]:size-full [&>svg]:size-full',
+    'inline-flex size-3 items-center justify-center text-label-sm leading-none [&>img]:size-full [&>svg]:size-full',
   emojiWrap: 'relative inline-flex',
   emojiMotion: cva('inline-flex items-center motion-reduce:animate-none', {
     variants: {
@@ -404,8 +535,10 @@ export const styles = {
   }),
   reactionButton:
     'inline-flex size-7 cursor-pointer items-center justify-center rounded-full text-ds-subtle hover:bg-ds-neutral-subtle-hovered hover:text-ds-default focus-visible:outline-2 focus-visible:outline-(--border-color-ds-focused) aria-expanded:bg-ds-neutral-subtle aria-expanded:text-ds-default [&>svg]:size-4',
+  reactionChipButton:
+    'inline-flex h-5 cursor-pointer items-center justify-center rounded-full border border-ds-default bg-ds-elevation-surface px-1.5 text-ds-subtle shadow-[0_0_0_2px_var(--background-color-ds-elevation-surface)] transition-colors duration-(--duration-ds-fast) hover:bg-ds-neutral-subtle-hovered hover:text-ds-default focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--border-color-ds-focused) aria-expanded:border-ds-selected aria-expanded:bg-ds-selected aria-expanded:text-ds-selected [&>img]:size-3 [&>svg]:size-3',
   heart:
-    'pointer-events-none absolute inset-0 z-10 flex items-center justify-center text-4xl leading-none drop-shadow-md animate-ds-heart motion-reduce:hidden [&>img]:size-10 [&>svg]:size-10',
+    'pointer-events-none absolute inset-0 z-10 flex items-center justify-center text-heading-3xl leading-none drop-shadow-md animate-ds-heart motion-reduce:hidden [&>img]:size-10 [&>svg]:size-10',
   retry:
     'cursor-pointer rounded-sm font-semibold text-ds-destructive underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--border-color-ds-focused)',
   actions: cva(

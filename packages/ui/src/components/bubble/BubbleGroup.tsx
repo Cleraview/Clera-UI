@@ -10,6 +10,7 @@ import type {
   BubbleTimePlacement,
   BubbleVariant,
 } from './Bubble'
+import type { BubbleReactionVariant } from './reactionUtils'
 import { BubbleGroupContext } from './context'
 
 export interface BubbleGroupProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -19,6 +20,7 @@ export interface BubbleGroupProps extends React.HTMLAttributes<HTMLDivElement> {
   avatarAlign?: BubbleAvatarAlign
   timePlacement?: BubbleTimePlacement
   reactionsPlacement?: BubbleReactionsPlacement
+  reactionsVariant?: BubbleReactionVariant
   name?: React.ReactNode
   tail?: boolean
   children: React.ReactNode
@@ -40,6 +42,7 @@ export const BubbleGroup = forwardRef<HTMLDivElement, BubbleGroupProps>(
       avatarAlign,
       timePlacement,
       reactionsPlacement,
+      reactionsVariant,
       name,
       tail,
       className,
@@ -57,6 +60,7 @@ export const BubbleGroup = forwardRef<HTMLDivElement, BubbleGroupProps>(
         avatarAlign,
         timePlacement,
         reactionsPlacement,
+        reactionsVariant,
         name,
         tail,
       }),
@@ -67,6 +71,7 @@ export const BubbleGroup = forwardRef<HTMLDivElement, BubbleGroupProps>(
         avatarAlign,
         timePlacement,
         reactionsPlacement,
+        reactionsVariant,
         name,
         tail,
       ]

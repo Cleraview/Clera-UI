@@ -9,6 +9,7 @@ import type {
   BubbleTimePlacement,
   BubbleVariant,
 } from './Bubble'
+import type { BubbleReactionVariant } from './reactionUtils'
 
 export interface BubbleGroupContextValue {
   side?: BubbleSide
@@ -17,6 +18,7 @@ export interface BubbleGroupContextValue {
   avatarAlign?: BubbleAvatarAlign
   timePlacement?: BubbleTimePlacement
   reactionsPlacement?: BubbleReactionsPlacement
+  reactionsVariant?: BubbleReactionVariant
   name?: React.ReactNode
   position?: BubblePosition
   tail?: boolean

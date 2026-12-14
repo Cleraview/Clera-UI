@@ -19,6 +19,30 @@ const images = [
 ]
 
 describe('components/Bubble parts', () => {
+  it('shows a view hint on clickable image tiles only', () => {
+    const { container, rerender } = render(
+      <BubbleImage images={images.slice(0, 2)} />
+    )
+    expect(screen.queryByTestId('bubble-image-hover')).not.toBeInTheDocument()
+    rerender(
+      <BubbleImage
+        images={images.slice(0, 2)}
+        onImageClick={jest.fn()}
+        icons={{ view: <svg data-testid="own-view" /> }}
+      />
+    )
+    expect(screen.getAllByTestId('bubble-image-hover')).toHaveLength(2)
+    expect(screen.getAllByTestId('own-view')).toHaveLength(2)
+    expect(container.querySelector('img')).toHaveClass(
+      'group-hover/tile:scale-105'
+    )
+  })
+
+  it('skips the view hint on the tile that counts hidden photos', () => {
+    render(<BubbleImage images={images} max={2} onImageClick={jest.fn()} />)
+    expect(screen.getAllByTestId('bubble-image-hover')).toHaveLength(1)
+  })
+
   beforeAll(() => {
     jest
       .spyOn(HTMLMediaElement.prototype, 'play')

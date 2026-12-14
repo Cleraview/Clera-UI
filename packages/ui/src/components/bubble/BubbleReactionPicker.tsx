@@ -11,12 +11,16 @@ import {
   type ReactionPickerSize,
   type ReactionPickerTooltip,
 } from '@/components/reaction-picker'
+import type { BubbleReactionAppearance } from './reactionUtils'
 
-export type BubbleQuickReaction = ReactionPickerOption
+export type BubbleQuickReaction = ReactionPickerOption &
+  BubbleReactionAppearance
 
 export const DEFAULT_QUICK_REACTIONS = DEFAULT_REACTIONS
 
-export const toQuickReaction = toReactionOption
+export const toQuickReaction = (
+  option: string | BubbleQuickReaction
+): BubbleQuickReaction => toReactionOption(option)
 
 export type BubbleReactionPickerPlacement = 'top' | 'bottom' | 'left' | 'right'
 

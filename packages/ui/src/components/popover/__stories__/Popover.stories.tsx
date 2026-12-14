@@ -92,7 +92,13 @@ const meta: Meta<typeof Popover> = {
     openOn: 'click',
     openDelay: 200,
     closeDelay: 300,
+    anchor: 'trigger' as never,
+    defaultOpen: false,
     onOpenChange: 'on' as never,
+    onOpenAutoFocus: 'off' as never,
+    onCloseAutoFocus: 'off' as never,
+    onEscapeKeyDown: 'off' as never,
+    onInteractOutside: 'off' as never,
   },
 }
 
@@ -314,7 +320,7 @@ export const Toolbar: Story = {
             key={emoji}
             type="button"
             aria-label={emoji}
-            className="inline-flex size-8 cursor-pointer items-center justify-center rounded-full text-xl hover:bg-ds-neutral-subtle-hovered"
+            className="inline-flex size-8 cursor-pointer items-center justify-center rounded-full text-heading-lg hover:bg-ds-neutral-subtle-hovered"
             onClick={action(emoji)}
           >
             {emoji}

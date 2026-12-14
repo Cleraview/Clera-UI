@@ -49,9 +49,19 @@ export const imageArgTypes: Partial<ArgTypes<BubbleImageProps>> = {
       defaultValue: { summary: '"N more photos"' },
     },
   },
+  icons: {
+    control: false,
+    description:
+      'Your own icon for the view hint that shows when a clickable tile is hovered or focused.',
+    table: {
+      type: { summary: '{ view?: ReactNode }' },
+      defaultValue: { summary: '<FiMaximize2 />' },
+    },
+  },
   onImageClick: {
     control: false,
-    description: 'Makes each tile a button, for example to open a viewer.',
+    description:
+      'Makes each tile a button, for example to open a viewer. Tiles then zoom in a little, dim and show a view icon on hover or keyboard focus.',
     table: {
       type: { summary: '(index: number) => void' },
       defaultValue: { summary: '-' },

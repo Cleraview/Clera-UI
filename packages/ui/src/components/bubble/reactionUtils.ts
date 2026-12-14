@@ -5,7 +5,30 @@ export interface BubbleReactionUser {
   time?: React.ReactNode
 }
 
-export interface BubbleReaction {
+export const BUBBLE_REACTION_COLORS = [
+  'neutral',
+  'primary',
+  'success',
+  'info',
+  'warning',
+  'destructive',
+] as const
+export const BUBBLE_REACTION_VARIANTS = [
+  'soft',
+  'solid',
+  'outline',
+  'ghost',
+] as const
+export type BubbleReactionColor = (typeof BUBBLE_REACTION_COLORS)[number]
+export type BubbleReactionVariant = (typeof BUBBLE_REACTION_VARIANTS)[number]
+
+export interface BubbleReactionAppearance {
+  color?: BubbleReactionColor
+  variant?: BubbleReactionVariant
+  className?: string
+}
+
+export interface BubbleReaction extends BubbleReactionAppearance {
   id?: string
   emoji: React.ReactNode
   icon?: React.ReactNode
@@ -37,6 +60,15 @@ export const nameOf = (reaction: BubbleReaction) =>
 
 export const reactionKey = (reaction: BubbleReaction, index: number) =>
   reaction.id ?? (nameOf(reaction) || String(index))
+
+export const appearanceOf = (
+  reaction: BubbleReactionAppearance,
+  fallback?: BubbleReactionVariant
+) => {
+  const variant = reaction.variant ?? fallback
+  if (!variant && !reaction.color) return null
+  return { variant: variant ?? 'soft', color: reaction.color }
+}
 
 export const describeReaction = (reaction: BubbleReaction) => {
   const count = countOf(reaction)

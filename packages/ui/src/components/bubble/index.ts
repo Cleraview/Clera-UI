@@ -9,6 +9,9 @@ export type {
   BubbleReactionsPlacement,
   BubbleStatus,
   BubbleActionsPlacement,
+  BubbleReactionButtonPlacement,
+  BubbleSlot,
+  BubbleClassNames,
   BubbleReactSource,
   BubbleReactionChangeSource,
   BubbleReactionsChange,
@@ -25,6 +28,9 @@ export type {
   BubbleReactionsLayout,
   BubbleReactionsOverflowContext,
   BubbleReactionsTooltip,
+  BubbleReactionAppearance,
+  BubbleReactionColor,
+  BubbleReactionVariant,
 } from './BubbleReactions'
 export { DEFAULT_QUICK_REACTIONS } from './BubbleReactionPicker'
 export type {

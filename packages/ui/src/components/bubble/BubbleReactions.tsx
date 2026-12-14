@@ -4,10 +4,12 @@ import { useEffect, useRef } from 'react'
 import { AnimatedNumber, Burst } from '@/components/animate'
 import { Tooltip } from '@/components/tooltip'
 import { useBurst } from '@/hooks/use-burst'
+import { cn } from '@/utils/tailwind/tailwind'
 import { usePresenceList, type PresenceProps } from '@/hooks/use-presence'
-import { styles } from './styles'
+import { reactionAppearance, styles } from './styles'
 import { BubbleReactionDetails } from './BubbleReactionDetails'
 import {
+  appearanceOf,
   countOf,
   defaultOthersLabel,
   describeReaction,
@@ -17,6 +19,7 @@ import {
   reactionKey,
   whoReacted,
   type BubbleReaction,
+  type BubbleReactionVariant,
   type IndexedReaction,
 } from './reactionUtils'
 
@@ -24,7 +27,10 @@ export {
   formatReactionCount,
   reactionKey,
   type BubbleReaction,
+  type BubbleReactionAppearance,
+  type BubbleReactionColor,
   type BubbleReactionUser,
+  type BubbleReactionVariant,
 } from './reactionUtils'
 
 export type BubbleReactionsLayout = 'chips' | 'summary'
@@ -45,6 +51,9 @@ export interface BubbleReactionsProps {
   flush?: boolean
   align?: 'side' | 'left' | 'right'
   edge?: 'top' | 'bottom'
+  className?: string
+  addon?: React.ReactNode
+  variant?: BubbleReactionVariant
   layout?: BubbleReactionsLayout
   max?: number
   label?: string
@@ -131,6 +140,26 @@ type Wrap = (trigger: React.ReactElement, items: Indexed[]) => React.ReactNode
 
 type TipFor = (reaction: BubbleReaction) => React.ReactNode
 
+const chipClass = (
+  reaction: BubbleReaction | null,
+  selected: boolean,
+  interactive: boolean,
+  fallback?: BubbleReactionVariant
+) => {
+  const appearance = appearanceOf(reaction ?? {}, fallback)
+  return cn(
+    styles.reaction({ selected, interactive }),
+    appearance &&
+      reactionAppearance({
+        color: appearance.color,
+        variant: appearance.variant,
+        selected,
+        interactive,
+      }),
+    reaction?.className
+  )
+}
+
 const defaultOverflowLabel = (count: number) =>
   `${count} more ${count === 1 ? 'reaction' : 'reactions'}`
 
@@ -141,6 +170,9 @@ export const BubbleReactions = ({
   flush = false,
   align = 'side',
   edge = 'bottom',
+  className,
+  addon,
+  variant,
   layout = 'chips',
   max = 4,
   label = 'Reactions',
@@ -155,8 +187,18 @@ export const BubbleReactions = ({
     if (tooltip === false) return null
     if (typeof tooltip === 'function') return tooltip(reaction)
     const people = whoReacted(reaction, othersLabel)
-    if (!people) return null
     const name = nameOf(reaction)
+    if (!people) {
+      if (!reaction.label) return null
+      const count = countOf(reaction)
+      return (
+        <span className={styles.tip}>
+          <span className={styles.tipName}>
+            {count > 1 ? `${name} · ${formatReactionCount(count)}` : name}
+          </span>
+        </span>
+      )
+    }
     return (
       <span className={styles.tip}>
         {name && <span className={styles.tipName}>{name}</span>}
@@ -201,7 +243,10 @@ export const BubbleReactions = ({
       <div
         data-testid="bubble-reactions"
         data-layout="summary"
-        className={styles.reactions({ side, overlap, flush, align, edge })}
+        className={cn(
+          styles.reactions({ side, overlap, flush, align, edge }),
+          className
+        )}
       >
         {wrap(
           <SummaryPill
@@ -210,9 +255,11 @@ export const BubbleReactions = ({
             total={total}
             selected={reactions.some(reaction => reaction.selected)}
             animation={animation}
+            variant={variant}
           />,
           indexed
         )}
+        {addon}
       </div>
     )
   }
@@ -226,6 +273,9 @@ export const BubbleReactions = ({
       flush={flush}
       align={align}
       edge={edge}
+      className={className}
+      addon={addon}
+      variant={variant}
       max={max}
       label={label}
       animation={animation}
@@ -244,6 +294,7 @@ interface SummaryPillProps extends React.ButtonHTMLAttributes<HTMLButtonElement>
   total: number
   selected: boolean
   animation: BubbleReactionAnimation
+  variant?: BubbleReactionVariant
 }
 
 const SummaryPill = ({
@@ -252,6 +303,7 @@ const SummaryPill = ({
   total,
   selected,
   animation,
+  variant,
   ...props
 }: SummaryPillProps) => {
   const motion = useReactMotion(selected, animation)
@@ -260,7 +312,7 @@ const SummaryPill = ({
       type="button"
       aria-label={accessibleName}
       data-testid="bubble-reactions-summary"
-      className={styles.reaction({ selected, interactive: true })}
+      className={chipClass(null, selected, true, variant)}
       {...props}
     >
       <ReactEmoji motion={motion} animation={animation}>
@@ -288,6 +340,7 @@ interface ReactionChipProps {
   index: number
   animation: BubbleReactionAnimation
   presence: PresenceProps
+  variant?: BubbleReactionVariant
   onReactionClick?: (reaction: BubbleReaction, index: number) => void
   details: Wrap
   tipFor: TipFor
@@ -298,6 +351,7 @@ const ReactionChip = ({
   index,
   animation,
   presence,
+  variant,
   onReactionClick,
   details,
   tipFor,
@@ -327,10 +381,12 @@ const ReactionChip = ({
     </>
   )
   const showsDetails = !onReactionClick && Boolean(reaction.users?.length)
-  const className = styles.reaction({
+  const className = chipClass(
+    reaction,
     selected,
-    interactive: Boolean(onReactionClick) || showsDetails,
-  })
+    Boolean(onReactionClick) || showsDetails,
+    variant
+  )
   const tip = exiting ? null : tipFor(reaction)
   const withTip = (node: React.ReactElement) =>
     tip ? (
@@ -357,34 +413,35 @@ const ReactionChip = ({
       ),
       [{ reaction, index }]
     )
-  return onReactionClick ? (
-    withTip(
-      <button
-        type="button"
-        aria-label={describeReaction(reaction)}
-        aria-pressed={selected}
-        aria-hidden={exiting || undefined}
-        tabIndex={exiting ? -1 : undefined}
-        data-testid="bubble-reaction"
-        className={className}
-        onClick={() => onReactionClick(reaction, index)}
-        {...presence}
-      >
-        {content}
-      </button>
-    )
-  ) : (
-    <span
-      role="img"
-      aria-label={describeReaction(reaction)}
-      aria-hidden={exiting || undefined}
-      data-testid="bubble-reaction"
-      className={className}
-      {...presence}
-    >
-      {content}
-    </span>
-  )
+  return onReactionClick
+    ? withTip(
+        <button
+          type="button"
+          aria-label={describeReaction(reaction)}
+          aria-pressed={selected}
+          aria-hidden={exiting || undefined}
+          tabIndex={exiting ? -1 : undefined}
+          data-testid="bubble-reaction"
+          className={className}
+          onClick={() => onReactionClick(reaction, index)}
+          {...presence}
+        >
+          {content}
+        </button>
+      )
+    : withTip(
+        <span
+          role="img"
+          aria-label={describeReaction(reaction)}
+          aria-hidden={exiting || undefined}
+          tabIndex={tip ? 0 : undefined}
+          data-testid="bubble-reaction"
+          className={className}
+          {...presence}
+        >
+          {content}
+        </span>
+      )
 }
 
 interface ReactionChipsProps {
@@ -395,6 +452,9 @@ interface ReactionChipsProps {
   flush: boolean
   align: 'side' | 'left' | 'right'
   edge: 'top' | 'bottom'
+  className?: string
+  addon?: React.ReactNode
+  variant?: BubbleReactionVariant
   max: number
   label: string
   animation: BubbleReactionAnimation
@@ -416,6 +476,9 @@ const ReactionChips = ({
   flush,
   align,
   edge,
+  className,
+  addon,
+  variant,
   max,
   label,
   animation,
@@ -439,7 +502,10 @@ const ReactionChips = ({
       aria-label={label}
       data-testid="bubble-reactions"
       data-layout="chips"
-      className={styles.reactions({ side, overlap, flush, align, edge })}
+      className={cn(
+        styles.reactions({ side, overlap, flush, align, edge }),
+        className
+      )}
     >
       {shown.map(entry => (
         <ReactionChip
@@ -448,6 +514,7 @@ const ReactionChips = ({
           index={entry.item.index}
           animation={animation}
           presence={entry.props}
+          variant={variant}
           onReactionClick={onReactionClick}
           details={details}
           tipFor={tipFor}
@@ -459,12 +526,13 @@ const ReactionChips = ({
             type="button"
             aria-label={overflowLabel(hidden.length)}
             data-testid="bubble-reactions-overflow"
-            className={styles.reaction({ selected: false, interactive: true })}
+            className={chipClass(null, false, true, variant)}
           >
             <span aria-hidden="true">+{hidden.length}</span>
           </button>,
           hidden
         )}
+      {addon}
     </div>
   )
 }

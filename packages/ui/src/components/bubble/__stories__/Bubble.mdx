@@ -27,6 +27,8 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
     -   **Delivery**: `status` shows sending, sent, delivered and read, and a failed message gets "Not sent" with a retry button.
     -   **More than text**: `attachments` takes files or media, `actions` adds buttons like reply, and `typing` shows that someone is writing.
     -   **Reacting**: `defaultReactions` gives a bubble its own reactions. It adds a reaction picker that opens on hover, click, long press or double click, makes each chip a toggle and plays every reaction animation, with no state of your own.
+    -   **Styling**: `classNames` styles any part, like the time or the ticks, and each reaction can have its own `color` and `variant`, all with design tokens. See Custom Time and Status and Reaction Colors.
+    -   **Photos**: `BubbleImage` reports clicks with `onImageClick`, so you can open every photo in the chat in a `Lightbox`.
     -   **Motion**: `animate` pops new messages in from the sender side. Every animation turns off when the user asks their system to reduce motion.
 
     <br />
@@ -63,17 +65,11 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
     <br />
 
-    ### **Sent**
+    #### **Sent**
 
     Your own message sits on the `end` side in the primary color, with its delivery status next to the time.
 
-    <Canvas>
-      <Canvas.Story>
-        <Story of={BubbleStories.Sent} />
-      </Canvas.Story>
-
-      <Canvas.Source>
-        <Source className="my-0!" dark code={`
+    <Source className="my-0!" dark code={`
           import { Bubble } from '@clera/ui'
 
           export function SentMessage() {
@@ -84,8 +80,6 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
             )
           }
         `} />
-      </Canvas.Source>
-    </Canvas>
 
     <br />
 
@@ -129,17 +123,11 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
     <br />
 
-    ### **Ghost**
+    #### **Ghost**
 
     `ghost` drops the background and border so a message reads as plain text, for feeds and threads. The name, text, time and reactions all start on the same edge, and the text starts where text in a regular bubble does, so both kinds line up in one conversation. A ghost message never shows a tail.
 
-    <Canvas>
-      <Canvas.Story>
-        <Story of={BubbleStories.Ghost} />
-      </Canvas.Story>
-
-      <Canvas.Source>
-        <Source className="my-0!" dark code={`
+    <Source className="my-0!" dark code={`
           import { Avatar, Bubble, BubbleGroup, type BubbleReaction } from '@clera/ui'
 
           const AMARA_AVATAR = <Avatar name="Amara Okafor" src="/avatars/amara.jpg" size="sm" />
@@ -156,14 +144,12 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
             )
           }
         `} />
-      </Canvas.Source>
-    </Canvas>
 
     <br />
 
     ### **Statuses**
 
-    The icon next to the time shows where your message is. Read turns it to the selected color. A failed message always shows its error, even in the middle of a run, and a retry button when you pass `onRetry`. See Error Messages below to change the text or icon.
+    The icon next to the time shows where your message is. Read takes a color that matches the bubble, see Status Colors below. A failed message always shows its error, even in the middle of a run, and a retry button when you pass `onRetry`. See Error Messages below to change the text or icon.
 
     <Canvas>
       <Canvas.Story>
@@ -191,22 +177,136 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
       </Canvas.Source>
     </Canvas>
 
+    #### **Status Colors**
+
+    Sending, sent and delivered ticks stay neutral, so only a read message stands out. Under or beside the bubble the read ticks use the text token of the bubble variant, never its background color, so a warning bubble gets dark orange ticks and not yellow ones. Inside the bubble every tick uses the bubble text color.
+
+    | `variant` | Read ticks outside the bubble |
+    | --- | --- |
+    | `primary`, `light`, `outline`, `ghost` | `text-ds-selected` |
+    | `success` | `text-ds-success` |
+    | `info` | `text-ds-info` |
+    | `warning` | `text-ds-warning` |
+    | `destructive` | `text-ds-destructive` |
+
+    <Source className="my-0!" dark code={`
+          import { Bubble } from '@clera/ui'
+
+          export function ReadReceipts() {
+            return (
+              <div className="flex flex-col gap-space-sm">
+                <Bubble side="end" variant="primary" time="9:41" status="read">
+                  Violet ticks for your own messages.
+                </Bubble>
+                <Bubble side="end" variant="warning" time="9:42" status="read">
+                  Dark orange ticks, readable on the page.
+                </Bubble>
+                <Bubble side="end" variant="warning" time="9:43" status="read" timePlacement="inside">
+                  Inside the bubble the ticks use the bubble text color.
+                </Bubble>
+              </div>
+            )
+          }
+        `} />
+
     <br />
 
-    ### **Status Time**
+    #### **Custom Time and Status**
+
+    `classNames` takes a class for each part of the bubble. Your classes are merged after the defaults, so they win over the built in colors and sizes. Use design token classes like `text-ds-success` so the colors follow light and dark themes. Pair it with `statusIcons` to draw the ticks with your own icons. When the time sits inside the bubble, pick colors that read on that bubble, like the `outline` one here.
+
+    | Key | Part it styles |
+    | --- | --- |
+    | `root` | The whole row, same as `className` |
+    | `avatar` | The avatar wrapper |
+    | `name` | The sender name |
+    | `body` | The bubble itself |
+    | `time` | The time, wherever `timePlacement` puts it |
+    | `meta` | The row that holds the time and status, under or inside the bubble |
+    | `status` | The status icon and its hidden text |
+    | `statusIcon` | The status icon, built in or from `statusIcons` |
+    | `reactions` | The reaction row |
+    | `reactionButton` | The add reaction button, in both placements |
+    | `actions` | The actions beside the bubble |
+
+    <Source className="my-0!" dark code={`
+          import { FiEye, FiWifiOff } from 'react-icons/fi'
+          import { Bubble, type BubbleClassNames, type BubbleStatus } from '@clera/ui'
+
+          const STATUS_ICONS: Partial<Record<BubbleStatus, React.ReactNode>> = {
+            read: <FiEye />,
+            error: <FiWifiOff />,
+          }
+
+          const META_CLASSES: BubbleClassNames = {
+            time: 'font-semibold text-ds-subtle',
+            status: 'text-ds-success',
+            statusIcon: 'size-4',
+          }
+
+          export function StyledReceipts() {
+            return (
+              <div className="flex flex-col gap-space-sm">
+                <Bubble side="end" time="9:41" status="read" statusIcons={STATUS_ICONS} classNames={META_CLASSES}>
+                  Booked the small room for 3.
+                </Bubble>
+                <Bubble
+                  side="end"
+                  variant="outline"
+                  time="9:42"
+                  timePlacement="inside"
+                  status="read"
+                  statusIcons={STATUS_ICONS}
+                  classNames={META_CLASSES}
+                >
+                  I will bring the printed agenda.
+                </Bubble>
+              </div>
+            )
+          }
+        `} />
+
+    Every key works the same way, so you can restyle the name, the bubble or the reaction row too.
+
+    <Source className="my-0!" dark code={`
+          import { Avatar, Bubble, type BubbleClassNames, type BubbleReaction } from '@clera/ui'
+
+          const ANNOUNCEMENT_CLASSES: BubbleClassNames = {
+            name: 'text-ds-brand',
+            body: 'rounded-md border border-ds-brand',
+            reactions: 'gap-space-xs',
+            reactionButton: 'text-ds-brand',
+          }
+
+          const REACTIONS: BubbleReaction[] = [{ emoji: '🎉', count: 8, label: 'Party' }]
+
+          const TEAM_AVATAR = <Avatar name="Clera Team" size="sm" />
+
+          export function Announcement() {
+            return (
+              <Bubble
+                name="Clera Team"
+                avatar={TEAM_AVATAR}
+                time="10:00"
+                defaultReactions={REACTIONS}
+                classNames={ANNOUNCEMENT_CLASSES}
+              >
+                Version 2.4 is out today.
+              </Bubble>
+            )
+          }
+        `} />
+
+    <br />
+
+    #### **Status Time**
 
     Pass `statusTime` with the moment the message reached its status. Hovering the status icon shows a tooltip like "Read on Jan 5, 2026 at 4:32 PM", written in the reader's locale. Screen readers hear the same sentence in place of the plain status word, so it does not depend on hover.
 
     -   `statusTime` takes a `Date`, a timestamp or a date string. A string that is not a date is shown as it is, like "Seen just now".
     -   `formatStatusTime` writes your own sentence. It receives the date, the status and its label from `statusLabels`, so translated labels carry over. The default is exported as `formatBubbleStatusTime`.
 
-    <Canvas>
-      <Canvas.Story>
-        <Story of={BubbleStories.StatusTime} />
-      </Canvas.Story>
-
-      <Canvas.Source>
-        <Source className="my-0!" dark code={`
+    <Source className="my-0!" dark code={`
           import { Bubble, type BubbleProps } from '@clera/ui'
 
           const formatReadTime: BubbleProps['formatStatusTime'] = (time, _status, label) =>
@@ -230,22 +330,14 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
             )
           }
         `} />
-      </Canvas.Source>
-    </Canvas>
 
     <br />
 
-    ### **Error Messages**
+    #### **Error Messages**
 
     Say why a message failed with `errorMessage`, and swap the alert icon with `statusIcons.error`. `statusIcons` takes your own icon for any status, like a custom read receipt. Pass `errorMessage={false}` to show only the icon. Screen readers still hear "Not sent", or `statusLabels.error` when you set it.
 
-    <Canvas>
-      <Canvas.Story>
-        <Story of={BubbleStories.ErrorMessages} />
-      </Canvas.Story>
-
-      <Canvas.Source>
-        <Source className="my-0!" dark code={`
+    <Source className="my-0!" dark code={`
           import { FiWifiOff, FiXOctagon } from 'react-icons/fi'
           import { Bubble } from '@clera/ui'
 
@@ -274,8 +366,6 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
             )
           }
         `} />
-      </Canvas.Source>
-    </Canvas>
 
     <br />
 
@@ -317,17 +407,11 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
     <br />
 
-    ### **Tail**
+    #### **Tail**
 
     Set `tail` on a message or a `BubbleGroup` to point the bubble at the sender. Only a single message or the last one in a run gets the tail, so a run reads as one speech bubble. Every message in the run keeps room for the tail, with or without an avatar, so the run stays lined up. It mirrors for your own messages and keeps the border on `outline`.
 
-    <Canvas>
-      <Canvas.Story>
-        <Story of={BubbleStories.Tail} />
-      </Canvas.Story>
-
-      <Canvas.Source>
-        <Source className="my-0!" dark code={`
+    <Source className="my-0!" dark code={`
           import { Avatar, Bubble, BubbleGroup } from '@clera/ui'
 
           const DANIELA_AVATAR = <Avatar name="Daniela Moore" src="/avatars/daniela.jpg" size="sm" />
@@ -352,20 +436,39 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
             )
           }
         `} />
-      </Canvas.Source>
-    </Canvas>
 
     <br />
 
-    ### **Time Placement**
+    #### **Avatar Alignment**
+
+    Set `avatarAlign` on a message or a `BubbleGroup` to choose where the avatar sits. The default `bottom` lines it up with the bottom of the whole message, below the time and reactions. With `bubble` it is centered on the bubble and the tail points at it from the middle of the side. With `top` the avatar and the tail move to the top of the first message in the run, the way many group chats show them.
+
+    <Source className="my-0!" dark code={`
+          import { Avatar, Bubble, BubbleGroup, type BubbleAvatarAlign } from '@clera/ui'
+
+          const DANIELA_AVATAR = <Avatar name="Daniela Moore" src="/avatars/daniela.jpg" size="sm" />
+
+          export function AlignedMessages({ align }: { align: BubbleAvatarAlign }) {
+            return (
+              <BubbleGroup name="Daniela Moore" avatar={DANIELA_AVATAR} avatarAlign={align} tail>
+                <Bubble>Morning!</Bubble>
+                <Bubble time="9:41">Can you take a look before lunch?</Bubble>
+              </BubbleGroup>
+            )
+          }
+        `} />
+
+    <br />
+
+    ### **Placement**
 
     Set `timePlacement` on a message or a `BubbleGroup` to move the time. The default `bottom` keeps it under the bubble on the sender side, and `bottom-left` or `bottom-right` pin it to one edge. `top-left` and `top-right` put it above the bubble, and `name` joins it to the sender name as "Amara Okafor · 9:36 AM". When a top time lands on the same side as the name it joins the name, so the two never overlap, and a long name is shortened before the time is. `inside` tucks the time into the corner of the bubble like most mobile chats.
 
-    The status of your own message moves with the time. A failed status and its retry button always stay under the bubble so they are easy to spot. In a run, bottom places show on the last message, top places and `name` on the first one, and `inside` on every message that has a `time`.
+    The status of your own message moves with the time. A failed status and its retry button always stay under the bubble so they are easy to spot. In a run, bottom places show on the last message, top places and `name` on the first one, and `inside` on every message that has a `time`. The example puts reactions on every message, so change `reactionsPlacement`, `reactionButtonPlacement` and `avatarAlign` in the controls to see how they fit around each time placement.
 
     <Canvas>
       <Canvas.Story>
-        <Story of={BubbleStories.TimePlacement} />
+        <Story of={BubbleStories.Placement} />
       </Canvas.Story>
 
       <Canvas.Source>
@@ -394,72 +497,78 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
     <br />
 
-    ### **Avatar Alignment**
+    #### **Reactions Placement**
 
-    Set `avatarAlign` on a message or a `BubbleGroup` to choose where the avatar sits. The default `bottom` lines it up with the bottom of the whole message, below the time and reactions. With `bubble` it is centered on the bubble and the tail points at it from the middle of the side. With `top` the avatar and the tail move to the top of the first message in the run, the way many group chats show them.
+    Set `reactionsPlacement` on a message or a `BubbleGroup` to move the reaction chips. The default `bottom` hangs them on the bottom edge on the sender side, and the other values pin them to a corner. Top chips sit between the name and the bubble, so they never cover the name or a time placed on top. Bottom chips stay above the time row, and they stop overlapping the bubble when the time is `inside` it. If corner actions share a corner with the chips, the actions move to the other side.
 
-    <Canvas>
-      <Canvas.Story>
-        <Story of={BubbleStories.AvatarAlign} />
-      </Canvas.Story>
+    <Source className="my-0!" dark code={`
+          import { Bubble, type BubbleProps, type BubbleReaction } from '@clera/ui'
 
-      <Canvas.Source>
-        <Source className="my-0!" dark code={`
-          import { Avatar, Bubble, BubbleGroup, type BubbleAvatarAlign } from '@clera/ui'
+          const INITIAL_REACTIONS: BubbleReaction[] = [
+            { emoji: '👍', count: 3, label: 'Thumbs up' },
+            { emoji: '❤️', count: 1, label: 'Heart' },
+          ]
 
-          const DANIELA_AVATAR = <Avatar name="Daniela Moore" src="/avatars/daniela.jpg" size="sm" />
-
-          export function AlignedMessages({ align }: { align: BubbleAvatarAlign }) {
-            return (
-              <BubbleGroup name="Daniela Moore" avatar={DANIELA_AVATAR} avatarAlign={align} tail>
-                <Bubble>Morning!</Bubble>
-                <Bubble time="9:41">Can you take a look before lunch?</Bubble>
-              </BubbleGroup>
-            )
-          }
-        `} />
-      </Canvas.Source>
-    </Canvas>
-
-    <br />
-
-    ### **With Attachments**
-
-    Anything in `attachments` sits above the message. An `AttachmentGroup` fits, and so does a queue from `useUploadQueue` while files upload.
-
-    <Canvas>
-      <Canvas.Story>
-        <Story of={BubbleStories.WithAttachments} />
-      </Canvas.Story>
-
-      <Canvas.Source>
-        <Source className="my-0!" dark code={`
-          import { AttachmentGroup, Bubble, type AttachmentGroupProps } from '@clera/ui'
-
-          export function MessageWithFiles({ files }: { files: AttachmentGroupProps['items'] }) {
+          export function TopReactions({ onReactionsChange }: Pick<BubbleProps, 'onReactionsChange'>) {
             return (
               <Bubble
-                name="Daniela Moore"
-                time="9:41"
-                attachments={<AttachmentGroup layout="card" size="sm" items={files} />}
+                name="Amara Okafor"
+                time="9:36 AM"
+                timePlacement="name"
+                reactionsPlacement="top-right"
+                defaultReactions={INITIAL_REACTIONS}
+                onReactionsChange={onReactionsChange}
               >
-                Photos and notes from Friday.
+                Can you send the slides before the call?
               </Bubble>
             )
           }
         `} />
-      </Canvas.Source>
-    </Canvas>
+
+    #### **Reaction Button Placement**
+
+    The add reaction button opens the picker. `reactionButtonPlacement` decides where it sits.
+
+    | Value | Where the button sits |
+    | --- | --- |
+    | `actions` (default) | Next to the bubble with the other actions, shown on hover or focus |
+    | `reactions` | At the end of the reaction row as a small chip that is always visible |
+
+    With `reactions` the button follows `reactionsPlacement`, so it moves with the chips to any corner. While a message has no reactions yet there is no row to join, so the button moves back next to the bubble. Change its icon with `reactionButtonIcon` and its look with `classNames.reactionButton`.
+
+    <Source className="my-0!" dark code={`
+          import { FiPlus } from 'react-icons/fi'
+          import { Bubble, type BubbleReaction } from '@clera/ui'
+
+          const INITIAL_REACTIONS: BubbleReaction[] = [
+            { emoji: '👍', count: 3, label: 'Thumbs up' },
+            { emoji: '🎉', count: 1, label: 'Party', selected: true },
+          ]
+
+          export function ReactionRow() {
+            return (
+              <Bubble
+                name="Amara Okafor"
+                time="9:36 AM"
+                reactionButtonPlacement="reactions"
+                reactionButtonIcon={<FiPlus aria-hidden="true" />}
+                defaultReactions={INITIAL_REACTIONS}
+              >
+                Can you send the slides before the call?
+              </Bubble>
+            )
+          }
+        `} />
 
     <br />
 
-    ### **With Actions**
+    ### **Actions**
 
-    `actions` shows on hover and when focus is inside the message, on the outer side of the bubble.
+    `actions` shows on hover and when focus is inside the message, on the outer side of the bubble. The example also shows actions inside the bubble and in a corner toolbar, covered below.
 
     <Canvas>
       <Canvas.Story>
-        <Story of={BubbleStories.WithActions} />
+        <Story of={BubbleStories.Actions} />
       </Canvas.Story>
 
       <Canvas.Source>
@@ -494,17 +603,11 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
     <br />
 
-    ### **Inside Actions**
+    #### **Inside Actions**
 
     With `actionsPlacement="inside"` the actions line up with the content inside the bubble and stay visible. Use one icon button or several, including a dropdown menu.
 
-    <Canvas>
-      <Canvas.Story>
-        <Story of={BubbleStories.InsideActions} />
-      </Canvas.Story>
-
-      <Canvas.Source>
-        <Source className="my-0!" dark code={`
+    <Source className="my-0!" dark code={`
           import { FiDownload, FiMoreHorizontal } from 'react-icons/fi'
           import { Bubble, Button, Dropdown } from '@clera/ui'
 
@@ -533,22 +636,14 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
             )
           }
         `} />
-      </Canvas.Source>
-    </Canvas>
 
     <br />
 
-    ### **Corner Actions**
+    #### **Corner Actions**
 
     Set `actionsPlacement` to `top-left`, `top-right`, `bottom-left` or `bottom-right` to float the actions in a small toolbar on that corner of the bubble. It shows on hover and when focus is inside the message.
 
-    <Canvas>
-      <Canvas.Story>
-        <Story of={BubbleStories.CornerActions} />
-      </Canvas.Story>
-
-      <Canvas.Source>
-        <Source className="my-0!" dark code={`
+    <Source className="my-0!" dark code={`
           import { FiCornerUpLeft, FiMoreHorizontal, FiSmile } from 'react-icons/fi'
           import { Bubble, Button } from '@clera/ui'
 
@@ -576,8 +671,6 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
             )
           }
         `} />
-      </Canvas.Source>
-    </Canvas>
 
     <br />
 
@@ -677,7 +770,7 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
     <br />
 
-    ### **Controlled Reactions**
+    #### **Controlled Reactions**
 
     When the reactions live in your own state, for example because other people's reactions arrive over a socket, pass them as `reactions` and set them back from `onReactionsChange`. The bubble works out the new list, so there is no toggle logic to write.
 
@@ -747,17 +840,11 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
     <br />
 
-    ### **Many Reactions**
+    #### **Many Reactions**
 
     Past `maxReactions`, 4 by default, the rest collapse into a `+N` chip and the row never wraps. Your own reactions always keep a visible slot so you can take them back in one click. Counts above a thousand are shortened, like `1.2K`. Open `+N` to see the rest in the details popover, where you can also toggle them when the chips are toggles. Pass `renderReactionsOverflow` to use your own dialog instead. It gets the trigger button and the hidden reactions.
 
-    <Canvas>
-      <Canvas.Story>
-        <Story of={BubbleStories.ManyReactions} />
-      </Canvas.Story>
-
-      <Canvas.Source>
-        <Source className="my-0!" dark code={`
+    <Source className="my-0!" dark code={`
           import { cloneElement, useState } from 'react'
           import { Avatar, Bubble, Dialog, type BubbleProps, type BubbleReaction } from '@clera/ui'
 
@@ -802,60 +889,14 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
             )
           }
         `} />
-      </Canvas.Source>
-    </Canvas>
 
     <br />
 
-    ### **Reactions Placement**
-
-    Set `reactionsPlacement` on a message or a `BubbleGroup` to move the reaction chips. The default `bottom` hangs them on the bottom edge on the sender side, and the other values pin them to a corner. Top chips sit between the name and the bubble, so they never cover the name or a time placed on top. Bottom chips stay above the time row, and they stop overlapping the bubble when the time is `inside` it. If corner actions share a corner with the chips, the actions move to the other side.
-
-    <Canvas>
-      <Canvas.Story>
-        <Story of={BubbleStories.ReactionsPlacement} />
-      </Canvas.Story>
-
-      <Canvas.Source>
-        <Source className="my-0!" dark code={`
-          import { Bubble, type BubbleProps, type BubbleReaction } from '@clera/ui'
-
-          const INITIAL_REACTIONS: BubbleReaction[] = [
-            { emoji: '👍', count: 3, label: 'Thumbs up' },
-            { emoji: '❤️', count: 1, label: 'Heart' },
-          ]
-
-          export function TopReactions({ onReactionsChange }: Pick<BubbleProps, 'onReactionsChange'>) {
-            return (
-              <Bubble
-                name="Amara Okafor"
-                time="9:36 AM"
-                timePlacement="name"
-                reactionsPlacement="top-right"
-                defaultReactions={INITIAL_REACTIONS}
-                onReactionsChange={onReactionsChange}
-              >
-                Can you send the slides before the call?
-              </Bubble>
-            )
-          }
-        `} />
-      </Canvas.Source>
-    </Canvas>
-
-    <br />
-
-    ### **Reactions Summary**
+    #### **Reactions Summary**
 
     For busy group chats, `reactionsLayout="summary"` shows one pill with the three most used emoji and the total. Screen readers hear every reaction with its count. Open it to see every reaction in the details popover, or replace it with `renderReactionsOverflow`.
 
-    <Canvas>
-      <Canvas.Story>
-        <Story of={BubbleStories.ReactionsSummary} />
-      </Canvas.Story>
-
-      <Canvas.Source>
-        <Source className="my-0!" dark code={`
+    <Source className="my-0!" dark code={`
           import { Bubble, type BubbleReaction } from '@clera/ui'
 
           export function ReactionSummary({ reactions }: { reactions: BubbleReaction[] }) {
@@ -866,8 +907,231 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
             )
           }
         `} />
-      </Canvas.Source>
-    </Canvas>
+
+    <br />
+
+    #### **Custom Reaction**
+
+    `emoji` can be any element, so teams can add their own reactions like a "Ship it" badge. With `users` it gets the same tooltip on hover and details on click as any emoji.
+
+    <Source className="my-0!" dark code={`
+          import { FiZap } from 'react-icons/fi'
+          import { Bubble, type BubbleReaction } from '@clera/ui'
+
+          const SHIP_IT: BubbleReaction = {
+            id: 'ship-it',
+            emoji: <FiZap aria-hidden="true" />,
+            label: 'Ship it',
+            count: 5,
+            users: [
+              { name: 'James Carter', avatar: '/avatars/james.jpg', time: '9:43' },
+              { name: 'Sarah Corneli', avatar: '/avatars/sarah.jpg', time: '9:45' },
+            ],
+          }
+
+          const REACTIONS = [SHIP_IT]
+
+          export function CustomReaction() {
+            return <Bubble reactions={REACTIONS}>Release 2.4 is ready for review.</Bubble>
+          }
+        `} />
+
+    <br />
+
+    #### **Reaction Animation**
+
+    Adding one of your reactions pops the emoji and, with the default `reactionAnimation="burst"`, sends out a ring and confetti dots like a like button on social apps. Removing it plays a small shrink. Counts roll up or down, new reactions scale in and reactions that drop to zero scale out. Use `pop` for a quieter bounce or `none` to keep the emoji still.
+
+    The animation follows `selected`, so it plays the same whether the change comes from a click on the chip, the picker or a double click.
+
+    <Source className="my-0!" dark code={`
+          import { Bubble, type BubbleProps, type BubbleReaction } from '@clera/ui'
+
+          const INITIAL_REACTIONS: BubbleReaction[] = [
+            { emoji: '❤️', count: 12, label: 'Heart' },
+            { emoji: '😂', count: 3, label: 'Laugh' },
+          ]
+
+          export function BurstReactions({ onReactionsChange }: Pick<BubbleProps, 'onReactionsChange'>) {
+            return (
+              <Bubble
+                defaultReactions={INITIAL_REACTIONS}
+                reactionAnimation="burst"
+                onReactionsChange={onReactionsChange}
+              >
+                Click a reaction to toggle it
+              </Bubble>
+            )
+          }
+        `} />
+
+    <br />
+
+    #### **Reaction Colors**
+
+    Every reaction can have its own look. Set `color` and `variant` on a reaction, or on a quick reaction so the look comes back every time someone picks it. Set `reactionsVariant` on a `Bubble` or a `BubbleGroup` to change every chip at once. A reaction with no `color` and no `variant` keeps the default look.
+
+    | `variant` | Not selected | Selected (your own reaction) |
+    | --- | --- | --- |
+    | `soft` | Tinted background in the color | Adds a border in the color |
+    | `solid` | Bold background with light text | Adds a ring in the color |
+    | `outline` | Border and text in the color | Adds a tinted background |
+    | `ghost` | No background and no border | Adds a tinted background |
+
+    | `color` | Tokens it uses |
+    | --- | --- |
+    | `neutral` | `bg-ds-neutral`, `border-ds-bold`, `text-ds-subtle`, `bg-ds-neutral-bold` |
+    | `primary` | `bg-ds-selected`, `border-ds-selected`, `text-ds-selected`, `bg-ds-primary-bold` |
+    | `success` | `bg-ds-success`, `border-ds-success`, `text-ds-success`, `bg-ds-success-bold` |
+    | `info` | `bg-ds-info`, `border-ds-info`, `text-ds-info`, `bg-ds-info-bold` |
+    | `warning` | `bg-ds-warning`, `border-ds-warning`, `text-ds-warning`, `bg-ds-warning-bold` |
+    | `destructive` | `bg-ds-destructive`, `border-ds-destructive`, `text-ds-destructive`, `bg-ds-destructive-bold` |
+
+    With only a `variant` and no `color`, a chip is `neutral` and turns `primary` when it is your own reaction. With only a `color`, the variant is `soft`. The emoji keeps its own colors, so use an `icon` that draws with the current color, like a heart icon, to get a white heart on a `solid` chip.
+
+    Style each reaction in the data:
+
+    <Source className="my-0!" dark code={`
+          import { FaHeart } from 'react-icons/fa'
+          import { Bubble, type BubbleReaction } from '@clera/ui'
+
+          const REACTIONS: BubbleReaction[] = [
+            {
+              emoji: '❤️',
+              icon: <FaHeart aria-hidden="true" />,
+              count: 12,
+              selected: true,
+              label: 'Love',
+              color: 'destructive',
+              variant: 'solid',
+            },
+            { emoji: '🎉', count: 4, label: 'Party', color: 'success' },
+            { emoji: '👀', count: 2, label: 'Looking', color: 'info', variant: 'outline' },
+            { emoji: '🙏', count: 1, label: 'Thanks', variant: 'ghost' },
+          ]
+
+          export function Milestone() {
+            return (
+              <Bubble name="Daniela Moore" time="9:41" reactions={REACTIONS}>
+                We hit 10k users this morning!
+              </Bubble>
+            )
+          }
+        `} />
+
+    Or keep the saved data plain and put the look on `quickReactions`. Reactions with the same `emoji` pick up its `icon`, `label`, `color`, `variant` and `className`, including ones added from the picker:
+
+    <Source className="my-0!" dark code={`
+          import { FaHeart } from 'react-icons/fa'
+          import { Bubble, type BubbleQuickReaction, type BubbleReaction } from '@clera/ui'
+
+          const QUICK_REACTIONS: BubbleQuickReaction[] = [
+            { emoji: '❤️', label: 'Love', icon: <FaHeart aria-hidden="true" />, color: 'destructive', variant: 'solid' },
+            { emoji: '👍', label: 'Like', color: 'primary' },
+            { emoji: '🎉', label: 'Party', color: 'success' },
+            { emoji: '👀', label: 'Looking', color: 'info', variant: 'outline' },
+          ]
+
+          const INITIAL_REACTIONS: BubbleReaction[] = [
+            { emoji: '❤️', count: 12, selected: true },
+            { emoji: '🎉', count: 4 },
+          ]
+
+          export function BrandedReactions() {
+            return (
+              <Bubble name="Daniela Moore" quickReactions={QUICK_REACTIONS} defaultReactions={INITIAL_REACTIONS}>
+                We hit 10k users this morning!
+              </Bubble>
+            )
+          }
+        `} />
+
+    Set `reactionsVariant` to style every chip, the `+N` chip and the summary pill of a message, or of a whole run with `BubbleGroup`. A `variant` on a single reaction still wins:
+
+    <Source className="my-0!" dark code={`
+          import { Bubble, BubbleGroup, type BubbleReaction } from '@clera/ui'
+
+          const REACTIONS: BubbleReaction[] = [
+            { emoji: '👍', count: 3, label: 'Thumbs up' },
+            { emoji: '😂', count: 1, label: 'Laugh', selected: true },
+          ]
+
+          export function QuietThread() {
+            return (
+              <BubbleGroup name="Daniela Moore" reactionsVariant="ghost">
+                <Bubble reactions={REACTIONS}>Feed style reactions without chips.</Bubble>
+                <Bubble time="9:41" reactions={REACTIONS}>
+                  Every message in the run uses the same look.
+                </Bubble>
+              </BubbleGroup>
+            )
+          }
+        `} />
+
+    For a look the variants do not cover, like a square chip, add a `className`. It is merged last, so it wins over the color and the variant:
+
+    <Source className="my-0!" dark code={`
+          import { Bubble, type BubbleReaction } from '@clera/ui'
+
+          const REACTIONS: BubbleReaction[] = [
+            { emoji: '✅', count: 5, label: 'Approved', color: 'success', className: 'rounded-sm px-space-xs' },
+          ]
+
+          export function Approved() {
+            return (
+              <Bubble side="end" time="9:41" reactions={REACTIONS}>
+                Merged the release branch.
+              </Bubble>
+            )
+          }
+        `} />
+
+    <br />
+
+    #### **Reaction Tooltips**
+
+    Hovering or focusing a reaction chip shows a tooltip, and so can each emoji in the picker. `reactionsTooltip` controls the chips and `reactionPickerTooltip` controls the picker.
+
+    | Prop | Value | What shows |
+    | --- | --- | --- |
+    | `reactionsTooltip` | `true` (default) | Who reacted from `users`, or the `label` and count when there is no `users` list, like "Love · 12" |
+    | `reactionsTooltip` | `false` | Nothing |
+    | `reactionsTooltip` | `(reaction) => ReactNode` | Whatever you return |
+    | `reactionPickerTooltip` | `false` (default) | Nothing |
+    | `reactionPickerTooltip` | `true` | The `label` of each quick reaction |
+    | `reactionPickerTooltip` | `(option) => ReactNode` | Whatever you return |
+
+    A reaction without a `label` takes the one from its quick reaction, so ❤️ shows "Love" with the default picker. A chip with no label and no people has no tooltip.
+
+    <Source className="my-0!" dark code={`
+          import { Bubble, type BubbleReaction } from '@clera/ui'
+
+          const REACTIONS: BubbleReaction[] = [
+            { emoji: '👍', count: 3, label: 'Thumbs up', users: [{ name: 'Amara' }, { name: 'Ben' }, { name: 'Cy' }] },
+            { emoji: '❤️', count: 12 },
+          ]
+
+          const describe = (reaction: BubbleReaction) => {
+            const count = reaction.count ?? 1
+            return count === 1 ? '1 person' : count + ' people'
+          }
+
+          export function ReactionTips() {
+            return (
+              <div className="flex flex-col gap-space-md">
+                <Bubble time="9:41" defaultReactions={REACTIONS} reactionPickerTooltip>
+                  Default chip tooltips, and names on the picker emoji.
+                </Bubble>
+                <Bubble time="9:42" reactions={REACTIONS} reactionsTooltip={describe}>
+                  Your own tooltip text.
+                </Bubble>
+                <Bubble time="9:43" reactions={REACTIONS} reactionsTooltip={false}>
+                  No tooltips at all.
+                </Bubble>
+              </div>
+            )
+          }
+        `} />
 
     <br />
 
@@ -878,7 +1142,7 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
     -   **Summary pill and `+N`**: open the details for every reaction they hold. Each reaction is a row with its emoji, name and count, followed by the people. With `onReactionClick` the rows are toggles, so people can still add or remove their own reaction from here.
     -   **Chips**: a chip with `users` opens the details for that one emoji. When `onReactionClick` is set, chips stay toggles and the details are reached through `+N` or the summary.
     -   **Partial lists**: when `count` is higher than the people listed, the rest show as "and N others". Change the words with `reactionsOthersLabel`.
-    -   **Tooltip**: hovering a chip with `users` names the first three people, like "James Carter, Sarah Corneli and 3 others". Pass `reactionsTooltip={false}` to turn it off or a function for your own content.
+    -   **Tooltip**: hovering a chip with `users` names the first three people, like "James Carter, Sarah Corneli and 3 others". See Reaction Tooltips for every option.
 
     <Canvas>
       <Canvas.Story>
@@ -910,79 +1174,6 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
                   Slides are in the shared folder.
                 </Bubble>
               </div>
-            )
-          }
-        `} />
-      </Canvas.Source>
-    </Canvas>
-
-    <br />
-
-    ### **Custom Reaction**
-
-    `emoji` can be any element, so teams can add their own reactions like a "Ship it" badge. With `users` it gets the same tooltip on hover and details on click as any emoji.
-
-    <Canvas>
-      <Canvas.Story>
-        <Story of={BubbleStories.CustomReaction} />
-      </Canvas.Story>
-
-      <Canvas.Source>
-        <Source className="my-0!" dark code={`
-          import { FiZap } from 'react-icons/fi'
-          import { Bubble, type BubbleReaction } from '@clera/ui'
-
-          const SHIP_IT: BubbleReaction = {
-            id: 'ship-it',
-            emoji: <FiZap aria-hidden="true" />,
-            label: 'Ship it',
-            count: 5,
-            users: [
-              { name: 'James Carter', avatar: '/avatars/james.jpg', time: '9:43' },
-              { name: 'Sarah Corneli', avatar: '/avatars/sarah.jpg', time: '9:45' },
-            ],
-          }
-
-          const REACTIONS = [SHIP_IT]
-
-          export function CustomReaction() {
-            return <Bubble reactions={REACTIONS}>Release 2.4 is ready for review.</Bubble>
-          }
-        `} />
-      </Canvas.Source>
-    </Canvas>
-
-    <br />
-
-    ### **Reaction Animation**
-
-    Adding one of your reactions pops the emoji and, with the default `reactionAnimation="burst"`, sends out a ring and confetti dots like a like button on social apps. Removing it plays a small shrink. Counts roll up or down, new reactions scale in and reactions that drop to zero scale out. Use `pop` for a quieter bounce or `none` to keep the emoji still.
-
-    The animation follows `selected`, so it plays the same whether the change comes from a click on the chip, the picker or a double click.
-
-    <Canvas>
-      <Canvas.Story>
-        <Story of={BubbleStories.ReactionAnimation} />
-      </Canvas.Story>
-
-      <Canvas.Source>
-        <Source className="my-0!" dark code={`
-          import { Bubble, type BubbleProps, type BubbleReaction } from '@clera/ui'
-
-          const INITIAL_REACTIONS: BubbleReaction[] = [
-            { emoji: '❤️', count: 12, label: 'Heart' },
-            { emoji: '😂', count: 3, label: 'Laugh' },
-          ]
-
-          export function BurstReactions({ onReactionsChange }: Pick<BubbleProps, 'onReactionsChange'>) {
-            return (
-              <Bubble
-                defaultReactions={INITIAL_REACTIONS}
-                reactionAnimation="burst"
-                onReactionsChange={onReactionsChange}
-              >
-                Click a reaction to toggle it
-              </Bubble>
             )
           }
         `} />
@@ -1032,19 +1223,13 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
     <br />
 
-    ### **Custom Reaction Picker**
+    #### **Custom Reaction Picker**
 
     Swap the emoji with `quickReactions`, add your own content at the end with `reactionPickerExtra`, for example a button that opens a full emoji picker, and change the icon of the reaction button with `reactionButtonIcon`.
 
     The picker is the shared Reaction Picker, so it has the same options. `reactionPickerSize` sets `sm`, `md` or `lg`, `reactionPickerAnimation` and `reactionPickerHoverEffect` turn the pop in and the hover lift on or off, and `reactionPickerTooltip` shows the name of each emoji when hovered or focused.
 
-    <Canvas>
-      <Canvas.Story>
-        <Story of={BubbleStories.ReactionPickerCustom} />
-      </Canvas.Story>
-
-      <Canvas.Source>
-        <Source className="my-0!" dark code={`
+    <Source className="my-0!" dark code={`
           import { FiPlus } from 'react-icons/fi'
           import { Bubble, Button, type BubbleProps, type BubbleQuickReaction } from '@clera/ui'
 
@@ -1074,24 +1259,16 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
             )
           }
         `} />
-      </Canvas.Source>
-    </Canvas>
 
     <br />
 
-    ### **Animated Emoji**
+    #### **Animated Emoji**
 
     Give a quick reaction an `icon` to show it in place of the emoji, for example an animated image. The icon shows in the picker, in the chips, in the details popover and in the double click heart. Reactions only store the `emoji`, so chips with the same emoji pick up its `icon` and the data you save stays plain text.
 
     Use an image with an empty `alt`, since the reaction is already named by its `label`. Clera does not ship emoji images, so host your own, and keep them small, about 96px for the picker. Large animated images make the browser decode every frame at full size and the picker stutters. The example uses WebP files from [Noto Animated Emoji](https://googlefonts.github.io/noto-emoji-animation/) by Google, resized to 96px and licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), which asks you to credit Google wherever you use them.
 
-    <Canvas>
-      <Canvas.Story>
-        <Story of={BubbleStories.AnimatedEmoji} />
-      </Canvas.Story>
-
-      <Canvas.Source>
-        <Source className="my-0!" dark code={`
+    <Source className="my-0!" dark code={`
           import {
             Bubble,
             DEFAULT_QUICK_REACTIONS,
@@ -1135,12 +1312,10 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
             )
           }
         `} />
-      </Canvas.Source>
-    </Canvas>
 
     <br />
 
-    ### **Reaction Picker Placement**
+    #### **Reaction Picker Placement**
 
     `reactionPickerPlacement` opens the picker on the `top` (the default), `bottom`, `left` or `right`. What it is placed against depends on what opened it.
 
@@ -1151,13 +1326,7 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
     Emoji that are already your reaction are highlighted in the picker and read as pressed, so people know picking them again removes them. Set `reactionPickerHighlight={false}` when picking should only add, for example when a double click or a separate menu handles removing.
 
-    <Canvas>
-      <Canvas.Story>
-        <Story of={BubbleStories.ReactionPickerPlacement} />
-      </Canvas.Story>
-
-      <Canvas.Source>
-        <Source className="my-0!" dark code={`
+    <Source className="my-0!" dark code={`
           import { Bubble, type BubbleProps, type BubbleReaction } from '@clera/ui'
 
           const INITIAL_REACTIONS: BubbleReaction[] = [{ emoji: '🎉', count: 4, label: 'Party' }]
@@ -1175,69 +1344,6 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
             )
           }
         `} />
-      </Canvas.Source>
-    </Canvas>
-
-    <br />
-
-    ### **Live Messages**
-
-    Set `animate` on messages that arrive while the chat is open. They pop in from the side of their sender. Leave it off for history that loads with the page, so a long thread does not animate all at once.
-
-    <Canvas>
-      <Canvas.Story>
-        <Story of={BubbleStories.LiveMessages} />
-      </Canvas.Story>
-
-      <Canvas.Source>
-        <Source className="my-0!" dark code={`
-          import { Bubble, type BubbleSide } from '@clera/ui'
-
-          interface LiveMessage {
-            id: string
-            side: BubbleSide
-            text: string
-            isNew: boolean
-          }
-
-          export function LiveMessages({ messages }: { messages: LiveMessage[] }) {
-            return (
-              <div role="log" aria-live="polite" className="flex flex-col gap-space-sm">
-                {messages.map(message => (
-                  <Bubble key={message.id} side={message.side} animate={message.isNew}>
-                    {message.text}
-                  </Bubble>
-                ))}
-              </div>
-            )
-          }
-        `} />
-      </Canvas.Source>
-    </Canvas>
-
-    <br />
-
-    ### **Typing**
-
-    `typing` shows three dots instead of a message. The dots stay still for people who reduce motion.
-
-    <Canvas>
-      <Canvas.Story>
-        <Story of={BubbleStories.Typing} />
-      </Canvas.Story>
-
-      <Canvas.Source>
-        <Source className="my-0!" dark code={`
-          import { Avatar, Bubble } from '@clera/ui'
-
-          const DANIELA_AVATAR = <Avatar name="Daniela Moore" src="/avatars/daniela.jpg" size="sm" />
-
-          export function TypingIndicator() {
-            return <Bubble avatar={DANIELA_AVATAR} typing typingLabel="Daniela is typing" />
-          }
-        `} />
-      </Canvas.Source>
-    </Canvas>
 
     <br />
 
@@ -1294,6 +1400,51 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
     <br />
 
+    #### **Live Messages**
+
+    Set `animate` on messages that arrive while the chat is open. They pop in from the side of their sender. Leave it off for history that loads with the page, so a long thread does not animate all at once.
+
+    <Source className="my-0!" dark code={`
+          import { Bubble, type BubbleSide } from '@clera/ui'
+
+          interface LiveMessage {
+            id: string
+            side: BubbleSide
+            text: string
+            isNew: boolean
+          }
+
+          export function LiveMessages({ messages }: { messages: LiveMessage[] }) {
+            return (
+              <div role="log" aria-live="polite" className="flex flex-col gap-space-sm">
+                {messages.map(message => (
+                  <Bubble key={message.id} side={message.side} animate={message.isNew}>
+                    {message.text}
+                  </Bubble>
+                ))}
+              </div>
+            )
+          }
+        `} />
+
+    <br />
+
+    #### **Typing**
+
+    `typing` shows three dots instead of a message. The dots stay still for people who reduce motion.
+
+    <Source className="my-0!" dark code={`
+          import { Avatar, Bubble } from '@clera/ui'
+
+          const DANIELA_AVATAR = <Avatar name="Daniela Moore" src="/avatars/daniela.jpg" size="sm" />
+
+          export function TypingIndicator() {
+            return <Bubble avatar={DANIELA_AVATAR} typing typingLabel="Daniela is typing" />
+          }
+        `} />
+
+    <br />
+
     ## **Message Parts**
 
     Parts go inside a `Bubble` as children, before or after the text. They pick up the bubble colors, so they read well on `primary`, `light` and `outline`, in light and dark themes.
@@ -1302,7 +1453,7 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
     ### **Image Message**
 
-    `BubbleImage` shows one photo or a grid of up to four. Past `max` the last tile counts the rest. Put the caption in `caption` so it sits under the photos with the right spacing, and use `onImageClick` to open a viewer.
+    `BubbleImage` shows one photo or a grid of up to four. Past `max` the last tile counts the rest. Put the caption in `caption` so it sits under the photos with the right spacing, and use `onImageClick` to open a `Lightbox`. Clickable tiles zoom in a little, dim and show a view icon on hover or keyboard focus. `BubbleImage` does not open a viewer itself, so you can pass every photo in the chat to one `Lightbox` and let people swipe through the whole conversation.
 
     <Canvas>
       <Canvas.Story>
@@ -1311,32 +1462,84 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Avatar, Bubble, BubbleImage, type BubbleImageItem } from '@clera/ui'
+          import { useState } from 'react'
+          import { Avatar, Bubble, BubbleImage, Lightbox, type LightboxImage } from '@clera/ui'
 
-          const OFFSITE: BubbleImageItem[] = [{ src: '/photos/offsite.jpg', alt: 'Team sharing ideas' }]
+          const CHAT_PHOTOS: LightboxImage[] = [
+            { src: '/photos/offsite.jpg', alt: 'Team sharing ideas', caption: 'From the offsite on Friday' },
+            { src: '/photos/pairing.jpg', alt: 'Collaboration at the desk' },
+            { src: '/photos/outside.jpg', alt: 'Catch up outside' },
+            { src: '/photos/lunch.jpg', alt: 'Regrouping after lunch' },
+            { src: '/photos/focus.jpg', alt: 'Focused work' },
+            { src: '/photos/wall.jpg', alt: 'Sticky notes on the wall' },
+          ]
+
+          const OFFSITE = CHAT_PHOTOS.slice(0, 1)
+          const REPLY_PHOTOS = CHAT_PHOTOS.slice(1)
 
           const DANIELA_AVATAR = <Avatar name="Daniela Moore" src="/avatars/daniela.jpg" size="sm" />
 
-          interface PhotoMessagesProps {
-            photos: BubbleImageItem[]
-            onOpenPhoto: (index: number) => void
-          }
+          export function PhotoMessages() {
+            const [open, setOpen] = useState(false)
+            const [index, setIndex] = useState(0)
 
-          export function PhotoMessages({ photos, onOpenPhoto }: PhotoMessagesProps) {
+            const openAt = (start: number) => {
+              setIndex(start)
+              setOpen(true)
+            }
+
             return (
               <div className="flex flex-col gap-space-md">
                 <Bubble name="Daniela Moore" avatar={DANIELA_AVATAR}>
-                  <BubbleImage images={OFFSITE} caption="From the offsite on Friday." />
+                  <BubbleImage images={OFFSITE} caption="From the offsite on Friday." onImageClick={openAt} />
                 </Bubble>
                 <Bubble side="end">
-                  <BubbleImage images={photos} onImageClick={onOpenPhoto} />
+                  <BubbleImage images={REPLY_PHOTOS} onImageClick={start => openAt(start + 1)} />
                 </Bubble>
+                <Lightbox
+                  images={CHAT_PHOTOS}
+                  open={open}
+                  onOpenChange={setOpen}
+                  index={index}
+                  onIndexChange={setIndex}
+                  label="Chat photos"
+                />
               </div>
             )
           }
         `} />
       </Canvas.Source>
     </Canvas>
+
+    <br />
+
+    #### **Image Hover**
+
+    Tiles only react to the pointer when they can be clicked. With `onImageClick` each tile zooms in a little, dims with the `bg-ds-scrim` token and shows a view icon on hover or keyboard focus, and the `+N` tile darkens instead. The motion turns off when the user asks their system to reduce motion. Swap the view icon with `icons`.
+
+    <Source className="my-0!" dark code={`
+          import { FiZoomIn } from 'react-icons/fi'
+          import { Bubble, BubbleImage, type BubbleImageItem } from '@clera/ui'
+
+          const PHOTOS: BubbleImageItem[] = [
+            { src: '/photos/kickoff.jpg', alt: 'Team sharing ideas' },
+            { src: '/photos/pairing.jpg', alt: 'Collaboration at the desk' },
+          ]
+
+          const IMAGE_ICONS = { view: <FiZoomIn aria-hidden="true" /> }
+
+          interface ZoomablePhotosProps {
+            onOpen: (index: number) => void
+          }
+
+          export function ZoomablePhotos({ onOpen }: ZoomablePhotosProps) {
+            return (
+              <Bubble side="end" time="9:41">
+                <BubbleImage images={PHOTOS} icons={IMAGE_ICONS} onImageClick={onOpen} />
+              </Bubble>
+            )
+          }
+        `} />
 
     <br />
 
@@ -1443,6 +1646,28 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
     <br />
 
+    #### **With Attachments**
+
+    Anything in `attachments` sits above the message. An `AttachmentGroup` fits, and so does a queue from `useUploadQueue` while files upload.
+
+    <Source className="my-0!" dark code={`
+          import { AttachmentGroup, Bubble, type AttachmentGroupProps } from '@clera/ui'
+
+          export function MessageWithFiles({ files }: { files: AttachmentGroupProps['items'] }) {
+            return (
+              <Bubble
+                name="Daniela Moore"
+                time="9:41"
+                attachments={<AttachmentGroup layout="card" size="sm" items={files} />}
+              >
+                Photos and notes from Friday.
+              </Bubble>
+            )
+          }
+        `} />
+
+    <br />
+
     ### **Link Preview**
 
     `BubbleLinkPreview` shows the site, title, description and image of a shared link, and opens it in a new tab.
@@ -1507,15 +1732,9 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
 
     ### **Custom Icons**
 
-    Every built in icon can be swapped. Parts take an `icons` object, like `{ play, pause, stop }` on `BubbleAudio`, `{ play }` on `BubbleVideo` and `{ file, download }` on `BubbleFile`. `BubbleQuote` and `BubbleLinkPreview` take an `icon`, and `Bubble` takes `statusIcons` for any status.
+    Every built in icon can be swapped. Parts take an `icons` object, like `{ view }` on `BubbleImage`, `{ play, pause, stop }` on `BubbleAudio`, `{ play }` on `BubbleVideo` and `{ file, download }` on `BubbleFile`. `BubbleQuote` and `BubbleLinkPreview` take an `icon`, and `Bubble` takes `statusIcons` for any status.
 
-    <Canvas>
-      <Canvas.Story>
-        <Story of={BubbleStories.CustomIcons} />
-      </Canvas.Story>
-
-      <Canvas.Source>
-        <Source className="my-0!" dark code={`
+    <Source className="my-0!" dark code={`
           import { FiCode, FiCornerUpLeft, FiDownloadCloud, FiEye } from 'react-icons/fi'
           import { MdPause, MdPlayArrow, MdStop } from 'react-icons/md'
           import { Bubble, BubbleAudio, BubbleFile, BubbleQuote } from '@clera/ui'
@@ -1551,8 +1770,6 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
             )
           }
         `} />
-      </Canvas.Source>
-    </Canvas>
 
     <br />
 
@@ -1561,9 +1778,10 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
     -   Put the conversation in a container with `role="log"` and a label, so screen readers announce new messages without moving focus.
     -   Each `BubbleGroup` is a group named after the sender when `name` is text.
     -   Status icons have hidden text, like "Read", and a failed message is announced as an alert. With `statusTime` the hidden text is the full sentence, like "Read on Jan 5, 2026 at 4:32 PM", and the tooltip shows the same words.
-    -   Reactions are a group named by `reactionsLabel`. Each reads its `label` and count, and becomes a toggle button with `aria-pressed` when you pass `onReactionClick`, `defaultReactions` or `onReactionsChange`. The `+N` chip reads "N more reactions", and the summary pill reads every reaction. The details popover is a dialog named by `reactionsLabel`. Focus moves into it when it opens, Escape closes it and returns focus to the chip, and each reaction's people are a list named after the reaction. The who reacted tooltip is linked to its chip with `aria-describedby` while it shows, and also opens on keyboard focus.
+    -   Reactions are a group named by `reactionsLabel`. Each reads its `label` and count, and becomes a toggle button with `aria-pressed` when you pass `onReactionClick`, `defaultReactions` or `onReactionsChange`. The `+N` chip reads "N more reactions", and the summary pill reads every reaction. The details popover is a dialog named by `reactionsLabel`. Focus moves into it when it opens, Escape closes it and returns focus to the chip, and each reaction's people are a list named after the reaction. The who reacted tooltip is linked to its chip with `aria-describedby` while it shows, and also opens on keyboard focus. Without `users` the tooltip shows the `label` and count, and a chip that only shows a tooltip can still be reached with Tab. A reaction without a `label` takes the one from its quick reaction, so ❤️ reads as Love.
     -   Upload progress is a `progressbar` named by `progressLabel` with its current value, or no value while indeterminate.
-    -   Images keep their `alt` text, and the last tile of a grid reads how many photos are hidden.
+    -   Images keep their `alt` text, and the last tile of a grid reads how many photos are hidden. With `onImageClick` each tile is a button named after its photo.
+    -   The reaction button keeps its `reactionPickerLabel` name in both placements, and inside the reaction row it is the last item of the reactions group.
     -   The voice message player is a group with a play button, a seek slider that reads "0:05 of 0:42" and a speed button.
     -   File downloads and link previews are real links, and link previews open in a new tab.
     -   The typing indicator has `role="status"` and reads `typingLabel`.
@@ -1605,6 +1823,7 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
     ### **BubbleQuote**
 
     <PropsTable argTypes={quoteArgTypes} />
+
   </div>
 
   <div>
@@ -1615,47 +1834,108 @@ import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes
           id: "examples",
           label: "Examples",
           children: [
-            { id: "default", label: "Default" },
-            { id: "sent", label: "Sent" },
-            { id: "variants", label: "Variants" },
-            { id: "ghost", label: "Ghost" },
-            { id: "statuses", label: "Statuses" },
-            { id: "status-time", label: "Status Time" },
-            { id: "error-messages", label: "Error Messages" },
-            { id: "grouped", label: "Grouped" },
-            { id: "tail", label: "Tail" },
-            { id: "time-placement", label: "Time Placement" },
-            { id: "avatar-alignment", label: "Avatar Alignment" },
-            { id: "with-attachments", label: "With Attachments" },
-            { id: "with-actions", label: "With Actions" },
-            { id: "inside-actions", label: "Inside Actions" },
-            { id: "corner-actions", label: "Corner Actions" },
+            {
+              id: "default",
+              label: "Default",
+              children: [
+                { id: "sent", label: "Sent" }
+              ]
+            },
+            {
+              id: "variants",
+              label: "Variants",
+              children: [
+                { id: "ghost", label: "Ghost" }
+              ]
+            },
+            {
+              id: "statuses",
+              label: "Statuses",
+              children: [
+                { id: "status-colors", label: "Status Colors" },
+                { id: "custom-time-and-status", label: "Custom Time and Status" },
+                { id: "status-time", label: "Status Time" },
+                { id: "error-messages", label: "Error Messages" }
+              ]
+            },
+            {
+              id: "grouped",
+              label: "Grouped",
+              children: [
+                { id: "tail", label: "Tail" },
+                { id: "avatar-alignment", label: "Avatar Alignment" }
+              ]
+            },
+            {
+              id: "placement",
+              label: "Placement",
+              children: [
+                { id: "reactions-placement", label: "Reactions Placement" },
+                { id: "reaction-button-placement", label: "Reaction Button Placement" }
+              ]
+            },
+            {
+              id: "actions",
+              label: "Actions",
+              children: [
+                { id: "inside-actions", label: "Inside Actions" },
+                { id: "corner-actions", label: "Corner Actions" }
+              ]
+            },
             { id: "uploading", label: "Uploading" },
-            { id: "reactions", label: "Reactions" },
-            { id: "controlled-reactions", label: "Controlled Reactions" },
-            { id: "many-reactions", label: "Many Reactions" },
-            { id: "reactions-placement", label: "Reactions Placement" },
-            { id: "reactions-summary", label: "Reactions Summary" },
+            {
+              id: "reactions",
+              label: "Reactions",
+              children: [
+                { id: "controlled-reactions", label: "Controlled Reactions" },
+                { id: "many-reactions", label: "Many Reactions" },
+                { id: "reactions-summary", label: "Reactions Summary" },
+                { id: "custom-reaction", label: "Custom Reaction" },
+                { id: "reaction-animation", label: "Reaction Animation" },
+                { id: "reaction-colors", label: "Reaction Colors" },
+                { id: "reaction-tooltips", label: "Reaction Tooltips" }
+              ]
+            },
             { id: "reaction-details", label: "Reaction Details" },
-            { id: "custom-reaction", label: "Custom Reaction" },
-            { id: "reaction-animation", label: "Reaction Animation" },
-            { id: "reaction-picker", label: "Reaction Picker" },
-            { id: "custom-reaction-picker", label: "Custom Reaction Picker" },
-            { id: "animated-emoji", label: "Animated Emoji" },
-            { id: "reaction-picker-placement", label: "Reaction Picker Placement" },
-            { id: "live-messages", label: "Live Messages" },
-            { id: "typing", label: "Typing" },
-            { id: "conversation", label: "Conversation" }
+            {
+              id: "reaction-picker",
+              label: "Reaction Picker",
+              children: [
+                { id: "custom-reaction-picker", label: "Custom Reaction Picker" },
+                { id: "animated-emoji", label: "Animated Emoji" },
+                { id: "reaction-picker-placement", label: "Reaction Picker Placement" }
+              ]
+            },
+            {
+              id: "conversation",
+              label: "Conversation",
+              children: [
+                { id: "live-messages", label: "Live Messages" },
+                { id: "typing", label: "Typing" }
+              ]
+            }
           ]
         },
         {
           id: "message-parts",
           label: "Message Parts",
           children: [
-            { id: "image-message", label: "Image Message" },
+            {
+              id: "image-message",
+              label: "Image Message",
+              children: [
+                { id: "image-hover", label: "Image Hover" }
+              ]
+            },
             { id: "audio-message", label: "Audio Message" },
             { id: "video-message", label: "Video Message" },
-            { id: "file-message", label: "File Message" },
+            {
+              id: "file-message",
+              label: "File Message",
+              children: [
+                { id: "with-attachments", label: "With Attachments" }
+              ]
+            },
             { id: "link-preview", label: "Link Preview" },
             { id: "quote", label: "Quote" },
             { id: "custom-icons", label: "Custom Icons" }

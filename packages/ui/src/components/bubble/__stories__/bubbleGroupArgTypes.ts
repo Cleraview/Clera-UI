@@ -1,5 +1,7 @@
 import type { ArgTypes } from '@storybook/nextjs-vite'
 import type { BubbleGroupProps } from '..'
+import { bubbleArgTypes } from './bubbleArgTypes'
+import { danielaAvatar } from './bubbleSamples'
 
 export const bubbleGroupArgTypes: Partial<ArgTypes<BubbleGroupProps>> = {
   side: {
@@ -40,10 +42,17 @@ export const bubbleGroupArgTypes: Partial<ArgTypes<BubbleGroupProps>> = {
     table: { type: { summary: 'ReactNode' }, defaultValue: { summary: '-' } },
   },
   avatar: {
-    control: false,
-    description: 'Sender avatar, shown beside the last message.',
+    control: { type: 'inline-radio' },
+    options: ['none', 'avatar'],
+    mapping: { none: undefined, avatar: danielaAvatar },
+    description:
+      'Sender avatar, shown beside the last message, or the first one when `avatarAlign` is `top`.',
     table: { type: { summary: 'ReactNode' }, defaultValue: { summary: '-' } },
   },
+  avatarAlign: bubbleArgTypes.avatarAlign,
+  timePlacement: bubbleArgTypes.timePlacement,
+  reactionsPlacement: bubbleArgTypes.reactionsPlacement,
+  reactionsVariant: bubbleArgTypes.reactionsVariant,
   tail: {
     control: 'boolean',
     description:

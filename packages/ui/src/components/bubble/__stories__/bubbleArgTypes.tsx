@@ -23,6 +23,7 @@ import {
 } from '..'
 import {
   animatedQuickReactions,
+  coloredQuickReactions,
   customQuickReactions,
   danielaAvatar,
   readAt,
@@ -350,7 +351,7 @@ export const bubbleArgTypes: Partial<ArgTypes<BubbleProps>> = {
   reactions: {
     control: 'object',
     description:
-      'Emoji reactions pinned under the bubble. Pass one for a single reaction or several. Each has an `emoji` (text or any element), an optional `icon` shown in its place, like an animated image, an optional `count`, `selected` for your own reaction, a `label` for screen readers and an optional `users` list of `{ name, avatar, time }` for who reacted.',
+      'Emoji reactions pinned under the bubble. Pass one for a single reaction or several. Each has an `emoji` (text or any element), an optional `icon` shown in its place, like an animated image, an optional `count`, `selected` for your own reaction, a `label` for screen readers and an optional `users` list of `{ name, avatar, time }` for who reacted. Style a chip with `color` (`neutral`, `primary`, `success`, `info`, `warning`, `destructive`), `variant` (`soft`, `solid`, `outline`, `ghost`) and your own `className`.',
     table: { type: { summary: 'BubbleReaction[]' } },
   },
   defaultReactions: {
@@ -410,6 +411,17 @@ export const bubbleArgTypes: Partial<ArgTypes<BubbleProps>> = {
           "'bottom' | 'bottom-left' | 'bottom-right' | 'top-left' | 'top-right'",
       },
       defaultValue: { summary: "'bottom'" },
+    },
+  },
+  reactionsVariant: {
+    control: { type: 'inline-radio' },
+    options: ['default', 'soft', 'solid', 'outline', 'ghost'],
+    mapping: { default: undefined },
+    description:
+      'The look of every chip, the `+N` chip and the summary pill. `soft` tints the chip, `solid` fills it with the bold color, `outline` draws only the border and `ghost` drops the background and border. Chips without a `color` are neutral, and turn primary when they are your own reaction. A `variant` on a single reaction wins. Also works on `BubbleGroup`.',
+    table: {
+      type: { summary: "'soft' | 'solid' | 'outline' | 'ghost'" },
+      defaultValue: { summary: '-' },
     },
   },
   maxReactions: {
@@ -563,19 +575,20 @@ export const bubbleArgTypes: Partial<ArgTypes<BubbleProps>> = {
     },
   },
   quickReactions: {
-    options: ['default', 'custom', 'animated'],
+    options: ['default', 'custom', 'animated', 'colored'],
     mapping: {
       default: undefined,
       custom: customQuickReactions,
+      colored: coloredQuickReactions,
       animated: animatedQuickReactions,
     },
     control: { type: 'inline-radio' },
     description:
-      'Emoji shown in the picker. Plain strings or `{ emoji, label, icon }` objects, where `label` is the accessible name and `icon` is shown in place of the emoji, like an animated image. Reactions with the same `emoji` show that `icon` too, so the saved data stays plain text. Try `animated` for animated emoji.',
+      'Emoji shown in the picker. Plain strings or `{ emoji, label, icon }` objects, where `label` is the accessible name and `icon` is shown in place of the emoji, like an animated image. Reactions with the same `emoji` show that `icon`, `label`, `color`, `variant` and `className` too, so the saved data stays plain text. Try `animated` for animated emoji and `colored` for styled chips.',
     table: {
       type: {
         summary:
-          'Array<string | { emoji: string, label?: string, icon?: ReactNode }>',
+          'Array<string | { emoji: string, label?: string, icon?: ReactNode, color?: BubbleReactionColor, variant?: BubbleReactionVariant, className?: string }>',
       },
       defaultValue: { summary: '👍 ❤️ 😂 😮 😢 🙏' },
     },
@@ -711,6 +724,36 @@ export const bubbleArgTypes: Partial<ArgTypes<BubbleProps>> = {
     table: {
       type: { summary: 'ReactNode' },
       defaultValue: { summary: '<FiSmile />' },
+    },
+  },
+  reactionButtonPlacement: {
+    control: { type: 'inline-radio' },
+    options: ['actions', 'reactions'],
+    description:
+      'Where the reaction button sits. `actions` keeps it next to the bubble with the other actions on hover. `reactions` puts it at the end of the reaction row as a small chip that is always visible, and it falls back to `actions` while there are no reactions yet.',
+    table: {
+      type: { summary: "'actions' | 'reactions'" },
+      defaultValue: { summary: "'actions'" },
+    },
+  },
+  classNames: {
+    control: { type: 'inline-radio' },
+    options: ['default', 'custom'],
+    mapping: {
+      default: undefined,
+      custom: {
+        time: 'font-semibold text-ds-subtle',
+        status: 'text-ds-success',
+        statusIcon: 'size-4',
+      },
+    },
+    description:
+      'Classes for each part of the bubble, merged after the defaults so they win. Use design token classes like `text-ds-success` to recolor the time or the ticks.',
+    table: {
+      type: {
+        summary:
+          "Partial<Record<'root' | 'avatar' | 'name' | 'body' | 'time' | 'meta' | 'status' | 'statusIcon' | 'reactions' | 'reactionButton' | 'actions', string>>",
+      },
     },
   },
   className: {

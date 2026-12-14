@@ -1,6 +1,7 @@
 'use client'
 
 import { forwardRef } from 'react'
+import { FiMaximize2 } from 'react-icons/fi'
 import { cn } from '@/utils/tailwind/tailwind'
 import { partStyles as styles } from './styles'
 
@@ -9,12 +10,17 @@ export interface BubbleImageItem {
   alt: string
 }
 
+export interface BubbleImageIcons {
+  view?: React.ReactNode
+}
+
 export interface BubbleImageProps extends React.HTMLAttributes<HTMLDivElement> {
   images: BubbleImageItem[]
   caption?: React.ReactNode
   max?: number
   moreLabel?: (count: number) => string
   onImageClick?: (index: number) => void
+  icons?: BubbleImageIcons
 }
 
 const defaultMoreLabel = (count: number) =>
@@ -28,6 +34,7 @@ export const BubbleImage = forwardRef<HTMLDivElement, BubbleImageProps>(
       max = 4,
       moreLabel = defaultMoreLabel,
       onImageClick,
+      icons,
       className,
       ...props
     },
@@ -55,19 +62,31 @@ export const BubbleImage = forwardRef<HTMLDivElement, BubbleImageProps>(
             const label = more
               ? `${image.alt}, ${moreLabel(hiddenCount)}`
               : image.alt
-            const tileClass = styles.imageTile({
-              count,
-              interactive: Boolean(onImageClick),
-            })
+            const interactive = Boolean(onImageClick)
+            const tileClass = styles.imageTile({ count, interactive })
             const inner = (
               <>
                 <img
                   src={image.src}
                   alt={onImageClick ? '' : image.alt}
-                  className={styles.image}
+                  className={styles.image({ interactive })}
                 />
+                {interactive && !more && (
+                  <span
+                    aria-hidden="true"
+                    data-testid="bubble-image-hover"
+                    className={styles.imageHover}
+                  >
+                    <span className={styles.imageHoverIcon}>
+                      {icons?.view ?? <FiMaximize2 />}
+                    </span>
+                  </span>
+                )}
                 {more && (
-                  <span aria-hidden="true" className={styles.more}>
+                  <span
+                    aria-hidden="true"
+                    className={styles.more({ interactive })}
+                  >
                     +{hiddenCount}
                   </span>
                 )}

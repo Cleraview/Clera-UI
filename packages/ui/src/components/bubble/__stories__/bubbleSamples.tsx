@@ -5,6 +5,7 @@ import {
   FiX,
   FiZap,
 } from 'react-icons/fi'
+import { FaHeart } from 'react-icons/fa'
 import Daniela from '@/assets/images/leaders/daniela-moore.jpg'
 import James from '@/assets/images/leaders/james-carter.jpg'
 import Sarah from '@/assets/images/leaders/sarah-corneli.jpg'
@@ -38,6 +39,41 @@ export const customQuickReactions: BubbleQuickReaction[] = [
   { emoji: '🚀', label: 'Rocket' },
   { emoji: '👀', label: 'Eyes' },
   { emoji: '✅', label: 'Done' },
+]
+
+export const coloredQuickReactions: BubbleQuickReaction[] = [
+  {
+    emoji: '❤️',
+    label: 'Love',
+    icon: <FaHeart aria-hidden="true" />,
+    color: 'destructive',
+    variant: 'solid',
+  },
+  { emoji: '👍', label: 'Like', color: 'primary' },
+  { emoji: '🎉', label: 'Party', color: 'success' },
+  { emoji: '👀', label: 'Looking', color: 'info', variant: 'outline' },
+  { emoji: '🙏', label: 'Thanks', variant: 'ghost' },
+]
+
+export const styledReactions: BubbleReaction[] = [
+  {
+    emoji: '❤️',
+    icon: <FaHeart aria-hidden="true" />,
+    count: 12,
+    selected: true,
+    label: 'Love',
+    color: 'destructive',
+    variant: 'solid',
+  },
+  { emoji: '🎉', count: 4, label: 'Party', color: 'success' },
+  {
+    emoji: '👀',
+    count: 2,
+    label: 'Looking',
+    color: 'info',
+    variant: 'outline',
+  },
+  { emoji: '🙏', count: 1, label: 'Thanks', variant: 'ghost' },
 ]
 
 export const readAt = new Date(2026, 0, 5, 16, 32)

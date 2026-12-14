@@ -524,9 +524,9 @@ describe('components/Bubble errors in a group', () => {
           Hi
         </Bubble>
       )
-      await userEvent.hover(screen.getByRole('button', { name: '❤️, 2' }))
+      await userEvent.hover(screen.getByRole('button', { name: 'Love, 2' }))
       expect(await screen.findByRole('tooltip')).toHaveTextContent(
-        '❤️Ana and Ben'
+        'LoveAna and Ben'
       )
     })
 

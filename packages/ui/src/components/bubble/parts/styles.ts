@@ -37,7 +37,7 @@ export const partStyles = {
       },
     },
   }),
-  imageTile: cva(`relative block overflow-hidden ${focus}`, {
+  imageTile: cva(`group/tile relative block overflow-hidden ${focus}`, {
     variants: {
       count: {
         1: 'w-64 max-w-full',
@@ -48,8 +48,29 @@ export const partStyles = {
       interactive: { true: 'cursor-pointer', false: '' },
     },
   }),
-  image: 'size-full max-h-80 object-cover',
-  more: 'absolute inset-0 flex items-center justify-center bg-black/50 text-heading-sm font-semibold text-white',
+  image: cva('size-full max-h-80 object-cover', {
+    variants: {
+      interactive: {
+        true: 'transition-transform duration-(--duration-ds-normal) ease-out group-hover/tile:scale-105 group-focus-visible/tile:scale-105 motion-reduce:transition-none motion-reduce:group-hover/tile:scale-100 motion-reduce:group-focus-visible/tile:scale-100',
+        false: '',
+      },
+    },
+  }),
+  imageHover:
+    'pointer-events-none absolute inset-0 flex items-center justify-center bg-ds-scrim opacity-0 transition-opacity duration-(--duration-ds-fast) group-hover/tile:opacity-100 group-focus-visible/tile:opacity-100 motion-reduce:transition-none',
+  imageHoverIcon:
+    'flex size-9 scale-90 items-center justify-center rounded-full bg-ds-scrim text-ds-on-scrim transition-transform duration-(--duration-ds-fast) group-hover/tile:scale-100 group-focus-visible/tile:scale-100 motion-reduce:transition-none [&>svg]:size-4',
+  more: cva(
+    'absolute inset-0 flex items-center justify-center bg-ds-scrim text-heading-sm text-ds-on-scrim',
+    {
+      variants: {
+        interactive: {
+          true: 'transition-colors duration-(--duration-ds-fast) group-hover/tile:bg-ds-scrim-hovered group-focus-visible/tile:bg-ds-scrim-hovered motion-reduce:transition-none',
+          false: '',
+        },
+      },
+    }
+  ),
   audio: 'flex min-w-56 items-center gap-space-sm',
   play: `inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-(--bubble-inset) text-(--bubble-fg) hover:bg-(--bubble-inset-hover) ${focus} [&>svg]:size-4`,
   stop: `-ms-1 inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-full bg-(--bubble-inset) text-(--bubble-fg) hover:bg-(--bubble-inset-hover) ${focus} [&>svg]:size-3.5`,
@@ -65,9 +86,9 @@ export const partStyles = {
   video: 'relative block aspect-video w-64 max-w-full bg-(--bubble-inset)',
   videoPlay: `absolute inset-0 flex cursor-pointer items-center justify-center ${focus}`,
   videoPlayIcon:
-    'flex size-12 items-center justify-center rounded-full bg-black/50 text-white [&>svg]:ms-0.5 [&>svg]:size-5',
+    'flex size-12 items-center justify-center rounded-full bg-ds-scrim text-ds-on-scrim [&>svg]:ms-0.5 [&>svg]:size-5',
   videoDuration:
-    'absolute end-2 bottom-2 rounded-sm bg-black/50 px-1.5 text-label-xs font-semibold text-white tabular-nums',
+    'absolute end-2 bottom-2 rounded-sm bg-ds-scrim px-1.5 text-label-xs font-semibold text-ds-on-scrim tabular-nums',
   file: 'flex min-w-56 items-center gap-space-sm',
   fileIcon:
     'flex size-10 shrink-0 items-center justify-center rounded-lg bg-(--bubble-inset) [&>svg]:size-5',
