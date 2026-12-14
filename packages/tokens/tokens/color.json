@@ -372,6 +372,15 @@
               }
             }
           }
+        },
+        "on-scrim": {
+          "$type": "color",
+          "$value": "{color.neutral.50}",
+          "$extensions": {
+            "mode": {
+              "dark": "{color.neutral.50}"
+            }
+          }
         }
       }
     },
@@ -3230,6 +3239,33 @@
             "$extensions": {
               "mode": {
                 "dark": "{color.neutral.900}"
+              }
+            }
+          }
+        },
+        "scrim": {
+          "$type": "color",
+          "$value": "rgba(0, 0, 0, .5)",
+          "$extensions": {
+            "mode": {
+              "dark": "rgba(0, 0, 0, .5)"
+            }
+          },
+          "hovered": {
+            "$type": "color",
+            "$value": "rgba(0, 0, 0, .64)",
+            "$extensions": {
+              "mode": {
+                "dark": "rgba(0, 0, 0, .64)"
+              }
+            }
+          },
+          "bold": {
+            "$type": "color",
+            "$value": "rgba(0, 0, 0, .9)",
+            "$extensions": {
+              "mode": {
+                "dark": "rgba(0, 0, 0, .9)"
               }
             }
           }

@@ -1,4 +1,4 @@
-import { Meta, Canvas } from "@storybook/addon-docs/blocks"
+import { Meta, Canvas, Source } from "@storybook/addon-docs/blocks"
 import config from "@ui/config/site"
 import { ColorList } from "./ColorList"
 import { TableOfContents } from "@clera/docs"
@@ -43,6 +43,41 @@ import FoundationColor from "../../../assets/foundation-color.png"
     ## **Background Colors**
     **Background color tokens** establish the base and contextual layers of the interface. They create depth, group related content, and align with brand guidelines for visual balance.
     <ColorList prefix="background-color" groupKey="background" />
+
+    ### **Scrim**
+
+    Scrim tokens darken whatever sits behind them, like text over a photo, a video play button or a full screen photo viewer. Unlike other backgrounds they stay the same in light and dark themes, because photos need a dark frame in both. Pair them with `text-ds-on-scrim` for anything on top.
+
+    | Token | Class | Use it for |
+    | --- | --- | --- |
+    | `--background-color-ds-scrim` | `bg-ds-scrim` | Badges and buttons over photos, like "+3" or a play button |
+    | `--background-color-ds-scrim-hovered` | `bg-ds-scrim-hovered` | The hover state of those buttons |
+    | `--background-color-ds-scrim-bold` | `bg-ds-scrim-bold` | Backdrops behind full screen media, like `Lightbox` |
+    | `--text-color-ds-on-scrim` | `text-ds-on-scrim` | Text and icons on any scrim |
+
+    <Source dark code={`
+    import { FiPlay } from 'react-icons/fi'
+
+    interface VideoThumbnailProps {
+      poster: string
+      duration: string
+      onPlay: () => void
+    }
+
+    export function VideoThumbnail({ poster, duration, onPlay }: VideoThumbnailProps) {
+      return (
+        <button type="button" aria-label="Play video" className="relative overflow-hidden rounded-md" onClick={onPlay}>
+          <img src={poster} alt="" className="size-full object-cover" />
+          <span className="absolute inset-0 m-auto flex size-12 items-center justify-center rounded-full bg-ds-scrim text-ds-on-scrim hover:bg-ds-scrim-hovered">
+            <FiPlay aria-hidden="true" />
+          </span>
+          <span className="absolute end-2 bottom-2 rounded-sm bg-ds-scrim px-1.5 text-label-xs text-ds-on-scrim">
+            {duration}
+          </span>
+        </button>
+      )
+    }
+    `} />
 
     ## **Chart Colors**
     **Chart color tokens** provide a consistent and accessible palette for data visualization elements. They ensure clarity, distinction, and alignment with the overall design language.
@@ -188,6 +223,7 @@ import FoundationColor from "../../../assets/foundation-color.png"
             {
               id: "background-colors",
               label: "Background",
+              children: [{ id: "scrim", label: "Scrim" }],
             },
             {
               id: "chart-colors",

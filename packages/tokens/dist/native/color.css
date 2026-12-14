@@ -40,6 +40,7 @@
   --text-color-ds-link-pressed: oklch(43.7% 0.078 188.216);
   --text-color-ds-link-visited: oklch(37.1% 0 0);
   --text-color-ds-link-visited-pressed: oklch(26.9% 0 0);
+  --text-color-ds-on-scrim: oklch(98.5% 0 0);
   --fill-ds-icon: oklch(14.5% 0 0);
   --fill-ds-icon-accent-lime: oklch(64.8% 0.2 131.684);
   --fill-ds-icon-accent-red: oklch(50.5% 0.213 27.518);
@@ -351,6 +352,9 @@
   --background-color-ds-elevation-surface-overlay: rgba(255, 255, 255, .6);
   --background-color-ds-elevation-surface-overlay-hovered: rgba(255, 255, 255, .5);
   --background-color-ds-elevation-surface-overlay-pressed: rgba(255, 255, 255, .6);
+  --background-color-ds-scrim: rgba(0, 0, 0, .5);
+  --background-color-ds-scrim-hovered: rgba(0, 0, 0, .64);
+  --background-color-ds-scrim-bold: rgba(0, 0, 0, .9);
   --shadow-ds-elevation-overflow: 0px 0px 8px rgba(30, 31, 33, 0.16), 0px 0px 1px rgba(30, 31, 33, 0.12);
   --shadow-ds-elevation-overflow-perimeter: #1E1F211f;
   --shadow-ds-elevation-overflow-spread: #1E1F2129;
@@ -499,6 +503,7 @@
   --text-color-ds-link-pressed: oklch(85.5% 0.138 181.071);
   --text-color-ds-link-visited: oklch(70.8% 0 0);
   --text-color-ds-link-visited-pressed: oklch(87% 0 0);
+  --text-color-ds-on-scrim: oklch(98.5% 0 0);
   --fill-ds-icon: oklch(98.5% 0 0);
   --fill-ds-icon-accent-lime: oklch(76.8% 0.233 130.85);
   --fill-ds-icon-accent-red: oklch(57.7% 0.245 27.325);
@@ -810,6 +815,9 @@
   --background-color-ds-elevation-surface-overlay: color-mix(in srgb, oklch(43.9% 0 0) 60%, transparent);
   --background-color-ds-elevation-surface-overlay-hovered: color-mix(in srgb, color-mix(in srgb, theme(colors.neutral.600) 70%, theme(colors.neutral.500)) 50%, transparent);
   --background-color-ds-elevation-surface-overlay-pressed: color-mix(in srgb, oklch(55.6% 0 0) 60%, transparent);
+  --background-color-ds-scrim: rgba(0, 0, 0, .5);
+  --background-color-ds-scrim-hovered: rgba(0, 0, 0, .64);
+  --background-color-ds-scrim-bold: rgba(0, 0, 0, .9);
   --shadow-ds-elevation-overflow: 0px 0px 12px rgba(1, 4, 4, 0.56), 0px 0px 1px rgba(1, 4, 4, 0.5);
   --shadow-ds-elevation-overflow-perimeter: #01040480;
   --shadow-ds-elevation-overflow-spread: #0104048f;

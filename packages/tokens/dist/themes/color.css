@@ -40,6 +40,7 @@
   --text-color-ds-link-pressed: theme(colors.teal.800);
   --text-color-ds-link-visited: theme(colors.neutral.700);
   --text-color-ds-link-visited-pressed: theme(colors.neutral.800);
+  --text-color-ds-on-scrim: theme(colors.neutral.50);
   --fill-ds-icon: theme(colors.neutral.950);
   --fill-ds-icon-accent-lime: theme(colors.lime.600);
   --fill-ds-icon-accent-red: theme(colors.red.700);
@@ -351,6 +352,9 @@
   --background-color-ds-elevation-surface-overlay: rgba(255, 255, 255, .6);
   --background-color-ds-elevation-surface-overlay-hovered: rgba(255, 255, 255, .5);
   --background-color-ds-elevation-surface-overlay-pressed: rgba(255, 255, 255, .6);
+  --background-color-ds-scrim: rgba(0, 0, 0, .5);
+  --background-color-ds-scrim-hovered: rgba(0, 0, 0, .64);
+  --background-color-ds-scrim-bold: rgba(0, 0, 0, .9);
   --shadow-ds-elevation-overflow: 0px 0px 8px rgba(30, 31, 33, 0.16), 0px 0px 1px rgba(30, 31, 33, 0.12);
   --shadow-ds-elevation-overflow-perimeter: #1E1F211f;
   --shadow-ds-elevation-overflow-spread: #1E1F2129;
@@ -500,6 +504,7 @@
   --text-color-ds-link-pressed: theme(colors.teal.300);
   --text-color-ds-link-visited: theme(colors.neutral.400);
   --text-color-ds-link-visited-pressed: theme(colors.neutral.300);
+  --text-color-ds-on-scrim: theme(colors.neutral.50);
   --fill-ds-icon: theme(colors.neutral.50);
   --fill-ds-icon-accent-lime: theme(colors.lime.500);
   --fill-ds-icon-accent-red: theme(colors.red.600);
@@ -811,6 +816,9 @@
   --background-color-ds-elevation-surface-overlay: color-mix(in srgb, theme(colors.neutral.600) 60%, transparent);
   --background-color-ds-elevation-surface-overlay-hovered: color-mix(in srgb, color-mix(in srgb, theme(colors.neutral.600) 70%, theme(colors.neutral.500)) 50%, transparent);
   --background-color-ds-elevation-surface-overlay-pressed: color-mix(in srgb, theme(colors.neutral.500) 60%, transparent);
+  --background-color-ds-scrim: rgba(0, 0, 0, .5);
+  --background-color-ds-scrim-hovered: rgba(0, 0, 0, .64);
+  --background-color-ds-scrim-bold: rgba(0, 0, 0, .9);
   --shadow-ds-elevation-overflow: 0px 0px 12px rgba(1, 4, 4, 0.56), 0px 0px 1px rgba(1, 4, 4, 0.5);
   --shadow-ds-elevation-overflow-perimeter: #01040480;
   --shadow-ds-elevation-overflow-spread: #0104048f;
