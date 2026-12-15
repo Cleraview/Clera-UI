@@ -28,3 +28,17 @@ export function prefersReducedMotion(): boolean {
     window.matchMedia('(prefers-reduced-motion: reduce)').matches
   )
 }
+
+export function readFontFamily(): string {
+  if (typeof document === 'undefined') return ''
+  const host = colorScope?.isConnected ? colorScope : document.body
+  return getComputedStyle(host).fontFamily || ''
+}
+
+export function withFontFamily<T extends object>(option: T): T {
+  const fontFamily = readFontFamily()
+  if (!fontFamily) return option
+  const textStyle = (option as { textStyle?: Record<string, unknown> })
+    .textStyle
+  return { ...option, textStyle: { fontFamily, ...textStyle } }
+}

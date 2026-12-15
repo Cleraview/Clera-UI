@@ -4,7 +4,11 @@ import { useRef, useEffect, useState } from 'react'
 import * as echarts from 'echarts/core'
 import type { ECharts, EChartsCoreOption } from 'echarts/core'
 import { observeResize } from '@clera/ui/hooks'
-import { setColorScope, syncCustomLegendIconOpacity } from '@/utils'
+import {
+  setColorScope,
+  syncCustomLegendIconOpacity,
+  withFontFamily,
+} from '@/utils'
 
 export interface EChartBuildContext {
   compact: boolean
@@ -173,12 +177,14 @@ export function useEChart({
     const apply = () => {
       setColorScope(containerRef.current)
       chartRef.current?.setOption(
-        buildOptionRef.current({
-          compact: compactRef.current,
-          stacked: stackedRef.current,
-          width: sizeRef.current.width,
-          height: sizeRef.current.height,
-        }),
+        withFontFamily(
+          buildOptionRef.current({
+            compact: compactRef.current,
+            stacked: stackedRef.current,
+            width: sizeRef.current.width,
+            height: sizeRef.current.height,
+          })
+        ),
         true
       )
     }
@@ -235,7 +241,7 @@ export function useEChart({
       }
     }
 
-    chart.setOption(option, true)
+    chart.setOption(withFontFamily(option), true)
   }, [buildOption, compact, stacked, size])
 
   return { containerRef, chartRef, compact, stacked, width: size.width }
