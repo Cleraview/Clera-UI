@@ -1,5 +1,5 @@
-import { Button } from '..'
-import { MockPanel } from '../../_core/__stories__/mockSurfaces'
+import { Button } from '@/components/button'
+import { MockPanel } from '@/components/_core/__stories__/mockSurfaces'
 
 export function FormFooterScene() {
   return (

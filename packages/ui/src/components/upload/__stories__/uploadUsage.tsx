@@ -1,5 +1,5 @@
-import { Upload } from '..'
-import { Button } from '../../button'
+import { Upload } from '@/components/upload'
+import { Button } from '@/components/button'
 
 export function SupportFormScene() {
   return (

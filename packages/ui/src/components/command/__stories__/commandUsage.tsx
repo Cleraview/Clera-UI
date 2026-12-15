@@ -11,8 +11,11 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-} from '..'
-import { MockPage, MockScrim } from '../../_core/__stories__/mockSurfaces'
+} from '@/components/command'
+import {
+  MockPage,
+  MockScrim,
+} from '@/components/_core/__stories__/mockSurfaces'
 
 function Palette({ grouped = true }: { grouped?: boolean }) {
   const actions = [

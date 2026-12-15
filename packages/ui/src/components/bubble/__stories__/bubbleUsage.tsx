@@ -1,7 +1,10 @@
 import James from '@/assets/images/leaders/james-carter.jpg'
 import { Avatar } from '@/components/avatar'
-import { Bubble, BubbleGroup } from '..'
-import { danielaAvatar, urlOf } from './bubbleSamples'
+import { Bubble, BubbleGroup } from '@/components/bubble'
+import {
+  danielaAvatar,
+  urlOf,
+} from '@/components/bubble/__stories__/bubbleSamples'
 
 const jamesAvatar = <Avatar name="James Carter" src={urlOf(James)} size="sm" />
 

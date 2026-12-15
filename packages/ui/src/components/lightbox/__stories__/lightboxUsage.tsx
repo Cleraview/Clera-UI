@@ -1,5 +1,5 @@
 import { FiChevronLeft, FiChevronRight, FiDownload, FiX } from 'react-icons/fi'
-import { photos } from '../../_core/__stories__/samplePeople'
+import { photos } from '@/components/_core/__stories__/samplePeople'
 
 const gallery = [photos.collaboration, photos.teamSharing, photos.catchUp]
 

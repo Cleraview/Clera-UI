@@ -1,4 +1,4 @@
-import { MockPage } from '../../_core/__stories__/mockSurfaces'
+import { MockPage } from '@/components/_core/__stories__/mockSurfaces'
 
 function Bar({
   width = 'w-2/3',

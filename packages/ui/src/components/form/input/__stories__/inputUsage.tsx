@@ -1,6 +1,6 @@
 import { FiMail } from 'react-icons/fi'
-import { Input, MaskedInput } from '..'
-import { Button } from '../../../button'
+import { Input, MaskedInput } from '@/components/form/input'
+import { Button } from '@/components/button'
 
 export function SignUpScene() {
   return (

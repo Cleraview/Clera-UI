@@ -1,8 +1,8 @@
 import { FiCalendar } from 'react-icons/fi'
-import { Button } from '../../button'
-import { Avatar } from '../../avatar'
-import { MockPanel } from '../../_core/__stories__/mockSurfaces'
-import { people } from '../../_core/__stories__/samplePeople'
+import { Button } from '@/components/button'
+import { Avatar } from '@/components/avatar'
+import { MockPanel } from '@/components/_core/__stories__/mockSurfaces'
+import { people } from '@/components/_core/__stories__/samplePeople'
 
 function Field({ label, value }: { label: string; value: string }) {
   return (

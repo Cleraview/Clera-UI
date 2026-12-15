@@ -5,7 +5,7 @@ import {
   FiMoreHorizontal,
   FiTrash2,
 } from 'react-icons/fi'
-import { MockMenu } from '../../_core/__stories__/mockSurfaces'
+import { MockMenu } from '@/components/_core/__stories__/mockSurfaces'
 
 const files = ['Brief.pdf', 'Hero banner.png', 'Email copy.docx']
 

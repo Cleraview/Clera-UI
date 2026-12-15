@@ -1,4 +1,4 @@
-import { Breadcrumb } from '..'
+import { Breadcrumb } from '@/components/breadcrumb'
 
 export function FileBrowserScene() {
   return (

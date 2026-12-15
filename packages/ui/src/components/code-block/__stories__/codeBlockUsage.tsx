@@ -1,4 +1,4 @@
-import { CodeBlock } from '..'
+import { CodeBlock } from '@/components/code-block'
 
 export function InstallGuideScene() {
   return (

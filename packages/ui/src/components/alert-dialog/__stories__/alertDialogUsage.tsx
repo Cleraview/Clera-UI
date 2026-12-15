@@ -1,9 +1,9 @@
-import { Button } from '../../button'
+import { Button } from '@/components/button'
 import {
   MockPage,
   MockPanel,
   MockScrim,
-} from '../../_core/__stories__/mockSurfaces'
+} from '@/components/_core/__stories__/mockSurfaces'
 
 function ConfirmPanel({
   title,

@@ -1,10 +1,10 @@
 import { FiX } from 'react-icons/fi'
-import { Button } from '../../button'
+import { Button } from '@/components/button'
 import {
   MockPage,
   MockPanel,
   MockScrim,
-} from '../../_core/__stories__/mockSurfaces'
+} from '@/components/_core/__stories__/mockSurfaces'
 
 function Field({ label, value }: { label: string; value: string }) {
   return (

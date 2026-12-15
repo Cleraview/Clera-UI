@@ -1,6 +1,6 @@
 import { FiCheck, FiFileText } from 'react-icons/fi'
-import { Progress, ProgressBorder, ProgressCircle } from '..'
-import { Button } from '../../button'
+import { Progress, ProgressBorder, ProgressCircle } from '@/components/progress'
+import { Button } from '@/components/button'
 
 export function ImportScene() {
   return (

@@ -1,6 +1,6 @@
-import Calendar from '..'
-import { Button } from '../../../button'
-import { Input } from '../../input'
+import Calendar from '@/components/form/calendar'
+import { Button } from '@/components/button'
+import { Input } from '@/components/form/input'
 
 export function BookingScene() {
   return (

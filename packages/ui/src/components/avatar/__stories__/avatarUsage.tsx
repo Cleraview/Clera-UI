@@ -1,5 +1,5 @@
-import { Avatar, AvatarGroup } from '..'
-import { people } from '../../_core/__stories__/samplePeople'
+import { Avatar, AvatarGroup } from '@/components/avatar'
+import { people } from '@/components/_core/__stories__/samplePeople'
 
 const { daniela, james, sarah, anthony, christina } = people
 

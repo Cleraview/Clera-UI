@@ -1,7 +1,7 @@
 import { FiHeart } from 'react-icons/fi'
-import { AnimatedNumber, Animate } from '..'
-import { Alert } from '../../alert'
-import { Badge } from '../../badge'
+import { AnimatedNumber, Animate } from '@/components/animate'
+import { Alert } from '@/components/alert'
+import { Badge } from '@/components/badge'
 
 export function SavedNoticeScene() {
   return (

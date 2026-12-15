@@ -1,7 +1,7 @@
 import Collaboration from '@/assets/images/collaboration.jpg'
 import TeamSharing from '@/assets/images/team-sharing.jpg'
 import CatchUp from '@/assets/images/catch-up-outside.jpg'
-import { Card } from '..'
+import { Card } from '@/components/card'
 
 const posts = [
   {

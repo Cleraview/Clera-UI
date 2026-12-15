@@ -1,4 +1,4 @@
-import { Pagination } from '..'
+import { Pagination } from '@/components/pagination'
 
 const rows = ['INV-1042', 'INV-1041', 'INV-1040', 'INV-1039', 'INV-1038']
 

@@ -1,5 +1,5 @@
 import React from 'react'
-import { Skeleton } from '../../skeleton'
+import { Skeleton } from '@/components/skeleton'
 import { cn } from '@/utils/tailwind'
 
 export function MockPage({

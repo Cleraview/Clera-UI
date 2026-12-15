@@ -1,5 +1,5 @@
 import { FiBold, FiItalic, FiLink, FiUnderline } from 'react-icons/fi'
-import { MockPanel } from '../../_core/__stories__/mockSurfaces'
+import { MockPanel } from '@/components/_core/__stories__/mockSurfaces'
 
 function Tip({
   children,

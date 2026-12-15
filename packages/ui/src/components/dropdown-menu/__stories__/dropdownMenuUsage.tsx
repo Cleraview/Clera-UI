@@ -9,9 +9,9 @@ import {
   FiTrash2,
   FiUser,
 } from 'react-icons/fi'
-import { Avatar } from '../../avatar'
-import { MockMenu } from '../../_core/__stories__/mockSurfaces'
-import { people } from '../../_core/__stories__/samplePeople'
+import { Avatar } from '@/components/avatar'
+import { MockMenu } from '@/components/_core/__stories__/mockSurfaces'
+import { people } from '@/components/_core/__stories__/samplePeople'
 
 export function RowActionsScene() {
   return (

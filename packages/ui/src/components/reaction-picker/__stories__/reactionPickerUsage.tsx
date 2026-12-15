@@ -1,6 +1,6 @@
 import { FiMessageCircle, FiThumbsUp } from 'react-icons/fi'
-import { DEFAULT_REACTIONS } from '..'
-import { MockPanel } from '../../_core/__stories__/mockSurfaces'
+import { DEFAULT_REACTIONS } from '@/components/reaction-picker'
+import { MockPanel } from '@/components/_core/__stories__/mockSurfaces'
 
 function Strip({
   emoji = DEFAULT_REACTIONS.map(option =>

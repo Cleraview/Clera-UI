@@ -1,5 +1,5 @@
-import { BrandLogo } from '..'
-import { Button } from '../../button'
+import { BrandLogo } from '@/components/brand-logo'
+import { Button } from '@/components/button'
 
 export function AppHeaderScene() {
   return (

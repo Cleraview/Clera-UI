@@ -1,7 +1,10 @@
 import { FiX } from 'react-icons/fi'
-import { Badge } from '../../badge'
-import { Button } from '../../button'
-import { MockPage, MockScrim } from '../../_core/__stories__/mockSurfaces'
+import { Badge } from '@/components/badge'
+import { Button } from '@/components/button'
+import {
+  MockPage,
+  MockScrim,
+} from '@/components/_core/__stories__/mockSurfaces'
 
 function FilterPanel() {
   return (

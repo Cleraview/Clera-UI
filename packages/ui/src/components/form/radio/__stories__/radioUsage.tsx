@@ -1,6 +1,6 @@
-import { RadioGroup } from '..'
-import { Button } from '../../../button'
-import { Checkbox } from '../../checkbox'
+import { RadioGroup } from '@/components/form/radio'
+import { Button } from '@/components/button'
+import { Checkbox } from '@/components/form/checkbox'
 
 const plans = [
   { value: 'free', label: 'Free, up to 3 projects' },

@@ -1,6 +1,6 @@
-import { Toast } from '..'
-import { Button } from '../../button'
-import { MockPage } from '../../_core/__stories__/mockSurfaces'
+import { Toast } from '@/components/toast'
+import { Button } from '@/components/button'
+import { MockPage } from '@/components/_core/__stories__/mockSurfaces'
 
 export function ArchivedScene() {
   return (

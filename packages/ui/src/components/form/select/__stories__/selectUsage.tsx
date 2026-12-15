@@ -1,6 +1,6 @@
-import { Select } from '..'
-import { Button } from '../../../button'
-import { RadioGroup } from '../../radio'
+import { Select } from '@/components/form/select'
+import { Button } from '@/components/button'
+import { RadioGroup } from '@/components/form/radio'
 
 const countries = [
   { value: 'de', label: 'Germany' },

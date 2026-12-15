@@ -1,5 +1,5 @@
-import { Switch } from '..'
-import { Button } from '../../../button'
+import { Switch } from '@/components/form/switch'
+import { Button } from '@/components/button'
 
 const settings = [
   { label: 'Dark mode', hint: 'Use the dark theme on this device', on: true },

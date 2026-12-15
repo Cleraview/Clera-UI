@@ -1,5 +1,5 @@
-import { ComboBox } from '..'
-import { Select } from '../../select'
+import { ComboBox } from '@/components/form/combobox'
+import { Select } from '@/components/form/select'
 
 const timezones = [
   { value: 'berlin', label: '(UTC+01:00) Berlin', group: 'Europe' },

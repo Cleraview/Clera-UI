@@ -1,7 +1,7 @@
-import { Checkbox } from '..'
-import { CheckboxGroup } from '../CheckboxGroup'
-import { Button } from '../../../button'
-import { Switch } from '../../switch'
+import { Checkbox } from '@/components/form/checkbox'
+import { CheckboxGroup } from '@/components/form/checkbox/CheckboxGroup'
+import { Button } from '@/components/button'
+import { Switch } from '@/components/form/switch'
 
 export function TermsScene() {
   return (

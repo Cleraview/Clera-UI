@@ -1,5 +1,5 @@
-import { Attachment } from '..'
-import { Button } from '../../button'
+import { Attachment } from '@/components/attachment'
+import { Button } from '@/components/button'
 
 export function TicketScene() {
   return (
