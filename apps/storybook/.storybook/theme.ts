@@ -7,7 +7,7 @@ const baseTheme = {
   brandTarget: '_self',
   inputBorderRadius: 6,
   appBorderRadius: 8,
-  fontBase: '"Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Ubuntu, "Helvetica Neue", sans-serif',
+  fontBase: '"Satoshi", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Ubuntu, "Helvetica Neue", sans-serif',
   fontCode: 'ui-monospace, Menlo, "Segoe UI Mono", "Ubuntu Mono", monospace',
 }
 

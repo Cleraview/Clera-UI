@@ -57,6 +57,9 @@ const config: StorybookConfig = {
     },
     {
       from: fromRoot('packages/ui/src/assets/images/themes'), to: "/images/themes"
+    },
+    {
+      from: fromRoot('packages/ui/src/assets/fonts'), to: "/fonts"
     }
   ],
   webpackFinal: async (config: WebpackConfiguration) => {
