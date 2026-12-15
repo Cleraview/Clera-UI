@@ -4,6 +4,23 @@
     --font-sans: "Satoshi", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Ubuntu, "Helvetica Neue", sans-serif;
     --font-code: ui-monospace, Menlo, "Segoe UI Mono", "Ubuntu Mono", monospace;
     --font-size-base: 14px;
+    --sb-text-2xs: var(--text-2xs, 10px);
+    --sb-text-xs: var(--text-xs, 12px);
+    --sb-text-sm: var(--text-sm, 14px);
+    --sb-text-md: var(--text-base, 16px);
+    --sb-text-lg: var(--text-lg, 18px);
+    --sb-text-xl: var(--text-xl, 20px);
+    --sb-text-2xl: var(--text-2xl, 24px);
+    --sb-weight-regular: 400;
+    --sb-weight-medium: 500;
+    --sb-weight-semibold: 600;
+    --sb-weight-bold: 700;
+    --sb-leading-none: 1;
+    --sb-leading-normal: 1.5;
+    --sb-leading-relaxed: 1.625;
+    --sb-leading-row: var(--leading-5, 20px);
+    --sb-tracking-wide: .2px;
+    --sb-tracking-caps: .4px;
     --preview-surface: var(--background-color-ds-elevation-surface, rgb(255, 255, 255));
   }
   [data-theme='dark'] {
@@ -48,11 +65,11 @@
   }
   blockquote:not(.sb-unstyled *, #storybook-root *) p {
     padding: 8px 12px;
-    font-size: 10px;
+    font-size: var(--sb-text-2xs);
   }
 
   .sbdocs.sbdocs-content :where(p:not(.sb-unstyled, .sb-unstyled p)) :is(kbd, samp, pre) {
-    font-size: calc(var(--font-size-base) * 12 / 14);
+    font-size: var(--sb-text-xs);
     font-family: var(--font-code);
     background-color: var(--background-color-ds-neutral);
   }
@@ -188,8 +205,8 @@
   .sbdocs.sbdocs-content :where(div:not(.sb-anchor, .sb-unstyled, .sb-unstyled div)),
   .sbdocs.sbdocs-content :where(a:not(.sb-anchor, .sb-unstyled, .sb-unstyled a)),
   .sbdocs.sbdocs-content :where(button:not(.sb-unstyled, .sb-unstyled button)) {
-    font-size: var(--font-size-base);
-    line-height: 1.5;
+    font-size: var(--sb-text-sm);
+    line-height: var(--sb-leading-normal);
   }
 
   .sbdocs.sbdocs-content code:not([data-code-block] code),
@@ -225,8 +242,8 @@
   .sbdocs.sbdocs-content .docblock-source pre,
   .sbdocs.sbdocs-content .docblock-source pre code,
   .sbdocs.sbdocs-content .docblock-source .token {
-    font-size: var(--font-size-base)!important;
-    line-height: 1.625!important;
+    font-size: var(--sb-text-sm)!important;
+    line-height: var(--sb-leading-relaxed)!important;
   }
 
   /* DOCS BLOCK SOURCE: same code tokens as the CodeBlock component */
@@ -334,13 +351,13 @@
       max-width: 100% !important;
     }
     .sbdocs.sbdocs-content :where(h1:not(.sb-unstyled)) {
-      font-size: 1.6rem !important;
+      font-size: var(--sb-text-2xl) !important;
     }
     .sbdocs.sbdocs-content :where(h2:not(.sb-unstyled)) {
-      font-size: 1.3rem !important;
+      font-size: var(--sb-text-xl) !important;
     }
     .sbdocs.sbdocs-content :where(h3:not(.sb-unstyled)) {
-      font-size: 1.1rem !important;
+      font-size: var(--sb-text-lg) !important;
     }
     .sbdocs.sbdocs-content pre,
     .sbdocs.sbdocs-content .docblock-source,

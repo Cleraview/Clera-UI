@@ -4,6 +4,8 @@ import { ADDON_ID, TOOL_ID, ManagerHeader } from './components/ManagerHeader'
 import customSidebar from './addons/custom-sidebar'
 import { light } from './theme'
 import '@clera/tokens/native/color.css'
+import '@clera/tokens/native/font-size.css'
+import '@clera/tokens/native/line-height.css'
 import './manager.css'
 
 const DESKTOP_QUERY = '(min-width: 600px)'
