@@ -41,7 +41,7 @@ export const ComponentIndex = ({
           href={component.href}
           target="_top"
           className={cn(
-            'sb-unstyled text-lg! leading-relaxed! font-semibold! tracking-tight text-ds-default! no-underline! hover:underline! underline-offset-4',
+            'sb-unstyled text-label-xl! leading-relaxed! font-semibold! tracking-tight text-ds-default! no-underline! hover:underline! underline-offset-4',
             linkClassName
           )}
         >

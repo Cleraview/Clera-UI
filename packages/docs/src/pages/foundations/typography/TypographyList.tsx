@@ -4,7 +4,7 @@ import { CodeToken } from '../../../components/CodeToken'
 const TypographyTable = ({ list }: { list: TypographyToken }) => {
   return (
     <div>
-      <h3 className="text-lg font-semibold mb-space-sm">{list.title} List</h3>
+      <h3 className="text-heading-lg mb-space-sm">{list.title} List</h3>
 
       <div className="grid grid-cols-[150px_1fr_150px_150px] font-bold border-b-2 border-ds-default">
         <p>Preview</p>

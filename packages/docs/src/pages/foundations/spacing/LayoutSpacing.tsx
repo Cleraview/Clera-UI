@@ -10,7 +10,7 @@ export const LayoutSpacing = () => (
       </div>
 
       <div className="flex-1 flex flex-col gap-space-sm">
-        <h1 className="m-0! text-lg!">Component-Level Spacing</h1>
+        <h1 className="m-0! text-heading-lg!">Component-Level Spacing</h1>
         <p className="m-0!">
           Ideal for arranging buttons, form elements, and small interactive
           parts inside a component while keeping them visually connected.
@@ -32,7 +32,7 @@ export const LayoutSpacing = () => (
       </div>
 
       <div className="flex-1 flex flex-col gap-space-sm">
-        <h1 className="m-0! text-lg!">Article & Content Spacing</h1>
+        <h1 className="m-0! text-heading-lg!">Article & Content Spacing</h1>
         <p className="m-0!">
           Best for separating text blocks, headings, and media in long-form
           content.
