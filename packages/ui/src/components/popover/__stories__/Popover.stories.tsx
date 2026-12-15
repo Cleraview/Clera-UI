@@ -144,7 +144,7 @@ export const Sides: Story = {
       ))}
     </div>
   ),
-  args: { title: undefined, arrow: true },
+  args: { title: undefined, arrow: true, anchor: undefined },
   parameters: {
     controls: { exclude: ['side', 'trigger', 'children', 'title', 'anchor'] },
     docs: {
