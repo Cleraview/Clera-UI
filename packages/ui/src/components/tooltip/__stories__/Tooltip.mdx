@@ -1,23 +1,21 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
 import config from "@/config/site"
 import * as TooltipStories from "./Tooltip.stories"
-import { Canvas } from "@clera/docs"
-import { DocInfo } from "@clera/docs"
-import { TableOfContents } from "@clera/docs"
-import { DocsLayout, PropsTable } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { EssentialInfoPreview, IconLabelPreview, RichTipPreview, ShortTipPreview, ToolbarScene } from "./tooltipUsage"
 
 <Meta title="UI/Tooltip" of={TooltipStories} />
 
+<DocTabs>
+# Tooltip
+
+A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it.
+
+<DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    # Tooltip
-
-    A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it.
-    <DocInfo importStatement={`import { Tooltip } from '@clera/ui'`} sourcePath={`components/tooltip`} />
-    
-    <br />
-
-    ## **Purpose and Context**
+    ## **Overview**
 
     Tooltips are transient views that appear when a user interacts with an element. They provide context, help, or extra information without cluttering the UI.
     They are commonly used to:
@@ -35,11 +33,9 @@ import { DocsLayout, PropsTable } from "@clera/docs"
     -   **Delay Duration**: Adjusts how long the user must hover before the tooltip appears.
     -   **Size**: Controls the padding and text size of the tooltip.
 
-    ## **Examples**
-
     <br />
 
-    ### **Default**
+    ## **Default**
 
     The standard tooltip behavior with dark theme and top positioning.
     <Canvas>
@@ -64,7 +60,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ### **Light Theme**
+    ## **Light Theme**
 
     A tooltip using the light color theme.
     <Canvas>
@@ -89,7 +85,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ### **Positioning**
+    ## **Positioning**
 
     Tooltips can be positioned on any side of the trigger element.
     <Canvas>
@@ -117,6 +113,46 @@ import { DocsLayout, PropsTable } from "@clera/docs"
         `} />
       </Canvas.Source>
     </Canvas>
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "overview", label: "Overview" },
+        { id: "default", label: "Default" },
+        { id: "light-theme", label: "Light Theme" },
+        { id: "positioning", label: "Positioning" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    <br />
+
+    ## **Import**
+
+    <DocInfo importStatement={`import { Tooltip } from '@clera/ui'`} sourcePath={`components/tooltip`} />
 
     <br />
 
@@ -124,6 +160,8 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     Below is a comprehensive list of all the props available for the Tooltip component, along with their types, default values, and descriptions.
     <PropsTable />
+
+    <br />
 
     ## **FAQ**
 
@@ -184,51 +222,118 @@ import { DocsLayout, PropsTable } from "@clera/docs"
   <div>
     <TableOfContents
       items={[
-        {
-          id: "purpose-and-context",
-          label: "Purpose and Context"
-        },
-        {
-          id: "examples",
-          label: "Examples",
-          children: [
-            {
-              id: "default",
-              label: "Default"
-            },
-            {
-              id: "light-theme",
-              label: "Light Theme"
-            },
-            {
-              id: "positioning",
-              label: "Positioning"
-            }
-          ]
-        },
-        {
-          id: "api",
-          label: "API"
-        },
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
+        { id: "api", label: "API" },
         {
           id: "faq",
           label: "FAQ",
           children: [
             {
               id: "how-do-i-change-the-position-of-the-tooltip",
-              label: "How do I change the position..."
-            },
-            {
-              id: "how-do-i-change-the-color-theme",
-              label: "How do I change the theme..."
-            },
-            {
-              id: "how-do-i-adjust-the-hover-delay",
-              label: "How do I adjust the delay..."
+              label: "How do I change the position of the tooltip?",
+              children: [
+                { id: "how-do-i-change-the-color-theme", label: "How do I change the color theme?" },
+                { id: "how-do-i-adjust-the-hover-delay", label: "How do I adjust the hover delay?" }
+              ]
             }
           ]
-        },
+        }
       ]}
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use a tooltip for a short hint about an element, shown on hover and focus.
+
+    -   Naming an icon button.
+    -   Showing a keyboard shortcut.
+    -   Showing the full text of a truncated label.
+
+    <br />
+
+    ## **Where it fits**
+
+    ### **Editor toolbar**
+
+    <UsageScene label="Editor" title="Editor toolbar" description="Each icon button shows its name and shortcut on hover and on keyboard focus.">
+      <ToolbarScene />
+    </UsageScene>
+
+    <br />
+
+    ## **When not to use**
+
+    -   For information people need to finish a task. Show it on the page.
+    -   For content with links or buttons. Use `Popover`.
+    -   On touch screens as the only way to explain something, since there is no hover.
+
+    <br />
+
+    ## **Do and Don't**
+
+    ### **Hints, not instructions**
+
+    <DoDont>
+      <Do caption="Use a tooltip to name an icon or add a small hint.">
+        <IconLabelPreview />
+      </Do>
+      <Dont caption="Hide rules people need, like password requirements. Put them under the field.">
+        <EssentialInfoPreview />
+      </Dont>
+    </DoDont>
+
+    ### **Keep it short and plain**
+
+    <DoDont>
+      <Do caption="Write a few words of plain text.">
+        <ShortTipPreview />
+      </Do>
+      <Dont caption="Put headings, lists or links in a tooltip. It closes before people can use them.">
+        <RichTipPreview />
+      </Dont>
+    </DoDont>
+
+    <br />
+
+    ## **Guidelines**
+
+    -   Attach tooltips to elements that can take focus, so keyboard users see them too.
+    -   Keep the default `delayDuration`, so tooltips do not pop up while the mouse passes by.
+    -   Use the `light` theme on dark surfaces and the default elsewhere.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "editor-toolbar", label: "Editor toolbar" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "hints-not-instructions", label: "Hints, not instructions" },
+            { id: "keep-it-short-and-plain", label: "Keep it short and plain" }
+          ]
+        },
+        { id: "guidelines", label: "Guidelines" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+</DocTabs>

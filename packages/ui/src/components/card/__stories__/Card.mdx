@@ -1,23 +1,21 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
 import config from "@/config/site"
 import * as CardStories from "./Card.stories"
-import { Canvas } from "@clera/docs"
-import { DocsLayout } from "@clera/docs"
-import { DocInfo } from "@clera/docs"
-import { TableOfContents, PropsTable } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { ArticleGridScene, ConsistentCardsPreview, LongCopyPreview, MixedCardsPreview, ShortCopyPreview } from "./cardUsage"
 
 <Meta title="UI/Card" of={CardStories} />
 
+<DocTabs>
+# Card
+
+A flexible container for grouping and displaying related content.
+
+<DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    # Card
-
-    A flexible container for grouping and displaying related content.
-    <DocInfo importStatement={`import { Card } from '@clera-ui/card'`} sourcePath={`components/card`} />
-    
-    <br />
-
-    ## **Purpose and Context**
+    ## **Overview**
 
     Cards are versatile UI elements used to organize and present information in a concise and visually appealing manner. They are commonly used to:
 
@@ -40,11 +38,9 @@ import { TableOfContents, PropsTable } from "@clera/docs"
     -   **Text Size**: Controls the text size for the title, description, and footer action.
     -   **Badge**: Adds a badge to highlight specific aspects of the card.
 
-    ## **Examples**
-
     <br />
 
-    ### **With Image**
+    ## **With Image**
 
     A card with a thumbnail image, meta items, and a footer action.
 
@@ -55,7 +51,7 @@ import { TableOfContents, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Card } from '@clera-ui/card'
+          import { Card } from '@clera/ui'
           import AgileImage from "@/assets/images/agile-methodology.jpg"
 
           const CardWithImageExample = () => {
@@ -77,7 +73,7 @@ import { TableOfContents, PropsTable } from "@clera/docs"
 
     <br />
 
-    ### **With Custom Content**
+    ## **With Custom Content**
 
     A card with custom content in the body.
 
@@ -88,7 +84,7 @@ import { TableOfContents, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Card } from '@clera-ui/card'
+          import { Card } from '@clera/ui'
 
           const CardWithCustomContentExample = () => {
             return (
@@ -110,7 +106,7 @@ import { TableOfContents, PropsTable } from "@clera/docs"
 
     <br />
 
-    ### **With Custom Node**
+    ## **With Custom Node**
     A card using ReactNodes for the `title`, `extended`, and `footer` props so you can pass custom components or markup.
 
     <Canvas>
@@ -120,7 +116,7 @@ import { TableOfContents, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Card } from '@clera-ui/card'
+          import { Card } from '@clera/ui'
           import { AiFillStar, AiOutlineStar } from 'react-icons/ai'
 
           const CustomNodeExample = () => {
@@ -158,7 +154,7 @@ import { TableOfContents, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **Variants**
+    ## **Variants**
 
     A few common variants demonstrating badges, footer actions, padding and rounded/shadow combinations.
 
@@ -169,7 +165,7 @@ import { TableOfContents, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Card } from '@clera-ui/card'
+          import { Card } from '@clera/ui'
 
           const CardWithBadgeExample = () => {
             return (
@@ -206,7 +202,7 @@ import { TableOfContents, PropsTable } from "@clera/docs"
       </Canvas.Story>
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Card } from '@clera-ui/card'
+          import { Card } from '@clera/ui'
 
           const RoundedShadowExample = () => (
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-space-md">
@@ -229,7 +225,7 @@ import { TableOfContents, PropsTable } from "@clera/docs"
       </Canvas.Story>
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Card } from '@clera-ui/card'
+          import { Card } from '@clera/ui'
 
           const TextSizeMatrixExample = () => {
             const sizes = ['md','lg','xl','2xl']
@@ -246,12 +242,57 @@ import { TableOfContents, PropsTable } from "@clera/docs"
         `} />
       </Canvas.Source>
     </Canvas>
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "overview", label: "Overview" },
+        { id: "with-image", label: "With Image" },
+        { id: "with-custom-content", label: "With Custom Content" },
+        { id: "with-custom-node", label: "With Custom Node" },
+        { id: "variants", label: "Variants" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    <br />
+
+    ## **Import**
+
+    <DocInfo importStatement={`import { Card } from '@clera/ui'`} sourcePath={`components/card`} />
+
+    <br />
 
     ## **API**
 
     Below is a comprehensive list of all the props available for the Card component, along with their types, default values, and descriptions.
 
     <PropsTable />
+
+    <br />
 
     ## **FAQ**
 
@@ -261,7 +302,7 @@ import { TableOfContents, PropsTable } from "@clera/docs"
 
     <Canvas.Source>
       <Source className="my-0!" dark code={`
-        import { Card } from '@clera-ui/card'
+        import { Card } from '@clera/ui'
 
         const CardExample = () => {
           return (
@@ -313,59 +354,132 @@ import { TableOfContents, PropsTable } from "@clera/docs"
   <div>
     <TableOfContents
       items={[
-        {
-          id: "purpose-and-context",
-          label: "Purpose and Context"
-        },
-        {
-          id: "examples",
-          label: "Examples",
-          children: [
-            {
-              id: "default",
-              label: "Default"
-            },
-            {
-              id: "with-image",
-              label: "With Image"
-            },
-            {
-              id: "with-custom-content",
-              label: "With Custom Content"
-            },
-            {
-              id: "with-custom-node",
-              label: "With Custom Node"
-            },
-            {
-              id: "variants",
-              label: "Variants"
-            }
-          ]
-        },
-        {
-          id: "api",
-          label: "API"
-        },
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
+        { id: "api", label: "API" },
         {
           id: "faq",
           label: "FAQ",
           children: [
             {
               id: "how-do-i-add-a-title-and-description-to-a-card",
-              label: "How do I add a title and description..."
-            },
-            {
-              id: "how-do-i-add-a-thumbnail-image-to-a-card",
-              label: "How do I add a thumbnail..."
-            },
-            {
-              id: "how-do-i-add-meta-items-to-a-card",
-              label: "How do I add..."
+              label: "How do I add a title and description to a card?",
+              children: [
+                { id: "how-do-i-add-a-thumbnail-image-to-a-card", label: "How do I add a thumbnail image to a card?" },
+                { id: "how-do-i-add-meta-items-to-a-card", label: "How do I add meta items to a card?" },
+                { id: "how-do-i-add-a-footer-action-to-a-card", label: "How do I add a footer action to a card?" }
+              ]
             }
           ]
-        },
+        }
       ]}
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use a card to show one item as a group of related content that people can scan and open.
+
+    -   Articles, products or templates in a grid.
+    -   A summary of a project, a person or a plan.
+    -   Choices that people compare side by side.
+
+    <br />
+
+    ## **Where it fits**
+
+    ### **Article grid**
+
+    <UsageScene label="Blog" title="Article grid" description="Cards with the same parts in the same order, so people can compare them at a glance.">
+      <ArticleGridScene />
+    </UsageScene>
+
+    <br />
+
+    ## **When not to use**
+
+    -   For a long list of similar rows, like tasks or files. A list or a table scans faster.
+    -   For one block of content on a page. A plain section is enough.
+    -   To hold a whole form. Use a page section or a `Dialog`.
+
+    <br />
+
+    ## **Do and Don't**
+
+    ### **Keep cards alike**
+
+    <DoDont>
+      <Do caption="Give every card in a group the same parts in the same order.">
+        <ConsistentCardsPreview />
+      </Do>
+      <Dont caption="Mix cards with different parts. The grid looks broken and is hard to compare.">
+        <MixedCardsPreview />
+      </Dont>
+    </DoDont>
+
+    ### **Keep the copy short**
+
+    <DoDont>
+      <Do caption="Use a short title and one line of description. The full story belongs on the page the card opens.">
+        <ShortCopyPreview />
+      </Do>
+      <Dont caption="Fill the card with a long paragraph. Cards in a grid end up with uneven heights.">
+        <LongCopyPreview />
+      </Dont>
+    </DoDont>
+
+    <br />
+
+    ## **Guidelines**
+
+    ### **Layout**
+
+    -   Show cards in a grid with equal gaps, and keep the same `roundedSize` and `padding` within a page.
+    -   Use a `thumbnail` when the picture helps people choose, and give it `thumbnailMeta` as alt text.
+
+    ### **Interaction**
+
+    -   Set `link` to make the whole card open its page. Avoid extra links inside a linked card.
+    -   Put a short call to action in `metaLinkLabel` when people need a hint about what opens.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "article-grid", label: "Article grid" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "keep-cards-alike", label: "Keep cards alike" },
+            { id: "keep-the-copy-short", label: "Keep the copy short" }
+          ]
+        },
+        {
+          id: "guidelines",
+          label: "Guidelines",
+          children: [
+            { id: "layout", label: "Layout" },
+            { id: "interaction", label: "Interaction" }
+          ]
+        }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+</DocTabs>

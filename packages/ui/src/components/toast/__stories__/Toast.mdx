@@ -1,24 +1,21 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
 import config from "@/config/site"
 import * as ToastStories from "./Toast.stories"
-import { Canvas } from "@clera/docs"
-import { DocInfo } from "@clera/docs"
-import { TableOfContents } from "@clera/docs"
-import { DocsLayout, PropsTable } from "@clera/docs"
-
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { ArchivedScene, BriefPreview, ConfirmFirstPreview, CriticalPreview, UndoPreview } from "./toastUsage"
 
 <Meta title="UI/Toast" of={ToastStories} />
 
-<DocsLayout toc>
+<DocTabs>
+# Toast
+
+A transient, non-blocking notification used to surface short status or feedback messages without interrupting the user's flow.
+
+<DocTab id="examples" label="Examples">
+<DocsLayout>
   <div>
-    # Toast
-
-    A transient, non-blocking notification used to surface short status or feedback messages without interrupting the user's flow.
-    <DocInfo importStatement={`import { customToast, SonnerToaster } from '@clera-ui/toast'`} sourcePath={`components/toast`} />
-
-    <br />
-
-    ## **When To Use**
+    ## **Overview**
 
     Toasts are best for short, low-priority feedback that does not require an explicit acknowledgment from the user. They appear briefly, then dismiss automatically, so they should never carry information the user must read to continue their task.
 
@@ -37,22 +34,9 @@ import { DocsLayout, PropsTable } from "@clera/docs"
     -   **Position**: Screen placement of the toast, combining `top` / `bottom` with `left` / `center` / `right`.
     -   **Closable**: Whether the toast renders a manual close button in addition to auto-dismiss.
 
-    ## **Accesibility**
-    The Toast component is designed with accessibility in mind. It uses `role="status"` on the toast container so assistive technologies announce the message politely without stealing focus from the user's current task. Auto-dismiss durations are tunable to give users enough time to read the content.
-
-    Additionally, the visual design ensures sufficient color contrast between text and background across all variants for users with visual impairments.
-      -  **Keyboard Navigation**: When closable, the dismiss button is focusable and can be activated via Enter or Space.
-      -  **Screen Reader Support**: The container uses `role="status"` (and aria-live polite semantics) so screen readers announce the toast as it appears.
-      -  **Non-Blocking**: Toasts never trap focus or interrupt the user's primary flow. Critical confirmations should use a dialog instead.
-      -  **Color Contrast**: Text on each variant background meets WCAG AA contrast guidance.
-      -  **Icons**: Decorative icons should pass `aria-hidden="true"`, and meaningful icons should expose an accessible label.
-      -  **Timing**: Provide a `duration` long enough for the message length, or let the user dismiss manually via the close button.
-
     <br />
 
-    ## **Examples**
-
-    ### **Basic**
+    ## **Basic**
     Default toast triggered imperatively via `customToast`. Render a single `<SonnerToaster />` once in your app to host all toasts.
     <Canvas>
       <Canvas.Story>
@@ -61,7 +45,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark language="tsx" code={`
-          import { customToast, SonnerToaster } from '@clera-ui/toast'
+          import { customToast, SonnerToaster } from '@clera/ui'
 
           const ToastBasicExample = () => {
             return (
@@ -89,7 +73,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ### **Success**
+    ## **Success**
     **Positive Feedback:** Confirms that an action completed successfully.
     <Canvas>
       <Canvas.Story>
@@ -98,7 +82,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { customToast } from '@clera-ui/toast'
+          import { customToast } from '@clera/ui'
 
           customToast('Saved', {
             description: 'Your changes have been saved.',
@@ -110,7 +94,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ### **Destructive**
+    ## **Destructive**
     **Error State:** Reports that an action failed and likely needs the user's attention.
     <Canvas>
       <Canvas.Story>
@@ -119,7 +103,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { customToast } from '@clera-ui/toast'
+          import { customToast } from '@clera/ui'
 
           customToast('Failed', {
             description: 'We could not save your changes.',
@@ -131,7 +115,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ### **With Icon**
+    ## **With Icon**
     Reinforce the intent of the message with a leading icon.
     <Canvas>
       <Canvas.Story>
@@ -141,7 +125,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       <Canvas.Source>
         <Source className="my-0!" dark code={`
           import { AiOutlineInfoCircle } from 'react-icons/ai'
-          import { customToast } from '@clera-ui/toast'
+          import { customToast } from '@clera/ui'
 
           customToast('Heads up', {
             description: 'This message includes an icon.',
@@ -153,7 +137,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ### **With Action**
+    ## **With Action**
     Add a follow-up affordance the user can take directly from the toast (e.g., *Undo*, *Restart*).
     <Canvas>
       <Canvas.Story>
@@ -162,7 +146,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { customToast } from '@clera-ui/toast'
+          import { customToast } from '@clera/ui'
 
           customToast('New update available', {
             description: 'Restart the app to get the latest features.',
@@ -177,7 +161,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ### **With Async Action**
+    ## **With Async Action**
     Wire the action button to an async task and let the toast swap itself through `loading` → `success`/`error` states without any extra plumbing. Provide a `Promise`-returning `onClick` plus state-specific content, and the toast updates in place and auto-dismisses after the result.
 
     -   **`loading`**: shown while `onClick` is pending. The toast becomes non-dismissable and displays a spinner.
@@ -193,8 +177,8 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       <Canvas.Source>
         <Source className="my-0!" dark code={`
           import { useState } from 'react'
-          import { customToast } from '@clera-ui/toast'
-          import { Button } from '@clera-ui/button'
+          import { customToast } from '@clera/ui'
+          import { Button } from '@clera/ui'
 
           const SaveExample = () => {
             const [loading, setLoading] = useState(false)
@@ -241,7 +225,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ### **Stacked**
+    ## **Stacked**
     Multiple toasts triggered in sequence are stacked automatically by the underlying toaster.
     <Canvas>
       <Canvas.Story>
@@ -250,7 +234,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { customToast } from '@clera-ui/toast'
+          import { customToast } from '@clera/ui'
 
           customToast('Upload started', {
             description: 'We are preparing your files.',
@@ -264,10 +248,55 @@ import { DocsLayout, PropsTable } from "@clera/docs"
         `} />
       </Canvas.Source>
     </Canvas>
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "overview", label: "Overview" },
+        { id: "basic", label: "Basic" },
+        { id: "success", label: "Success" },
+        { id: "destructive", label: "Destructive" },
+        { id: "with-icon", label: "With Icon" },
+        { id: "with-action", label: "With Action" },
+        { id: "with-async-action", label: "With Async Action" },
+        { id: "stacked", label: "Stacked" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    <br />
+
+    ## **Import**
+
+    <DocInfo importStatement={`import { customToast, SonnerToaster } from '@clera/ui'`} sourcePath={`components/toast`} />
 
     <br />
 
     ## **API**
+
     Below is a comprehensive list of all the props available for the Toast component, along with their types, default values, and descriptions.
     <PropsTable />
 
@@ -281,14 +310,29 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
+    ## **Accessibility**
+
+    The Toast component is designed with accessibility in mind. It uses `role="status"` on the toast container so assistive technologies announce the message politely without stealing focus from the user's current task. Auto-dismiss durations are tunable to give users enough time to read the content.
+
+    Additionally, the visual design ensures sufficient color contrast between text and background across all variants for users with visual impairments.
+      -  **Keyboard Navigation**: When closable, the dismiss button is focusable and can be activated via Enter or Space.
+      -  **Screen Reader Support**: The container uses `role="status"` (and aria-live polite semantics) so screen readers announce the toast as it appears.
+      -  **Non-Blocking**: Toasts never trap focus or interrupt the user's primary flow. Critical confirmations should use a dialog instead.
+      -  **Color Contrast**: Text on each variant background meets WCAG AA contrast guidance.
+      -  **Icons**: Decorative icons should pass `aria-hidden="true"`, and meaningful icons should expose an accessible label.
+      -  **Timing**: Provide a `duration` long enough for the message length, or let the user dismiss manually via the close button.
+
+    <br />
+
     ## **FAQ**
+
     #### **How do I trigger a toast?**
 
     Toasts are triggered imperatively via the `customToast(title, options)` helper. Mount `<SonnerToaster />` once in your app so toasts have a host to render into.
 
     <Canvas.Source>
       <Source className="my-0!" dark code={`
-        import { customToast, SonnerToaster } from '@clera-ui/toast'
+        import { customToast, SonnerToaster } from '@clera/ui'
 
         const App = () => (
           <>
@@ -416,82 +460,139 @@ import { DocsLayout, PropsTable } from "@clera/docs"
     </Canvas.Source>
   </div>
 
-  <TableOfContents
-    items={[
-      {
-        id: "when-to-use",
-        label: "When To Use"
-      },
-      {
-        id: "accesibility",
-        label: "Accessibility"
-      },
-      {
-        id: "examples",
-        label: "Examples",
-        children: [
-          {
-            id: "basic",
-            label: "Basic"
-          },
-          {
-            id: "success",
-            label: "Success"
-          },
-          {
-            id: "destructive",
-            label: "Destructive"
-          },
-          {
-            id: "with-icon",
-            label: "With Icon"
-          },
-          {
-            id: "with-action",
-            label: "With Action"
-          },
-          {
-            id: "with-async-action",
-            label: "With Async Action"
-          },
-          {
-            id: "stacked",
-            label: "Stacked"
-          }
-        ]
-      },
-      {
-        id: "api",
-        label: "API",
-        children: [
-          {
-            id: "presetvariants",
-            label: "Preset Variants"
-          },
-          {
-            id: "toastposition",
-            label: "Toast Position"
-          }
-        ]
-      },
-      {
-        id: "faq",
-        label: "FAQ",
-        children: [
-          {
-            id: "how-do-i-trigger-a-toast",
-            label: "How do I trigger..."
-          },
-          {
-            id: "how-do-i-change-where-toasts-appear-on-screen",
-            label: "How do I change position..."
-          },
-          {
-            id: "how-do-i-add-a-description-to-a-toast",
-            label: "How do I add a description..."
-          }
-        ]
-      },
-    ]}
-  />
+  <div>
+    <TableOfContents
+      items={[
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
+        {
+          id: "api",
+          label: "API",
+          children: [
+            {
+              id: "presetvariants",
+              label: "PresetVariants",
+              children: [
+                { id: "toastposition", label: "ToastPosition" }
+              ]
+            }
+          ]
+        },
+        { id: "accessibility", label: "Accessibility" },
+        {
+          id: "faq",
+          label: "FAQ",
+          children: [
+            {
+              id: "how-do-i-trigger-a-toast",
+              label: "How do I trigger a toast?",
+              children: [
+                { id: "how-do-i-change-where-toasts-appear-on-screen", label: "How do I change where toasts appear on screen?" },
+                { id: "how-do-i-add-a-description-to-a-toast", label: "How do I add a description to a toast?" },
+                { id: "how-do-i-make-a-toast-non-dismissable", label: "How do I make a toast non-dismissable?" },
+                { id: "how-do-i-add-an-action-button", label: "How do I add an action button?" },
+                { id: "how-do-i-run-an-async-task-from-the-action-button", label: "How do I run an async task from the action button?" },
+                { id: "how-do-i-reflect-the-in-flight-state-on-the-trigger-button-not-the-toast", label: "How do I reflect the in-flight state on the trigger button (not the toast)?" },
+                { id: "how-do-i-control-how-long-a-toast-stays-visible", label: "How do I control how long a toast stays visible?" }
+              ]
+            }
+          ]
+        }
+      ]}
+    />
+  </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use a toast for short feedback about something people just did.
+
+    -   Confirming an action, like "Invite sent".
+    -   Offering undo after an action that is easy to reverse.
+    -   Reporting a background task that finished.
+
+    <br />
+
+    ## **Where it fits**
+
+    ### **Undo after archive**
+
+    <UsageScene label="Projects" title="Undo after archive" description="The toast appears in a corner, says what happened and offers Undo for a few seconds.">
+      <ArchivedScene />
+    </UsageScene>
+
+    <br />
+
+    ## **When not to use**
+
+    -   For information people must read or act on. Use `Alert`.
+    -   For errors in a form. Show them next to the fields.
+    -   To confirm an action before it happens. Use `AlertDialog`.
+
+    <br />
+
+    ## **Do and Don't**
+
+    ### **Offer undo**
+
+    <DoDont>
+      <Do caption="Do the action and offer undo in the toast.">
+        <UndoPreview />
+      </Do>
+      <Dont caption="Report an action that can not be undone after the fact. Ask first with an AlertDialog.">
+        <ConfirmFirstPreview />
+      </Dont>
+    </DoDont>
+
+    ### **Keep it brief**
+
+    <DoDont>
+      <Do caption="Write a few words that confirm what happened.">
+        <BriefPreview />
+      </Do>
+      <Dont caption="Put information people must keep in a toast. It disappears before they can copy it.">
+        <CriticalPreview />
+      </Dont>
+    </DoDont>
+
+    <br />
+
+    ## **Guidelines**
+
+    -   Keep one place for toasts across the app, usually the bottom right corner.
+    -   Show one toast per action, and stack them when several arrive.
+    -   Use variants for meaning, like `success` for done and `destructive` for a failure.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "undo-after-archive", label: "Undo after archive" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "offer-undo", label: "Offer undo" },
+            { id: "keep-it-brief", label: "Keep it brief" }
+          ]
+        },
+        { id: "guidelines", label: "Guidelines" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+</DocTabs>

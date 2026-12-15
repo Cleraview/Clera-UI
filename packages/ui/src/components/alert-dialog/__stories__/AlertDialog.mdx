@@ -1,26 +1,20 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
 import * as AlertDialogStories from "./AlertDialog.stories"
-import { Canvas } from "@clera/docs"
-import { DocInfo } from "@clera/docs"
-import { TableOfContents } from "@clera/docs"
-import { DocsLayout, PropsTable } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { DeleteProjectScene, DestructiveOnlyPreview, RoutineConfirmPreview, SpecificActionPreview, VagueActionPreview } from "./alertDialogUsage"
 
 <Meta title="UI/Feedback/AlertDialog" of={AlertDialogStories} />
 
+<DocTabs>
+# AlertDialog
+
+A component for critical user confirmations and irreversible actions.
+
+<DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    # AlertDialog
-
-    A component for critical user confirmations and irreversible actions.
-
-    <DocInfo 
-      importStatement={`import { AlertDialog } from '@clera-ui/alert-dialog'`}
-      sourcePath={`components/alert-dialog`}
-    />
-
-    <br />
-
-    ## **Purpose and Context**
+    ## **Overview**
 
     The `AlertDialog` component is used to present users with critical actions that require confirmation, such as deleting data, archiving projects, or performing irreversible operations. It ensures users make deliberate choices before continuing.
 
@@ -34,9 +28,9 @@ import { DocsLayout, PropsTable } from "@clera/docs"
     - Flexible size, position, and footer actions.
     - Can be triggered programmatically or via a button.
 
-    ## **Examples**
+    <br />
 
-    ### **Default**
+    ## **Default**
 
     A standard alert dialog with confirmation and cancellation actions.
 
@@ -47,7 +41,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { AlertDialog } from '@clera-ui/alert-dialog'
+          import { AlertDialog } from '@clera/ui'
 
           const Example = () => (
             <AlertDialog
@@ -62,7 +56,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ### **With Trigger Button**
+    ## **With Trigger Button**
 
     An alert dialog opened by a trigger button.
 
@@ -73,8 +67,8 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { AlertDialog } from '@clera-ui/alert-dialog'
-          import { Button } from "@clera-ui/button"
+          import { AlertDialog } from '@clera/ui'
+          import { Button } from "@clera/ui"
 
           const Example = () => (
             <AlertDialog
@@ -90,7 +84,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ### **With Loading State**
+    ## **With Loading State**
 
     Shows a locked dialog while the action is in progress.
 
@@ -101,7 +95,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { AlertDialog } from '@clera-ui/alert-dialog'
+          import { AlertDialog } from '@clera/ui'
 
           const Example = () => (
             <AlertDialog
@@ -116,7 +110,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ### **Prevent Close During Loading**
+    ## **Prevent Close During Loading**
 
     Prevents the dialog from being closed while the operation is active.
 
@@ -127,7 +121,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { AlertDialog } from '@clera-ui/alert-dialog'
+          import { AlertDialog } from '@clera/ui'
 
           const Example = () => (
             <AlertDialog
@@ -142,7 +136,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ### **Custom Text and Trigger**
+    ## **Custom Text and Trigger**
 
     Demonstrates how to use custom button text and a trigger element.
 
@@ -153,8 +147,8 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { AlertDialog } from '@clera-ui/alert-dialog'
-          import { Button } from "@clera-ui/button"
+          import { AlertDialog } from '@clera/ui'
+          import { Button } from "@clera/ui"
 
           const Example = () => (
             <AlertDialog
@@ -169,6 +163,51 @@ import { DocsLayout, PropsTable } from "@clera/docs"
         `} />
       </Canvas.Source>
     </Canvas>
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "overview", label: "Overview" },
+        { id: "default", label: "Default" },
+        { id: "with-trigger-button", label: "With Trigger Button" },
+        { id: "with-loading-state", label: "With Loading State" },
+        { id: "prevent-close-during-loading", label: "Prevent Close During Loading" },
+        { id: "custom-text-and-trigger", label: "Custom Text and Trigger" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    <br />
+
+    ## **Import**
+
+    <DocInfo 
+      importStatement={`import { AlertDialog } from '@clera/ui'`}
+      sourcePath={`components/alert-dialog`}
+    />
 
     <br />
 
@@ -177,6 +216,8 @@ import { DocsLayout, PropsTable } from "@clera/docs"
     The following table lists all props available for the `AlertDialog` component.
 
     <PropsTable />
+
+    <br />
 
     ## **FAQ**
 
@@ -257,31 +298,134 @@ import { DocsLayout, PropsTable } from "@clera/docs"
   <div>
     <TableOfContents
       items={[
-        { id: "purpose-and-context", label: "Purpose and Context" },
-        { 
-          id: "examples", 
-          label: "Examples",
-          children: [
-            { id: "default", label: "Default" },
-            { id: "with-trigger-button", label: "With Trigger Button" },
-            { id: "with-loading-state", label: "With Loading State" },
-            { id: "prevent-close-during-loading", label: "Prevent Close During Loading" },
-            { id: "custom-text-and-trigger", label: "Custom Text and Trigger" },
-          ]
-        },
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
         { id: "api", label: "API" },
-        { 
-          id: "faq", 
+        {
+          id: "faq",
           label: "FAQ",
           children: [
-            { id: "when-should-i-use-alertdialog-instead-of-dialog", label: "When should I use AlertDialog..." },
-            { id: "how-can-i-prevent-users-from-closing-the-dialog-during-loading", label: "How can I prevent..." },
-            { id: "can-i-use-a-custom-button-to-trigger-the-alert-dialog", label: "Can I use a custom..." },
-            { id: "how-can-i-customize-button-labels", label: "How can I customize..." },
-            { id: "how-can-i-perform-async-confirmation-actions", label: "How can I perform async..." },
+            {
+              id: "when-should-i-use-alertdialog-instead-of-dialog",
+              label: "When should I use AlertDialog instead of Dialog?",
+              children: [
+                { id: "how-can-i-prevent-users-from-closing-the-dialog-during-loading", label: "How can I prevent users from closing the dialog during loading?" },
+                { id: "can-i-use-a-custom-button-to-trigger-the-alert-dialog", label: "Can I use a custom button to trigger the alert dialog?" },
+                { id: "how-can-i-customize-button-labels", label: "How can I customize button labels?" },
+                { id: "how-can-i-perform-async-confirmation-actions", label: "How can I perform async confirmation actions?" }
+              ]
+            }
           ]
-        },
+        }
       ]}
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use an alert dialog to stop people before an action they can not take back.
+
+    -   Deleting data, like a project, a file or an account.
+    -   Removing someone's access.
+    -   Leaving a page with unsaved work.
+
+    <br />
+
+    ## **Where it fits**
+
+    ### **Delete confirmation**
+
+    <UsageScene label="Projects" title="Delete confirmation" description="The page behind is dimmed and blocked. The dialog names what is deleted and says it can not be undone.">
+      <DeleteProjectScene />
+    </UsageScene>
+
+    <br />
+
+    ## **When not to use**
+
+    -   Actions that are easy to undo. Do the action and offer undo in a `Toast`.
+    -   Forms or longer tasks. Use `Dialog`.
+    -   Messages that do not need a decision. Use `Alert` or `Toast`.
+
+    <br />
+
+    ## **Do and Don't**
+
+    ### **Name the action**
+
+    <DoDont>
+      <Do caption="Say exactly what happens in the title and on the button.">
+        <SpecificActionPreview />
+      </Do>
+      <Dont caption="Ask a vague question with Yes and No. People have to read twice to know what they agree to.">
+        <VagueActionPreview />
+      </Dont>
+    </DoDont>
+
+    ### **Save it for risky actions**
+
+    <DoDont>
+      <Do caption="Confirm actions that lose work or data.">
+        <DestructiveOnlyPreview />
+      </Do>
+      <Dont caption="Confirm routine actions like saving. People learn to click through every dialog without reading.">
+        <RoutineConfirmPreview />
+      </Dont>
+    </DoDont>
+
+    <br />
+
+    ## **Guidelines**
+
+    ### **Content**
+
+    -   Write the title as a question that names the thing, like "Delete Website refresh?".
+    -   In the message, say what is lost and whether it can be undone.
+    -   Label the confirm button with the action, like "Delete project", never "OK".
+
+    ### **Buttons**
+
+    -   Keep the default `destructive` variant for the confirm button when data is lost.
+    -   Show `loading` while the action runs, so people do not click twice.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "delete-confirmation", label: "Delete confirmation" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "name-the-action", label: "Name the action" },
+            { id: "save-it-for-risky-actions", label: "Save it for risky actions" }
+          ]
+        },
+        {
+          id: "guidelines",
+          label: "Guidelines",
+          children: [
+            { id: "content", label: "Content" },
+            { id: "buttons", label: "Buttons" }
+          ]
+        }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+</DocTabs>

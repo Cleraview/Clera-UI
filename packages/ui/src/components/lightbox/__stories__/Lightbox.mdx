@@ -1,23 +1,20 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
 import * as LightboxStories from "./Lightbox.stories"
-import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera/docs"
-import { CodeBlock } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { CaptionedPreview, GalleryScene, NewTabPreview, OpenFromThumbnailPreview, UncaptionedPreview } from "./lightboxUsage"
 
 <Meta title="UI/Lightbox" of={LightboxStories} />
 
+<DocTabs>
+# Lightbox
+
+A full screen viewer that pages through a set of photos.
+
+<DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    # Lightbox
-
-    A full screen viewer that pages through a set of photos.
-    <DocInfo
-      importStatement={`import { Lightbox } from '@clera/ui'`}
-      sourcePath={`components/lightbox`}
-    />
-
-    <br />
-
-    ## **Purpose and Context**
+    ## **Overview**
 
     Use a lightbox when people need to see a photo bigger than the layout allows, like images in a chat, a product gallery, attachments or a media library.
 
@@ -29,9 +26,7 @@ import { CodeBlock } from "@clera/docs"
 
     <br />
 
-    ## **Examples**
-
-    ### **Default**
+    ## **Default**
 
     Open the viewer on the photo that was clicked. Keep `open` and `index` in your own state so the grid and the viewer agree.
 
@@ -91,7 +86,7 @@ import { CodeBlock } from "@clera/docs"
 
     <br />
 
-    ### **With Actions**
+    ## **With Actions**
 
     Pass `actions` as a function to get the photo on screen and its index. Use the `bg-ds-scrim` and `text-ds-on-scrim` tokens so the buttons read on the dark backdrop in both themes. `loop` wraps from the last photo back to the first.
 
@@ -141,7 +136,7 @@ import { CodeBlock } from "@clera/docs"
 
     <br />
 
-    ### **Share Action**
+    ## **Share Action**
 
     Any of our buttons fit in the top bar. Here an icon button shares the photo on screen.
 
@@ -192,7 +187,7 @@ import { CodeBlock } from "@clera/docs"
 
     <br />
 
-    ### **Single Photo**
+    ## **Single Photo**
 
     With one photo the counter, the arrows and the thumbnails hide on their own.
 
@@ -226,7 +221,7 @@ import { CodeBlock } from "@clera/docs"
 
     <br />
 
-    ### **Minimal**
+    ## **Minimal**
 
     Turn off `thumbnails` and `counter` for a quiet viewer with only the photo and its arrows.
 
@@ -260,7 +255,7 @@ import { CodeBlock } from "@clera/docs"
 
     <br />
 
-    ### **Uncontrolled**
+    ## **Uncontrolled**
 
     When you do not need to know which photo is on screen, skip `open` and `index`. `defaultOpen` and `defaultIndex` set where it starts, and the viewer keeps its own state. Listen with `onOpenChange` and `onIndexChange` if you still want to know.
 
@@ -288,7 +283,7 @@ import { CodeBlock } from "@clera/docs"
 
     <br />
 
-    ### **Thumbnails and Captions**
+    ## **Thumbnails and Captions**
 
     Each photo can have a `caption` shown under it and a smaller `thumbnail` for the strip, so the strip does not download full size photos. Without `thumbnail` the strip uses `src`.
 
@@ -332,7 +327,7 @@ import { CodeBlock } from "@clera/docs"
 
     <br />
 
-    ### **Labels and Language**
+    ## **Labels and Language**
 
     Every piece of text has a prop, so the viewer works in any language. `counterLabel` gets the index counted from 0 and the total.
 
@@ -379,7 +374,7 @@ import { CodeBlock } from "@clera/docs"
 
     <br />
 
-    ### **Keyboard and Swipe**
+    ## **Keyboard and Swipe**
 
     The arrow keys move between photos, and they flip in right to left layouts. Home and End jump to the first and last photo, and Escape closes the viewer. A horizontal swipe or drag of at least 48 pixels moves too, while a vertical drag is ignored so the page can still scroll. Turn swiping off with `swipe={false}`, for example when the photos can be zoomed with a pinch.
 
@@ -405,7 +400,7 @@ import { CodeBlock } from "@clera/docs"
 
     <br />
 
-    ### **Styling**
+    ## **Styling**
 
     The viewer is built from design tokens. The backdrop uses `bg-ds-scrim-bold` and the text and buttons use `text-ds-on-scrim`, which stay the same in light and dark themes because photos need a dark frame. Add classes to the panel with `className`, and use the scrim tokens for your own buttons in `actions` so they match.
 
@@ -428,6 +423,62 @@ import { CodeBlock } from "@clera/docs"
             )
           }
         `} />
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "overview", label: "Overview" },
+        { id: "default", label: "Default" },
+        { id: "with-actions", label: "With Actions" },
+        { id: "share-action", label: "Share Action" },
+        { id: "single-photo", label: "Single Photo" },
+        { id: "minimal", label: "Minimal" },
+        { id: "uncontrolled", label: "Uncontrolled" },
+        { id: "thumbnails-and-captions", label: "Thumbnails and Captions" },
+        { id: "labels-and-language", label: "Labels and Language" },
+        { id: "keyboard-and-swipe", label: "Keyboard and Swipe" },
+        { id: "styling", label: "Styling" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    <br />
+
+    ## **Import**
+
+    <DocInfo
+      importStatement={`import { Lightbox } from '@clera/ui'`}
+      sourcePath={`components/lightbox`}
+    />
+
+    <br />
+
+    ## **API**
+
+    <PropsTable />
 
     <br />
 
@@ -439,37 +490,110 @@ import { CodeBlock } from "@clera/docs"
     -   The counter is a polite live region, so screen readers announce the new position after each move.
     -   Thumbnails are buttons named after their photo, and the one on screen has `aria-current`.
     -   Every button has a name you can change, with `closeLabel`, `previousLabel`, `nextLabel` and `thumbnailsLabel`.
-
-    <br />
-
-    ## **API**
-
-    <PropsTable />
   </div>
 
   <div>
     <TableOfContents
       items={[
-        { id: "purpose-and-context", label: "Purpose and Context" },
-        {
-          id: "examples",
-          label: "Examples",
-          children: [
-            { id: "default", label: "Default" },
-            { id: "with-actions", label: "With Actions" },
-            { id: "share-action", label: "Share Action" },
-            { id: "single-photo", label: "Single Photo" },
-            { id: "minimal", label: "Minimal" },
-            { id: "uncontrolled", label: "Uncontrolled" },
-            { id: "thumbnails-and-captions", label: "Thumbnails and Captions" },
-            { id: "labels-and-language", label: "Labels and Language" },
-            { id: "keyboard-and-swipe", label: "Keyboard and Swipe" },
-            { id: "styling", label: "Styling" }
-          ]
-        },
-        { id: "accessibility", label: "Accessibility" },
-        { id: "api", label: "API" }
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
+        { id: "api", label: "API" },
+        { id: "accessibility", label: "Accessibility" }
       ]}
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use a lightbox when people need to see photos larger than the layout allows, and move between them.
+
+    -   Photos in a chat or a comment thread.
+    -   Product and property galleries.
+    -   Attachments and media libraries.
+
+    <br />
+
+    ## **Where it fits**
+
+    ### **Photo gallery**
+
+    <UsageScene label="Album" title="Photo gallery" description="A grid of thumbnails opens the lightbox on the photo people clicked, with a counter, a caption and a strip to jump between photos.">
+      <GalleryScene />
+    </UsageScene>
+
+    <br />
+
+    ## **When not to use**
+
+    -   For a single image that already shows at full size.
+    -   For documents like PDFs. Open them in a viewer or a new tab.
+    -   For content other than media. Use `Dialog`.
+
+    <br />
+
+    ## **Do and Don't**
+
+    ### **Open from the thumbnail**
+
+    <DoDont>
+      <Do caption="Make each thumbnail open the lightbox at that photo, and return focus to it on close.">
+        <OpenFromThumbnailPreview />
+      </Do>
+      <Dont caption="Link to raw image files. People leave the page and lose their place.">
+        <NewTabPreview />
+      </Dont>
+    </DoDont>
+
+    ### **Add captions when they help**
+
+    <DoDont>
+      <Do caption="Add a caption when the photo needs context, like who or where.">
+        <CaptionedPreview />
+      </Do>
+      <Dont caption="Leave out context people need. They have to close the lightbox to find out what they are looking at.">
+        <UncaptionedPreview />
+      </Dont>
+    </DoDont>
+
+    <br />
+
+    ## **Guidelines**
+
+    -   Give every photo `alt` text, even when it has a caption.
+    -   Keep `actions` to what people do with a photo, like download and share.
+    -   Show thumbnails when there are more than a few photos.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "photo-gallery", label: "Photo gallery" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "open-from-the-thumbnail", label: "Open from the thumbnail" },
+            { id: "add-captions-when-they-help", label: "Add captions when they help" }
+          ]
+        },
+        { id: "guidelines", label: "Guidelines" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+</DocTabs>

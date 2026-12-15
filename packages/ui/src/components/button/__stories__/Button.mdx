@@ -1,23 +1,22 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
 import config from "@/config/site"
 import * as ButtonStories from "./Button.stories"
-import { Canvas } from "@clera/docs"
-import { DocInfo } from "@clera/docs"
-import { TableOfContents } from "@clera/docs"
-import { DocsLayout, PropsTable } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { DoubleSubmitPreview, FormFooterScene, LoadingPreview, ManyPrimaryPreview, OnePrimaryPreview, ToolbarScene, VagueLabelPreview, VerbLabelPreview } from "./buttonUsage"
 
 <Meta title="UI/Button" of={ButtonStories} />
 
+<DocTabs>
+# Button
+
+To trigger an operation.
+
+<DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    # Button
+    ## **Overview**
 
-    To trigger an operation.
-    <DocInfo importStatement={`import { Button } from '@clera-ui/button'`} sourcePath={`components/button`} />
-
-    <br />
-
-    ## **When To Use**
     Buttons represent actions a user can take. They should clearly communicate intent and guide interaction. Use them thoughtfully to ensure a consistent and accessible experience.
 
     In {config.title}, buttons are highly flexible and can adapt to different contexts through their props:
@@ -44,8 +43,9 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     These options make the button a versatile building block that fits many use cases, while maintaining a consistent foundation across the product.
 
-    ## **Examples**
-    ### **Solid**
+    <br />
+
+    ## **Solid**
     
     Solid buttons are used for primary actions that require emphasis. They have a filled background and are the most visually prominent button style.
     <Canvas>
@@ -55,7 +55,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Button } from '@clera-ui/button'
+          import { Button } from '@clera/ui'
 
           const ButtonSelectedExample = () => {
             return <Button variant="primary">Selected button</Button>
@@ -67,7 +67,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
     </Canvas>
 
 
-    ### **Outline**
+    ## **Outline**
     Outline buttons are used for secondary actions that are less prominent. They have a transparent background with a border, providing a more subtle appearance.
     <Canvas>
       <Canvas.Story>
@@ -76,7 +76,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Button } from '@clera-ui/button'
+          import { Button } from '@clera/ui'
 
           const ButtonSelectedExample = () => {
             return <Button variant="outlinePrimary">Selected button</Button>
@@ -87,7 +87,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **Loading**
+    ## **Loading**
     Loading buttons indicate that an action is in progress. They display a loading spinner and are disabled to prevent further interaction until the action is complete.
     <Canvas>
       <Canvas.Story>
@@ -96,7 +96,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Button } from '@clera-ui/button'
+          import { Button } from '@clera/ui'
 
           const ButtonSelectedExample = () => {
             return <Button variant="outlinePrimary" loading>Selected button</Button>
@@ -106,10 +106,55 @@ import { DocsLayout, PropsTable } from "@clera/docs"
         `} />
       </Canvas.Source>
     </Canvas>
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "overview", label: "Overview" },
+        { id: "solid", label: "Solid" },
+        { id: "outline", label: "Outline" },
+        { id: "loading", label: "Loading" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    <br />
+
+    ## **Import**
+
+    <DocInfo importStatement={`import { Button } from '@clera/ui'`} sourcePath={`components/button`} />
+
+    <br />
 
     ## **API**
+
     Below is a comprehensive list of all the props available for the Button component, along with their types, default values, and descriptions.
     <PropsTable />
+
+    <br />
 
     ## **FAQ**
 
@@ -232,52 +277,161 @@ import { DocsLayout, PropsTable } from "@clera/docs"
   <div>
     <TableOfContents
       items={[
-        {
-          id: "when-to-use",
-          label: "When To Use"
-        },
-        {
-          id: "examples",
-          label: "Examples",
-          children: [
-            {
-              id: "solid",
-              label: "Solid"
-            },
-            {
-              id: "outline",
-              label: "Outline"
-            },
-            {
-              id: "loading",
-              label: "Loading"
-            },
-          ]
-        },
-        {
-          id: "api",
-          label: "API"
-        },
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
+        { id: "api", label: "API" },
         {
           id: "faq",
           label: "FAQ",
           children: [
             {
               id: "how-to-choose-variant-type",
-              label: "How to choose..."
-            },
-            {
-              id: "what-are-the-different-button-variants-available",
-              label: "What are the different..."
-            },
-            {
-              id: "how-do-i-change-the-size-of-a-button",
-              label: "How do I change the size of a button?"
-            },
+              label: "How to choose variant type?",
+              children: [
+                { id: "what-are-the-different-button-variants-available", label: "What are the different button variants available?" },
+                { id: "how-do-i-change-the-size-of-a-button", label: "How do I change the size of a button?" },
+                { id: "how-do-i-add-an-icon-to-a-button", label: "How do I add an icon to a button?" },
+                { id: "how-do-i-make-a-button-take-up-the-full-width-of-its-container", label: "How do I make a button take up the full width of its container?" },
+                { id: "how-do-i-show-a-loading-indicator-on-a-button", label: "How do I show a loading indicator on a button?" },
+                { id: "how-do-i-disable-a-button", label: "How do I disable a button?" },
+                { id: "how-do-i-control-the-buttons-border-radius", label: "How do I control the button's border radius?" },
+                { id: "can-i-render-the-button-component-as-a-child-of-another-component", label: "Can I render the Button component as a child of another component?" },
+                { id: "how-can-i-apply-custom-styles-to-the-inner-content-of-the-button", label: "How can I apply custom styles to the inner content of the button?" }
+              ]
+            }
           ]
-        },
+        }
       ]}
     />
   </div>
 </DocsLayout>
+</DocTab>
 
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use a button for an action, like saving, sending, deleting or opening a dialog.
+
+    -   The main action of a form or a dialog.
+    -   Actions in a toolbar or a page header.
+    -   Secondary choices next to the main one, like Cancel.
+
+    <br />
+
+    ## **Where it fits**
+
+    ### **Form footer**
+
+    <UsageScene label="Team" title="Form footer" description="One primary button for the main action, with a ghost button for the way out.">
+      <FormFooterScene />
+    </UsageScene>
+
+    ### **Page toolbar**
+
+    <UsageScene label="Reports" title="Page toolbar" description="Small buttons ranked by importance, from ghost to outline to primary.">
+      <ToolbarScene />
+    </UsageScene>
+
+    <br />
+
+    ## **When not to use**
+
+    -   To go to another page. Use a link, or `asChild` with your router link when it must look like a button.
+    -   For a choice between options. Use a radio group, a select or a `Dropdown`.
+
+    <br />
+
+    ## **Do and Don't**
+
+    ### **One primary action**
+
+    <DoDont>
+      <Do caption="Give each area one primary button and keep the others quieter.">
+        <OnePrimaryPreview />
+      </Do>
+      <Dont caption="Make every button primary. People can not tell which one moves them forward.">
+        <ManyPrimaryPreview />
+      </Dont>
+    </DoDont>
+
+    ### **Say what it does**
+
+    <DoDont>
+      <Do caption="Start the label with a verb that names the result.">
+        <VerbLabelPreview />
+      </Do>
+      <Dont caption="Use a generic label like OK. People have to read around it to know what happens.">
+        <VagueLabelPreview />
+      </Dont>
+    </DoDont>
+
+    ### **Show that it is working**
+
+    <DoDont>
+      <Do caption="Set loading while the action runs. The button is disabled, so it can not be sent twice.">
+        <LoadingPreview />
+      </Do>
+      <Dont caption="Leave the button active during a request. Impatient clicks send it again.">
+        <DoubleSubmitPreview />
+      </Dont>
+    </DoDont>
+
+    <br />
+
+    ## **Guidelines**
+
+    ### **Hierarchy**
+
+    -   Use `primary` for the main action, outline variants for secondary ones and `ghost` for the least important.
+    -   Use `destructive` only for actions that delete or remove.
+
+    ### **Size and layout**
+
+    -   Use `md` in most places, `sm` in toolbars and dense tables and `lg` for a single call to action.
+    -   Put the primary button last in a row of buttons, and use `fullWidth` on narrow screens and in stacked forms.
+
+    ### **Icons**
+
+    -   Add an `icon` when it helps people find the action faster. An icon only button needs an `aria-label`.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "form-footer", label: "Form footer" },
+            { id: "page-toolbar", label: "Page toolbar" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "one-primary-action", label: "One primary action" },
+            { id: "say-what-it-does", label: "Say what it does" },
+            { id: "show-that-it-is-working", label: "Show that it is working" }
+          ]
+        },
+        {
+          id: "guidelines",
+          label: "Guidelines",
+          children: [
+            { id: "hierarchy", label: "Hierarchy" },
+            { id: "size-and-layout", label: "Size and layout" },
+            { id: "icons", label: "Icons" }
+          ]
+        }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+</DocTabs>

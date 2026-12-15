@@ -1,22 +1,20 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
 import * as ProgressBorderStories from "./ProgressBorder.stories"
-import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { BorderOnItemPreview, BorderOnPagePreview, SyncButtonScene } from "./progressUsage"
 
 <Meta title="UI/Progress/Progress Border" of={ProgressBorderStories} />
 
+<DocTabs>
+# Progress Border
+
+Wraps an element and fills its outline as a task moves along, following the element size and corner radius.
+
+<DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    # Progress Border
-
-    Wraps an element and fills its outline as a task moves along, following the element size and corner radius.
-    <DocInfo
-      importStatement={`import { ProgressBorder } from '@clera-ui/progress'`}
-      sourcePath={`components/progress`}
-    />
-
-    <br />
-
-    ## **Purpose and Context**
+    ## **Overview**
 
     Use Progress Border when the progress belongs to a thing on the page, like a card that is exporting, a button that is syncing or an avatar that is uploading. The stroke starts at the top center and runs clockwise. It is built on Radix Progress, so screen readers get the `progressbar` role and values. Name it with `aria-label`.
 
@@ -27,9 +25,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     <br />
 
-    ## **Examples**
-
-    ### **Default**
+    ## **Default**
 
     <Canvas>
       <Canvas.Story>
@@ -38,7 +34,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { ProgressBorder } from '@clera-ui/progress'
+          import { ProgressBorder } from '@clera/ui'
 
           const ProgressBorderExample = () => {
             return (
@@ -53,7 +49,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     <br />
 
-    ### **Shapes**
+    ## **Shapes**
 
     <Canvas>
       <Canvas.Story>
@@ -75,7 +71,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     <br />
 
-    ### **Indeterminate**
+    ## **Indeterminate**
 
     Leave out `value` while the total is unknown and a segment runs around the border. It stops for people who prefer reduced motion.
 
@@ -95,7 +91,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     <br />
 
-    ### **Placement**
+    ## **Placement**
 
     The left card uses `inside` and the right card uses `center`, both with a 4px stroke.
 
@@ -111,31 +107,146 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
         `} />
       </Canvas.Source>
     </Canvas>
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "overview", label: "Overview" },
+        { id: "default", label: "Default" },
+        { id: "shapes", label: "Shapes" },
+        { id: "indeterminate", label: "Indeterminate" },
+        { id: "placement", label: "Placement" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    <br />
+
+    ## **Import**
+
+    <DocInfo
+      importStatement={`import { ProgressBorder } from '@clera/ui'`}
+      sourcePath={`components/progress`}
+    />
 
     <br />
 
     ## **API**
 
     <PropsTable />
-
   </div>
 
   <div>
     <TableOfContents
       items={[
-        { id: "purpose-and-context", label: "Purpose and Context" },
-        {
-          id: "examples",
-          label: "Examples",
-          children: [
-            { id: "default", label: "Default" },
-            { id: "shapes", label: "Shapes" },
-            { id: "indeterminate", label: "Indeterminate" },
-            { id: "placement", label: "Placement" }
-          ]
-        },
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
         { id: "api", label: "API" }
       ]}
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use a progress border when the progress belongs to one thing on the page.
+
+    -   A button that is syncing.
+    -   A card that is exporting.
+    -   An avatar that is uploading.
+
+    <br />
+
+    ## **Where it fits**
+
+    ### **Syncing button**
+
+    <UsageScene label="Integrations" title="Syncing button" description="The stroke runs around the button while the sync runs, so the button itself shows the progress.">
+      <SyncButtonScene />
+    </UsageScene>
+
+    <br />
+
+    ## **When not to use**
+
+    -   For progress of the whole page or app. Use `Progress` or `NavigationProgress`.
+    -   Around large areas. The stroke gets hard to follow.
+
+    <br />
+
+    ## **Do and Don't**
+
+    ### **Wrap one small element**
+
+    <DoDont>
+      <Do caption="Wrap the one element the progress belongs to.">
+        <BorderOnItemPreview />
+      </Do>
+      <Dont caption="Wrap a large area. It is hard to see how far the stroke has run.">
+        <BorderOnPagePreview />
+      </Dont>
+    </DoDont>
+
+    <br />
+
+    ## **Guidelines**
+
+    -   Let the border follow the shape of the element, and only set `radius` when it should differ.
+    -   Use `placement="inside"` when the element sits in a container that clips.
+    -   Pair it with text that says what is happening, like "Syncing".
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "syncing-button", label: "Syncing button" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "wrap-one-small-element", label: "Wrap one small element" }
+          ]
+        },
+        { id: "guidelines", label: "Guidelines" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+</DocTabs>

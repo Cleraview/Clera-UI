@@ -1,8 +1,10 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
 import * as AttachmentStories from "./Attachment.stories"
 import * as QueueStories from "../../../hooks/use-upload-queue/__stories__/useUploadQueue.stories"
 import QueueDoc, { toc as queueToc } from "../../../hooks/use-upload-queue/__stories__/_useUploadQueue.mdx"
-import { Canvas, DocInfo, DocsLayout, DocSeparator, DocTab, DocTabs, NestedDoc, PropsTable, TableOfContents, prefixToc } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocSeparator, DocsLayout, DocTab, DocTabs, DoDont, Dont, NestedDoc, prefixToc, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { ClearErrorPreview, FullNamePreview, RenamedPreview, TicketScene, VagueErrorPreview } from "./attachmentUsage"
 
 <Meta title="UI/Attachment" of={AttachmentStories} />
 
@@ -11,17 +13,10 @@ import { Canvas, DocInfo, DocsLayout, DocSeparator, DocTab, DocTabs, NestedDoc, 
 
 A row that shows one file with its icon, size and upload state.
 
-<DocTab id="component" label="Component">
+<DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    <DocInfo
-      importStatement={`import { Attachment } from '@clera-ui/attachment'`}
-      sourcePath={`components/attachment`}
-    />
-
-    <br />
-
-    ## **Purpose and Context**
+    ## **Overview**
 
     Use Attachment to list files that are being uploaded or are already attached, for example in a form, a message or a ticket. `Upload` uses it for its file list, and you can also use it on its own.
 
@@ -33,9 +28,7 @@ A row that shows one file with its icon, size and upload state.
 
     <br />
 
-    ## **Examples**
-
-    ### **Default**
+    ## **Default**
 
     <Canvas>
       <Canvas.Story>
@@ -44,7 +37,7 @@ A row that shows one file with its icon, size and upload state.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Attachment } from '@clera-ui/attachment'
+          import { Attachment } from '@clera/ui'
 
           const AttachmentExample = () => {
             return (
@@ -62,7 +55,7 @@ A row that shows one file with its icon, size and upload state.
 
     <br />
 
-    ### **Uploading**
+    ## **Uploading**
 
     Pass `progress` from 0 to 100 and the border fills up around the icon. Leave it out when the progress is unknown and only the spinner shows.
 
@@ -80,7 +73,7 @@ A row that shows one file with its icon, size and upload state.
 
     <br />
 
-    ### **Success**
+    ## **Success**
 
     <Canvas>
       <Canvas.Story>
@@ -96,7 +89,7 @@ A row that shows one file with its icon, size and upload state.
 
     <br />
 
-    ### **Error**
+    ## **Error**
 
     The message is announced to screen readers. Add `onRetry` to let people try again.
 
@@ -122,7 +115,7 @@ A row that shows one file with its icon, size and upload state.
 
     <br />
 
-    ### **With Confirmation**
+    ## **With Confirmation**
 
     Actions run right away by default. Set `confirmRemove` or `confirmRetry` to ask first. Pass `true` for the default dialog, or an object with `title`, `message`, `okText`, `cancelText`, `okButtonVariant` and `cancelButtonVariant` to write your own. If the handler returns a promise, the confirm button shows a spinner and the dialog stays open until it settles. While a file uploads, the remove button becomes a cancel button labelled with `cancelLabel` (default "Cancel upload"), and its default dialog asks to cancel the upload.
 
@@ -153,7 +146,7 @@ A row that shows one file with its icon, size and upload state.
 
     <br />
 
-    ### **File Types**
+    ## **File Types**
 
     <Canvas>
       <Canvas.Story>
@@ -175,7 +168,7 @@ A row that shows one file with its icon, size and upload state.
 
     <br />
 
-    ### **With Preview and Link**
+    ## **With Preview and Link**
 
     Show a thumbnail for images and let people download the file from its name.
 
@@ -199,7 +192,7 @@ A row that shows one file with its icon, size and upload state.
 
     <br />
 
-    ### **Shapes**
+    ## **Shapes**
 
     <Canvas>
       <Canvas.Story>
@@ -217,7 +210,7 @@ A row that shows one file with its icon, size and upload state.
 
     <br />
 
-    ### **Bar Progress**
+    ## **Bar Progress**
 
     Set `progressDisplay="bar"` to show a bar under the name instead of the border.
 
@@ -235,7 +228,7 @@ A row that shows one file with its icon, size and upload state.
 
     <br />
 
-    ### **Card**
+    ## **Card**
 
     Cards show a large thumbnail, like the Card component. The remove and retry buttons sit on top of the thumbnail, and the progress border runs around the whole card.
 
@@ -255,7 +248,7 @@ A row that shows one file with its icon, size and upload state.
 
     <br />
 
-    ### **Sizes**
+    ## **Sizes**
 
     Set `size` to `sm`, `md` or `lg`. Rows scale their padding, icon area, name and spinner. Cards change width, the thumbnail keeps a 4:3 ratio, and the icon and spinner scale with it. The file size in bytes goes in `fileSize`. Inside an `AttachmentGroup` with `itemsPerView`, the group sets the card size and `size` only sets the text. See Items Per View below.
 
@@ -276,7 +269,7 @@ A row that shows one file with its icon, size and upload state.
 
     <br />
 
-    ### **Horizontal Card**
+    ## **Horizontal Card**
 
     Set `cardOrientation="horizontal"` to put the thumbnail on the left and the actions on the right. `size` sets the width to 224px, 256px or 288px. Long error messages stay on one line and show in full on hover.
 
@@ -301,7 +294,7 @@ A row that shows one file with its icon, size and upload state.
 
     <br />
 
-    ### **Rounded**
+    ## **Rounded**
 
     <Canvas>
       <Canvas.Story>
@@ -320,7 +313,7 @@ A row that shows one file with its icon, size and upload state.
 
     <br />
 
-    ### **Group**
+    ## **Group**
 
     `AttachmentGroup` lines cards up in a row. Each side that has more to see fades out over half a card, so it is clear the list goes on. Page scrolling is never blocked.
 
@@ -336,7 +329,7 @@ A row that shows one file with its icon, size and upload state.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Attachment, AttachmentGroup } from '@clera-ui/attachment'
+          import { Attachment, AttachmentGroup } from '@clera/ui'
 
           const AttachmentGroupExample = () => {
             return (
@@ -360,7 +353,7 @@ A row that shows one file with its icon, size and upload state.
 
     <br />
 
-    ### **Group With Buttons**
+    ## **Group With Buttons**
 
     <Canvas>
       <Canvas.Story>
@@ -380,7 +373,7 @@ A row that shows one file with its icon, size and upload state.
 
     <br />
 
-    ### **Vertical Group**
+    ## **Vertical Group**
 
     <Canvas>
       <Canvas.Story>
@@ -407,7 +400,7 @@ A row that shows one file with its icon, size and upload state.
 
     <br />
 
-    ### **Items Per View**
+    ## **Items Per View**
 
     Set `itemsPerView` on a horizontal group to size cards from the group width instead of `size`. The whole number is how many cards show in full and the fraction is how much of the next one peeks in, so `2.5` shows two cards and half of the third, and `1.5` shows one and a half. The edge fade covers the half card, and the arrows still move one card at a time. Card width, height, thumbnail, icon and spinner all scale with the group. Vertical cards keep a 4:3 thumbnail, horizontal cards get a square thumbnail at 32% of the card width, and `size` only sets the text. Rows keep their padding and icon area from `size`. Leave `itemsPerView` off when you want `size` to set the card width.
 
@@ -429,7 +422,7 @@ A row that shows one file with its icon, size and upload state.
 
     <br />
 
-    ### **Fill Height**
+    ## **Fill Height**
 
     Pass `maxHeight="100%"` to a vertical group to fill the height of its parent. The parent needs a set height, and the group scrolls inside it.
 
@@ -453,7 +446,7 @@ A row that shows one file with its icon, size and upload state.
 
     <br />
 
-    ### **Group From Items**
+    ## **Group From Items**
 
     Pass `items` instead of children and the group renders each file for you. Item settings like `layout`, `size`, `rounded` and `confirmRemove` go on the group once and apply to every file. A value on one item wins over the group.
 
@@ -476,7 +469,7 @@ A row that shows one file with its icon, size and upload state.
 
     <br />
 
-    ### **Custom Items**
+    ## **Custom Items**
 
     `renderItem` changes the markup of each file without a `map`. It gets the item and its props with the group settings applied, and the group adds the key.
 
@@ -500,46 +493,170 @@ A row that shows one file with its icon, size and upload state.
         `} />
       </Canvas.Source>
     </Canvas>
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "overview", label: "Overview" },
+        { id: "default", label: "Default" },
+        { id: "uploading", label: "Uploading" },
+        { id: "success", label: "Success" },
+        { id: "error", label: "Error" },
+        { id: "with-confirmation", label: "With Confirmation" },
+        { id: "file-types", label: "File Types" },
+        { id: "with-preview-and-link", label: "With Preview and Link" },
+        { id: "shapes", label: "Shapes" },
+        { id: "bar-progress", label: "Bar Progress" },
+        { id: "card", label: "Card" },
+        { id: "sizes", label: "Sizes" },
+        { id: "horizontal-card", label: "Horizontal Card" },
+        { id: "rounded", label: "Rounded" },
+        { id: "group", label: "Group" },
+        { id: "group-with-buttons", label: "Group With Buttons" },
+        { id: "vertical-group", label: "Vertical Group" },
+        { id: "items-per-view", label: "Items Per View" },
+        { id: "fill-height", label: "Fill Height" },
+        { id: "group-from-items", label: "Group From Items" },
+        { id: "custom-items", label: "Custom Items" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    <br />
+
+    ## **Import**
+
+    <DocInfo
+      importStatement={`import { Attachment } from '@clera/ui'`}
+      sourcePath={`components/attachment`}
+    />
 
     <br />
 
     ## **API**
 
     <PropsTable />
-
   </div>
 
   <div>
     <TableOfContents
       items={[
-        { id: "purpose-and-context", label: "Purpose and Context" },
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
+        { id: "api", label: "API" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use an attachment to show a file that is attached to something or on its way up.
+
+    -   Files on a message, a ticket or a comment.
+    -   The list under an upload area.
+    -   Files on a record, like a contract on a customer.
+
+    <br />
+
+    ## **Where it fits**
+
+    ### **Ticket reply**
+
+    <UsageScene label="Support" title="Ticket reply" description="Attached files sit under the message, one finished and one still uploading.">
+      <TicketScene />
+    </UsageScene>
+
+    <br />
+
+    ## **When not to use**
+
+    -   To pick files. Use `Upload`, which shows attachments for you.
+    -   For a gallery of photos people browse. Use a grid with `Lightbox`.
+
+    <br />
+
+    ## **Do and Don't**
+
+    ### **Explain errors**
+
+    <DoDont>
+      <Do caption="Say why the file failed and offer a retry when it can work.">
+        <ClearErrorPreview />
+      </Do>
+      <Dont caption="Show a generic error. People can not tell whether to retry or pick another file.">
+        <VagueErrorPreview />
+      </Dont>
+    </DoDont>
+
+    ### **Keep the real file name**
+
+    <DoDont>
+      <Do caption="Show the name people gave the file, with its type and size.">
+        <FullNamePreview />
+      </Do>
+      <Dont caption="Show a generated name. People can not tell their files apart.">
+        <RenamedPreview />
+      </Dont>
+    </DoDont>
+
+    <br />
+
+    ## **Guidelines**
+
+    -   Use `row` in lists and `card` when a preview helps people recognize the file.
+    -   Ask before removing files that are already saved, with `confirmRemove`.
+    -   Keep the same `shape` and `rounded` for every attachment in a group.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
         {
-          id: "examples",
-          label: "Examples",
+          id: "where-it-fits",
+          label: "Where it fits",
           children: [
-            { id: "default", label: "Default" },
-            { id: "uploading", label: "Uploading" },
-            { id: "success", label: "Success" },
-            { id: "error", label: "Error" },
-            { id: "with-confirmation", label: "With Confirmation" },
-            { id: "file-types", label: "File Types" },
-            { id: "with-preview-and-link", label: "With Preview and Link" },
-            { id: "shapes", label: "Shapes" },
-            { id: "bar-progress", label: "Bar Progress" },
-            { id: "card", label: "Card" },
-            { id: "sizes", label: "Sizes" },
-            { id: "horizontal-card", label: "Horizontal Card" },
-            { id: "rounded", label: "Rounded" },
-            { id: "group", label: "Group" },
-            { id: "group-with-buttons", label: "Group With Buttons" },
-            { id: "vertical-group", label: "Vertical Group" },
-            { id: "items-per-view", label: "Items Per View" },
-            { id: "fill-height", label: "Fill Height" },
-            { id: "group-from-items", label: "Group From Items" },
-            { id: "custom-items", label: "Custom Items" }
+            { id: "ticket-reply", label: "Ticket reply" }
           ]
         },
-        { id: "api", label: "API" }
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "explain-errors", label: "Explain errors" },
+            { id: "keep-the-real-file-name", label: "Keep the real file name" }
+          ]
+        },
+        { id: "guidelines", label: "Guidelines" }
       ]}
     />
   </div>
@@ -569,4 +686,5 @@ A row that shows one file with its icon, size and upload state.
   </div>
 </DocsLayout>
 </DocTab>
+
 </DocTabs>

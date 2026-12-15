@@ -1,25 +1,20 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
 import * as ComboBoxStories from "./ComboBox.stories"
-import { Canvas } from "@clera/docs"
-import { DocInfo } from "@clera/docs"
-import { TableOfContents } from "@clera/docs"
-import { DocsLayout, PropsTable } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { LongListPreview, ShortListPreview, ShortListSelectPreview, TimezoneScene } from "./comboBoxUsage"
 
 <Meta title="UI/Form/ComboBox" of={ComboBoxStories} />
 
+<DocTabs>
+# ComboBox
+
+A `ComboBox` combines a text input with a dropdown list, allowing users to select a value from a list or type to filter and find a value. It is an essential component for forms with long lists of options.
+
+<DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    # ComboBox
-
-    A `ComboBox` combines a text input with a dropdown list, allowing users to select a value from a list or type to filter and find a value. It is an essential component for forms with long lists of options.
-    <DocInfo 
-      importStatement={`import { ComboBox } from '@clera-ui/form'`} 
-      sourcePath={`components/form/combobox`} 
-    />
-
-    <br />
-
-    ## **Purpose and Context**
+    ## **Overview**
 
     The `ComboBox` is designed for performance and user experience when dealing with extensive datasets. Unlike a standard `Select` component which renders every option, the `ComboBox` (built on `cmdk`) efficiently filters and displays only relevant items as the user types.
 
@@ -32,9 +27,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ## **Examples**
-
-    ### **Default**
+    ## **Default**
 
     A standard ComboBox. The dropdown opens, and users can type to filter the list of frameworks.
 
@@ -46,7 +39,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       <Canvas.Source>
         <Source className="my-0!" dark code={`
           import { useState } from 'react'
-          import { ComboBox } from '@clera-ui/form'
+          import { ComboBox } from '@clera/ui'
 
           const frameworks = [
             { value: "next.js", label: "Next.js" },
@@ -76,7 +69,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ### **Disabled State**
+    ## **Disabled State**
 
     A `ComboBox` in a disabled state. It cannot be opened or focused.
 
@@ -87,7 +80,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { ComboBox } from '@clera-ui/form'
+          import { ComboBox } from '@clera/ui'
 
           const frameworks = [
             { value: "next.js", label: "Next.js" },
@@ -111,7 +104,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
     
     <br />
 
-    ### **With Error**
+    ## **With Error**
 
     A `ComboBox` displaying an error state, which is passed down from the form controller.
 
@@ -122,7 +115,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { ComboBox } from '@clera-ui/form'
+          import { ComboBox } from '@clera/ui'
 
           const frameworks = [
             { value: "next.js", label: "Next.js" },
@@ -174,6 +167,52 @@ import { DocsLayout, PropsTable } from "@clera/docs"
     </Canvas>
 
     The visual separator between consecutive groups is inserted by the shared `BaseComboBox` implementation and uses the `styles.separator` class in [src/components/form/combobox/styles.ts](src/components/form/combobox/styles.ts).
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "overview", label: "Overview" },
+        { id: "default", label: "Default" },
+        { id: "disabled-state", label: "Disabled State" },
+        { id: "with-error", label: "With Error" },
+        { id: "grouping", label: "Grouping" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    <br />
+
+    ## **Import**
+
+    <DocInfo 
+      importStatement={`import { ComboBox } from '@clera/ui'`} 
+      sourcePath={`components/form/combobox`} 
+    />
+
+    <br />
 
     ## **API**
 
@@ -191,7 +230,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <Canvas.Source>
       <Source className="my-0!" dark code={`
-        import { Form, ComboBox } from '@clera-ui/form'
+        import { Form, ComboBox } from '@clera/ui'
         import { useForm } from "react-hook-form"
         
         const methods = useForm()
@@ -296,70 +335,111 @@ import { DocsLayout, PropsTable } from "@clera/docs"
         </Popover.Content>
       `} />
     </Canvas.Source>
-
   </div>
 
   <div>
     <TableOfContents
       items={[
-        {
-          id: "purpose-and-context",
-          label: "Purpose and Context"
-        },
-        {
-          id: "examples",
-          label: "Examples",
-          children: [
-            {
-              id: "default",
-              label: "Default"
-            },
-            {
-              id: "disabled-state",
-              label: "Disabled State"
-            },
-            {
-              id: "with-error",
-              label: "With Error"
-            },
-            {
-              id: "grouping",
-              label: "Grouping"
-            }
-          ]
-        },
-        {
-          id: "api",
-          label: "API"
-        },
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
+        { id: "api", label: "API" },
         {
           id: "faq",
           label: "FAQ",
           children: [
             {
               id: "1-how-do-i-use-the-combobox-with-react-hook-form",
-              label: "Usage with React Hook Form"
-            },
-            {
-              id: "2-whats-the-difference-between-select-and-combobox",
-              label: "ComboBox vs. Select"
-            },
-            {
-              id: "3-how-do-i-set-a-default-value",
-              label: "Setting a default value"
-            },
-            {
-              id: "4-how-does-the-no-results-found-message-work",
-              label: "No results message"
-            },
-            {
-              id: "5-how-do-i-make-the-dropdown-align-with-the-input-width",
-              label: "Dropdown alignment"
+              label: "1. How do I use the ComboBox with react-hook-form?",
+              children: [
+                { id: "2-whats-the-difference-between-select-and-combobox", label: "2. What's the difference between Select and ComboBox?" },
+                { id: "3-how-do-i-set-a-default-value", label: "3. How do I set a default value?" },
+                { id: "4-how-does-the-no-results-found-message-work", label: "4. How does the \"No results found\" message work?" },
+                { id: "5-how-do-i-make-the-dropdown-align-with-the-input-width", label: "5. How do I make the dropdown align with the input width?" }
+              ]
             }
           ]
-        },
+        }
       ]}
     />
   </div>
 </DocsLayout>
+</DocTab>
 
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use a combo box to pick one option from a long list that people search by typing.
+
+    -   Time zones, countries and currencies.
+    -   People, projects or tags from a known list.
+
+    <br />
+
+    ## **Where it fits**
+
+    ### **Time zone setting**
+
+    <UsageScene label="Settings" title="Time zone setting" description="People type a city to narrow down a long list, with the options grouped by region.">
+      <TimezoneScene />
+    </UsageScene>
+
+    <br />
+
+    ## **When not to use**
+
+    -   For short lists. Use `Select` or `RadioGroup`.
+    -   When options come from a server as people type. Use `AsyncComboBox`.
+
+    <br />
+
+    ## **Do and Don't**
+
+    ### **Use it for long lists**
+
+    <DoDont>
+      <Do caption="Use a combo box when the list is long enough that people need to search.">
+        <LongListPreview />
+      </Do>
+      <Dont caption="Use a combo box for two options. Typing adds work for nothing.">
+        <ShortListPreview />
+      </Dont>
+    </DoDont>
+
+    <br />
+
+    ## **Guidelines**
+
+    -   Group options with `group` when the list has natural sections.
+    -   Match what people type anywhere in the label, like a city inside a time zone.
+    -   Use a short `placeholder` that says what people can type.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "time-zone-setting", label: "Time zone setting" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "use-it-for-long-lists", label: "Use it for long lists" }
+          ]
+        },
+        { id: "guidelines", label: "Guidelines" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+</DocTabs>

@@ -1,25 +1,20 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
 import * as SkeletonStories from "./Skeleton.stories"
-import { Canvas } from "@clera/docs"
-import { DocInfo } from "@clera/docs"
-import { TableOfContents } from "@clera/docs"
-import { DocsLayout, PropsTable } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { FeedLoadingScene, GenericBlockPreview, MatchingShapePreview } from "./skeletonUsage"
 
 <Meta title="UI/Skeleton" of={SkeletonStories} />
 
+<DocTabs>
+# Skeleton
+
+A component used to display a placeholder preview of content while it is loading.
+
+<DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    # Skeleton
-
-    A component used to display a placeholder preview of content while it is loading.
-    <DocInfo 
-      importStatement={`import { Skeleton } from '@clera-ui/skeleton'`} 
-      sourcePath={`components/skeleton`} 
-    />
-
-    <br />
-
-    ## **Purpose and Context**
+    ## **Overview**
 
     Skeletons are used to create a "content-first" loading experience, reducing layout shift and providing a better perception of performance compared to a traditional spinner. They should mimic the shape and size of the content that will eventually load.
 
@@ -28,9 +23,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ## **Examples**
-
-    ### **Default**
+    ## **Default**
 
     A basic skeleton line, typically used for text.
 
@@ -41,7 +34,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Skeleton } from '@clera-ui/skeleton'
+          import { Skeleton } from '@clera/ui'
 
           const SkeletonExample = () => {
             return <Skeleton className="h-4 w-64" />
@@ -52,7 +45,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ### **Rounded Variants**
+    ## **Rounded Variants**
 
     You can control the border radius to match your UI, from sharp corners to a full circle.
 
@@ -63,7 +56,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Skeleton } from '@clera-ui/skeleton'
+          import { Skeleton } from '@clera/ui'
 
           const SkeletonExample = () => {
             return (
@@ -82,7 +75,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ### **Card Example**
+    ## **Card Example**
 
     A common use case is to build a placeholder for a list item or card component.
 
@@ -93,7 +86,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Skeleton } from '@clera-ui/skeleton'
+          import { Skeleton } from '@clera/ui'
 
           const SkeletonCardExample = () => {
             return (
@@ -109,6 +102,49 @@ import { DocsLayout, PropsTable } from "@clera/docs"
         `} />
       </Canvas.Source>
     </Canvas>
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "overview", label: "Overview" },
+        { id: "default", label: "Default" },
+        { id: "rounded-variants", label: "Rounded Variants" },
+        { id: "card-example", label: "Card Example" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    <br />
+
+    ## **Import**
+
+    <DocInfo 
+      importStatement={`import { Skeleton } from '@clera/ui'`} 
+      sourcePath={`components/skeleton`} 
+    />
 
     <br />
 
@@ -117,39 +153,95 @@ import { DocsLayout, PropsTable } from "@clera/docs"
     Below is a comprehensive list of all the props available for the `Skeleton` component.
 
     <PropsTable />
-
   </div>
 
   <div>
     <TableOfContents
       items={[
-        {
-          id: "purpose-and-context",
-          label: "Purpose and Context"
-        },
-        {
-          id: "examples",
-          label: "Examples",
-          children: [
-            {
-              id: "default",
-              label: "Default"
-            },
-            {
-              id: "rounded-variants",
-              label: "Rounded Variants"
-            },
-            {
-              id: "card-example",
-              label: "Card Example"
-            }
-          ]
-        },
-        {
-          id: "api",
-          label: "API"
-        }
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
+        { id: "api", label: "API" }
       ]}
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use skeletons while content loads, so the page keeps its shape.
+
+    -   Lists, feeds and cards that load data.
+    -   Profile and detail pages.
+
+    <br />
+
+    ## **Where it fits**
+
+    ### **Loading feed**
+
+    <UsageScene label="Feed" title="Loading feed" description="Each placeholder has the size and shape of the post it stands for.">
+      <FeedLoadingScene />
+    </UsageScene>
+
+    <br />
+
+    ## **When not to use**
+
+    -   For actions people started, like saving. Use the `loading` state of the button.
+    -   For long tasks with a known end. Use `Progress`.
+
+    <br />
+
+    ## **Do and Don't**
+
+    ### **Match the content**
+
+    <DoDont>
+      <Do caption="Match the shape and size of the content that loads, like a circle for an avatar.">
+        <MatchingShapePreview />
+      </Do>
+      <Dont caption="Show one big block. The page jumps when the real content arrives.">
+        <GenericBlockPreview />
+      </Dont>
+    </DoDont>
+
+    <br />
+
+    ## **Guidelines**
+
+    -   Use `rounded` to match the corners of the real content.
+    -   Show only as many placeholders as fit on the screen.
+    -   Replace skeletons with content as soon as it is ready, without a fade that slows it down.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "loading-feed", label: "Loading feed" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "match-the-content", label: "Match the content" }
+          ]
+        },
+        { id: "guidelines", label: "Guidelines" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+</DocTabs>

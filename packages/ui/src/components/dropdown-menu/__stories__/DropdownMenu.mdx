@@ -1,27 +1,22 @@
 import { Meta, Story, ArgTypes, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
 import config from "@/config/site"
 import * as DropdownStories from "./DropdownMenu.stories"
-import { Canvas } from "@clera/docs"
-import { DocInfo } from "@clera/docs"
-import { TableOfContents } from "@clera/docs"
-import { DocsLayout } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, TableOfContents, UsageScene } from "@clera/docs"
+import { AccountMenuScene, ConsistentIconsPreview, DestructiveLastPreview, DestructiveMixedPreview, MixedIconsPreview, RowActionsScene } from "./dropdownMenuUsage"
 
 <Meta title="UI/Dropdown Menu" of={DropdownStories} />
 
+<DocTabs>
+# Dropdown Menu
+
+A versatile menu that displays a list of actions or options to the user, triggered by a button or icon.
+It supports nested drill-down navigation, selection states (checkbox/radio), and custom content.
+
+<DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    # Dropdown Menu
-
-    A versatile menu that displays a list of actions or options to the user, triggered by a button or icon.
-    It supports nested drill-down navigation, selection states (checkbox/radio), and custom content.
-    <DocInfo 
-      importStatement={`import { Dropdown, DropdownMenu, DropdownMenuItem } from '@clera/ui'`} 
-      sourcePath={`components/dropdown-menu`} 
-    />
-    
-    <br />
-
-    ## **Purpose and Context**
+    ## **Overview**
 
     The `Dropdown` component is a high-level abstraction built on top of Radix UI primitives. It simplifies the creation of complex menus by using a data-driven approach.
     It is commonly used to:
@@ -38,28 +33,7 @@ import { DocsLayout } from "@clera/docs"
 
     <br />
 
-    ## **Component Structure**
-
-    The system offers two ways to build menus:
-
-    ### **1. The Smart `Dropdown` (Recommended)**
-    A single component that takes an `items` array and handles rendering, nesting, and animation automatically.
-    -   **`Dropdown`**: The smart wrapper. Accepts `trigger` and `items`.
-    -   **`DropdownItemDef`**: The configuration object for defining items.
-
-    ### **2. The Primitives (Advanced)**
-    Direct access to the underlying Radix UI components for manual composition.
-    -   **`DropdownMenu`**: Root component.
-    -   **`DropdownMenuTrigger`**: The button that toggles the menu.
-    -   **`DropdownMenuContent`**: The popover container.
-    -   **`DropdownMenuItem`**: Individual items.
-    -   **`DropdownMenuCheckboxItem`**: Items with selection state.
-
-    <br />
-
-    ## **Examples**
-
-    ### **Simple**
+    ## **Simple**
 
     A standard menu with icons, labels, shortcuts, and separators.
     <Canvas>
@@ -102,7 +76,7 @@ import { DocsLayout } from "@clera/docs"
 
     <br />
 
-    ### **Drill-Down Navigation**
+    ## **Drill-Down Navigation**
 
     The `Dropdown` component automatically detects nested `children` in your items array and creates a drill-down navigation flow.
     Instead of opening a side submenu, the menu slides to show the next level.
@@ -201,7 +175,7 @@ import { DocsLayout } from "@clera/docs"
     <br />
     <br />
 
-    ### **Controls (Controlled example)**
+    ## **Controls (Controlled example)**
 
     Example showing centralized handling via `onGroupSelect` and `onSelect`. Each checkbox has a `value` and `groupId` so the parent `Dropdown` can toggle state for a whole group.
     <Canvas>
@@ -282,7 +256,7 @@ import { DocsLayout } from "@clera/docs"
 
     <br />
 
-    ### **Advanced & Custom Content**
+    ## **Advanced & Custom Content**
 
     You can mix standard items with raw React nodes for completely custom layouts, or apply custom classes to specific items.
     <Canvas>
@@ -330,6 +304,69 @@ import { DocsLayout } from "@clera/docs"
         `} />
       </Canvas.Source>
     </Canvas>
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "overview", label: "Overview" },
+        { id: "simple", label: "Simple" },
+        { id: "drill-down-navigation", label: "Drill-Down Navigation" },
+        { id: "controls-controlled-example", label: "Controls (Controlled example)" },
+        { id: "advanced--custom-content", label: "Advanced & Custom Content" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    <br />
+
+    ## **Import**
+
+    <DocInfo 
+      importStatement={`import { Dropdown, DropdownMenu, DropdownMenuItem } from '@clera/ui'`} 
+      sourcePath={`components/dropdown-menu`} 
+    />
+
+    <br />
+
+    ## **Component Structure**
+
+    The system offers two ways to build menus:
+
+    ### **1. The Smart `Dropdown` (Recommended)**
+    A single component that takes an `items` array and handles rendering, nesting, and animation automatically.
+    -   **`Dropdown`**: The smart wrapper. Accepts `trigger` and `items`.
+    -   **`DropdownItemDef`**: The configuration object for defining items.
+
+    ### **2. The Primitives (Advanced)**
+    Direct access to the underlying Radix UI components for manual composition.
+    -   **`DropdownMenu`**: Root component.
+    -   **`DropdownMenuTrigger`**: The button that toggles the menu.
+    -   **`DropdownMenuContent`**: The popover container.
+    -   **`DropdownMenuItem`**: Individual items.
+    -   **`DropdownMenuCheckboxItem`**: Items with selection state.
 
     <br />
 
@@ -449,54 +486,27 @@ import { DocsLayout } from "@clera/docs"
         />
       `} />
     </Canvas.Source>
-
   </div>
 
   <div>
     <TableOfContents
       items={[
-        {
-          id: "purpose-and-context",
-          label: "Purpose and Context"
-        },
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
         {
           id: "component-structure",
-          label: "Component Structure"
-        },
-        {
-          id: "examples",
-          label: "Examples",
+          label: "Component Structure",
           children: [
-            {
-              id: "simple",
-              label: "Simple"
-            },
-            {
-              id: "drill-down-navigation",
-              label: "Drill-Down Navigation"
-            },
-            {
-              id: "checkboxes--selection",
-              label: "Checkboxes & Selection"
-            },
-            {
-              id: "advanced--custom-content",
-              label: "Advanced & Custom"
-            }
+            { id: "1-the-smart-dropdown-recommended", label: "1. The Smart Dropdown (Recommended)" },
+            { id: "2-the-primitives-advanced", label: "2. The Primitives (Advanced)" }
           ]
         },
         {
           id: "api",
           label: "API",
           children: [
-            {
-              id: "dropdown-props",
-              label: "Dropdown Props"
-            },
-            {
-              id: "dropdownitemdef-type",
-              label: "Item Definition Type"
-            }
+            { id: "dropdown-props", label: "Dropdown Props" },
+            { id: "dropdownitemdef-type", label: "DropdownItemDef Type" }
           ]
         },
         {
@@ -505,23 +515,13 @@ import { DocsLayout } from "@clera/docs"
           children: [
             {
               id: "1-how-does-the-drill-down-animation-work",
-              label: "Drill-down animation..."
-            },
-            {
-              id: "2-can-i-use-the-primitives-directly",
-              label: "Using primitives..."
-            },
-            {
-              id: "3-how-do-i-disable-items",
-              label: "Disabling items..."
-            },
-            {
-              id: "4-how-do-i-control-the-menu-state-programmatically",
-              label: "Controlled state..."
-            },
-            {
-              id: "5-how-do-i-change-the-menu-width-or-alignment",
-              label: "Width & Alignment..."
+              label: "1. How does the drill-down animation work?",
+              children: [
+                { id: "2-can-i-use-the-primitives-directly", label: "2. Can I use the primitives directly?" },
+                { id: "3-how-do-i-disable-items", label: "3. How do I disable items?" },
+                { id: "4-how-do-i-control-the-menu-state-programmatically", label: "4. How do I control the menu state programmatically?" },
+                { id: "5-how-do-i-change-the-menu-width-or-alignment", label: "5. How do I change the menu width or alignment?" }
+              ]
             }
           ]
         }
@@ -529,3 +529,104 @@ import { DocsLayout } from "@clera/docs"
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use a dropdown for a short list of actions or options behind a button.
+
+    -   More actions on a row, a card or a page.
+    -   An account menu.
+    -   Options that change a view, like sort order or visible columns.
+
+    <br />
+
+    ## **Where it fits**
+
+    ### **Row actions**
+
+    <UsageScene label="Projects" title="Row actions" description="A more button opens the actions for one row, with the destructive one apart at the end.">
+      <RowActionsScene />
+    </UsageScene>
+
+    ### **Account menu**
+
+    <UsageScene label="Header" title="Account menu" description="The avatar in the header opens links about the account.">
+      <AccountMenuScene />
+    </UsageScene>
+
+    <br />
+
+    ## **When not to use**
+
+    -   For one or two actions. Show them as buttons.
+    -   To pick a value in a form. Use a select.
+    -   For searching across many items. Use `Command`.
+
+    <br />
+
+    ## **Do and Don't**
+
+    ### **Put destructive actions last**
+
+    <DoDont>
+      <Do caption="Separate destructive actions and put them at the end.">
+        <DestructiveLastPreview />
+      </Do>
+      <Dont caption="Mix them in with everyday actions. A slip of the mouse deletes something.">
+        <DestructiveMixedPreview />
+      </Dont>
+    </DoDont>
+
+    ### **Keep items consistent**
+
+    <DoDont>
+      <Do caption="Give every item an icon or none, and keep labels short.">
+        <ConsistentIconsPreview />
+      </Do>
+      <Dont caption="Mix items with and without icons, or long sentences with single words.">
+        <MixedIconsPreview />
+      </Dont>
+    </DoDont>
+
+    <br />
+
+    ## **Guidelines**
+
+    -   Order items by how often people use them, and group related ones with separators.
+    -   Use the drill down mode for deep menus on small screens instead of fly out submenus.
+    -   Give an icon only trigger an `aria-label`, like "More actions".
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "row-actions", label: "Row actions" },
+            { id: "account-menu", label: "Account menu" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "put-destructive-actions-last", label: "Put destructive actions last" },
+            { id: "keep-items-consistent", label: "Keep items consistent" }
+          ]
+        },
+        { id: "guidelines", label: "Guidelines" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+</DocTabs>

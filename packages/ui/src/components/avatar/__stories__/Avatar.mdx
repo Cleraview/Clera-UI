@@ -1,23 +1,21 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
 import * as AvatarStories from "./Avatar.stories"
-import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera/docs"
 import { avatarGroupArgTypes } from "./avatarGroupArgTypes"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { CommentThreadScene, GroupedAvatarsPreview, LongRowPreview, MixedSizePreview, NamedAvatarsPreview, ProjectHeaderScene, SameSizePreview, UnnamedAvatarsPreview } from "./avatarUsage"
 
 <Meta title="UI/Avatar" of={AvatarStories} />
 
+<DocTabs>
+# Avatar
+
+A picture, initials or icon that stands for a person, a team or a thing.
+
+<DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    # Avatar
-
-    A picture, initials or icon that stands for a person, a team or a thing.
-    <DocInfo
-      importStatement={`import { Avatar, AvatarGroup } from '@clera-ui/avatar'`}
-      sourcePath={`components/avatar`}
-    />
-
-    <br />
-
-    ## **Purpose and Context**
+    ## **Overview**
 
     Avatars help people recognize who did something, who is in a conversation or who owns an item. They show up in comments, chat, lists of members and account menus.
 
@@ -27,9 +25,7 @@ import { avatarGroupArgTypes } from "./avatarGroupArgTypes"
 
     <br />
 
-    ## **Examples**
-
-    ### **Default**
+    ## **Default**
 
     <Canvas>
       <Canvas.Story>
@@ -38,7 +34,7 @@ import { avatarGroupArgTypes } from "./avatarGroupArgTypes"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Avatar } from '@clera-ui/avatar'
+          import { Avatar } from '@clera/ui'
 
           <Avatar name="Daniela Moore" src="/people/daniela.jpg" />
         `} />
@@ -47,7 +43,7 @@ import { avatarGroupArgTypes } from "./avatarGroupArgTypes"
 
     <br />
 
-    ### **Fallbacks**
+    ## **Fallbacks**
 
     An image, initials when there is no image, initials again when the image fails, a custom `icon`, and the person icon when there is no name. Give an avatar with no name an `aria-label` so it still has an accessible name.
 
@@ -69,7 +65,7 @@ import { avatarGroupArgTypes } from "./avatarGroupArgTypes"
 
     <br />
 
-    ### **Sizes**
+    ## **Sizes**
 
     `xs` is 20px, `sm` 24px, `md` 32px and the default, `lg` 40px and `xl` 56px. Use `xs` and `sm` inside text and tables, `md` in lists and chat, and `lg` or `xl` on profile pages.
 
@@ -91,7 +87,7 @@ import { avatarGroupArgTypes } from "./avatarGroupArgTypes"
 
     <br />
 
-    ### **Shapes**
+    ## **Shapes**
 
     Circles stand for people. Squares stand for teams, projects and organizations, so the two are easy to tell apart in the same list.
 
@@ -111,7 +107,7 @@ import { avatarGroupArgTypes } from "./avatarGroupArgTypes"
 
     <br />
 
-    ### **Colors**
+    ## **Colors**
 
     Set `color` to pick one yourself. Each color pairs a soft background with a strong text color, so initials stay readable in both themes.
 
@@ -129,7 +125,7 @@ import { avatarGroupArgTypes } from "./avatarGroupArgTypes"
 
     <br />
 
-    ### **Status**
+    ## **Status**
 
     `status` adds a presence dot and reads the status after the name, like "Daniela Moore, Online". Change the words with `statusLabel`.
 
@@ -150,7 +146,7 @@ import { avatarGroupArgTypes } from "./avatarGroupArgTypes"
 
     <br />
 
-    ### **Badge**
+    ## **Badge**
 
     `badge` takes any icon or element, from `react-icons`, `lucide-react` or your own JSX, and shows it in a small circle on a corner. Restyle it with `badgeClassName` and describe it with `badgeLabel`, which is read after the name. A badge takes the place of the status dot, and the status stays in the accessible name.
 
@@ -183,7 +179,7 @@ import { avatarGroupArgTypes } from "./avatarGroupArgTypes"
 
     <br />
 
-    ### **Badge Placement**
+    ## **Badge Placement**
 
     `badgePlacement` puts the badge or the status dot on `bottom-right`, `bottom-left`, `top-right` or `top-left`.
 
@@ -204,7 +200,7 @@ import { avatarGroupArgTypes } from "./avatarGroupArgTypes"
 
     <br />
 
-    ### **Group**
+    ## **Group**
 
     Avatars in a group overlap with a ring in the surface color. `size` and `shape` on the group apply to every avatar, and the people past `max` collapse into `+N`.
 
@@ -215,7 +211,7 @@ import { avatarGroupArgTypes } from "./avatarGroupArgTypes"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Avatar, AvatarGroup } from '@clera-ui/avatar'
+          import { Avatar, AvatarGroup } from '@clera/ui'
 
           <AvatarGroup max={4}>
             <Avatar name="Daniela Moore" src={daniela} />
@@ -230,7 +226,7 @@ import { avatarGroupArgTypes } from "./avatarGroupArgTypes"
 
     <br />
 
-    ### **Group From Items**
+    ## **Group From Items**
 
     Pass `items` instead of children to skip the `map`. When you only load the first few people, set `total` so `+N` counts everyone else.
 
@@ -245,14 +241,56 @@ import { avatarGroupArgTypes } from "./avatarGroupArgTypes"
         `} />
       </Canvas.Source>
     </Canvas>
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "overview", label: "Overview" },
+        { id: "default", label: "Default" },
+        { id: "fallbacks", label: "Fallbacks" },
+        { id: "sizes", label: "Sizes" },
+        { id: "shapes", label: "Shapes" },
+        { id: "colors", label: "Colors" },
+        { id: "status", label: "Status" },
+        { id: "badge", label: "Badge" },
+        { id: "badge-placement", label: "Badge Placement" },
+        { id: "group", label: "Group" },
+        { id: "group-from-items", label: "Group From Items" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
 
     <br />
 
-    ## **Accessibility**
+    ## **Import**
 
-    -   Each avatar has `role="img"` with the name as its label, so screen readers read one name instead of the initials.
-    -   The `+N` avatar reads "N more people". Change it with `overflowLabel`, and set the group label with `aria-label`.
-    -   Status is never shown by color alone to screen readers. It is part of the accessible name.
+    <DocInfo
+      importStatement={`import { Avatar, AvatarGroup } from '@clera/ui'`}
+      sourcePath={`components/avatar`}
+    />
 
     <br />
 
@@ -263,31 +301,162 @@ import { avatarGroupArgTypes } from "./avatarGroupArgTypes"
     ### **AvatarGroup**
 
     <PropsTable argTypes={avatarGroupArgTypes} />
+
+    <br />
+
+    ## **Accessibility**
+
+    -   Each avatar has `role="img"` with the name as its label, so screen readers read one name instead of the initials.
+    -   The `+N` avatar reads "N more people". Change it with `overflowLabel`, and set the group label with `aria-label`.
+    -   Status is never shown by color alone to screen readers. It is part of the accessible name.
   </div>
 
   <div>
     <TableOfContents
       items={[
-        { id: "purpose-and-context", label: "Purpose and Context" },
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
         {
-          id: "examples",
-          label: "Examples",
+          id: "api",
+          label: "API",
           children: [
-            { id: "default", label: "Default" },
-            { id: "fallbacks", label: "Fallbacks" },
-            { id: "sizes", label: "Sizes" },
-            { id: "shapes", label: "Shapes" },
-            { id: "colors", label: "Colors" },
-            { id: "status", label: "Status" },
-            { id: "badge", label: "Badge" },
-            { id: "badge-placement", label: "Badge Placement" },
-            { id: "group", label: "Group" },
-            { id: "group-from-items", label: "Group From Items" }
+            { id: "avatargroup", label: "AvatarGroup" }
           ]
         },
-        { id: "accessibility", label: "Accessibility" },
-        { id: "api", label: "API", children: [{ id: "avatargroup", label: "AvatarGroup" }] }
+        { id: "accessibility", label: "Accessibility" }
       ]}
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use an avatar wherever people need to see who someone is at a glance.
+
+    -   Next to comments, messages and activity, to show who did what.
+    -   In member lists, assignees and account menus.
+    -   On a project or a team, to show who is in it.
+
+    <br />
+
+    ## **Where it fits**
+
+    ### **Comment thread**
+
+    <UsageScene label="Comments" title="Comment thread" description="A small avatar beside each comment. Priya has no photo, so the initials show on a color that stays the same everywhere.">
+      <CommentThreadScene />
+    </UsageScene>
+
+    ### **Project header**
+
+    <UsageScene label="Projects" title="Project header" description="An AvatarGroup shows who works on the project and collapses the rest into a count.">
+      <ProjectHeaderScene />
+    </UsageScene>
+
+    <br />
+
+    ## **When not to use**
+
+    -   For a company or product logo. Use `BrandLogo` or an image instead.
+    -   For a decorative picture or a photo in content. Use an image.
+    -   When the name alone is enough and space is tight, like a dense table.
+
+    <br />
+
+    ## **Do and Don't**
+
+    ### **Always pass a name**
+
+    <DoDont>
+      <Do caption="Pass name with every avatar. It gives initials when there is no photo and names the avatar for screen readers.">
+        <NamedAvatarsPreview />
+      </Do>
+      <Dont caption="Leave out name. Missing photos all turn into the same icon and nobody can tell people apart.">
+        <UnnamedAvatarsPreview />
+      </Dont>
+    </DoDont>
+
+    ### **Group long lists**
+
+    <DoDont>
+      <Do caption="Use AvatarGroup with max, so a long list of people takes little space and ends in a +N count.">
+        <GroupedAvatarsPreview />
+      </Do>
+      <Dont caption="Line up every avatar one by one. The row grows with every person and pushes other content around.">
+        <LongRowPreview />
+      </Dont>
+    </DoDont>
+
+    ### **Keep one size in a list**
+
+    <DoDont>
+      <Do caption="Use the same size for every avatar in a list, so names line up.">
+        <SameSizePreview />
+      </Do>
+      <Dont caption="Mix sizes in one list. It looks like some people matter more than others.">
+        <MixedSizePreview />
+      </Dont>
+    </DoDont>
+
+    <br />
+
+    ## **Guidelines**
+
+    ### **Size**
+
+    -   Use `xs` or `sm` in dense lists and inline text, `md` in most places and `lg` or `xl` on profile pages.
+    -   Keep the same shape for the same kind of thing. Use `circle` for people and `square` for teams, projects or bots.
+
+    ### **Content**
+
+    -   Pass the full name. The initials come from it, and so does the background color.
+    -   Add `alt` only when it should differ from the name.
+
+    ### **Status and badges**
+
+    -   Show `status` only where presence matters, like chat or a member list.
+    -   Keep a `badge` small and give it a `badgeLabel`, so screen readers know what it means.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "comment-thread", label: "Comment thread" },
+            { id: "project-header", label: "Project header" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "always-pass-a-name", label: "Always pass a name" },
+            { id: "group-long-lists", label: "Group long lists" },
+            { id: "keep-one-size-in-a-list", label: "Keep one size in a list" }
+          ]
+        },
+        {
+          id: "guidelines",
+          label: "Guidelines",
+          children: [
+            { id: "size", label: "Size" },
+            { id: "content", label: "Content" },
+            { id: "status-and-badges", label: "Status and badges" }
+          ]
+        }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+</DocTabs>

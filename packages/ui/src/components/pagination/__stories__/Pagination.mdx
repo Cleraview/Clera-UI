@@ -1,27 +1,22 @@
 import { Meta, Story, ArgTypes, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
 import config from "@/config/site"
 import * as PaginationStories from "./Pagination.stories"
-import { Canvas } from "@clera/docs"
-import { DocInfo } from "@clera/docs"
-import { TableOfContents } from "@clera/docs"
-import { DocsLayout } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, TableOfContents, UsageScene } from "@clera/docs"
+import { CompactRangePreview, EveryPagePreview, NoContextPreview, ShowTotalPreview, TableFooterScene } from "./paginationUsage"
 
 <Meta title="UI/Pagination" of={PaginationStories} />
 
+<DocTabs>
+# Pagination
+
+A navigation component that allows users to browse through a large set of data split into discrete pages.
+It includes logic for handling page ranges, ellipsis truncation, and navigation boundaries.
+
+<DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    # Pagination
-
-    A navigation component that allows users to browse through a large set of data split into discrete pages.
-    It includes logic for handling page ranges, ellipsis truncation, and navigation boundaries.
-    <DocInfo 
-      importStatement={`import { Pagination } from '@clera/ui'`} 
-      sourcePath={`components/pagination`} 
-    />
-    
-    <br />
-
-    ## **Purpose and Context**
+    ## **Overview**
 
     The `Pagination` component is essential for managing large datasets (like tables, lists, or grids) where displaying all items at once would affect performance or usability.
     It provides a predictable interface for users to navigate linearly through content.
@@ -33,27 +28,7 @@ import { DocsLayout } from "@clera/docs"
 
     <br />
 
-    ## **Component Structure**
-
-    The system offers two ways to build pagination:
-
-    ### **1. The Smart `Pagination` (Recommended)**
-    A single component that handles all the heavy lifting of range calculation and rendering.
-    -   **`Pagination`**: The smart wrapper. Accepts `totalCount`, `currentPage`, `pageSize`, etc.
-
-    ### **2. The Primitives (Advanced)**
-    Direct access to the underlying styled components for manual composition.
-    -   **`PaginationRoot`**: The `nav` container.
-    -   **`PaginationContent`**: The `ul` list wrapper.
-    -   **`PaginationItem`**: The `li` list item.
-    -   **`PaginationLink`**: The `a` tag link (used for numbers and prev/next buttons).
-    -   **`PaginationEllipsis`**: The visual indicator for skipped pages.
-
-    <br />
-
-    ## **Examples**
-
-    ### **Default**
+    ## **Default**
 
     A standard pagination setup. It calculates the total pages based on `totalCount` and `pageSize` (default 10).
     <Canvas>
@@ -83,7 +58,7 @@ import { DocsLayout } from "@clera/docs"
 
     <br />
 
-    ### **Many Pages (Ellipsis)**
+    ## **Many Pages (Ellipsis)**
 
     When the page count exceeds the available space, the component automatically adds ellipsis to keep the UI clean.
     <Canvas>
@@ -105,7 +80,7 @@ import { DocsLayout } from "@clera/docs"
 
     <br />
 
-    ### **Custom Siblings**
+    ## **Custom Siblings**
 
     You can control how many pages are visible around the current page using the `siblingCount` prop.
     <Canvas>
@@ -127,7 +102,7 @@ import { DocsLayout } from "@clera/docs"
 
     <br />
 
-    ### **Disabled State**
+    ## **Disabled State**
 
     Disables all interactions and updates visual styles (e.g., during loading states).
     <Canvas>
@@ -145,6 +120,68 @@ import { DocsLayout } from "@clera/docs"
         `} />
       </Canvas.Source>
     </Canvas>
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "overview", label: "Overview" },
+        { id: "default", label: "Default" },
+        { id: "many-pages-ellipsis", label: "Many Pages (Ellipsis)" },
+        { id: "custom-siblings", label: "Custom Siblings" },
+        { id: "disabled-state", label: "Disabled State" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    <br />
+
+    ## **Import**
+
+    <DocInfo 
+      importStatement={`import { Pagination } from '@clera/ui'`} 
+      sourcePath={`components/pagination`} 
+    />
+
+    <br />
+
+    ## **Component Structure**
+
+    The system offers two ways to build pagination:
+
+    ### **1. The Smart `Pagination` (Recommended)**
+    A single component that handles all the heavy lifting of range calculation and rendering.
+    -   **`Pagination`**: The smart wrapper. Accepts `totalCount`, `currentPage`, `pageSize`, etc.
+
+    ### **2. The Primitives (Advanced)**
+    Direct access to the underlying styled components for manual composition.
+    -   **`PaginationRoot`**: The `nav` container.
+    -   **`PaginationContent`**: The `ul` list wrapper.
+    -   **`PaginationItem`**: The `li` list item.
+    -   **`PaginationLink`**: The `a` tag link (used for numbers and prev/next buttons).
+    -   **`PaginationEllipsis`**: The visual indicator for skipped pages.
 
     <br />
 
@@ -200,44 +237,21 @@ import { DocsLayout } from "@clera/docs"
   <div>
     <TableOfContents
       items={[
-        {
-          id: "purpose-and-context",
-          label: "Purpose and Context"
-        },
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
         {
           id: "component-structure",
-          label: "Component Structure"
-        },
-        {
-          id: "examples",
-          label: "Examples",
+          label: "Component Structure",
           children: [
-            {
-              id: "default",
-              label: "Default"
-            },
-            {
-              id: "many-pages-ellipsis",
-              label: "Many Pages"
-            },
-            {
-              id: "custom-siblings",
-              label: "Custom Siblings"
-            },
-            {
-              id: "disabled-state",
-              label: "Disabled State"
-            }
+            { id: "1-the-smart-pagination-recommended", label: "1. The Smart Pagination (Recommended)" },
+            { id: "2-the-primitives-advanced", label: "2. The Primitives (Advanced)" }
           ]
         },
         {
           id: "api",
           label: "API",
           children: [
-            {
-              id: "pagination-props",
-              label: "Pagination Props"
-            }
+            { id: "pagination-props", label: "Pagination Props" }
           ]
         },
         {
@@ -246,11 +260,10 @@ import { DocsLayout } from "@clera/docs"
           children: [
             {
               id: "1-how-do-i-build-a-custom-layout-manually",
-              label: "Manual Layout..."
-            },
-            {
-              id: "2-why-isnt-the-component-rendering",
-              label: "Visibility Logic..."
+              label: "1. How do I build a custom layout manually?",
+              children: [
+                { id: "2-why-isnt-the-component-rendering", label: "2. Why isn't the component rendering?" }
+              ]
             }
           ]
         }
@@ -258,3 +271,97 @@ import { DocsLayout } from "@clera/docs"
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use pagination to split a long list of items into pages people move through in order.
+
+    -   Tables with many rows, like invoices or users.
+    -   Search results.
+    -   Lists where people need to come back to a page, like page 3 of results.
+
+    <br />
+
+    ## **Where it fits**
+
+    ### **Table footer**
+
+    <UsageScene label="Billing" title="Table footer" description="Pagination under the table, with a line that says which rows are on screen.">
+      <TableFooterScene />
+    </UsageScene>
+
+    <br />
+
+    ## **When not to use**
+
+    -   For feeds people browse without a goal. Use infinite scroll or a Load more button.
+    -   For a list that fits on one or two screens. Show it all.
+    -   For steps in a flow. Use a stepper.
+
+    <br />
+
+    ## **Do and Don't**
+
+    ### **Show a short range**
+
+    <DoDont>
+      <Do caption="Show the first and last page and a few around the current one. Pagination adds the ellipsis for you.">
+        <CompactRangePreview />
+      </Do>
+      <Dont caption="Show a number for every page. The row breaks and is hard to scan.">
+        <EveryPagePreview />
+      </Dont>
+    </DoDont>
+
+    ### **Say where people are**
+
+    <DoDont>
+      <Do caption="Show which items are on screen and how many there are.">
+        <ShowTotalPreview />
+      </Do>
+      <Dont caption="Show page numbers alone. People can not tell how much is left.">
+        <NoContextPreview />
+      </Dont>
+    </DoDont>
+
+    <br />
+
+    ## **Guidelines**
+
+    -   Put pagination right under the content it controls.
+    -   Keep the page in the url, so the back button and shared links work.
+    -   Scroll back to the top of the list when the page changes.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "table-footer", label: "Table footer" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "show-a-short-range", label: "Show a short range" },
+            { id: "say-where-people-are", label: "Say where people are" }
+          ]
+        },
+        { id: "guidelines", label: "Guidelines" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+</DocTabs>

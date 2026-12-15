@@ -1,23 +1,21 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
 import * as AnimateStories from "./Animate.stories"
-import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera/docs"
 import { animatedNumberArgTypes, burstArgTypes } from "./animateArgTypes"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { CustomTimingPreview, DecorativeMotionPreview, LiveCountScene, PurposefulMotionPreview, SavedNoticeScene, SharedTimingPreview } from "./animateUsage"
 
 <Meta title="UI/Animate" of={AnimateStories} />
 
+<DocTabs>
+# Animate
+
+Enter and exit animations, rolling numbers and a burst effect, built on CSS and the motion tokens.
+
+<DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    # Animate
-
-    Enter and exit animations, rolling numbers and a burst effect, built on CSS and the motion tokens.
-    <DocInfo
-      importStatement={`import { Animate, AnimatedNumber, Burst } from '@clera-ui/animate'`}
-      sourcePath={`components/animate`}
-    />
-
-    <br />
-
-    ## **Purpose and Context**
+    ## **Overview**
 
     Motion helps people follow what changed, like a message that arrived, a menu that opened or a count that went up. Clera keeps it in two layers.
 
@@ -30,9 +28,7 @@ import { animatedNumberArgTypes, burstArgTypes } from "./animateArgTypes"
 
     <br />
 
-    ## **Examples**
-
-    ### **Default**
+    ## **Default**
 
     Toggle `show` to play the enter and exit animation. The content stays mounted until the exit ends.
 
@@ -43,7 +39,7 @@ import { animatedNumberArgTypes, burstArgTypes } from "./animateArgTypes"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Animate } from '@clera-ui/animate'
+          import { Animate } from '@clera/ui'
 
           const [show, setShow] = useState(true)
 
@@ -57,7 +53,7 @@ import { animatedNumberArgTypes, burstArgTypes } from "./animateArgTypes"
 
     <br />
 
-    ### **Presets**
+    ## **Presets**
 
     `fade`, `scale`, `pop`, `slide-up`, `slide-down`, `slide-left` and `slide-right`.
 
@@ -77,7 +73,7 @@ import { animatedNumberArgTypes, burstArgTypes } from "./animateArgTypes"
 
     <br />
 
-    ### **Staggered**
+    ## **Staggered**
 
     Use `asChild` to animate an element of your own without a wrapper, and a growing `delay` to stagger a list.
 
@@ -101,7 +97,7 @@ import { animatedNumberArgTypes, burstArgTypes } from "./animateArgTypes"
 
     <br />
 
-    ### **Rolling Number**
+    ## **Rolling Number**
 
     `AnimatedNumber` rolls up when the value grows and down when it shrinks. The old value is hidden from screen readers while it leaves.
 
@@ -112,7 +108,7 @@ import { animatedNumberArgTypes, burstArgTypes } from "./animateArgTypes"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { AnimatedNumber } from '@clera-ui/animate'
+          import { AnimatedNumber } from '@clera/ui'
 
           <AnimatedNumber value={count} format={value => value.toLocaleString('en')} />
         `} />
@@ -121,7 +117,7 @@ import { animatedNumberArgTypes, burstArgTypes } from "./animateArgTypes"
 
     <br />
 
-    ### **Like Button**
+    ## **Like Button**
 
     `useBurst` gives you a `fire` function and a `count` that changes on every fire. Use the count as a `key` to restart an animation, and render `Burst` while `playing` is true. The `animate-ds-react` class gives the icon the same pop that Bubble reactions use.
 
@@ -132,7 +128,7 @@ import { animatedNumberArgTypes, burstArgTypes } from "./animateArgTypes"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { AnimatedNumber, Burst } from '@clera-ui/animate'
+          import { AnimatedNumber, Burst } from '@clera/ui'
           import { useBurst } from '@clera/ui/hooks'
 
           const LikeButton = () => {
@@ -159,6 +155,65 @@ import { animatedNumberArgTypes, burstArgTypes } from "./animateArgTypes"
         `} />
       </Canvas.Source>
     </Canvas>
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "overview", label: "Overview" },
+        { id: "default", label: "Default" },
+        { id: "presets", label: "Presets" },
+        { id: "staggered", label: "Staggered" },
+        { id: "rolling-number", label: "Rolling Number" },
+        { id: "like-button", label: "Like Button" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    <br />
+
+    ## **Import**
+
+    <DocInfo
+      importStatement={`import { Animate, AnimatedNumber, Burst } from '@clera/ui'`}
+      sourcePath={`components/animate`}
+    />
+
+    <br />
+
+    ## **API**
+
+    <PropsTable />
+
+    ### **AnimatedNumber**
+
+    <PropsTable argTypes={animatedNumberArgTypes} />
+
+    ### **Burst**
+
+    <PropsTable argTypes={burstArgTypes} />
 
     <br />
 
@@ -189,39 +244,13 @@ import { animatedNumberArgTypes, burstArgTypes } from "./animateArgTypes"
     -   Content that is leaving gets `aria-hidden`, so screen readers skip it.
     -   `Burst` is decoration and is always hidden from screen readers. Give the control that fires it a proper name and state, like `aria-pressed`.
     -   Keep motion short and tied to something the user did or needs to notice.
-
-    <br />
-
-    ## **API**
-
-    <PropsTable />
-
-    ### **AnimatedNumber**
-
-    <PropsTable argTypes={animatedNumberArgTypes} />
-
-    ### **Burst**
-
-    <PropsTable argTypes={burstArgTypes} />
   </div>
 
   <div>
     <TableOfContents
       items={[
-        { id: "purpose-and-context", label: "Purpose and Context" },
-        {
-          id: "examples",
-          label: "Examples",
-          children: [
-            { id: "default", label: "Default" },
-            { id: "presets", label: "Presets" },
-            { id: "staggered", label: "Staggered" },
-            { id: "rolling-number", label: "Rolling Number" },
-            { id: "like-button", label: "Like Button" }
-          ]
-        },
-        { id: "motion-tokens", label: "Motion Tokens" },
-        { id: "accessibility", label: "Accessibility" },
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
         {
           id: "api",
           label: "API",
@@ -229,8 +258,111 @@ import { animatedNumberArgTypes, burstArgTypes } from "./animateArgTypes"
             { id: "animatednumber", label: "AnimatedNumber" },
             { id: "burst", label: "Burst" }
           ]
-        }
+        },
+        { id: "motion-tokens", label: "Motion Tokens" },
+        { id: "accessibility", label: "Accessibility" }
       ]}
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use motion to help people follow a change on the screen.
+
+    -   Something appears or goes away, like a notice or a menu.
+    -   A number changes, like a count of likes or unread messages.
+    -   A quick reward for an action, like a burst on a like button.
+
+    <br />
+
+    ## **Where it fits**
+
+    ### **Saved notice**
+
+    <UsageScene label="Profile" title="Saved notice" description="The notice slides in where it is shown, so people notice that something changed.">
+      <SavedNoticeScene />
+    </UsageScene>
+
+    ### **Live count**
+
+    <UsageScene label="Post" title="Live count" description="AnimatedNumber rolls the count to its new value, so the change is easy to see.">
+      <LiveCountScene />
+    </UsageScene>
+
+    <br />
+
+    ## **When not to use**
+
+    -   On content that is already on screen when the page loads. Turn `appear` off.
+    -   To decorate. Motion that does not explain a change distracts.
+    -   For long loading states. Use `Skeleton` or `Progress`.
+
+    <br />
+
+    ## **Do and Don't**
+
+    ### **Animate a change**
+
+    <DoDont>
+      <Do caption="Animate the moment something appears, changes or leaves.">
+        <PurposefulMotionPreview />
+      </Do>
+      <Dont caption="Loop motion that has nothing to explain. It pulls attention away from the task.">
+        <DecorativeMotionPreview />
+      </Dont>
+    </DoDont>
+
+    ### **Use the shared timing**
+
+    <DoDont>
+      <Do caption="Keep the presets and the motion tokens, so every component moves the same way.">
+        <SharedTimingPreview />
+      </Do>
+      <Dont caption="Pick a new duration and curve for every component. The app feels uneven.">
+        <CustomTimingPreview />
+      </Dont>
+    </DoDont>
+
+    <br />
+
+    ## **Guidelines**
+
+    -   Keep motion short. Use the default `duration` unless there is a reason to change it.
+    -   Pick presets that match the direction of the change, like `slide-down` for something that drops in from the top.
+    -   Never turn off the reduced motion handling. People who ask for less motion get none.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "saved-notice", label: "Saved notice" },
+            { id: "live-count", label: "Live count" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "animate-a-change", label: "Animate a change" },
+            { id: "use-the-shared-timing", label: "Use the shared timing" }
+          ]
+        },
+        { id: "guidelines", label: "Guidelines" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+</DocTabs>

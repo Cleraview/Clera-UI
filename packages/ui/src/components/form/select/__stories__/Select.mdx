@@ -1,25 +1,21 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
 import * as SelectStories from "./Select.stories"
-import { Canvas } from "@clera/docs"
-import { DocInfo } from "@clera/docs"
-import { TableOfContents } from "@clera/docs"
-import { DocsLayout, PropsTable } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { FewOptionsRadioPreview, FewOptionsSelectPreview, ShippingScene } from "./selectUsage"
 
 <Meta title="UI/Form/Select" of={SelectStories} />
 
+<DocTabs>
+# Select
+
+The `Select` component is a versatile dropdown menu that allows users to choose one option from a list. It is ideal for scenarios where space is limited, and you want to present a clean and organized way for users to make selections. Use it for:
+
+<DocTab id="examples" label="Examples">
 <DocsLayout>
-  <div className="max-w-3xl">
-    # Select
+  <div>
+    ## **Overview**
 
-    The `Select` component is a versatile dropdown menu that allows users to choose one option from a list. It is ideal for scenarios where space is limited, and you want to present a clean and organized way for users to make selections. Use it for:
-    <DocInfo 
-      importStatement={`import { Select } from '@clera-ui/form'`} 
-      sourcePath={`components/form/input`} 
-    />
-
-    <br />
-
-    ## **Purpose and Context**
     The `Select` component is designed to enhance user experience by providing a compact and efficient way to select options. It is particularly useful in forms, settings, and filters where multiple choices are available but only one can be selected at a time. Common use cases include:
     -   Choosing a country or region from a list.
     -   Selecting a category or tag for content organization.
@@ -40,9 +36,9 @@ import { DocsLayout, PropsTable } from "@clera/docs"
     -   **Placeholder**: Display a hint to guide users on what to select.
     -   **Searchable**: Option to enable searching within the dropdown for easier navigation through
 
-    ## **Examples**
+    <br />
 
-    ### **Default**
+    ## **Default**
     A basic text input for general use.
 
     <Canvas>
@@ -52,7 +48,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Select } from '@clera-ui/form'
+          import { Select } from '@clera/ui'
 
           const SelectDefaultExample = () => {
             return (
@@ -70,7 +66,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ### **FullWidth**
+    ## **FullWidth**
     A full-width select that takes up the entire container width.
 
     <Canvas>
@@ -80,7 +76,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Select } from '@clera-ui/form'
+          import { Select } from '@clera/ui'
 
           const SelectFullWidthExample = () => {
             return (
@@ -99,7 +95,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ### **Disabled**
+    ## **Disabled**
     A select that is disabled and cannot be interacted with.
 
     <Canvas>
@@ -109,7 +105,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Select } from '@clera-ui/form'
+          import { Select } from '@clera/ui'
 
           const SelectDisabledExample = () => {
             return (
@@ -128,7 +124,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ### **ReadOnly**
+    ## **ReadOnly**
     A select that is read-only and cannot be modified. Users can still see the selected value.
 
     <Canvas>
@@ -138,7 +134,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Select } from '@clera-ui/form'
+          import { Select } from '@clera/ui'
 
           const SelectReadOnlyExample = () => {
             return (
@@ -157,7 +153,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ### **WithError**
+    ## **WithError**
     A select that displays an error message when the input is invalid. This is useful for form validation.
 
     <Canvas>
@@ -167,7 +163,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Select } from '@clera-ui/form'
+          import { Select } from '@clera/ui'
 
           const SelectWithErrorExample = () => {
             return (
@@ -186,7 +182,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ### **Controlled**
+    ## **Controlled**
     A controlled select where the value is managed by React state. This allows for more complex interactions and validation.
 
     <Canvas>
@@ -197,7 +193,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       <Canvas.Source>
         <Source className="my-0!" dark code={`
           import { useState } from 'react'
-          import { Select } from '@clera-ui/form'
+          import { Select } from '@clera/ui'
 
           const SelectControlledExample = () => {
             const [value, setValue] = useState("")
@@ -216,11 +212,62 @@ import { DocsLayout, PropsTable } from "@clera/docs"
         `} />
       </Canvas.Source>
     </Canvas>
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "overview", label: "Overview" },
+        { id: "default", label: "Default" },
+        { id: "fullwidth", label: "FullWidth" },
+        { id: "disabled", label: "Disabled" },
+        { id: "readonly", label: "ReadOnly" },
+        { id: "witherror", label: "WithError" },
+        { id: "controlled", label: "Controlled" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    <br />
+
+    ## **Import**
+
+    <DocInfo 
+      importStatement={`import { Select } from '@clera/ui'`} 
+      sourcePath={`components/form/input`} 
+    />
+
+    <br />
 
     ## **API**
+
     The `Select` component accepts the following props: 
 
     <PropsTable />
+
+    <br />
 
     ## **FAQ**
 
@@ -287,35 +334,107 @@ import { DocsLayout, PropsTable } from "@clera/docs"
   <div>
     <TableOfContents
       items={[
-        { id: "purpose-and-context", label: "Purpose and Context" },
-        {
-          id: "examples",
-          label: "Examples",
-          children: [
-            { id: "default", label: "Default" },
-            { id: "fullwidth", label: "Full Width" },
-            { id: "disabled", label: "Disabled" },
-            { id: "readonly", label: "Read Only" },
-            { id: "witherror", label: "With Error" },
-            { id: "controlled", label: "Controlled" },
-          ],
-        },
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
         { id: "api", label: "API" },
-        { 
-          id: "faq", 
+        {
+          id: "faq",
           label: "FAQ",
           children: [
             {
-              id: 'how-do-i-set-a-default-selected-option',
-              label: 'How do I set a...'
-            },
-            {
-              id: 'how-do-i-make-the-select-component-full-width',
-              label: 'How do I make the...'
+              id: "how-do-i-set-a-default-selected-option",
+              label: "How do I set a default selected option?",
+              children: [
+                { id: "how-do-i-make-the-select-component-full-width", label: "How do I make the Select component full width?" },
+                { id: "can-i-disable-the-select-so-users-cant-change-the-value", label: "Can I disable the Select so users can't change the value?" },
+                { id: "how-can-i-handle-changes-when-a-user-selects-an-option", label: "How can I handle changes when a user selects an option?" },
+                { id: "how-do-i-show-an-error-or-validation-state", label: "How do I show an error or validation state?" }
+              ]
             }
-          ] 
-        },
+          ]
+        }
       ]}
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use a select to pick one option from a list of about five to fifteen.
+
+    -   Countries, languages and currencies in a short list.
+    -   Settings with several named options.
+
+    <br />
+
+    ## **Where it fits**
+
+    ### **Shipping form**
+
+    <UsageScene label="Checkout" title="Shipping form" description="Each select has a label and a sensible default, so most people can go on without changing it.">
+      <ShippingScene />
+    </UsageScene>
+
+    <br />
+
+    ## **When not to use**
+
+    -   For two or three options. Show them all with `RadioGroup`.
+    -   For long lists people search, like time zones. Use `ComboBox`.
+    -   For actions. Use `Dropdown`.
+
+    <br />
+
+    ## **Do and Don't**
+
+    ### **Show few options directly**
+
+    <DoDont>
+      <Do caption="Show two or three options as radio buttons, so people see every choice at once.">
+        <FewOptionsRadioPreview />
+      </Do>
+      <Dont caption="Hide two options behind a select. It takes an extra click to see them.">
+        <FewOptionsSelectPreview />
+      </Dont>
+    </DoDont>
+
+    <br />
+
+    ## **Guidelines**
+
+    -   Order options in a way people expect, like alphabetical or by size.
+    -   Set a default when one option fits most people.
+    -   Keep option labels short and start them with the word that tells them apart.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "shipping-form", label: "Shipping form" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "show-few-options-directly", label: "Show few options directly" }
+          ]
+        },
+        { id: "guidelines", label: "Guidelines" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+</DocTabs>

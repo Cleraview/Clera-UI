@@ -1,48 +1,54 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
 import * as RadioGroupStories from "./RadioGroup.stories"
-import { Canvas } from "@clera/docs"
-import { DocInfo } from "@clera/docs"
-import { TableOfContents } from "@clera/docs"
-import { DocsLayout, PropsTable } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { DefaultChoicePreview, NoDefaultPreview, PlanScene } from "./radioUsage"
 
 <Meta title="UI/Form/RadioGroup" of={RadioGroupStories} />
 
+<DocTabs>
+# RadioGroup
+
+A component for selecting a single option from a set of choices. It is typically used in forms where only one selection is allowed.
+
+<DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    # RadioGroup
+    ## **Overview**
 
-    A component for selecting a single option from a set of choices. It is typically used in forms where only one selection is allowed.
+    The `RadioGroup` component is designed to provide users with a clear and intuitive way to select one option from a group. It is commonly used in scenarios such as surveys, preference settings, and any form where exclusive selection is required.
 
-    <DocInfo 
-      importStatement={`import { RadioGroup } from '@clera-ui/form'`} 
-      sourcePath={`components/form/radio`} 
-    />
+    -  **Checked**: Indicates whether the radio button is selected.
+    -  **Disabled**: Disables the radio button, preventing user interaction.
+    -  **Label**: The text label associated with the radio button, providing context for the choice.
+
+    In addition to these, the `Radio` component inherits all standard HTML input attributes, allowing for extensive customization and flexibility. This includes attributes such as:
+    -  `name`: Groups radio buttons together, allowing only one to be selected at a time.
+    -  `value`: The value associated with the radio button when selected.
+    -  `onChange`: Handles changes to the selection state.
+    -  `required`: Marks the radio button as required for form submission.
 
     <br />
 
-    ## **Options API**
+    ## **Basic Radio Button**
 
-    You can provide an `options` array to `RadioGroup` to render radios without manually adding `Radio` children.
+    A simple radio button with a label.
 
     <Canvas>
       <Canvas.Story>
-        <Story of={RadioGroupStories.WithOptions} />
+        <Story of={RadioGroupStories.Default} />
       </Canvas.Story>
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { useState } from 'react'
-          import { RadioGroup } from '@clera-ui/form'
+          import { Radio } from '@clera/ui'
 
-          const options = [
-            { label: 'Monthly', value: 'monthly' },
-            { label: 'Yearly', value: 'yearly' },
-            { label: 'Lifetime', value: 'lifetime' },
-          ]
-
-          const Example = () => {
-            const [value, setValue] = useState('monthly')
-            return <RadioGroup value={value} onChange={setValue} name="billingCycle" options={options} />
+          const RadioExample = () => {
+            return <Radio 
+              label="Option 1"
+              name="example"
+              value="option1"
+            />
           }
         `} />
       </Canvas.Source>
@@ -57,7 +63,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
     <Canvas.Source>
       <Source className="my-0!" dark code={`
         import { useState } from 'react'
-        import { RadioGroup } from '@clera-ui/form'
+        import { RadioGroup } from '@clera/ui'
         import PromoSaleIcon from '@/assets/images/promo-sale.svg'
         import PromoVipIcon from '@/assets/images/promo-vip.svg'
 
@@ -91,45 +97,82 @@ import { DocsLayout, PropsTable } from "@clera/docs"
     </Canvas.Source>
 
     For more complex label layouts (multiple lines, badges, etc.), render `Radio` children directly instead of using `options`.
+  </div>
 
+  <div>
+    <TableOfContents
+      items={[
+        { id: "overview", label: "Overview" },
+        { id: "basic-radio-button", label: "Basic Radio Button" },
+        { id: "custom-label-content-image--text", label: "Custom Label Content (Image + Text)" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
 
-    ## **Purpose and Context**
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
 
-    The `RadioGroup` component is designed to provide users with a clear and intuitive way to select one option from a group. It is commonly used in scenarios such as surveys, preference settings, and any form where exclusive selection is required.
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
 
-    -  **Checked**: Indicates whether the radio button is selected.
-    -  **Disabled**: Disables the radio button, preventing user interaction.
-    -  **Label**: The text label associated with the radio button, providing context for the choice.
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
 
-    In addition to these, the `Radio` component inherits all standard HTML input attributes, allowing for extensive customization and flexibility. This includes attributes such as:
-    -  `name`: Groups radio buttons together, allowing only one to be selected at a time.
-    -  `value`: The value associated with the radio button when selected.
-    -  `onChange`: Handles changes to the selection state.
-    -  `required`: Marks the radio button as required for form submission.
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
 
     <br />
 
-    ## **Examples**
+    ## **Import**
 
-    ### **Basic Radio Button**
+    <DocInfo 
+      importStatement={`import { RadioGroup } from '@clera/ui'`} 
+      sourcePath={`components/form/radio`} 
+    />
 
-    A simple radio button with a label.
+    <br />
+
+    ## **API**
+
+    Below are the props for the `RadioGroup` component:
+
+    <PropsTable />
+
+    <br />
+
+    ## **Options API**
+
+    You can provide an `options` array to `RadioGroup` to render radios without manually adding `Radio` children.
 
     <Canvas>
       <Canvas.Story>
-        <Story of={RadioGroupStories.Default} />
+        <Story of={RadioGroupStories.WithOptions} />
       </Canvas.Story>
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Radio } from '@clera-ui/form'
+          import { useState } from 'react'
+          import { RadioGroup } from '@clera/ui'
 
-          const RadioExample = () => {
-            return <Radio 
-              label="Option 1"
-              name="example"
-              value="option1"
-            />
+          const options = [
+            { label: 'Monthly', value: 'monthly' },
+            { label: 'Yearly', value: 'yearly' },
+            { label: 'Lifetime', value: 'lifetime' },
+          ]
+
+          const Example = () => {
+            const [value, setValue] = useState('monthly')
+            return <RadioGroup value={value} onChange={setValue} name="billingCycle" options={options} />
           }
         `} />
       </Canvas.Source>
@@ -137,12 +180,8 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ## **API**
-    Below are the props for the `RadioGroup` component:
-
-    <PropsTable />
-
     ## **FAQ**
+
     ### **What are the different states of radio buttons?**
     Radio buttons can be in various states such as checked, unchecked, disabled, and focused.
     <Canvas.Source>
@@ -215,58 +254,103 @@ import { DocsLayout, PropsTable } from "@clera/docs"
   </div>
 
   <div>
-    <TableOfContents 
+    <TableOfContents
       items={[
-        {
-          id: "radio",
-          label: "Radio",
-          children: [
-            {
-              id: "purpose-and-context",
-              label: "Purpose and Context"
-            },
-            {
-              id: "props",
-              label: "Props"
-            },
-            {
-              id: "examples",
-              label: "Examples",
-              children: [
-                {
-                  id: "basic-radio-button",
-                  label: "Basic Radio Button"
-                },
-                {
-                  id: "disabled-radio-button",
-                  label: "Disabled Radio Button"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          id: "api",
-          label: "API"
-        },
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
+        { id: "api", label: "API" },
+        { id: "options-api", label: "Options API" },
         {
           id: "faq",
           label: "FAQ",
           children: [
-            {
-              id: "what-are-the-different-states-of-radio-buttons",
-              label: "What are the different states..."
-            },
-            {
-              id: "how-do-i-group-multiple-radio-buttons",
-              label: "How do I group multiple..."
-            },
-            { id: "how-do-i-make-a-radio-button-required",
-              label: "How do I make a radio button required?"
-            }
+            { id: "what-are-the-different-states-of-radio-buttons", label: "What are the different states of radio buttons?" },
+            { id: "how-do-i-group-multiple-radio-buttons", label: "How do I group multiple radio buttons?" },
+            { id: "how-do-i-make-a-radio-button-required", label: "How do I make a radio button required?" }
           ]
-        },
+        }
       ]}
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use a radio group when people pick exactly one option from a short list and should compare them.
+
+    -   Plans and pricing tiers.
+    -   Delivery or payment methods.
+    -   Settings with two to seven named options.
+
+    <br />
+
+    ## **Where it fits**
+
+    ### **Plan picker**
+
+    <UsageScene label="Billing" title="Plan picker" description="Every plan is visible, one is picked by default and the button moves people on.">
+      <PlanScene />
+    </UsageScene>
+
+    <br />
+
+    ## **When not to use**
+
+    -   When people can pick more than one option. Use `CheckboxGroup`.
+    -   For long lists. Use `Select` or `ComboBox`.
+
+    <br />
+
+    ## **Do and Don't**
+
+    ### **Pick a sensible default**
+
+    <DoDont>
+      <Do caption="Select the option most people choose, so they can go on right away.">
+        <DefaultChoicePreview />
+      </Do>
+      <Dont caption="Leave nothing selected without a reason. People must stop and decide, and can submit an empty answer.">
+        <NoDefaultPreview />
+      </Dont>
+    </DoDont>
+
+    <br />
+
+    ## **Guidelines**
+
+    -   Order options in a logical way, like cheapest to most expensive.
+    -   Stack options vertically with `layout` when labels are long.
+    -   Add an image or a short description to the label when people need it to choose.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "plan-picker", label: "Plan picker" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "pick-a-sensible-default", label: "Pick a sensible default" }
+          ]
+        },
+        { id: "guidelines", label: "Guidelines" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+</DocTabs>

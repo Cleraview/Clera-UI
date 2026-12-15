@@ -1,23 +1,20 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
 import * as CodeBlockStories from "./CodeBlock.stories"
-import { CodeBlock } from "@clera/docs"
-import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { ApiSnippetScene, CommandWithNumbersPreview, CommandWithoutNumbersPreview, InstallGuideScene, StackedVariantsPreview, TabbedVariantsPreview } from "./codeBlockUsage"
 
 <Meta title="UI/CodeBlock" of={CodeBlockStories} />
 
+<DocTabs>
+# CodeBlock
+
+Shows code with syntax colors, line numbers, a copy button and tabs for each language or framework.
+
+<DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    # CodeBlock
-
-    Shows code with syntax colors, line numbers, a copy button and tabs for each language or framework.
-    <DocInfo
-      importStatement={`import { CodeBlock } from '@clera/ui'`}
-      sourcePath={`components/code-block`}
-    />
-
-    <br />
-
-    ## **Purpose and Context**
+    ## **Overview**
 
     Use a code block wherever people read code to copy it, like documentation, setup guides, API references or a settings page that hands out a snippet.
 
@@ -29,9 +26,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     <br />
 
-    ## **Examples**
-
-    ### **Default**
+    ## **Default**
 
     Pass `code` and `language`. The header shows the language and the copy button.
 
@@ -65,7 +60,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     <br />
 
-    ### **Tabs**
+    ## **Tabs**
 
     Pass `items` to show one tab per language or framework. Each item has its own `label`, `language`, `icon` and `filename`, and the file name of the tab on screen shows next to the tabs. Use `defaultValue` to pick the first tab.
 
@@ -135,7 +130,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     <br />
 
-    ### **Install Commands**
+    ## **Install Commands**
 
     Items without a `value` use their `label`, so short lists stay short. Turn `lineNumbers` off for one line commands and add a header `icon`.
 
@@ -165,7 +160,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     <br />
 
-    ### **Highlight Lines**
+    ## **Highlight Lines**
 
     Draw attention to the lines that matter with `highlightLines`. Use `title` for a file name when there are no tabs.
 
@@ -202,7 +197,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     <br />
 
-    ### **Collapsible**
+    ## **Collapsible**
 
     `collapsible` cuts long code to `collapsedHeight` with a button to show the rest. Code that already fits is never cut.
 
@@ -228,7 +223,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     <br />
 
-    ### **Controlled**
+    ## **Controlled**
 
     Keep the tab in your own state with `value` and `onValueChange` to move several blocks together, so someone who picks yarn sees yarn everywhere.
 
@@ -270,7 +265,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     <br />
 
-    ### **Languages**
+    ## **Languages**
 
     Colors come from the Prism grammars that ship with the component. Short names work too, and the header shows a friendly name. Any other language, like Shell, shows as plain text with the same frame, numbers and copy button.
 
@@ -300,7 +295,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     <br />
 
-    ### **Line Numbers**
+    ## **Line Numbers**
 
     Numbers are on by default and are never copied with the code, by the copy button or by selecting text. Start from another number with `startLineNumber` when you show part of a file, and `highlightLines` counts from there too. Turn on `wrap` to wrap long lines instead of scrolling sideways.
 
@@ -322,7 +317,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     <br />
 
-    ### **Copying**
+    ## **Copying**
 
     The copy button copies the code of the tab on screen and shows `copiedLabel` for two seconds. `onCopy` gets the code and the `value` of its tab, which is handy for analytics. Hide the button with `copyable={false}`.
 
@@ -346,7 +341,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     <br />
 
-    ### **Labels and Language**
+    ## **Labels and Language**
 
     Every piece of text has a prop, so the block works in any language.
 
@@ -382,7 +377,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     <br />
 
-    ### **Styling**
+    ## **Styling**
 
     The block is built from design tokens. Each kind of code has its own token, so changing one updates every code block in your app and in these docs.
 
@@ -425,6 +420,63 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
         )
       }
     `} />
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "overview", label: "Overview" },
+        { id: "default", label: "Default" },
+        { id: "tabs", label: "Tabs" },
+        { id: "install-commands", label: "Install Commands" },
+        { id: "highlight-lines", label: "Highlight Lines" },
+        { id: "collapsible", label: "Collapsible" },
+        { id: "controlled", label: "Controlled" },
+        { id: "languages", label: "Languages" },
+        { id: "line-numbers", label: "Line Numbers" },
+        { id: "copying", label: "Copying" },
+        { id: "labels-and-language", label: "Labels and Language" },
+        { id: "styling", label: "Styling" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    <br />
+
+    ## **Import**
+
+    <DocInfo
+      importStatement={`import { CodeBlock } from '@clera/ui'`}
+      sourcePath={`components/code-block`}
+    />
+
+    <br />
+
+    ## **API**
+
+    <PropsTable />
 
     <br />
 
@@ -436,38 +488,117 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
     -   The copy button has a visible label, and screen readers announce `copiedLabel` after a copy.
     -   Line numbers are hidden from screen readers and are never part of a copy.
     -   The show more button reports whether the code is expanded.
-
-    <br />
-
-    ## **API**
-
-    <PropsTable />
   </div>
 
   <div>
     <TableOfContents
       items={[
-        { id: "purpose-and-context", label: "Purpose and Context" },
-        {
-          id: "examples",
-          label: "Examples",
-          children: [
-            { id: "default", label: "Default" },
-            { id: "tabs", label: "Tabs" },
-            { id: "install-commands", label: "Install Commands" },
-            { id: "highlight-lines", label: "Highlight Lines" },
-            { id: "collapsible", label: "Collapsible" },
-            { id: "controlled", label: "Controlled" },
-            { id: "languages", label: "Languages" },
-            { id: "line-numbers", label: "Line Numbers" },
-            { id: "copying", label: "Copying" },
-            { id: "labels-and-language", label: "Labels and Language" },
-            { id: "styling", label: "Styling" }
-          ]
-        },
-        { id: "accessibility", label: "Accessibility" },
-        { id: "api", label: "API" }
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
+        { id: "api", label: "API" },
+        { id: "accessibility", label: "Accessibility" }
       ]}
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use a code block wherever people read code in order to copy it or learn from it.
+
+    -   Setup and install guides.
+    -   API references and integration steps.
+    -   A settings page that hands out a snippet, like a webhook check or an embed code.
+
+    <br />
+
+    ## **Where it fits**
+
+    ### **Install guide**
+
+    <UsageScene label="Docs" title="Install guide" description="One block with a tab for each package manager, without line numbers for a one line command.">
+      <InstallGuideScene />
+    </UsageScene>
+
+    ### **Snippet in settings**
+
+    <UsageScene label="Settings" title="Snippet in settings" description="A file name in the header and a highlighted line that points at the part people need to change.">
+      <ApiSnippetScene />
+    </UsageScene>
+
+    <br />
+
+    ## **When not to use**
+
+    -   For a single name inside a sentence, like a prop. Use inline code.
+    -   For output people do not copy, like logs. A plain preformatted block is lighter.
+
+    <br />
+
+    ## **Do and Don't**
+
+    ### **Use tabs for alternatives**
+
+    <DoDont>
+      <Do caption="Put the same step for each package manager or language in tabs.">
+        <TabbedVariantsPreview />
+      </Do>
+      <Dont caption="Stack a block for each choice. People have to work out which one is theirs.">
+        <StackedVariantsPreview />
+      </Dont>
+    </DoDont>
+
+    ### **Line numbers for real code**
+
+    <DoDont>
+      <Do caption="Turn line numbers off for one line commands.">
+        <CommandWithoutNumbersPreview />
+      </Do>
+      <Dont caption="Keep line numbers on a single command. They add noise and nothing to refer to.">
+        <CommandWithNumbersPreview />
+      </Dont>
+    </DoDont>
+
+    <br />
+
+    ## **Guidelines**
+
+    -   Show code that works when pasted, with the imports it needs.
+    -   Use `highlightLines` to point at the lines that matter, and explain them in the text around the block.
+    -   Make long examples `collapsible`, so the page stays easy to scroll.
+    -   Set `language` on every block, so the colors match the code.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "install-guide", label: "Install guide" },
+            { id: "snippet-in-settings", label: "Snippet in settings" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "use-tabs-for-alternatives", label: "Use tabs for alternatives" },
+            { id: "line-numbers-for-real-code", label: "Line numbers for real code" }
+          ]
+        },
+        { id: "guidelines", label: "Guidelines" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+</DocTabs>

@@ -1,25 +1,20 @@
 import { Meta, Story, ArgTypes, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
 import * as CommandStories from "./Command.stories"
-import { Canvas } from "@clera/docs"
-import { DocInfo } from "@clera/docs"
-import { TableOfContents } from "@clera/docs"
-import { DocsLayout } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, TableOfContents, UsageScene } from "@clera/docs"
+import { CommandPaletteScene, FlatPalettePreview, GroupedPalettePreview } from "./commandUsage"
 
 <Meta title="UI/Command" of={CommandStories} />
 
+<DocTabs>
+# Command
+
+A `Command` is a powerful and flexible component for building command palettes, keyboard shortcuts, command menus, and searchable lists. Built on top of the `cmdk` library, it provides an efficient way to filter and display items with keyboard navigation and search functionality.
+
+<DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    # Command
-
-    A `Command` is a powerful and flexible component for building command palettes, keyboard shortcuts, command menus, and searchable lists. Built on top of the `cmdk` library, it provides an efficient way to filter and display items with keyboard navigation and search functionality.
-    <DocInfo 
-      importStatement={`import { Command, CommandDialog, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem, CommandSeparator, CommandMenu } from '@clera/ui'`} 
-      sourcePath={`components/command`} 
-    />
-
-    <br />
-
-    ## **Purpose and Context**
+    ## **Overview**
 
     The `Command` component family is designed to create accessible, performant command interfaces. It is ideal for:
     - **Command Palettes**: Similar to VS Code's command palette (⌘K)
@@ -37,25 +32,7 @@ import { DocsLayout } from "@clera/docs"
 
     <br />
 
-    ## **Component Structure**
-
-    The `Command` system is composed of several sub-components working together:
-
-    - **`Command`**: The root container for the command interface
-    - **`CommandDialog`**: Wraps `Command` in a modal dialog (great for command palettes)
-    - **`CommandInput`**: Search/filter input with an icon
-    - **`CommandList`**: Scrollable container for items
-    - **`CommandEmpty`**: Message displayed when no results match the search
-    - **`CommandGroup`**: Groups related items with an optional heading
-    - **`CommandItem`**: Individual action/menu item
-    - **`CommandSeparator`**: Visual divider between groups
-    - **`CommandMenu`**: Higher-level component that combines all the above with structured data
-
-    <br />
-
-    ## **Examples**
-
-    ### **Default (Command Dialog)**
+    ## **Default (Command Dialog)**
 
     A standard `CommandDialog` with grouped items. Press ⌘C or click the button to open. This demonstrates keyboard shortcuts triggered with `useEffect` and a global event listener.
 
@@ -177,7 +154,7 @@ import { DocsLayout } from "@clera/docs"
 
     <br />
 
-    ### **Static Command Menu**
+    ## **Static Command Menu**
 
     A `Command` rendered as a static component (not in a dialog). Perfect for sidebars, static menus, or always-visible command palettes. This demonstrates how to use `Command` outside of a dialog context.
 
@@ -248,7 +225,7 @@ import { DocsLayout } from "@clera/docs"
 
     <br />
 
-    ### **Sized Items**
+    ## **Sized Items**
 
     Demonstrates all available sizes for items: `xs`, `sm`, and `md`. Use the `size` prop on `CommandMenu` to control text size of the input, group headings, and items. This is useful for adapting the command menu to different contexts and screen sizes.
 
@@ -329,7 +306,7 @@ import { DocsLayout } from "@clera/docs"
 
     <br />
 
-    ### **Controlled Selection**
+    ## **Controlled Selection**
 
     Demonstrates controlled selection where the selected value is managed in React state. This shows how to initialize with a default value and update it via `onSelect` callbacks. The checkmark appears next to the selected item.
 
@@ -407,7 +384,7 @@ import { DocsLayout } from "@clera/docs"
 
     <br />
 
-    ### **Keyboard Shortcuts**
+    ## **Keyboard Shortcuts**
 
     A comprehensive example showing how to display keyboard shortcuts alongside items. This pattern is common in application command palettes (like VS Code). The `shortcut` prop renders a styled `<kbd>` element. Items are organized in multiple groups to showcase pagination with the `columns-2` Tailwind utility.
 
@@ -575,6 +552,67 @@ import { DocsLayout } from "@clera/docs"
         `} />
       </Canvas.Source>
     </Canvas>
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "overview", label: "Overview" },
+        { id: "default-command-dialog", label: "Default (Command Dialog)" },
+        { id: "static-command-menu", label: "Static Command Menu" },
+        { id: "sized-items", label: "Sized Items" },
+        { id: "controlled-selection", label: "Controlled Selection" },
+        { id: "keyboard-shortcuts", label: "Keyboard Shortcuts" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    <br />
+
+    ## **Import**
+
+    <DocInfo 
+      importStatement={`import { Command, CommandDialog, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem, CommandSeparator, CommandMenu } from '@clera/ui'`} 
+      sourcePath={`components/command`} 
+    />
+
+    <br />
+
+    ## **Component Structure**
+
+    The `Command` system is composed of several sub-components working together:
+
+    - **`Command`**: The root container for the command interface
+    - **`CommandDialog`**: Wraps `Command` in a modal dialog (great for command palettes)
+    - **`CommandInput`**: Search/filter input with an icon
+    - **`CommandList`**: Scrollable container for items
+    - **`CommandEmpty`**: Message displayed when no results match the search
+    - **`CommandGroup`**: Groups related items with an optional heading
+    - **`CommandItem`**: Individual action/menu item
+    - **`CommandSeparator`**: Visual divider between groups
+    - **`CommandMenu`**: Higher-level component that combines all the above with structured data
 
     <br />
 
@@ -1074,78 +1112,29 @@ import { DocsLayout } from "@clera/docs"
         </CommandDialog>
       `} />
     </Canvas.Source>
-
   </div>
 
   <div>
     <TableOfContents
       items={[
-        {
-          id: "purpose-and-context",
-          label: "Purpose and Context"
-        },
-        {
-          id: "component-structure",
-          label: "Component Structure"
-        },
-        {
-          id: "examples",
-          label: "Examples",
-          children: [
-            {
-              id: "default-command-dialog",
-              label: "Default (Command Dialog)"
-            },
-            {
-              id: "static-command-menu",
-              label: "Static Command Menu"
-            },
-            {
-              id: "sized-items",
-              label: "Sized Items"
-            },
-            {
-              id: "controlled-selection",
-              label: "Controlled Selection"
-            },
-            {
-              id: "keyboard-shortcuts",
-              label: "Keyboard Shortcuts"
-            }
-          ]
-        },
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
+        { id: "component-structure", label: "Component Structure" },
         {
           id: "api",
           label: "API",
           children: [
-            {
-              id: "command-props",
-              label: "Command Props"
-            },
-            {
-              id: "commanddialog-props",
-              label: "CommandDialog Props"
-            },
-            {
-              id: "commandinput-props",
-              label: "CommandInput Props"
-            },
-            {
-              id: "commandlist-props",
-              label: "CommandList Props"
-            },
-            {
-              id: "commandempty-props",
-              label: "CommandEmpty Props"
-            },
-            {
-              id: "commandgroup-props",
-              label: "CommandGroup Props"
-            },
-            {
-              id: "commanditem-props",
-              label: "CommandItem Props"
-            }
+            { id: "command-props", label: "Command Props" },
+            { id: "commanddialog-props", label: "CommandDialog Props" },
+            { id: "commandinput-props", label: "CommandInput Props" },
+            { id: "commandlist-props", label: "CommandList Props" },
+            { id: "commandempty-props", label: "CommandEmpty Props" },
+            { id: "commandgroup-props", label: "CommandGroup Props" },
+            { id: "commanditem-props", label: "CommandItem Props" },
+            { id: "commandseparator-props", label: "CommandSeparator Props" },
+            { id: "commandmenu-props", label: "CommandMenu Props" },
+            { id: "commandmenugroup-type", label: "CommandMenuGroup Type" },
+            { id: "commandmenuitem-type", label: "CommandMenuItem Type" }
           ]
         },
         {
@@ -1154,15 +1143,120 @@ import { DocsLayout } from "@clera/docs"
           children: [
             {
               id: "1-whats-the-difference-between-command-and-combobox",
-              label: "Command vs. ComboBox"
-            },
-            {
-              id: "2-how-do-i-add-a-global-keyboard-shortcut-to-open-the-command-palette",
-              label: "Global keyboard..."
+              label: "1. What's the difference between Command and ComboBox?",
+              children: [
+                { id: "2-how-do-i-add-a-global-keyboard-shortcut-to-open-the-command-palette", label: "2. How do I add a global keyboard shortcut to open the command palette?" },
+                { id: "3-how-do-i-handle-item-selection-and-close-the-dialog", label: "3. How do I handle item selection and close the dialog?" },
+                { id: "4-can-i-disable-items-in-the-command-menu", label: "4. Can I disable items in the command menu?" },
+                { id: "5-how-do-i-customize-the-empty-state-message", label: "5. How do I customize the empty state message?" },
+                { id: "6-how-do-i-use-icons-with-command-items", label: "6. How do I use icons with command items?" },
+                { id: "7-how-do-i-display-keyboard-shortcuts-alongside-items", label: "7. How do I display keyboard shortcuts alongside items?" },
+                { id: "8-can-i-use-command-outside-of-a-dialog", label: "8. Can I use Command outside of a dialog?" },
+                { id: "9-how-do-i-track-which-item-is-selected", label: "9. How do I track which item is selected?" },
+                { id: "10-how-do-i-adjust-text-sizes", label: "10. How do I adjust text sizes?" },
+                { id: "11-how-do-i-trigger-actions-on-item-selection", label: "11. How do I trigger actions on item selection?" },
+                { id: "12-can-i-customize-the-appearance-of-the-command-dialog", label: "12. Can I customize the appearance of the command dialog?" }
+              ]
             }
           ]
-        },
+        }
       ]}
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use a command menu when people know what they want and would rather type than click through menus.
+
+    -   An app wide command palette on ⌘K.
+    -   Jumping to pages, projects or people by name.
+    -   A searchable list of actions in a sidebar.
+
+    <br />
+
+    ## **Where it fits**
+
+    ### **Command palette**
+
+    <UsageScene label="Workspace" title="Command palette" description="Opened with ⌘K over the current page, with actions and pages in their own groups.">
+      <CommandPaletteScene />
+    </UsageScene>
+
+    <br />
+
+    ## **When not to use**
+
+    -   For picking a value in a form. Use a select or a combo box.
+    -   For a few actions on one item. Use `Dropdown`.
+    -   As the only way to reach a feature. Keep it reachable in the interface too.
+
+    <br />
+
+    ## **Do and Don't**
+
+    ### **Group the results**
+
+    <DoDont>
+      <Do caption="Group items under short headings, like Actions and Go to.">
+        <GroupedPalettePreview />
+      </Do>
+      <Dont caption="Show one long flat list. People have to read every item to find theirs.">
+        <FlatPalettePreview />
+      </Dont>
+    </DoDont>
+
+    <br />
+
+    ## **Guidelines**
+
+    ### **Content**
+
+    -   Label actions with a verb, like "New project", and pages with their name.
+    -   Show keyboard shortcuts next to items that have them.
+    -   Write a helpful empty state, like "No results for this search".
+
+    ### **Opening**
+
+    -   Open the palette with ⌘K on Mac and Ctrl K elsewhere, and tell people about the shortcut.
+    -   Put focus in the search field when it opens, which `CommandDialog` does for you.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "command-palette", label: "Command palette" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "group-the-results", label: "Group the results" }
+          ]
+        },
+        {
+          id: "guidelines",
+          label: "Guidelines",
+          children: [
+            { id: "content", label: "Content" },
+            { id: "opening", label: "Opening" }
+          ]
+        }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+</DocTabs>

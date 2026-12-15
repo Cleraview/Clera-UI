@@ -1,26 +1,20 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
 import * as CheckboxStories from "./Checkbox.stories"
-import { Canvas } from "@clera/docs"
-import { DocInfo } from "@clera/docs"
-import { TableOfContents } from "@clera/docs"
-import { DocsLayout, PropsTable } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { CheckboxForFormPreview, NegativeLabelPreview, PositiveLabelPreview, SwitchForFormPreview, TermsScene } from "./checkboxUsage"
 
 <Meta title="UI/Form/Checkbox" of={CheckboxStories} />
 
+<DocTabs>
+# Checkbox
+
+A control that allows the user to toggle between checked and unchecked states.
+
+<DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    # Checkbox
-
-    A control that allows the user to toggle between checked and unchecked states.
-
-    <DocInfo 
-      importStatement={`import { Checkbox } from '@clera-ui/form'`} 
-      sourcePath={`components/form/checkbox`} 
-    />
-
-    <br />
-
-    ## **Purpose and Context**
+    ## **Overview**
 
     The `Checkbox` component is used in forms to allow users to select one or more options from a set, or to agree to terms. It's a fundamental part of any form that requires binary (yes/no) input.
 
@@ -31,9 +25,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ## **Examples**
-
-    ### **Default Checkbox**
+    ## **Default Checkbox**
 
     A simple checkbox with a label. The component's state is managed internally.
 
@@ -45,7 +37,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       <Canvas.Source>
         <Source className="my-0!" dark code={`
           import { useState } from 'react'
-          import { Checkbox } from '@clera-ui/form'
+          import { Checkbox } from '@clera/ui'
 
           const CheckboxExample = () => {
             const [checked, setChecked] = useState(false)
@@ -64,7 +56,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ### **Disabled**
+    ## **Disabled**
 
     The checkbox can be disabled in both checked and unchecked states.
 
@@ -75,7 +67,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Checkbox } from '@clera-ui/form'
+          import { Checkbox } from '@clera/ui'
 
           const DisabledCheckboxExample = () => {
             return (
@@ -98,7 +90,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ### **Custom Label**
+    ## **Custom Label**
 
     The `label` prop accepts a `ReactNode`, enabling rich, interactive labels with additional content like links, descriptions, or custom layouts. This is useful when you need to provide more context or legal disclaimers alongside the checkbox.
 
@@ -125,8 +117,8 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       <Canvas.Source>
         <Source className="my-0!" dark code={`
           import { useState } from 'react'
-          import { Checkbox } from '@clera-ui/form'
-          import { Card } from '@clera-ui/card'
+          import { Checkbox } from '@clera/ui'
+          import { Card } from '@clera/ui'
           import { cn } from '@/utils/tailwind'
 
           const CustomLabelExample = () => {
@@ -169,11 +161,54 @@ import { DocsLayout, PropsTable } from "@clera/docs"
         `} />
       </Canvas.Source>
     </Canvas>
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "overview", label: "Overview" },
+        { id: "default-checkbox", label: "Default Checkbox" },
+        { id: "disabled", label: "Disabled" },
+        { id: "custom-label", label: "Custom Label" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    <br />
+
+    ## **Import**
+
+    <DocInfo 
+      importStatement={`import { Checkbox } from '@clera/ui'`} 
+      sourcePath={`components/form/checkbox`} 
+    />
 
     <br />
 
     ## **API**
-    
+
     Below are the props for the `Checkbox` component:
 
     <PropsTable />
@@ -181,7 +216,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
     <br />
 
     ## **FAQ**
-    
+
     ### **How do I use this in a `Form`?**
     
     Like other form components, `Checkbox` is designed to work with `Form.Item`. However, because `react-hook-form`'s `onChange` expects an event and `Checkbox`'s `onChange` provides a boolean, you need to use `Form.Item`'s render prop.
@@ -197,7 +232,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
     <Canvas.Source>
       <Source className="my-0!" dark code={`
         import { useFormContext } from "react-hook-form"
-        import { Form, Checkbox } from '@clera-ui/form'
+        import { Form, Checkbox } from '@clera/ui'
         
         const { control, setValue } = useFormContext()
 
@@ -213,51 +248,111 @@ import { DocsLayout, PropsTable } from "@clera/docs"
   </div>
 
   <div>
-    <TableOfContents 
+    <TableOfContents
       items={[
-        {
-          id: "checkbox",
-          label: "Checkbox",
-          children: [
-            {
-              id: "purpose-and-context",
-              label: "Purpose and Context"
-            },
-            {
-              id: "examples",
-              label: "Examples",
-              children: [
-                {
-                  id: "default-checkbox",
-                  label: "Default Checkbox"
-                },
-                {
-                  id: "disabled",
-                  label: "Disabled"
-                },
-                {
-                  id: "custom-label",
-                  label: "Custom Label"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          id: "api",
-          label: "API"
-        },
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
+        { id: "api", label: "API" },
         {
           id: "faq",
           label: "FAQ",
           children: [
-            {
-              id: "how-do-i-use-this-in-a-form",
-              label: "How do I use this in a Form?"
-            }
+            { id: "how-do-i-use-this-in-a-form", label: "How do I use this in a Form?" }
           ]
-        },
+        }
       ]}
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use a checkbox to turn one option on or off as part of a form, or to agree to something.
+
+    -   Accepting terms.
+    -   Opting in to emails.
+    -   Picking several items from a list.
+
+    <br />
+
+    ## **Where it fits**
+
+    ### **Sign up form**
+
+    <UsageScene label="Sign up" title="Sign up form" description="One checkbox to agree to the terms and one optional opt in, both saved with the form.">
+      <TermsScene />
+    </UsageScene>
+
+    <br />
+
+    ## **When not to use**
+
+    -   For a setting that applies right away. Use `Switch`.
+    -   For one choice out of several. Use `RadioGroup`.
+
+    <br />
+
+    ## **Do and Don't**
+
+    ### **Write labels in the positive**
+
+    <DoDont>
+      <Do caption="Write what happens when the box is checked.">
+        <PositiveLabelPreview />
+      </Do>
+      <Dont caption="Use negative labels. People have to think twice about what checking means.">
+        <NegativeLabelPreview />
+      </Dont>
+    </DoDont>
+
+    ### **Checkbox for forms, switch for settings**
+
+    <DoDont>
+      <Do caption="Use a checkbox when the choice is saved with the rest of the form.">
+        <CheckboxForFormPreview />
+      </Do>
+      <Dont caption="Use a switch inside a form. It looks like it already took effect.">
+        <SwitchForFormPreview />
+      </Dont>
+    </DoDont>
+
+    <br />
+
+    ## **Guidelines**
+
+    -   Put the label after the box and make the label clickable too, which `Checkbox` does.
+    -   Never check opt ins like newsletters for people.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "sign-up-form", label: "Sign up form" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "write-labels-in-the-positive", label: "Write labels in the positive" },
+            { id: "checkbox-for-forms-switch-for-settings", label: "Checkbox for forms, switch for settings" }
+          ]
+        },
+        { id: "guidelines", label: "Guidelines" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+</DocTabs>

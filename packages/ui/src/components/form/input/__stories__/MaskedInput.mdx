@@ -1,26 +1,20 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
 import * as MaskedInputStories from "./MaskedInput.stories"
-import { Canvas } from "@clera/docs"
-import { DocInfo } from "@clera/docs"
-import { TableOfContents } from "@clera/docs"
-import { DocsLayout, PropsTable } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { FixedFormatPreview, FreeTextMaskPreview, PaymentScene } from "./inputUsage"
 
 <Meta title="UI/Form/MaskedInput" of={MaskedInputStories} />
 
+<DocTabs>
+# MaskedInput
+
+A component for accepting user input with predefined formatting. it is useful for inputs like phone numbers, credit card numbers, and dates.
+
+<DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    # MaskedInput
-
-    A component for accepting user input with predefined formatting. it is useful for inputs like phone numbers, credit card numbers, and dates.
-    
-    <DocInfo 
-      importStatement={`import { MaskedInput } from '@clera-ui/form'`} 
-      sourcePath={`components/form/input`} 
-    />
-
-    <br />
-
-    ## **Purpose and Context**
+    ## **Overview**
 
     The `MaskedInput` component is designed to enhance user experience by providing a structured way to input data that requires specific formatting. It helps users enter information correctly and reduces errors by enforcing a predefined format.
 
@@ -39,9 +33,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ## **Examples**
-
-    ### **CreditCard**
+    ## **CreditCard**
 
     A credit card input with a mask for 16-digit card numbers. It formats the input as `1234 5678 9012 3456`.
 
@@ -52,7 +44,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { MaskedInput } from '@clera-ui/form'
+          import { MaskedInput } from '@clera/ui'
 
           const MaskedInputExample = () => {
             return <MaskedInput 
@@ -71,7 +63,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ### **Expiry Date**
+    ## **Expiry Date**
     An expiry date input with a mask for month and year. It formats the input as `MM/YY`. Useful for credit card expiration dates.
 
     <Canvas>
@@ -81,7 +73,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { MaskedInput } from '@clera-ui/form'
+          import { MaskedInput } from '@clera/ui'
 
           const MaskedInputExample = () => {
             return <MaskedInput 
@@ -100,7 +92,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ### **CVC Code**
+    ## **CVC Code**
     A CVC code input with a mask for 3-digit security codes. It formats the input as `123`. Commonly used for credit card security codes.
 
     <Canvas>
@@ -110,7 +102,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { MaskedInput } from '@clera-ui/form'
+          import { MaskedInput } from '@clera/ui'
 
           const MaskedInputExample = () => {
             return <MaskedInput 
@@ -130,6 +122,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
     <br />
 
     ## **Controlled Input Example**
+
     A controlled `MaskedInput` example where the input value is managed by React state. This allows for more complex interactions and validations.
     <Canvas>
       <Canvas.Story>
@@ -139,7 +132,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       <Canvas.Source>
         <Source className="my-0!" dark code={`
           import { useState } from 'react'
-          import { MaskedInput } from '@clera-ui/form'
+          import { MaskedInput } from '@clera/ui'
 
           const ControlledMaskedInputExample = () => {
             const [value, setValue] = useState('')
@@ -169,13 +162,69 @@ import { DocsLayout, PropsTable } from "@clera/docs"
     - Card brand detection: when using `maskPreset="card16"` the demo `MaskedInput` can attempt to detect the card brand (Visa/MasterCard/Amex) from the entered BIN prefix and render a matching brand icon. Icons are dynamically imported to avoid bundling unless used.
     - CVC handling: treat CVC like a sensitive value. The `CVCCode` story demonstrates masking with a show/hide toggle. Prefer masking by default and never persist or log CVC values.
     - Controlled usage: `MaskedInput` supports a `rawValue` + `onRawChange` controlled API for cases where you need the unformatted value.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "overview", label: "Overview" },
+        { id: "creditcard", label: "CreditCard" },
+        { id: "expiry-date", label: "Expiry Date" },
+        { id: "cvc-code", label: "CVC Code" },
+        {
+          id: "controlled-input-example",
+          label: "Controlled Input Example",
+          children: [
+            { id: "implementation-notes", label: "Implementation Notes" }
+          ]
+        }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    <br />
+
+    ## **Import**
+
+    <DocInfo 
+      importStatement={`import { MaskedInput } from '@clera/ui'`} 
+      sourcePath={`components/form/input`} 
+    />
+
+    <br />
 
     ## **API**
+
     Below is a comprehensive list of all the props available for the Input component, along with their types, default values, and descriptions.
 
     <PropsTable />
 
+    <br />
+
     ## **FAQ**
+
     ### **What are the different preset types available?**
     The `maskPreset` prop offers several predefined patterns to choose from, including:
     -  `card16`: For 16-digit credit card numbers (e.g., `1234 5678 9012 3456`).
@@ -194,55 +243,100 @@ import { DocsLayout, PropsTable } from "@clera/docs"
   <div>
     <TableOfContents
       items={[
-        {
-          id: "purpose-and-context",
-          label: "Purpose and Context"
-        },
-        {
-          id: "examples",
-          label: "Examples",
-          children: [
-            {
-              id: "credit-card",
-              label: "Credit Card"
-            },
-            {
-              id: "expiry-date",
-              label: "Expiry Date"
-            },
-            {
-              id: "cvc-code",
-              label: "CVC Code"
-            },
-            {
-              id: "controlled-input-example",
-              label: "Controlled Input"
-            }
-          ]
-        },
-        {
-          id: "api",
-          label: "API"
-        },
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
+        { id: "api", label: "API" },
         {
           id: "faq",
           label: "FAQ",
           children: [
-            {
-              id: "what-are-the-different-preset-types-available",
-              label: "What are the different..."
-            },
-            {
-              id: "how-do-i-make-an-autocomplete-input",
-              label: "How do I make an autoComplete..."
-            },
-            {
-              id: "how-do-i-make-an-input-required",
-              label: "How do I make an input required?"
-            }
+            { id: "what-are-the-different-preset-types-available", label: "What are the different preset types available?" },
+            { id: "how-do-i-make-an-autocomplete-input", label: "How do I make an autoComplete input?" },
+            { id: "how-do-i-make-an-input-required", label: "How do I make an input required?" }
           ]
-        },
+        }
       ]}
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use a masked input for values with a fixed format, so people see the format as they type.
+
+    -   Card numbers, expiry dates and security codes.
+    -   Phone numbers in a known format.
+    -   Tax and ID numbers.
+
+    <br />
+
+    ## **Where it fits**
+
+    ### **Payment form**
+
+    <UsageScene label="Checkout" title="Payment form" description="Card number, expiry and code each follow their own format, with spaces and slashes added for people.">
+      <PaymentScene />
+    </UsageScene>
+
+    <br />
+
+    ## **When not to use**
+
+    -   For text without a fixed format, like names and addresses. Use `Input`.
+    -   For phone numbers from many countries with different formats, unless you switch the mask per country.
+
+    <br />
+
+    ## **Do and Don't**
+
+    ### **Mask fixed formats only**
+
+    <DoDont>
+      <Do caption="Use a mask when every valid value has the same shape.">
+        <FixedFormatPreview />
+      </Do>
+      <Dont caption="Force a mask on free text. People can not type values that do not fit.">
+        <FreeTextMaskPreview />
+      </Dont>
+    </DoDont>
+
+    <br />
+
+    ## **Guidelines**
+
+    -   Start from a `maskPreset` when one fits.
+    -   Store the raw value from `onRawChange`, not the formatted text.
+    -   Mention the format in the label when it is not obvious, like "Expiry (MM/YY)".
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "payment-form", label: "Payment form" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "mask-fixed-formats-only", label: "Mask fixed formats only" }
+          ]
+        },
+        { id: "guidelines", label: "Guidelines" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+</DocTabs>

@@ -1,24 +1,20 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
 import * as CalendarStories from "./Calendar.stories"
-import { Canvas } from "@clera/docs"
-import { DocInfo } from "@clera/docs"
-import { TableOfContents } from "@clera/docs"
-import { DocsLayout, PropsTable } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { BookingScene, PickerForFarPreview, TypedFarPreview } from "./calendarUsage"
 
 <Meta title="UI/Form/Calendar" of={CalendarStories} />
 
+<DocTabs>
+# Calendar
+
+A component for selecting dates and date ranges, built upon `react-day-picker`.
+
+<DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    # Calendar
-
-    A component for selecting dates and date ranges, built upon `react-day-picker`.
-    <DocInfo 
-      importStatement={`import { Calendar } from '@clera-ui/form'`} 
-      sourcePath={`components/form/calendar`} 
-    />
-    <br />
-
-    ## **Purpose and Context**
+    ## **Overview**
 
     The `Calendar` component provides a flexible and interactive way for users to select dates. It is integrated into the form system and supports various selection modes.
 
@@ -27,12 +23,10 @@ import { DocsLayout, PropsTable } from "@clera/docs"
     -   **Controlled/Uncontrolled**: Works with `selected` and `onSelect` for controlled state, or can manage its own state.
     -   **Form Integration**: Designed to work seamlessly with `Form.Item`, automatically handling `value`, `onChange`, and `hasError`.
     -   **Customization**: Supports passing `options` directly to the underlying `react-day-picker` component for advanced configurations (e.g., disabling dates, setting navigation layout).
-    
+
     <br />
 
-    ## **Examples**
-
-    ### **Single Date**
+    ## **Single Date**
 
     The default mode, allowing a single date selection.
 
@@ -44,7 +38,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       <Canvas.Source>
         <Source dark code={`
           import { useState } from 'react'
-          import { Calendar } from '@clera-ui/form'
+          import { Calendar } from '@clera/ui'
 
           const CalendarSingleExample = () => {
             const [date, setDate] = useState('')
@@ -63,7 +57,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
     </Canvas>
     <br />
 
-    ### **Date Range**
+    ## **Date Range**
 
     Set `mode="range"` to allow users to select a start and end date. The `onSelect` callback will return a `DateRange` object.
 
@@ -75,7 +69,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       <Canvas.Source>
         <Source dark code={`
           import { useState } from 'react'
-          import { Calendar } from '@clera-ui/form'
+          import { Calendar } from '@clera/ui'
           import { DateRange } from 'react-day-picker'
 
           const CalendarRangeExample = () => {
@@ -96,7 +90,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
     </Canvas>
     <br />
 
-    ### **Multiple Dates**
+    ## **Multiple Dates**
 
     Set `mode="multiple"` to allow users to select multiple, non-consecutive dates.
 
@@ -108,7 +102,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       <Canvas.Source>
         <Source dark code={`
           import { useState } from 'react'
-          import { Calendar } from '@clera-ui/form'
+          import { Calendar } from '@clera/ui'
 
           const CalendarMultipleExample = () => {
             const [dates, setDates] = useState<string[]>([])
@@ -127,7 +121,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
     </Canvas>
     <br />
 
-    ### **Controlled Example**
+    ## **Controlled Example**
 
     Manage the calendar's state externally, allowing you to set or clear the value programmatically.
 
@@ -139,8 +133,8 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       <Canvas.Source>
         <Source dark code={`
           import { useState } from 'react'
-          import { Calendar } from '@clera-ui/form'
-          import { Button } from '@clera-ui/button'
+          import { Calendar } from '@clera/ui'
+          import { Button } from '@clera/ui'
 
           const CalendarControlledExample = () => {
             const [date, setDate] = useState('01/01/2025')
@@ -163,13 +157,59 @@ import { DocsLayout, PropsTable } from "@clera/docs"
         `} />
       </Canvas.Source>
     </Canvas>
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "overview", label: "Overview" },
+        { id: "single-date", label: "Single Date" },
+        { id: "date-range", label: "Date Range" },
+        { id: "multiple-dates", label: "Multiple Dates" },
+        { id: "controlled-example", label: "Controlled Example" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    <br />
+
+    ## **Import**
+
+    <DocInfo 
+      importStatement={`import { Calendar } from '@clera/ui'`} 
+      sourcePath={`components/form/calendar`} 
+    />
+
     <br />
 
     ## **API**
-    
+
     The component wraps `react-day-picker` and includes props from the `FormInputWrapper`. See the Storybook "Controls" tab for a full prop list.
     
     <PropsTable />
+
     <br />
 
     ## **FAQ**
@@ -213,7 +253,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
     <Canvas.Source>
       <Source dark code={`
         import { Form } from '@/components/form'
-        import { Calendar } from '@clera-ui/form'
+        import { Calendar } from '@clera/ui'
         import { useForm } from 'react-hook-form'
 
         // ...
@@ -230,55 +270,105 @@ import { DocsLayout, PropsTable } from "@clera/docs"
   <div>
     <TableOfContents
       items={[
-        {
-          id: "purpose-and-context",
-          label: "Purpose and Context"
-        },
-        {
-          id: "examples",
-          label: "Examples",
-          children: [
-            {
-              id: "single-date",
-              label: "Single Date"
-            },
-            {
-              id: "date-range",
-              label: "Date Range"
-            },
-            {
-              id: "multiple-dates",
-              label: "Multiple Dates"
-            },
-            {
-              id: "controlled-example",
-              label: "Controlled Example"
-            }
-          ]
-        },
-        {
-          id: "api",
-          label: "API"
-        },
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
+        { id: "api", label: "API" },
         {
           id: "faq",
           label: "FAQ",
           children: [
             {
               id: "how-do-i-change-the-date-format",
-              label: "How do I change the date format?"
-            },
-            {
-              id: "how-do-i-disable-dates",
-              label: "How do I disable dates?"
-            },
-            {
-              id: "how-do-i-use-this-component-in-a-form",
-              label: "How do I use this in a form?"
+              label: "How do I change the date format?",
+              children: [
+                { id: "how-do-i-disable-dates", label: "How do I disable dates?" },
+                { id: "how-do-i-use-this-component-in-a-form", label: "How do I use this component in a form?" }
+              ]
             }
           ]
-        },
+        }
       ]}
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use a calendar to pick a date or a range when seeing the month helps, like the day of the week.
+
+    -   Booking a meeting or a trip.
+    -   Setting a due date.
+    -   Picking a date range for a report.
+
+    <br />
+
+    ## **Where it fits**
+
+    ### **Booking form**
+
+    <UsageScene label="Demo" title="Booking form" description="The date field opens a month view, so people can pick a weekday that suits them.">
+      <BookingScene />
+    </UsageScene>
+
+    <br />
+
+    ## **When not to use**
+
+    -   For dates people know by heart, like a birthday. Let them type it.
+    -   For times. Use a time field.
+
+    <br />
+
+    ## **Do and Don't**
+
+    ### **Let people type known dates**
+
+    <DoDont>
+      <Do caption="Let people type dates they know well, in a format shown in the label.">
+        <TypedFarPreview />
+      </Do>
+      <Dont caption="Make people click back through decades in a picker.">
+        <PickerForFarPreview />
+      </Dont>
+    </DoDont>
+
+    <br />
+
+    ## **Guidelines**
+
+    -   Use `mode="range"` for start and end dates instead of two separate fields.
+    -   Disable dates that can not be picked, like past days for a booking.
+    -   Show dates in the format people expect with `formatDate`.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "booking-form", label: "Booking form" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "let-people-type-known-dates", label: "Let people type known dates" }
+          ]
+        },
+        { id: "guidelines", label: "Guidelines" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+</DocTabs>

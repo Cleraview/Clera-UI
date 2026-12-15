@@ -1,25 +1,20 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
 import * as RadioStories from "./Radio.stories"
-import { Canvas } from "@clera/docs"
-import { DocInfo } from "@clera/docs"
-import { TableOfContents } from "@clera/docs"
-import { DocsLayout, PropsTable } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { CheckboxesForOnePreview, PlanScene, SingleChoicePreview } from "./radioUsage"
 
 <Meta title="UI/Form/Radio" of={RadioStories} />
 
+<DocTabs>
+# Radio
+
+The `Radio` component represents a single choice input. It is intended for use both as a standalone control and as part of a `RadioGroup` for mutually exclusive selections. Use `Radio` when you need a simple, accessible choice input, and prefer `RadioGroup` when managing multiple related options since it centralizes state and keyboard behavior. The component accepts all standard HTML input attributes and supports both controlled (`checked` + `onChange`) and uncontrolled usage. Use the `name` prop to group radios and `value` to identify options.
+
+<DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    # Radio
-
-    The `Radio` component represents a single choice input. It is intended for use both as a standalone control and as part of a `RadioGroup` for mutually exclusive selections. Use `Radio` when you need a simple, accessible choice input, and prefer `RadioGroup` when managing multiple related options since it centralizes state and keyboard behavior. The component accepts all standard HTML input attributes and supports both controlled (`checked` + `onChange`) and uncontrolled usage. Use the `name` prop to group radios and `value` to identify options.
-
-    <DocInfo importStatement={`import { Radio } from '@clera-ui/form'`} sourcePath={`components/form/radio`} />
-
-    <br />
-
-    ## Examples
-
-    ### Controlled
+    ## Controlled
 
     <Canvas>
       <Canvas.Story>
@@ -29,7 +24,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       <Canvas.Source>
         <Source className="my-0!" dark code={`
           import { useState } from 'react'
-          import { Radio } from '@clera-ui/form'
+          import { Radio } from '@clera/ui'
 
           const Example = () => {
             const [value, setValue] = useState('one')
@@ -44,7 +39,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### Uncontrolled
+    ## Uncontrolled
 
     <Canvas>
       <Canvas.Story>
@@ -53,14 +48,14 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Radio } from '@clera-ui/form'
+          import { Radio } from '@clera/ui'
 
           const Example = () => <Radio label="Standalone" value="single" />
         `} />
       </Canvas.Source>
     </Canvas>
 
-    ### Custom label content
+    ## Custom label content
 
     `Radio` accepts a ReactNode `label`, so you can render richer content (icons, multiple lines, etc.).
 
@@ -72,7 +67,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       <Canvas.Source>
         <Source className="my-0!" dark code={`
           import { useState } from 'react'
-          import { Radio } from '@clera-ui/form'
+          import { Radio } from '@clera/ui'
           import PromoVipIcon from '@/assets/images/promo-vip.svg'
 
           const Example = () => {
@@ -101,10 +96,50 @@ import { DocsLayout, PropsTable } from "@clera/docs"
         `} />
       </Canvas.Source>
     </Canvas>
-    
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "controlled", label: "Controlled" },
+        { id: "uncontrolled", label: "Uncontrolled" },
+        { id: "custom-label-content", label: "Custom label content" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    <br />
+
+    ## **Import**
+
+    <DocInfo importStatement={`import { Radio } from '@clera/ui'`} sourcePath={`components/form/radio`} />
+
     <br />
 
     ## API
+
     <PropsTable />
 
     <br />
@@ -124,27 +159,95 @@ import { DocsLayout, PropsTable } from "@clera/docs"
   <div>
     <TableOfContents
       items={[
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
+        { id: "api", label: "API" },
         {
-          id: 'radio',
-          label: 'Radio',
+          id: "faq",
+          label: "FAQ",
           children: [
-            { 
-              id: 'examples', 
-              label: 'Examples', 
-              children: [
-                { id: 'controlled', label: 'Controlled' }, 
-                { id: 'uncontrolled', label: 'Uncontrolled' },
-                { id: 'custom-label-content', label: 'Custom Label Content' }
-              ] 
-            },
-          ],
-        },
-        { id: 'api', label: 'API' },
-        { 
-          id: 'faq', 
-          label: 'FAQ'
-        },
+            { id: "when-should-i-use-a-standalone-radio-vs-radiogroup", label: "When should I use a standalone Radio vs RadioGroup?" },
+            { id: "how-do-i-control-selection-programmatically", label: "How do I control selection programmatically?" },
+            { id: "accessibility-notes", label: "Accessibility notes" }
+          ]
+        }
       ]}
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use a radio when people pick exactly one option and should see every option at once. Most of the time you want `RadioGroup`, which renders the radios for you.
+
+    <br />
+
+    ## **Where it fits**
+
+    ### **Plan picker**
+
+    <UsageScene label="Billing" title="Plan picker" description="Every plan is visible, one is picked by default and the button moves people on.">
+      <PlanScene />
+    </UsageScene>
+
+    <br />
+
+    ## **When not to use**
+
+    -   When people can pick more than one option. Use `Checkbox`.
+    -   For more than about seven options. Use `Select`.
+
+    <br />
+
+    ## **Do and Don't**
+
+    ### **One choice means radios**
+
+    <DoDont>
+      <Do caption="Use radios when only one option can apply.">
+        <SingleChoicePreview />
+      </Do>
+      <Dont caption="Use checkboxes for a single choice. People expect to be able to pick both.">
+        <CheckboxesForOnePreview />
+      </Dont>
+    </DoDont>
+
+    <br />
+
+    ## **Guidelines**
+
+    -   Keep radios that belong together in one group with the same `name`.
+    -   Write short labels that are easy to tell apart.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "plan-picker", label: "Plan picker" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "one-choice-means-radios", label: "One choice means radios" }
+          ]
+        },
+        { id: "guidelines", label: "Guidelines" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+</DocTabs>

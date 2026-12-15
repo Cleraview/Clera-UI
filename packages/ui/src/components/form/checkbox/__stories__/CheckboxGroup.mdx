@@ -1,26 +1,20 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
 import * as CheckboxGroupStories from "./CheckboxGroup.stories"
-import { Canvas } from "@clera/docs"
-import { DocInfo } from "@clera/docs"
-import { TableOfContents } from "@clera/docs"
-import { DocsLayout, PropsTable } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { NotificationsScene } from "./checkboxUsage"
 
 <Meta title="UI/Form/CheckboxGroup" of={CheckboxGroupStories} />
 
+<DocTabs>
+# CheckboxGroup
+
+A component that renders a related set of checkboxes and manages their collective selection state.
+
+<DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    # CheckboxGroup
-
-    A component that renders a related set of checkboxes and manages their collective selection state.
-
-    <DocInfo 
-      importStatement={`import { CheckboxGroup } from '@clera-ui/form'`} 
-      sourcePath={`components/form/checkbox`} 
-    />
-
-    <br />
-
-    ## **Purpose and Context**
+    ## **Overview**
 
     `CheckboxGroup` is useful when you need to present multiple related boolean options and allow the user to pick any number of them. It groups items for accessibility and simplifies controlled/uncontrolled state handling.
 
@@ -31,10 +25,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ## **Examples**
-
-
-    ### **Playground**
+    ## **Playground**
 
     A basic uncontrolled example using `options` and the `layout` prop.
 
@@ -45,7 +36,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import CheckboxGroup from '@clera-ui/form'
+          import CheckboxGroup from '@clera/ui'
 
           const options = [
             { value: 'a', label: 'Alpha' },
@@ -60,7 +51,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ### **Controlled**
+    ## **Controlled**
 
     The controlled example demonstrates passing `value` and `onChange` to manage selection externally.
 
@@ -72,7 +63,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       <Canvas.Source>
         <Source className="my-0!" dark code={`
           import { useState } from 'react'
-          import CheckboxGroup from '@clera-ui/form'
+          import CheckboxGroup from '@clera/ui'
 
           const options = [
             { value: 'x', label: 'X' },
@@ -88,6 +79,48 @@ import { DocsLayout, PropsTable } from "@clera/docs"
         `} />
       </Canvas.Source>
     </Canvas>
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "overview", label: "Overview" },
+        { id: "playground", label: "Playground" },
+        { id: "controlled", label: "Controlled" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    <br />
+
+    ## **Import**
+
+    <DocInfo 
+      importStatement={`import { CheckboxGroup } from '@clera/ui'`} 
+      sourcePath={`components/form/checkbox`} 
+    />
 
     <br />
 
@@ -107,7 +140,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       <Source className="my-0!" dark code={`
         // Pseudocode with react-hook-form
         import { useForm } from 'react-hook-form'
-        import CheckboxGroup from '@clera-ui/form'
+        import CheckboxGroup from '@clera/ui'
 
         function FormExample() {
           const { control, setValue } = useForm()
@@ -125,22 +158,78 @@ import { DocsLayout, PropsTable } from "@clera/docs"
   </div>
 
   <div>
-    <TableOfContents 
+    <TableOfContents
       items={[
-        {
-          id: "checkbox-group",
-          label: "CheckboxGroup",
-          children: [
-            { id: "purpose-and-context", label: "Purpose and Context" },
-            { id: "examples", label: "Examples", children: [
-              { id: "playground", label: "Playground" },
-              { id: "controlled", label: "Controlled" },
-            ] }
-          ]
-        },
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
         { id: "api", label: "API" },
-        { id: "faq", label: "FAQ" },
+        {
+          id: "faq",
+          label: "FAQ",
+          children: [
+            { id: "how-do-i-use-this-in-a-form", label: "How do I use this in a Form?" }
+          ]
+        }
       ]}
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use a checkbox group when people can pick any number of options from a short list.
+
+    -   Notification preferences.
+    -   Filters with several values.
+    -   Features to turn on in a plan.
+
+    <br />
+
+    ## **Where it fits**
+
+    ### **Notification settings**
+
+    <UsageScene label="Settings" title="Notification settings" description="A heading names the group, and each option says when an email is sent.">
+      <NotificationsScene />
+    </UsageScene>
+
+    <br />
+
+    ## **When not to use**
+
+    -   When only one option can be picked. Use `RadioGroup`.
+    -   For long lists people need to search. Use a searchable list.
+
+    <br />
+
+    ## **Guidelines**
+
+    -   Give the group a label that says what the options are about.
+    -   List options in a logical order and keep them to about ten.
+    -   Use `defaultValue` for the options most people want.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "notification-settings", label: "Notification settings" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        { id: "guidelines", label: "Guidelines" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+</DocTabs>

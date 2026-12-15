@@ -1,26 +1,21 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
 import config from "@/config/site"
 import * as InputStories from "./Input.stories"
-import { Canvas } from "@clera/docs"
-import { DocInfo } from "@clera/docs"
-import { TableOfContents } from "@clera/docs"
-import { DocsLayout, PropsTable } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { FieldErrorPreview, GenericErrorPreview, PlaceholderOnlyPreview, SignUpScene, VisibleLabelPreview } from "./inputUsage"
 
 <Meta title="UI/Form/Input" of={InputStories} />
 
+<DocTabs>
+# Input
+
+A component for accepting user input.
+
+<DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    # Input
-
-    A component for accepting user input.
-    <DocInfo 
-      importStatement={`import { Input } from '@clera-ui/form'`} 
-      sourcePath={`components/form/input`} 
-    />
-
-    <br />
-
-    ## **Purpose and Context**
+    ## **Overview**
 
     The `Input` component is a fundamental UI element used to collect information from users. It provides a versatile way to capture various types of data, such as text, numbers, email addresses, and passwords. Use it to:
 
@@ -39,16 +34,9 @@ import { DocsLayout, PropsTable } from "@clera/docs"
     -   **Disabled**: Disable the input, preventing any interaction.
     -   **Label**: Display a hint to guide users on what to enter.
 
-    ## **Implementation Notes**
+    <br />
 
-    - Icon rendering: the visual icon inside inputs is owned by `FormInputWrapper`. Pass `icon` and `iconPosition` to `Input` and `MaskedInput`, and the wrapper handles spacing and label adjustments.
-    - Accessibility: labels are linked to inputs via `id` and floating labels are announced appropriately when focused.
-    - Controlled vs uncontrolled: components support both controlled (`value`) and uncontrolled modes. Prefer controlled mode when validating or managing values externally.
-
-
-    ## **Examples**
-
-    ### **Text**
+    ## **Text**
 
     A basic text input for accepting general text.
 
@@ -59,7 +47,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Input } from '@clera-ui/form'
+          import { Input } from '@clera/ui'
 
           const InputTextExample = () => {
             return <Input type="text" label="Enter text" />
@@ -72,7 +60,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ### **Password**
+    ## **Password**
 
     A password input for secure text entry.
 
@@ -83,7 +71,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Input } from '@clera-ui/form'
+          import { Input } from '@clera/ui'
 
           const InputPasswordExample = () => {
             return <Input type="password" label="Enter password" />
@@ -96,7 +84,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ### **Number**
+    ## **Number**
 
     A number input for accepting numeric values.
 
@@ -107,7 +95,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Input } from '@clera-ui/form'
+          import { Input } from '@clera/ui'
 
           const InputNumberExample = () => {
             return <Input type="number" label="Enter number" />
@@ -120,7 +108,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ### **Search**
+    ## **Search**
 
     A search input for search queries.
 
@@ -131,7 +119,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Input } from '@clera-ui/form'
+          import { Input } from '@clera/ui'
 
           const InputSearchExample = () => {
             return <Input type="search" label="Enter search term" />
@@ -144,7 +132,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ### **Full Width**
+    ## **Full Width**
 
     A full-width input that takes up the entire container width.
 
@@ -155,7 +143,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Input } from '@clera-ui/form'
+          import { Input } from '@clera/ui'
 
           const InputFullWidthExample = () => {
             return <Input fullWidth label="Full width input" />
@@ -168,7 +156,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ### **Required**
+    ## **Required**
 
     A required input that must be filled out.
 
@@ -179,7 +167,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Input } from '@clera-ui/form'
+          import { Input } from '@clera/ui'
 
           const InputRequiredExample = () => {
             return <Input required label="Required input" />
@@ -192,7 +180,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ### **Small**
+    ## **Small**
 
     A small-sized input.
 
@@ -203,7 +191,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Input } from '@clera-ui/form'
+          import { Input } from '@clera/ui'
 
           const InputSmallExample = () => {
             return <Input inputSize="sm" label="Small input" />
@@ -216,7 +204,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ### **Medium**
+    ## **Medium**
 
     A medium-sized input.
 
@@ -227,7 +215,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Input } from '@clera-ui/form'
+          import { Input } from '@clera/ui'
 
           const InputMediumExample = () => {
             return <Input inputSize="md" label="Medium input" />
@@ -240,7 +228,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ### **Large**
+    ## **Large**
 
     A large-sized input.
 
@@ -251,7 +239,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Input } from '@clera-ui/form'
+          import { Input } from '@clera/ui'
 
           const InputLargeExample = () => {
             return <Input inputSize="lg" label="Large input" />
@@ -264,7 +252,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ### **Read Only**
+    ## **Read Only**
 
     A read-only input that cannot be edited.
 
@@ -275,7 +263,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Input } from '@clera-ui/form'
+          import { Input } from '@clera/ui'
 
           const InputReadOnlyExample = () => {
             return <Input readOnly label="Read-only input" />
@@ -288,7 +276,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ### **Disabled**
+    ## **Disabled**
 
     A disabled input that cannot be interacted with.
 
@@ -299,7 +287,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Input } from '@clera-ui/form'
+          import { Input } from '@clera/ui'
 
           const InputDisabledExample = () => {
             return <Input disabled label="Disabled input" />
@@ -312,7 +300,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
     
     <br />
 
-    ### **With Icon**
+    ## **With Icon**
     An input with an icon inside. This example shows an input with a user icon on the left.
     <Canvas>
       <Canvas.Story>
@@ -321,7 +309,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Input } from '@clera-ui/form'
+          import { Input } from '@clera/ui'
           import { FiUser } from 'react-icons/fi'
 
           const InputWithIconExample = () => {
@@ -371,7 +359,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Input } from '@clera-ui/form'
+          import { Input } from '@clera/ui'
 
           const EmailValidationExample = () => {
             return (
@@ -402,7 +390,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Input } from '@clera-ui/form'
+          import { Input } from '@clera/ui'
 
           const NumericValidationExample = () => {
             return (
@@ -439,7 +427,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Input } from '@clera-ui/form'
+          import { Input } from '@clera/ui'
 
           const UsernameValidationExample = () => {
             return (
@@ -470,7 +458,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Input } from '@clera-ui/form'
+          import { Input } from '@clera/ui'
 
           const CustomValidationExample = () => {
             return (
@@ -511,7 +499,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Input } from '@clera-ui/form'
+          import { Input } from '@clera/ui'
 
           const PhoneValidationExample = () => {
             return (
@@ -560,6 +548,81 @@ import { DocsLayout, PropsTable } from "@clera/docs"
     | `showValidationErrors` | `boolean` | Whether to display validation errors (default: `true`) |
     | `validationMode` | `onChange`, `onBlur`, `onSubmit`, `all` | When to trigger validation (default: `'onBlur'`) |
     | `onValidationChange` | `(isValid: boolean, errors: string[]) => void` | Callback when validation state changes |
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "overview", label: "Overview" },
+        { id: "text", label: "Text" },
+        { id: "password", label: "Password" },
+        { id: "number", label: "Number" },
+        { id: "search", label: "Search" },
+        { id: "full-width", label: "Full Width" },
+        { id: "required", label: "Required" },
+        { id: "small", label: "Small" },
+        { id: "medium", label: "Medium" },
+        { id: "large", label: "Large" },
+        { id: "read-only", label: "Read Only" },
+        { id: "disabled", label: "Disabled" },
+        { id: "with-icon", label: "With Icon" },
+        {
+          id: "validation",
+          label: "Validation",
+          children: [
+            { id: "when-to-use-validation", label: "When to Use Validation" },
+            { id: "how-to-implement-validation", label: "How to Implement Validation" },
+            { id: "email-validation", label: "Email Validation" },
+            { id: "numeric-validation-with-range", label: "Numeric Validation with Range" },
+            { id: "username-validation", label: "Username Validation" },
+            { id: "custom-pattern-validation", label: "Custom Pattern Validation" },
+            { id: "phone-number-with-transform", label: "Phone Number with Transform" },
+            { id: "available-validation-presets", label: "Available Validation Presets" },
+            { id: "validation-props", label: "Validation Props" }
+          ]
+        }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    <br />
+
+    ## **Import**
+
+    <DocInfo 
+      importStatement={`import { Input } from '@clera/ui'`} 
+      sourcePath={`components/form/input`} 
+    />
+
+    <br />
+
+    ## **Implementation Notes**
+
+    - Icon rendering: the visual icon inside inputs is owned by `FormInputWrapper`. Pass `icon` and `iconPosition` to `Input` and `MaskedInput`, and the wrapper handles spacing and label adjustments.
+    - Accessibility: labels are linked to inputs via `id` and floating labels are announced appropriately when focused.
+    - Controlled vs uncontrolled: components support both controlled (`value`) and uncontrolled modes. Prefer controlled mode when validating or managing values externally.
 
     <br />
 
@@ -568,6 +631,8 @@ import { DocsLayout, PropsTable } from "@clera/docs"
     Below is a comprehensive list of all the props available for the Input component, along with their types, default values, and descriptions.
 
     <PropsTable />
+
+    <br />
 
     ## **FAQ**
 
@@ -635,79 +700,118 @@ import { DocsLayout, PropsTable } from "@clera/docs"
   <div>
     <TableOfContents
       items={[
-        {
-          id: "purpose-and-context",
-          label: "Purpose and Context"
-        },
-        {
-          id: "examples",
-          label: "Examples",
-          children: [
-            {
-              id: "text",
-              label: "Text"
-            },
-            {
-              id: "password",
-              label: "Password"
-            },
-            {
-              id: "number",
-              label: "Number"
-            },
-            {
-              id: "search",
-              label: "Search"
-            },
-            {
-              id: "full-width",
-              label: "Full Width"
-            },
-            {
-              id: "required",
-              label: "Required"
-            },
-            {
-              id: "medium",
-              label: "Medium"
-            },
-            {
-              id: "read-only",
-              label: "Read Only"
-            },
-            {
-              id: "disabled",
-              label: "Disabled"
-            }
-          ]
-        },
-        {
-          id: "validation",
-          label: "Custom Validation"
-        },
-        {
-          id: "api",
-          label: "API"
-        },
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
+        { id: "implementation-notes", label: "Implementation Notes" },
+        { id: "api", label: "API" },
         {
           id: "faq",
           label: "FAQ",
           children: [
             {
               id: "what-are-the-different-input-types-available",
-              label: "What are the different..."
-            },
-            {
-              id: "how-do-i-make-an-input-full-width",
-              label: "How do I make an..."
-            },
-            {
-              id: "how-do-i-make-an-input-required",
-              label: "How do I make an input..."
+              label: "What are the different input types available?",
+              children: [
+                { id: "how-do-i-make-an-input-full-width", label: "How do I make an input full width?" },
+                { id: "how-do-i-make-an-input-required", label: "How do I make an input required?" },
+                { id: "how-do-i-change-the-size-of-an-input", label: "How do I change the size of an input?" },
+                { id: "how-do-i-make-an-input-read-only", label: "How do I make an input read-only?" },
+                { id: "how-do-i-disable-an-input", label: "How do I disable an input?" }
+              ]
             }
           ]
-        },
+        }
       ]}
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use an input for short free text that people type, like a name, an email or a search term.
+
+    <br />
+
+    ## **Where it fits**
+
+    ### **Sign up form**
+
+    <UsageScene label="Sign up" title="Sign up form" description="Labeled fields stacked in one column, with the error right under the field it belongs to.">
+      <SignUpScene />
+    </UsageScene>
+
+    <br />
+
+    ## **When not to use**
+
+    -   For a choice from a fixed list. Use `Select`, `RadioGroup` or `ComboBox`.
+    -   For values with a fixed format, like a card number. Use `MaskedInput`.
+    -   For dates. Use `Calendar`.
+
+    <br />
+
+    ## **Do and Don't**
+
+    ### **Keep a visible label**
+
+    <DoDont>
+      <Do caption="Give every input a label that stays visible while people type.">
+        <VisibleLabelPreview />
+      </Do>
+      <Dont caption="Rely on a placeholder as the label. It disappears as soon as people type.">
+        <PlaceholderOnlyPreview />
+      </Dont>
+    </DoDont>
+
+    ### **Show errors at the field**
+
+    <DoDont>
+      <Do caption="Mark the field with hasError and say how to fix it right under it.">
+        <FieldErrorPreview />
+      </Do>
+      <Dont caption="Show a generic message away from the field. People have to hunt for the problem.">
+        <GenericErrorPreview />
+      </Dont>
+    </DoDont>
+
+    <br />
+
+    ## **Guidelines**
+
+    -   Write labels as short nouns, like "Work email", in sentence case.
+    -   Use `validationPreset` for common formats, and check on blur rather than on every key.
+    -   Size the field to the expected text, and use `fullWidth` in narrow forms.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "sign-up-form", label: "Sign up form" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "keep-a-visible-label", label: "Keep a visible label" },
+            { id: "show-errors-at-the-field", label: "Show errors at the field" }
+          ]
+        },
+        { id: "guidelines", label: "Guidelines" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+</DocTabs>

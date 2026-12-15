@@ -1,26 +1,20 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
 import * as Switch from "./Switch.stories"
-import { Canvas } from "@clera/docs"
-import { DocInfo } from "@clera/docs"
-import { TableOfContents } from "@clera/docs"
-import { DocsLayout, PropsTable } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { InstantPreview, NeedsSavePreview, SettingsScene } from "./switchUsage"
 
 <Meta title="UI/Form/Switch" of={Switch} />
 
+<DocTabs>
+# Switch
+
+A component for toggling between two states, typically "on" and "off". It is commonly used in forms and settings where a binary choice is required.
+
+<DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    # Switch
-
-    A component for toggling between two states, typically "on" and "off". It is commonly used in forms and settings where a binary choice is required.
-
-    <DocInfo 
-      importStatement={`import { Switch } from '@clera-ui/form'`} 
-      sourcePath={`components/form/switch`} 
-    />
-
-    <br />
-
-    ## **Purpose and Context**
+    ## **Overview**
 
     The `Switch` component is designed to provide users with a clear and intuitive way to toggle between two options. It is often used in scenarios such as enabling/disabling features, setting preferences, and controlling settings.
 
@@ -36,9 +30,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ## **Examples**
-
-    ### **Basic Switch**
+    ## **Basic Switch**
 
     A controlled switch. Pass `checked` and `onChange`, or use `defaultChecked` to let it manage its own state.
 
@@ -50,7 +42,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       <Canvas.Source>
         <Source className="my-0!" dark code={`
           import { useState } from 'react'
-          import { Switch } from '@clera-ui/form'
+          import { Switch } from '@clera/ui'
 
           const SwitchExample = () => {
             const [checked, setChecked] = useState(false)
@@ -64,7 +56,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ### **Sizes**
+    ## **Sizes**
 
     `size` sets the track and thumb. `sm` is 16px tall, `md` is 20px and the default, and `lg` is 24px.
 
@@ -84,7 +76,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ### **Variants**
+    ## **Variants**
 
     `variant` sets the track color when the switch is on. The off state stays neutral.
 
@@ -108,7 +100,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ### **With Labels**
+    ## **With Labels**
 
     `checkedChildren` and `unCheckedChildren` put text or icons inside the track. Both share one space, so the switch keeps its width when it toggles.
 
@@ -124,10 +116,55 @@ import { DocsLayout, PropsTable } from "@clera/docs"
         `} />
       </Canvas.Source>
     </Canvas>
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "overview", label: "Overview" },
+        { id: "basic-switch", label: "Basic Switch" },
+        { id: "sizes", label: "Sizes" },
+        { id: "variants", label: "Variants" },
+        { id: "with-labels", label: "With Labels" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    <br />
+
+    ## **Import**
+
+    <DocInfo 
+      importStatement={`import { Switch } from '@clera/ui'`} 
+      sourcePath={`components/form/switch`} 
+    />
 
     <br />
 
     ## **API**
+
     Below are the props for the `Switch` component:
     
     <PropsTable />
@@ -135,6 +172,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
     <br />
 
     ## **FAQ**
+
     ### **What are the different states of a switch?**
     A switch can be in various states such as checked (on), unchecked (off), disabled, and focused.
 
@@ -183,53 +221,103 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       `} />
     </Canvas.Source>
   </div>
-  
-  <div className="relative">
-    <TableOfContents 
+
+  <div>
+    <TableOfContents
       items={[
-        {
-          id: "switch",
-          label: "Switch",
-          children: [
-            {
-              id: "purpose-and-context",
-              label: "Purpose and Context"
-            },
-            {
-              id: "examples",
-              label: "Examples",
-              children: [
-                { id: "basic-switch", label: "Basic Switch" },
-                { id: "sizes", label: "Sizes" },
-                { id: "variants", label: "Variants" },
-                { id: "with-labels", label: "With Labels" }
-              ]
-            },
-          ]
-        },
-        {
-          id: "api",
-          label: "API"
-        },
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
+        { id: "api", label: "API" },
         {
           id: "faq",
           label: "FAQ",
           children: [
-            {
-              id: "what-are-the-different-states-of-a-switch",
-              label: "What are the different states of a switch?"
-            },
-            {
-              id: "how-do-i-group-multiple-switches",
-              label: "How do I group multiple switches?"
-            },
-            {
-              id: "how-do-i-make-a-switch-required",
-              label: "How do I make a switch required?"
-            }
+            { id: "what-are-the-different-states-of-a-switch", label: "What are the different states of a switch?" },
+            { id: "how-do-i-group-multiple-switches", label: "How do I group multiple switches?" },
+            { id: "how-do-i-make-a-switch-required", label: "How do I make a switch required?" }
           ]
         }
-      ]} 
+      ]}
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use a switch for a setting that turns on or off and applies right away.
+
+    -   Preferences like dark mode or notifications.
+    -   Turning a feature on for an account.
+
+    <br />
+
+    ## **Where it fits**
+
+    ### **Settings list**
+
+    <UsageScene label="Preferences" title="Settings list" description="Each row names the setting, explains it in one line and ends with its switch.">
+      <SettingsScene />
+    </UsageScene>
+
+    <br />
+
+    ## **When not to use**
+
+    -   In a form that is saved with a button. Use `Checkbox`.
+    -   For choices with more than two states. Use `RadioGroup` or `Select`.
+
+    <br />
+
+    ## **Do and Don't**
+
+    ### **Apply right away**
+
+    <DoDont>
+      <Do caption="Apply the change as soon as the switch moves.">
+        <InstantPreview />
+      </Do>
+      <Dont caption="Wait for a save button. The switch looks on, but nothing changed yet.">
+        <NeedsSavePreview />
+      </Dont>
+    </DoDont>
+
+    <br />
+
+    ## **Guidelines**
+
+    -   Label the setting, not the state. Write "Dark mode", not "Turn dark mode on".
+    -   Give every switch a label, or an `aria-label` when the text is elsewhere in the row.
+    -   Show a short error and move the switch back when saving fails.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "settings-list", label: "Settings list" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "apply-right-away", label: "Apply right away" }
+          ]
+        },
+        { id: "guidelines", label: "Guidelines" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+</DocTabs>

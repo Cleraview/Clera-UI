@@ -1,26 +1,21 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
 import * as AsyncComboBoxStories from "./AsyncComboBox.stories"
-import { Canvas } from "@clera/docs"
-import { DocInfo } from "@clera/docs"
-import { TableOfContents } from "@clera/docs"
-import { DocsLayout, PropsTable } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { AssigneeScene } from "./comboBoxUsage"
 
 <Meta title="UI/Form/AsyncComboBox" of={AsyncComboBoxStories} />
 
+<DocTabs>
+# AsyncComboBox
+
+An advanced `ComboBox` that fetches and filters options from a server as the user types.
+It is ideal for searching large, remote datasets.
+
+<DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    # AsyncComboBox
-
-    An advanced `ComboBox` that fetches and filters options from a server as the user types.
-    It is ideal for searching large, remote datasets.
-    <DocInfo 
-      importStatement={`import { AsyncComboBox } from '@clera-ui/form'`} 
-      sourcePath={`components/form/async-combobox`} 
-    />
-
-    <br />
-
-    ## **Overview and Key Features**
+    ## **Overview**
 
     The `AsyncComboBox` is a crucial component for modern data-driven applications. While a standard `ComboBox` is excellent for filtering a *known* list of items on the client, the `AsyncComboBox` is built for cases where the data lives on a server and the list is too large (e.g., thousands or millions of items) to load into memory at once.
 
@@ -36,9 +31,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ## **Examples**
-
-    ### **E-commerce Product Search**
+    ## **E-commerce Product Search**
 
     A complex example showing grouped default items (Popular, Trends, Categories) and a different set of results when searching.
 
@@ -50,7 +43,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       <Canvas.Source>
         <Source className="my-0!" dark code={`
           import { useState } from 'react'
-          import { AsyncComboBox, AsyncComboBoxOption } from '@clera-ui/form'
+          import { AsyncComboBox, AsyncComboBoxOption } from '@clera/ui'
           import { FiShoppingBag, FiTrendingUp } from 'react-icons/fi'
           
           
@@ -130,7 +123,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ### **Custom Not Found**
+    ## **Custom Not Found**
 
     You can pass a custom React node to the `notFoundContent` prop to be displayed when a search yields no results.
 
@@ -141,7 +134,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { AsyncComboBox } from '@clera-ui/form'
+          import { AsyncComboBox } from '@clera/ui'
           import { FiDatabase } from 'react-icons/fi'
 
           const MyCustomNotFound = () => (
@@ -168,10 +161,11 @@ import { DocsLayout, PropsTable } from "@clera/docs"
         `} />
       </Canvas.Source>
     </Canvas>
-    
+
     <br />
 
     ## **Grouping**
+
     `AsyncComboBox` expects `loadOptions` (and `loadDefaultOptions`) to return a grouped record where the keys are group titles and the values are arrays of option objects.
 
     <Canvas>
@@ -213,8 +207,8 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { AsyncComboBox } from '@clera-ui/form'
-          import { Skeleton } from '@clera-ui/skeleton'
+          import { AsyncComboBox } from '@clera/ui'
+          import { Skeleton } from '@clera/ui'
 
           const renderLoading = (count: number) => (
             Array.from({ length: count }, (_, i) => (
@@ -240,6 +234,55 @@ import { DocsLayout, PropsTable } from "@clera/docs"
         `} />
       </Canvas.Source>
     </Canvas>
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "overview", label: "Overview" },
+        { id: "e-commerce-product-search", label: "E-commerce Product Search" },
+        { id: "custom-not-found", label: "Custom Not Found" },
+        {
+          id: "grouping",
+          label: "Grouping",
+          children: [
+            { id: "custom-loading-state", label: "Custom Loading State" }
+          ]
+        }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    <br />
+
+    ## **Import**
+
+    <DocInfo 
+      importStatement={`import { AsyncComboBox } from '@clera/ui'`} 
+      sourcePath={`components/form/async-combobox`} 
+    />
 
     <br />
 
@@ -350,65 +393,27 @@ import { DocsLayout, PropsTable } from "@clera/docs"
         )
       `} />
     </Canvas.Source>
-
   </div>
 
   <div>
     <TableOfContents
       items={[
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
+        { id: "api", label: "API" },
         {
-          id: "overview-and-key-features",
-          label: "Overview & Key Features"
-        },
-        {
-          id: "examples",
-          label: "Examples",
-          children: [
-            {
-              id: "e-commerce-product-search",
-              label: "E-commerce Search"
-            },
-            {
-              id: "custom-not-found",
-              label: "Custom Not Found"
-            },
-            {
-              id: "grouping",
-              label: "Grouping"
-            },
-            {
-              id: "custom-loading-state",
-              label: "Custom Loading State"
-            }
-          ]
-        },
-        {
-          id: 'api',
-          label: 'API'
-        },
-        {
-          id: 'faq',
-          label: 'FAQ',
+          id: "faq",
+          label: "FAQ",
           children: [
             {
               id: "1-how-is-this-different-from-the-combobox",
-              label: "Difference from ComboBox..."
-            },
-            {
-              id: "2-how-do-i-handle-grouped-results-eg-destinations-and-hotels",
-              label: "Handling grouped results..."
-            },
-            {
-              id: "3-can-i-use-this-with-react-hook-form",
-              label: "Using with react-hook-form..."
-            },
-            {
-              id: "4-how-do-i-change-the-debounce-time",
-              label: "Changing debounce time..."
-            },
-            {
-              id: "5-how-does-the-selected-values-label-get-displayed-on-load",
-              label: "Selected value on load..."
+              label: "1. How is this different from the ComboBox?",
+              children: [
+                { id: "2-how-do-i-handle-grouped-results-eg-destinations-and-hotels", label: "2. How do I handle grouped results (e.g., \"Destinations\" and \"Hotels\")?" },
+                { id: "3-can-i-use-this-with-react-hook-form", label: "3. Can I use this with react-hook-form?" },
+                { id: "4-how-do-i-change-the-debounce-time", label: "4. How do I change the debounce time?" },
+                { id: "5-how-does-the-selected-values-label-get-displayed-on-load", label: "5. How does the selected value's label get displayed on load?" }
+              ]
             }
           ]
         }
@@ -416,3 +421,61 @@ import { DocsLayout, PropsTable } from "@clera/docs"
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use an async combo box when the options come from a server as people type.
+
+    -   Assigning a task to someone in a large company.
+    -   Picking a customer, an order or a product from a big database.
+
+    <br />
+
+    ## **Where it fits**
+
+    ### **Task assignee**
+
+    <UsageScene label="Tasks" title="Task assignee" description="People type a few letters and the field asks the server for matching people.">
+      <AssigneeScene />
+    </UsageScene>
+
+    <br />
+
+    ## **When not to use**
+
+    -   When every option is already in the browser. Use `ComboBox`.
+    -   For short lists. Use `Select`.
+
+    <br />
+
+    ## **Guidelines**
+
+    -   Wait for a few letters before searching, and debounce requests.
+    -   Show a `loading` state while results arrive and a clear message when nothing matches.
+    -   Use `loadDefaultOptions` to show recent or common picks before people type.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "task-assignee", label: "Task assignee" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        { id: "guidelines", label: "Guidelines" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+</DocTabs>

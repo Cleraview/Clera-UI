@@ -1,22 +1,20 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
 import * as ReactionPickerStories from "./ReactionPicker.stories"
-import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { FeedPostScene, FewReactionsPreview, ManyReactionsPreview } from "./reactionPickerUsage"
 
 <Meta title="UI/Reaction Picker" of={ReactionPickerStories} />
 
+<DocTabs>
+# Reaction Picker
+
+A row of emoji that pops up from a button or any element so people can react with one tap.
+
+<DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    # Reaction Picker
-
-    A row of emoji that pops up from a button or any element so people can react with one tap.
-    <DocInfo
-      importStatement={`import { ReactionPicker } from '@clera/ui'`}
-      sourcePath={`components/reaction-picker`}
-    />
-
-    <br />
-
-    ## **Purpose and Context**
+    ## **Overview**
 
     Feeds, comments and chats let people react with more than a like. The picker wraps the element people already use, like a Like button, and opens a strip of reactions above it without taking over its click.
 
@@ -29,9 +27,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     <br />
 
-    ## **Examples**
-
-    ### **Default**
+    ## **Default**
 
     Rest the mouse on the Like button, or press and hold it on a touch screen.
 
@@ -63,7 +59,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     <br />
 
-    ### **Like Button**
+    ## **Like Button**
 
     The pattern from social feeds. A click on Like likes the post right away, and resting on it or a long press opens the picker. Pass the current reaction in `selected` so it is highlighted, and show it on the button.
 
@@ -134,7 +130,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     <br />
 
-    ### **Sizes**
+    ## **Sizes**
 
     `sm`, `md` and `lg` show 20px, 24px and 32px emoji, and the buttons and padding grow with them.
 
@@ -166,7 +162,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     <br />
 
-    ### **Animated Emoji**
+    ## **Animated Emoji**
 
     Give each option an `icon` with an animated image. Use an empty `alt`, since the button is already named by its `label`.
 
@@ -209,7 +205,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     <br />
 
-    ### **Mixed Formats**
+    ## **Mixed Formats**
 
     `icon` takes any element, and the picker sizes images, SVG and video to fit the emoji box. Mix them freely.
 
@@ -245,7 +241,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     <br />
 
-    ### **Tooltips**
+    ## **Tooltips**
 
     `tooltip` shows each reaction's `label` over it when hovered or focused. Pass a function to write your own content, or set `tooltip` on one option to change only that one. They are off by default.
 
@@ -280,7 +276,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     <br />
 
-    ### **Without Motion**
+    ## **Without Motion**
 
     `animation="none"` shows the picker at once and `hoverEffect="none"` keeps the reactions still when hovered.
 
@@ -308,7 +304,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     <br />
 
-    ### **Anchored**
+    ## **Anchored**
 
     Leave out `trigger`, pass `anchor` and control `open` to open the picker against any element. Bubble opens its picker on a long press of the message this way.
 
@@ -355,6 +351,60 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
         `} />
       </Canvas.Source>
     </Canvas>
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "overview", label: "Overview" },
+        { id: "default", label: "Default" },
+        { id: "like-button", label: "Like Button" },
+        { id: "sizes", label: "Sizes" },
+        { id: "animated-emoji", label: "Animated Emoji" },
+        { id: "mixed-formats", label: "Mixed Formats" },
+        { id: "tooltips", label: "Tooltips" },
+        { id: "without-motion", label: "Without Motion" },
+        { id: "anchored", label: "Anchored" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    <br />
+
+    ## **Import**
+
+    <DocInfo
+      importStatement={`import { ReactionPicker } from '@clera/ui'`}
+      sourcePath={`components/reaction-picker`}
+    />
+
+    <br />
+
+    ## **API**
+
+    <PropsTable />
 
     <br />
 
@@ -366,35 +416,97 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
     -   Inside, the arrow keys, Home and End move between reactions, and Escape closes the picker and returns focus to the trigger.
     -   Tooltips also open on keyboard focus.
     -   Animations and the hover lift turn off with the reduced motion setting.
-
-    <br />
-
-    ## **API**
-
-    <PropsTable />
   </div>
 
   <div>
     <TableOfContents
       items={[
-        { id: "purpose-and-context", label: "Purpose and Context" },
-        {
-          id: "examples",
-          label: "Examples",
-          children: [
-            { id: "default", label: "Default" },
-            { id: "like-button", label: "Like Button" },
-            { id: "sizes", label: "Sizes" },
-            { id: "animated-emoji", label: "Animated Emoji" },
-            { id: "mixed-formats", label: "Mixed Formats" },
-            { id: "tooltips", label: "Tooltips" },
-            { id: "without-motion", label: "Without Motion" },
-            { id: "anchored", label: "Anchored" },
-          ],
-        },
-        { id: "accessibility", label: "Accessibility" },
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
         { id: "api", label: "API" },
+        { id: "accessibility", label: "Accessibility" }
       ]}
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use a reaction picker to let people answer with a feeling instead of words.
+
+    -   Posts in a feed.
+    -   Comments and chat messages.
+    -   Anywhere a plain Like is too limited.
+
+    <br />
+
+    ## **Where it fits**
+
+    ### **Feed post**
+
+    <UsageScene label="Feed" title="Feed post" description="Resting on the Like button opens the reactions above it, while a plain click still likes.">
+      <FeedPostScene />
+    </UsageScene>
+
+    <br />
+
+    ## **When not to use**
+
+    -   For a list of actions. Use `Dropdown`.
+    -   For typing an emoji into text. Use a full emoji picker.
+
+    <br />
+
+    ## **Do and Don't**
+
+    ### **Offer a short set**
+
+    <DoDont>
+      <Do caption="Offer about six reactions that cover the common feelings.">
+        <FewReactionsPreview />
+      </Do>
+      <Dont caption="Offer a long strip of emoji. Choosing takes longer than typing a reply.">
+        <ManyReactionsPreview />
+      </Dont>
+    </DoDont>
+
+    <br />
+
+    ## **Guidelines**
+
+    -   Keep the same reactions everywhere in the product.
+    -   Give each reaction a `label`, so screen readers and tooltips read a word.
+    -   Use `longpress` on touch screens, where hover does not exist.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "feed-post", label: "Feed post" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "offer-a-short-set", label: "Offer a short set" }
+          ]
+        },
+        { id: "guidelines", label: "Guidelines" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+</DocTabs>

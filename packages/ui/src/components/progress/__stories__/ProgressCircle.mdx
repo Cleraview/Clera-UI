@@ -1,22 +1,20 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
 import * as ProgressCircleStories from "./ProgressCircle.stories"
-import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { BigCirclePreview, CircleInRowPreview, FileRowsScene } from "./progressUsage"
 
 <Meta title="UI/Progress/Progress Circle" of={ProgressCircleStories} />
 
+<DocTabs>
+# Progress Circle
+
+A ring that fills as a task moves along, with room for the value or an icon in the middle.
+
+<DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    # Progress Circle
-
-    A ring that fills as a task moves along, with room for the value or an icon in the middle.
-    <DocInfo
-      importStatement={`import { ProgressCircle } from '@clera-ui/progress'`}
-      sourcePath={`components/progress`}
-    />
-
-    <br />
-
-    ## **Purpose and Context**
+    ## **Overview**
 
     Use Progress Circle where a bar does not fit, like inside a card, a table cell or next to a button. It takes the same `value`, `max`, `variant`, `label`, `showValue` and `formatValue` props as Progress and is built on Radix Progress, so screen readers get the same `progressbar` role and values.
 
@@ -26,9 +24,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     <br />
 
-    ## **Examples**
-
-    ### **Default**
+    ## **Default**
 
     <Canvas>
       <Canvas.Story>
@@ -37,7 +33,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { ProgressCircle } from '@clera-ui/progress'
+          import { ProgressCircle } from '@clera/ui'
 
           const ProgressCircleExample = () => {
             return <ProgressCircle value={64} showValue aria-label="Upload progress" />
@@ -48,7 +44,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     <br />
 
-    ### **With Label**
+    ## **With Label**
 
     The label sits next to the ring and names it for screen readers.
 
@@ -66,7 +62,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     <br />
 
-    ### **Indeterminate**
+    ## **Indeterminate**
 
     Leave out `value` while the total is unknown and a short arc spins. The spin stops for people who prefer reduced motion.
 
@@ -84,7 +80,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     <br />
 
-    ### **Variants**
+    ## **Variants**
 
     <Canvas>
       <Canvas.Story>
@@ -105,7 +101,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     <br />
 
-    ### **Sizes**
+    ## **Sizes**
 
     <Canvas>
       <Canvas.Story>
@@ -124,7 +120,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     <br />
 
-    ### **Custom Content**
+    ## **Custom Content**
 
     Pass children to put your own content in the middle. It replaces the value from `showValue`.
 
@@ -141,33 +137,148 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
         `} />
       </Canvas.Source>
     </Canvas>
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "overview", label: "Overview" },
+        { id: "default", label: "Default" },
+        { id: "with-label", label: "With Label" },
+        { id: "indeterminate", label: "Indeterminate" },
+        { id: "variants", label: "Variants" },
+        { id: "sizes", label: "Sizes" },
+        { id: "custom-content", label: "Custom Content" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    <br />
+
+    ## **Import**
+
+    <DocInfo
+      importStatement={`import { ProgressCircle } from '@clera/ui'`}
+      sourcePath={`components/progress`}
+    />
 
     <br />
 
     ## **API**
 
     <PropsTable />
-
   </div>
 
   <div>
     <TableOfContents
       items={[
-        { id: "purpose-and-context", label: "Purpose and Context" },
-        {
-          id: "examples",
-          label: "Examples",
-          children: [
-            { id: "default", label: "Default" },
-            { id: "with-label", label: "With Label" },
-            { id: "indeterminate", label: "Indeterminate" },
-            { id: "variants", label: "Variants" },
-            { id: "sizes", label: "Sizes" },
-            { id: "custom-content", label: "Custom Content" }
-          ]
-        },
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
         { id: "api", label: "API" }
       ]}
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use a progress circle where a bar does not fit.
+
+    -   Next to each file in an upload list.
+    -   Inside a table cell or a card.
+    -   Next to a button or an icon.
+
+    <br />
+
+    ## **Where it fits**
+
+    ### **Upload list**
+
+    <UsageScene label="Files" title="Upload list" description="A small ring at the end of each row, a check when a file is done and a spinning ring while the size is unknown.">
+      <FileRowsScene />
+    </UsageScene>
+
+    <br />
+
+    ## **When not to use**
+
+    -   For the main task of a page, like an import. Use `Progress` with a label.
+    -   For progress that belongs to an element, like a card or a button. Use `ProgressBorder`.
+
+    <br />
+
+    ## **Do and Don't**
+
+    ### **Match the size to the row**
+
+    <DoDont>
+      <Do caption="Pick a size close to the text height in rows and cells.">
+        <CircleInRowPreview />
+      </Do>
+      <Dont caption="Use a large ring in a small row. It stretches the row and pulls attention.">
+        <BigCirclePreview />
+      </Dont>
+    </DoDont>
+
+    <br />
+
+    ## **Guidelines**
+
+    -   Give every ring a `label`, even when it is not shown, so screen readers name it.
+    -   Swap the content in the middle for an icon when the task is done.
+    -   Hide the value at small sizes, which `xs` does for you.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "upload-list", label: "Upload list" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "match-the-size-to-the-row", label: "Match the size to the row" }
+          ]
+        },
+        { id: "guidelines", label: "Guidelines" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+</DocTabs>

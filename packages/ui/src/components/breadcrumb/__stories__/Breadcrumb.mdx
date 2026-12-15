@@ -1,23 +1,20 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
 import * as BreadcrumbStories from "./Breadcrumb.stories"
-import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera/docs"
-import { CodeBlock } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { AllLinksPreview, CollapsedTrailPreview, CurrentPageLastPreview, FileBrowserScene, SettingsScene, WrappingTrailPreview } from "./breadcrumbUsage"
 
 <Meta title="UI/Breadcrumb" of={BreadcrumbStories} />
 
+<DocTabs>
+# Breadcrumb
+
+A trail of links that shows where the current page sits and lets people go back up.
+
+<DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    # Breadcrumb
-
-    A trail of links that shows where the current page sits and lets people go back up.
-    <DocInfo
-      importStatement={`import { Breadcrumb } from '@clera-ui/breadcrumb'`}
-      sourcePath={`components/breadcrumb`}
-    />
-
-    <br />
-
-    ## **Purpose and Context**
+    ## **Overview**
 
     Use a breadcrumb on pages that sit inside a hierarchy, like a file inside folders or a setting inside a project. It answers "where am I" and gives a one click way back to any level above.
 
@@ -29,9 +26,7 @@ import { CodeBlock } from "@clera/docs"
 
     <br />
 
-    ## **Examples**
-
-    ### **Default**
+    ## **Default**
 
     <Canvas>
       <Canvas.Story>
@@ -40,7 +35,7 @@ import { CodeBlock } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Breadcrumb } from '@clera-ui/breadcrumb'
+          import { Breadcrumb } from '@clera/ui'
 
           <Breadcrumb
             items={[
@@ -57,7 +52,7 @@ import { CodeBlock } from "@clera/docs"
 
     <br />
 
-    ### **With Icons**
+    ## **With Icons**
 
     Add an `icon` to an item. Keep icons to the first item or to items whose type matters, like folders and files.
 
@@ -81,7 +76,7 @@ import { CodeBlock } from "@clera/docs"
 
     <br />
 
-    ### **Collapsed**
+    ## **Collapsed**
 
     With more items than `maxItems`, the middle ones move into a menu behind a "more" button. `itemsBeforeCollapse` and `itemsAfterCollapse` set how many stay on each side.
 
@@ -99,7 +94,7 @@ import { CodeBlock } from "@clera/docs"
 
     <br />
 
-    ### **Separators**
+    ## **Separators**
 
     The default is a chevron. Pass text or any icon as `separator`.
 
@@ -119,7 +114,7 @@ import { CodeBlock } from "@clera/docs"
 
     <br />
 
-    ### **Sizes**
+    ## **Sizes**
 
     `sm` is 12px for dense headers and `md` is 14px and the default.
 
@@ -138,7 +133,7 @@ import { CodeBlock } from "@clera/docs"
 
     <br />
 
-    ### **Long Labels**
+    ## **Long Labels**
 
     Labels longer than 240px end with an ellipsis, and the trail wraps when it runs out of room.
 
@@ -165,6 +160,59 @@ import { CodeBlock } from "@clera/docs"
 
       <Breadcrumb items={pages} renderLink={(item, props) => <Link {...props} />} />
     `} />
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "overview", label: "Overview" },
+        { id: "default", label: "Default" },
+        { id: "with-icons", label: "With Icons" },
+        { id: "collapsed", label: "Collapsed" },
+        { id: "separators", label: "Separators" },
+        { id: "sizes", label: "Sizes" },
+        { id: "long-labels", label: "Long Labels" },
+        { id: "router-links", label: "Router Links" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    <br />
+
+    ## **Import**
+
+    <DocInfo
+      importStatement={`import { Breadcrumb } from '@clera/ui'`}
+      sourcePath={`components/breadcrumb`}
+    />
+
+    <br />
+
+    ## **API**
+
+    <PropsTable />
 
     <br />
 
@@ -174,34 +222,117 @@ import { CodeBlock } from "@clera/docs"
     -   The last item has `aria-current="page"` and is plain text.
     -   Separators are hidden from screen readers, so the list reads as links only.
     -   The collapsed menu opens from a button named "Show hidden pages", and its items are reachable with the arrow keys.
-
-    <br />
-
-    ## **API**
-
-    <PropsTable />
   </div>
 
   <div>
     <TableOfContents
       items={[
-        { id: "purpose-and-context", label: "Purpose and Context" },
-        {
-          id: "examples",
-          label: "Examples",
-          children: [
-            { id: "default", label: "Default" },
-            { id: "with-icons", label: "With Icons" },
-            { id: "collapsed", label: "Collapsed" },
-            { id: "separators", label: "Separators" },
-            { id: "sizes", label: "Sizes" },
-            { id: "long-labels", label: "Long Labels" }
-          ]
-        },
-        { id: "router-links", label: "Router Links" },
-        { id: "accessibility", label: "Accessibility" },
-        { id: "api", label: "API" }
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
+        { id: "api", label: "API" },
+        { id: "accessibility", label: "Accessibility" }
       ]}
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use a breadcrumb on pages that sit deep in a hierarchy, so people know where they are and can go back up.
+
+    -   Files inside folders.
+    -   Settings inside an organization or a project.
+    -   Products inside categories.
+
+    <br />
+
+    ## **Where it fits**
+
+    ### **File browser**
+
+    <UsageScene label="Drive" title="File browser" description="The trail above the page title shows every folder above the current one.">
+      <FileBrowserScene />
+    </UsageScene>
+
+    ### **Settings**
+
+    <UsageScene label="Settings" title="Settings" description="A small trail for settings that belong to an organization.">
+      <SettingsScene />
+    </UsageScene>
+
+    <br />
+
+    ## **When not to use**
+
+    -   On top level pages, where the trail has one item.
+    -   In flat apps with one or two levels. The main navigation already shows where people are.
+    -   For steps in a flow. Use a stepper.
+
+    <br />
+
+    ## **Do and Don't**
+
+    ### **End with the current page**
+
+    <DoDont>
+      <Do caption="Order the trail from the top level down and end with the current page, which is not a link.">
+        <CurrentPageLastPreview />
+      </Do>
+      <Dont caption="Reverse the order or link the current page. People lose track of where they are.">
+        <AllLinksPreview />
+      </Dont>
+    </DoDont>
+
+    ### **Collapse long trails**
+
+    <DoDont>
+      <Do caption="Set maxItems so the middle levels move into a menu and the trail stays on one line.">
+        <CollapsedTrailPreview />
+      </Do>
+      <Dont caption="Let a long trail wrap. It looks like two trails.">
+        <WrappingTrailPreview />
+      </Dont>
+    </DoDont>
+
+    <br />
+
+    ## **Guidelines**
+
+    -   Place the breadcrumb above the page title.
+    -   Use the same labels as the pages and the navigation.
+    -   Use `renderLink` with your router link, so going back does not reload the page.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "file-browser", label: "File browser" },
+            { id: "settings", label: "Settings" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "end-with-the-current-page", label: "End with the current page" },
+            { id: "collapse-long-trails", label: "Collapse long trails" }
+          ]
+        },
+        { id: "guidelines", label: "Guidelines" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+</DocTabs>

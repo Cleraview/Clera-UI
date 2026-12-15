@@ -1,22 +1,20 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
 import * as PopoverStories from "./Popover.stories"
-import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { BigFormPreview, DueDateScene, ProfileCardScene, SmallFormPreview } from "./popoverUsage"
 
 <Meta title="UI/Popover" of={PopoverStories} />
 
+<DocTabs>
+# Popover
+
+A floating panel of rich content, opened from a trigger and placed next to it.
+
+<DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    # Popover
-
-    A floating panel of rich content, opened from a trigger and placed next to it.
-    <DocInfo
-      importStatement={`import { Popover } from '@clera/ui'`}
-      sourcePath={`components/popover`}
-    />
-
-    <br />
-
-    ## **Purpose and Context**
+    ## **Overview**
 
     A popover shows content that belongs to one element without leaving the page, like a short form, a list of choices or details about who did something. Unlike a tooltip it opens on click, can hold buttons and fields, and stays open until the user is done.
 
@@ -29,9 +27,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     <br />
 
-    ## **Examples**
-
-    ### **Default**
+    ## **Default**
 
     Click the trigger to open the popover. Switch `anchor` to `box` in the panel to place it against the dashed box instead.
 
@@ -63,7 +59,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     <br />
 
-    ### **Sides**
+    ## **Sides**
 
     `side` opens it on the `top`, `right`, `bottom` or `left`, and `arrow` points back at the trigger.
 
@@ -98,7 +94,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     <br />
 
-    ### **With Form**
+    ## **With Form**
 
     A short form in a popover keeps people in place. Focus lands on the first field.
 
@@ -145,7 +141,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     <br />
 
-    ### **Menu**
+    ## **Menu**
 
     Without a `title`, name the popover with `aria-label`. A smaller `padding` suits lists that bring their own spacing.
 
@@ -207,7 +203,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     <br />
 
-    ### **Anchored**
+    ## **Anchored**
 
     One controlled popover can follow whatever was clicked. Point `anchor` at the element and control `open`. Use `onInteractOutside` to keep it open when the click lands on the anchor itself.
 
@@ -266,7 +262,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     <br />
 
-    ### **Hover**
+    ## **Hover**
 
     `openOn="hover"` opens the popover after the mouse rests on the trigger for `openDelay`, 200ms by default, and leaves focus where it is. It stays open while the pointer moves into the popover and closes `closeDelay` after the pointer leaves both, 300ms by default. A click still opens it, so keyboard and touch users get the same content, and a click while it is open from hover keeps it open.
 
@@ -318,7 +314,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     <br />
 
-    ### **Toolbar**
+    ## **Toolbar**
 
     `padding="none"` and `radius="full"` turn the popover into a pill for one row of buttons. The reaction picker of Bubble is built this way.
 
@@ -368,6 +364,59 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
         `} />
       </Canvas.Source>
     </Canvas>
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "overview", label: "Overview" },
+        { id: "default", label: "Default" },
+        { id: "sides", label: "Sides" },
+        { id: "with-form", label: "With Form" },
+        { id: "menu", label: "Menu" },
+        { id: "anchored", label: "Anchored" },
+        { id: "hover", label: "Hover" },
+        { id: "toolbar", label: "Toolbar" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    <br />
+
+    ## **Import**
+
+    <DocInfo
+      importStatement={`import { Popover } from '@clera/ui'`}
+      sourcePath={`components/popover`}
+    />
+
+    <br />
+
+    ## **API**
+
+    <PropsTable />
 
     <br />
 
@@ -380,34 +429,105 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
     -   With `openOn="hover"` the popover does not take focus when hover opens it, and the trigger still opens it on click or Enter, so nothing depends on a mouse.
     -   With `modal` on, focus stays inside and the rest of the page is hidden from screen readers until it closes.
     -   The open and close motion turns off with the reduced motion setting.
-
-    <br />
-
-    ## **API**
-
-    <PropsTable />
   </div>
 
   <div>
     <TableOfContents
       items={[
-        { id: "purpose-and-context", label: "Purpose and Context" },
-        {
-          id: "examples",
-          label: "Examples",
-          children: [
-            { id: "default", label: "Default" },
-            { id: "sides", label: "Sides" },
-            { id: "with-form", label: "With Form" },
-            { id: "menu", label: "Menu" },
-            { id: "anchored", label: "Anchored" },
-            { id: "hover", label: "Hover" },
-            { id: "toolbar", label: "Toolbar" },
-          ],
-        },
-        { id: "accessibility", label: "Accessibility" },
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
         { id: "api", label: "API" },
+        { id: "accessibility", label: "Accessibility" }
       ]}
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use a popover for content that belongs to one element and is needed for a moment.
+
+    -   A small form, like a due date or a rename.
+    -   Details about a person or an item.
+    -   A short list of choices with more than plain menu items.
+
+    <br />
+
+    ## **Where it fits**
+
+    ### **Quick edit**
+
+    <UsageScene label="Tasks" title="Quick edit" description="The due date button opens a small form next to it, so people never leave the list.">
+      <DueDateScene />
+    </UsageScene>
+
+    ### **Profile preview**
+
+    <UsageScene label="Review" title="Profile preview" description="A name in the text opens a card with who the person is.">
+      <ProfileCardScene />
+    </UsageScene>
+
+    <br />
+
+    ## **When not to use**
+
+    -   For a short hint on hover. Use `Tooltip`.
+    -   For a list of actions. Use `Dropdown`.
+    -   For a task that needs the whole screen. Use `Dialog`.
+
+    <br />
+
+    ## **Do and Don't**
+
+    ### **Keep it small**
+
+    <DoDont>
+      <Do caption="Keep the content to a few fields or a short card.">
+        <SmallFormPreview />
+      </Do>
+      <Dont caption="Fit a whole form in a popover. It grows past the screen and is easy to dismiss by accident.">
+        <BigFormPreview />
+      </Dont>
+    </DoDont>
+
+    <br />
+
+    ## **Guidelines**
+
+    -   Open it next to the element it belongs to, with `side` and `align`, and let it flip to stay on screen.
+    -   Use `openOn="hover"` only for previews that people can also open with a click or focus.
+    -   Put any action buttons at the bottom, with the primary one last.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "quick-edit", label: "Quick edit" },
+            { id: "profile-preview", label: "Profile preview" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "keep-it-small", label: "Keep it small" }
+          ]
+        },
+        { id: "guidelines", label: "Guidelines" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+</DocTabs>

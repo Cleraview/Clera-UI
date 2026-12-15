@@ -1,23 +1,21 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
 import config from "@/config/site"
 import * as DrawerStories from "./Drawer.stories"
-import { Canvas } from "@clera/docs"
-import { DocInfo } from "@clera/docs"
-import { TableOfContents } from "@clera/docs"
-import { DocsLayout, PropsTable } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { FilterDrawerScene, MainFlowPreview, SupportingTaskPreview } from "./drawerUsage"
 
 <Meta title="UI/Drawer" of={DrawerStories} />
 
+<DocTabs>
+# Drawer
+
+A panel that slides in from the side of the screen to display additional content.
+
+<DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    # Drawer
-
-    A panel that slides in from the side of the screen to display additional content.
-    <DocInfo importStatement={`import { Drawer } from '@clera-ui/drawer'`} sourcePath={`components/drawer`} />
-    
-    <br />
-
-    ## **Purpose and Context**
+    ## **Overview**
 
     Drawers are used to present supplementary information or actions without navigating away from the current page. They are commonly used for:
 
@@ -34,9 +32,9 @@ import { DocsLayout, PropsTable } from "@clera/docs"
     -   **Duration**: Sets the animation speed for the drawer's appearance and disappearance.
     -   **Title**: Provides a heading for the drawer's content.
 
-    ## **Examples**
+    <br />
 
-    ### **Default**
+    ## **Default**
 
     A basic drawer that slides in from the bottom.
 
@@ -47,8 +45,8 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Drawer } from '@clera-ui/drawer'
-          import { Button } from "@clera-ui/button"
+          import { Drawer } from '@clera/ui'
+          import { Button } from "@clera/ui"
 
           const DrawerDefaultExample = () => {
             return (
@@ -70,7 +68,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ### **Left Position**
+    ## **Left Position**
 
     A drawer that slides in from the left.
 
@@ -81,8 +79,8 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Drawer } from '@clera-ui/drawer'
-          import { Button } from '@clera-ui/button'
+          import { Drawer } from '@clera/ui'
+          import { Button } from '@clera/ui'
 
           const DrawerLeftPositionExample = () => {
             return (
@@ -104,7 +102,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ### **Full Screen**
+    ## **Full Screen**
 
     A full-screen drawer.
 
@@ -115,8 +113,8 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Drawer } from '@clera-ui/drawer'
-          import { Button } from '@clera-ui/button'
+          import { Drawer } from '@clera/ui'
+          import { Button } from '@clera/ui'
 
           const DrawerFullScreenExample = () => {
             return (
@@ -135,6 +133,46 @@ import { DocsLayout, PropsTable } from "@clera/docs"
         `} />
       </Canvas.Source>
     </Canvas>
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "overview", label: "Overview" },
+        { id: "default", label: "Default" },
+        { id: "left-position", label: "Left Position" },
+        { id: "full-screen", label: "Full Screen" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    <br />
+
+    ## **Import**
+
+    <DocInfo importStatement={`import { Drawer } from '@clera/ui'`} sourcePath={`components/drawer`} />
 
     <br />
 
@@ -143,6 +181,8 @@ import { DocsLayout, PropsTable } from "@clera/docs"
     Below is a comprehensive list of all the props available for the Drawer component, along with their types, default values, and descriptions.
 
     <PropsTable />
+
+    <br />
 
     ## **FAQ**
 
@@ -184,51 +224,105 @@ import { DocsLayout, PropsTable } from "@clera/docs"
   <div>
     <TableOfContents
       items={[
-        {
-          id: "purpose-and-context",
-          label: "Purpose and Context"
-        },
-        {
-          id: "examples",
-          label: "Examples",
-          children: [
-            {
-              id: "default",
-              label: "Default"
-            },
-            {
-              id: "left-position",
-              label: "Left Position"
-            },
-            {
-              id: "full-screen",
-              label: "Full Screen"
-            }
-          ]
-        },
-        {
-          id: "api",
-          label: "API"
-        },
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
+        { id: "api", label: "API" },
         {
           id: "faq",
           label: "FAQ",
           children: [
             {
               id: "how-do-i-control-whether-the-drawer-is-open-or-closed",
-              label: "How do I control whether the drawer is open or closed?"
-            },
-            {
-              id: "how-do-i-change-the-position-of-the-drawer",
-              label: "How do I change the position of the drawer?"
-            },
-            {
-              id: "how-do-i-make-the-drawer-full-screen",
-              label: "How do I make the drawer full screen?"
+              label: "How do I control whether the drawer is open or closed?",
+              children: [
+                { id: "how-do-i-change-the-position-of-the-drawer", label: "How do I change the position of the drawer?" },
+                { id: "how-do-i-make-the-drawer-full-screen", label: "How do I make the drawer full screen?" }
+              ]
             }
           ]
-        },
+        }
       ]}
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use a drawer for supporting content or a side task, while the page stays in view.
+
+    -   Filters for a list or a table.
+    -   Details of a selected item.
+    -   Navigation on small screens.
+
+    <br />
+
+    ## **Where it fits**
+
+    ### **Filter panel**
+
+    <UsageScene label="Tasks" title="Filter panel" description="The drawer slides in from the right. The list stays behind it, and the button says how many results the filters give.">
+      <FilterDrawerScene />
+    </UsageScene>
+
+    <br />
+
+    ## **When not to use**
+
+    -   For a short decision or a small form. Use `Dialog`.
+    -   For the main flow of a page, like checkout. Use a page.
+
+    <br />
+
+    ## **Do and Don't**
+
+    ### **Keep it a side task**
+
+    <DoDont>
+      <Do caption="Use a drawer for details and side tasks that relate to the page behind.">
+        <SupportingTaskPreview />
+      </Do>
+      <Dont caption="Run a long multi step flow in a drawer. It feels cramped and easy to lose.">
+        <MainFlowPreview />
+      </Dont>
+    </DoDont>
+
+    <br />
+
+    ## **Guidelines**
+
+    -   Open drawers from the right for details and filters, from the left for navigation and from the bottom on phones.
+    -   Give the drawer a `title` and keep the close button.
+    -   Keep the same `size` for the same kind of drawer across the app.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "filter-panel", label: "Filter panel" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "keep-it-a-side-task", label: "Keep it a side task" }
+          ]
+        },
+        { id: "guidelines", label: "Guidelines" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+</DocTabs>

@@ -1,24 +1,22 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
 import config from "@/config/site"
 import { id } from "zod/locales"
 import * as BadgeStories from "./Badge.stories"
-import { Canvas } from "@clera/docs"
-import { DocInfo } from "@clera/docs"
-import { TableOfContents } from "@clera/docs"
-import { DocsLayout, PropsTable } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { FewBadgesPreview, ManyBadgesPreview, NavCountScene, SentenceLabelPreview, ShortLabelPreview, TaskListScene } from "./badgeUsage"
 
 <Meta title="UI/Badge" of={BadgeStories} />
 
+<DocTabs>
+# Badge
+
+A small, visually distinct element used to highlight or label items.
+
+<DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    # Badge
-
-    A small, visually distinct element used to highlight or label items.
-    <DocInfo importStatement={`import { Badge } from '@clera-ui/badge'`} sourcePath={`components/badge`} />
-
-    <br />
-
-    ## **Purpose and Context**
+    ## **Overview**
 
     Badges are used to draw attention to specific elements or pieces of information within an interface. They provide a concise way to convey status, category, or other relevant details. Use them to:
 
@@ -35,9 +33,9 @@ import { DocsLayout, PropsTable } from "@clera/docs"
     -   **Icon**: Add an icon to further enhance the badge's visual communication.
     -   **Icon Position**: Place the icon on the left or right side of the badge.
 
-    ## **Examples**
+    <br />
 
-    ### **Basic**
+    ## **Basic**
 
     Basic usage of the Badge component with default props.
 
@@ -48,7 +46,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Badge } from '@clera-ui/badge'
+          import { Badge } from '@clera/ui'
 
           const BadgeBasicExample = () => {
             return <Badge>Feature</Badge>
@@ -61,7 +59,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ### **Solid Variants**
+    ## **Solid Variants**
 
     Showcasing the different solid variant options for the Badge component. Solid variants provide a more prominent appearance to draw attention.
 
@@ -72,7 +70,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Badge } from '@clera-ui/badge'
+          import { Badge } from '@clera/ui'
 
           const BadgeVariantsExample = () => {
             return (
@@ -94,7 +92,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
     
     <br />
 
-    ### **Outline Variants**
+    ## **Outline Variants**
 
     Showcasing the different outline variant options for the Badge component. Outline variants provide a more subtle appearance while still conveying the intended meaning.
 
@@ -105,7 +103,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Badge } from '@clera-ui/badge'
+          import { Badge } from '@clera/ui'
 
           const BadgeVariantsExample = () => {
             return (
@@ -127,7 +125,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ### **Sizes**
+    ## **Sizes**
 
     Demonstrating the different size options for the Badge component.
 
@@ -138,7 +136,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Badge } from '@clera-ui/badge'
+          import { Badge } from '@clera/ui'
 
           const BadgeSizesExample = () => {
             return (
@@ -158,7 +156,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ### **Rounded**
+    ## **Rounded**
 
     Illustrating the different rounded corner options for the Badge component.
 
@@ -169,7 +167,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Badge } from '@clera-ui/badge'
+          import { Badge } from '@clera/ui'
 
           const BadgeRoundedExample = () => {
             return (
@@ -189,7 +187,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ### **With Icon**
+    ## **With Icon**
 
     Displaying the Badge component with icons on the left and right sides.
 
@@ -200,7 +198,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Badge } from '@clera-ui/badge'
+          import { Badge } from '@clera/ui'
           import { FiUser, FiArrowRight } from 'react-icons/fi'
 
           const BadgeWithIconExample = () => {
@@ -216,6 +214,49 @@ import { DocsLayout, PropsTable } from "@clera/docs"
         `} />
       </Canvas.Source>
     </Canvas>
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "overview", label: "Overview" },
+        { id: "basic", label: "Basic" },
+        { id: "solid-variants", label: "Solid Variants" },
+        { id: "outline-variants", label: "Outline Variants" },
+        { id: "sizes", label: "Sizes" },
+        { id: "rounded", label: "Rounded" },
+        { id: "with-icon", label: "With Icon" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    <br />
+
+    ## **Import**
+
+    <DocInfo importStatement={`import { Badge } from '@clera/ui'`} sourcePath={`components/badge`} />
 
     <br />
 
@@ -224,6 +265,8 @@ import { DocsLayout, PropsTable } from "@clera/docs"
     Below is a comprehensive list of all the props available for the Badge component, along with their types, default values, and descriptions.
 
     <PropsTable />
+
+    <br />
 
     ## **FAQ**
 
@@ -273,67 +316,139 @@ import { DocsLayout, PropsTable } from "@clera/docs"
   <div>
     <TableOfContents
       items={[
-        {
-          id: "purpose-and-context",
-          label: "Purpose and Context"
-        },
-        {
-          id: "examples",
-          label: "Examples",
-          children: [
-            {
-              id: "basic",
-              label: "Basic"
-            },
-            {
-              id: "variants",
-              label: "Solid Variants"
-            },
-            {
-              id: "outline-variants",
-              label: "Outline Variants"
-            },
-            {
-              id: "sizes",
-              label: "Sizes"
-            },
-            {
-              id: "rounded",
-              label: "Rounded"
-            },
-            {
-              id: "with-icon",
-              label: "With Icon"
-            }
-          ]
-        },
-        {
-          id: "api",
-          label: "API"
-        },
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
+        { id: "api", label: "API" },
         {
           id: "faq",
           label: "FAQ",
           children: [
             {
               id: "what-are-the-different-badge-variants-available",
-              label: "What are the different..."
-            },
-            {
-              id: "how-do-i-change-the-size-of-a-badge",
-              label: "How do I change the size..."
-            },
-            {
-              id: "how-do-i-control-the-badge-s-border-radius",
-              label: "How do I control the badge's..."
-            },
-            {
-              id: "how-do-i-add-an-icon-to-a-badge",
-              label: "How do I add an icon..."
+              label: "What are the different badge variants available?",
+              children: [
+                { id: "how-do-i-change-the-size-of-a-badge", label: "How do I change the size of a badge?" },
+                { id: "how-do-i-control-the-badges-border-radius", label: "How do I control the badge's border radius?" },
+                { id: "how-do-i-add-an-icon-to-a-badge", label: "How do I add an icon to a badge?" }
+              ]
             }
           ]
-        },
+        }
       ]}
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use a badge to label something with a short status, a category or a count.
+
+    -   The status of a task, an invoice or an order.
+    -   A count next to a navigation item.
+    -   A tag like "New" or "Beta".
+
+    <br />
+
+    ## **Where it fits**
+
+    ### **Status in a list**
+
+    <UsageScene label="Tasks" title="Status in a list" description="Each row ends with a badge, and the color follows the meaning of the status.">
+      <TaskListScene />
+    </UsageScene>
+
+    ### **Counts in navigation**
+
+    <UsageScene label="Mail" title="Counts in navigation" description="A neutral badge shows how many items wait in each place.">
+      <NavCountScene />
+    </UsageScene>
+
+    <br />
+
+    ## **When not to use**
+
+    -   For an action. Use `Button`.
+    -   For a message with a sentence or more. Use `Alert`.
+    -   To show progress. Use `Progress`.
+
+    <br />
+
+    ## **Do and Don't**
+
+    ### **Keep labels short**
+
+    <DoDont>
+      <Do caption="Use one or two words that can be read at a glance.">
+        <ShortLabelPreview />
+      </Do>
+      <Dont caption="Put a sentence in a badge. It stops reading like a label.">
+        <SentenceLabelPreview />
+      </Dont>
+    </DoDont>
+
+    ### **Use few badges per item**
+
+    <DoDont>
+      <Do caption="Show the one badge that matters most.">
+        <FewBadgesPreview />
+      </Do>
+      <Dont caption="Add a badge for every attribute. Nothing stands out any more.">
+        <ManyBadgesPreview />
+      </Dont>
+    </DoDont>
+
+    <br />
+
+    ## **Guidelines**
+
+    ### **Color**
+
+    -   Tie each variant to one meaning across the product, like success for done and destructive for blocked.
+    -   Use `light` or an outline variant for counts and neutral tags.
+
+    ### **Content**
+
+    -   Write labels in sentence case and keep the same wording everywhere, like "In review" and never "Reviewing" elsewhere.
+    -   Add an `icon` only when it makes the meaning clearer.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "status-in-a-list", label: "Status in a list" },
+            { id: "counts-in-navigation", label: "Counts in navigation" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "keep-labels-short", label: "Keep labels short" },
+            { id: "use-few-badges-per-item", label: "Use few badges per item" }
+          ]
+        },
+        {
+          id: "guidelines",
+          label: "Guidelines",
+          children: [
+            { id: "color", label: "Color" },
+            { id: "content", label: "Content" }
+          ]
+        }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+</DocTabs>

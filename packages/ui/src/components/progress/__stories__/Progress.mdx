@@ -1,22 +1,20 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
 import * as ProgressStories from "./Progress.stories"
-import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { BareBarPreview, FakeValuePreview, ImportScene, IndeterminatePreview, LabeledBarPreview } from "./progressUsage"
 
 <Meta title="UI/Progress/Progress Bar" of={ProgressStories} />
 
+<DocTabs>
+# Progress Bar
+
+A bar that shows how far along a task is, or that something is still working when the amount is unknown.
+
+<DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    # Progress Bar
-
-    A bar that shows how far along a task is, or that something is still working when the amount is unknown.
-    <DocInfo
-      importStatement={`import { Progress } from '@clera-ui/progress'`}
-      sourcePath={`components/progress`}
-    />
-
-    <br />
-
-    ## **Purpose and Context**
+    ## **Overview**
 
     Use Progress for tasks that take more than a moment, like uploads, imports or multi step flows. It is built on Radix Progress, so it has the `progressbar` role and the right ARIA values out of the box.
 
@@ -28,9 +26,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     <br />
 
-    ## **Examples**
-
-    ### **Default**
+    ## **Default**
 
     <Canvas>
       <Canvas.Story>
@@ -39,7 +35,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Progress } from '@clera-ui/progress'
+          import { Progress } from '@clera/ui'
 
           const ProgressExample = () => {
             return <Progress value={40} aria-label="Upload progress" />
@@ -50,7 +46,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     <br />
 
-    ### **With Label**
+    ## **With Label**
 
     Add a label and show the value when people need to read the exact amount.
 
@@ -68,7 +64,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     <br />
 
-    ### **Indeterminate**
+    ## **Indeterminate**
 
     Use it while the total is still unknown. The animation stops for people who prefer reduced motion.
 
@@ -86,7 +82,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     <br />
 
-    ### **Variants**
+    ## **Variants**
 
     Match the color to the meaning, for example `success` when a task is done or `destructive` when it is failing.
 
@@ -109,7 +105,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     <br />
 
-    ### **Sizes**
+    ## **Sizes**
 
     <Canvas>
       <Canvas.Story>
@@ -128,7 +124,7 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
 
     <br />
 
-    ### **Custom Format**
+    ## **Custom Format**
 
     Set `max` and `formatValue` when the progress is counted in steps or items.
 
@@ -149,33 +145,161 @@ import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera
         `} />
       </Canvas.Source>
     </Canvas>
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "overview", label: "Overview" },
+        { id: "default", label: "Default" },
+        { id: "with-label", label: "With Label" },
+        { id: "indeterminate", label: "Indeterminate" },
+        { id: "variants", label: "Variants" },
+        { id: "sizes", label: "Sizes" },
+        { id: "custom-format", label: "Custom Format" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    <br />
+
+    ## **Import**
+
+    <DocInfo
+      importStatement={`import { Progress } from '@clera/ui'`}
+      sourcePath={`components/progress`}
+    />
 
     <br />
 
     ## **API**
 
     <PropsTable />
-
   </div>
 
   <div>
     <TableOfContents
       items={[
-        { id: "purpose-and-context", label: "Purpose and Context" },
-        {
-          id: "examples",
-          label: "Examples",
-          children: [
-            { id: "default", label: "Default" },
-            { id: "with-label", label: "With Label" },
-            { id: "indeterminate", label: "Indeterminate" },
-            { id: "variants", label: "Variants" },
-            { id: "sizes", label: "Sizes" },
-            { id: "custom-format", label: "Custom Format" }
-          ]
-        },
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
         { id: "api", label: "API" }
       ]}
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use a progress bar for a task that takes more than a moment and has a known end.
+
+    -   Uploads and imports.
+    -   Exports and reports that run on the server.
+    -   Steps through a long flow, like setup.
+
+    <br />
+
+    ## **Where it fits**
+
+    ### **Contact import**
+
+    <UsageScene label="Contacts" title="Contact import" description="A labeled bar with the percent, and a line that tells people they can leave.">
+      <ImportScene />
+    </UsageScene>
+
+    <br />
+
+    ## **When not to use**
+
+    -   For waiting under a second. Show nothing, or a spinner on the button.
+    -   For loading page content. Use `Skeleton`.
+    -   Inside small spaces like table cells. Use `ProgressCircle`.
+
+    <br />
+
+    ## **Do and Don't**
+
+    ### **Label the bar**
+
+    <DoDont>
+      <Do caption="Say what is in progress with label, and show the value when it helps.">
+        <LabeledBarPreview />
+      </Do>
+      <Dont caption="Show a bare bar. People do not know what they are waiting for.">
+        <BareBarPreview />
+      </Dont>
+    </DoDont>
+
+    ### **Be honest about progress**
+
+    <DoDont>
+      <Do caption="Pass null when you can not measure progress, so the bar animates instead.">
+        <IndeterminatePreview />
+      </Do>
+      <Dont caption="Show a made up value. A bar stuck at 99% breaks trust.">
+        <FakeValuePreview />
+      </Dont>
+    </DoDont>
+
+    <br />
+
+    ## **Guidelines**
+
+    -   Use `success` when the task is done and `destructive` when it fails, with a message next to it.
+    -   Keep one bar per task, and remove it soon after the task ends.
+    -   Use `formatValue` to show units people understand, like "640 of 1,000 rows".
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "contact-import", label: "Contact import" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "label-the-bar", label: "Label the bar" },
+            { id: "be-honest-about-progress", label: "Be honest about progress" }
+          ]
+        },
+        { id: "guidelines", label: "Guidelines" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+</DocTabs>

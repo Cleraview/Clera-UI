@@ -1,26 +1,20 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
 import * as DialogStories from "./Dialog.stories"
-import { Canvas } from "@clera/docs"
-import { DocInfo } from "@clera/docs"
-import { TableOfContents } from "@clera/docs"
-import { DocsLayout, PropsTable } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { EditProfileScene, SingleDialogPreview, StackedDialogsPreview, TitledDialogPreview, UntitledDialogPreview } from "./dialogUsage"
 
 <Meta title="UI/Dialog" of={DialogStories} />
 
+<DocTabs>
+# Dialog
+
+A modal component for displaying structured content, forms, or confirmation flows.
+
+<DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    # Dialog
-
-    A modal component for displaying structured content, forms, or confirmation flows.
-
-    <DocInfo
-      importStatement={`import Dialog from '@clera-ui/dialog'`}
-      sourcePath={`components/dialog`}
-    />
-
-    <br />
-
-    ## **Purpose and Context**
+    ## **Overview**
 
     The `Dialog` component presents content in a focused overlay, blocking interaction with the background until dismissed.  
     It is typically used to confirm user actions, edit content, display forms, or show detailed information without leaving the current view.
@@ -32,9 +26,9 @@ import { DocsLayout, PropsTable } from "@clera/docs"
     - **Close control** visibility.
     - Supports **loading states** for async actions.
 
-    ## **Examples**
+    <br />
 
-    ### **Default**
+    ## **Default**
 
     A standard centered dialog.
 
@@ -46,8 +40,8 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       <Canvas.Source>
         <Source dark code={`
           import { useState } from 'react'
-          import { Button } from '@clera-ui/button'
-          import Dialog from '@clera-ui/dialog'
+          import { Button } from '@clera/ui'
+          import Dialog from '@clera/ui'
 
           const Example = () => {
             const [open, setOpen] = useState(false)
@@ -68,7 +62,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ### **Position Variants**
+    ## **Position Variants**
 
     Dialog can appear at different vertical positions on screen.
 
@@ -88,7 +82,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ### **Large Dialog**
+    ## **Large Dialog**
 
     A larger dialog variant for complex content layouts.
 
@@ -110,7 +104,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ### **With Footer**
+    ## **With Footer**
 
     Example showing actions in the footer for confirmation flows.
 
@@ -136,7 +130,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ### **Full Screen**
+    ## **Full Screen**
 
     `size="full"` fills the whole screen with no corners or shadow, for viewers, editors and flows that need all the room. Pair it with these props:
 
@@ -187,6 +181,51 @@ import { DocsLayout, PropsTable } from "@clera/docs"
         `} />
       </Canvas.Source>
     </Canvas>
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "overview", label: "Overview" },
+        { id: "default", label: "Default" },
+        { id: "position-variants", label: "Position Variants" },
+        { id: "large-dialog", label: "Large Dialog" },
+        { id: "with-footer", label: "With Footer" },
+        { id: "full-screen", label: "Full Screen" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    <br />
+
+    ## **Import**
+
+    <DocInfo
+      importStatement={`import Dialog from '@clera/ui'`}
+      sourcePath={`components/dialog`}
+    />
 
     <br />
 
@@ -195,6 +234,8 @@ import { DocsLayout, PropsTable } from "@clera/docs"
     All available props for the Dialog component.
 
     <PropsTable />
+
+    <br />
 
     ## **FAQ**
 
@@ -251,34 +292,134 @@ import { DocsLayout, PropsTable } from "@clera/docs"
   <div>
     <TableOfContents
       items={[
-        {
-          id: "purpose-and-context",
-          label: "Purpose and Context",
-        },
-        {
-          id: "examples",
-          label: "Examples",
-          children: [
-            { id: "default", label: "Default" },
-            { id: "position-variants", label: "Position Variants" },
-            { id: "large-dialog", label: "Large Dialog" },
-            { id: "with-footer", label: "With Footer" },
-            { id: "full-screen", label: "Full Screen" },
-          ],
-        },
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
         { id: "api", label: "API" },
         {
           id: "faq",
           label: "FAQ",
           children: [
-            { id: "how-do-i-control-the-dialog-visibility", label: "Control visibility" },
-            { id: "how-can-i-customize-dialog-size", label: "Customize size" },
-            { id: "can-i-move-the-dialog-to-the-top-or-bottom", label: "Position control" },
-            { id: "how-do-i-show-a-footer-section", label: "Footer usage" },
-            { id: "how-to-display-a-loading-state-for-async-actions", label: "Loading state" },
-          ],
-        },
+            {
+              id: "how-do-i-control-the-dialog-visibility",
+              label: "How do I control the dialog visibility?",
+              children: [
+                { id: "how-can-i-customize-dialog-size", label: "How can I customize dialog size?" },
+                { id: "can-i-move-the-dialog-to-the-top-or-bottom", label: "Can I move the dialog to the top or bottom?" },
+                { id: "how-do-i-show-a-footer-section", label: "How do I show a footer section?" },
+                { id: "how-to-display-a-loading-state-for-async-actions", label: "How to display a loading state for async actions?" }
+              ]
+            }
+          ]
+        }
       ]}
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use a dialog for a short, focused task that should not take people away from the page.
+
+    -   Editing a few fields, like a profile or a name.
+    -   Creating something small, like a project or an invite.
+    -   Showing details that need full attention for a moment.
+
+    <br />
+
+    ## **Where it fits**
+
+    ### **Edit form**
+
+    <UsageScene label="Account" title="Edit form" description="The page behind is dimmed. The dialog has a title, the fields and the actions at the bottom.">
+      <EditProfileScene />
+    </UsageScene>
+
+    <br />
+
+    ## **When not to use**
+
+    -   To confirm a destructive action. Use `AlertDialog`.
+    -   For long or multi step flows. Use a page.
+    -   For side details people want to keep open while they work. Use `Drawer`.
+
+    <br />
+
+    ## **Do and Don't**
+
+    ### **Give it a title**
+
+    <DoDont>
+      <Do caption="Start with a title that names the task. Screen readers announce it when the dialog opens.">
+        <TitledDialogPreview />
+      </Do>
+      <Dont caption="Leave out the title. People lose track of what the dialog is for.">
+        <UntitledDialogPreview />
+      </Dont>
+    </DoDont>
+
+    ### **One dialog at a time**
+
+    <DoDont>
+      <Do caption="Fit the task into one dialog.">
+        <SingleDialogPreview />
+      </Do>
+      <Dont caption="Open a dialog on top of another dialog. It gets hard to know where you are and how to get out.">
+        <StackedDialogsPreview />
+      </Dont>
+    </DoDont>
+
+    <br />
+
+    ## **Guidelines**
+
+    ### **Size and position**
+
+    -   Pick the smallest `size` that fits the content. Use `full` for media and large editors.
+    -   Keep the default `center` position in most cases.
+
+    ### **Actions**
+
+    -   Put the actions in the footer, with the primary one last.
+    -   Show `loading` while the action runs and keep the dialog open until it finishes.
+    -   Keep the close button, so there is always a clear way out.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "edit-form", label: "Edit form" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "give-it-a-title", label: "Give it a title" },
+            { id: "one-dialog-at-a-time", label: "One dialog at a time" }
+          ]
+        },
+        {
+          id: "guidelines",
+          label: "Guidelines",
+          children: [
+            { id: "size-and-position", label: "Size and position" },
+            { id: "actions", label: "Actions" }
+          ]
+        }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+</DocTabs>

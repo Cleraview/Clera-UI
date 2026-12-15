@@ -1,27 +1,22 @@
 import { Meta, Story, ArgTypes, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
 import config from "@/config/site"
 import * as ContextMenuStories from "./ContextMenu.stories"
-import { Canvas } from "@clera/docs"
-import { DocInfo } from "@clera/docs"
-import { TableOfContents } from "@clera/docs"
-import { DocsLayout } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, TableOfContents, UsageScene } from "@clera/docs"
+import { FileListScene, GroupedMenuPreview, HiddenOnlyPreview, LongMenuPreview, VisibleTriggerPreview } from "./contextMenuUsage"
 
 <Meta title="UI/Context Menu" of={ContextMenuStories} />
 
+<DocTabs>
+# Context Menu
+
+A menu displayed at the pointer's location when a user right-clicks a trigger element.
+It supports nested submenus, selection states (checkbox/radio), and keyboard shortcuts.
+
+<DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    # Context Menu
-
-    A menu displayed at the pointer's location when a user right-clicks a trigger element. 
-    It supports nested submenus, selection states (checkbox/radio), and keyboard shortcuts.
-    <DocInfo 
-      importStatement={`import { ContextMenu, ContextMenuItem } from '@clera/ui'`} 
-      sourcePath={`components/context-menu`} 
-    />
-    
-    <br />
-
-    ## **Purpose and Context**
+    ## **Overview**
 
     The `ContextMenu` component is a high-level abstraction built on top of Radix UI primitives.
     It simplifies the creation of right-click interactions using a data-driven approach.
@@ -35,28 +30,7 @@ import { DocsLayout } from "@clera/docs"
 
     <br />
 
-    ## **Component Structure**
-
-    The system offers two ways to build menus:
-
-    ### **1. The Smart `ContextMenu` (Recommended)**
-    A single component that takes an `items` array and handles rendering, nesting, and positioning automatically.
-    -   **`ContextMenu`**: The smart wrapper. Accepts `trigger` and `items`.
-    -   **`ContextMenuItemDef`**: The configuration object for defining items.
-
-    ### **2. The Primitives (Advanced)**
-    Direct access to the underlying Radix UI components for manual composition.
-    -   **`ContextMenuRoot`**: Root component.
-    -   **`ContextMenuTrigger`**: The area that listens for the right-click.
-    -   **`ContextMenuContent`**: The popover container.
-    -   **`ContextMenuItem`**: Individual items.
-    -   **`ContextMenuCheckboxItem`**: Items with selection state.
-
-    <br />
-
-    ## **Examples**
-
-    ### **Simple**
+    ## **Simple**
 
     A standard menu with icons, labels, shortcuts, and separators.
     <Canvas>
@@ -96,7 +70,7 @@ import { DocsLayout } from "@clera/docs"
 
     <br />
 
-    ### **Icons & Nested Submenus**
+    ## **Icons & Nested Submenus**
 
     The `ContextMenu` component automatically detects nested `children` in your items array and renders them as cascading submenus.
     <Canvas>
@@ -147,7 +121,7 @@ import { DocsLayout } from "@clera/docs"
 
     <br />
 
-    ### **Checkboxes & Radios**
+    ## **Checkboxes & Radios**
 
     Use the `checkbox` or `radio` type to create stateful options within the menu.
     <Canvas>
@@ -203,6 +177,68 @@ import { DocsLayout } from "@clera/docs"
         `} />
       </Canvas.Source>
     </Canvas>
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "overview", label: "Overview" },
+        { id: "simple", label: "Simple" },
+        { id: "icons--nested-submenus", label: "Icons & Nested Submenus" },
+        { id: "checkboxes--radios", label: "Checkboxes & Radios" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    <br />
+
+    ## **Import**
+
+    <DocInfo 
+      importStatement={`import { ContextMenu, ContextMenuItem } from '@clera/ui'`} 
+      sourcePath={`components/context-menu`} 
+    />
+
+    <br />
+
+    ## **Component Structure**
+
+    The system offers two ways to build menus:
+
+    ### **1. The Smart `ContextMenu` (Recommended)**
+    A single component that takes an `items` array and handles rendering, nesting, and positioning automatically.
+    -   **`ContextMenu`**: The smart wrapper. Accepts `trigger` and `items`.
+    -   **`ContextMenuItemDef`**: The configuration object for defining items.
+
+    ### **2. The Primitives (Advanced)**
+    Direct access to the underlying Radix UI components for manual composition.
+    -   **`ContextMenuRoot`**: Root component.
+    -   **`ContextMenuTrigger`**: The area that listens for the right-click.
+    -   **`ContextMenuContent`**: The popover container.
+    -   **`ContextMenuItem`**: Individual items.
+    -   **`ContextMenuCheckboxItem`**: Items with selection state.
 
     <br />
 
@@ -309,44 +345,22 @@ import { DocsLayout } from "@clera/docs"
   <div>
     <TableOfContents
       items={[
-        {
-          id: "purpose-and-context",
-          label: "Purpose and Context"
-        },
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
         {
           id: "component-structure",
-          label: "Component Structure"
-        },
-        {
-          id: "examples",
-          label: "Examples",
+          label: "Component Structure",
           children: [
-            {
-              id: "simple",
-              label: "Simple"
-            },
-            {
-              id: "icons--nested-submenus",
-              label: "Icons & Submenus"
-            },
-            {
-              id: "checkboxes--radios",
-              label: "Checkboxes & Radios"
-            }
+            { id: "1-the-smart-contextmenu-recommended", label: "1. The Smart ContextMenu (Recommended)" },
+            { id: "2-the-primitives-advanced", label: "2. The Primitives (Advanced)" }
           ]
         },
         {
           id: "api",
           label: "API",
           children: [
-            {
-              id: "contextmenu-props",
-              label: "ContextMenu Props"
-            },
-            {
-              id: "contextmenuitemdef-type",
-              label: "Item Definition Type"
-            }
+            { id: "contextmenu-props", label: "ContextMenu Props" },
+            { id: "contextmenuitemdef-type", label: "ContextMenuItemDef Type" }
           ]
         },
         {
@@ -355,15 +369,11 @@ import { DocsLayout } from "@clera/docs"
           children: [
             {
               id: "1-why-isnt-my-trigger-working",
-              label: "Trigger issues..."
-            },
-            {
-              id: "2-can-i-use-the-primitives-directly",
-              label: "Using primitives..."
-            },
-            {
-              id: "3-how-do-i-disable-items",
-              label: "Disabling items..."
+              label: "1. Why isn't my trigger working?",
+              children: [
+                { id: "2-can-i-use-the-primitives-directly", label: "2. Can I use the primitives directly?" },
+                { id: "3-how-do-i-disable-items", label: "3. How do I disable items?" }
+              ]
             }
           ]
         }
@@ -371,3 +381,96 @@ import { DocsLayout } from "@clera/docs"
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use a context menu for shortcuts to actions on the thing under the pointer.
+
+    -   Rows in a file list or a table.
+    -   Items on a canvas or in a tree.
+    -   Apps where people expect desktop habits, like right click.
+
+    <br />
+
+    ## **Where it fits**
+
+    ### **File list**
+
+    <UsageScene label="Drive" title="File list" description="Right click on a file opens its actions next to the pointer, with the destructive one last.">
+      <FileListScene />
+    </UsageScene>
+
+    <br />
+
+    ## **When not to use**
+
+    -   As the only way to reach an action. Many people never right click, and touch screens need a long press.
+    -   For menus opened from a button. Use `Dropdown`.
+
+    <br />
+
+    ## **Do and Don't**
+
+    ### **Offer another way in**
+
+    <DoDont>
+      <Do caption="Repeat the same actions behind a visible more button.">
+        <VisibleTriggerPreview />
+      </Do>
+      <Dont caption="Hide actions behind right click only. People who do not know the trick never find them.">
+        <HiddenOnlyPreview />
+      </Dont>
+    </DoDont>
+
+    ### **Keep it short and grouped**
+
+    <DoDont>
+      <Do caption="Keep a few actions, group them with separators and put destructive ones last.">
+        <GroupedMenuPreview />
+      </Do>
+      <Dont caption="List every possible action in one long run.">
+        <LongMenuPreview />
+      </Dont>
+    </DoDont>
+
+    <br />
+
+    ## **Guidelines**
+
+    -   Show the most common action first.
+    -   Use the same labels and order as the menu behind the more button.
+    -   Use submenus sparingly, and never more than one level deep.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "file-list", label: "File list" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "offer-another-way-in", label: "Offer another way in" },
+            { id: "keep-it-short-and-grouped", label: "Keep it short and grouped" }
+          ]
+        },
+        { id: "guidelines", label: "Guidelines" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+</DocTabs>

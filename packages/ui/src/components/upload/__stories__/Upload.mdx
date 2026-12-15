@@ -1,21 +1,12 @@
 import { Meta, Story, Source } from '@storybook/addon-docs/blocks'
+import { MdTerminal } from "react-icons/md"
 import * as UploadStories from './Upload.stories'
 import * as FilePickerStories from '../../../hooks/use-file-picker/__stories__/useFilePicker.stories'
 import FilePickerDoc, { toc as filePickerToc } from '../../../hooks/use-file-picker/__stories__/_useFilePicker.mdx'
 import * as QueueStories from '../../../hooks/use-upload-queue/__stories__/useUploadQueue.stories'
 import QueueDoc, { toc as queueToc } from '../../../hooks/use-upload-queue/__stories__/_useUploadQueue.mdx'
-import {
-  Canvas,
-  DocInfo,
-  DocsLayout,
-  DocSeparator,
-  DocTab,
-  DocTabs,
-  NestedDoc,
-  prefixToc,
-  PropsTable,
-  TableOfContents,
-} from '@clera/docs'
+import { Canvas, CodeBlock, Do, DocInfo, DocSeparator, DocsLayout, DocTab, DocTabs, DoDont, Dont, NestedDoc, prefixToc, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { HiddenLimitsPreview, StatedLimitsPreview, SupportFormScene } from "./uploadUsage"
 
 <Meta title="UI/Upload" of={UploadStories} />
 
@@ -24,17 +15,10 @@ import {
 
 A drop area for picking files, with type, size and count checks and a list of the files being uploaded.
 
-<DocTab id="component" label="Component">
+<DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    <DocInfo
-      importStatement={`import { Upload } from '@clera-ui/upload'`}
-      sourcePath={`components/upload`}
-    />
-
-    <br />
-
-    ## **Purpose and Context**
+    ## **Overview**
 
     Upload handles choosing files and showing their progress. It never talks to a server itself. You give it one function that sends a file, so it works with any backend, like presigned S3 URLs, a REST endpoint, GraphQL or the AWS SDK.
 
@@ -44,9 +28,7 @@ A drop area for picking files, with type, size and count checks and a list of th
 
     <br />
 
-    ## **Examples**
-
-    ### **Default**
+    ## **Default**
 
     <Canvas>
       <Canvas.Story>
@@ -55,7 +37,7 @@ A drop area for picking files, with type, size and count checks and a list of th
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Upload } from '@clera-ui/upload'
+          import { Upload } from '@clera/ui'
 
           const UploadExample = () => {
             return (
@@ -72,7 +54,7 @@ A drop area for picking files, with type, size and count checks and a list of th
 
     <br />
 
-    ### **Interactive**
+    ## **Interactive**
 
     Pass `upload`, a function that sends one file and returns your API response. Upload calls it for each file that passes the checks, shows the progress it reports and handles retry and cancel. Removing a file while it uploads aborts the request through `signal`.
 
@@ -83,7 +65,7 @@ A drop area for picking files, with type, size and count checks and a list of th
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Upload } from '@clera-ui/upload'
+          import { Upload } from '@clera/ui'
           import { createXhrUploader } from '@clera/ui/hooks'
 
           const upload = createXhrUploader({
@@ -97,7 +79,7 @@ A drop area for picking files, with type, size and count checks and a list of th
 
     <br />
 
-    ### **Sources**
+    ## **Sources**
 
     Add buttons for other places to pick files from with `sources`. Upload does not talk to any provider itself. Your app opens the provider's own picker in `onSelect`, which keeps keys, sign in and provider code out of the component library.
 
@@ -137,7 +119,7 @@ A drop area for picking files, with type, size and count checks and a list of th
 
     <br />
 
-    ### **Restricted**
+    ## **Restricted**
 
     Limit the type, size and number of files. Rejected files show a message and are passed to `onFilesRejected`.
 
@@ -161,7 +143,7 @@ A drop area for picking files, with type, size and count checks and a list of th
 
     <br />
 
-    ### **Single File**
+    ## **Single File**
 
     With `multiple` off, only the first file is kept. Use `size="sm"` for tighter spaces like forms.
 
@@ -185,7 +167,7 @@ A drop area for picking files, with type, size and count checks and a list of th
 
     <br />
 
-    ### **Variants**
+    ## **Variants**
 
     `variant` sets the border of the drop area. `dashed` is the default, `solid` draws a full outline and `ghost` drops the outline for a tinted background.
 
@@ -205,7 +187,7 @@ A drop area for picking files, with type, size and count checks and a list of th
 
     <br />
 
-    ### **Customized**
+    ## **Customized**
 
     Change the content with `icon`, `title`, `description` and `browseLabel`, and the look of each part with `classNames`.
 
@@ -242,7 +224,7 @@ A drop area for picking files, with type, size and count checks and a list of th
 
     <br />
 
-    ### **With Files**
+    ## **With Files**
 
     <Canvas>
       <Canvas.Story>
@@ -266,7 +248,7 @@ A drop area for picking files, with type, size and count checks and a list of th
 
     <br />
 
-    ### **Cards**
+    ## **Cards**
 
     Set `layout="cards"` to show files as thumbnails in a row that scrolls sideways.
 
@@ -290,7 +272,7 @@ A drop area for picking files, with type, size and count checks and a list of th
 
     <br />
 
-    ### **Horizontal Cards**
+    ## **Horizontal Cards**
 
     `cardOrientation` sets the shape of each card and `orientation` sets the direction the group scrolls. Mix them freely, for example horizontal cards in a vertical list.
 
@@ -314,7 +296,7 @@ A drop area for picking files, with type, size and count checks and a list of th
 
     <br />
 
-    ### **Items Placement**
+    ## **Items Placement**
 
     `itemsPlacement` moves the file list around the drop area. `bottom` is the default, `top` puts it above, and `start` and `end` put it beside the drop area. Side placements stack again when the container gets narrower than about 30rem.
 
@@ -333,7 +315,7 @@ A drop area for picking files, with type, size and count checks and a list of th
 
     <br />
 
-    ### **With Confirmation**
+    ## **With Confirmation**
 
     Remove and retry run right away by default. Set `confirmRemove` or `confirmRetry` to ask first. Each takes `true`, an object with your own copy, or a function that gets the item so the dialog can name the file.
 
@@ -361,7 +343,7 @@ A drop area for picking files, with type, size and count checks and a list of th
 
     <br />
 
-    ### **Disabled**
+    ## **Disabled**
 
     <Canvas>
       <Canvas.Story>
@@ -524,38 +506,25 @@ A drop area for picking files, with type, size and count checks and a list of th
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
-
-    ## **API**
-
-    <PropsTable />
-
   </div>
 
   <div>
     <TableOfContents
       items={[
-        { id: "purpose-and-context", label: "Purpose and Context" },
-        {
-          id: "examples",
-          label: "Examples",
-          children: [
-            { id: "default", label: "Default" },
-            { id: "interactive", label: "Interactive" },
-            { id: "sources", label: "Sources" },
-            { id: "restricted", label: "Restricted" },
-            { id: "single-file", label: "Single File" },
-            { id: "variants", label: "Variants" },
-            { id: "customized", label: "Customized" },
-            { id: "with-files", label: "With Files" },
-            { id: "cards", label: "Cards" },
-            { id: "horizontal-cards", label: "Horizontal Cards" },
-            { id: "items-placement", label: "Items Placement" },
-            { id: "with-confirmation", label: "With Confirmation" },
-            { id: "disabled", label: "Disabled" }
-          ]
-        },
+        { id: "overview", label: "Overview" },
+        { id: "default", label: "Default" },
+        { id: "interactive", label: "Interactive" },
+        { id: "sources", label: "Sources" },
+        { id: "restricted", label: "Restricted" },
+        { id: "single-file", label: "Single File" },
+        { id: "variants", label: "Variants" },
+        { id: "customized", label: "Customized" },
+        { id: "with-files", label: "With Files" },
+        { id: "cards", label: "Cards" },
+        { id: "horizontal-cards", label: "Horizontal Cards" },
+        { id: "items-placement", label: "Items Placement" },
+        { id: "with-confirmation", label: "With Confirmation" },
+        { id: "disabled", label: "Disabled" },
         {
           id: "uploading",
           label: "Uploading",
@@ -571,8 +540,133 @@ A drop area for picking files, with type, size and count checks and a list of th
             { id: "in-a-dialog", label: "In a Dialog" },
             { id: "chat-composer", label: "Chat Composer" }
           ]
-        },
+        }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    <br />
+
+    ## **Import**
+
+    <DocInfo
+      importStatement={`import { Upload } from '@clera/ui'`}
+      sourcePath={`components/upload`}
+    />
+
+    <br />
+
+    ## **API**
+
+    <PropsTable />
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
         { id: "api", label: "API" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use upload when people add files from their device.
+
+    -   Attachments in a form, like a support request.
+    -   Importing a file, like a CSV of contacts.
+    -   Adding photos or documents to a record.
+
+    <br />
+
+    ## **Where it fits**
+
+    ### **Support form**
+
+    <UsageScene label="Help" title="Support form" description="A drop area inside the form that states its limits, with the added files listed under it.">
+      <SupportFormScene />
+    </UsageScene>
+
+    <br />
+
+    ## **When not to use**
+
+    -   To show files that are already attached and can not change. Use `Attachment`.
+    -   For one avatar picture. A button that opens the file picker is lighter.
+
+    <br />
+
+    ## **Do and Don't**
+
+    ### **State the limits**
+
+    <DoDont>
+      <Do caption="Say which file types and sizes are allowed before people pick a file.">
+        <StatedLimitsPreview />
+      </Do>
+      <Dont caption="Keep the limits hidden. People only learn them when a file is rejected.">
+        <HiddenLimitsPreview />
+      </Dont>
+    </DoDont>
+
+    <br />
+
+    ## **Guidelines**
+
+    -   Set `accept`, `maxSize` and `maxFiles` to match what the server takes, and mention them in `description`.
+    -   Explain every rejected file with `onFilesRejected`, next to the upload area.
+    -   Let people retry failed uploads and remove files they added by mistake.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "support-form", label: "Support form" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "state-the-limits", label: "State the limits" }
+          ]
+        },
+        { id: "guidelines", label: "Guidelines" }
       ]}
     />
   </div>
@@ -615,4 +709,5 @@ A drop area for picking files, with type, size and count checks and a list of th
   </div>
 </DocsLayout>
 </DocTab>
+
 </DocTabs>

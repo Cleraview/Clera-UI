@@ -1,22 +1,21 @@
 import { Meta, Story, ArgTypes, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
 import config from "@/config/site"
 import * as BrandLogoStories from "./BrandLogo.stories"
-import { Canvas } from "@clera/docs"
-import { DocInfo } from "@clera/docs"
-import { DocsLayout } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, TableOfContents, UsageScene } from "@clera/docs"
+import { AppHeaderScene, ClearSpacePreview, ConsoleHeaderScene, CrowdedPreview } from "./brandLogoUsage"
 
 <Meta title="UI/BrandLogo" of={BrandLogoStories} />
 
+<DocTabs>
+# BrandLogo
+
+A component to display the brand's logo.
+
+<DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    # BrandLogo
-
-    A component to display the brand's logo.
-    <DocInfo importStatement={`import { BrandLogo } from '@clera-ui/brand-logo'`} sourcePath={`components/brand-logo`} />
-
-    <br />
-
-    ## **Purpose and Context**
+    ## **Overview**
 
     The `BrandLogo` component is used to consistently display the brand's logo throughout the application. It helps reinforce brand recognition and provides a visual anchor for users.
 
@@ -25,9 +24,9 @@ import { DocsLayout } from "@clera/docs"
     -   **Size**: Adjust the logo size to fit different contexts (e.g., header, footer, sidebar).
     -   **Variant**: Choose a visual style (e.g., color, monochrome) to match the background and overall design.
 
-    ## **Examples**
+    <br />
 
-    ### **Default**
+    ## **Default**
 
     A basic BrandLogo component with default settings.
 
@@ -38,7 +37,7 @@ import { DocsLayout } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { BrandLogo } from '@clera-ui/brand-logo'
+          import { BrandLogo } from '@clera/ui'
 
           const BrandLogoDefaultExample = () => {
             return <BrandLogo />
@@ -48,7 +47,139 @@ import { DocsLayout } from "@clera/docs"
         `} />
       </Canvas.Source>
     </Canvas>
+  </div>
 
-    <br />
+  <div>
+    <TableOfContents
+      items={[
+        { id: "overview", label: "Overview" },
+        { id: "default", label: "Default" }
+      ]}
+    />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    <br />
+
+    ## **Import**
+
+    <DocInfo importStatement={`import { BrandLogo } from '@clera/ui'`} sourcePath={`components/brand-logo`} />
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use the brand logo where people need to know which product they are in, and as the way back home.
+
+    -   In the app header and on sign in pages.
+    -   In the header of the admin console, with the `console` variant.
+
+    <br />
+
+    ## **Where it fits**
+
+    ### **App header**
+
+    <UsageScene label="Website" title="App header" description="The logo sits at the start of the header and links to the home page.">
+      <AppHeaderScene />
+    </UsageScene>
+
+    ### **Console header**
+
+    <UsageScene label="Console" title="Console header" description="The console variant tells people they are in the admin area.">
+      <ConsoleHeaderScene />
+    </UsageScene>
+
+    <br />
+
+    ## **When not to use**
+
+    -   For a customer or partner logo. Use an image.
+    -   As decoration inside content.
+
+    <br />
+
+    ## **Do and Don't**
+
+    ### **Give it room**
+
+    <DoDont>
+      <Do caption="Leave clear space around the logo so it reads on its own.">
+        <ClearSpacePreview />
+      </Do>
+      <Dont caption="Crowd it with other text. It stops looking like a logo.">
+        <CrowdedPreview />
+      </Dont>
+    </DoDont>
+
+    <br />
+
+    ## **Guidelines**
+
+    -   Show the logo once per screen, at the start of the header.
+    -   Keep it a link to the home page, which it is by default.
+    -   Do not recolor or stretch it. Use the variant that fits the area.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "app-header", label: "App header" },
+            { id: "console-header", label: "Console header" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "give-it-room", label: "Give it room" }
+          ]
+        },
+        { id: "guidelines", label: "Guidelines" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+</DocTabs>

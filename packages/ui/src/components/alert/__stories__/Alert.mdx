@@ -1,24 +1,21 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
 import config from "@/config/site"
 import * as AlertStories from "./Alert.stories"
-import { Canvas } from "@clera/docs"
-import { DocInfo } from "@clera/docs"
-import { TableOfContents } from "@clera/docs"
-import { DocsLayout, PropsTable } from "@clera/docs"
-
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { BannerScene, BillingNoticeScene, MatchingVariantPreview, ShortAlertPreview, SingleAlertPreview, StackedAlertsPreview, WordyAlertPreview, WrongVariantPreview } from "./alertUsage"
 
 <Meta title="UI/Alert" of={AlertStories} />
 
-<DocsLayout toc>
+<DocTabs>
+# Alert
+
+Displays an important, time-sensitive message to the user.
+
+<DocTab id="examples" label="Examples">
+<DocsLayout>
   <div>
-    # Alert
-
-    Displays an important, time-sensitive message to the user.
-    <DocInfo importStatement={`import { Alert } from '@clera-ui/alert'`} sourcePath={`components/alert`} />
-
-    <br />
-
-    ## **When To Use**
+    ## **Overview**
 
     Alerts are used to communicate important information to the user, such as success messages, warnings, errors, or general information. They should be used sparingly and only when the message is critical to the user's understanding or workflow.
 
@@ -33,23 +30,9 @@ import { DocsLayout, PropsTable } from "@clera/docs"
     -   **Description**: Provide a more detailed explanation or instructions within the alert.
     -   **Closable**: Allow the user to dismiss the alert if it's not critical or if they have already acknowledged the message.
 
-    ## **Accesibility**
-    The Alert component is designed with accessibility in mind. It uses appropriate ARIA roles and properties to ensure that screen readers can properly announce the alert message. When an alert is rendered, it automatically receives focus, allowing users relying on assistive technologies to be immediately informed of the message.
-    
-    Additionally, the visual design of the alert ensures sufficient color contrast between text and background, making it readable for users with visual impairments. The use of icons alongside text can also help convey the message more effectively to a wider audience.
-      -  **Keyboard Navigation**: If the alert is closable, the close button is focusable and can be activated using the keyboard (e.g., by pressing Enter or Space).
-      -  **Screen Reader Support**: The alert uses ARIA roles (e.g., `role="alert"`) to ensure that screen readers announce the alert message when it appears.
-      -  **Focus Management**: When an alert appears, it can automatically receive focus to ensure that users of assistive technologies are immediately informed of the message.
-      -  **Color Contrast**: The color scheme of the alert is designed to meet WCAG guidelines for color contrast, ensuring that text is readable against the background for users with visual impairments.
-      -  **Icons**: If the alert includes an icon, it should have appropriate `aria-hidden="true"` attributes to prevent screen readers from announcing it redundantly.
-      -  **Descriptive Text**: Ensure that the alert message is clear and concise, providing enough context for users to understand the significance of the alert.
-      -  **Testing**: Regularly test the alert component with various assistive technologies to ensure it behaves as expected and provides a good user experience for all users.
-    
     <br />
-    
-    ## **Examples**
 
-    ### **Basic**
+    ## **Basic**
     Basic usage of the Alert component with default props.
     <Canvas>
       <Canvas.Story>
@@ -58,7 +41,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark language="tsx" code={`
-          import { Alert } from '@clera-ui/alert'
+          import { Alert } from '@clera/ui'
 
           const AlertPrimaryExample = () => {
             return (
@@ -77,7 +60,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
     
-    ### **Success**
+    ## **Success**
     **Positive Feedback:** Visualizes a confirmation message to reassure the user that a process went as planned.
     <Canvas>
       <Canvas.Story>
@@ -86,7 +69,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Alert } from '@clera-ui/alert'
+          import { Alert } from '@clera/ui'
 
           const AlertSuccessExample = () => {
             return (
@@ -104,7 +87,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ### **Warning**
+    ## **Warning**
     **Positive Feedback:** Visualizes a confirmation message to reassure the user that a process went as planned.
     <Canvas>
       <Canvas.Story>
@@ -113,7 +96,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Alert } from '@clera-ui/alert'
+          import { Alert } from '@clera/ui'
 
           const AlertWarningExample = () => {
             return (
@@ -136,7 +119,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
     </Canvas>
     <br />
 
-    ### **Info**
+    ## **Info**
     **General Notice:** Displays informative content or announcements that do not require immediate interaction.
     <Canvas>
       <Canvas.Story>
@@ -145,7 +128,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Alert } from '@clera-ui/alert'
+          import { Alert } from '@clera/ui'
 
           const AlertInfoExample = () => {
             return (
@@ -169,7 +152,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
     
-    ### **Destructive**
+    ## **Destructive**
     **Error State:** Indicates a critical issue, such as a disabled account or failed transaction, that often requires user intervention.
     <Canvas>
       <Canvas.Story>
@@ -178,7 +161,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Alert } from '@clera-ui/alert'
+          import { Alert } from '@clera/ui'
 
           const AlertDestructiveExample = () => {
             return (
@@ -196,7 +179,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ### **With Icon**
+    ## **With Icon**
     Alert with an icon to visually represent the type of message.
     <Canvas>
       <Canvas.Story>
@@ -205,7 +188,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Alert } from '@clera-ui/alert'
+          import { Alert } from '@clera/ui'
 
           const AlertWithIconExample = () => {
             return <Alert
@@ -228,7 +211,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
-    ### **Banner**
+    ## **Banner**
     Banner style alert that spans the full width of its container.
     <Canvas>
       <Canvas.Story>
@@ -237,7 +220,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Alert } from '@clera-ui/alert'
+          import { Alert } from '@clera/ui'
 
           const AlertBanner = () => {
             return <Alert
@@ -252,10 +235,55 @@ import { DocsLayout, PropsTable } from "@clera/docs"
         `} />
       </Canvas.Source>
     </Canvas>
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "overview", label: "Overview" },
+        { id: "basic", label: "Basic" },
+        { id: "success", label: "Success" },
+        { id: "warning", label: "Warning" },
+        { id: "info", label: "Info" },
+        { id: "destructive", label: "Destructive" },
+        { id: "with-icon", label: "With Icon" },
+        { id: "banner", label: "Banner" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    <br />
+
+    ## **Import**
+
+    <DocInfo importStatement={`import { Alert } from '@clera/ui'`} sourcePath={`components/alert`} />
 
     <br />
 
     ## **API**
+
     Below is a comprehensive list of all the props available for the Alert component, along with their types, default values, and descriptions.
     <PropsTable />
 
@@ -265,7 +293,23 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     <br />
 
+    ## **Accessibility**
+
+    The Alert component is designed with accessibility in mind. It uses appropriate ARIA roles and properties to ensure that screen readers can properly announce the alert message. When an alert is rendered, it automatically receives focus, allowing users relying on assistive technologies to be immediately informed of the message.
+    
+    Additionally, the visual design of the alert ensures sufficient color contrast between text and background, making it readable for users with visual impairments. The use of icons alongside text can also help convey the message more effectively to a wider audience.
+      -  **Keyboard Navigation**: If the alert is closable, the close button is focusable and can be activated using the keyboard (e.g., by pressing Enter or Space).
+      -  **Screen Reader Support**: The alert uses ARIA roles (e.g., `role="alert"`) to ensure that screen readers announce the alert message when it appears.
+      -  **Focus Management**: When an alert appears, it can automatically receive focus to ensure that users of assistive technologies are immediately informed of the message.
+      -  **Color Contrast**: The color scheme of the alert is designed to meet WCAG guidelines for color contrast, ensuring that text is readable against the background for users with visual impairments.
+      -  **Icons**: If the alert includes an icon, it should have appropriate `aria-hidden="true"` attributes to prevent screen readers from announcing it redundantly.
+      -  **Descriptive Text**: Ensure that the alert message is clear and concise, providing enough context for users to understand the significance of the alert.
+      -  **Testing**: Regularly test the alert component with various assistive technologies to ensure it behaves as expected and provides a good user experience for all users.
+
+    <br />
+
     ## **FAQ**
+
     #### **What are the different alert variants available?**
 
     The Alert component supports the following variants: `success`, `warning`, `error`, and `info`. Each variant provides a different visual style to represent the alert's severity or purpose.
@@ -350,78 +394,169 @@ import { DocsLayout, PropsTable } from "@clera/docs"
     </Canvas.Source>
   </div>
 
-  <TableOfContents
-    items={[
-      {
-        id: "when-to-use",
-        label: "When To Use"
-      },
-      {
-        id: "accesibility",
-        label: "Accessibility"
-      },
-      {
-        id: "examples",
-        label: "Examples",
-        children: [
-          {
-            id: "basic",
-            label: "Basic"
-          },
-          {
-            id: "success",
-            label: "Success"
-          },
-          {
-            id: "warning",
-            label: "Warning"
-          },
-          {
-            id: "info",
-            label: "Info"
-          },
-          {
-            id: "destructive",
-            label: "Dustructive"
-          },
-          {
-            id: "with-icon",
-            label: "With Icon"
-          },
-          {
-            id: "banner",
-            label: "Banner"
-          }
-        ]
-      },
-      {
-        id: "api",
-        label: "API",
-        children: [
-          {
-            id: "presetvariants",
-            label: "Preset Variants"
-          }
-        ]
-      },
-      {
-        id: "faq",
-        label: "FAQ",
-        children: [
-          {
-            id: "what-are-the-different-alert-variants-available",
-            label: "What are the different..."
-          },
-          {
-            id: "how-do-i-add-a-title-to-an-alert",
-            label: "How do I add a title..."
-          },
-          {
-            id: "how-do-i-add-a-description-to-an-alert",
-            label: "How do I add..."
-          }
-        ]
-      },
-    ]}
-  />
+  <div>
+    <TableOfContents
+      items={[
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
+        {
+          id: "api",
+          label: "API",
+          children: [
+            { id: "presetvariants", label: "PresetVariants" }
+          ]
+        },
+        { id: "accessibility", label: "Accessibility" },
+        {
+          id: "faq",
+          label: "FAQ",
+          children: [
+            {
+              id: "what-are-the-different-alert-variants-available",
+              label: "What are the different alert variants available?",
+              children: [
+                { id: "how-do-i-add-a-title-to-an-alert", label: "How do I add a title to an alert?" },
+                { id: "how-do-i-add-a-description-to-an-alert", label: "How do I add a description to an alert?" },
+                { id: "how-do-i-make-an-alert-closable", label: "How do I make an alert closable?" },
+                { id: "can-i-customize-the-icon-used-in-the-alert", label: "Can I customize the icon used in the alert?" },
+                { id: "how-do-i-handle-the-alert-being-closed", label: "How do I handle the alert being closed?" }
+              ]
+            }
+          ]
+        }
+      ]}
+    />
+  </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use an alert for a message people need to see while they work on a page, and that stays until it no longer applies.
+
+    -   A problem that blocks or changes what someone can do, like an expiring card.
+    -   The result of a form that failed and needs fixing.
+    -   A notice for the whole app, like planned maintenance, shown as a `banner`.
+
+    <br />
+
+    ## **Where it fits**
+
+    ### **Page notice**
+
+    <UsageScene label="Settings" title="Page notice" description="A warning above the content it is about, with an action that fixes the problem.">
+      <BillingNoticeScene />
+    </UsageScene>
+
+    ### **App banner**
+
+    <UsageScene label="Dashboard" title="App banner" description="A banner across the top of the app for news that applies to every page.">
+      <BannerScene />
+    </UsageScene>
+
+    <br />
+
+    ## **When not to use**
+
+    -   Quick feedback that goes away on its own, like "Saved". Use `Toast`.
+    -   A choice people must make before going on. Use `AlertDialog`.
+    -   A hint for one field. Show it under the field.
+
+    <br />
+
+    ## **Do and Don't**
+
+    ### **Match the variant to the meaning**
+
+    <DoDont>
+      <Do caption="Use destructive for errors, warning for risks, success for good news and info for everything else.">
+        <MatchingVariantPreview />
+      </Do>
+      <Dont caption="Pick a variant for its color. A green error tells people the opposite of what happened.">
+        <WrongVariantPreview />
+      </Dont>
+    </DoDont>
+
+    ### **One alert per problem area**
+
+    <DoDont>
+      <Do caption="Sum up related problems in one alert and point to where they are.">
+        <SingleAlertPreview />
+      </Do>
+      <Dont caption="Stack an alert for every small issue. People stop reading after the second one.">
+        <StackedAlertsPreview />
+      </Dont>
+    </DoDont>
+
+    ### **Keep it short**
+
+    <DoDont>
+      <Do caption="Lead with a short title and add one sentence that says what to do.">
+        <ShortAlertPreview />
+      </Do>
+      <Dont caption="Write a long paragraph. The important part gets lost.">
+        <WordyAlertPreview />
+      </Dont>
+    </DoDont>
+
+    <br />
+
+    ## **Guidelines**
+
+    ### **Placement**
+
+    -   Put the alert right above the content it is about, or at the top of the page for page wide messages.
+    -   Use `banner` only for messages about the whole app.
+
+    ### **Content**
+
+    -   Say what happened and what to do next. Add an `action` when there is one clear fix.
+    -   Avoid blame and jargon. "Your bank declined the charge" beats "Error 402".
+
+    ### **Dismissing**
+
+    -   Make an alert `closable` when people can safely ignore it.
+    -   Keep errors that block the task on screen until they are fixed.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "page-notice", label: "Page notice" },
+            { id: "app-banner", label: "App banner" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "match-the-variant-to-the-meaning", label: "Match the variant to the meaning" },
+            { id: "one-alert-per-problem-area", label: "One alert per problem area" },
+            { id: "keep-it-short", label: "Keep it short" }
+          ]
+        },
+        {
+          id: "guidelines",
+          label: "Guidelines",
+          children: [
+            { id: "placement", label: "Placement" },
+            { id: "content", label: "Content" },
+            { id: "dismissing", label: "Dismissing" }
+          ]
+        }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+</DocTabs>
