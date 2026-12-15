@@ -85,41 +85,43 @@ const tones = {
     label: 'Do',
     icon: FiCheckCircle,
     text: 'text-ds-success',
-    bar: 'bg-ds-success-bold',
+    line: 'border-b-ds-success',
+    tint: 'bg-ds-success-bold/10',
   },
   dont: {
     label: "Don't",
     icon: FiXCircle,
     text: 'text-ds-destructive',
-    bar: 'bg-ds-destructive-bold',
+    line: 'border-b-ds-destructive',
+    tint: 'bg-ds-destructive-bold/10',
   },
 }
 
 const GuidanceCard: React.FC<
   GuidanceCardProps & { tone: keyof typeof tones }
 > = ({ children, caption, tone, className, previewClassName }) => {
-  const { label, icon: Icon, text, bar } = tones[tone]
+  const { label, icon: Icon, text, line, tint } = tones[tone]
   return (
     <Card
       data-guidance={tone}
-      padding="md"
+      padding={null}
       className={cn(
-        'flex flex-col border border-ds-default bg-ds-elevation-surface-sunken',
+        'flex flex-col border border-ds-default bg-ds-elevation-surface',
         className
       )}
     >
-      <Card.Content className="flex h-full flex-col gap-space-md">
+      <Card.Content className="flex h-full flex-col">
         <div
           inert
           className={cn(
-            'flex min-h-40 flex-1 items-center justify-center rounded-md border border-ds-default bg-ds-elevation-surface p-space-lg',
+            'flex min-h-40 flex-1 items-center justify-center border-b-4 p-space-lg',
+            line,
             previewClassName
           )}
         >
           {children}
         </div>
-        <span aria-hidden className={cn('h-1 w-full rounded-full', bar)} />
-        <div className="flex flex-col gap-space-xs">
+        <div className={cn('flex flex-col gap-space-xs p-space-md', tint)}>
           <span
             className={cn(
               'flex items-center gap-space-xs text-label-md font-semibold',
