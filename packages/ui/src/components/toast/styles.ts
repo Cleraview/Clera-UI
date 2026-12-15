@@ -8,7 +8,7 @@ import { cn } from '@/utils/tailwind'
 export const toastStyles = {
   root: cva(
     cn(
-      'flex gap-space-sm p-space-sm min-w-[280px] max-w-sm rounded-md shadow-md bg-ds-surface elevation-md'
+      'flex gap-2 p-2.5 min-w-[280px] max-w-sm rounded-md shadow-md bg-ds-surface elevation-md'
     ),
     {
       variants: {
@@ -31,7 +31,6 @@ export const toastStyles = {
   content: 'flex-1 flex flex-col',
   title: 'text-body-md',
   description: 'text-body-md mt-space font-light',
-  action: 'mt-space-sm text-body-md',
-  close:
-    'p-0! ml-space-sm opacity-70 hover:opacity-100 transition cursor-pointer',
+  action: 'mt-2 text-body-md',
+  close: 'p-0! ml-2 opacity-70 hover:opacity-100 transition cursor-pointer',
 }

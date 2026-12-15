@@ -5,7 +5,7 @@ import {
 } from '@/components/_core/element-config'
 
 export const alertStyles = {
-  root: cva('relative flex items-center p-space-sm', {
+  root: cva('relative flex items-center p-2.5', {
     variants: {
       variant: elementVariants,
       rounded: elementRadius,
@@ -26,8 +26,8 @@ export const alertStyles = {
       },
     ],
   }),
-  icon: 'h-6 mr-space-sm self-start flex items-center text-label-2xl',
-  content: 'flex-1 flex flex-col gap-space-xs',
+  icon: 'h-5 mr-2 self-start flex items-center text-label-xl',
+  content: 'flex-1 flex flex-col gap-0.5',
   title: 'font-semibold',
   description: cva('font-medium', {
     variants: {
@@ -53,19 +53,16 @@ export const alertStyles = {
       variant: 'primary',
     },
   }),
-  action: 'ml-4',
-  close: cva(
-    'ml-space-sm opacity-70 hover:opacity-100 transition cursor-pointer',
-    {
-      variants: {
-        aligned: {
-          start: 'self-start',
-          center: '',
-        },
+  action: 'ml-space-sm',
+  close: cva('ml-2 opacity-70 hover:opacity-100 transition cursor-pointer', {
+    variants: {
+      aligned: {
+        start: 'self-start',
+        center: '',
       },
-      defaultVariants: {
-        aligned: 'center',
-      },
-    }
-  ),
+    },
+    defaultVariants: {
+      aligned: 'center',
+    },
+  }),
 }
