@@ -1,0 +1,120 @@
+import { act, fireEvent, render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { DocTab, DocTabs } from '../DocTabs'
+import { TableOfContents } from '../TableOfContents'
+
+const renderTabs = () =>
+  render(
+    <DocTabs>
+      <h1>Bubble</h1>
+      <DocTab id="examples" label="Examples">
+        <h2 id="default">Default</h2>
+        <a href="#bubblegroup">See BubbleGroup</a>
+        <TableOfContents items={[{ id: 'default', label: 'Default' }]} />
+      </DocTab>
+      <DocTab id="code" label="Code">
+        <h2 id="bubblegroup">BubbleGroup</h2>
+        <TableOfContents
+          items={[{ id: 'bubblegroup', label: 'BubbleGroup' }]}
+        />
+      </DocTab>
+      <DocTab id="usage" label="Usage">
+        <h2 id="when-to-use">When to use</h2>
+      </DocTab>
+    </DocTabs>
+  )
+
+beforeAll(() => {
+  Element.prototype.scrollIntoView = jest.fn()
+})
+
+afterEach(() => {
+  window.history.replaceState(null, '', '/')
+})
+
+describe('DocTabs', () => {
+  it('renders the header above the tabs and shows the first tab', () => {
+    renderTabs()
+    expect(screen.getByRole('heading', { name: 'Bubble' })).toBeInTheDocument()
+    expect(screen.getByRole('tab', { name: 'Examples' })).toHaveAttribute(
+      'aria-selected',
+      'true'
+    )
+    expect(screen.getByRole('tabpanel')).toHaveTextContent('Default')
+  })
+
+  it('switches tabs on click and writes the tab to the hash', async () => {
+    renderTabs()
+    await userEvent.click(screen.getByRole('tab', { name: 'Usage' }))
+    expect(screen.getByRole('tabpanel')).toHaveTextContent('When to use')
+    expect(window.location.hash).toBe('#usage')
+  })
+
+  it('moves with the arrow keys, Home and End', () => {
+    renderTabs()
+    const examples = screen.getByRole('tab', { name: 'Examples' })
+    fireEvent.keyDown(examples, { key: 'ArrowLeft' })
+    expect(screen.getByRole('tab', { name: 'Usage' })).toHaveFocus()
+    fireEvent.keyDown(screen.getByRole('tab', { name: 'Usage' }), {
+      key: 'Home',
+    })
+    expect(examples).toHaveFocus()
+    fireEvent.keyDown(examples, { key: 'End' })
+    expect(screen.getByRole('tab', { name: 'Usage' })).toHaveAttribute(
+      'aria-selected',
+      'true'
+    )
+  })
+
+  it('opens the tab named in the hash on load', () => {
+    window.history.replaceState(null, '', '#code')
+    renderTabs()
+    expect(screen.getByRole('tab', { name: 'Code' })).toHaveAttribute(
+      'aria-selected',
+      'true'
+    )
+  })
+
+  it('opens the tab that owns a heading in the hash', () => {
+    window.history.replaceState(null, '', '#bubblegroup')
+    renderTabs()
+    expect(screen.getByRole('tabpanel')).toHaveTextContent('BubbleGroup')
+  })
+
+  it('follows a hash change to another tab', () => {
+    renderTabs()
+    act(() => {
+      window.history.replaceState(null, '', '#usage')
+      window.dispatchEvent(new HashChangeEvent('hashchange'))
+    })
+    expect(screen.getByRole('tab', { name: 'Usage' })).toHaveAttribute(
+      'aria-selected',
+      'true'
+    )
+  })
+
+  it('switches tabs when a link points to a heading in another tab', async () => {
+    renderTabs()
+    await userEvent.click(screen.getByRole('link', { name: 'See BubbleGroup' }))
+    expect(screen.getByRole('tab', { name: 'Code' })).toHaveAttribute(
+      'aria-selected',
+      'true'
+    )
+    expect(window.location.hash).toBe('#bubblegroup')
+  })
+
+  it('leaves the hash alone when syncHash is off', async () => {
+    render(
+      <DocTabs syncHash={false}>
+        <DocTab id="a" label="A">
+          a
+        </DocTab>
+        <DocTab id="b" label="B">
+          b
+        </DocTab>
+      </DocTabs>
+    )
+    await userEvent.click(screen.getByRole('tab', { name: 'B' }))
+    expect(window.location.hash).toBe('')
+  })
+})

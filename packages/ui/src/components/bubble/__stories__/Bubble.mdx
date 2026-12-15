@@ -1,42 +1,34 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
 import * as BubbleStories from "./Bubble.stories"
-import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera/docs"
+import { Canvas, CodeBlock, DocInfo, DocTab, DocTabs, DocsLayout, Do, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { bubbleGroupArgTypes } from "./bubbleGroupArgTypes"
 import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes, videoArgTypes } from "./partsArgTypes"
-import { CodeBlock } from "@clera/docs"
+import { EveryStatusPreview, GroupedRunPreview, LastStatusPreview, RepeatedSenderPreview, SameSidePreview, SidesPreview, SupportChatScene, TeamChatScene } from "./bubbleUsage"
 
 <Meta title="UI/Bubble" of={BubbleStories} />
 
+<DocTabs>
+# Bubble
+
+A chat message with its sender, time, delivery status and any files sent with it.
+<DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    # Bubble
-
-    A chat message with its sender, time, delivery status and any files sent with it.
-    <DocInfo
-      importStatement={`import { Bubble, BubbleGroup, BubbleImage, BubbleAudio } from '@clera/ui'`}
-      sourcePath={`components/bubble`}
-    />
-
-    <br />
-
-    ## **Purpose and Context**
-
-    Use bubbles for conversations, like direct messages, support chat, comment threads that read like chat, or an assistant.
+    ## **Overview**
 
     -   **Two sides**: `start` for messages from others and `end` for your own, each with its own color by default.
     -   **Runs of messages**: `BubbleGroup` joins messages from the same sender, shows the name once on top and the avatar and time once at the bottom.
     -   **Delivery**: `status` shows sending, sent, delivered and read, and a failed message gets "Not sent" with a retry button.
     -   **More than text**: `attachments` takes files or media, `actions` adds buttons like reply, and `typing` shows that someone is writing.
     -   **Reacting**: `defaultReactions` gives a bubble its own reactions. It adds a reaction picker that opens on hover, click, long press or double click, makes each chip a toggle and plays every reaction animation, with no state of your own.
-    -   **Styling**: `classNames` styles any part, like the time or the ticks, and each reaction can have its own `color` and `variant`, all with design tokens. See Custom Time and Status and Reaction Colors.
+    -   **Styling**: `classNames` styles any part, like the time or the ticks, and each reaction can have its own `color` and `variant`, all with design tokens. See [Custom Time and Status](#custom-time-and-status) and [Reaction Colors](#reaction-colors).
     -   **Photos**: `BubbleImage` reports clicks with `onImageClick`, so you can open every photo in the chat in a `Lightbox`.
     -   **Motion**: `animate` pops new messages in from the sender side. Every animation turns off when the user asks their system to reduce motion.
 
     <br />
 
-    ## **Examples**
-
-    ### **Default**
+    ## **Default**
 
     A message from someone else, with the sender, an avatar and the time.
 
@@ -66,7 +58,7 @@ import { CodeBlock } from "@clera/docs"
 
     <br />
 
-    #### **Sent**
+    ### **Sent**
 
     Your own message sits on the `end` side in the primary color, with its delivery status next to the time.
 
@@ -84,7 +76,7 @@ import { CodeBlock } from "@clera/docs"
 
     <br />
 
-    ### **Variants**
+    ## **Variants**
 
     `light` and `primary` are the defaults for each side. `outline` suits quieter messages like system notes. `ghost` drops the background and border so a message reads as plain text, for feeds and threads, and it never shows a tail. `success`, `info`, `warning` and `destructive` are bold colors for messages from a bot or the system.
 
@@ -124,7 +116,7 @@ import { CodeBlock } from "@clera/docs"
 
     <br />
 
-    #### **Ghost**
+    ### **Ghost**
 
     `ghost` drops the background and border so a message reads as plain text, for feeds and threads. The name, text, time and reactions all start on the same edge, and the text starts where text in a regular bubble does, so both kinds line up in one conversation. A ghost message never shows a tail.
 
@@ -148,7 +140,7 @@ import { CodeBlock } from "@clera/docs"
 
     <br />
 
-    ### **Statuses**
+    ## **Statuses**
 
     The icon next to the time shows where your message is. Read takes a color that matches the bubble, see Status Colors below. A failed message always shows its error, even in the middle of a run, and a retry button when you pass `onRetry`. See Error Messages below to change the text or icon.
 
@@ -178,7 +170,7 @@ import { CodeBlock } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    #### **Status Colors**
+    ### **Status Colors**
 
     Sending, sent and delivered ticks stay neutral, so only a read message stands out. Under or beside the bubble the read ticks use the text token of the bubble variant, never its background color, so a warning bubble gets dark orange ticks and not yellow ones. Inside the bubble every tick uses the bubble text color.
 
@@ -212,7 +204,7 @@ import { CodeBlock } from "@clera/docs"
 
     <br />
 
-    #### **Custom Time and Status**
+    ### **Custom Time and Status**
 
     `classNames` takes a class for each part of the bubble. Your classes are merged after the defaults, so they win over the built in colors and sizes. Use design token classes like `text-ds-success` so the colors follow light and dark themes. Pair it with `statusIcons` to draw the ticks with your own icons. When the time sits inside the bubble, pick colors that read on that bubble, like the `outline` one here.
 
@@ -300,7 +292,7 @@ import { CodeBlock } from "@clera/docs"
 
     <br />
 
-    #### **Status Time**
+    ### **Status Time**
 
     Pass `statusTime` with the moment the message reached its status. Hovering the status icon shows a tooltip like "Read on Jan 5, 2026 at 4:32 PM", written in the reader's locale. Screen readers hear the same sentence in place of the plain status word, so it does not depend on hover.
 
@@ -334,7 +326,7 @@ import { CodeBlock } from "@clera/docs"
 
     <br />
 
-    #### **Error Messages**
+    ### **Error Messages**
 
     Say why a message failed with `errorMessage`, and swap the alert icon with `statusIcons.error`. `statusIcons` takes your own icon for any status, like a custom read receipt. Pass `errorMessage={false}` to show only the icon. Screen readers still hear "Not sent", or `statusLabels.error` when you set it.
 
@@ -370,7 +362,7 @@ import { CodeBlock } from "@clera/docs"
 
     <br />
 
-    ### **Grouped**
+    ## **Grouped**
 
     Wrap messages from the same sender in a `BubbleGroup`. It passes the side, name and avatar to each message and works out which one is first, in the middle and last.
 
@@ -408,7 +400,7 @@ import { CodeBlock } from "@clera/docs"
 
     <br />
 
-    #### **Tail**
+    ### **Tail**
 
     Set `tail` on a message or a `BubbleGroup` to point the bubble at the sender. Only a single message or the last one in a run gets the tail, so a run reads as one speech bubble. Every message in the run keeps room for the tail, with or without an avatar, so the run stays lined up. It mirrors for your own messages and keeps the border on `outline`.
 
@@ -440,7 +432,7 @@ import { CodeBlock } from "@clera/docs"
 
     <br />
 
-    #### **Avatar Alignment**
+    ### **Avatar Alignment**
 
     Set `avatarAlign` on a message or a `BubbleGroup` to choose where the avatar sits. The default `bottom` lines it up with the bottom of the whole message, below the time and reactions. With `bubble` it is centered on the bubble and the tail points at it from the middle of the side. With `top` the avatar and the tail move to the top of the first message in the run, the way many group chats show them.
 
@@ -461,7 +453,7 @@ import { CodeBlock } from "@clera/docs"
 
     <br />
 
-    ### **Placement**
+    ## **Placement**
 
     Set `timePlacement` on a message or a `BubbleGroup` to move the time. The default `bottom` keeps it under the bubble on the sender side, and `bottom-left` or `bottom-right` pin it to one edge. `top-left` and `top-right` put it above the bubble, and `name` joins it to the sender name as "Amara Okafor · 9:36 AM". When a top time lands on the same side as the name it joins the name, so the two never overlap, and a long name is shortened before the time is. `inside` tucks the time into the corner of the bubble like most mobile chats.
 
@@ -498,7 +490,7 @@ import { CodeBlock } from "@clera/docs"
 
     <br />
 
-    #### **Reactions Placement**
+    ### **Reactions Placement**
 
     Set `reactionsPlacement` on a message or a `BubbleGroup` to move the reaction chips. The default `bottom` hangs them on the bottom edge on the sender side, and the other values pin them to a corner. Top chips sit between the name and the bubble, so they never cover the name or a time placed on top. Bottom chips stay above the time row, and they stop overlapping the bubble when the time is `inside` it. If corner actions share a corner with the chips, the actions move to the other side.
 
@@ -526,7 +518,7 @@ import { CodeBlock } from "@clera/docs"
           }
         `} />
 
-    #### **Reaction Button Placement**
+    ### **Reaction Button Placement**
 
     The add reaction button opens the picker. `reactionButtonPlacement` decides where it sits.
 
@@ -563,7 +555,7 @@ import { CodeBlock } from "@clera/docs"
 
     <br />
 
-    ### **Actions**
+    ## **Actions**
 
     `actions` shows on hover and when focus is inside the message, on the outer side of the bubble. The example also shows actions inside the bubble and in a corner toolbar, covered below.
 
@@ -604,7 +596,7 @@ import { CodeBlock } from "@clera/docs"
 
     <br />
 
-    #### **Inside Actions**
+    ### **Inside Actions**
 
     With `actionsPlacement="inside"` the actions line up with the content inside the bubble and stay visible. Use one icon button or several, including a dropdown menu.
 
@@ -640,7 +632,7 @@ import { CodeBlock } from "@clera/docs"
 
     <br />
 
-    #### **Corner Actions**
+    ### **Corner Actions**
 
     Set `actionsPlacement` to `top-left`, `top-right`, `bottom-left` or `bottom-right` to float the actions in a small toolbar on that corner of the bubble. It shows on hover and when focus is inside the message.
 
@@ -675,7 +667,7 @@ import { CodeBlock } from "@clera/docs"
 
     <br />
 
-    ### **Uploading**
+    ## **Uploading**
 
     Pass `progress` from 0 to 100 while a message uploads, or `null` when the size is not known yet. Pick how it looks with `progressVariant`. A thin `bar` sits at the bottom of the bubble, `border` traces its outline, and `skeleton` covers it with a shimmer and the percent, for media that is not ready yet. Pair it with an inside cancel button.
 
@@ -726,7 +718,7 @@ import { CodeBlock } from "@clera/docs"
 
     <br />
 
-    ### **Reactions**
+    ## **Reactions**
 
     `reactions` pins emoji under the bubble, one or several. An `emoji` can be text or any element, like a custom image. `count` shows when it is above one, and `selected` marks your own. Give the list to `defaultReactions` instead and the bubble keeps the reactions itself. Each chip becomes a toggle, the picker turns on, and `onReactionsChange` tells you what changed so you can save it.
 
@@ -771,7 +763,7 @@ import { CodeBlock } from "@clera/docs"
 
     <br />
 
-    #### **Controlled Reactions**
+    ### **Controlled Reactions**
 
     When the reactions live in your own state, for example because other people's reactions arrive over a socket, pass them as `reactions` and set them back from `onReactionsChange`. The bubble works out the new list, so there is no toggle logic to write.
 
@@ -841,7 +833,7 @@ import { CodeBlock } from "@clera/docs"
 
     <br />
 
-    #### **Many Reactions**
+    ### **Many Reactions**
 
     Past `maxReactions`, 4 by default, the rest collapse into a `+N` chip and the row never wraps. Your own reactions always keep a visible slot so you can take them back in one click. Counts above a thousand are shortened, like `1.2K`. Open `+N` to see the rest in the details popover, where you can also toggle them when the chips are toggles. Pass `renderReactionsOverflow` to use your own dialog instead. It gets the trigger button and the hidden reactions.
 
@@ -893,7 +885,7 @@ import { CodeBlock } from "@clera/docs"
 
     <br />
 
-    #### **Reactions Summary**
+    ### **Reactions Summary**
 
     For busy group chats, `reactionsLayout="summary"` shows one pill with the three most used emoji and the total. Screen readers hear every reaction with its count. Open it to see every reaction in the details popover, or replace it with `renderReactionsOverflow`.
 
@@ -911,7 +903,7 @@ import { CodeBlock } from "@clera/docs"
 
     <br />
 
-    #### **Custom Reaction**
+    ### **Custom Reaction**
 
     `emoji` can be any element, so teams can add their own reactions like a "Ship it" badge. With `users` it gets the same tooltip on hover and details on click as any emoji.
 
@@ -939,7 +931,7 @@ import { CodeBlock } from "@clera/docs"
 
     <br />
 
-    #### **Reaction Animation**
+    ### **Reaction Animation**
 
     Adding one of your reactions pops the emoji and, with the default `reactionAnimation="burst"`, sends out a ring and confetti dots like a like button on social apps. Removing it plays a small shrink. Counts roll up or down, new reactions scale in and reactions that drop to zero scale out. Use `pop` for a quieter bounce or `none` to keep the emoji still.
 
@@ -968,7 +960,7 @@ import { CodeBlock } from "@clera/docs"
 
     <br />
 
-    #### **Reaction Colors**
+    ### **Reaction Colors**
 
     Every reaction can have its own look. Set `color` and `variant` on a reaction, or on a quick reaction so the look comes back every time someone picks it. Set `reactionsVariant` on a `Bubble` or a `BubbleGroup` to change every chip at once. A reaction with no `color` and no `variant` keeps the default look.
 
@@ -1089,7 +1081,7 @@ import { CodeBlock } from "@clera/docs"
 
     <br />
 
-    #### **Reaction Tooltips**
+    ### **Reaction Tooltips**
 
     Hovering or focusing a reaction chip shows a tooltip, and so can each emoji in the picker. `reactionsTooltip` controls the chips and `reactionPickerTooltip` controls the picker.
 
@@ -1136,7 +1128,7 @@ import { CodeBlock } from "@clera/docs"
 
     <br />
 
-    ### **Reaction Details**
+    ## **Reaction Details**
 
     Give a reaction a `users` list to show who reacted. Each person has a `name` and an optional `avatar` image and `time`. The details open in a popover that flips to stay on screen.
 
@@ -1183,7 +1175,7 @@ import { CodeBlock } from "@clera/docs"
 
     <br />
 
-    ### **Reaction Picker**
+    ## **Reaction Picker**
 
     The picker turns on with `defaultReactions` or `onReactionsChange`, or with `onReact` when you only want to hear about picks. Choose how it opens with `reactionTrigger`. Pass one trigger or several.
 
@@ -1224,7 +1216,7 @@ import { CodeBlock } from "@clera/docs"
 
     <br />
 
-    #### **Custom Reaction Picker**
+    ### **Custom Reaction Picker**
 
     Swap the emoji with `quickReactions`, add your own content at the end with `reactionPickerExtra`, for example a button that opens a full emoji picker, and change the icon of the reaction button with `reactionButtonIcon`.
 
@@ -1263,7 +1255,7 @@ import { CodeBlock } from "@clera/docs"
 
     <br />
 
-    #### **Animated Emoji**
+    ### **Animated Emoji**
 
     Give a quick reaction an `icon` to show it in place of the emoji, for example an animated image. The icon shows in the picker, in the chips, in the details popover and in the double click heart. Reactions only store the `emoji`, so chips with the same emoji pick up its `icon` and the data you save stays plain text.
 
@@ -1316,7 +1308,7 @@ import { CodeBlock } from "@clera/docs"
 
     <br />
 
-    #### **Reaction Picker Placement**
+    ### **Reaction Picker Placement**
 
     `reactionPickerPlacement` opens the picker on the `top` (the default), `bottom`, `left` or `right`. What it is placed against depends on what opened it.
 
@@ -1348,7 +1340,7 @@ import { CodeBlock } from "@clera/docs"
 
     <br />
 
-    ### **Conversation**
+    ## **Conversation**
 
     A thread inside a container with `role="log"`, so new messages are announced. Send a message to see it fail and retry it.
 
@@ -1401,7 +1393,7 @@ import { CodeBlock } from "@clera/docs"
 
     <br />
 
-    #### **Live Messages**
+    ### **Live Messages**
 
     Set `animate` on messages that arrive while the chat is open. They pop in from the side of their sender. Leave it off for history that loads with the page, so a long thread does not animate all at once.
 
@@ -1430,7 +1422,7 @@ import { CodeBlock } from "@clera/docs"
 
     <br />
 
-    #### **Typing**
+    ### **Typing**
 
     `typing` shows three dots instead of a message. The dots stay still for people who reduce motion.
 
@@ -1445,7 +1437,6 @@ import { CodeBlock } from "@clera/docs"
         `} />
 
     <br />
-
     ## **Message Parts**
 
     Parts go inside a `Bubble` as children, before or after the text. They pick up the bubble colors, so they read well on `primary`, `light` and `outline`, in light and dark themes.
@@ -1773,27 +1764,157 @@ import { CodeBlock } from "@clera/docs"
         `} />
 
     <br />
+  </div>
 
-    ## **Accessibility**
+  <div>
+    <TableOfContents
+      items={[
+        { id: "overview", label: "Overview" },
+        {
+          id: "default",
+          label: "Default",
+          children: [
+            { id: "sent", label: "Sent" }
+          ]
+        },
+        {
+          id: "variants",
+          label: "Variants",
+          children: [
+            { id: "ghost", label: "Ghost" }
+          ]
+        },
+        {
+          id: "statuses",
+          label: "Statuses",
+          children: [
+            { id: "status-colors", label: "Status Colors" },
+            { id: "custom-time-and-status", label: "Custom Time and Status" },
+            { id: "status-time", label: "Status Time" },
+            { id: "error-messages", label: "Error Messages" }
+          ]
+        },
+        {
+          id: "grouped",
+          label: "Grouped",
+          children: [
+            { id: "tail", label: "Tail" },
+            { id: "avatar-alignment", label: "Avatar Alignment" }
+          ]
+        },
+        {
+          id: "placement",
+          label: "Placement",
+          children: [
+            { id: "reactions-placement", label: "Reactions Placement" },
+            { id: "reaction-button-placement", label: "Reaction Button Placement" }
+          ]
+        },
+        {
+          id: "actions",
+          label: "Actions",
+          children: [
+            { id: "inside-actions", label: "Inside Actions" },
+            { id: "corner-actions", label: "Corner Actions" }
+          ]
+        },
+        { id: "uploading", label: "Uploading" },
+        {
+          id: "reactions",
+          label: "Reactions",
+          children: [
+            { id: "controlled-reactions", label: "Controlled Reactions" },
+            { id: "many-reactions", label: "Many Reactions" },
+            { id: "reactions-summary", label: "Reactions Summary" },
+            { id: "custom-reaction", label: "Custom Reaction" },
+            { id: "reaction-animation", label: "Reaction Animation" },
+            { id: "reaction-colors", label: "Reaction Colors" },
+            { id: "reaction-tooltips", label: "Reaction Tooltips" }
+          ]
+        },
+        { id: "reaction-details", label: "Reaction Details" },
+        {
+          id: "reaction-picker",
+          label: "Reaction Picker",
+          children: [
+            { id: "custom-reaction-picker", label: "Custom Reaction Picker" },
+            { id: "animated-emoji", label: "Animated Emoji" },
+            { id: "reaction-picker-placement", label: "Reaction Picker Placement" }
+          ]
+        },
+        {
+          id: "conversation",
+          label: "Conversation",
+          children: [
+            { id: "live-messages", label: "Live Messages" },
+            { id: "typing", label: "Typing" }
+          ]
+        },
+        {
+          id: "message-parts",
+          label: "Message Parts",
+          children: [
+            {
+              id: "image-message",
+              label: "Image Message",
+              children: [
+                { id: "image-hover", label: "Image Hover" }
+              ]
+            },
+            { id: "audio-message", label: "Audio Message" },
+            { id: "video-message", label: "Video Message" },
+            {
+              id: "file-message",
+              label: "File Message",
+              children: [
+                { id: "with-attachments", label: "With Attachments" }
+              ]
+            },
+            { id: "link-preview", label: "Link Preview" },
+            { id: "quote", label: "Quote" },
+            { id: "custom-icons", label: "Custom Icons" }
+          ]
+        }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
 
-    -   Put the conversation in a container with `role="log"` and a label, so screen readers announce new messages without moving focus.
-    -   Each `BubbleGroup` is a group named after the sender when `name` is text.
-    -   Status icons have hidden text, like "Read", and a failed message is announced as an alert. With `statusTime` the hidden text is the full sentence, like "Read on Jan 5, 2026 at 4:32 PM", and the tooltip shows the same words.
-    -   Reactions are a group named by `reactionsLabel`. Each reads its `label` and count, and becomes a toggle button with `aria-pressed` when you pass `onReactionClick`, `defaultReactions` or `onReactionsChange`. The `+N` chip reads "N more reactions", and the summary pill reads every reaction. The details popover is a dialog named by `reactionsLabel`. Focus moves into it when it opens, Escape closes it and returns focus to the chip, and each reaction's people are a list named after the reaction. The who reacted tooltip is linked to its chip with `aria-describedby` while it shows, and also opens on keyboard focus. Without `users` the tooltip shows the `label` and count, and a chip that only shows a tooltip can still be reached with Tab. A reaction without a `label` takes the one from its quick reaction, so ❤️ reads as Love.
-    -   Upload progress is a `progressbar` named by `progressLabel` with its current value, or no value while indeterminate.
-    -   Images keep their `alt` text, and the last tile of a grid reads how many photos are hidden. With `onImageClick` each tile is a button named after its photo.
-    -   The reaction button keeps its `reactionPickerLabel` name in both placements, and inside the reaction row it is the last item of the reactions group.
-    -   The voice message player is a group with a play button, a seek slider that reads "0:05 of 0:42" and a speed button.
-    -   File downloads and link previews are real links, and link previews open in a new tab.
-    -   The typing indicator has `role="status"` and reads `typingLabel`.
-    -   Actions stay in the tab order even while hidden, and show as soon as focus reaches them.
-    -   When the picker is on, a reaction button named by `reactionPickerLabel` sits beside the bubble and opens the picker for keyboard users. It reports `aria-expanded`, focus moves to the first emoji, the arrow keys, Home and End move between emoji and Escape closes the picker and returns focus to the button.
-    -   The picker is a toolbar, and each emoji is a toggle button named by its `label` that reads pressed when the reaction is already yours. With `reactionPickerHighlight={false}` they are plain buttons.
-    -   Bursts, rolling counts and the floating double click emoji are hidden from screen readers, and every animation turns off with the reduced motion setting.
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    <br />
+
+    ## **Import**
+
+    <DocInfo
+      importStatement={`import { Bubble, BubbleGroup, BubbleImage, BubbleAudio } from '@clera/ui'`}
+      sourcePath={`components/bubble`}
+    />
 
     <br />
 
     ## **API**
+
+    ### **Bubble**
 
     <PropsTable />
 
@@ -1825,128 +1946,36 @@ import { CodeBlock } from "@clera/docs"
 
     <PropsTable argTypes={quoteArgTypes} />
 
+    <br />
+
+    ## **Accessibility**
+
+    -   Put the conversation in a container with `role="log"` and a label, so screen readers announce new messages without moving focus.
+    -   Each `BubbleGroup` is a group named after the sender when `name` is text.
+    -   Status icons have hidden text, like "Read", and a failed message is announced as an alert. With `statusTime` the hidden text is the full sentence, like "Read on Jan 5, 2026 at 4:32 PM", and the tooltip shows the same words.
+    -   Reactions are a group named by `reactionsLabel`. Each reads its `label` and count, and becomes a toggle button with `aria-pressed` when you pass `onReactionClick`, `defaultReactions` or `onReactionsChange`. The `+N` chip reads "N more reactions", and the summary pill reads every reaction. The details popover is a dialog named by `reactionsLabel`. Focus moves into it when it opens, Escape closes it and returns focus to the chip, and each reaction's people are a list named after the reaction. The who reacted tooltip is linked to its chip with `aria-describedby` while it shows, and also opens on keyboard focus. Without `users` the tooltip shows the `label` and count, and a chip that only shows a tooltip can still be reached with Tab. A reaction without a `label` takes the one from its quick reaction, so ❤️ reads as Love.
+    -   Upload progress is a `progressbar` named by `progressLabel` with its current value, or no value while indeterminate.
+    -   Images keep their `alt` text, and the last tile of a grid reads how many photos are hidden. With `onImageClick` each tile is a button named after its photo.
+    -   The reaction button keeps its `reactionPickerLabel` name in both placements, and inside the reaction row it is the last item of the reactions group.
+    -   The voice message player is a group with a play button, a seek slider that reads "0:05 of 0:42" and a speed button.
+    -   File downloads and link previews are real links, and link previews open in a new tab.
+    -   The typing indicator has `role="status"` and reads `typingLabel`.
+    -   Actions stay in the tab order even while hidden, and show as soon as focus reaches them.
+    -   When the picker is on, a reaction button named by `reactionPickerLabel` sits beside the bubble and opens the picker for keyboard users. It reports `aria-expanded`, focus moves to the first emoji, the arrow keys, Home and End move between emoji and Escape closes the picker and returns focus to the button.
+    -   The picker is a toolbar, and each emoji is a toggle button named by its `label` that reads pressed when the reaction is already yours. With `reactionPickerHighlight={false}` they are plain buttons.
+    -   Bursts, rolling counts and the floating double click emoji are hidden from screen readers, and every animation turns off with the reduced motion setting.
   </div>
 
   <div>
     <TableOfContents
       items={[
-        { id: "purpose-and-context", label: "Purpose and Context" },
-        {
-          id: "examples",
-          label: "Examples",
-          children: [
-            {
-              id: "default",
-              label: "Default",
-              children: [
-                { id: "sent", label: "Sent" }
-              ]
-            },
-            {
-              id: "variants",
-              label: "Variants",
-              children: [
-                { id: "ghost", label: "Ghost" }
-              ]
-            },
-            {
-              id: "statuses",
-              label: "Statuses",
-              children: [
-                { id: "status-colors", label: "Status Colors" },
-                { id: "custom-time-and-status", label: "Custom Time and Status" },
-                { id: "status-time", label: "Status Time" },
-                { id: "error-messages", label: "Error Messages" }
-              ]
-            },
-            {
-              id: "grouped",
-              label: "Grouped",
-              children: [
-                { id: "tail", label: "Tail" },
-                { id: "avatar-alignment", label: "Avatar Alignment" }
-              ]
-            },
-            {
-              id: "placement",
-              label: "Placement",
-              children: [
-                { id: "reactions-placement", label: "Reactions Placement" },
-                { id: "reaction-button-placement", label: "Reaction Button Placement" }
-              ]
-            },
-            {
-              id: "actions",
-              label: "Actions",
-              children: [
-                { id: "inside-actions", label: "Inside Actions" },
-                { id: "corner-actions", label: "Corner Actions" }
-              ]
-            },
-            { id: "uploading", label: "Uploading" },
-            {
-              id: "reactions",
-              label: "Reactions",
-              children: [
-                { id: "controlled-reactions", label: "Controlled Reactions" },
-                { id: "many-reactions", label: "Many Reactions" },
-                { id: "reactions-summary", label: "Reactions Summary" },
-                { id: "custom-reaction", label: "Custom Reaction" },
-                { id: "reaction-animation", label: "Reaction Animation" },
-                { id: "reaction-colors", label: "Reaction Colors" },
-                { id: "reaction-tooltips", label: "Reaction Tooltips" }
-              ]
-            },
-            { id: "reaction-details", label: "Reaction Details" },
-            {
-              id: "reaction-picker",
-              label: "Reaction Picker",
-              children: [
-                { id: "custom-reaction-picker", label: "Custom Reaction Picker" },
-                { id: "animated-emoji", label: "Animated Emoji" },
-                { id: "reaction-picker-placement", label: "Reaction Picker Placement" }
-              ]
-            },
-            {
-              id: "conversation",
-              label: "Conversation",
-              children: [
-                { id: "live-messages", label: "Live Messages" },
-                { id: "typing", label: "Typing" }
-              ]
-            }
-          ]
-        },
-        {
-          id: "message-parts",
-          label: "Message Parts",
-          children: [
-            {
-              id: "image-message",
-              label: "Image Message",
-              children: [
-                { id: "image-hover", label: "Image Hover" }
-              ]
-            },
-            { id: "audio-message", label: "Audio Message" },
-            { id: "video-message", label: "Video Message" },
-            {
-              id: "file-message",
-              label: "File Message",
-              children: [
-                { id: "with-attachments", label: "With Attachments" }
-              ]
-            },
-            { id: "link-preview", label: "Link Preview" },
-            { id: "quote", label: "Quote" },
-            { id: "custom-icons", label: "Custom Icons" }
-          ]
-        },
-        { id: "accessibility", label: "Accessibility" },
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
         {
           id: "api",
           label: "API",
           children: [
+            { id: "bubble-1", label: "Bubble" },
             { id: "bubblegroup", label: "BubbleGroup" },
             { id: "bubbleimage", label: "BubbleImage" },
             { id: "bubbleaudio", label: "BubbleAudio" },
@@ -1955,8 +1984,155 @@ import { CodeBlock } from "@clera/docs"
             { id: "bubblelinkpreview", label: "BubbleLinkPreview" },
             { id: "bubblequote", label: "BubbleQuote" }
           ]
+        },
+        { id: "accessibility", label: "Accessibility" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use bubbles when people talk back and forth and the order of messages matters.
+
+    -   Direct messages and team chat.
+    -   Support chat between a customer and an agent.
+    -   An assistant that answers in turns.
+    -   Comment threads that read like a chat, with short replies.
+
+    <br />
+
+    ## **Where it fits**
+
+    ### **Team chat**
+
+    <UsageScene label="Messages" title="Team chat" description="Runs of messages from each person, delivery status on your own messages, a reaction and the typing indicator.">
+      <TeamChatScene />
+    </UsageScene>
+
+    ### **Support widget**
+
+    <UsageScene label="Help" title="Support widget" description="A narrow panel where an agent and a customer take turns. Each reply is its own group, so the agent name stays in view.">
+      <SupportChatScene />
+    </UsageScene>
+
+    <br />
+
+    ## **When not to use**
+
+    -   Notifications and system messages. Use `Toast` or `Alert` instead.
+    -   Long comments with formatting, nested replies or votes. A comment list reads better.
+    -   A single message outside a conversation. Use plain text or a `Card`.
+
+    <br />
+
+    ## **Do and Don't**
+
+    ### **Group runs of messages**
+
+    <DoDont>
+      <Do caption="Wrap messages from the same sender in a BubbleGroup, so the name shows once and the avatar and time once.">
+        <GroupedRunPreview />
+      </Do>
+      <Dont caption="Repeat the name, avatar and time on every message. The thread gets noisy and harder to scan.">
+        <RepeatedSenderPreview />
+      </Dont>
+    </DoDont>
+
+    ### **Keep your own messages on one side**
+
+    <DoDont>
+      <Do caption="Put messages from others at the start and your own at the end, so people can tell who said what at a glance.">
+        <SidesPreview />
+      </Do>
+      <Dont caption="Put every sender on the same side. Readers have to check each avatar to follow the thread.">
+        <SameSidePreview />
+      </Dont>
+    </DoDont>
+
+    ### **Show status once per run**
+
+    <DoDont>
+      <Do caption="Show the time and status on the last message of your run. It stands for the whole run.">
+        <LastStatusPreview />
+      </Do>
+      <Dont caption="Show a status on every message. The repeated ticks add noise without telling people anything new.">
+        <EveryStatusPreview />
+      </Dont>
+    </DoDont>
+
+    <br />
+
+    ## **Guidelines**
+
+    ### **Layout**
+
+    -   Put the thread in a container with `role="log"` and a label, so new messages are announced.
+    -   Keep a steady gap between groups, like `gap-space-md`, and let `BubbleGroup` handle the spacing inside a run.
+    -   Keep the thread at a readable width. Bubbles grow with their text, so a very wide column makes long lines.
+
+    ### **Content**
+
+    -   Write messages the way people say them. Keep system text, like "Not sent", short and plain.
+    -   Show times in the format your users expect, and use `statusTime` when they need the exact time a message was read.
+    -   Send files and media as message parts, like `BubbleImage` or `BubbleFile`, instead of links in the text.
+
+    ### **Status and errors**
+
+    -   Only show a status on messages the current user sent.
+    -   When a message fails, keep it in place with `status="error"` and `onRetry`, so people can send it again.
+
+    ### **Reacting**
+
+    -   Offer a short set of quick reactions, about five or six, and put the rest behind `reactionPickerExtra`.
+    -   Give every custom reaction a `label`, so screen readers read a word instead of an emoji.
+
+    ### **Motion**
+
+    -   Turn on `animate` for live threads where new messages arrive. Leave it off for history, so loading older messages stays calm.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "team-chat", label: "Team chat" },
+            { id: "support-widget", label: "Support widget" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "group-runs-of-messages", label: "Group runs of messages" },
+            { id: "keep-your-own-messages-on-one-side", label: "Keep your own messages on one side" },
+            { id: "show-status-once-per-run", label: "Show status once per run" }
+          ]
+        },
+        {
+          id: "guidelines",
+          label: "Guidelines",
+          children: [
+            { id: "layout", label: "Layout" },
+            { id: "content", label: "Content" },
+            { id: "status-and-errors", label: "Status and errors" },
+            { id: "reacting", label: "Reacting" },
+            { id: "motion", label: "Motion" }
+          ]
         }
       ]}
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+</DocTabs>

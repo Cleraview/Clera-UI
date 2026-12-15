@@ -1,5 +1,13 @@
-import React, { useId, useRef, useState } from 'react'
+import React, { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { cn } from '@ui/utils/tailwind'
+import { useIsomorphicLayoutEffect } from '@ui/hooks/use-isomorphic-layout-effect'
+import {
+  collectHeadingIds,
+  hostWindow,
+  resolveTab,
+  writeHash,
+} from '../utils/docTabs'
+import { docsColumns } from './layout'
 
 export interface DocTabProps {
   id: string
@@ -14,47 +22,98 @@ DocTab.displayName = 'DocTab'
 export interface DocTabsProps {
   children: React.ReactNode
   defaultTab?: string
+  syncHash?: boolean
   className?: string
 }
+
+const isTab = (
+  child: React.ReactNode
+): child is React.ReactElement<DocTabProps> =>
+  React.isValidElement(child) && child.type === DocTab
 
 export const DocTabs: React.FC<DocTabsProps> = ({
   children,
   defaultTab,
+  syncHash = true,
   className,
 }) => {
-  const parts = React.Children.toArray(children)
-  const isTab = (
-    child: React.ReactNode
-  ): child is React.ReactElement<DocTabProps> =>
-    React.isValidElement(child) && child.type === DocTab
-  const tabs = parts.filter(isTab)
-  const header = parts.filter(child => !isTab(child))
+  const { tabs, header, entries } = useMemo(() => {
+    const parts = React.Children.toArray(children)
+    const tabs = parts.filter(isTab)
+    return {
+      tabs,
+      header: parts.filter(child => !isTab(child)),
+      entries: tabs.map(tab => ({
+        id: tab.props.id,
+        headingIds: collectHeadingIds(tab.props.children),
+      })),
+    }
+  }, [children])
   const [active, setActive] = useState(defaultTab ?? tabs[0]?.props.id)
+  const [pendingHeading, setPendingHeading] = useState<string | null>(null)
   const baseId = useId()
   const listRef = useRef<HTMLDivElement>(null)
+  const panelRef = useRef<HTMLDivElement>(null)
+
+  useIsomorphicLayoutEffect(() => {
+    if (!syncHash) return
+    const host = hostWindow()
+    const apply = () => {
+      const match = resolveTab(host.location.hash, entries)
+      if (!match) return
+      setActive(match.tab)
+      setPendingHeading(match.heading ?? null)
+    }
+    apply()
+    host.addEventListener('hashchange', apply)
+    return () => host.removeEventListener('hashchange', apply)
+  }, [entries, syncHash])
+
+  useEffect(() => {
+    if (!pendingHeading) return
+    const frame = requestAnimationFrame(() => {
+      document.getElementById(pendingHeading)?.scrollIntoView()
+      setPendingHeading(null)
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [pendingHeading, active])
+
+  useEffect(() => {
+    const panel = panelRef.current
+    if (!panel || !syncHash) return
+    const onClick = (event: MouseEvent) => {
+      const link = (event.target as Element | null)?.closest<HTMLAnchorElement>(
+        'a[href^="#"]'
+      )
+      if (!link || link.closest('nav[aria-label="Table of contents"]')) return
+      const match = resolveTab(link.getAttribute('href') ?? '', entries)
+      if (!match?.heading || match.tab === active) return
+      event.preventDefault()
+      setActive(match.tab)
+      setPendingHeading(match.heading)
+      writeHash(match.heading)
+    }
+    panel.addEventListener('click', onClick)
+    return () => panel.removeEventListener('click', onClick)
+  }, [entries, active, syncHash])
 
   const select = (id: string) => {
     setActive(id)
-    listRef.current?.scrollIntoView({ block: 'nearest' })
+    if (syncHash) writeHash(id)
+    if ((listRef.current?.getBoundingClientRect().top ?? 0) < 0)
+      listRef.current?.scrollIntoView({ block: 'start' })
   }
 
   const onKeyDown = (event: React.KeyboardEvent, index: number) => {
     const last = tabs.length - 1
-    const next =
-      event.key === 'ArrowRight'
-        ? index === last
-          ? 0
-          : index + 1
-        : event.key === 'ArrowLeft'
-          ? index === 0
-            ? last
-            : index - 1
-          : event.key === 'Home'
-            ? 0
-            : event.key === 'End'
-              ? last
-              : null
-    if (next === null) return
+    const keys: Record<string, number> = {
+      ArrowRight: index === last ? 0 : index + 1,
+      ArrowLeft: index === 0 ? last : index - 1,
+      Home: 0,
+      End: last,
+    }
+    const next = keys[event.key]
+    if (next === undefined) return
     event.preventDefault()
     select(tabs[next].props.id)
     listRef.current
@@ -65,15 +124,15 @@ export const DocTabs: React.FC<DocTabsProps> = ({
   const current = tabs.find(tab => tab.props.id === active) ?? tabs[0]
 
   return (
-    <div className={className}>
-      <div className="@container flex gap-space-lg">
-        <div className="min-w-0 max-w-[800px] flex-1">
+    <div data-doc-tabs="" className={className}>
+      <div className={docsColumns.row}>
+        <div className={docsColumns.main}>
           {header}
           <div
             ref={listRef}
             role="tablist"
             aria-orientation="horizontal"
-            className="mb-space-xl mt-space-lg flex gap-space-lg border-b border-ds-default"
+            className="mb-space-sm! mt-space-2xl! flex scroll-mt-space-md gap-space-lg border-b border-ds-default"
           >
             {tabs.map((tab, index) => {
               const selected = tab === current
@@ -99,11 +158,12 @@ export const DocTabs: React.FC<DocTabsProps> = ({
             })}
           </div>
         </div>
-        <div aria-hidden className="w-[300px] shrink-0 @max-2xl:hidden" />
+        <div aria-hidden className={docsColumns.side} />
       </div>
 
       {current ? (
         <div
+          ref={panelRef}
           key={current.props.id}
           role="tabpanel"
           id={`${baseId}-panel-${current.props.id}`}

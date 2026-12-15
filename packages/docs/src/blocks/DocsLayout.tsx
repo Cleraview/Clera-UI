@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { FiX, FiList } from 'react-icons/fi'
 import { cn } from '@ui/utils/tailwind'
+import { docsColumns } from './layout'
 
 type Props = {
   children: React.ReactNode
@@ -16,13 +17,11 @@ export const DocsLayout: React.FC<Props> = ({ children, className }) => {
 
   return (
     <div data-docs-layout="" className={cn('relative', className)}>
-      <div className="@container flex justify-between gap-space-lg">
-        <div className="flex-1 min-w-0 max-w-[960px] mx-auto! overflow-x-clip">
-          {main}
-        </div>
+      <div className={docsColumns.row}>
+        <div className={docsColumns.main}>{main}</div>
 
         {side.length > 0 && (
-          <div className="@max-2xl:hidden w-[220px] shrink-0">
+          <div className={docsColumns.side}>
             <div className="sticky top-10">{side}</div>
           </div>
         )}
