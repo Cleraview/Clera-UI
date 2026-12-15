@@ -20,7 +20,7 @@ export const styles = {
   }),
   input: {
     wrapper:
-      'flex items-center border-b border-ds-default py-space-sm px-space-md',
+      'flex items-center border-b border-ds-default py-space-sm px-space-sm',
     icon: 'h-5 w-5 text-(--fill-ds-icon-subtle)',
     field: cn(
       'w-full bg-transparent placeholder:text-ds-subtlest',
@@ -29,12 +29,12 @@ export const styles = {
       elementTextSizes.md
     ),
   },
-  list: 'max-h-[300px] overflow-y-auto overflow-x-hidden p-space-sm outline-none scrollbar',
+  list: 'max-h-[300px] overflow-y-auto overflow-x-hidden p-space-xs outline-none scrollbar',
   empty: cn('py-space-md text-center text-ds-subtle', elementTextSizes.md),
   group: cn(
     'overflow-hidden text-ds-default',
     '[&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-ds-subtlest',
-    '[&_[cmdk-group-heading]]:p-space-sm',
+    '[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5',
     elementTextSizes.md
   ),
   separator: 'h-px bg-ds-default',
