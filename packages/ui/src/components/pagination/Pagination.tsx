@@ -11,7 +11,7 @@ import {
 import { GoChevronLeft, GoChevronRight } from 'react-icons/go'
 import { FaEllipsis } from 'react-icons/fa6'
 import { cn } from '@/utils/tailwind'
-import { styles } from './styles'
+import { styles, type PaginationSize } from './styles'
 
 type PaginationRange = (number | 'ellipsis')[]
 
@@ -113,11 +113,11 @@ PaginationItem.displayName = 'PaginationItem'
 
 type PaginationLinkProps = {
   isActive?: boolean
-  size?: 'default' | 'sm' | 'lg'
+  size?: PaginationSize
 } & ComponentPropsWithoutRef<'a'>
 
 const PaginationLink = forwardRef<HTMLAnchorElement, PaginationLinkProps>(
-  ({ className, isActive, size = 'default', onClick, ...props }, ref) => {
+  ({ className, isActive, size = 'md', onClick, ...props }, ref) => {
     const isDisabled =
       props['aria-disabled'] === true || props['aria-disabled'] === 'true'
 
@@ -137,9 +137,7 @@ const PaginationLink = forwardRef<HTMLAnchorElement, PaginationLinkProps>(
         className={cn(
           styles.linkBase,
           styles.linkTextDefault,
-          size === 'default' && styles.linkSizeDefault,
-          size === 'sm' && styles.linkSizeSm,
-          size === 'lg' && styles.linkSizeLg,
+          styles.linkSizes[size],
           isActive && styles.linkActive,
           isDisabled ? styles.linkDisabled : 'cursor-pointer',
           !isActive && !isDisabled && styles.linkHover,
@@ -152,15 +150,19 @@ const PaginationLink = forwardRef<HTMLAnchorElement, PaginationLinkProps>(
 )
 PaginationLink.displayName = 'PaginationLink'
 
-const PaginationEllipsis = forwardRef<HTMLSpanElement, ComponentProps<'span'>>(
-  ({ className, ...props }, ref) => (
+type PaginationEllipsisProps = ComponentProps<'span'> & {
+  size?: PaginationSize
+}
+
+const PaginationEllipsis = forwardRef<HTMLSpanElement, PaginationEllipsisProps>(
+  ({ className, size = 'md', ...props }, ref) => (
     <span
       ref={ref}
       aria-hidden
-      className={cn(styles.ellipsis, className)}
+      className={cn(styles.ellipsis, styles.ellipsisSizes[size], className)}
       {...props}
     >
-      <FaEllipsis className={styles.ellipsisIcon} />
+      <FaEllipsis className={styles.ellipsisIcon[size]} />
       <span className="sr-only">More pages</span>
     </span>
   )
@@ -178,6 +180,7 @@ export interface PaginationProps extends ComponentPropsWithoutRef<
   previousLabel?: ReactNode
   nextLabel?: ReactNode
   disabled?: boolean
+  size?: PaginationSize
 }
 
 const Pagination = ({
@@ -189,6 +192,7 @@ const Pagination = ({
   previousLabel = 'Previous',
   nextLabel = 'Next',
   disabled,
+  size = 'md',
   className,
   ...props
 }: PaginationProps) => {
@@ -230,10 +234,11 @@ const Pagination = ({
           <PaginationLink
             onClick={onPrevious}
             aria-disabled={currentPage === 1 || disabled}
-            className={cn(styles.linkPrevExtra)}
+            size={size}
+            className={cn('w-auto', styles.linkPrevSizes[size])}
             aria-label="Go to previous page"
           >
-            <GoChevronLeft className={styles.chevronIcon} />
+            <GoChevronLeft className={styles.chevronIcon[size]} />
             <span>{previousLabel}</span>
           </PaginationLink>
         </PaginationItem>
@@ -242,7 +247,7 @@ const Pagination = ({
           if (pageNumber === 'ellipsis') {
             return (
               <PaginationItem key={`ellipsis-${idx}`}>
-                <PaginationEllipsis />
+                <PaginationEllipsis size={size} />
               </PaginationItem>
             )
           }
@@ -250,6 +255,7 @@ const Pagination = ({
           return (
             <PaginationItem key={pageNumber}>
               <PaginationLink
+                size={size}
                 isActive={pageNumber === currentPage}
                 onClick={() => handlePageClick(pageNumber as number)}
                 aria-disabled={disabled}
@@ -264,11 +270,12 @@ const Pagination = ({
           <PaginationLink
             onClick={onNext}
             aria-disabled={currentPage === lastPage || disabled}
-            className={cn(styles.linkNextExtra)}
+            size={size}
+            className={cn('w-auto', styles.linkNextSizes[size])}
             aria-label="Go to next page"
           >
             <span>{nextLabel}</span>
-            <GoChevronRight className={styles.chevronIcon} />
+            <GoChevronRight className={styles.chevronIcon[size]} />
           </PaginationLink>
         </PaginationItem>
       </PaginationContent>

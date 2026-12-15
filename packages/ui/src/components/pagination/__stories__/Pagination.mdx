@@ -102,6 +102,28 @@ It includes logic for handling page ranges, ellipsis truncation, and navigation 
 
     <br />
 
+    ## **Sizes**
+
+    Use `size` to match the buttons around it. Each size has the same height as the `Button` size with the same name, with `md` as the default.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={PaginationStories.Sizes} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Pagination
+            size="sm"
+            currentPage={page}
+            totalCount={100}
+            onPageChange={setPage}
+          />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
     ## **Disabled State**
 
     Disables all interactions and updates visual styles (e.g., during loading states).
@@ -129,6 +151,7 @@ It includes logic for handling page ranges, ellipsis truncation, and navigation 
         { id: "default", label: "Default" },
         { id: "many-pages-ellipsis", label: "Many Pages (Ellipsis)" },
         { id: "custom-siblings", label: "Custom Siblings" },
+        { id: "sizes", label: "Sizes" },
         { id: "disabled-state", label: "Disabled State" }
       ]}
     />
@@ -198,6 +221,7 @@ It includes logic for handling page ranges, ellipsis truncation, and navigation 
     | `pageSize` | `number` | `10` | Number of items per page. |
     | `siblingCount` | `number` | `1` | Number of page buttons to show on each side of the current page. |
     | `disabled` | `boolean` | `false` | Disables all pagination links. |
+    | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Height and text size of the links, on the same scale as `Button`. |
     | `previousLabel` | `ReactNode` | `'Previous'` | Label/Icon for the previous button. |
     | `nextLabel` | `ReactNode` | `'Next'` | Label/Icon for the next button. |
     | `className` | `string` | - | Optional classes for the root container. |

@@ -15,6 +15,16 @@ const meta: Meta<typeof Pagination> = {
     pageSize: { control: 'number' },
     siblingCount: { control: 'number' },
     disabled: { control: 'boolean' },
+    size: {
+      control: { type: 'inline-radio' },
+      options: ['xs', 'sm', 'md', 'lg', 'xl'],
+      description:
+        'Height and text size of every page link, on the same scale as `Button` so the two line up when used together.',
+      table: {
+        type: { summary: "'xs' | 'sm' | 'md' | 'lg' | 'xl'" },
+        defaultValue: { summary: 'md' },
+      },
+    },
   },
 }
 
@@ -64,6 +74,30 @@ export const CustomSiblings: Story = {
     totalCount: 100,
     pageSize: 10,
     siblingCount: 2,
+  },
+}
+
+export const Sizes: Story = {
+  render: args => (
+    <div className="flex flex-col items-center gap-space-md">
+      {(['xs', 'sm', 'md', 'lg', 'xl'] as const).map(size => (
+        <PaginationWithState key={size} {...args} size={size} />
+      ))}
+    </div>
+  ),
+  args: {
+    totalCount: 100,
+    pageSize: 10,
+    siblingCount: 1,
+  },
+  parameters: {
+    controls: { exclude: ['size'] },
+    docs: {
+      description: {
+        story:
+          'Each size matches the height of the `Button` size with the same name.',
+      },
+    },
   },
 }
 
