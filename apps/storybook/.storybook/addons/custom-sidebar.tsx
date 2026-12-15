@@ -5,7 +5,8 @@ export default {
     patterns: (item: { tags: string[] }) => !item.tags?.includes('hidden'),
   },
   renderLabel: (item: SidebarItemProps) => {
-    const { tags, type, name, children, storiesImports, id, parent } = item
+    const { tags, type, name, children, storiesImports, id, parent, depth } =
+      item
     return renderSidebarItem({
       tags,
       children,
@@ -14,6 +15,7 @@ export default {
       type,
       id,
       parent,
+      depth,
     })
   }
 }

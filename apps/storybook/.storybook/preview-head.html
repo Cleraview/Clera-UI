@@ -225,6 +225,12 @@
   .sbdocs.sbdocs-content .docblock-source .token {
     font-family: var(--font-code)!important;
   }
+  .sbdocs.sbdocs-content .docblock-source pre,
+  .sbdocs.sbdocs-content .docblock-source pre code,
+  .sbdocs.sbdocs-content .docblock-source .token {
+    font-size: var(--font-size-base)!important;
+    line-height: 1.625!important;
+  }
 
   /* DOCS BLOCK SOURCE: same code tokens as the CodeBlock component */
   .token {
@@ -314,10 +320,18 @@
     }
   }
 
+  /* The sidebar toggle floats over the top left corner below the manager's
+     mobile breakpoint, so the docs start below it instead of under it. */
+  @media (max-width: 768px) {
+    .sbdocs.sbdocs-wrapper {
+      padding-top: 3.25rem !important;
+    }
+  }
+
   /* Mobile docs */
   @media (max-width: 600px) {
     .sbdocs.sbdocs-wrapper {
-      padding: 1rem 1rem !important;
+      padding: 3.25rem 1rem 1rem !important;
     }
     .sbdocs.sbdocs-content {
       max-width: 100% !important;

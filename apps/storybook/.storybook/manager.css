@@ -367,9 +367,8 @@ div:has(> nav[aria-label="Global"]) > div:first-child {
   display: none!important;
 }
 /* Every row hides its leading icon or chevron and starts at the same edge as
-   the top level pages. Stories and docs inside a component sit one step in.
-   Component ids contain a hyphen (ui-bubble) while section ids do not (ui,
-   foundations, hooks), which is how the two levels are told apart. */
+   the top level pages. Each level below a section steps in once, using the
+   depth the custom sidebar label writes to data-sidebar-depth. */
 .sidebar-item a > div:first-child,
 .sidebar-item button > div:first-child {
   display: none !important;
@@ -378,11 +377,16 @@ div:has(> nav[aria-label="Global"]) > div:first-child {
 .sidebar-item button {
   padding-left: var(--sidebar-row-indent) !important;
 }
-.sidebar-item:is([data-nodetype="story"], [data-nodetype="document"][data-parent-id*="-"]) a,
-.sidebar-item:is([data-nodetype="story"], [data-nodetype="document"][data-parent-id*="-"]) button {
+.sidebar-item:has([data-sidebar-depth="2"]) :is(a, button) {
   padding-left: calc(var(--sidebar-row-indent) + var(--sidebar-child-indent)) !important;
 }
-.sidebar-item[data-nodetype="document"]:not([data-parent-id*="-"]) a {
+.sidebar-item:has([data-sidebar-depth="3"]) :is(a, button) {
+  padding-left: calc(var(--sidebar-row-indent) + 2 * var(--sidebar-child-indent)) !important;
+}
+.sidebar-item:has([data-sidebar-depth="4"]) :is(a, button) {
+  padding-left: calc(var(--sidebar-row-indent) + 3 * var(--sidebar-child-indent)) !important;
+}
+.sidebar-item[data-nodetype="document"]:has([data-sidebar-depth="0"], [data-sidebar-depth="1"]) a {
   font-weight: 700 !important;
 }
 .sidebar-item:has(.clera-charts-overview) {
@@ -586,7 +590,7 @@ body.clera-nav-hidden .container.sidebar-container {
 }
 .sidebar-toggle-handle {
   position: fixed;
-  top: 84px;
+  top: calc(var(--header-height) + 14px);
   left: var(--sidebar-width);
   transform: translateX(-50%);
   z-index: 10000;
@@ -602,7 +606,7 @@ body.clera-nav-hidden .container.sidebar-container {
   border-radius: 50%;
   background-color: var(--background-color-ds-elevation-surface);
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
-  transition: left 0.2s ease;
+  transition: left 0.2s ease, top 0.2s ease;
 }
 .sidebar-toggle-handle:hover {
   background-color: var(--background-color-ds-elevation-surface-hovered);
@@ -632,6 +636,7 @@ a[title="Skip to sidebar"] {
 @media (max-width: 768px) {
   :root {
     --header-height: 52px;
+    --sidebar-width: min(86vw, 320px);
   }
   .manager-header {
     height: var(--header-height);
@@ -674,7 +679,7 @@ a[title="Skip to sidebar"] {
     min-height: 0 !important;
   }
   .container.sidebar-container {
-    width: min(86vw, 320px);
+    width: var(--sidebar-width);
     z-index: 9998;
     /* padding-top: var(--header-height) !important; */
     padding-top: 0!important;

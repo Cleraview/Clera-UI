@@ -61,6 +61,7 @@ export type SidebarItemProps = {
   storiesImports: string[]
   id?: string
   parent?: string
+  depth?: number
 }
 
 /**
@@ -89,6 +90,7 @@ const SidebarItem = ({
   type,
   id,
   parent,
+  depth,
 }: SidebarItemProps) => {
   let statusBadge = null
   const className = labelClass(id, parent)
@@ -116,12 +118,17 @@ const SidebarItem = ({
     ((type === 'docs') && storiesImports?.length)
   ) {
     // console.log(item, children, (type === 'component' && !children?.length))
-    return className ? <span className={className}>{label}</span> : label
+    return (
+      <span className={className} data-sidebar-depth={depth}>
+        {label}
+      </span>
+    )
   }
 
   return (
     <div
       className={className}
+      data-sidebar-depth={depth}
       style={{
         display: 'flex',
         justifyContent: 'space-between',
