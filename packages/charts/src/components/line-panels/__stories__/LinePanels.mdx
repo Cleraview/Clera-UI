@@ -1,23 +1,22 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
 import config from "@ui/config/site"
 import * as LinePanelsStories from "./LinePanels.stories"
-import { Canvas } from "@clera/docs"
-import { DocInfo } from "@clera/docs"
-import { TableOfContents } from "@clera/docs"
-import { DocsLayout, PropsTable } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { ServerHealthScene, SqueezedLinePreview, StackedPanelsPreview } from "@/components/line-panels/__stories__/linePanelsUsage"
 
 <Meta title="Charts/Line Panels" of={LinePanelsStories} />
 
+<DocTabs>
+# Line Panels
+
+To correlate several series on different scales.
+
+<DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    # Line Panels
+    ## **Overview**
 
-    To correlate several series on different scales.
-    <DocInfo importStatement={`import { LinePanels } from '@clera/charts'`} sourcePath={`components/line-panels`} extPath="charts" />
-
-    <br />
-
-    ## **When To Use**
     Line Panels stacks two or more line charts as **synced panels** on a shared x-axis. Each panel is its own grid and value axis, so series on very different scales (river flow vs. rainfall, CPU vs. memory vs. network) sit together without fighting over one axis. Powered by [Apache ECharts](https://echarts.apache.org/), it resolves colors from `@clera/tokens` and shares the `useEChart` runtime with the other charts.
 
     What makes it a *panel* chart rather than N separate charts:
@@ -28,8 +27,9 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     It stays declarative: pass `categories` (or `[x, y]` pairs on a `time` axis) and a `panels` array, and the component lays out the grids, axes, linked pointer, and zoom for you.
 
-    ## **Examples**
-    ### **Rainfall vs evaporation**
+    <br />
+
+    ## **Rainfall vs evaporation**
 
     The hydrology pattern: flow on top, rainfall below with an **inverted** axis so storms read as spikes hanging from the divider. One crosshair aligns both panels, and the slider zooms them together.
     <Canvas>
@@ -58,7 +58,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **Server metrics**
+    ## **Server metrics**
 
     Three metrics on their own scales, stacked so a CPU spike lines up with memory and network at the same instant. Each panel formats its own axis (`%` vs. `MB/s`).
     <Canvas>
@@ -88,10 +88,54 @@ import { DocsLayout, PropsTable } from "@clera/docs"
         `} />
       </Canvas.Source>
     </Canvas>
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "overview", label: "Overview" },
+        { id: "rainfall-vs-evaporation", label: "Rainfall vs evaporation" },
+        { id: "server-metrics", label: "Server metrics" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the charts package. It brings Apache ECharts with it and reads every color from the Clera tokens, so load the UI styles once at the root of your app.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/charts @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/charts @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/charts @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/charts @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    <br />
+
+    ## **Import**
+
+    <DocInfo importStatement={`import { LinePanels } from '@clera/charts'`} sourcePath={`components/line-panels`} extPath="charts" />
+
+    <br />
 
     ## **API**
+
     Below is a comprehensive list of all the props available for the LinePanels component, along with their types, default values, and descriptions.
     <PropsTable />
+
+    <br />
 
     ## **FAQ**
 
@@ -151,51 +195,117 @@ import { DocsLayout, PropsTable } from "@clera/docs"
   <div>
     <TableOfContents
       items={[
-        {
-          id: "when-to-use",
-          label: "When To Use"
-        },
-        {
-          id: "examples",
-          label: "Examples",
-          children: [
-            {
-              id: "rainfall-vs-evaporation",
-              label: "Rainfall vs evaporation"
-            },
-            {
-              id: "server-metrics",
-              label: "Server metrics"
-            },
-          ]
-        },
-        {
-          id: "api",
-          label: "API"
-        },
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
+        { id: "api", label: "API" },
         {
           id: "faq",
           label: "FAQ",
           children: [
             {
               id: "how-do-i-invert-a-panel-grow-downward",
-              label: "How do I invert a panel?"
-            },
-            {
-              id: "how-do-i-give-each-panel-its-own-scale-and-format",
-              label: "How do I set per-panel scale/format?"
-            },
-            {
-              id: "how-do-i-zoom-all-panels-together",
-              label: "How do I zoom all panels?"
-            },
-            {
-              id: "does-the-chart-adapt-to-light-and-dark-themes",
-              label: "Does it adapt to dark mode?"
-            },
+              label: "How do I invert a panel (grow downward)?",
+              children: [
+                { id: "how-do-i-give-each-panel-its-own-scale-and-format", label: "How do I give each panel its own scale and format?" },
+                { id: "how-do-i-zoom-all-panels-together", label: "How do I zoom all panels together?" },
+                { id: "does-the-chart-adapt-to-light-and-dark-themes", label: "Does the chart adapt to light and dark themes?" }
+              ]
+            }
           ]
-        },
+        }
       ]}
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use line panels to stack a few trends that share the same time range but have their own scales.
+
+    -   Server metrics like CPU, memory and requests over the same hours.
+    -   Weather data like rainfall and temperature over the same days.
+
+    <br />
+
+    ## **Where it fits**
+
+    ### **Monitoring**
+
+    <UsageScene label="Infrastructure" title="Monitoring" description="Each metric gets its own panel and scale, and hovering one moment lines up all of them.">
+      <ServerHealthScene />
+    </UsageScene>
+
+    <br />
+
+    ## **When not to use**
+
+    -   For series with the same unit. Put them in one `Line`.
+    -   For trends over different ranges. Use `MultiXLine` or separate charts.
+
+    <br />
+
+    ## **Do and Don't**
+
+    ### **Give each scale its own panel**
+
+    <DoDont>
+      <Do caption="Stack measures with different units in panels that share the time axis.">
+        <StackedPanelsPreview />
+      </Do>
+      <Dont caption="Draw CPU and requests on one axis. The CPU line lies flat at the bottom.">
+        <SqueezedLinePreview />
+      </Dont>
+    </DoDont>
+
+    <br />
+
+    ## **Guidelines**
+
+    ### **Panels**
+
+    -   Keep it to two to four panels and name each with its unit.
+    -   Set `min` and `max` on percentages so a full panel means 100%.
+
+    ### **Time**
+
+    -   Show the time axis once at the bottom unless the panels are far apart, then use `xAxisPerPanel`.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "monitoring", label: "Monitoring" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "give-each-scale-its-own-panel", label: "Give each scale its own panel" }
+          ]
+        },
+        {
+          id: "guidelines",
+          label: "Guidelines",
+          children: [
+            { id: "panels", label: "Panels" },
+            { id: "time", label: "Time" }
+          ]
+        }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+</DocTabs>

@@ -1,23 +1,22 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
 import config from "@ui/config/site"
 import * as LineMatrixStories from "./LineMatrix.stories"
-import { Canvas } from "@clera/docs"
-import { DocInfo } from "@clera/docs"
-import { TableOfContents } from "@clera/docs"
-import { DocsLayout, PropsTable } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { HugeGridPreview, RegionMetricsScene, SmallGridPreview } from "@/components/line-matrix/__stories__/lineMatrixUsage"
 
 <Meta title="Charts/Line Matrix" of={LineMatrixStories} />
 
+<DocTabs>
+# Line Matrix
+
+To compare many small trends at once.
+
+<DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    # Line Matrix
+    ## **Overview**
 
-    To compare many small trends at once.
-    <DocInfo importStatement={`import { LineMatrix } from '@clera/charts'`} sourcePath={`components/line-matrix`} extPath="charts" />
-
-    <br />
-
-    ## **When To Use**
     The Line Matrix is a **small-multiples** grid: a single chart, built on the [Apache ECharts](https://echarts.apache.org/) matrix coordinate system, lays out one tiny line per cell so you can scan a whole table of trends at a glance, whether that is FX pairs by weekday, sectors by quarter, or servers by region. It resolves every color from `@clera/tokens`, so it adapts to light/dark mode automatically, and shares the same `useEChart` runtime as the other charts.
 
     In {config.title}, the matrix adapts through its props:
@@ -31,8 +30,9 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     This makes the Line Matrix ideal for dashboards that would otherwise need a wall of separate charts or legends.
 
-    ## **Examples**
-    ### **FX rates**
+    <br />
+
+    ## **FX rates**
 
     Rows are currency pairs, columns are weekdays, and each cell trends that pair's weekly mid-rate. A merged divider row separates the majors from the commodity / safe-haven block, `colorByTrend` colors each cell by direction, and the shared slider zooms every cell at once.
     <Canvas>
@@ -70,7 +70,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **Sector returns**
+    ## **Sector returns**
 
     The same component on a different topic: sectors by quarter, indexed returns. A compact way to scan many series without a wall of legends.
     <Canvas>
@@ -100,7 +100,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **Interactive playground**
+    ## **Interactive playground**
 
     A live example wired up with {config.title} UI: a `Dropdown` switches the dataset and curve, `Button` toggles control the area/trend/zoom props, and `Badge` chips show or hide individual rows. The matrix re-renders from the resulting `columns` / `rows` / `cells`.
     <Canvas>
@@ -144,10 +144,55 @@ import { DocsLayout, PropsTable } from "@clera/docs"
         `} />
       </Canvas.Source>
     </Canvas>
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "overview", label: "Overview" },
+        { id: "fx-rates", label: "FX rates" },
+        { id: "sector-returns", label: "Sector returns" },
+        { id: "interactive-playground", label: "Interactive playground" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the charts package. It brings Apache ECharts with it and reads every color from the Clera tokens, so load the UI styles once at the root of your app.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/charts @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/charts @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/charts @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/charts @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    <br />
+
+    ## **Import**
+
+    <DocInfo importStatement={`import { LineMatrix } from '@clera/charts'`} sourcePath={`components/line-matrix`} extPath="charts" />
+
+    <br />
 
     ## **API**
+
     Below is a comprehensive list of all the props available for the LineMatrix component, along with their types, default values, and descriptions.
     <PropsTable />
+
+    <br />
 
     ## **FAQ**
 
@@ -217,59 +262,119 @@ import { DocsLayout, PropsTable } from "@clera/docs"
   <div>
     <TableOfContents
       items={[
-        {
-          id: "when-to-use",
-          label: "When To Use"
-        },
-        {
-          id: "examples",
-          label: "Examples",
-          children: [
-            {
-              id: "fx-rates",
-              label: "FX rates"
-            },
-            {
-              id: "sector-returns",
-              label: "Sector returns"
-            },
-            {
-              id: "interactive-playground",
-              label: "Interactive playground"
-            },
-          ]
-        },
-        {
-          id: "api",
-          label: "API"
-        },
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
+        { id: "api", label: "API" },
         {
           id: "faq",
           label: "FAQ",
           children: [
             {
               id: "how-do-i-add-a-group-divider-row",
-              label: "How do I add a divider row?"
-            },
-            {
-              id: "how-do-i-color-cells-by-direction",
-              label: "How do I color cells by direction?"
-            },
-            {
-              id: "how-do-i-zoom-a-long-series",
-              label: "How do I zoom a long series?"
-            },
-            {
-              id: "how-do-i-use-real-timestamps",
-              label: "How do I use real timestamps?"
-            },
-            {
-              id: "does-the-chart-adapt-to-light-and-dark-themes",
-              label: "Does it adapt to dark mode?"
-            },
+              label: "How do I add a group divider row?",
+              children: [
+                { id: "how-do-i-color-cells-by-direction", label: "How do I color cells by direction?" },
+                { id: "how-do-i-zoom-a-long-series", label: "How do I zoom a long series?" },
+                { id: "how-do-i-use-real-timestamps", label: "How do I use real timestamps?" },
+                { id: "does-the-chart-adapt-to-light-and-dark-themes", label: "Does the chart adapt to light and dark themes?" }
+              ]
+            }
           ]
-        },
+        }
       ]}
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use a line matrix to compare the shape of many small trends laid out in a grid of rows and columns.
+
+    -   The same metrics across regions, teams or products.
+    -   Spotting which cells go up and which go down, with `colorByTrend`.
+
+    <br />
+
+    ## **Where it fits**
+
+    ### **Regional review**
+
+    <UsageScene label="Reports" title="Regional review" description="One small line per region and metric, colored by whether it went up or down.">
+      <RegionMetricsScene />
+    </UsageScene>
+
+    <br />
+
+    ## **When not to use**
+
+    -   When people need exact values. Use a table.
+    -   For one or two trends. Use `Line`.
+    -   For trends that need to be compared on the same scale point by point. Use `LinePanels` or `Line`.
+
+    <br />
+
+    ## **Do and Don't**
+
+    ### **Keep the grid readable**
+
+    <DoDont>
+      <Do caption="Keep the grid small enough that every cell shows a clear trend.">
+        <SmallGridPreview />
+      </Do>
+      <Dont caption="Fill a small space with dozens of cells. Each line shrinks into a squiggle.">
+        <HugeGridPreview />
+      </Dont>
+    </DoDont>
+
+    <br />
+
+    ## **Guidelines**
+
+    ### **Layout**
+
+    -   Put the items people compare most in the rows, and the metrics in the columns.
+    -   Give the chart enough `height` for each row to show its trend.
+
+    ### **Color**
+
+    -   Turn on `colorByTrend` when up and down is the main message.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "regional-review", label: "Regional review" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "keep-the-grid-readable", label: "Keep the grid readable" }
+          ]
+        },
+        {
+          id: "guidelines",
+          label: "Guidelines",
+          children: [
+            { id: "layout", label: "Layout" },
+            { id: "color", label: "Color" }
+          ]
+        }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+</DocTabs>

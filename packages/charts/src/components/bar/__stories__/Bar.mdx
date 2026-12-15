@@ -1,23 +1,22 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
 import config from "@ui/config/site"
 import * as BarStories from "./Bar.stories"
-import { Canvas } from "@clera/docs"
-import { DocInfo } from "@clera/docs"
-import { TableOfContents } from "@clera/docs"
-import { DocsLayout, PropsTable } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { CroppedBaselinePreview, HighlightOnePreview, HorizontalLabelsPreview, RainbowPreview, RevenueByRegionScene, RotatedLabelsPreview, TopPagesScene, ZeroBaselinePreview } from "@/components/bar/__stories__/barUsage"
 
 <Meta title="Charts/Bar" of={BarStories} />
 
+<DocTabs>
+# Bar
+
+To compare values across categories.
+
+<DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    # Bar
+    ## **Overview**
 
-    To compare values across categories.
-    <DocInfo importStatement={`import { Bar } from '@clera/charts'`} sourcePath={`components/bar`} extPath="charts" />
-
-    <br />
-
-    ## **When To Use**
     The Bar chart visualizes and compares a small set of named values, like revenue by month, traffic by source, or votes by option. It is powered by [Apache ECharts](https://echarts.apache.org/) and resolves every color from `@clera/tokens`, so it adapts to light/dark mode automatically.
 
     In {config.title}, the chart is highly flexible and adapts to different contexts through its props:
@@ -41,8 +40,9 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     These options make the Bar a versatile building block for dashboards and KPI cards, while staying consistent with the rest of the system.
 
-    ## **Examples**
-    ### **Single bar style**
+    <br />
+
+    ## **Single bar style**
 
     Give one datum its own `variant` (or `color`) to make a single bar stand out. Here every bar is muted with the `neutral` variant except the peak, which uses `primary`.
     <Canvas>
@@ -73,7 +73,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **Basic**
+    ## **Basic**
 
     Monthly gross revenue as columns with a "Target" reference line. `showValueAxis` renders the y-axis scale and grid lines, while `formatValue` formats the ticks, tooltip, and reference label as currency.
     <Canvas>
@@ -112,7 +112,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **Grouped with legend**
+    ## **Grouped with legend**
     Pass `categories` and `series` to compare more than one measure per category. Each series becomes a legend entry (click to toggle) and gets its own categorical color.
     <Canvas>
       <Canvas.Story>
@@ -146,7 +146,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **Stacked column**
+    ## **Stacked column**
     Add `stacked` to a grouped chart to stack series into a single column per category, like the ECharts "Stacked Bar" example with traffic sources per weekday. Only the outer segment is rounded, and the legend toggles series.
     <Canvas>
       <Canvas.Story>
@@ -179,7 +179,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **Multiple stacks**
+    ## **Multiple stacks**
     Mix several independent stacks in one chart by giving series a `stack` name. Series sharing a name stack together, different names sit side by side, and series without one are standalone bars. `highlightOnHover` lights up the hovered series and dims the rest, while `tooltipTrigger="axis"` lists every series for the hovered category with its color.
     <Canvas>
       <Canvas.Story>
@@ -216,7 +216,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **Track background**
+    ## **Track background**
     Set `showTrack` to render a faint full-length rail behind each bar, ideal for usage or quota meters. Pair it with `max` so the rail represents a meaningful 100%.
     <Canvas>
       <Canvas.Story>
@@ -250,7 +250,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **Negative values**
+    ## **Negative values**
     Bars render above and below the zero baseline automatically. Color each bar by sign with a per-datum `variant`, and the corner radius flips to the correct end for negative bars.
     <Canvas>
       <Canvas.Story>
@@ -282,7 +282,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **Waterfall**
+    ## **Waterfall**
     A waterfall is a stacked chart with a transparent **base** series carrying the running offset and a visible **change** series on top. Mark the base series `silent` so it stays out of the tooltip, labels, and legend.
     <Canvas>
       <Canvas.Story>
@@ -330,7 +330,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **100% stacked**
+    ## **100% stacked**
     `stackMode="percent"` normalizes each category of a grouped chart to 100% (stacking is implied). Pass the **raw** values, since the component does the normalization, then turn on `showValues` to print each segment's share inside the bar.
     <Canvas>
       <Canvas.Story>
@@ -363,7 +363,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **Zoom and rotated labels**
+    ## **Zoom and rotated labels**
     For many categories, `zoom` adds a dataZoom slider plus scroll/drag zoom, and `axisLabelRotate` keeps long labels legible. `xAxis.name`/`yAxis.name` add axis titles. Use `zoom="value"` to zoom the value axis instead.
     <Canvas>
       <Canvas.Story>
@@ -391,7 +391,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **Zoom & pan**
+    ## **Zoom & pan**
     `zoom="category"` pages through many categories with a bottom slider, the scroll wheel (zoom anchored at the cursor, stopping once one group fills the view), and grab-drag to pan. `tooltipTrigger="axis"` adds a shadow band over the hovered group listing every series plus a sticky label on the x-axis, and dense labels are thinned automatically. Use `zoom="both"` to add a value-axis slider on the right, or `zoomSlider={false}` to hide the slider and keep inside-only zoom.
     <Canvas>
       <Canvas.Story>
@@ -424,7 +424,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **Brush select**
+    ## **Brush select**
     `selectable` adds a brush toolbox button. Activate it and drag across the bars to select a band. The selected `{ indices, labels }` arrive via `onBrushSelect`.
     <Canvas>
       <Canvas.Story>
@@ -450,7 +450,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **Rainfall vs evaporation**
+    ## **Rainfall vs evaporation**
 
     A recreation of the classic ECharts "Rainfall vs Evaporation" example: two grouped series, `markPoints={['max', 'min']}` to pin each series' extremes, and `referenceLine="average"` to draw each series' own average line.
     <Canvas>
@@ -480,7 +480,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **Axis titles (position)**
+    ## **Axis titles (position)**
 
     The axes are spatial: `xAxis` is always horizontal and `yAxis` always vertical, so which one holds the values follows `direction`. For these vertical bars the values live on `yAxis` (`position: 'middle'` gives a rotated, centered title, and `side` moves the whole axis left or right) and the categories on `xAxis` (`position: 'right'` tucks the title after the last label). Flip to `direction="horizontal"` and the roles swap.
     <Canvas>
@@ -510,7 +510,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **Drilldown (multi-level)**
+    ## **Drilldown (multi-level)**
 
     Drilldown is a usage pattern, not a prop: the `useBarDrilldown` helper holds a tree and swaps which level's `data` is shown, while `onBarClick` drills in and a breadcrumb jumps back. It supports any depth, so here you get regions, then countries, then cities.
     <Canvas>
@@ -552,7 +552,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **Axis breaks**
+    ## **Axis breaks**
 
     When some series dwarf the rest, `axisBreaks` collapses ranges of the value axis with a zig-zag break so small and large series stay readable together. Each break is `{ start, end, gap? }` and you can pass several. With `axisBreakExpandable` (on by default), **clicking a break area expands that range** to inspect it, and a **“Collapse breaks” button** appears to restore the view. Customise that button with `axisBreakCollapse`, where `text`, `offset` `[left, top]`, `textStyle` and `buttonStyle` all override the theme-aware defaults.
     <Canvas>
@@ -594,10 +594,68 @@ import { DocsLayout, PropsTable } from "@clera/docs"
         `} />
       </Canvas.Source>
     </Canvas>
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "overview", label: "Overview" },
+        { id: "single-bar-style", label: "Single bar style" },
+        { id: "basic", label: "Basic" },
+        { id: "grouped-with-legend", label: "Grouped with legend" },
+        { id: "stacked-column", label: "Stacked column" },
+        { id: "multiple-stacks", label: "Multiple stacks" },
+        { id: "track-background", label: "Track background" },
+        { id: "negative-values", label: "Negative values" },
+        { id: "waterfall", label: "Waterfall" },
+        { id: "100-stacked", label: "100% stacked" },
+        { id: "zoom-and-rotated-labels", label: "Zoom and rotated labels" },
+        { id: "zoom--pan", label: "Zoom & pan" },
+        { id: "brush-select", label: "Brush select" },
+        { id: "rainfall-vs-evaporation", label: "Rainfall vs evaporation" },
+        { id: "axis-titles-position", label: "Axis titles (position)" },
+        { id: "drilldown-multi-level", label: "Drilldown (multi-level)" },
+        { id: "axis-breaks", label: "Axis breaks" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the charts package. It brings Apache ECharts with it and reads every color from the Clera tokens, so load the UI styles once at the root of your app.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/charts @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/charts @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/charts @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/charts @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    <br />
+
+    ## **Import**
+
+    <DocInfo importStatement={`import { Bar } from '@clera/charts'`} sourcePath={`components/bar`} extPath="charts" />
+
+    <br />
 
     ## **API**
+
     Below is a comprehensive list of all the props available for the Bar component, along with their types, default values, and descriptions.
     <PropsTable />
+
+    <br />
 
     ## **FAQ**
 
@@ -763,135 +821,163 @@ import { DocsLayout, PropsTable } from "@clera/docs"
   <div>
     <TableOfContents
       items={[
-        {
-          id: "when-to-use",
-          label: "When To Use"
-        },
-        {
-          id: "examples",
-          label: "Examples",
-          children: [
-            {
-              id: "single-bar-style",
-              label: "Single bar style"
-            },
-            {
-              id: "basic",
-              label: "Basic"
-            },
-            {
-              id: "grouped-with-legend",
-              label: "Grouped with legend"
-            },
-            {
-              id: "stacked-column",
-              label: "Stacked column"
-            },
-            {
-              id: "multiple-stacks",
-              label: "Multiple stacks"
-            },
-            {
-              id: "100-stacked",
-              label: "100% stacked"
-            },
-            {
-              id: "track-background",
-              label: "Track background"
-            },
-            {
-              id: "negative-values",
-              label: "Negative values"
-            },
-            {
-              id: "waterfall",
-              label: "Waterfall"
-            },
-            {
-              id: "zoom-and-rotated-labels",
-              label: "Zoom & rotated labels"
-            },
-            {
-              id: "zoom-and-pan",
-              label: "Zoom & pan"
-            },
-            {
-              id: "brush-select",
-              label: "Brush select"
-            },
-            {
-              id: "rainfall-vs-evaporation",
-              label: "Rainfall vs evaporation"
-            },
-            {
-              id: "axis-titles-position",
-              label: "Axis titles (position)"
-            },
-            {
-              id: "drilldown-multi-level",
-              label: "Drilldown (multi-level)"
-            },
-            {
-              id: "axis-breaks",
-              label: "Axis breaks"
-            },
-          ]
-        },
-        {
-          id: "api",
-          label: "API"
-        },
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
+        { id: "api", label: "API" },
         {
           id: "faq",
           label: "FAQ",
           children: [
             {
               id: "how-do-i-show-the-value-axis-and-grid-lines",
-              label: "How do I show the value axis?"
-            },
-            {
-              id: "how-do-i-render-grouped-bars-with-a-legend",
-              label: "How do I render grouped bars?"
-            },
-            {
-              id: "how-do-i-recolor-individual-bars",
-              label: "How do I recolor individual bars?"
-            },
-            {
-              id: "how-do-i-create-a-stacked-bar-chart",
-              label: "How do I create a stacked bar?"
-            },
-            {
-              id: "how-do-i-show-a-background-rail-behind-each-bar",
-              label: "How do I show a background rail?"
-            },
-            {
-              id: "how-do-i-add-a-target-or-average-line",
-              label: "How do I add a target line?"
-            },
-            {
-              id: "how-do-i-format-values-as-currency-or-percentages",
-              label: "How do I format values?"
-            },
-            {
-              id: "how-do-i-react-to-bar-clicks-or-hover",
-              label: "How do I react to clicks or hover?"
-            },
-            {
-              id: "how-do-i-access-the-echarts-instance-directly",
-              label: "How do I access the ECharts instance?"
-            },
-            {
-              id: "how-do-i-show-loading-and-empty-states",
-              label: "How do I show loading and empty states?"
-            },
-            {
-              id: "does-the-chart-adapt-to-light-and-dark-themes",
-              label: "Does it adapt to dark mode?"
-            },
+              label: "How do I show the value axis and grid lines?",
+              children: [
+                { id: "how-do-i-render-grouped-bars-with-a-legend", label: "How do I render grouped bars with a legend?" },
+                { id: "how-do-i-recolor-individual-bars", label: "How do I recolor individual bars?" },
+                { id: "how-do-i-create-a-stacked-bar-chart", label: "How do I create a stacked bar chart?" },
+                { id: "how-do-i-show-a-background-rail-behind-each-bar", label: "How do I show a background rail behind each bar?" },
+                { id: "how-do-i-add-a-target-or-average-line", label: "How do I add a target or average line?" },
+                { id: "how-do-i-format-values-as-currency-or-percentages", label: "How do I format values as currency or percentages?" },
+                { id: "how-do-i-react-to-bar-clicks-or-hover", label: "How do I react to bar clicks or hover?" },
+                { id: "how-do-i-access-the-echarts-instance-directly", label: "How do I access the ECharts instance directly?" },
+                { id: "how-do-i-show-loading-and-empty-states", label: "How do I show loading and empty states?" },
+                { id: "does-the-chart-adapt-to-light-and-dark-themes", label: "Does the chart adapt to light and dark themes?" }
+              ]
+            }
           ]
-        },
+        }
       ]}
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use a bar chart to compare a value across a few named groups, where the length of each bar tells the story.
+
+    -   Comparing totals across categories, like revenue by region.
+    -   Ranking items, like the most visited pages.
+    -   Showing a value per period when there are only a few periods.
+
+    <br />
+
+    ## **Where it fits**
+
+    ### **Dashboard card**
+
+    <UsageScene label="Sales" title="Dashboard card" description="One metric up top and the breakdown below, with the region that matters most in the brand color.">
+      <RevenueByRegionScene />
+    </UsageScene>
+
+    ### **Ranking**
+
+    <UsageScene label="Analytics" title="Ranking" description="Horizontal bars sorted from the top, so long page names stay readable.">
+      <TopPagesScene />
+    </UsageScene>
+
+    <br />
+
+    ## **When not to use**
+
+    -   For a trend over many periods. Use `Line`.
+    -   For parts of a whole. Use `Pie` when there are only a few parts.
+    -   For a single number. Show it as text with a small label.
+
+    <br />
+
+    ## **Do and Don't**
+
+    ### **Start bars at zero**
+
+    <DoDont>
+      <Do caption="Start the value axis at zero so the length of each bar matches its value.">
+        <ZeroBaselinePreview />
+      </Do>
+      <Dont caption="Crop the axis to make small changes look big. Q4 looks four times Q1 here when it is only 7% higher.">
+        <CroppedBaselinePreview />
+      </Dont>
+    </DoDont>
+
+    ### **Give long labels room**
+
+    <DoDont>
+      <Do caption="Switch to horizontal bars when the labels are long.">
+        <HorizontalLabelsPreview />
+      </Do>
+      <Dont caption="Rotate long labels under vertical bars. People have to tilt their head to read them.">
+        <RotatedLabelsPreview />
+      </Dont>
+    </DoDont>
+
+    ### **Use color with a purpose**
+
+    <DoDont>
+      <Do caption="Keep bars in one color and highlight only the bar people should look at.">
+        <HighlightOnePreview />
+      </Do>
+      <Dont caption="Give every bar its own color when the colors mean nothing.">
+        <RainbowPreview />
+      </Dont>
+    </DoDont>
+
+    <br />
+
+    ## **Guidelines**
+
+    ### **Order**
+
+    -   Sort bars by value for rankings with `sort`.
+    -   Keep the natural order for periods like months or quarters.
+
+    ### **Labels**
+
+    -   Show values on the bars with `showValues`, or a scale with `showValueAxis`. One of the two is enough.
+    -   Format numbers with `formatValue` so units and thousands read the same everywhere.
+
+    ### **Size**
+
+    -   Keep it to about a dozen bars. Group the rest into "Other" or let people zoom.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "dashboard-card", label: "Dashboard card" },
+            { id: "ranking", label: "Ranking" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "start-bars-at-zero", label: "Start bars at zero" },
+            { id: "give-long-labels-room", label: "Give long labels room" },
+            { id: "use-color-with-a-purpose", label: "Use color with a purpose" }
+          ]
+        },
+        {
+          id: "guidelines",
+          label: "Guidelines",
+          children: [
+            { id: "order", label: "Order" },
+            { id: "labels", label: "Labels" },
+            { id: "size", label: "Size" }
+          ]
+        }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+</DocTabs>

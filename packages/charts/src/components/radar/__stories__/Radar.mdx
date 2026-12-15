@@ -1,23 +1,21 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
 import * as RadarStories from "./Radar.stories"
-import { Canvas } from "@clera/docs"
-import { DocInfo } from "@clera/docs"
-import { TableOfContents } from "@clera/docs"
-import { DocsLayout, PropsTable } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { ManySeriesPreview, PlanComparisonScene, TwoSeriesPreview } from "@/components/radar/__stories__/radarUsage"
 
 <Meta title="Charts/Radar" of={RadarStories} />
 
+<DocTabs>
+# Radar
+
+To compare several series across the same set of axes.
+
+<DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    # Radar
+    ## **Overview**
 
-    To compare several series across the same set of axes.
-
-    <DocInfo importStatement={`import { Radar } from '@clera/charts'`} sourcePath={`components/radar`} extPath="charts" />
-
-    <br />
-
-    ## **When To Use**
     The Radar (or spider) chart plots each series as a closed web over a shared set of axes, so you can compare their overall shape at a glance. It is powered by [Apache ECharts](https://echarts.apache.org/), shares the same `useEChart` runtime and `@clera/tokens` colors as `Bar`/`Line`, and adapts to light/dark mode automatically.
 
     Reach for it when several items are scored on the same criteria, like product comparisons, skill profiles, or budget vs. actual:
@@ -29,8 +27,9 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       - **Loading**: The shared overlay, with `loading`, `loadingVariant`, `loadingSize`, `loadingColor`, and `loadingMask`.
       - **Escape hatch**: `onReady(chart)` exposes the ECharts instance for anything else.
 
-    ## **Examples**
-    ### **Basic**
+    <br />
+
+    ## **Basic**
 
     Two vehicles scored across the same six attributes.
     <Canvas>
@@ -64,7 +63,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **Filled**
+    ## **Filled**
 
     `area` fills each web, and `highlightOnHover` keeps overlapping fills readable by dimming the others.
     <Canvas>
@@ -101,7 +100,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **Circle shape**
+    ## **Circle shape**
 
     A round web instead of the straight-edged polygon. A chart-level `max` scales every indicator that doesn't set its own.
     <Canvas>
@@ -131,7 +130,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **Loading**
+    ## **Loading**
 
     The same themed overlay as every other chart.
     <Canvas>
@@ -157,8 +156,52 @@ import { DocsLayout, PropsTable } from "@clera/docs"
         `} />
       </Canvas.Source>
     </Canvas>
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "overview", label: "Overview" },
+        { id: "basic", label: "Basic" },
+        { id: "filled", label: "Filled" },
+        { id: "circle-shape", label: "Circle shape" },
+        { id: "loading", label: "Loading" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the charts package. It brings Apache ECharts with it and reads every color from the Clera tokens, so load the UI styles once at the root of your app.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/charts @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/charts @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/charts @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/charts @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    <br />
+
+    ## **Import**
+
+    <DocInfo importStatement={`import { Radar } from '@clera/charts'`} sourcePath={`components/radar`} extPath="charts" />
+
+    <br />
 
     ## **API**
+
     Below is a comprehensive list of all the props available for the Radar component, along with their types, default values, and descriptions.
     <PropsTable />
   </div>
@@ -166,37 +209,103 @@ import { DocsLayout, PropsTable } from "@clera/docs"
   <div>
     <TableOfContents
       items={[
-        {
-          id: "when-to-use",
-          label: "When To Use"
-        },
-        {
-          id: "examples",
-          label: "Examples",
-          children: [
-            {
-              id: "basic",
-              label: "Basic"
-            },
-            {
-              id: "filled",
-              label: "Filled"
-            },
-            {
-              id: "circle-shape",
-              label: "Circle shape"
-            },
-            {
-              id: "loading",
-              label: "Loading"
-            },
-          ]
-        },
-        {
-          id: "api",
-          label: "API"
-        },
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
+        { id: "api", label: "API" }
       ]}
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use a radar chart to compare a few items across the same set of qualities.
+
+    -   Comparing two plans or products on five or six scores.
+    -   Showing the shape of a profile, like the skills of a team.
+
+    <br />
+
+    ## **Where it fits**
+
+    ### **Plan comparison**
+
+    <UsageScene label="Pricing" title="Plan comparison" description="Two plans scored on the same five qualities, so the bigger shape shows the stronger plan.">
+      <PlanComparisonScene />
+    </UsageScene>
+
+    <br />
+
+    ## **When not to use**
+
+    -   When exact values matter. Use a table or `Bar`.
+    -   For qualities measured on different scales that cannot share one.
+    -   For a value over time. Use `Line`.
+
+    <br />
+
+    ## **Do and Don't**
+
+    ### **Compare two or three items**
+
+    <DoDont>
+      <Do caption="Compare two or three items so each shape stays visible.">
+        <TwoSeriesPreview />
+      </Do>
+      <Dont caption="Layer six items on top of each other. The shapes cover each other and nothing stands out.">
+        <ManySeriesPreview />
+      </Dont>
+    </DoDont>
+
+    <br />
+
+    ## **Guidelines**
+
+    ### **Indicators**
+
+    -   Keep it to five to eight indicators with the same `max`, so the shape is fair.
+    -   Name indicators with one or two words.
+
+    ### **Series**
+
+    -   Turn on `area` for one or two series and keep only lines when there are more.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "plan-comparison", label: "Plan comparison" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "compare-two-or-three-items", label: "Compare two or three items" }
+          ]
+        },
+        {
+          id: "guidelines",
+          label: "Guidelines",
+          children: [
+            { id: "indicators", label: "Indicators" },
+            { id: "series", label: "Series" }
+          ]
+        }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+</DocTabs>

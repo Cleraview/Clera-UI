@@ -31,8 +31,7 @@ import {
 registerCalendar()
 registerGeoMap('singapore', singaporeMap)
 
-const caption =
-  'mb-2 text-center text-[13px] font-medium text-neutral-500 dark:text-neutral-400'
+const caption = 'mb-2 text-center text-label-md font-medium text-ds-subtle'
 
 const meta: Meta<typeof Pie> = {
   title: 'Charts/Pie',
@@ -673,14 +672,14 @@ export const SpecialLabel: Story = {
 
 function TotalCenterCard({ total, top }: { total: number; top: string }) {
   return (
-    <div className="rounded-2xl border border-neutral-200 bg-white/90 px-5 py-3 text-center shadow-sm backdrop-blur dark:border-neutral-800 dark:bg-neutral-900/90">
-      <div className="text-2xl font-bold text-neutral-900 dark:text-neutral-50">
+    <div className="rounded-xl border border-ds-default bg-ds-elevation-surface px-space-md py-space-sm text-center shadow-ds-elevation-overlay">
+      <div className="text-heading-xl text-ds-default">
         {total.toLocaleString()}
       </div>
-      <div className="text-[11px] font-medium uppercase tracking-wide text-neutral-500 dark:text-neutral-400">
+      <div className="text-label-xs font-medium uppercase tracking-wide text-ds-subtle">
         total sessions
       </div>
-      <div className="mt-1 text-xs font-medium text-violet-600 dark:text-violet-400">
+      <div className="mt-space-xs text-label-sm font-medium text-ds-accent-violet">
         Top: {top}
       </div>
     </div>
@@ -805,7 +804,7 @@ export const Nested: Story = {
           {nestedOuter.map((d, i) => (
             <span
               key={d.label}
-              className="flex items-center gap-1.5 text-[12px] text-neutral-600 dark:text-neutral-300"
+              className="flex items-center gap-1.5 text-label-sm text-ds-subtle"
             >
               <span
                 className="inline-block h-2.5 w-2.5 rounded-full"
@@ -895,7 +894,7 @@ export const Arrangement: Story = {
           {cats.map((label, i) => (
             <span
               key={label}
-              className="flex items-center gap-1.5 text-[13px] text-neutral-600 dark:text-neutral-300"
+              className="flex items-center gap-1.5 text-label-md text-ds-subtle"
             >
               <span
                 className="inline-block h-2.5 w-2.5 rounded-full"

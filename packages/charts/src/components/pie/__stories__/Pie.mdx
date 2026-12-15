@@ -1,23 +1,22 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
 import config from "@ui/config/site"
 import * as PieStories from "./Pie.stories"
-import { Canvas } from "@clera/docs"
-import { DocInfo } from "@clera/docs"
-import { TableOfContents } from "@clera/docs"
-import { DocsLayout, PropsTable } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { FewSlicesPreview, ManySlicesPreview, NotAWholePreview, PartsOfWholePreview, PlanMixScene, StorageScene } from "@/components/pie/__stories__/pieUsage"
 
 <Meta title="Charts/Pie" of={PieStories} />
 
+<DocTabs>
+# Pie
+
+To show a part-to-whole breakdown as slices of a circle.
+
+<DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    # Pie
+    ## **Overview**
 
-    To show a part-to-whole breakdown as slices of a circle.
-    <DocInfo importStatement={`import { Pie } from '@clera/charts'`} sourcePath={`components/pie`} extPath="charts" />
-
-    <br />
-
-    ## **When To Use**
     The Pie shows how a total splits into parts. It is powered by [Apache ECharts](https://echarts.apache.org/), shares the same `useEChart` runtime, hover/emphasis behavior, and `@clera/tokens` colors as `Bar`/`Combo`/`PolarBar`, and adapts to light/dark mode automatically.
 
     Reach for it when the whole matters as much as the parts:
@@ -30,8 +29,9 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     A caveat worth knowing: pies are hard to read precisely once you pass ~6 slices, so prefer a `Bar` for exact comparison and keep the pie for at-a-glance share.
 
-    ## **Examples**
-    ### **Basic**
+    <br />
+
+    ## **Basic**
 
     One slice per datum, outside labels with leader lines, and a legend below. A `labelFormatter` prints each share as a percentage.
     <Canvas>
@@ -61,7 +61,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **Doughnut**
+    ## **Doughnut**
 
     Set `innerRadius` to cut a hole. Add `borderRadius` (and a little `padAngle`) to round the slice corners.
     <Canvas>
@@ -87,7 +87,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **Half doughnut**
+    ## **Half doughnut**
 
     Sweep only the top half with `startAngle={180}` and `endAngle={360}`, handy for gauge-like sentiment or budget readouts.
     <Canvas>
@@ -119,7 +119,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **Pad angle**
+    ## **Pad angle**
 
     `padAngle` inserts an even gap between slices. Pair it with `borderRadius` for a clean segmented ring.
     <Canvas>
@@ -140,7 +140,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **Nightingale**
+    ## **Nightingale**
 
     The Nightingale rose, in both modes side by side. `roseType="radius"` keeps equal angles and grows each slice by radius, while `roseType="area"` grows the area. Keep the rose clean with `showLabels={false}` and set `labelOnHover` so a slice only labels itself under the cursor.
     <Canvas>
@@ -180,7 +180,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **Label align**
+    ## **Label align**
 
     `labelAlignTo` tidies outside labels. `"labelLine"` aligns text to the leader-line elbow, and `"edge"` flushes every label to the chart edge for a clean column.
     <Canvas>
@@ -201,7 +201,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **Label align adjust**
+    ## **Label align adjust**
 
     Flush labels to the edge and stack a bold name over a muted value line with a multiline `labelFormatter`, for a compact, aligned label block.
     <Canvas>
@@ -230,7 +230,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **Scrollable legend**
+    ## **Scrollable legend**
 
     With many slices, put the legend down the side and set `scrollableLegend` so it pages instead of wrapping into a wall of text.
     <Canvas>
@@ -258,7 +258,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **Special label**
+    ## **Special label**
 
     Two custom labels, both injected through the data, with no `onReady` and no overlay. **Aurora** uses a structured `detail` table (title, header, a row per device with an inline icon, count, and share). **Cedar** uses a raw `richLabel`, an ECharts `formatter` + `rich` config with an inline SVG sparkline image, exactly the shape you'd hand ECharts. Both are drawn at rest, toggled by `showLabels`, and revealed on hover when hidden, because the Pie owns all of it. Icons and sparkline are self-contained inline SVG data URIs, and colors resolve from `@clera/tokens`.
     <Canvas>
@@ -322,7 +322,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **Custom label (component)**
+    ## **Custom label (component)**
 
     When you want full control, skip the rich-text label and attach your own React component. A doughnut leaves a hole (`innerRadius`), and a component is absolutely centered over it, a live React node (any markup, links, buttons) rather than a canvas label. Slice labels reveal on hover (`labelOnHover`) so the center card stays the focus.
     <Canvas>
@@ -335,10 +335,10 @@ import { DocsLayout, PropsTable } from "@clera/docs"
           import { Pie } from '@clera/charts'
 
           const TotalCard = ({ total, top }) => (
-            <div className="rounded-2xl border bg-white/90 px-5 py-3 text-center shadow-sm backdrop-blur">
-              <div className="text-2xl font-bold">{total.toLocaleString()}</div>
-              <div className="text-[11px] uppercase tracking-wide text-neutral-500">total sessions</div>
-              <div className="mt-1 text-xs font-medium text-violet-600">Top: {top}</div>
+            <div className="rounded-xl border border-ds-default bg-ds-elevation-surface px-space-md py-space-sm text-center shadow-ds-elevation-overlay">
+              <div className="text-heading-xl text-ds-default">{total.toLocaleString()}</div>
+              <div className="text-label-xs uppercase tracking-wide text-ds-subtle">total sessions</div>
+              <div className="mt-space-xs text-label-sm font-medium text-ds-accent-violet">Top: {top}</div>
             </div>
           )
 
@@ -356,7 +356,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **Nested pies**
+    ## **Nested pies**
 
     Two `series` sharing a center. The inner ring uses `selectedMode: "single"`, so clicking a slice pops it out and clicking another resets the first (one datum starts `selected`). The outer ring uses a **series-level `richLabel`** (`formatter` + `rich`) for the name / value / percent card, and inside labels pick a readable text color from the slice fill. Because the rich cards radiate on every side, the legend is rendered as plain HTML **below** the chart (`showLegend={false}` + your own list) so it can never collide with them.
     <Canvas>
@@ -414,7 +414,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **Partition**
+    ## **Partition**
 
     Split a breakdown across several pies in one chart by giving each `series` its own `center`. Operating spend and marketing spend sit side by side, sharing one legend.
     <Canvas>
@@ -443,7 +443,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **Default arrangement**
+    ## **Default arrangement**
 
     Lay out one small pie per facet on a grid of `center`s, so four regions share the same categories and one legend. Hover any slice to compare the mix across regions.
     <Canvas>
@@ -473,7 +473,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **On a geo map**
+    ## **On a geo map**
 
     Pass a `geo` prop to lay the chart out on a map instead of the chart box. Every series `center` is then read as a `[lng, lat]` coordinate and `outerRadius` as a pixel radius. Here that is a Singapore map with a pie per region of its retail, office, and dining mix. Register the map once with `registerGeoMap`, which pulls in the ECharts geo module only for the bundles that use it.
     <Canvas>
@@ -511,7 +511,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **Calendar pie**
+    ## **Calendar pie**
 
     Pass a `calendar` prop to lay the chart out on a date grid. Each series names the `date` cell it belongs to, so a pie lands on every day of the month, showing how each day's 24 hours were spent. The day-of-month numbers are drawn in the cell corners, and the pie radius defaults to the cell size. Call `registerCalendar()` once, which pulls in the ECharts calendar module only for the bundles that use it.
     <Canvas>
@@ -550,7 +550,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **Share dataset**
+    ## **Share dataset**
 
     One dataset, two linked views in a single canvas: a part-to-whole pie on top and the trend over time below. Hover any point on the line and the pie re-encodes to that category, so both charts always describe the same moment. Since the pie slices and the lines are the same series, one legend toggles both.
 
@@ -588,8 +588,64 @@ import { DocsLayout, PropsTable } from "@clera/docs"
         `} />
       </Canvas.Source>
     </Canvas>
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "overview", label: "Overview" },
+        { id: "basic", label: "Basic" },
+        { id: "doughnut", label: "Doughnut" },
+        { id: "half-doughnut", label: "Half doughnut" },
+        { id: "pad-angle", label: "Pad angle" },
+        { id: "nightingale", label: "Nightingale" },
+        { id: "label-align", label: "Label align" },
+        { id: "label-align-adjust", label: "Label align adjust" },
+        { id: "scrollable-legend", label: "Scrollable legend" },
+        { id: "special-label", label: "Special label" },
+        { id: "custom-label-component", label: "Custom label (component)" },
+        { id: "nested-pies", label: "Nested pies" },
+        { id: "partition", label: "Partition" },
+        { id: "default-arrangement", label: "Default arrangement" },
+        { id: "on-a-geo-map", label: "On a geo map" },
+        { id: "calendar-pie", label: "Calendar pie" },
+        { id: "share-dataset", label: "Share dataset" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the charts package. It brings Apache ECharts with it and reads every color from the Clera tokens, so load the UI styles once at the root of your app.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/charts @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/charts @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/charts @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/charts @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    <br />
+
+    ## **Import**
+
+    <DocInfo importStatement={`import { Pie } from '@clera/charts'`} sourcePath={`components/pie`} extPath="charts" />
+
+    <br />
 
     ## **API**
+
     Below is a comprehensive list of all the props available for the Pie component, along with their types, default values, and descriptions.
     <PropsTable />
   </div>
@@ -597,37 +653,123 @@ import { DocsLayout, PropsTable } from "@clera/docs"
   <div>
     <TableOfContents
       items={[
-        {
-          id: "when-to-use",
-          label: "When To Use"
-        },
-        {
-          id: "examples",
-          label: "Examples",
-          children: [
-            { id: "basic", label: "Basic" },
-            { id: "doughnut", label: "Doughnut" },
-            { id: "half-doughnut", label: "Half doughnut" },
-            { id: "pad-angle", label: "Pad angle" },
-            { id: "nightingale", label: "Nightingale" },
-            { id: "label-align", label: "Label align" },
-            { id: "label-align-adjust", label: "Label align adjust" },
-            { id: "scrollable-legend", label: "Scrollable legend" },
-            { id: "special-label", label: "Special label" },
-            { id: "custom-label-component", label: "Custom label (component)" },
-            { id: "nested-pies", label: "Nested pies" },
-            { id: "partition", label: "Partition" },
-            { id: "default-arrangement", label: "Default arrangement" },
-            { id: "on-a-geo-map", label: "On a geo map" },
-            { id: "calendar-pie", label: "Calendar pie" },
-            { id: "share-dataset", label: "Share dataset" },
-          ]
-        },
-        {
-          id: "api",
-          label: "API"
-        },
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
+        { id: "api", label: "API" }
       ]}
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use a pie or donut to show how a whole splits into a few parts.
+
+    -   A share of customers, traffic or budget across a handful of groups.
+    -   Used against free space, like storage or a quota.
+
+    <br />
+
+    ## **Where it fits**
+
+    ### **Plan mix**
+
+    <UsageScene label="Billing" title="Plan mix" description="A donut with the total above it and a legend at the side, so each slice has a name.">
+      <PlanMixScene />
+    </UsageScene>
+
+    ### **Storage**
+
+    <UsageScene label="Settings" title="Storage" description="Used space in color and free space in neutral, read at a glance.">
+      <StorageScene />
+    </UsageScene>
+
+    <br />
+
+    ## **When not to use**
+
+    -   For values that are not parts of one whole, like revenue per month. Use `Bar` or `Line`.
+    -   For more than five or six parts. Use `Bar` sorted by value.
+    -   When people need to compare slices that are close in size. Lengths are easier to compare than angles.
+
+    <br />
+
+    ## **Do and Don't**
+
+    ### **Keep it to a few slices**
+
+    <DoDont>
+      <Do caption="Show up to five slices and group the rest into Other.">
+        <FewSlicesPreview />
+      </Do>
+      <Dont caption="Split the whole into a slice for every country. The small slices turn into slivers nobody can read.">
+        <ManySlicesPreview />
+      </Dont>
+    </DoDont>
+
+    ### **Show parts of a whole**
+
+    <DoDont>
+      <Do caption="Use a pie when the slices add up to something people care about, like total storage.">
+        <PartsOfWholePreview />
+      </Do>
+      <Dont caption="Put values over time in a pie. Months do not add up to a whole people think about.">
+        <NotAWholePreview />
+      </Dont>
+    </DoDont>
+
+    <br />
+
+    ## **Guidelines**
+
+    ### **Slices**
+
+    -   Order slices from largest to smallest, starting at the top.
+    -   Use `neutral` for the remainder, like free space or Other.
+
+    ### **Labels**
+
+    -   Name every slice with a legend or labels. Color alone is not enough.
+    -   Put the total next to the chart, or in the middle of a donut.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "plan-mix", label: "Plan mix" },
+            { id: "storage", label: "Storage" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "keep-it-to-a-few-slices", label: "Keep it to a few slices" },
+            { id: "show-parts-of-a-whole", label: "Show parts of a whole" }
+          ]
+        },
+        {
+          id: "guidelines",
+          label: "Guidelines",
+          children: [
+            { id: "slices", label: "Slices" },
+            { id: "labels", label: "Labels" }
+          ]
+        }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+</DocTabs>

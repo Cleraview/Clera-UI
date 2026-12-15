@@ -1,23 +1,21 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
 import * as ScatterStories from "./Scatter.stories"
-import { Canvas } from "@clera/docs"
-import { DocInfo } from "@clera/docs"
-import { TableOfContents } from "@clera/docs"
-import { DocsLayout, PropsTable } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { DealsScene, NamedAxesPreview, UnnamedAxesPreview } from "@/components/scatter/__stories__/scatterUsage"
 
 <Meta title="Charts/Scatter" of={ScatterStories} />
 
+<DocTabs>
+# Scatter
+
+To plot `[x, y]` points on two numeric axes.
+
+<DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    # Scatter
+    ## **Overview**
 
-    To plot `[x, y]` points on two numeric axes.
-
-    <DocInfo importStatement={`import { Scatter } from '@clera/charts'`} sourcePath={`components/scatter`} extPath="charts" />
-
-    <br />
-
-    ## **When To Use**
     The Scatter chart plots raw `[x, y]` points instead of category-aligned bars or lines. It is powered by [Apache ECharts](https://echarts.apache.org/), shares the same `useEChart` runtime and `@clera/tokens` colors as `Bar`/`Line`, and adapts to light/dark mode automatically.
 
     Reach for it when you need to show correlation, distribution, or clustering between two numeric values:
@@ -28,8 +26,9 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       - **Legend, hover, tooltip**: Same ergonomics as `Bar`/`Line`, so `legendPosition`/`legendIcon`/`legendAlign`/`legendStyle` for the legend, `highlightOnHover` to dim other series while one is hovered.
       - **Escape hatch**: `onReady(chart)` exposes the ECharts instance for anything else.
 
-    ## **Examples**
-    ### **Basic**
+    <br />
+
+    ## **Basic**
 
     A single series of `[x, y]` points, plotting height vs. weight for a sample of people.
     <Canvas>
@@ -56,7 +55,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **Multiple series**
+    ## **Multiple series**
 
     Two clusters as separate series, colored by the categorical palette. `highlightOnHover` dims the other cluster while one is hovered.
     <Canvas>
@@ -85,7 +84,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **Anscombe's quartet**
+    ## **Anscombe's quartet**
 
     Four datasets with near-identical summary statistics but very different distributions. A single `Scatter` lays out the four panels with `columns`, and each series binds to a panel with `gridIndex` and draws its own straight `trendLine`. The panels reflow to one column on narrow screens.
     <Canvas>
@@ -120,7 +119,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **Clustering**
+    ## **Clustering**
 
     Points grouped into six clusters, rendered as one series per cluster so the legend, categorical palette, and hover behavior all come from the component.
     <Canvas>
@@ -150,7 +149,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **Clustering process**
+    ## **Clustering process**
 
     A timeline walkthrough of the clustering: each `steps` frame carries its own `series`, plus an optional dashed `boundary` circle around the newest cluster. Drive it with the scrubber or `autoPlay`. Every frame keeps the same series shape so the timeline loops back cleanly.
     <Canvas>
@@ -185,7 +184,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **Exponential regression**
+    ## **Exponential regression**
 
     A scatter with a fitted curve. Compute the fit from the raw data and pass it to the series as a `regression`. The smooth line and its formula label render through the component in the series color.
     <Canvas>
@@ -223,7 +222,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **Loading**
+    ## **Loading**
 
     Set `loading` to overlay a themed mask + spinner while data is fetching. The overlay is shared by every chart type. Choose the spinner with `loadingVariant` (`spinner` | `dots` | `bars` | `pulse`) and its size with `loadingSize` (`sm` | `md` | `lg`).
 
@@ -253,7 +252,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **Aggregate transition**
+    ## **Aggregate transition**
 
     Set `aggregate` to let the scatter morph into a bar of per-series averages, then drive `view` (`'scatter' | 'bar'`) to switch between them, and ECharts' `universalTransition` animates the points flying into the bars and back. `view` is fully controlled, so wire it to a toggle, a tab, or (as here) a timer. Each bar's value is its series averaged over `aggregate.dimension` (`0` = x, `1` = y). Set `transitionDuration` (ms, default `1000`) to control how fast the morph runs.
     <Canvas>
@@ -295,8 +294,56 @@ import { DocsLayout, PropsTable } from "@clera/docs"
         `} />
       </Canvas.Source>
     </Canvas>
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "overview", label: "Overview" },
+        { id: "basic", label: "Basic" },
+        { id: "multiple-series", label: "Multiple series" },
+        { id: "anscombes-quartet", label: "Anscombe's quartet" },
+        { id: "clustering", label: "Clustering" },
+        { id: "clustering-process", label: "Clustering process" },
+        { id: "exponential-regression", label: "Exponential regression" },
+        { id: "loading", label: "Loading" },
+        { id: "aggregate-transition", label: "Aggregate transition" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the charts package. It brings Apache ECharts with it and reads every color from the Clera tokens, so load the UI styles once at the root of your app.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/charts @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/charts @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/charts @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/charts @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    <br />
+
+    ## **Import**
+
+    <DocInfo importStatement={`import { Scatter } from '@clera/charts'`} sourcePath={`components/scatter`} extPath="charts" />
+
+    <br />
 
     ## **API**
+
     Below is a comprehensive list of all the props available for the Scatter component, along with their types, default values, and descriptions.
     <PropsTable />
   </div>
@@ -304,53 +351,104 @@ import { DocsLayout, PropsTable } from "@clera/docs"
   <div>
     <TableOfContents
       items={[
-        {
-          id: "when-to-use",
-          label: "When To Use"
-        },
-        {
-          id: "examples",
-          label: "Examples",
-          children: [
-            {
-              id: "basic",
-              label: "Basic"
-            },
-            {
-              id: "multiple-series",
-              label: "Multiple series"
-            },
-            {
-              id: "anscombes-quartet",
-              label: "Anscombe's quartet"
-            },
-            {
-              id: "clustering",
-              label: "Clustering"
-            },
-            {
-              id: "clustering-process",
-              label: "Clustering process"
-            },
-            {
-              id: "exponential-regression",
-              label: "Exponential regression"
-            },
-            {
-              id: "loading",
-              label: "Loading"
-            },
-            {
-              id: "aggregate-transition",
-              label: "Aggregate transition"
-            },
-          ]
-        },
-        {
-          id: "api",
-          label: "API"
-        },
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
+        { id: "api", label: "API" }
       ]}
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use a scatter chart to show how two measures relate across many items.
+
+    -   Looking for a pattern, like bigger deals taking longer to close.
+    -   Spotting outliers and clusters.
+    -   Comparing groups on the same two measures.
+
+    <br />
+
+    ## **Where it fits**
+
+    ### **Deal analysis**
+
+    <UsageScene label="Sales" title="Deal analysis" description="Each dot is a deal placed by how long it took and how big it was, with inbound and outbound in different colors.">
+      <DealsScene />
+    </UsageScene>
+
+    <br />
+
+    ## **When not to use**
+
+    -   For a value over time. Use `Line`.
+    -   For a handful of items. A table or `Bar` is easier to read.
+    -   When there is no second measure to compare against.
+
+    <br />
+
+    ## **Do and Don't**
+
+    ### **Name both axes**
+
+    <DoDont>
+      <Do caption="Name both axes with their unit, so each dot can be read without the surrounding text.">
+        <NamedAxesPreview />
+      </Do>
+      <Dont caption="Leave the axes unnamed. People cannot tell what the dots mean.">
+        <UnnamedAxesPreview />
+      </Dont>
+    </DoDont>
+
+    <br />
+
+    ## **Guidelines**
+
+    ### **Groups**
+
+    -   Use one series per group and keep it to three or four groups.
+    -   Add a `trendLine` or `regression` when the relation is the point of the chart.
+
+    ### **Density**
+
+    -   Lower `symbolSize` when there are many points so they do not hide each other.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "deal-analysis", label: "Deal analysis" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "name-both-axes", label: "Name both axes" }
+          ]
+        },
+        {
+          id: "guidelines",
+          label: "Guidelines",
+          children: [
+            { id: "groups", label: "Groups" },
+            { id: "density", label: "Density" }
+          ]
+        }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+</DocTabs>

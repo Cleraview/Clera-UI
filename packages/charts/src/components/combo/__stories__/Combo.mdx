@@ -1,23 +1,22 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
 import config from "@ui/config/site"
 import * as ComboStories from "./Combo.stories"
-import { Canvas } from "@clera/docs"
-import { DocInfo } from "@clera/docs"
-import { TableOfContents } from "@clera/docs"
-import { DocsLayout, PropsTable } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { RevenueMarginScene, SeparateAxesPreview, SharedAxisPreview } from "@/components/combo/__stories__/comboUsage"
 
 <Meta title="Charts/Combo" of={ComboStories} />
 
+<DocTabs>
+# Combo
+
+To overlay different series types on a shared category axis.
+
+<DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    # Combo
+    ## **Overview**
 
-    To overlay different series types on a shared category axis.
-    <DocInfo importStatement={`import { Combo } from '@clera/charts'`} sourcePath={`components/combo`} extPath="charts" />
-
-    <br />
-
-    ## **When To Use**
     The Combo chart mixes `bar`, `line`, and `area` series on one cartesian grid: revenue bars with an orders line, rainfall bars with a temperature line, and so on. It is powered by [Apache ECharts](https://echarts.apache.org/), shares the same `useEChart` runtime and `@clera/tokens` colors as `Bar`, and adapts to light/dark mode automatically.
 
     In {config.title}, it is driven entirely by the `series` array:
@@ -33,8 +32,9 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       - **Legend, grid, labels, loading, empty, animation**: Same ergonomics as `Bar`.
       - **Escape hatch**: `onReady(chart)` exposes the ECharts instance for anything else.
 
-    ## **Examples**
-    ### **Mixed line and bar**
+    <br />
+
+    ## **Mixed line and bar**
 
     Revenue bars on the left axis and an orders line on the right axis, so two units share one chart, each formatting its own ticks and tooltip rows.
     <Canvas>
@@ -65,7 +65,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **Rainfall and evaporation**
+    ## **Rainfall and evaporation**
 
     The classic weather combo: rainfall and evaporation bars (mm, left) with a temperature line (°C, right).
     <Canvas>
@@ -97,7 +97,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **Area and bar**
+    ## **Area and bar**
 
     An `area` series (a filled line) layered with a bar series on one axis.
     <Canvas>
@@ -125,7 +125,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **Multiple Y axes**
+    ## **Multiple Y axes**
 
     When two units aren't enough, add more entries to `yAxes`. Each axis sets its own `side` (`left`/`right`) and `format`, and same-side axes stack outward automatically. Series point at one with `yAxis: <index>` (or its `id`), and each axis adopts its series' color so they're easy to tell apart.
     <Canvas>
@@ -158,7 +158,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **Dynamic data**
+    ## **Dynamic data**
 
     For a smooth streaming chart, grab the ECharts instance with `onReady` and push just the changed `xAxis.data` / `series.data` on an interval. ECharts merges the update and animates each bar and point to its new slot, so the series slides to the left as the oldest reading drops off, which is much nicer than re-rendering the whole option.
     <Canvas>
@@ -217,10 +217,57 @@ import { DocsLayout, PropsTable } from "@clera/docs"
         `} />
       </Canvas.Source>
     </Canvas>
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "overview", label: "Overview" },
+        { id: "mixed-line-and-bar", label: "Mixed line and bar" },
+        { id: "rainfall-and-evaporation", label: "Rainfall and evaporation" },
+        { id: "area-and-bar", label: "Area and bar" },
+        { id: "multiple-y-axes", label: "Multiple Y axes" },
+        { id: "dynamic-data", label: "Dynamic data" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the charts package. It brings Apache ECharts with it and reads every color from the Clera tokens, so load the UI styles once at the root of your app.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/charts @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/charts @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/charts @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/charts @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    <br />
+
+    ## **Import**
+
+    <DocInfo importStatement={`import { Combo } from '@clera/charts'`} sourcePath={`components/combo`} extPath="charts" />
+
+    <br />
 
     ## **API**
+
     Below is a comprehensive list of all the props available for the Combo component, along with their types, default values, and descriptions.
     <PropsTable />
+
+    <br />
 
     ## **FAQ**
 
@@ -272,59 +319,116 @@ import { DocsLayout, PropsTable } from "@clera/docs"
   <div>
     <TableOfContents
       items={[
-        {
-          id: "when-to-use",
-          label: "When To Use"
-        },
-        {
-          id: "examples",
-          label: "Examples",
-          children: [
-            {
-              id: "mixed-line-and-bar",
-              label: "Mixed line and bar"
-            },
-            {
-              id: "rainfall-and-evaporation",
-              label: "Rainfall and evaporation"
-            },
-            {
-              id: "area-and-bar",
-              label: "Area and bar"
-            },
-            {
-              id: "multiple-y-axes",
-              label: "Multiple Y axes"
-            },
-            {
-              id: "dynamic-data",
-              label: "Dynamic data"
-            },
-          ]
-        },
-        {
-          id: "api",
-          label: "API"
-        },
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
+        { id: "api", label: "API" },
         {
           id: "faq",
           label: "FAQ",
           children: [
             {
               id: "how-do-i-plot-two-different-units",
-              label: "How do I plot two units?"
-            },
-            {
-              id: "how-do-i-make-a-smooth-or-filled-line",
-              label: "Smooth or filled line?"
-            },
-            {
-              id: "how-do-i-access-the-echarts-instance",
-              label: "Access the ECharts instance?"
-            },
+              label: "How do I plot two different units?",
+              children: [
+                { id: "how-do-i-make-a-smooth-or-filled-line", label: "How do I make a smooth or filled line?" },
+                { id: "how-do-i-access-the-echarts-instance", label: "How do I access the ECharts instance?" }
+              ]
+            }
           ]
-        },
+        }
       ]}
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use a combo chart to show two related measures for the same periods, where one is an amount and the other a rate.
+
+    -   Revenue as bars with margin as a line.
+    -   Orders as bars with the conversion rate as a line.
+
+    <br />
+
+    ## **Where it fits**
+
+    ### **Finance overview**
+
+    <UsageScene label="Finance" title="Finance overview" description="Revenue as bars on the left axis and margin as a line on the right axis, both named.">
+      <RevenueMarginScene />
+    </UsageScene>
+
+    <br />
+
+    ## **When not to use**
+
+    -   For two measures with the same unit. Use grouped `Bar` or `Line` with two series.
+    -   For more than two or three measures. Split them into separate charts or `LinePanels`.
+
+    <br />
+
+    ## **Do and Don't**
+
+    ### **Give each unit its own axis**
+
+    <DoDont>
+      <Do caption="Put each measure on its own named axis with `yAxes`.">
+        <SeparateAxesPreview />
+      </Do>
+      <Dont caption="Share one axis between dollars and percent. The margin line ends up flat along the bottom.">
+        <SharedAxisPreview />
+      </Dont>
+    </DoDont>
+
+    <br />
+
+    ## **Guidelines**
+
+    ### **Series**
+
+    -   Use bars for amounts and a line for rates or averages.
+    -   Give the line a different `variant` from the bars so the two read as separate measures.
+
+    ### **Axes**
+
+    -   Name both axes and format the rate axis with its unit.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "finance-overview", label: "Finance overview" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "give-each-unit-its-own-axis", label: "Give each unit its own axis" }
+          ]
+        },
+        {
+          id: "guidelines",
+          label: "Guidelines",
+          children: [
+            { id: "series", label: "Series" },
+            { id: "axes", label: "Axes" }
+          ]
+        }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+</DocTabs>

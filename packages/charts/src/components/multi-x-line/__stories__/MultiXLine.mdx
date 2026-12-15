@@ -1,23 +1,22 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
 import config from "@ui/config/site"
 import * as MultiXLineStories from "./MultiXLine.stories"
-import { Canvas } from "@clera/docs"
-import { DocInfo } from "@clera/docs"
-import { TableOfContents } from "@clera/docs"
-import { DocsLayout, PropsTable } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { MatchingPeriodsPreview, MismatchedPeriodsPreview, YearOverYearScene } from "@/components/multi-x-line/__stories__/multiXLineUsage"
 
 <Meta title="Charts/Multi-X Line" of={MultiXLineStories} />
 
+<DocTabs>
+# Multi-X Line
+
+To compare series that don't share an x-axis.
+
+<DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    # Multi-X Line
+    ## **Overview**
 
-    To compare series that don't share an x-axis.
-    <DocInfo importStatement={`import { MultiXLine } from '@clera/charts'`} sourcePath={`components/multi-x-line`} extPath="charts" />
-
-    <br />
-
-    ## **When To Use**
     Multi-X Line overlays series that have **different x categories** on a single shared value axis, giving each its own x-axis, the first on the bottom and the second on top. Powered by [Apache ECharts](https://echarts.apache.org/), it resolves colors from `@clera/tokens` and shares the `useEChart` runtime with the other charts.
 
     Reach for it when the x labels line up index-by-index but belong to different scales. The classic case is **period over period** (this year vs. last year), where January 2016 sits above January 2015 but the two axes are distinct.
@@ -28,8 +27,9 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     > For series that **share** an x-axis, use [`Line`](?path=/docs/charts-line--docs) (or [`Combo`](?path=/docs/charts-combo--docs) for a second value axis) instead.
 
-    ## **Examples**
-    ### **Precipitation year over year**
+    <br />
+
+    ## **Precipitation year over year**
 
     Two years of monthly precipitation on one value axis: 2016 on the bottom axis, 2015 on the top, each colored to match. Hover to isolate a year and read both off the crosshair.
     <Canvas>
@@ -66,7 +66,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **With gradient fill**
+    ## **With gradient fill**
 
     The same comparison with an `area="gradient"` fill under each line.
     <Canvas>
@@ -81,7 +81,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **Value-axis title (position)**
+    ## **Value-axis title (position)**
 
     The shared value axis carries its own title through `yAxis`. `position` places it (`top`, `middle` (default, rotated), or `bottom`), `format` adds a unit to every tick, and `min`/`max` pin the scale.
     <Canvas>
@@ -98,10 +98,55 @@ import { DocsLayout, PropsTable } from "@clera/docs"
         `} />
       </Canvas.Source>
     </Canvas>
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "overview", label: "Overview" },
+        { id: "precipitation-year-over-year", label: "Precipitation year over year" },
+        { id: "with-gradient-fill", label: "With gradient fill" },
+        { id: "value-axis-title-position", label: "Value-axis title (position)" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the charts package. It brings Apache ECharts with it and reads every color from the Clera tokens, so load the UI styles once at the root of your app.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/charts @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/charts @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/charts @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/charts @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    <br />
+
+    ## **Import**
+
+    <DocInfo importStatement={`import { MultiXLine } from '@clera/charts'`} sourcePath={`components/multi-x-line`} extPath="charts" />
+
+    <br />
 
     ## **API**
+
     Below is a comprehensive list of all the props available for the MultiXLine component, along with their types, default values, and descriptions.
     <PropsTable />
+
+    <br />
 
     ## **FAQ**
 
@@ -150,51 +195,111 @@ import { DocsLayout, PropsTable } from "@clera/docs"
   <div>
     <TableOfContents
       items={[
-        {
-          id: "when-to-use",
-          label: "When To Use"
-        },
-        {
-          id: "examples",
-          label: "Examples",
-          children: [
-            {
-              id: "precipitation-year-over-year",
-              label: "Precipitation year over year"
-            },
-            {
-              id: "with-gradient-fill",
-              label: "With gradient fill"
-            },
-            {
-              id: "value-axis-title-position",
-              label: "Value-axis title (position)"
-            },
-          ]
-        },
-        {
-          id: "api",
-          label: "API"
-        },
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
+        { id: "api", label: "API" },
         {
           id: "faq",
           label: "FAQ",
           children: [
             {
               id: "how-do-i-add-a-second-x-axis",
-              label: "How do I add a second x-axis?"
-            },
-            {
-              id: "how-do-i-color-each-axis",
-              label: "How do I color each axis?"
-            },
-            {
-              id: "does-the-chart-adapt-to-light-and-dark-themes",
-              label: "Does it adapt to dark mode?"
-            },
+              label: "How do I add a second x-axis?",
+              children: [
+                { id: "how-do-i-color-each-axis", label: "How do I color each axis?" },
+                { id: "does-the-chart-adapt-to-light-and-dark-themes", label: "Does the chart adapt to light and dark themes?" }
+              ]
+            }
           ]
-        },
+        }
       ]}
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use a multi-x line to lay two periods over each other, each with its own x axis.
+
+    -   This year against last year, month by month.
+    -   This launch against the last launch, day by day.
+
+    <br />
+
+    ## **Where it fits**
+
+    ### **Year over year**
+
+    <UsageScene label="Sales" title="Year over year" description="This year in the brand color on the bottom axis and last year in neutral on the top axis, lined up month by month.">
+      <YearOverYearScene />
+    </UsageScene>
+
+    <br />
+
+    ## **When not to use**
+
+    -   For series over the same dates. Use `Line`.
+    -   For measures with different units. Use `LinePanels` or `Combo`.
+
+    <br />
+
+    ## **Do and Don't**
+
+    ### **Compare matching periods**
+
+    <DoDont>
+      <Do caption="Compare periods of the same length and step, like twelve months against twelve months.">
+        <MatchingPeriodsPreview />
+      </Do>
+      <Dont caption="Lay weeks over months. The lines line up by position, not by time, so the comparison is wrong.">
+        <MismatchedPeriodsPreview />
+      </Dont>
+    </DoDont>
+
+    <br />
+
+    ## **Guidelines**
+
+    ### **Periods**
+
+    -   Put the current period in the brand color and the earlier one in `neutral`.
+    -   Name each axis with its period so people know which line is which.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "year-over-year", label: "Year over year" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "compare-matching-periods", label: "Compare matching periods" }
+          ]
+        },
+        {
+          id: "guidelines",
+          label: "Guidelines",
+          children: [
+            { id: "periods", label: "Periods" }
+          ]
+        }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+</DocTabs>

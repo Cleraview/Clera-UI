@@ -1,23 +1,22 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
 import config from "@ui/config/site"
 import * as PolarBarStories from "./PolarBar.stories"
-import { Canvas } from "@clera/docs"
-import { DocInfo } from "@clera/docs"
-import { TableOfContents } from "@clera/docs"
-import { DocsLayout, PropsTable } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { FewRingsPreview, GoalsScene, ManyRingsPreview } from "@/components/polar-bar/__stories__/polarBarUsage"
 
 <Meta title="Charts/PolarBar" of={PolarBarStories} />
 
+<DocTabs>
+# PolarBar
+
+To plot bars on a circular (polar) coordinate system.
+
+<DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    # PolarBar
+    ## **Overview**
 
-    To plot bars on a circular (polar) coordinate system.
-    <DocInfo importStatement={`import { PolarBar } from '@clera/charts'`} sourcePath={`components/polar-bar`} extPath="charts" />
-
-    <br />
-
-    ## **When To Use**
     The PolarBar wraps bars around a circle. It is powered by [Apache ECharts](https://echarts.apache.org/), shares the same `useEChart` runtime and `@clera/tokens` colors as `Bar`/`Combo`, and adapts to light/dark mode automatically.
 
     Reach for it when the round layout itself carries meaning:
@@ -32,8 +31,9 @@ import { DocsLayout, PropsTable } from "@clera/docs"
 
     A caveat worth knowing: polar bars are eye-catching but harder to read precise values from than cartesian bars, so prefer them for cyclical or comparative-at-a-glance data, and keep `Bar` for exact comparisons.
 
-    ## **Examples**
-    ### **Bar on polar**
+    <br />
+
+    ## **Bar on polar**
 
     Single-series bars sweeping around the circle, like commits per weekday, one color per slice via `palette="categorical"`.
     <Canvas>
@@ -67,7 +67,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **Stacked on polar**
+    ## **Stacked on polar**
 
     Grouped series stacked around the circle, with a legend to toggle them. Add `highlightOnHover` so hovering one segment lights up its whole series around the circle and dims the rest.
     <Canvas>
@@ -98,7 +98,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **Radial (concentric)**
+    ## **Radial (concentric)**
 
     `orientation="radial"` lays categories along the radius and sweeps the value around, reading like progress rings.
     <Canvas>
@@ -131,7 +131,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **Tangential labels**
+    ## **Tangential labels**
 
     Pass a `labelFormatter` to print `name: value` (or anything) in the middle of each bar. With the radial orientation ECharts lays the middle label out tangentially, curving along the arc.
     <Canvas>
@@ -164,7 +164,7 @@ import { DocsLayout, PropsTable } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    ### **Partial arc (endAngle)**
+    ## **Partial arc (endAngle)**
 
     Pair `startAngle` with `endAngle` to sweep only part of the circle. For a single arc just pass the props. To place two polar systems side by side in one chart (the official polar-endAngle demo), with S1–S3 in the top-right quadrant and T1–T3 in the bottom-left, grab the instance via `onReady` and apply a two-polar option from an effect after mount.
     <Canvas>
@@ -215,8 +215,53 @@ import { DocsLayout, PropsTable } from "@clera/docs"
         `} />
       </Canvas.Source>
     </Canvas>
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "overview", label: "Overview" },
+        { id: "bar-on-polar", label: "Bar on polar" },
+        { id: "stacked-on-polar", label: "Stacked on polar" },
+        { id: "radial-concentric", label: "Radial (concentric)" },
+        { id: "tangential-labels", label: "Tangential labels" },
+        { id: "partial-arc-endangle", label: "Partial arc (endAngle)" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the charts package. It brings Apache ECharts with it and reads every color from the Clera tokens, so load the UI styles once at the root of your app.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/charts @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/charts @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/charts @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/charts @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    <br />
+
+    ## **Import**
+
+    <DocInfo importStatement={`import { PolarBar } from '@clera/charts'`} sourcePath={`components/polar-bar`} extPath="charts" />
+
+    <br />
 
     ## **API**
+
     Below is a comprehensive list of all the props available for the PolarBar component, along with their types, default values, and descriptions.
     <PropsTable />
   </div>
@@ -224,41 +269,102 @@ import { DocsLayout, PropsTable } from "@clera/docs"
   <div>
     <TableOfContents
       items={[
-        {
-          id: "when-to-use",
-          label: "When To Use"
-        },
-        {
-          id: "examples",
-          label: "Examples",
-          children: [
-            {
-              id: "bar-on-polar",
-              label: "Bar on polar"
-            },
-            {
-              id: "stacked-on-polar",
-              label: "Stacked on polar"
-            },
-            {
-              id: "radial-concentric",
-              label: "Radial (concentric)"
-            },
-            {
-              id: "tangential-labels",
-              label: "Tangential labels"
-            },
-            {
-              id: "partial-arc-endangle",
-              label: "Partial arc (endAngle)"
-            },
-          ]
-        },
-        {
-          id: "api",
-          label: "API"
-        },
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
+        { id: "api", label: "API" }
       ]}
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use a polar bar to show a few values around a circle, often as progress rings toward a goal.
+
+    -   Progress on two to four goals, each out of 100%.
+    -   A value per weekday or hour where the cycle matters.
+
+    <br />
+
+    ## **Where it fits**
+
+    ### **Goal rings**
+
+    <UsageScene label="Sales" title="Goal rings" description="One ring per goal, filled to its share of the target, with the average above.">
+      <GoalsScene />
+    </UsageScene>
+
+    <br />
+
+    ## **When not to use**
+
+    -   For comparing values precisely. Use `Bar`, since lengths on a straight line are easier to compare than arcs.
+    -   For a value over time. Use `Line`.
+
+    <br />
+
+    ## **Do and Don't**
+
+    ### **Keep it to a few rings**
+
+    <DoDont>
+      <Do caption="Show up to four rings so each one is thick enough to read.">
+        <FewRingsPreview />
+      </Do>
+      <Dont caption="Squeeze in nine rings. The inner ones get so short that their progress is hard to judge.">
+        <ManyRingsPreview />
+      </Dont>
+    </DoDont>
+
+    <br />
+
+    ## **Guidelines**
+
+    ### **Scale**
+
+    -   Set `max` to the goal so a full ring means done.
+    -   Use `roundCap` for progress rings and square ends for data on a cycle.
+
+    ### **Labels**
+
+    -   Name each ring with a legend or labels, and show the value with `formatValue`.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "goal-rings", label: "Goal rings" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "keep-it-to-a-few-rings", label: "Keep it to a few rings" }
+          ]
+        },
+        {
+          id: "guidelines",
+          label: "Guidelines",
+          children: [
+            { id: "scale", label: "Scale" },
+            { id: "labels", label: "Labels" }
+          ]
+        }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+</DocTabs>
