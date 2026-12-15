@@ -165,9 +165,9 @@ export const styles = {
     },
     compoundVariants: [
       ...mediaRadius(),
-      { layout: 'row', size: 'sm', className: 'size-8 text-base' },
-      { layout: 'row', size: 'md', className: 'size-10 text-lg' },
-      { layout: 'row', size: 'lg', className: 'size-12 text-xl' },
+      { layout: 'row', size: 'sm', className: 'size-8 text-label-lg' },
+      { layout: 'row', size: 'md', className: 'size-10 text-label-xl' },
+      { layout: 'row', size: 'lg', className: 'size-12 text-label-2xl' },
       {
         layout: 'card',
         orientation: 'vertical',
@@ -212,14 +212,14 @@ export const styles = {
         orientation: 'horizontal',
         size: 'sm',
         fluid: false,
-        className: 'w-12 min-h-12 text-lg',
+        className: 'w-12 min-h-12 text-label-xl',
       },
       {
         layout: 'card',
         orientation: 'horizontal',
         size: 'md',
         fluid: false,
-        className: 'w-16 min-h-16 text-xl',
+        className: 'w-16 min-h-16 text-label-2xl',
       },
       {
         layout: 'card',
@@ -394,8 +394,8 @@ export const styles = {
     {
       variants: {
         layout: {
-          row: 'size-6 text-sm text-ds-subtle hover:bg-ds-neutral-subtle-hovered hover:text-ds-default',
-          card: 'size-5 text-[11px] bg-ds-elevation-surface text-ds-default shadow-sm hover:bg-ds-elevation-surface-hovered',
+          row: 'size-6 text-label-md text-ds-subtle hover:bg-ds-neutral-subtle-hovered hover:text-ds-default',
+          card: 'size-5 text-label-xs bg-ds-elevation-surface text-ds-default shadow-sm hover:bg-ds-elevation-surface-hovered',
         },
       },
       defaultVariants: {

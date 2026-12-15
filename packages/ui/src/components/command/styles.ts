@@ -1,10 +1,10 @@
 import { cva } from 'class-variance-authority'
 import { cn } from '@/utils/tailwind'
 import {
-  elementPaddings,
+  elementMenuItemPaddings,
   elementTextSizes,
   elementIconSizes,
-} from '../_core/element-config'
+} from '@/components/_core/element-config'
 
 export const styles = {
   dialog: cva('flex w-full flex-col overflow-hidden bg-ds-elevation-surface', {
@@ -41,7 +41,7 @@ export const styles = {
   item: cva(
     [
       'relative flex cursor-pointer select-none items-center rounded-md text-ds-default outline-none transition-colors aria-disabled:text-ds-subtlest aria-disabled:opacity-40 aria-disabled:cursor-not-allowed',
-      elementPaddings.md,
+      elementMenuItemPaddings.default,
       elementTextSizes.md,
     ],
     {

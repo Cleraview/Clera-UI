@@ -1,6 +1,6 @@
 import { cn } from '@/utils/tailwind'
 import {
-  elementPaddings,
+  elementMenuItemPaddings,
   elementTextSizes,
   elementIconSizes,
 } from '@/components/_core/element-config'
@@ -9,7 +9,7 @@ export const styles = {
   subTrigger: cn(
     'flex cursor-default select-none items-center rounded-sm text-ds-default outline-none',
     'hover:bg-ds-neutral-subtle-hovered focus:bg-ds-neutral-subtle-hovered data-[state=open]:bg-ds-neutral-subtle-hovered',
-    elementPaddings.md,
+    elementMenuItemPaddings.default,
     elementTextSizes.md
   ),
   subTriggerInset: 'pl-space-md',
@@ -23,7 +23,7 @@ export const styles = {
     'hover:bg-ds-neutral-subtle-hovered hover:text-ds-default',
     'focus:bg-ds-neutral-subtle-hovered focus:text-ds-default',
     'data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
-    elementPaddings.md,
+    elementMenuItemPaddings.default,
     elementTextSizes.md
   ),
   itemInset: 'pl-space-md',
@@ -35,7 +35,7 @@ export const styles = {
     'hover:bg-ds-neutral-subtle-hovered hover:text-ds-default',
     'focus:bg-ds-neutral-subtle-hovered focus:text-ds-default',
     'data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
-    'pl-space-md pr-2 py-2.5',
+    elementMenuItemPaddings.indicator,
     elementTextSizes.md
   ),
   checkboxItemHover:
@@ -46,12 +46,12 @@ export const styles = {
     'hover:bg-ds-neutral-subtle-hovered hover:text-ds-default',
     'focus:bg-ds-neutral-subtle-hovered focus:text-ds-default',
     'data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
-    'pl-space-md pr-2 py-2.5',
+    elementMenuItemPaddings.indicator,
     elementTextSizes.md
   ),
 
   label: cn(
-    elementPaddings.md,
+    elementMenuItemPaddings.default,
     elementTextSizes.md,
     'font-semibold text-ds-default'
   ),
@@ -82,7 +82,7 @@ export const styles = {
   checkboxIconChecked: 'fill-ds-icon-accent-violet dark:fill-ds-icon',
   radioIcon: 'h-2 w-2 text-(--fill-ds-icon-brand)',
 
-  shortcut: 'ml-auto text-xs tracking-widest opacity-60',
+  shortcut: 'ml-auto text-label-sm tracking-widest opacity-60',
   chevronSmall: 'h-4 w-4 text-ds-subtle',
   chevronLarge: 'ml-auto text-label-lg text-ds-subtle',
   itemSelected:

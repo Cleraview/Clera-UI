@@ -1,4 +1,5 @@
 import {
+  tokenHeights,
   tokenRadii,
   tokenPaddings,
   tokenTextSizes,
@@ -27,6 +28,13 @@ export const elementVariants = {
 export const elementRadius = tokenRadii
 
 export const elementPaddings = tokenPaddings
+
+export const elementHeights = tokenHeights
+
+export const elementMenuItemPaddings = {
+  default: 'px-space-sm py-1.5',
+  indicator: 'pl-space-md pr-space-sm py-1.5',
+} as const
 
 export const elementTextHeadingSizes = {
   xs: tokenHeadingSizes.sm,

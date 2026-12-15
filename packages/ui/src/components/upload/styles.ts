@@ -60,7 +60,7 @@ export const styles = {
       },
     }
   ),
-  icon: 'mb-space-xs flex size-10 items-center justify-center rounded-full bg-ds-neutral text-xl text-ds-subtle',
+  icon: 'mb-space-xs flex size-10 items-center justify-center rounded-full bg-ds-neutral text-label-2xl text-ds-subtle',
   title: cva('font-medium text-ds-default', {
     variants: {
       size: {

@@ -20,7 +20,7 @@ describe('components/ProgressCircle', () => {
     expect(value?.getAttribute('class')).toContain(
       'stroke-(--background-color-ds-success-bold)'
     )
-    expect(screen.getByText('64%')).toHaveClass('text-label-md')
+    expect(screen.getByText('64%')).toHaveClass('text-label-lg')
   })
 
   it('spins a short arc while indeterminate and hides the value', () => {

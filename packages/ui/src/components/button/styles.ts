@@ -1,19 +1,14 @@
 import { cva } from 'class-variance-authority'
+import { elementHeights } from '@/components/_core/element-config'
 
-const heights = {
-  xs: 'h-5',
-  sm: 'h-6',
-  md: 'h-7',
-  lg: 'h-8',
-  xl: 'h-10',
-}
+const heights = elementHeights
 
 export const buttonContentSizes = {
-  xs: 'px-1.5 text-label-xs',
-  sm: 'px-2 text-label-sm',
-  md: 'px-2.5 text-label-sm',
-  lg: 'px-3 text-label-md',
-  xl: 'px-4 text-label-lg',
+  xs: 'px-2 text-label-xs',
+  sm: 'px-3 text-label-sm',
+  md: 'px-3.5 text-label-md',
+  lg: 'px-4 text-label-lg',
+  xl: 'px-5 text-label-xl',
 }
 
 export const styles = {

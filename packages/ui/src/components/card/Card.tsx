@@ -81,8 +81,8 @@ export const CardComponent = forwardRef<HTMLDivElement, CardProps>(
 
     const {
       title: titleSize = 'md',
-      footerAction: footerActionSize = 'sm',
-      description: descriptionSize = 'sm',
+      footerAction: footerActionSize = 'md',
+      description: descriptionSize = 'md',
     } = textSize ?? {}
 
     return (

@@ -1,4 +1,5 @@
 import { cn } from '@/utils'
+import { elementMenuItemPaddings } from '@/components/_core/element-config'
 
 export const styles = {
   triggerBase:
@@ -22,7 +23,8 @@ export const styles = {
   commandList: 'max-h-60 overflow-y-auto scrollbar p-space-xs',
 
   commandItem: cn(
-    'relative flex cursor-pointer select-none items-center rounded-sm outline-none text-ds-default transition-colors p-2.5'
+    'relative flex cursor-pointer select-none items-center rounded-sm outline-none text-ds-default transition-colors',
+    elementMenuItemPaddings.default
   ),
   commandItemUnselected: 'aria-selected:bg-ds-neutral-subtle-hovered',
   commandItemSelected:

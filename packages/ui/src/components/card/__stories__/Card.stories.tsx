@@ -234,8 +234,8 @@ const meta: Meta<typeof Card> = {
     metaLinkLabel: '',
     'badge.spacing': 'sm',
     'textSize.title': 'md',
-    'textSize.description': 'sm',
-    'textSize.footerAction': 'sm',
+    'textSize.description': 'md',
+    'textSize.footerAction': 'md',
     contentSpacing: 'sm',
     'badge.label': 'Agile',
     'badge.size': 'sm',
@@ -361,7 +361,7 @@ export const TextSizeMatrix: Story = {
           textSize={{
             title: key as keyof typeof textHeadingSizeMap,
             description: 'md',
-            footerAction: 'sm',
+            footerAction: 'md',
           }}
           className="max-w-2xl"
         />

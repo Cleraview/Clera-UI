@@ -10,8 +10,8 @@ export const styles = {
       size: {
         xs: 'text-label-xs',
         sm: 'text-label-xs',
-        md: 'text-label-sm',
-        lg: 'text-label-md',
+        md: 'text-label-md',
+        lg: 'text-label-lg',
       },
     },
     defaultVariants: { size: 'md' },

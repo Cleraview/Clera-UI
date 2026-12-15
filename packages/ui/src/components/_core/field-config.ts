@@ -1,4 +1,4 @@
-import { tokenPaddings, tokenTextSizes } from './tokens'
+import { tokenHeights, tokenPaddings, tokenTextSizes } from './tokens'
 
 export type FieldSize = 'sm' | 'md' | 'lg'
 export type FieldState = 'default' | 'focused' | 'error' | 'disabled'
@@ -34,9 +34,9 @@ export const floatingLabelTextActive: Record<FieldSize, string> = {
 }
 
 export const fieldPaddings: Record<FieldSize, string | string[]> = {
-  sm: ['h-[32px]', tokenPaddings.sm],
-  md: ['h-[36px]', tokenPaddings.md],
-  lg: ['h-[40px]', tokenPaddings.lg],
+  sm: [tokenHeights.sm, tokenPaddings.sm],
+  md: [tokenHeights.md, tokenPaddings.md],
+  lg: [tokenHeights.lg, tokenPaddings.lg],
 }
 
 export const fieldIconPosition = {
@@ -53,15 +53,15 @@ export const fieldIconPosition = {
 }
 
 export const fieldPaddingsWithIcon: Record<FieldSize, string> = {
-  sm: 'h-[32px] py-2 pl-7 pr-2',
-  md: 'h-[36px] py-2.5 pl-8 pr-2.5',
-  lg: 'h-[40px] py-3 pl-9 pr-3',
+  sm: 'h-8 py-2 pl-7 pr-2',
+  md: 'h-9 py-2.5 pl-8 pr-2.5',
+  lg: 'h-10 py-3 pl-9 pr-3',
 }
 
 export const fieldPaddingsWithIconRight: Record<FieldSize, string> = {
-  sm: 'h-[32px] py-2 pl-2 pr-8',
-  md: 'h-[36px] py-2.5 pl-2.5 pr-8',
-  lg: 'h-[40px] py-3 pl-3 pr-8',
+  sm: 'h-8 py-2 pl-2 pr-8',
+  md: 'h-9 py-2.5 pl-2.5 pr-8',
+  lg: 'h-10 py-3 pl-3 pr-8',
 }
 
 export const floatingLabelBaseWithIcon: Record<

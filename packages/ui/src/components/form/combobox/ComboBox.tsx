@@ -5,7 +5,6 @@ import { FiCheck } from 'react-icons/fi'
 import { type FieldSize } from '@/components/_core/field-config'
 import { BaseComboBox, ComboBoxItem, ComboBoxGroup } from './BaseComboBox'
 import { styles } from './styles'
-import { cn } from '@/utils'
 
 export type ComboBoxOption = {
   value: string
@@ -113,7 +112,6 @@ export const ComboBox = forwardRef<HTMLButtonElement, ComboBoxProps>(
             onSelect={handleSelect}
             inputSize={inputSize}
             isSelected={option.value === activeValue}
-            className={cn('p-2.5')}
             disabled={option.disabled}
           >
             <span className={styles.optionLabel}>{option.label}</span>

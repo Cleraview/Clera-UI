@@ -7,7 +7,7 @@ export const tooltipVariants = cva(
       size: {
         xs: 'px-space-sm py-space-xs text-body-sm',
         sm: 'px-space-sm py-space-xs text-body-md',
-        md: 'px-space-md py-space-sm text-body-lg',
+        md: 'px-space-md py-space-sm text-body-md',
       },
     },
     defaultVariants: {

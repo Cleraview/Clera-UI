@@ -1,6 +1,6 @@
 import { cn } from '@/utils/tailwind'
 import {
-  elementPaddings,
+  elementMenuItemPaddings,
   elementTextSizes,
   elementIconSizes,
 } from '@/components/_core/element-config'
@@ -9,7 +9,7 @@ export const styles = {
   subTrigger: cn(
     'flex cursor-default select-none items-center rounded-sm text-ds-default outline-none',
     'hover:bg-ds-neutral-subtle-hovered focus:bg-ds-neutral-subtle-hovered data-[state=open]:bg-ds-neutral-subtle-hovered',
-    elementPaddings.md,
+    elementMenuItemPaddings.default,
     elementTextSizes.md
   ),
   subContent: cn(
@@ -24,7 +24,7 @@ export const styles = {
     'hover:bg-ds-neutral-subtle-hovered hover:text-ds-default',
     'focus:bg-ds-neutral-subtle-hovered focus:text-ds-default',
     'data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
-    elementPaddings.md,
+    elementMenuItemPaddings.default,
     elementTextSizes.md
   ),
   checkboxItem: cn(
@@ -32,7 +32,7 @@ export const styles = {
     'hover:bg-ds-neutral-subtle-hovered hover:text-ds-default',
     'focus:bg-ds-neutral-subtle-hovered focus:text-ds-default',
     'data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
-    'pl-space-md pr-2 py-2.5',
+    elementMenuItemPaddings.indicator,
     elementTextSizes.md
   ),
   radioItem: cn(
@@ -40,11 +40,11 @@ export const styles = {
     'hover:bg-ds-neutral-subtle-hovered hover:text-ds-default',
     'focus:bg-ds-neutral-subtle-hovered focus:text-ds-default',
     'data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
-    'pl-space-md pr-2 py-2.5',
+    elementMenuItemPaddings.indicator,
     elementTextSizes.md
   ),
   label: cn(
-    elementPaddings.md,
+    elementMenuItemPaddings.default,
     elementTextSizes.md,
     'font-semibold text-ds-default'
   ),
@@ -80,7 +80,7 @@ export const styles = {
   radioIconChecked: 'text-(--fill-ds-icon-accent-violet)',
   itemSelected:
     'data-[state=checked]:bg-ds-selected data-[state=checked]:text-ds-default data-[state=checked]:hover:bg-ds-selected data-[state=checked]:focus:bg-ds-selected',
-  shortcut: 'ml-auto text-xs tracking-widest opacity-60',
+  shortcut: 'ml-auto text-label-sm tracking-widest opacity-60',
   contentPadding: 'p-space-xs',
 }
 

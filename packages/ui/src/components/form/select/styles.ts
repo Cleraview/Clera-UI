@@ -2,9 +2,9 @@ import { cn } from '@/utils'
 import {
   type FieldSize,
   floatingLabelBaseText,
-  fieldPaddings,
 } from '@/components/_core/field-config'
-import { getPaddingClass } from '../styles'
+import { elementMenuItemPaddings } from '@/components/_core/element-config'
+import { getPaddingClass } from '@/components/form/styles'
 
 const base = {
   trigger:
@@ -55,7 +55,7 @@ export const valueClass = (inputSize: FieldSize, hasError?: boolean) =>
 export const itemClass = (inputSize: FieldSize, disabled?: boolean) =>
   cn(
     base.item,
-    fieldPaddings[inputSize],
+    elementMenuItemPaddings.default,
     floatingLabelBaseText[inputSize],
     disabled && base.itemDisabled
   )

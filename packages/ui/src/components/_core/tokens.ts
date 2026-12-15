@@ -15,6 +15,14 @@ export const tokenTextSizes = {
   xxs: 'text-label-xs',
 }
 
+export const tokenHeights = {
+  xs: 'h-6',
+  sm: 'h-8',
+  md: 'h-9',
+  lg: 'h-10',
+  xl: 'h-12',
+} as const
+
 export const tokenRadii = {
   none: 'rounded-none',
   sm: 'rounded-sm',

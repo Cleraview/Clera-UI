@@ -7,9 +7,9 @@ import {
 const sizes = {
   xs: 'h-4 px-1.5 text-label-xs',
   sm: 'h-4.5 px-1.5 text-label-sm',
-  md: 'h-5 px-2 text-label-sm',
-  lg: 'h-6 px-2.5 text-label-md',
-  xl: 'h-7 px-3 text-label-lg',
+  md: 'h-5 px-2 text-label-md',
+  lg: 'h-6 px-2.5 text-label-lg',
+  xl: 'h-7 px-3 text-label-xl',
 }
 
 export const styles = {

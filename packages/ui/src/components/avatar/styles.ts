@@ -36,8 +36,8 @@ export const styles = {
         size: {
           xs: 'size-5 text-label-xs',
           sm: 'size-6 text-label-xs',
-          md: 'size-8 text-label-sm',
-          lg: 'size-10 text-label-md',
+          md: 'size-8 text-label-md',
+          lg: 'size-10 text-label-lg',
           xl: 'size-14 text-label-xl',
         },
         shape: {
