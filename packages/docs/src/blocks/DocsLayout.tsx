@@ -17,7 +17,7 @@ export const DocsLayout: React.FC<Props> = ({ children, className }) => {
   return (
     <div data-docs-layout="" className={cn('relative', className)}>
       <div className="@container flex justify-between gap-space-lg">
-        <div className="flex-1 min-w-0 max-w-[960px] overflow-x-clip">
+        <div className="flex-1 min-w-0 max-w-[960px] mx-auto! overflow-x-clip">
           {main}
         </div>
 
