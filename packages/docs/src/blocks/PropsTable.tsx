@@ -71,12 +71,21 @@ export interface PropsTableProps {
   argTypes?: Record<string, ArgType | undefined>
 }
 
-export const PropsTable: React.FC<PropsTableProps> = ({
-  of = 'meta',
-  argTypes: ownArgTypes,
+const MetaPropsList: React.FC<{ of: Parameters<typeof useOf>[0] }> = ({
+  of,
 }) => {
   const resolved = useOf(of, ['meta']) as ResolvedMeta
-  const argTypes = ownArgTypes ?? resolved.preparedMeta?.argTypes ?? {}
+  return <PropsList argTypes={resolved.preparedMeta?.argTypes ?? {}} />
+}
+
+export const PropsTable: React.FC<PropsTableProps> = ({
+  of = 'meta',
+  argTypes,
+}) => (argTypes ? <PropsList argTypes={argTypes} /> : <MetaPropsList of={of} />)
+
+const PropsList: React.FC<{
+  argTypes: Record<string, ArgType | undefined>
+}> = ({ argTypes }) => {
   const rows = collectRows(argTypes)
 
   if (rows.length === 0) return null
