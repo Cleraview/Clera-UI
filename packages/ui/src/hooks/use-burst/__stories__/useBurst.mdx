@@ -1,6 +1,6 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import * as BurstStories from "./useBurst.stories"
-import { Canvas, DocInfo, DocsLayout, TableOfContents } from "@clera/docs"
+import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera/docs"
 import { CodeBlock } from "@clera/docs"
 
 <Meta title="Hooks/useBurst" of={BurstStories} />
@@ -80,13 +80,24 @@ import { CodeBlock } from "@clera/docs"
       }
     `} />
 
-    | Name | Type | Description |
-    | --- | --- | --- |
-    | `duration` | `number` | How long `playing` stays `true` after a fire, in milliseconds. Defaults to `700`. |
-    | `count` | `number` | Goes up by one on every fire. Use it as a `key` to restart animations. |
-    | `kind` | `K \| undefined` | The value passed to the last `fire`. |
-    | `playing` | `boolean` | `true` while the effect should show. |
-    | `fire` | `(kind?: K) => void` | Plays the effect. Does nothing with reduced motion. |
+    ### **Options**
+
+    <PropsTable
+      argTypes={{
+        "duration": {"description": "How long `playing` stays `true` after a fire, in milliseconds.", "table": {"type": {"summary": "number"}, "defaultValue": {"summary": "700"}}},
+      }}
+    />
+
+    ### **Returns**
+
+    <PropsTable
+      argTypes={{
+        "count": {"description": "Goes up by one on every fire. Use it as a `key` to restart animations.", "table": {"type": {"summary": "number"}}},
+        "kind": {"description": "The value passed to the last `fire`.", "table": {"type": {"summary": "K | undefined"}}},
+        "playing": {"description": "`true` while the effect should show.", "table": {"type": {"summary": "boolean"}}},
+        "fire": {"description": "Plays the effect. Does nothing with reduced motion.", "table": {"type": {"summary": "(kind?: K) => void"}}},
+      }}
+    />
   </div>
 
   <div>
@@ -95,7 +106,14 @@ import { CodeBlock } from "@clera/docs"
         { id: "purpose-and-context", label: "Purpose and Context" },
         { id: "usage", label: "Usage" },
         { id: "example", label: "Example" },
-        { id: "api", label: "API" }
+        {
+          id: "api",
+          label: "API",
+          children: [
+            { id: "options", label: "Options" },
+            { id: "returns", label: "Returns" }
+          ]
+        }
       ]}
     />
   </div>

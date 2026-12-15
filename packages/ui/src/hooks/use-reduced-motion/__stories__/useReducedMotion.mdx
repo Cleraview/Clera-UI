@@ -1,6 +1,6 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import * as ReducedMotionStories from "./useReducedMotion.stories"
-import { Canvas, DocInfo, DocsLayout, TableOfContents } from "@clera/docs"
+import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera/docs"
 import { CodeBlock } from "@clera/docs"
 
 <Meta title="Hooks/useReducedMotion" of={ReducedMotionStories} />
@@ -77,10 +77,12 @@ import { CodeBlock } from "@clera/docs"
       REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
     `} />
 
-    | Name | Type | Description |
-    | --- | --- | --- |
-    | `useReducedMotion()` | `boolean` | Whether reduced motion is on. `false` on the server and during hydration. |
-    | `REDUCED_MOTION_QUERY` | `string` | The media query the hook uses, for `useMediaQuery` or `matchMedia` calls of your own. |
+    <PropsTable
+      argTypes={{
+        "useReducedMotion()": {"description": "Whether reduced motion is on. `false` on the server and during hydration.", "table": {"type": {"summary": "boolean"}}},
+        "REDUCED_MOTION_QUERY": {"description": "The media query the hook uses, for `useMediaQuery` or `matchMedia` calls of your own.", "table": {"type": {"summary": "string"}}},
+      }}
+    />
   </div>
 
   <div>

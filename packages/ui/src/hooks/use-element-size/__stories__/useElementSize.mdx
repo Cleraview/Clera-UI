@@ -1,6 +1,6 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import * as ElementSizeStories from "./useElementSize.stories"
-import { Canvas, DocInfo, DocsLayout, TableOfContents } from "@clera/docs"
+import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera/docs"
 import { CodeBlock } from "@clera/docs"
 
 <Meta title="Hooks/useElementSize" of={ElementSizeStories} />
@@ -104,10 +104,12 @@ import { CodeBlock } from "@clera/docs"
       useElementSize<T extends Element>(): readonly [RefObject<T | null>, ElementSize]
     `} />
 
-    | Returns | Type | Description |
-    | --- | --- | --- |
-    | `[0]` | `RefObject<T \| null>` | Attach to the element to measure. |
-    | `[1]` | `{ width: number, height: number }` | The border box size in pixels. Starts at `0` until the element mounts. |
+    <PropsTable
+      argTypes={{
+        "[0]": {"description": "Attach to the element to measure.", "table": {"type": {"summary": "RefObject<T | null>"}}},
+        "[1]": {"description": "The border box size in pixels. Starts at `0` until the element mounts.", "table": {"type": {"summary": "{ width: number, height: number }"}}},
+      }}
+    />
 
     ### **observeResize**
 
@@ -115,11 +117,22 @@ import { CodeBlock } from "@clera/docs"
       observeResize(target: Element, onResize: () => void): () => void
     `} />
 
-    | Parameter | Type | Description |
-    | --- | --- | --- |
-    | `target` | `Element` | The element to watch. |
-    | `onResize` | `() => void` | Runs every time the element changes size, including once right after it starts watching. |
-    | Returns | `() => void` | Stops watching. Return it from an effect to clean up. |
+    #### **Parameters**
+
+    <PropsTable
+      argTypes={{
+        "target": {"description": "The element to watch.", "table": {"type": {"summary": "Element"}}},
+        "onResize": {"description": "Runs every time the element changes size, including once right after it starts watching.", "table": {"type": {"summary": "() => void"}}},
+      }}
+    />
+
+    #### **Returns**
+
+    <PropsTable
+      argTypes={{
+        "returns": {"description": "Stops watching. Return it from an effect to clean up.", "table": {"type": {"summary": "() => void"}}},
+      }}
+    />
   </div>
 
   <div>

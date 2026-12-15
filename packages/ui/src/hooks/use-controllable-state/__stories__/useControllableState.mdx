@@ -1,5 +1,5 @@
 import { Meta } from "@storybook/addon-docs/blocks"
-import { DocInfo, DocsLayout, TableOfContents } from "@clera/docs"
+import { DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera/docs"
 import { CodeBlock } from "@clera/docs"
 
 <Meta title="Hooks/useControllableState" />
@@ -84,11 +84,13 @@ import { CodeBlock } from "@clera/docs"
       }): [value: T, setValue: (update: T | ((previous: T) => T), ...details: A) => void, controlled: boolean]
     `} />
 
-    | Option | Type | Description |
-    | --- | --- | --- |
-    | `value` | `T` | The controlled value. Leave it `undefined` to let the hook keep the state. |
-    | `defaultValue` | `T` | The starting value when uncontrolled. |
-    | `onChange` | `(value: T, ...details: A) => void` | Called with the new value and any extra arguments given to the setter. |
+    <PropsTable
+      argTypes={{
+        "value": {"description": "The controlled value. Leave it `undefined` to let the hook keep the state.", "table": {"type": {"summary": "T"}}},
+        "defaultValue": {"description": "The starting value when uncontrolled.", "table": {"type": {"summary": "T"}}},
+        "onChange": {"description": "Called with the new value and any extra arguments given to the setter.", "table": {"type": {"summary": "(value: T, ...details: A) => void"}}},
+      }}
+    />
   </div>
 
   <div>

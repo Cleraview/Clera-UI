@@ -1,5 +1,5 @@
 import { Meta } from "@storybook/addon-docs/blocks"
-import { DocInfo, DocsLayout, TableOfContents } from "@clera/docs"
+import { DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera/docs"
 import { CodeBlock } from "@clera/docs"
 
 <Meta title="Hooks/useIsomorphicLayoutEffect" />
@@ -60,10 +60,12 @@ import { CodeBlock } from "@clera/docs"
       useIsomorphicLayoutEffect(effect: EffectCallback, deps?: DependencyList): void
     `} />
 
-    | Parameter | Type | Description |
-    | --- | --- | --- |
-    | `effect` | `EffectCallback` | Runs after the update and before paint in the browser. Can return a cleanup function. |
-    | `deps` | `DependencyList` | Runs the effect again when any of these values change. |
+    <PropsTable
+      argTypes={{
+        "effect": {"description": "Runs after the update and before paint in the browser. Can return a cleanup function.", "table": {"type": {"summary": "EffectCallback"}}},
+        "deps": {"description": "Runs the effect again when any of these values change.", "table": {"type": {"summary": "DependencyList"}}},
+      }}
+    />
   </div>
 
   <div>

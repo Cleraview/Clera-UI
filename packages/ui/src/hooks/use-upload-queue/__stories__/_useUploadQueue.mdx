@@ -254,42 +254,48 @@ Check type and size on the server too. The checks in the browser are only there 
 
 ### **Returns**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `items` | `UploadQueueItem[]` | Every file in order, with its status, progress and your response. |
-| `attachments` | `UploadQueueAttachment[]` | The items shaped for `AttachmentGroup items`, with remove and retry wired up. |
-| `results` | `TResult[]` | The responses of every finished upload and every `initial` record. |
-| `isUploading` | `boolean` | Whether any file is uploading or waiting. |
-| `hasErrors` | `boolean` | Whether any file failed or was cancelled. |
-| `progress` | `number \| null` | The overall percentage while files upload, `null` otherwise. |
-| `add` | `(files: FileList \| File[]) => void` | Adds files and starts them. Pass it to `onFilesAdded`. |
-| `retry` / `retryAll` | `(id: string) => void` / `() => void` | Starts failed files again. |
-| `cancel` / `cancelAll` | `(id: string) => void` / `() => void` | Stops files and marks them as cancelled so they can be retried. |
-| `remove` | `(id: string) => Promise<void>` | Takes a file out. Aborts it while it uploads, or calls `onRemove` once it finished. |
-| `reset` | `() => void` | Stops everything and empties the list. |
-| `getAttachmentProps` | `(item: UploadQueueItem) => UploadQueueAttachment` | Props for one `Attachment`, for custom markup. |
+<PropsTable
+  argTypes={{
+    "items": {"description": "Every file in order, with its status, progress and your response.", "table": {"type": {"summary": "UploadQueueItem[]"}}},
+    "attachments": {"description": "The items shaped for `AttachmentGroup items`, with remove and retry wired up.", "table": {"type": {"summary": "UploadQueueAttachment[]"}}},
+    "results": {"description": "The responses of every finished upload and every `initial` record.", "table": {"type": {"summary": "TResult[]"}}},
+    "isUploading": {"description": "Whether any file is uploading or waiting.", "table": {"type": {"summary": "boolean"}}},
+    "hasErrors": {"description": "Whether any file failed or was cancelled.", "table": {"type": {"summary": "boolean"}}},
+    "progress": {"description": "The overall percentage while files upload, `null` otherwise.", "table": {"type": {"summary": "number | null"}}},
+    "add": {"description": "Adds files and starts them. Pass it to `onFilesAdded`.", "table": {"type": {"summary": "(files: FileList | File[]) => void"}}},
+    "retry / retryAll": {"description": "Starts failed files again.", "table": {"type": {"summary": "(id: string) => void / () => void"}}},
+    "cancel / cancelAll": {"description": "Stops files and marks them as cancelled so they can be retried.", "table": {"type": {"summary": "(id: string) => void / () => void"}}},
+    "remove": {"description": "Takes a file out. Aborts it while it uploads, or calls `onRemove` once it finished.", "table": {"type": {"summary": "(id: string) => Promise<void>"}}},
+    "reset": {"description": "Stops everything and empties the list.", "table": {"type": {"summary": "() => void"}}},
+    "getAttachmentProps": {"description": "Props for one `Attachment`, for custom markup.", "table": {"type": {"summary": "(item: UploadQueueItem) => UploadQueueAttachment"}}},
+  }}
+/>
 
 ### **Items**
 
-| Name | Type | Description |
-| --- | --- | --- |
-| `id` | `string` | Stays the same for the life of the item. |
-| `status` | `'queued' \| 'uploading' \| 'success' \| 'error'` | Where the file is. Queued files show as uploading with no progress yet. |
-| `progress` | `number \| null` | From 0 to 100. |
-| `error` | `ReactNode` | The message from `formatError`. |
-| `cause` | `unknown` | The error your `upload` threw. |
-| `file` | `File` | The picked file. Missing for `initial` records. |
-| `result` | `TResult` | Your API response once the upload finished. |
-| `name`, `fileSize`, `type`, `href`, `previewUrl` | | What the list shows. |
+<PropsTable
+  argTypes={{
+    "id": {"description": "Stays the same for the life of the item.", "table": {"type": {"summary": "string"}}},
+    "status": {"description": "Where the file is. Queued files show as uploading with no progress yet.", "table": {"type": {"summary": "'queued' | 'uploading' | 'success' | 'error'"}}},
+    "progress": {"description": "From 0 to 100.", "table": {"type": {"summary": "number | null"}}},
+    "error": {"description": "The message from `formatError`.", "table": {"type": {"summary": "ReactNode"}}},
+    "cause": {"description": "The error your `upload` threw.", "table": {"type": {"summary": "unknown"}}},
+    "file": {"description": "The picked file. Missing for `initial` records.", "table": {"type": {"summary": "File"}}},
+    "result": {"description": "Your API response once the upload finished.", "table": {"type": {"summary": "TResult"}}},
+    "name, fileSize, type, href, previewUrl": {"description": "What the list shows."},
+  }}
+/>
 
 ### **createXhrUploader**
 
 Builds an `upload` function that sends files with `XMLHttpRequest` and reports real progress.
 
-| Option | Type | Description |
-| --- | --- | --- |
-| `getTarget` | `(file: File) => XhrUploadTarget \| Promise<XhrUploadTarget>` | Where to send the file. Returns `url`, and optionally `method` (`PUT` by default), `headers`, `fields`, `fileField` (`file` by default) and `withCredentials`. Extra fields come back on `response.target`. |
-| `parseResponse` | `(response, file) => TResult` | Turns `{ target, status, body, headers }` into your result. Without it the whole response is the result. |
+<PropsTable
+  argTypes={{
+    "getTarget": {"description": "Where to send the file. Returns `url`, and optionally `method` (`PUT` by default), `headers`, `fields`, `fileField` (`file` by default) and `withCredentials`. Extra fields come back on `response.target`.", "table": {"type": {"summary": "(file: File) => XhrUploadTarget | Promise<XhrUploadTarget>"}}},
+    "parseResponse": {"description": "Turns `{ target, status, body, headers }` into your result. Without it the whole response is the result.", "table": {"type": {"summary": "(response, file) => TResult"}}},
+  }}
+/>
 
 A `PUT` with no `fields` sends the file as the body with its content type, which is what presigned URLs expect. Otherwise the file is sent as form data after the fields. Responses outside 2xx reject with an `XhrUploadError` that has `status` and `body`.
 

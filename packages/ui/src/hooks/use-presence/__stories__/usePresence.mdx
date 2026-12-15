@@ -1,6 +1,6 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import * as PresenceStories from "./usePresence.stories"
-import { Canvas, DocInfo, DocsLayout, TableOfContents } from "@clera/docs"
+import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera/docs"
 import { CodeBlock } from "@clera/docs"
 
 <Meta title="Hooks/usePresence" of={PresenceStories} />
@@ -122,15 +122,26 @@ import { CodeBlock } from "@clera/docs"
       type PresenceState = 'entering' | 'entered' | 'exiting'
     `} />
 
-    | Name | Type | Description |
-    | --- | --- | --- |
-    | `present` | `boolean` | Whether the element should be shown. |
-    | `appear` | `boolean` | Plays the enter phase on the first render. `true` for `usePresence` and `false` for `usePresenceList`. |
-    | `timeout` | `number` | Milliseconds before a phase settles if no animation ends it. Defaults to `600`. |
-    | `onExited` | `() => void` | Called after the element unmounts. |
-    | `mounted` | `boolean` | Render the element only while this is `true`. |
-    | `state` | `PresenceState` | The current phase. |
-    | `props` | `{ 'data-state', onAnimationEnd }` | Spread on the animated element. Animations of its children are ignored. |
+    ### **Parameters**
+
+    <PropsTable
+      argTypes={{
+        "present": {"description": "Whether the element should be shown.", "table": {"type": {"summary": "boolean"}}},
+        "appear": {"description": "Plays the enter phase on the first render. `true` for `usePresence` and `false` for `usePresenceList`.", "table": {"type": {"summary": "boolean"}}},
+        "timeout": {"description": "Milliseconds before a phase settles if no animation ends it.", "table": {"type": {"summary": "number"}, "defaultValue": {"summary": "600"}}},
+        "onExited": {"description": "Called after the element unmounts.", "table": {"type": {"summary": "() => void"}}},
+      }}
+    />
+
+    ### **Returns**
+
+    <PropsTable
+      argTypes={{
+        "mounted": {"description": "Render the element only while this is `true`.", "table": {"type": {"summary": "boolean"}}},
+        "state": {"description": "The current phase.", "table": {"type": {"summary": "PresenceState"}}},
+        "props": {"description": "Spread on the animated element. Animations of its children are ignored.", "table": {"type": {"summary": "{ 'data-state', onAnimationEnd }"}}},
+      }}
+    />
   </div>
 
   <div>
@@ -146,7 +157,14 @@ import { CodeBlock } from "@clera/docs"
             { id: "list", label: "List" }
           ]
         },
-        { id: "api", label: "API" }
+        {
+          id: "api",
+          label: "API",
+          children: [
+            { id: "parameters", label: "Parameters" },
+            { id: "returns", label: "Returns" }
+          ]
+        }
       ]}
     />
   </div>

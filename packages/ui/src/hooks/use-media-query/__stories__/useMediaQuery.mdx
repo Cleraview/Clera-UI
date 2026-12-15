@@ -1,6 +1,6 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import * as MediaQueryStories from "./useMediaQuery.stories"
-import { Canvas, DocInfo, DocsLayout, TableOfContents } from "@clera/docs"
+import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera/docs"
 import { CodeBlock } from "@clera/docs"
 
 <Meta title="Hooks/useMediaQuery" of={MediaQueryStories} />
@@ -97,11 +97,22 @@ import { CodeBlock } from "@clera/docs"
       useMediaQuery(query: string, serverValue?: boolean): boolean
     `} />
 
-    | Parameter | Type | Default | Description |
-    | --- | --- | --- | --- |
-    | `query` | `string` | | Any CSS media query, the same as in a `@media` rule. |
-    | `serverValue` | `boolean` | `false` | Returned on the server, during hydration and in environments without `matchMedia`. |
-    | Returns | `boolean` | | Whether the query matches right now. |
+    ### **Parameters**
+
+    <PropsTable
+      argTypes={{
+        "query": {"description": "Any CSS media query, the same as in a `@media` rule.", "table": {"type": {"summary": "string"}}},
+        "serverValue": {"description": "Returned on the server, during hydration and in environments without `matchMedia`.", "table": {"type": {"summary": "boolean"}, "defaultValue": {"summary": "false"}}},
+      }}
+    />
+
+    ### **Returns**
+
+    <PropsTable
+      argTypes={{
+        "returns": {"description": "Whether the query matches right now.", "table": {"type": {"summary": "boolean"}}},
+      }}
+    />
   </div>
 
   <div>
@@ -118,7 +129,14 @@ import { CodeBlock } from "@clera/docs"
           ]
         },
         { id: "server-rendering", label: "Server Rendering" },
-        { id: "api", label: "API" }
+        {
+          id: "api",
+          label: "API",
+          children: [
+            { id: "parameters", label: "Parameters" },
+            { id: "returns", label: "Returns" }
+          ]
+        }
       ]}
     />
   </div>
