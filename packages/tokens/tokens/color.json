@@ -3320,7 +3320,7 @@
               "$value": "rgba(255, 255, 255, .6)",
               "$extensions": {
                 "mode": {
-                  "dark": "color-mix(in srgb, {color.neutral.600} 60%, transparent)"
+                  "dark": "color-mix(in srgb, {color.neutral.950} 60%, transparent)"
                 }
               },
               "hovered": {
@@ -3328,7 +3328,7 @@
                 "$value": "rgba(255, 255, 255, .5)",
                 "$extensions": {
                   "mode": {
-                    "dark": "color-mix(in srgb, color-mix(in srgb, theme(colors.neutral.600) 70%, theme(colors.neutral.500)) 50%, transparent)"
+                    "dark": "color-mix(in srgb, {color.neutral.950} 50%, transparent)"
                   }
                 }
               },
@@ -3337,7 +3337,7 @@
                 "$value": "rgba(255, 255, 255, .6)",
                 "$extensions": {
                   "mode": {
-                    "dark": "color-mix(in srgb, {color.neutral.500} 60%, transparent)"
+                    "dark": "color-mix(in srgb, {color.neutral.900} 60%, transparent)"
                   }
                 }
               }

@@ -29,7 +29,7 @@ const DEFAULT_COLOR: Record<ChartTheme, string> = {
 const DEFAULT_MASK: Record<ChartTheme, string> = {
   light:
     'var(--background-color-ds-elevation-surface-overlay, rgba(255, 255, 255, 0.6))',
-  dark: 'var(--background-color-ds-elevation-surface-overlay, rgba(82, 82, 82, 0.6))',
+  dark: 'var(--background-color-ds-elevation-surface-overlay, rgba(10, 10, 10, 0.6))',
 }
 
 function useChartTheme(ref: React.RefObject<HTMLElement | null>): ChartTheme {
