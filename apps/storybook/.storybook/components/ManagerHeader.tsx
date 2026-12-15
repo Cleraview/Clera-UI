@@ -3,15 +3,12 @@ import { createPortal } from 'react-dom'
 import type { MouseEvent } from 'react'
 import { useStorybookApi, useStorybookState } from 'storybook/manager-api'
 import {
-  FiMoon,
-  FiSun,
-  FiMonitor,
-  FiChevronDown,
   FiSidebar,
   FiSliders,
   FiSearch,
 } from 'react-icons/fi'
 import { FaGithub } from 'react-icons/fa'
+import { WiMoonAltThirdQuarter } from 'react-icons/wi'
 import { light, dark } from '../theme'
 import { SearchPalette } from './SearchPalette'
 import { cn } from '@clera/ui/utils'
@@ -23,11 +20,23 @@ const LANDING_STORY_ID = 'charts-overview--docs'
 
 type ThemeMode = 'light' | 'dark' | 'system'
 
-const THEME_MODES: { mode: ThemeMode; label: string; Icon: typeof FiSun }[] = [
-  { mode: 'light', label: 'Light', Icon: FiSun },
-  { mode: 'dark', label: 'Dark', Icon: FiMoon },
-  { mode: 'system', label: 'System', Icon: FiMonitor },
+const THEME_IMAGES = {
+  light: '/images/themes/light.svg',
+  dark: '/images/themes/dark.svg',
+}
+
+const THEME_MODES: { mode: ThemeMode; label: string }[] = [
+  { mode: 'light', label: 'Light' },
+  { mode: 'dark', label: 'Dark' },
+  { mode: 'system', label: 'Match browser' },
 ]
+
+const UI_COMPONENTS_STORY_ID = 'components--docs'
+
+const isComponentsStory = (id: string) =>
+  id === UI_COMPONENTS_STORY_ID || id.startsWith('ui-')
+
+const isChartsStory = (id: string) => id.startsWith('charts-')
 
 const prefersDark = () =>
   typeof window !== 'undefined' &&
@@ -47,13 +56,20 @@ export const ManagerHeader = () => {
     () => (window.localStorage.getItem('themeMode') as ThemeMode) || 'system'
   )
   const [themeMenuOpen, setThemeMenuOpen] = useState(false)
+  const [systemDark, setSystemDark] = useState(prefersDark)
 
   const navMenus = useMemo(() => [
-    { label: 'Documentation', url: 'overview--docs' },
-    // { label: 'Foundation', url: 'foundation--docs' },
-    // { label: 'Components', url: 'components--docs' },
-    { label: 'Charts', url: LANDING_STORY_ID },
-    // { label: 'Changelog', url: 'changelog--docs' },
+    {
+      label: 'Documentation',
+      url: 'overview--docs',
+      isActive: (id: string) => !isComponentsStory(id) && !isChartsStory(id),
+    },
+    {
+      label: 'Component',
+      url: UI_COMPONENTS_STORY_ID,
+      isActive: isComponentsStory,
+    },
+    { label: 'Charts', url: LANDING_STORY_ID, isActive: isChartsStory },
   ], [])
 
   const [searchOpen, setSearchOpen] = useState(false)
@@ -123,9 +139,11 @@ export const ManagerHeader = () => {
   }, [])
 
   useEffect(() => {
-    if (themeMode !== 'system') return
     const media = window.matchMedia('(prefers-color-scheme: dark)')
-    const onChange = () => applyTheme('system')
+    const onChange = () => {
+      setSystemDark(media.matches)
+      if (themeMode === 'system') applyTheme('system')
+    }
     media.addEventListener('change', onChange)
     return () => media.removeEventListener('change', onChange)
   }, [themeMode])
@@ -250,7 +268,10 @@ export const ManagerHeader = () => {
             <button
               key={navMenu.url}
               onClick={onNavClick(navMenu.url)}
-              className={cn("nav-button", navMenu.url === currentStoryId && 'active')}
+              className={cn(
+                'nav-button',
+                currentStoryId && navMenu.isActive(currentStoryId) && 'active'
+              )}
             >
               {navMenu.label}
             </button>
@@ -299,18 +320,14 @@ export const ManagerHeader = () => {
 
           <div className="theme-dropdown">
             <button
-              className="icon-button theme-trigger"
+              type="button"
+              className="theme-trigger"
               onClick={() => setThemeMenuOpen(o => !o)}
               aria-haspopup="menu"
               aria-expanded={themeMenuOpen}
-              title="Theme"
             >
-              {(() => {
-                const Active =
-                  THEME_MODES.find(m => m.mode === themeMode)?.Icon ?? FiMonitor
-                return <Active className="header-icon" />
-              })()}
-              {FiChevronDown && <FiChevronDown className="theme-caret" />}
+              <WiMoonAltThirdQuarter className="theme-trigger-icon" />
+              <span>Theme</span>
             </button>
 
             {themeMenuOpen && (
@@ -319,23 +336,35 @@ export const ManagerHeader = () => {
                   className="theme-menu-overlay"
                   onClick={() => setThemeMenuOpen(false)}
                 />
-                <div className="theme-menu" role="menu">
-                  {THEME_MODES.map(({ mode, label, Icon }) => (
-                    <button
-                      key={mode}
-                      type="button"
-                      role="menuitemradio"
-                      aria-checked={themeMode === mode}
-                      className={cn(
-                        'theme-menu-item',
-                        themeMode === mode && 'active'
-                      )}
-                      onClick={() => onSelectTheme(mode)}
-                    >
-                      <Icon className="header-icon" />
-                      <span>{label}</span>
-                    </button>
-                  ))}
+                <div className="theme-menu" role="menu" aria-label="Color Mode">
+                  <div className="theme-menu-title">Color Mode</div>
+                  {THEME_MODES.map(({ mode, label }) => {
+                    const image =
+                      mode === 'system'
+                        ? THEME_IMAGES[systemDark ? 'dark' : 'light']
+                        : THEME_IMAGES[mode]
+                    return (
+                      <button
+                        key={mode}
+                        type="button"
+                        role="menuitemradio"
+                        aria-checked={themeMode === mode}
+                        className={cn(
+                          'theme-menu-item',
+                          themeMode === mode && 'active'
+                        )}
+                        onClick={() => onSelectTheme(mode)}
+                      >
+                        <img
+                          src={image}
+                          alt=""
+                          className="theme-menu-image"
+                          aria-hidden="true"
+                        />
+                        <span>{label}</span>
+                      </button>
+                    )
+                  })}
                 </div>
               </>
             )}

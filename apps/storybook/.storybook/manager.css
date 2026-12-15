@@ -3,7 +3,7 @@
   --sidebar-width: 240px;
   --page-gutter: 12px;
   --sidebar-row-indent: 10px;
-  --sidebar-child-indent: 12px;
+  --sidebar-child-indent: 28px;
   --font-code: ui-monospace, Menlo, "Segoe UI Mono", "Ubuntu Mono", monospace;
 }
 
@@ -206,14 +206,25 @@ div:has(> #preview-loader) {
   position: relative;
 }
 .manager-header .manager-header-wrapper .theme-trigger {
-  gap: 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-color-ds-default) !important;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
 }
-.manager-header .manager-header-wrapper .theme-caret {
-  width: 13px;
-  height: 13px;
-  fill: none;
-  stroke: var(--fill-ds-icon-subtlest);
-  color: var(--fill-ds-icon-subtlest);
+.manager-header .manager-header-wrapper .theme-trigger:hover,
+.manager-header .manager-header-wrapper .theme-trigger[aria-expanded="true"] {
+  background-color: var(--background-color-ds-neutral-subtle-hovered);
+}
+.manager-header .manager-header-wrapper .theme-trigger-icon {
+  width: 18px;
+  height: 18px;
 }
 .manager-header .manager-header-wrapper .theme-menu-overlay {
   position: fixed;
@@ -225,27 +236,43 @@ div:has(> #preview-loader) {
   top: calc(100% + 6px);
   right: 0;
   z-index: 10001;
-  min-width: 152px;
+  min-width: 200px;
   padding: 6px;
   display: flex;
   flex-direction: column;
   gap: 2px;
   background: var(--background-color-ds-elevation-surface);
   border: 1px solid var(--border-color-ds-default);
-  border-radius: 8px;
+  border-radius: 10px;
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+}
+.manager-header .manager-header-wrapper .theme-menu-title {
+  padding: 6px 8px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .4px;
+  text-transform: uppercase;
+  color: var(--text-color-ds-subtle);
 }
 .manager-header .manager-header-wrapper .theme-menu-item {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 7px 8px;
+  gap: 10px;
+  padding: 6px 8px;
   border: none;
   background: transparent;
   border-radius: 6px;
   cursor: pointer;
-  font-size: 12px;
+  font-size: 13px;
+  font-weight: 600;
   color: var(--text-color-ds-default);
+  text-align: left;
+}
+.manager-header .manager-header-wrapper .theme-menu-image {
+  width: 40px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 4px;
 }
 .manager-header .manager-header-wrapper .theme-menu-item:hover {
   background-color: var(--background-color-ds-neutral-subtle-hovered);
@@ -254,9 +281,9 @@ div:has(> #preview-loader) {
   background-color: var(--background-color-ds-selected, oklch(0.49 0.27 292.58 / .2));
   color: var(--text-color-ds-accent-violet);
 }
-.manager-header .manager-header-wrapper .theme-menu-item.active .header-icon {
-  stroke: var(--text-color-ds-accent-violet);
-  color: var(--text-color-ds-accent-violet);
+.manager-header .manager-header-wrapper .theme-menu-item.active .theme-menu-image {
+  outline: 2px solid var(--border-color-ds-accent-violet, var(--text-color-ds-accent-violet));
+  outline-offset: 1px;
 }
 
 /* SIDEBAR */
@@ -366,12 +393,21 @@ div:has(> nav[aria-label="Global"]) > div:first-child {
 .sidebar-item button[data-testid="context-menu"] {
   display: none!important;
 }
-/* Every row hides its leading icon or chevron and starts at the same edge as
+/* Rows other than components and groups hide their leading icon and start at the same edge as
    the top level pages. Each level below a section steps in once, using the
    depth the custom sidebar label writes to data-sidebar-depth. */
 .sidebar-item a > div:first-child,
-.sidebar-item button > div:first-child {
+.sidebar-item:not([data-nodetype="component"], [data-nodetype="group"]) button > div:first-child {
   display: none !important;
+}
+.sidebar-item:is([data-nodetype="component"], [data-nodetype="group"]) button > div:first-child {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 12px;
+  margin-left: -4px;
+  color: var(--text-color-ds-subtle);
 }
 .sidebar-item a,
 .sidebar-item button {
@@ -421,8 +457,8 @@ div:has(> nav[aria-label="Global"]) > div:first-child {
 .sidebar-item button {
   padding-top: 7px;
   padding-bottom: 7px;
-  font-size: 11px;
-  line-height: 16px;
+  font-size: 13px;
+  line-height: 18px;
   letter-spacing: .2px;
   display: flex;
   align-items: center;
