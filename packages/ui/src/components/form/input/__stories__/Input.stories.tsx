@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { useState } from 'react'
 import { Input } from '../Input'
+import { Button } from '@/components/button'
 import { FiSearch, FiUser } from 'react-icons/fi'
 
 const meta: Meta<typeof Input> = {
@@ -239,11 +240,15 @@ export const WithValidation: Story = {
     const [value, setValue] = useState('')
     return (
       <div>
-        <Input
-          {...args}
-          value={value}
-          onChange={e => setValue(e.target.value)}
-        />
+        <div className="flex items-center gap-space-md">
+          <Input
+            {...args}
+            value={value}
+            onChange={e => setValue(e.target.value)}
+          />
+
+          <Button size={args.inputSize}>Click Me</Button>
+        </div>
         <p className="mt-space-md text-label-sm text-ds-subtle">
           Current value: &quot;{value}&quot;
         </p>
