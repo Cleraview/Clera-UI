@@ -2,6 +2,11 @@
 @source "../**/*.{ts,tsx,mdx}";
 @source "../../../*/src/**/*.{ts,tsx,mdx}";
 @import './theme.css';
+
+@theme {
+  --font-sans: 'Satoshi', ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Ubuntu, "Helvetica Neue", sans-serif;
+}
+
 @import './utility.css';
 @import "tw-animate-css";
 @import './motion.css';
