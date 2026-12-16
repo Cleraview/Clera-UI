@@ -184,8 +184,7 @@ A component for selecting a single option from a set of choices. It is typically
 
     ### **What are the different states of radio buttons?**
     Radio buttons can be in various states such as checked, unchecked, disabled, and focused.
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <RadioGroup value={value} onChange={setValue} name="billingCycle">
           <Radio 
             label="Checked"
@@ -206,12 +205,10 @@ A component for selecting a single option from a set of choices. It is typically
           />
         </RadioGroup>
       `} />
-    </Canvas.Source>
 
     ### **How do I group multiple radio buttons?**
     Use the same `name` attribute for all radio buttons in a group to ensure only one can be selected at a time.
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <RadioGroup value={value} onChange={setValue} name="billingCycle">
           <Radio 
             label="Option 1"
@@ -225,10 +222,8 @@ A component for selecting a single option from a set of choices. It is typically
           />
         </RadioGroup>
       `} />
-    </Canvas.Source>
 
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         // Options API
         const options = [
           { label: 'Option 1', value: 'option1' },
@@ -237,12 +232,10 @@ A component for selecting a single option from a set of choices. It is typically
 
         <RadioGroup value={value} onChange={setValue} name="group1" options={options} />
       `} />
-    </Canvas.Source>
 
     ### **How do I make a radio button required?**
     Add the `required` attribute to the radio button input to make it mandatory for form submission
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <Radio 
           label="Required Option"
           name="requiredGroup"
@@ -250,7 +243,6 @@ A component for selecting a single option from a set of choices. It is typically
           required
         />
       `} />
-    </Canvas.Source>
   </div>
 
   <div>

@@ -307,8 +307,7 @@ It is ideal for searching large, remote datasets.
 
     The `loadOptions` and `loadDefaultOptions` props must return an *object* where keys are the group titles and values are the list of options. The component will automatically render `CommandGroup` components for you.
     
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         const myLoadFunction = async (search) => {
           const destinations = await fetchDestinations(search)
           const hotels = await fetchHotels(search)
@@ -319,7 +318,6 @@ It is ideal for searching large, remote datasets.
           }
         }
       `} />
-    </Canvas.Source>
 
     <br />
 
@@ -327,8 +325,7 @@ It is ideal for searching large, remote datasets.
 
     Yes. Just like the standard `ComboBox`, wrap it in a `Form.Item` component. The `onChange`, `value`, and `hasError` props will be injected automatically.
 
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <Form form={methods} onSubmit={...}>
           <Form.Item name="destination">
             <AsyncComboBox
@@ -339,7 +336,6 @@ It is ideal for searching large, remote datasets.
           </Form.Item>
         </Form>
       `} />
-    </Canvas.Source>
 
     <br />
 
@@ -347,8 +343,7 @@ It is ideal for searching large, remote datasets.
 
     Pass the `debounceMs` prop to the component. The default is `300` milliseconds. Setting it to `0` will make the search fire instantly on every keystroke.
 
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <AsyncComboBox
           label="Destination"
           loadOptions={searchDestinations}
@@ -356,7 +351,6 @@ It is ideal for searching large, remote datasets.
           debounceMs={500} 
         />
       `} />
-    </Canvas.Source>
     
     <br />
     
@@ -364,8 +358,7 @@ It is ideal for searching large, remote datasets.
 
     When you provide a `value` (e.g., `value="par"` from `react-hook-form`), the component doesn't know the `label` ("Paris, France"). The component will search for the value in its *current* `options` list. If you provide `loadDefaultOptions`, it's good practice to include any likely pre-selected items in that default list so the label can be found.
 
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         const methods = useForm({
           defaultValues: {
             destination: 'par' 
@@ -392,7 +385,6 @@ It is ideal for searching large, remote datasets.
           </Form.Item>
         )
       `} />
-    </Canvas.Source>
   </div>
 
   <div>

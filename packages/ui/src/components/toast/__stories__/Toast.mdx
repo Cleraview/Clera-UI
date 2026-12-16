@@ -302,11 +302,36 @@ A transient, non-blocking notification used to surface short status or feedback 
 
     <br />
     #### **PresetVariants**
-    > type PresetVariants = primary | outlinePrimary | secondary | outlineSecondary | success | outlineSuccess | info | outlineInfo | warning | outlineWarning | destructive | outlineDestructive | light | outlineLight | ghost
+    <CodeBlock language="ts" lineNumbers={false} code={`
+      type PresetVariants =
+        | 'primary'
+        | 'outlinePrimary'
+        | 'secondary'
+        | 'outlineSecondary'
+        | 'success'
+        | 'outlineSuccess'
+        | 'info'
+        | 'outlineInfo'
+        | 'warning'
+        | 'outlineWarning'
+        | 'destructive'
+        | 'outlineDestructive'
+        | 'light'
+        | 'outlineLight'
+        | 'ghost'
+    `} />
 
     <br />
     #### **ToastPosition**
-    > type ToastPosition = top-left | top-center | top-right | bottom-left | bottom-center | bottom-right
+    <CodeBlock language="ts" lineNumbers={false} code={`
+      type ToastPosition =
+        | 'top-left'
+        | 'top-center'
+        | 'top-right'
+        | 'bottom-left'
+        | 'bottom-center'
+        | 'bottom-right'
+    `} />
 
     <br />
 
@@ -330,8 +355,7 @@ A transient, non-blocking notification used to surface short status or feedback 
 
     Toasts are triggered imperatively via the `customToast(title, options)` helper. Mount `<SonnerToaster />` once in your app so toasts have a host to render into.
 
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         import { customToast, SonnerToaster } from '@clera/ui'
 
         const App = () => (
@@ -341,52 +365,44 @@ A transient, non-blocking notification used to surface short status or feedback 
           </>
         )
       `} />
-    </Canvas.Source>
 
     #### **How do I change where toasts appear on screen?**
 
     Pass the `position` option to either `customToast` (per-toast) or `<SonnerToaster position="..." />` (global default).
 
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         customToast('Saved', { position: 'top-right' })
 
         // or set it globally:
         <SonnerToaster position="top-center" />
       `} />
-    </Canvas.Source>
 
     #### **How do I add a description to a toast?**
 
     Pass the `description` option alongside the title.
 
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         customToast('Saved', {
           description: 'Your changes have been saved.',
         })
       `} />
-    </Canvas.Source>
 
     #### **How do I make a toast non-dismissable?**
 
     Set `closable: false` to hide the close button. The toast will still auto-dismiss after its `duration`.
 
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         customToast('Saved', {
           description: 'Your changes have been saved.',
           closable: false,
         })
       `} />
-    </Canvas.Source>
 
     #### **How do I add an action button?**
 
     Use the `action` option to attach a labeled callback. Clicking it runs the handler and dismisses the toast.
 
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         customToast('New update available', {
           description: 'Restart the app to get the latest features.',
           action: {
@@ -395,14 +411,12 @@ A transient, non-blocking notification used to surface short status or feedback 
           },
         })
       `} />
-    </Canvas.Source>
 
     #### **How do I run an async task from the action button?**
 
     Return a `Promise` from the action's `onClick` and supply any combination of `loading`, `success`, and `error` content. The toast swaps itself in place through each state and auto-dismisses after the result. `success`/`error` can be functions of the resolved value or thrown error.
 
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         customToast('Save changes?', {
           description: 'Click "Save" to persist your edits.',
           action: {
@@ -414,14 +428,12 @@ A transient, non-blocking notification used to surface short status or feedback 
           },
         })
       `} />
-    </Canvas.Source>
 
     #### **How do I reflect the in-flight state on the trigger button (not the toast)?**
 
     The async transitions live inside the toast, but the button that opened the toast is yours to coordinate. Wrap the action's `onClick` with your own `useState` toggle.
 
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         const [loading, setLoading] = useState(false)
 
         const triggerSave = () =>
@@ -444,20 +456,17 @@ A transient, non-blocking notification used to surface short status or feedback 
 
         return <Button loading={loading} onClick={triggerSave}>Save</Button>
       `} />
-    </Canvas.Source>
 
     #### **How do I control how long a toast stays visible?**
 
     Pass `duration` (in milliseconds). Default is sonner's auto-dismiss duration.
 
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         customToast('Saved', {
           description: 'Your changes have been saved.',
           duration: 5000,
         })
       `} />
-    </Canvas.Source>
   </div>
 
   <div>

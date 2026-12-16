@@ -794,8 +794,7 @@ A `Command` is a powerful and flexible component for building command palettes, 
     | **Icons** | Native support | Not built-in |
     | **Shortcuts** | Native support | Not built-in |
 
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <Form.Item name="framework">
           <ComboBox
             label="Select Framework"
@@ -807,7 +806,6 @@ A `Command` is a powerful and flexible component for building command palettes, 
           <CommandMenu groups={menuGroups} />
         </CommandDialog>
       `} />
-    </Canvas.Source>
 
     <br />
 
@@ -815,8 +813,7 @@ A `Command` is a powerful and flexible component for building command palettes, 
 
     Use `useEffect` with a global `keydown` event listener:
 
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         import { useEffect, useState } from 'react'
 
         const MyApp = () => {
@@ -843,7 +840,6 @@ A `Command` is a powerful and flexible component for building command palettes, 
           )
         }
       `} />
-    </Canvas.Source>
 
     <br />
 
@@ -851,8 +847,7 @@ A `Command` is a powerful and flexible component for building command palettes, 
 
     Inside the `onSelect` callback, update your state and close the dialog:
 
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         const menuGroups: CommandMenuGroup[] = [
           {
             id: 'suggestions',
@@ -871,7 +866,6 @@ A `Command` is a powerful and flexible component for building command palettes, 
           },
         ]
       `} />
-    </Canvas.Source>
 
     <br />
 
@@ -879,8 +873,7 @@ A `Command` is a powerful and flexible component for building command palettes, 
 
     Yes, use the `disabled` prop on `CommandMenuItem`:
 
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         const menuGroups: CommandMenuGroup[] = [
           {
             id: 'actions',
@@ -897,7 +890,6 @@ A `Command` is a powerful and flexible component for building command palettes, 
           },
         ]
       `} />
-    </Canvas.Source>
 
     <br />
 
@@ -905,15 +897,13 @@ A `Command` is a powerful and flexible component for building command palettes, 
 
     Pass a custom message to the `emptyState` prop of `CommandMenu`:
 
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <CommandMenu
           groups={menuGroups}
           placeholder="Search commands..."
           emptyState="No commands found. Try searching for something else."
         />
       `} />
-    </Canvas.Source>
 
     <br />
 
@@ -921,8 +911,7 @@ A `Command` is a powerful and flexible component for building command palettes, 
 
     Pass an icon component to the `icon` prop. The component should accept standard icon props:
 
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         import { FiHome, FiSettings, FiUser } from 'react-icons/fi'
 
         const menuGroups: CommandMenuGroup[] = [
@@ -952,7 +941,6 @@ A `Command` is a powerful and flexible component for building command palettes, 
           },
         ]
       `} />
-    </Canvas.Source>
 
     <br />
 
@@ -960,8 +948,7 @@ A `Command` is a powerful and flexible component for building command palettes, 
 
     Use the `shortcut` prop on `CommandMenuItem`. The component automatically renders it as a styled `<kbd>` element:
 
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         const menuGroups: CommandMenuGroup[] = [
           {
             id: 'file',
@@ -985,7 +972,6 @@ A `Command` is a powerful and flexible component for building command palettes, 
           },
         ]
       `} />
-    </Canvas.Source>
 
     <br />
 
@@ -993,8 +979,7 @@ A `Command` is a powerful and flexible component for building command palettes, 
 
     Yes! `Command` can be used as a standalone, static component. Simply render it without `CommandDialog`:
 
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <div className="w-full max-w-sm">
           <Command className="rounded-lg border border-ds-default shadow-lg">
             <CommandMenu
@@ -1004,7 +989,6 @@ A `Command` is a powerful and flexible component for building command palettes, 
           </Command>
         </div>
       `} />
-    </Canvas.Source>
 
     <br />
 
@@ -1012,8 +996,7 @@ A `Command` is a powerful and flexible component for building command palettes, 
 
     Use React state and pass the selected item's ID to the `value` prop of `CommandMenu`. The selected item will display a checkmark:
 
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         const [selectedValue, setSelectedValue] = useState('calendar')
 
         const menuGroups: CommandMenuGroup[] = [
@@ -1042,7 +1025,6 @@ A `Command` is a powerful and flexible component for building command palettes, 
           />
         )
       `} />
-    </Canvas.Source>
 
     <br />
 
@@ -1050,15 +1032,13 @@ A `Command` is a powerful and flexible component for building command palettes, 
 
     Use the `size` prop to control the font size of the input, group headings, and items:
 
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <CommandMenu groups={menuGroups} size="xs" />
 
         <CommandMenu groups={menuGroups} size="sm" />
 
         <CommandMenu groups={menuGroups} size="md" />
       `} />
-    </Canvas.Source>
 
     <br />
 
@@ -1066,8 +1046,7 @@ A `Command` is a powerful and flexible component for building command palettes, 
 
     Use the `onSelect` callback to perform any action. This is where you'd navigate, submit data, or trigger side effects:
 
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         const menuGroups: CommandMenuGroup[] = [
           {
             id: 'actions',
@@ -1087,7 +1066,6 @@ A `Command` is a powerful and flexible component for building command palettes, 
           },
         ]
       `} />
-    </Canvas.Source>
 
     <br />
 
@@ -1095,8 +1073,7 @@ A `Command` is a powerful and flexible component for building command palettes, 
 
     Yes! Use the `className` prop on `Command`, `CommandMenu`, and individual sub-components. You can also customize the `CommandDialog` using the `size` prop:
 
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <CommandDialog
           open={open}
           onOpenChange={setOpen}
@@ -1111,7 +1088,6 @@ A `Command` is a powerful and flexible component for building command palettes, 
           </Command>
         </CommandDialog>
       `} />
-    </Canvas.Source>
   </div>
 
   <div>

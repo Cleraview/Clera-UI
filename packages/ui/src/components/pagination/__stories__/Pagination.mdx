@@ -673,8 +673,7 @@ Use the `Pagination` shortcut for the common case, or compose the parts for tabl
 
     #### **1. How do I keep the page in the url?**
     Pass `getPageHref` and every page becomes a link. Read the page from the url and pass it as `currentPage`.
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         import { Pagination } from '@clera/ui'
 
         export function ResultsPagination({ page }: { page: number }) {
@@ -687,7 +686,6 @@ Use the `Pagination` shortcut for the common case, or compose the parts for tabl
           )
         }
       `} />
-    </Canvas.Source>
 
     <br />
 

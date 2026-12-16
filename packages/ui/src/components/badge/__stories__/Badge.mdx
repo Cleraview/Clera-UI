@@ -274,43 +274,35 @@ A small, visually distinct element used to highlight or label items.
 
     The Badge component supports the following variants: `primary`, `secondary`, `success`, `info`, `warning`, and `destructive`. Each variant provides a different visual style to represent the badge's meaning.
 
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <Badge variant="warning">Warning</Badge>
       `} />
-    </Canvas.Source>
 
     #### **How do I change the size of a badge?**
 
     You can use the `size` prop to control the badge's size. Available sizes are: `sm`, `md`, and `lg`.
 
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <Badge size="lg">Large</Badge>
       `} />
-    </Canvas.Source>
 
     #### **How do I control the badge's border radius?**
 
     Use the `rounded` prop to control the badge's border radius. Options include `none`, `sm`, `md`, and `full`.
 
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <Badge rounded="full">Full</Badge>
       `} />
-    </Canvas.Source>
 
     #### **How do I add an icon to a badge?**
 
     You can add an icon to a badge by passing a React element to the `icon` prop. Use the `iconPosition` prop to control whether the icon appears on the left or right side of the badge label.
 
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         import { FiUser } from 'react-icons/fi'
         
         <Badge icon={<FiUser />} iconPosition="left">User</Badge>
       `} />
-    </Canvas.Source>
   </div>
 
   <div>

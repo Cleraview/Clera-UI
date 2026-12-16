@@ -491,7 +491,24 @@ Displays an important, time-sensitive message to the user.
 
     <br />
     #### **PresetVariants**
-    > type PresetVariants = primary | outlinePrimary | secondary | outlineSecondary | success | outlineSuccess | info | outlineInfo | warning | outlineWarning | destructive | outlineDestructive | light | outlineLight | ghost
+    <CodeBlock language="ts" lineNumbers={false} code={`
+      type PresetVariants =
+        | 'primary'
+        | 'outlinePrimary'
+        | 'secondary'
+        | 'outlineSecondary'
+        | 'success'
+        | 'outlineSuccess'
+        | 'info'
+        | 'outlineInfo'
+        | 'warning'
+        | 'outlineWarning'
+        | 'destructive'
+        | 'outlineDestructive'
+        | 'light'
+        | 'outlineLight'
+        | 'ghost'
+    `} />
 
     <br />
 
@@ -514,86 +531,84 @@ Displays an important, time-sensitive message to the user.
 
     #### **What are the different alert variants available?**
 
-    The Alert component supports the following variants: `success`, `warning`, `error`, and `info`. Each variant provides a different visual style to represent the alert's severity or purpose.
+    Alerts come in solid and outline styles for `primary`, `secondary`, `success`, `info`, `warning`, `destructive` and `light`, plus `ghost`. Use `destructive` for errors. See `PresetVariants` above for the full list.
 
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <Alert
           title="This is a warning alert."
           variant="warning"
         />
       `} />
-    </Canvas.Source>
 
     #### **How do I add a title to an alert?**
 
     Use the `title` prop to specify the title text for the alert.
 
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
-        <Alert 
+    <CodeBlock language="tsx" code={`
+        <Alert
           title="Attention"
           variant="success"
         />
       `} />
-    </Canvas.Source>
 
     #### **How do I add a description to an alert?**
 
     Use the `description` prop to provide a more detailed explanation within the alert.
 
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
-        <Alert 
+    <CodeBlock language="tsx" code={`
+        <Alert
           description="Please review your settings."
           variant="primary"
         />
       `} />
-    </Canvas.Source>
 
     #### **How do I make an alert closable?**
 
     Set the `closable` prop to `true` to add a close button to the alert.
 
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
-        <Alert closable>This alert can be dismissed.</Alert>
+    <CodeBlock language="tsx" code={`
+        <Alert
+          title="This alert can be dismissed."
+          closable
+        />
       `} />
-    </Canvas.Source>
 
     #### **Can I customize the icon used in the alert?**
 
-    (Assuming there's an `icon` prop) Yes, you can use the `icon` prop to pass a custom React element to be used as the alert's icon.
+    Yes. Pass any React element to the `icon` prop. To show something other than an icon, like an avatar or an image, use the `leading` prop instead.
 
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         import { FaCheckCircle } from 'react-icons/fa'
         
         <Alert
-          title="This is a warning alert."
-          icon={<FaCheckCircle />} 
+          title="Your changes were saved."
+          icon={<FaCheckCircle />}
           variant="success"
         />
       `} />
-    </Canvas.Source>
 
     #### **How do I handle the alert being closed?**
 
-    (Assuming there's an `onClose` prop) Use the `onClose` prop to provide a callback function that will be executed when the user closes the alert.
+    Pass a callback to `onClose`. It runs when someone clicks the close button, so you can hide the alert or record the dismissal.
 
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
-        const handleClose = () => { console.log("Alert closed") }
-        
-        return (
-          <Alert
-            title="This alert has a close handler."
-            onClose={handleClose}
-            closable 
-          />
-        )
+    <CodeBlock language="tsx" code={`
+        import { useState } from 'react'
+        import { Alert } from '@clera/ui'
+
+        export function DismissibleAlert() {
+          const [open, setOpen] = useState(true)
+
+          if (!open) return null
+
+          return (
+            <Alert
+              title="This alert has a close handler."
+              closable
+              onClose={() => setOpen(false)}
+            />
+          )
+        }
       `} />
-    </Canvas.Source>
   </div>
 
   <div>

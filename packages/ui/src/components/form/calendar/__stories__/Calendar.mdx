@@ -218,22 +218,19 @@ A component for selecting dates and date ranges, built upon `react-day-picker`.
 
     Pass a `formatDate` prop with a `date-fns` format string. The default is `"MM/dd/yyyy"`.
 
-    <Canvas.Source>
-      <Source dark code={`
+    <CodeBlock language="tsx" code={`
         <Calendar 
           label="Custom Format" 
           formatDate="d, MMM yy" 
         />
       `} />
-    </Canvas.Source>
     <br />
 
     #### **How do I disable dates?**
 
     Pass `react-day-picker` options through the `options` prop. For example, to disable all past dates:
 
-    <Canvas.Source>
-      <Source dark code={`
+    <CodeBlock language="tsx" code={`
         <Calendar 
           label="Future Dates Only" 
           options={{
@@ -243,15 +240,13 @@ A component for selecting dates and date ranges, built upon `react-day-picker`.
           }}
         />
       `} />
-    </Canvas.Source>
     <br />
 
     #### **How do I use this component in a form?**
 
     Wrap the `Calendar` component in a `Form.Item` from `@/components/form`. The `name` prop on `Form.Item` will link it to your `react-hook-form` state.
 
-    <Canvas.Source>
-      <Source dark code={`
+    <CodeBlock language="tsx" code={`
         import { Form } from '@/components/form'
         import { Calendar } from '@clera/ui'
         import { useForm } from 'react-hook-form'
@@ -264,7 +259,6 @@ A component for selecting dates and date ranges, built upon `react-day-picker`.
           </Form.Item>
         </Form>
       `} />
-    </Canvas.Source>
   </div>
 
   <div>

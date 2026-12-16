@@ -176,8 +176,7 @@ A component for toggling between two states, typically "on" and "off". It is com
     ### **What are the different states of a switch?**
     A switch can be in various states such as checked (on), unchecked (off), disabled, and focused.
 
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <Switch 
           label="Enable feature"
           name="featureToggle"
@@ -186,13 +185,11 @@ A component for toggling between two states, typically "on" and "off". It is com
           disabled
         />
       `} />
-    </Canvas.Source>
 
     ### **How do I group multiple switches?**
     Use the same `name` attribute for all switches in a group to ensure only one can be selected at a time.
 
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <Switch 
           label="Option 1"
           name="options"
@@ -205,13 +202,11 @@ A component for toggling between two states, typically "on" and "off". It is com
           value="option2"
         />
       `} />
-    </Canvas.Source>
 
     ### **How do I make a switch required?**
     Add the `required` attribute to the switch input to make it mandatory for form submission.
 
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <Switch 
           label="Accept terms"
           name="terms"
@@ -219,7 +214,6 @@ A component for toggling between two states, typically "on" and "off". It is com
           required
         />
       `} />
-    </Canvas.Source>
   </div>
 
   <div>

@@ -300,8 +300,7 @@ A flexible container for grouping and displaying related content.
 
     Use the `title` and `description` props to specify the title and description text for the card.
 
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         import { Card } from '@clera/ui'
 
         const CardExample = () => {
@@ -315,40 +314,33 @@ A flexible container for grouping and displaying related content.
 
         export default CardExample
       `} />
-    </Canvas.Source>
 
     <br />
     #### **How do I add a thumbnail image to a card?**
 
     Use the `thumbnail` prop to specify the URL of the image to display as a thumbnail.
 
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <Card thumbnail="/path/to/image.jpg" />
       `} />
-    </Canvas.Source>
 
     <br />
     #### **How do I add meta items to a card?**
 
     Use the `metaItems` prop to pass an array of strings to display as meta information.
 
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <Card metaItems={["Category", "Date"]} />
       `} />
-    </Canvas.Source>
 
     <br />
     #### **How do I add a footer action to a card?**
 
     Use the `metaLinkLabel` prop to specify the text for the footer action button.  You'll also need to use the `link` prop to specify the URL to navigate to when the button is clicked.
 
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <Card metaLinkLabel="Learn More" link="/learn-more" />
       `} />
-    </Canvas.Source>
   </div>
 
   <div>

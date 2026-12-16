@@ -228,8 +228,7 @@ A `ComboBox` combines a text input with a dropdown list, allowing users to selec
 
     The `ComboBox` is designed to work seamlessly with your `Form.Item` component. Wrap it in a `Form.Item` and use the `name` prop. The `onChange`, `onBlur`, `value`, and `hasError` props will be injected automatically.
 
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         import { Form, ComboBox } from '@clera/ui'
         import { useForm } from "react-hook-form"
         
@@ -244,7 +243,6 @@ A `ComboBox` combines a text input with a dropdown list, allowing users to selec
           </Form.Item>
         </Form>
       `} />
-    </Canvas.Source>
 
     <br />
 
@@ -255,8 +253,7 @@ A `ComboBox` combines a text input with a dropdown list, allowing users to selec
     -   `Select`: Renders a native `<select>` element. Good for simplicity and accessibility.
     -   `ComboBox`: Renders a custom popover with a search input (`cmdk`). Better for UX with large datasets.
 
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <Select 
           label="Sort By" 
           options={[
@@ -270,7 +267,6 @@ A `ComboBox` combines a text input with a dropdown list, allowing users to selec
           options={allCountries} 
         />
       `} />
-    </Canvas.Source>
 
     <br />
 
@@ -281,8 +277,7 @@ A `ComboBox` combines a text input with a dropdown list, allowing users to selec
     2.  **Controlled (React state):** Pass a `value` prop and manage it with `useState`.
     3.  **React Hook Form:** Set the `defaultValues` in your `useForm` hook.
 
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <ComboBox
           label="Framework"
           options={options}
@@ -303,7 +298,6 @@ A `ComboBox` combines a text input with a dropdown list, allowing users to selec
           }
         })
       `} />
-    </Canvas.Source>
     
     <br />
 
@@ -311,14 +305,12 @@ A `ComboBox` combines a text input with a dropdown list, allowing users to selec
 
     This message is built-in! The component uses `cmdk`'s `CommandEmpty` component, which automatically displays when the user's search query returns no items from the `options` list. You can see this text by opening the ComboBox and typing "zzzz".
 
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <CommandList>
           <CommandEmpty>No results found.</CommandEmpty>
           {options.map(...)}
         </CommandList>
       `} />
-    </Canvas.Source>
     
     <br />
     
@@ -326,15 +318,13 @@ A `ComboBox` combines a text input with a dropdown list, allowing users to selec
 
     It does this by default. The component uses a CSS variable to set the `Popover.Content` width to match the trigger's width.
 
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <Popover.Content
           className="w-[var(--radix-popover-trigger-width)] ..."
         >
           ...
         </Popover.Content>
       `} />
-    </Canvas.Source>
   </div>
 
   <div>

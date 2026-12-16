@@ -243,50 +243,40 @@ A modal component for displaying structured content, forms, or confirmation flow
 
     Control visibility using the `open` prop and handle changes via `onOpenChange`.
 
-    <Canvas.Source>
-      <Source dark code={`<Dialog open={open} onOpenChange={setOpen} />`} />
-    </Canvas.Source>
+    <CodeBlock language="tsx" code={`<Dialog open={open} onOpenChange={setOpen} />`} />
 
     #### **How can I customize dialog size?**
 
     Use the `size` prop. The available options are `sm`, `md`, `lg`, `xl` and `full`, which fills the screen.
 
-    <Canvas.Source>
-      <Source dark code={`<Dialog size="lg" />`} />
-    </Canvas.Source>
+    <CodeBlock language="tsx" code={`<Dialog size="lg" />`} />
 
     #### **Can I move the dialog to the top or bottom?**
 
     Yes. Use the `position` prop (`top`, `center`, or `bottom`).
 
-    <Canvas.Source>
-      <Source dark code={`<Dialog position="top" />`} />
-    </Canvas.Source>
+    <CodeBlock language="tsx" code={`<Dialog position="top" />`} />
 
     #### **How do I show a footer section?**
 
     Wrap buttons or actions within `<Dialog.Footer>`.
 
-    <Canvas.Source>
-      <Source dark code={`
+    <CodeBlock language="tsx" code={`
         <Dialog>
           <Dialog.Footer>
             <Button variant="outline">Cancel</Button>
             <Button>Confirm</Button>
           </Dialog.Footer>
         </Dialog>
-      `}/>
-    </Canvas.Source>
+      `} />
 
     #### **How to display a loading state for async actions?**
 
     Pass a loading prop to your action button within the footer.
 
-    <Canvas.Source>
-      <Source dark code={`
+    <CodeBlock language="tsx" code={`
         <Button loading={loading}>Confirm</Button>
-      `}/>
-    </Canvas.Source>
+      `} />
   </div>
 
   <div>

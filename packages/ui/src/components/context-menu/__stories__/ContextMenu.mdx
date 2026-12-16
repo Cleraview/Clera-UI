@@ -303,20 +303,17 @@ It supports nested submenus, selection states (checkbox/radio), and keyboard sho
     #### **1. Why isn't my trigger working?**
     If you are passing a custom component as the `trigger`, it must support `forwardRef` and spread `...props`.
     The `ContextMenu` component uses Radix's `asChild` feature, which requires the underlying DOM element to receive event listeners.
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         const Trigger = forwardRef((props, ref) => (
           <div {...props} ref={ref}>Right click me</div>
         ))
       `} />
-    </Canvas.Source>
 
     <br />
 
     #### **2. Can I use the primitives directly?**
     Yes! If you need very specific layout control, you can import `ContextMenuRoot`, `ContextMenuTrigger`, etc., and compose them manually.
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         import { ContextMenuRoot, ContextMenuTrigger, ContextMenuContent, ContextMenuItem } from '@clera/ui'
 
         <ContextMenuRoot>
@@ -326,20 +323,17 @@ It supports nested submenus, selection states (checkbox/radio), and keyboard sho
           </ContextMenuContent>
         </ContextMenuRoot>
       `} />
-    </Canvas.Source>
 
     <br />
 
     #### **3. How do I disable items?**
     Simply add the `disabled: true` property to your item object.
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         items={[
           { label: 'Enabled Item' },
           { label: 'Disabled Item', disabled: true }
         ]}
       `} />
-    </Canvas.Source>
   </div>
 
   <div>

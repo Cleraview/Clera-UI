@@ -274,8 +274,7 @@ The `Select` component is a versatile dropdown menu that allows users to choose 
     #### **How do I set a default selected option?**
     Use the `defaultValue` prop to define which option should be selected when the component first renders.  
 
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <Select 
           defaultValue="option2" 
           options={[
@@ -284,51 +283,42 @@ The `Select` component is a versatile dropdown menu that allows users to choose 
           ]} 
         />
       `} />
-    </Canvas.Source>
 
     <br />
 
     #### **How do I make the Select component full width?**
     Set the fullWidth prop to true. This allows the Select to stretch across its container.
 
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <Select fullWidth options={options} />
       `} />
-    </Canvas.Source>
 
     <br />
 
     #### **Can I disable the Select so users can't change the value?**
     Yes. Add the disabled prop to prevent user interaction.
 
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <Select disabled options={options} />
       `} />
-    </Canvas.Source>
 
     <br />
 
     #### **How can I handle changes when a user selects an option?**
     Use the onChange callback to capture the selected value.
 
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <Select onChange={(val) => console.log(val)} options={options} />
       `} />
-    </Canvas.Source>
 
     <br />
 
     #### **How do I show an error or validation state?**
     Use the hasError prop to visually indicate an error, and optionally show a message below the input via the FormInputWrapper.
 
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <Select hasError label="Country" options={options} />
       `} />
-    </Canvas.Source>
   </div>
 
   <div>

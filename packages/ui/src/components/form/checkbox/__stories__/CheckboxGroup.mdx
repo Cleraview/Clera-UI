@@ -136,8 +136,7 @@ A component that renders a related set of checkboxes and manages their collectiv
 
     When integrating with form libraries like `react-hook-form`, map the array of selected values to the form field. Because `CheckboxGroup` emits an array of strings via `onChange`, you can directly use the array as the field value.
 
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         // Pseudocode with react-hook-form
         import { useForm } from 'react-hook-form'
         import CheckboxGroup from '@clera/ui'
@@ -154,7 +153,6 @@ A component that renders a related set of checkboxes and manages their collectiv
           )
         }
       `} />
-    </Canvas.Source>
   </div>
 
   <div>
