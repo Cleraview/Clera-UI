@@ -10,20 +10,20 @@ export type ChartVariant =
 
 const VARIANT_VAR: Record<ChartVariant, string> = {
   primary: '--chart-ds-violet-bold',
-  success: '--chart-ds-success-bold',
-  info: '--chart-ds-info-bold',
-  warning: '--chart-ds-warning-bold',
-  destructive: '--chart-ds-destructive-bold',
+  success: '--chart-ds-success',
+  info: '--chart-ds-info',
+  warning: '--chart-ds-warning',
+  destructive: '--chart-ds-destructive',
   neutral: '--chart-ds-neutral',
 }
 
 const VARIANT_FALLBACK: Record<ChartVariant, string> = {
   primary: 'rgb(124, 58, 237)',
-  success: 'rgb(21, 128, 61)',
-  info: 'rgb(29, 78, 216)',
-  warning: 'rgb(253, 186, 116)',
-  destructive: 'rgb(185, 28, 28)',
-  neutral: 'rgb(115, 115, 115)',
+  success: 'rgb(130, 181, 54)',
+  info: 'rgb(53, 125, 232)',
+  warning: 'rgb(246, 137, 9)',
+  destructive: 'rgb(226, 72, 61)',
+  neutral: 'rgb(140, 143, 151)',
 }
 
 const CATEGORICAL_VAR = [
