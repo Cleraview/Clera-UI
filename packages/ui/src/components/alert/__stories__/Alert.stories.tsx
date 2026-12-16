@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs'
 import { Alert } from '../Alert'
 import { AiOutlineInfoCircle, AiFillAccountBook } from 'react-icons/ai'
 import { MdDisabledByDefault } from 'react-icons/md'
+import { Avatar } from '@/components/avatar'
 import { Button } from '@/components/button'
 import { elementVariantKeys } from '@/components/_core/element-config'
 
@@ -104,6 +105,68 @@ const meta: Meta<typeof Alert> = {
         account: 'Account Icon',
         disabled: 'Disabled Icon',
       },
+      table: {
+        type: { summary: 'ReactNode' },
+        defaultValue: { summary: 'undefined' },
+      },
+    },
+    leading: {
+      control: false,
+      description:
+        'Free content for the left side, like an avatar, image or spinner. It keeps its own size and replaces <code>icon</code> when both are set.',
+      table: {
+        type: { summary: 'ReactNode' },
+        defaultValue: { summary: 'undefined' },
+      },
+    },
+    leadingAlign: {
+      control: { type: 'inline-radio' },
+      options: ['auto', 'start', 'center', 'end'],
+      description:
+        'Vertical position of the icon or leading content. <code>auto</code> aligns to the top when the alert has more than one row, and centers it otherwise.',
+      table: {
+        type: { summary: "'auto' | 'start' | 'center' | 'end'" },
+        defaultValue: { summary: 'auto' },
+      },
+    },
+    actionAlign: {
+      control: { type: 'inline-radio' },
+      options: ['auto', 'start', 'center', 'end'],
+      description:
+        'Vertical position of the action and close button. <code>auto</code> follows the same rule as <code>leadingAlign</code>.',
+      table: {
+        type: { summary: "'auto' | 'start' | 'center' | 'end'" },
+        defaultValue: { summary: 'auto' },
+      },
+    },
+    actionPlacement: {
+      control: { type: 'inline-radio' },
+      options: ['side', 'bottom'],
+      description:
+        'Where the action sits. <code>side</code> puts it on the right and <code>bottom</code> puts it under the description, lined up with the text.',
+      table: {
+        type: { summary: "'side' | 'bottom'" },
+        defaultValue: { summary: 'side' },
+      },
+    },
+    actionDirection: {
+      control: { type: 'inline-radio' },
+      options: ['horizontal', 'vertical'],
+      description:
+        'How several actions are laid out. <code>vertical</code> stacks them in a column, on the side or under the description.',
+      table: {
+        type: { summary: "'horizontal' | 'vertical'" },
+        defaultValue: { summary: 'horizontal' },
+      },
+    },
+    truncate: {
+      control: 'boolean',
+      description:
+        'Cuts the title to one line with an ellipsis at the width of the text area. A string title also shows its full text on hover. The description always wraps.',
+      table: {
+        type: { summary: 'boolean' },
+        defaultValue: { summary: 'true' },
+      },
     },
   },
 }
@@ -179,9 +242,10 @@ export const WithAction: Story = {
   args: {
     title: 'Action Alert',
     description: 'This alert includes an action button.',
+    variant: 'outlinePrimary',
     closable: true,
     action: (
-      <Button className="bg-primary-intense-pressed" size="sm">
+      <Button variant="primary" size="sm">
         Retry
       </Button>
     ),
@@ -194,5 +258,242 @@ export const Banner: Story = {
     banner: true,
     closable: true,
     variant: 'outlinePrimary',
+  },
+}
+
+export const Alignment: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'With only a title or only a description, the icon, text, action and close button are centered. With both, they line up with the first line.',
+      },
+    },
+  },
+  render: args => (
+    <div className="flex w-[480px] flex-col gap-3">
+      <Alert
+        {...args}
+        variant="outlineSuccess"
+        title="Your changes were saved"
+        action={
+          <Button size="sm" variant="success">
+            Undo
+          </Button>
+        }
+        closable
+      />
+      <Alert
+        {...args}
+        variant="outlineInfo"
+        description="We will email you when the export is ready."
+        action={
+          <Button size="sm" variant="outlineInfo">
+            View
+          </Button>
+        }
+        closable
+      />
+      <Alert
+        {...args}
+        variant="outlineWarning"
+        title="Storage almost full"
+        description="You have used 95% of your space. Free some up or upgrade your plan."
+        action={
+          <Button size="sm" variant="warning">
+            Upgrade
+          </Button>
+        }
+        closable
+      />
+      <Alert
+        {...args}
+        variant="outlineWarning"
+        title="Storage almost full"
+        description="You have used 95% of your space. Free some up or upgrade your plan."
+        leadingAlign="center"
+        actionAlign="center"
+        action={
+          <Button size="sm" variant="warning">
+            Upgrade
+          </Button>
+        }
+        closable
+      />
+    </div>
+  ),
+}
+
+export const CustomLeading: Story = {
+  args: {
+    variant: 'outlineSecondary',
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Pass any element to <code>leading</code>, like an avatar or an image. It keeps its own size and follows <code>leadingAlign</code>.',
+      },
+    },
+  },
+  render: args => (
+    <div className="flex w-[480px] flex-col gap-3">
+      <Alert
+        {...args}
+        leading={<Avatar name="Maya Chen" size="sm" />}
+        title="Maya Chen mentioned you"
+        description="Can you review the pricing copy before Friday?"
+        action={
+          <Button size="sm" variant="secondary">
+            Reply
+          </Button>
+        }
+        closable
+      />
+      <Alert
+        {...args}
+        leading={
+          <img
+            alt=""
+            src="/assets/color-illustration.jpg"
+            className="size-10 rounded-md object-cover"
+          />
+        }
+        title="New color guide is live"
+        description="See how to pick colors for status, surfaces and charts."
+        action={
+          <Button size="sm" variant="outlineSecondary">
+            Read
+          </Button>
+        }
+      />
+    </div>
+  ),
+}
+
+export const Truncation: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'The title stays on one line and ends with an ellipsis at the width of its container. Hover it to read the full text. The description wraps. Set <code>truncate</code> to false to let the title wrap too.',
+      },
+    },
+  },
+  render: args => (
+    <div className="flex w-[360px] flex-col gap-3">
+      <Alert
+        {...args}
+        title="Your subscription renews on 12 January with the annual plan"
+        description="We will charge the card ending in 4242. Update it in billing settings if needed."
+        closable
+      />
+      <Alert
+        {...args}
+        truncate={false}
+        title="Your subscription renews on 12 January with the annual plan"
+        closable
+      />
+    </div>
+  ),
+}
+
+export const ActionBottom: Story = {
+  args: {
+    variant: 'outlineInfo',
+    title: 'A new version is available',
+    description: 'Restart to get the latest fixes and features.',
+    actionPlacement: 'bottom',
+    closable: true,
+    action: (
+      <>
+        <Button size="sm" variant="info">
+          Restart now
+        </Button>
+        <Button size="sm" variant="outlineInfo">
+          Later
+        </Button>
+      </>
+    ),
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Set <code>actionPlacement</code> to bottom to put actions under the description. This leaves more room for the text and fits several buttons.',
+      },
+    },
+  },
+  render: args => (
+    <div className="w-[480px]">
+      <Alert {...args} />
+    </div>
+  ),
+}
+
+export const ActionVertical: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Set <code>actionDirection</code> to vertical to stack actions in a column. It works on the side and with <code>actionPlacement</code> set to bottom.',
+      },
+    },
+  },
+  render: args => (
+    <div className="flex w-[480px] flex-col gap-3">
+      <Alert
+        {...args}
+        variant="outlineDestructive"
+        title="Payment failed"
+        description="Your card was declined. Update it to keep your plan active."
+        actionDirection="vertical"
+        action={
+          <>
+            <Button size="sm" variant="destructive">
+              Update card
+            </Button>
+            <Button size="sm" variant="outlineDestructive">
+              Remind me later
+            </Button>
+          </>
+        }
+      />
+      <Alert
+        {...args}
+        variant="outlinePrimary"
+        title="Invite your team"
+        description="Projects move faster when everyone is in the same place."
+        actionPlacement="bottom"
+        actionDirection="vertical"
+        action={
+          <>
+            <Button size="sm" variant="primary">
+              Send invites
+            </Button>
+            <Button size="sm" variant="outlinePrimary">
+              Copy invite link
+            </Button>
+          </>
+        }
+        closable
+      />
+    </div>
+  ),
+}
+
+export const MinWidth: Story = {
+  args: {
+    title: 'Saved',
+    variant: 'success',
+    closable: true,
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'A short alert keeps a minimum width of 256px so it does not shrink into a pill. Banners skip it and fill their container.',
+      },
+    },
   },
 }

@@ -188,15 +188,15 @@ Displays an important, time-sensitive message to the user.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Alert } from '@clera/ui'
+          import { Alert, Button } from '@clera/ui'
 
           const AlertWithIconExample = () => {
             return <Alert
               title="Action Alert"
               description="This alert includes an action button."
-              variant="primary"
+              variant="outlinePrimary"
               action={(
-                <Button className="bg-primary-intense-pressed" size="sm">
+                <Button variant="primary" size="sm">
                   Retry
                 </Button>
               )}
@@ -205,6 +205,202 @@ Displays an important, time-sensitive message to the user.
           }
 
           export default AlertWithIconExample
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **Alignment**
+    With only a title or only a description, the icon, text, action and close button are centered. With both, they line up with the first line of text. Use `leadingAlign` and `actionAlign` to set `start`, `center` or `end` yourself.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AlertStories.Alignment} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { Alert, Button } from '@clera/ui'
+          import { AiOutlineInfoCircle } from 'react-icons/ai'
+
+          const AlertAlignmentExample = () => {
+            return (
+              <Alert
+                variant="outlineWarning"
+                icon={<AiOutlineInfoCircle />}
+                title="Storage almost full"
+                description="You have used 95% of your space. Free some up or upgrade your plan."
+                leadingAlign="center"
+                actionAlign="center"
+                action={<Button size="sm" variant="warning">Upgrade</Button>}
+                closable
+              />
+            )
+          }
+
+          export default AlertAlignmentExample
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **Custom Leading**
+    The left side is not limited to icons. Pass an avatar, an image or any element to `leading`. It keeps its own size and replaces `icon` when both are set.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AlertStories.CustomLeading} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { Alert, Avatar, Button } from '@clera/ui'
+
+          const AlertMentionExample = () => {
+            return (
+              <Alert
+                variant="outlineSecondary"
+                leading={<Avatar name="Maya Chen" size="sm" />}
+                title="Maya Chen mentioned you"
+                description="Can you review the pricing copy before Friday?"
+                action={<Button size="sm" variant="secondary">Reply</Button>}
+                closable
+              />
+            )
+          }
+
+          export default AlertMentionExample
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **Truncation**
+    The title stays on one line and ends with an ellipsis at the width of its container. A string title shows the full text on hover. The description always wraps. Set `truncate` to false to let the title wrap too.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AlertStories.Truncation} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { Alert } from '@clera/ui'
+
+          const AlertTruncationExample = () => {
+            return (
+              <div className="w-[360px]">
+                <Alert
+                  title="Your subscription renews on 12 January with the annual plan"
+                  description="We will charge the card ending in 4242. Update it in billing settings if needed."
+                  closable
+                />
+              </div>
+            )
+          }
+
+          export default AlertTruncationExample
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **Action Bottom**
+    Set `actionPlacement` to `bottom` to put actions under the description. This leaves more room for the text and fits several buttons.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AlertStories.ActionBottom} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { Alert, Button } from '@clera/ui'
+
+          const AlertUpdateExample = () => {
+            return (
+              <Alert
+                variant="outlineInfo"
+                title="A new version is available"
+                description="Restart to get the latest fixes and features."
+                actionPlacement="bottom"
+                action={(
+                  <>
+                    <Button size="sm" variant="info">Restart now</Button>
+                    <Button size="sm" variant="outlineInfo">Later</Button>
+                  </>
+                )}
+                closable
+              />
+            )
+          }
+
+          export default AlertUpdateExample
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **Action Vertical**
+    Set `actionDirection` to `vertical` to stack actions in a column. It works on the side and with `actionPlacement` set to `bottom`.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AlertStories.ActionVertical} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { Alert, Button } from '@clera/ui'
+
+          const AlertPaymentExample = () => {
+            return (
+              <Alert
+                variant="outlineDestructive"
+                title="Payment failed"
+                description="Your card was declined. Update it to keep your plan active."
+                actionDirection="vertical"
+                action={(
+                  <>
+                    <Button size="sm" variant="destructive">Update card</Button>
+                    <Button size="sm" variant="outlineDestructive">Remind me later</Button>
+                  </>
+                )}
+              />
+            )
+          }
+
+          export default AlertPaymentExample
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **Min Width**
+    A short alert keeps a minimum width of 256px so it does not shrink into a pill. Banners skip it and fill their container. Override it with `className`, for example `min-w-0`.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AlertStories.MinWidth} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { Alert } from '@clera/ui'
+          import { AiOutlineInfoCircle } from 'react-icons/ai'
+
+          const AlertSavedExample = () => {
+            return (
+              <Alert
+                variant="success"
+                icon={<AiOutlineInfoCircle />}
+                title="Saved"
+                closable
+              />
+            )
+          }
+
+          export default AlertSavedExample
         `} />
       </Canvas.Source>
     </Canvas>
@@ -224,10 +420,10 @@ Displays an important, time-sensitive message to the user.
 
           const AlertBanner = () => {
             return <Alert
-              message="Banner Alert"
+              title="Banner Alert"
               variant="outlinePrimary"
               banner
-              colesable
+              closable
             />
           }
 
@@ -247,6 +443,12 @@ Displays an important, time-sensitive message to the user.
         { id: "info", label: "Info" },
         { id: "destructive", label: "Destructive" },
         { id: "with-icon", label: "With Icon" },
+        { id: "alignment", label: "Alignment" },
+        { id: "custom-leading", label: "Custom Leading" },
+        { id: "truncation", label: "Truncation" },
+        { id: "action-bottom", label: "Action Bottom" },
+        { id: "action-vertical", label: "Action Vertical" },
+        { id: "min-width", label: "Min Width" },
         { id: "banner", label: "Banner" }
       ]}
     />
