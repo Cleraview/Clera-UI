@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { Input } from '../Input'
 import { Button } from '@/components/button'
 import { FiSearch, FiUser } from 'react-icons/fi'
+import { validationArgTypes } from './inputArgTypes'
 
 const meta: Meta<typeof Input> = {
   title: 'UI/Form/Input',
@@ -99,6 +100,7 @@ const meta: Meta<typeof Input> = {
         defaultValue: { summary: 'left' },
       },
     },
+    ...validationArgTypes,
   },
   args: {
     label: 'Label',

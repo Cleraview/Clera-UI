@@ -2,6 +2,7 @@ import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
 import config from "@/config/site"
 import * as InputStories from "./Input.stories"
+import { validationArgTypes } from "@/components/form/input/__stories__/inputArgTypes"
 import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { FieldErrorPreview, GenericErrorPreview, PlaceholderOnlyPreview, SignUpScene, VisibleLabelPreview } from "@/components/form/input/__stories__/inputUsage"
 
@@ -541,13 +542,7 @@ A component for accepting user input.
 
     ### **Validation Props**
 
-    | Prop | Type | Description |
-    |------|------|-------------|
-    | `validation` | `ValidationConfig` | Complete validation configuration object |
-    | `validationPreset` | `keyof ValidationPresets` | Use a built-in validation preset |
-    | `showValidationErrors` | `boolean` | Whether to display validation errors (default: `true`) |
-    | `validationMode` | `onChange`, `onBlur`, `onSubmit`, `all` | When to trigger validation (default: `'onBlur'`) |
-    | `onValidationChange` | `(isValid: boolean, errors: string[]) => void` | Callback when validation state changes |
+    <PropsTable argTypes={validationArgTypes} />
   </div>
 
   <div>
