@@ -1,9 +1,13 @@
 import { cva } from 'class-variance-authority'
 
 const boldRoles =
-  'bg-(--bubble-bg) text-(--bubble-fg) [--bubble-fg-subtle:color-mix(in_oklab,var(--bubble-fg)_72%,var(--bubble-bg))] [--bubble-accent:var(--bubble-fg)] [--bubble-edge:color-mix(in_oklab,var(--bubble-bg)_60%,black)] [--bubble-inset:color-mix(in_oklab,var(--bubble-bg)_84%,black)] [--bubble-inset-hover:color-mix(in_oklab,var(--bubble-bg)_76%,black)] [--bubble-surface:var(--bubble-fg)] [--bubble-on-surface:var(--bubble-bg)] [--bubble-track:color-mix(in_oklab,var(--bubble-fg)_35%,var(--bubble-bg))]'
-const lightText =
-  '[--bubble-fg:var(--text-color-ds-inverse)] dark:[--bubble-fg:var(--text-color-ds-default)]'
+  'bg-(--bubble-bg) text-(--bubble-fg) [--bubble-fg-subtle:color-mix(in_oklab,var(--bubble-fg)_72%,var(--bubble-bg))] [--bubble-accent:var(--bubble-fg)] [--bubble-edge:color-mix(in_oklab,var(--bubble-bg)_60%,black)] [--bubble-surface:var(--bubble-fg)] [--bubble-on-surface:var(--bubble-bg)] [--bubble-track:color-mix(in_oklab,var(--bubble-fg)_35%,var(--bubble-bg))]'
+const darkInset =
+  '[--bubble-inset:color-mix(in_oklab,var(--bubble-bg)_84%,black)] [--bubble-inset-hover:color-mix(in_oklab,var(--bubble-bg)_76%,black)]'
+const lightInset =
+  '[--bubble-inset:color-mix(in_oklab,var(--bubble-bg)_70%,white)] [--bubble-inset-hover:color-mix(in_oklab,var(--bubble-bg)_60%,white)]'
+const inverseText = `[--bubble-fg:var(--text-color-ds-inverse)] ${darkInset} dark:[--bubble-inset:color-mix(in_oklab,var(--bubble-bg)_70%,white)] dark:[--bubble-inset-hover:color-mix(in_oklab,var(--bubble-bg)_60%,white)]`
+const lightText = `[--bubble-fg:var(--text-color-ds-inverse)] dark:[--bubble-fg:var(--text-color-ds-default)] ${darkInset}`
 const softRoles =
   'text-(--bubble-fg) [--bubble-fg:var(--text-color-ds-default)] [--bubble-fg-subtle:var(--text-color-ds-subtle)] [--bubble-accent:var(--text-color-ds-selected)] [--bubble-edge:var(--border-color-ds-selected)] [--bubble-inset:var(--background-color-ds-inverse-subtle)] [--bubble-inset-hover:var(--background-color-ds-inverse-subtle-hovered)] [--bubble-surface:var(--background-color-ds-primary-bold)] [--bubble-on-surface:var(--text-color-ds-inverse)] [--bubble-track:var(--background-color-ds-inverse-subtle-pressed)]'
 
@@ -46,7 +50,7 @@ const reactionTones = {
     text: 'text-ds-success',
     bold: 'bg-ds-success-bold',
     boldHover: 'hover:bg-ds-success-bold-hovered',
-    onBold: 'text-ds-inverse dark:text-ds-default',
+    onBold: 'text-ds-inverse',
     ring: 'outline-(--border-color-ds-success)',
   },
   info: {
@@ -56,7 +60,7 @@ const reactionTones = {
     text: 'text-ds-info',
     bold: 'bg-ds-info-bold',
     boldHover: 'hover:bg-ds-info-bold-hovered',
-    onBold: 'text-ds-inverse dark:text-ds-default',
+    onBold: 'text-ds-inverse',
     ring: 'outline-(--border-color-ds-info)',
   },
   warning: {
@@ -76,7 +80,7 @@ const reactionTones = {
     text: 'text-ds-destructive',
     bold: 'bg-ds-destructive-bold',
     boldHover: 'hover:bg-ds-destructive-bold-hovered',
-    onBold: 'text-ds-inverse dark:text-ds-default',
+    onBold: 'text-ds-inverse',
     ring: 'outline-(--border-color-ds-destructive)',
   },
 } as const
@@ -234,10 +238,10 @@ export const styles = {
       variants: {
         variant: {
           primary: `[--bubble-bg:var(--background-color-ds-primary-bold)] ${lightText} ${boldRoles}`,
-          success: `[--bubble-bg:var(--background-color-ds-success-bold)] ${lightText} ${boldRoles}`,
-          info: `[--bubble-bg:var(--background-color-ds-info-bold)] ${lightText} ${boldRoles}`,
-          destructive: `[--bubble-bg:var(--background-color-ds-destructive-bold)] ${lightText} ${boldRoles}`,
-          warning: `[--bubble-bg:var(--background-color-ds-warning-bold)] [--bubble-fg:var(--text-color-ds-warning-inverse)] ${boldRoles}`,
+          success: `[--bubble-bg:var(--background-color-ds-success-bold)] ${inverseText} ${boldRoles}`,
+          info: `[--bubble-bg:var(--background-color-ds-info-bold)] ${inverseText} ${boldRoles}`,
+          destructive: `[--bubble-bg:var(--background-color-ds-destructive-bold)] ${inverseText} ${boldRoles}`,
+          warning: `[--bubble-bg:var(--background-color-ds-warning-bold)] [--bubble-fg:var(--text-color-ds-warning-inverse)] ${boldRoles} ${lightInset}`,
           light: `bg-(--bubble-bg) [--bubble-bg:var(--background-color-ds-neutral)] ${softRoles}`,
           outline: `border border-ds-default bg-transparent [--bubble-bg:var(--background-color-ds-elevation-surface)] ${softRoles}`,
           ghost: `bg-transparent py-0.5 [&>[data-bubble-media]]:mx-0 [--bubble-bg:var(--background-color-ds-elevation-surface)] ${softRoles}`,

@@ -80,7 +80,7 @@ A chat message with its sender, time, delivery status and any files sent with it
 
     `light` and `primary` are the defaults for each side. `outline` suits quieter messages like system notes. `ghost` drops the background and border so a message reads as plain text, for feeds and threads, and it never shows a tail. `success`, `info`, `warning` and `destructive` are bold colors for messages from a bot or the system.
 
-    Bold colors share one set of color roles. Text and icons are light, subtitles like a quoted line are a slightly dimmer light, and the side bar of a quote or link preview is a darker shade of the bubble color. Only `warning` uses dark text, so it stays readable on orange. Parts inside the bubble pick these roles up on their own, in light and dark themes.
+    Bold colors share one set of color roles. Subtitles like a quoted line are a slightly dimmer version of the text color, and the side bar of a quote or link preview is a darker shade of the bubble color. `primary` uses light text in both themes. `warning` uses dark text in both themes so it stays readable on yellow. `success`, `info` and `destructive` use light text in the light theme and dark text in the dark theme, where their colors turn lighter. When the text is dark, quote and link preview boxes become a lighter shade of the bubble color so subtitles stay readable. Parts inside the bubble pick these roles up on their own.
 
     <Canvas>
       <Canvas.Story>
@@ -105,7 +105,7 @@ A chat message with its sender, time, delivery status and any files sent with it
                   Success, for confirmations like a payment received.
                 </Bubble>
                 <Bubble variant="info">Info, for neutral notices from a bot or the system.</Bubble>
-                <Bubble variant="warning">Warning keeps dark text so it stays readable on orange.</Bubble>
+                <Bubble variant="warning">Warning keeps dark text so it stays readable on yellow.</Bubble>
                 <Bubble variant="destructive">Destructive, for failures that need attention.</Bubble>
               </div>
             )
