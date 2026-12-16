@@ -1,7 +1,9 @@
 import { cn } from '@/utils/tailwind'
 import { controlClass } from '@/components/_core/sizes'
 
-export const triggerWrapper = 'w-full [&>input]:cursor-pointer'
+export const triggerWrapper = 'w-full min-w-0 [&>input]:cursor-pointer'
+
+export const inputText = 'min-w-0 truncate'
 
 export const content = (extra?: string) =>
   cn(
@@ -46,6 +48,9 @@ export const optionClass = 'bg-ds-default'
 
 import type { ClassNames } from 'react-day-picker'
 
+const selectedDay =
+  'bg-ds-primary-bold hover:bg-ds-primary-bold-hovered! text-ds-inverse! dark:text-ds-default!'
+
 export const getClassNamesCommon = (
   mode: string,
   isSameDayInRange?: boolean
@@ -65,19 +70,18 @@ export const getClassNamesCommon = (
     'border-separate',
     mode === 'multiple' ? 'border-spacing-1' : 'border-spacing-y-1'
   ),
-  range_start:
-    'bg-ds-primary-bold hover:bg-ds-primary-bold-hovered! text-ds-inverse rounded-tr-none rounded-br-none',
+  range_start: cn(selectedDay, 'rounded-tr-none rounded-br-none'),
   range_middle: 'bg-ds-primary rounded-none',
-  range_end:
-    'bg-ds-primary-bold hover:bg-ds-primary-bold-hovered! text-ds-inverse rounded-tl-none rounded-bl-none',
+  range_end: cn(selectedDay, 'rounded-tl-none rounded-bl-none'),
   selected: cn(
-    'bg-ds-primary hover:bg-ds-primary/90 font-semibold',
-    mode === 'single' && 'text-ds-accent-violet'
+    'font-semibold',
+    mode === 'range' ? 'bg-ds-primary' : selectedDay
   ),
 })
 
 export default {
   triggerWrapper,
+  inputText,
   content,
   prevButton,
   nextButton,

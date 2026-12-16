@@ -22,6 +22,7 @@ import { FormInputWrapper } from '@/components/form/FormInputWrapper'
 import { type FieldSize } from '@/components/_core/field-config'
 import {
   triggerWrapper,
+  inputText,
   prevButton,
   nextButton,
   dropdownRoot,
@@ -310,9 +311,13 @@ const Calendar: React.FC<CalendarProps> = ({
         <Popover.Trigger disabled={disabled || readOnly} asChild>
           <div className={triggerWrapper}>
             <input
-              className={inputClasses(inputSize, disabled, hasError, 'right')}
+              className={cn(
+                inputClasses(inputSize, disabled, hasError, 'right'),
+                inputText
+              )}
               type="text"
               value={displayValue}
+              title={displayValue || undefined}
               disabled={disabled}
               readOnly
             />
