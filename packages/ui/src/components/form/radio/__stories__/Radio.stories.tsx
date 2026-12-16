@@ -17,6 +17,16 @@ const meta: Meta<typeof Radio> = {
       control: 'boolean',
       description: 'Checked state (for controlled examples).',
     },
+    inputSize: {
+      control: 'radio',
+      options: ['sm', 'md', 'lg'],
+      description:
+        'Size of the circle, the dot and the label text. Inside a `RadioGroup` it falls back to the size of the group.',
+      table: {
+        type: { summary: "'sm' | 'md' | 'lg'" },
+        defaultValue: { summary: 'md' },
+      },
+    },
   },
   parameters: { layout: 'centered' },
 }
@@ -81,5 +91,30 @@ export const CustomLabelContent: Story = {
         />
       </div>
     )
+  },
+}
+
+export const Sizes: Story = {
+  render: () => (
+    <div className="flex flex-col gap-space-md">
+      {(['sm', 'md', 'lg'] as const).map(size => (
+        <Radio
+          key={size}
+          inputSize={size}
+          name={`size-${size}`}
+          value={size}
+          defaultChecked
+          label={`Monthly billing (${size})`}
+        />
+      ))}
+    </div>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'The circle, dot and label grow together. Each size uses the same label text as the field of the same size.',
+      },
+    },
   },
 }

@@ -1,9 +1,11 @@
 'use client'
 
-import { FC, ReactNode, useEffect, useState } from 'react'
+import { FC, ReactNode } from 'react'
 import { Checkbox } from './Checkbox'
 import { cn } from '@/utils/tailwind'
 import { checkboxGroupVariants, CheckboxGroupVariantProps } from './styles'
+import type { ChoiceSize } from '@/components/_core/sizes'
+import { useControllableState } from '@/hooks/use-controllable-state'
 
 export type CheckboxOption = {
   id?: string
@@ -20,6 +22,7 @@ export interface CheckboxGroupProps extends CheckboxGroupVariantProps {
   options: CheckboxOption[]
   disabled?: boolean
   className?: string
+  inputSize?: ChoiceSize
 }
 
 export const CheckboxGroup: FC<CheckboxGroupProps> = ({
@@ -32,23 +35,22 @@ export const CheckboxGroup: FC<CheckboxGroupProps> = ({
   className,
   layout = 'vertical',
   gap = 'md',
+  inputSize,
 }) => {
-  const [internal, setInternal] = useState<string[]>(defaultValue)
-  const controlled = value !== undefined
-  const selected = controlled ? value! : internal
+  const [selected, setSelected] = useControllableState({
+    value,
+    defaultValue,
+    onChange,
+  })
 
-  useEffect(() => {
-    if (controlled && value) setInternal(value)
-  }, [controlled, value])
-
-  const toggle = (val: string) => {
-    const next = selected.includes(val)
-      ? selected.filter(v => v !== val)
-      : [...selected, val]
-
-    if (!controlled) setInternal(next)
-    onChange?.(next)
-  }
+  const toggle = (val: string, checked: boolean) =>
+    setSelected(current =>
+      checked
+        ? current.includes(val)
+          ? current
+          : [...current, val]
+        : current.filter(item => item !== val)
+    )
 
   const containerClass = className
     ? cn(className)
@@ -60,9 +62,13 @@ export const CheckboxGroup: FC<CheckboxGroupProps> = ({
         <Checkbox
           key={opt.value}
           id={opt.id}
+          name={name}
+          value={opt.value}
+          checked={selected.includes(opt.value)}
           disabled={disabled || opt.disabled}
           label={opt.label}
-          onChange={() => toggle(opt.value)}
+          inputSize={inputSize}
+          onChange={checked => toggle(opt.value, checked)}
         />
       ))}
     </div>

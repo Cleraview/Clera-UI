@@ -90,6 +90,28 @@ A control that allows the user to toggle between checked and unchecked states.
 
     <br />
 
+    ## **Sizes**
+
+    Use `inputSize` to match the fields around the checkbox. The box, check mark and label grow together, and `md` is the default.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={CheckboxStories.Sizes} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { Checkbox } from '@clera/ui'
+
+          export function SmallCheckbox() {
+            return <Checkbox inputSize="sm" label="Email me about updates" />
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
     ## **Custom Label**
 
     The `label` prop accepts a `ReactNode`, enabling rich, interactive labels with additional content like links, descriptions, or custom layouts. This is useful when you need to provide more context or legal disclaimers alongside the checkbox.
@@ -169,6 +191,7 @@ A control that allows the user to toggle between checked and unchecked states.
         { id: "overview", label: "Overview" },
         { id: "default-checkbox", label: "Default Checkbox" },
         { id: "disabled", label: "Disabled" },
+        { id: "sizes", label: "Sizes" },
         { id: "custom-label", label: "Custom Label" }
       ]}
     />

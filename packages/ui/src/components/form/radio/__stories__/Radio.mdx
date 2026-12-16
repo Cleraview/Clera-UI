@@ -55,6 +55,35 @@ The `Radio` component represents a single choice input. It is intended for use b
       </Canvas.Source>
     </Canvas>
 
+    ## Sizes
+
+    Use `inputSize` to match the fields around the radio. Inside a `RadioGroup`, set `inputSize` on the group and every radio follows it.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={RadioStories.Sizes} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { RadioGroup } from '@clera/ui'
+
+          export function BillingRadios() {
+            return (
+              <RadioGroup
+                name="billing"
+                inputSize="sm"
+                options={[
+                  { value: 'monthly', label: 'Monthly' },
+                  { value: 'yearly', label: 'Yearly' },
+                ]}
+              />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
     ## Custom label content
 
     `Radio` accepts a ReactNode `label`, so you can render richer content (icons, multiple lines, etc.).
@@ -103,6 +132,7 @@ The `Radio` component represents a single choice input. It is intended for use b
       items={[
         { id: "controlled", label: "Controlled" },
         { id: "uncontrolled", label: "Uncontrolled" },
+        { id: "sizes", label: "Sizes" },
         { id: "custom-label-content", label: "Custom label content" }
       ]}
     />

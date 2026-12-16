@@ -5,6 +5,7 @@ import * as CheckboxPrimitive from '@radix-ui/react-checkbox'
 import { FiCheck } from 'react-icons/fi'
 import { cn } from '@/utils/tailwind'
 import { styles } from './styles'
+import type { ChoiceSize } from '@/components/_core/sizes'
 
 export interface CheckboxProps extends Omit<
   React.ComponentPropsWithoutRef<typeof CheckboxPrimitive.Root>,
@@ -12,66 +13,83 @@ export interface CheckboxProps extends Omit<
 > {
   label: React.ReactNode | string
   onChange?: (checked: boolean) => void
+  inputSize?: ChoiceSize
 }
 
 export const Checkbox = forwardRef<
   React.ElementRef<typeof CheckboxPrimitive.Root>,
   CheckboxProps
->(({ label, id: idProp, className, onChange, disabled, ...props }, ref) => {
-  const autoId = useId()
-  const id = idProp || autoId
-  const internalRef = useRef<HTMLButtonElement>(null)
-  const hasCustomLabel = Boolean(typeof label !== 'string')
+>(
+  (
+    {
+      label,
+      id: idProp,
+      className,
+      onChange,
+      disabled,
+      inputSize = 'md',
+      ...props
+    },
+    ref
+  ) => {
+    const autoId = useId()
+    const id = idProp || autoId
+    const internalRef = useRef<HTMLButtonElement>(null)
+    const hasCustomLabel = Boolean(typeof label !== 'string')
 
-  useImperativeHandle(ref, () => internalRef.current as HTMLButtonElement)
+    useImperativeHandle(ref, () => internalRef.current as HTMLButtonElement)
 
-  const handleWrapperClick = (e: React.MouseEvent) => {
-    if ((e.target as HTMLElement).closest('button')) return
-    if (disabled) return
-    internalRef.current?.click()
-  }
+    const handleWrapperClick = (e: React.MouseEvent) => {
+      if ((e.target as HTMLElement).closest('button')) return
+      if (disabled) return
+      internalRef.current?.click()
+    }
 
-  return (
-    <div
-      role="none"
-      onClick={handleWrapperClick}
-      className={cn(
-        styles.container(hasCustomLabel),
-        disabled && styles.disabledContainer,
-        className
-      )}
-    >
-      <CheckboxPrimitive.Root
-        ref={internalRef}
-        id={id}
+    return (
+      <div
+        role="none"
+        onClick={handleWrapperClick}
         className={cn(
-          styles.rootBase,
-          styles.rootChecked,
-          styles.rootFocus,
-          disabled ? styles.rootDisabled : styles.rootDefaultCursor
+          styles.container(hasCustomLabel, inputSize),
+          disabled && styles.disabledContainer,
+          className
         )}
-        onCheckedChange={onChange}
-        disabled={disabled}
-        {...props}
       >
-        <CheckboxPrimitive.Indicator>
-          {FiCheck && (
-            <FiCheck className={styles.indicatorIcon} strokeWidth={3} />
-          )}
-        </CheckboxPrimitive.Indicator>
-      </CheckboxPrimitive.Root>
-      {label && (
-        <span
-          className={cn(
-            styles.labelBase,
-            disabled ? styles.labelDisabledCursor : styles.labelDefaultCursor
-          )}
-        >
-          {typeof label === 'string' ? label : label}
+        <span className={styles.slot}>
+          <CheckboxPrimitive.Root
+            ref={internalRef}
+            id={id}
+            className={cn(
+              styles.rootBase(inputSize),
+              styles.rootChecked,
+              styles.rootFocus,
+              disabled ? styles.rootDisabled : styles.rootDefaultCursor
+            )}
+            onCheckedChange={onChange}
+            disabled={disabled}
+            {...props}
+          >
+            <CheckboxPrimitive.Indicator className={styles.indicator}>
+              <FiCheck
+                className={styles.indicatorIcon(inputSize)}
+                strokeWidth={3}
+              />
+            </CheckboxPrimitive.Indicator>
+          </CheckboxPrimitive.Root>
         </span>
-      )}
-    </div>
-  )
-})
+        {label && (
+          <span
+            className={cn(
+              styles.labelBase,
+              disabled ? styles.labelDisabledCursor : styles.labelDefaultCursor
+            )}
+          >
+            {typeof label === 'string' ? label : label}
+          </span>
+        )}
+      </div>
+    )
+  }
+)
 
 Checkbox.displayName = CheckboxPrimitive.Root.displayName

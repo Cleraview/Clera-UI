@@ -4,11 +4,13 @@ import React, { createContext, useContext } from 'react'
 import { Radio } from './Radio'
 import type { RadioProps } from './Radio'
 import styles, { type RadioGroupVariantProps } from './styles'
+import type { ChoiceSize } from '@/components/_core/sizes'
 
 type RadioGroupContextProps = {
   value?: string
   onChange?: (value: string) => void
   name?: string
+  inputSize?: ChoiceSize
 }
 
 const RadioGroupContext = createContext<RadioGroupContextProps>({})
@@ -39,6 +41,7 @@ export type RadioGroupProps = {
   options?: RadioGroupOption[]
   layout?: RadioGroupVariantProps['layout']
   gap?: RadioGroupVariantProps['gap']
+  inputSize?: ChoiceSize
 }
 
 export const RadioGroup: React.FC<RadioGroupProps> = ({
@@ -50,9 +53,10 @@ export const RadioGroup: React.FC<RadioGroupProps> = ({
   options,
   layout,
   gap,
+  inputSize,
 }) => {
   return (
-    <RadioGroupContext.Provider value={{ value, onChange, name }}>
+    <RadioGroupContext.Provider value={{ value, onChange, name, inputSize }}>
       <div className={styles.container({ layout, gap }, className)}>
         {options
           ? options.map((opt, index) => {

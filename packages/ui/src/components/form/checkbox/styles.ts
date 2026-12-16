@@ -1,5 +1,10 @@
 import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/utils'
+import {
+  type ChoiceSize,
+  choiceSizes,
+  choiceSlot,
+} from '@/components/_core/sizes'
 
 export const checkboxGroupVariants = cva('w-full', {
   variants: {
@@ -24,15 +29,21 @@ export type CheckboxGroupVariantProps = VariantProps<
 >
 
 export const styles = {
-  container: (start: boolean) =>
+  container: (start: boolean, size: ChoiceSize) =>
     cn(
-      'relative inline-flex cursor-pointer flex flex-[auto_1] gap-space-sm',
+      'relative inline-flex cursor-pointer flex flex-[auto_1]',
+      choiceSizes[size].text,
+      choiceSizes[size].gap,
       start ? 'items-start' : 'items-center'
     ),
+  slot: choiceSlot,
   disabledContainer: 'cursor-not-allowed opacity-60',
 
-  rootBase:
-    'peer h-4 w-4 appearance-none rounded-sm border border-ds-input transition-all',
+  rootBase: (size: ChoiceSize) =>
+    cn(
+      'peer inline-flex items-center justify-center appearance-none rounded-sm border border-ds-input transition-all',
+      choiceSizes[size].box
+    ),
   rootChecked:
     'data-[state=checked]:bg-ds-selected-bold data-[state=checked]:border-ds-selected',
   rootFocus:
@@ -41,9 +52,11 @@ export const styles = {
     'data-[state=checked]:bg-ds-disabled data-[state=checked]:border-ds-disabled cursor-not-allowed',
   rootDefaultCursor: 'cursor-pointer',
 
-  indicatorIcon: 'pl-[1px] text-ds-inverse dark:text-ds-default text-label-md',
+  indicator: 'flex items-center justify-center',
+  indicatorIcon: (size: ChoiceSize) =>
+    cn('text-ds-inverse dark:text-ds-default', choiceSizes[size].mark),
 
-  labelBase: 'text-ds-disabled text-label-md select-none',
+  labelBase: 'text-ds-disabled select-none',
   labelDisabledCursor: 'pointer-events-none [&>*]:text-ds-disabled!',
   labelDefaultCursor: 'cursor-pointer text-ds-default ',
 }

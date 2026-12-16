@@ -4,14 +4,25 @@ import React, { forwardRef, useId, useImperativeHandle, useRef } from 'react'
 import { useRadioGroup } from './RadioGroup'
 import styles, { wrapper, inputClass, innerDot } from './styles'
 import { cn } from '@/utils/tailwind'
+import type { ChoiceSize } from '@/components/_core/sizes'
 
 export interface RadioProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label: React.ReactNode | string
+  inputSize?: ChoiceSize
 }
 
 export const Radio = forwardRef<HTMLInputElement, RadioProps>(
   (
-    { label, value, id: idProp, disabled, name: nameProp, className, ...props },
+    {
+      label,
+      value,
+      id: idProp,
+      disabled,
+      name: nameProp,
+      className,
+      inputSize: inputSizeProp,
+      ...props
+    },
     ref
   ) => {
     const group = useRadioGroup()
@@ -33,6 +44,7 @@ export const Radio = forwardRef<HTMLInputElement, RadioProps>(
         : props.checked
 
     const name = inGroup ? group.name : nameProp
+    const inputSize = inputSizeProp ?? group.inputSize ?? 'md'
 
     const handleWrapperClick = (e: React.MouseEvent) => {
       if ((e.target as HTMLElement).closest('input')) return
@@ -53,7 +65,7 @@ export const Radio = forwardRef<HTMLInputElement, RadioProps>(
         role="none"
         onClick={handleWrapperClick}
         className={cn(
-          styles.radioContainer(hasCustomLabel),
+          styles.radioContainer(hasCustomLabel, inputSize),
           disabled && styles.disabledContainer,
           className
         )}
@@ -69,9 +81,12 @@ export const Radio = forwardRef<HTMLInputElement, RadioProps>(
             disabled={disabled}
             onChange={handleChange}
             checked={checked}
-            className={cn(inputClass(), disabled && 'cursor-not-allowed')}
+            className={cn(
+              inputClass(inputSize),
+              disabled && 'cursor-not-allowed'
+            )}
           />
-          <span className={innerDot} />
+          <span className={innerDot(inputSize)} />
         </div>
         {label && (
           <span

@@ -25,6 +25,16 @@ const meta: Meta<typeof Checkbox> = {
       description: 'The default checked state for an uncontrolled checkbox.',
       table: { type: { summary: 'boolean' } },
     },
+    inputSize: {
+      control: 'radio',
+      options: ['sm', 'md', 'lg'],
+      description:
+        'Size of the box, the check mark and the label text. Matches the field sizes of `Input` and `Select`.',
+      table: {
+        type: { summary: "'sm' | 'md' | 'lg'" },
+        defaultValue: { summary: 'md' },
+      },
+    },
     disabled: {
       control: 'boolean',
       description: 'Prevents user interaction with the checkbox.',
@@ -135,5 +145,30 @@ export const CustomLabel: Story = {
         </Card.Content>
       </Card>
     )
+  },
+}
+
+export const Sizes: Story = {
+  render: args => (
+    <div className="flex flex-col gap-space-md">
+      {(['sm', 'md', 'lg'] as const).map(size => (
+        <Checkbox
+          key={size}
+          {...args}
+          inputSize={size}
+          defaultChecked
+          label={`Email me about updates (${size})`}
+        />
+      ))}
+    </div>
+  ),
+  parameters: {
+    controls: { exclude: ['inputSize'] },
+    docs: {
+      description: {
+        story:
+          'The box, check mark and label grow together. Each size uses the same label text as the field of the same size.',
+      },
+    },
   },
 }
