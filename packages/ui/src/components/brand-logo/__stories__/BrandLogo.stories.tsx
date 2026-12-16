@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { BrandLogo } from '..'
 
 const meta: Meta<typeof BrandLogo> = {
-  title: 'UI/BrandLogo',
+  title: 'UI/Brand Logo',
   component: BrandLogo,
   tags: ['dev'],
   argTypes: {

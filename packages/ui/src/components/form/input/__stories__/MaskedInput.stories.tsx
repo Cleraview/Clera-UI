@@ -6,7 +6,7 @@ import { Select } from '@/components/form/select'
 import { Button } from '@/components/button'
 
 const meta: Meta<typeof MaskedInput> = {
-  title: 'UI/Form/MaskedInput',
+  title: 'UI/Form/Masked Input',
   component: MaskedInput,
   tags: [],
   args: {

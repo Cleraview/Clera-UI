@@ -6,7 +6,7 @@ import PromoSaleIcon from '@/assets/images/promo-sale.svg'
 import PromoVipIcon from '@/assets/images/promo-vip.svg'
 
 const meta: Meta<typeof RadioGroup> = {
-  title: 'UI/Form/RadioGroup',
+  title: 'UI/Form/Radio Group',
   component: RadioGroup,
   tags: ['dev'],
   argTypes: {

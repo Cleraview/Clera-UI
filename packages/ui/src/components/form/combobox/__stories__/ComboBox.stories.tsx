@@ -5,7 +5,7 @@ import { Form } from '@/components/form'
 import { Button } from '@/components/button'
 
 const meta: Meta<typeof ComboBox> = {
-  title: 'UI/Form/ComboBox',
+  title: 'UI/Form/Combo Box',
   component: ComboBox,
   tags: ['dev'],
   parameters: {
