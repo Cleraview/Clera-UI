@@ -72,7 +72,7 @@ export const ProgressCircle = forwardRef<
 
     return (
       <div
-        className={cn(styles.circleRoot, className)}
+        className={cn(styles.circleRoot({ size }), className)}
         data-testid="progress-circle"
       >
         <ProgressPrimitive.Root

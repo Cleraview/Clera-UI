@@ -1,19 +1,36 @@
 import { cva } from 'class-variance-authority'
-import { elementHeights } from '@/components/_core/element-config'
+import { cn } from '@/utils/tailwind'
+import {
+  type ControlSize,
+  controlClass,
+  controlContent,
+  controlWeights,
+} from '@/components/_core/sizes'
 
-const heights = elementHeights
+const sizeVariants = (build: (size: ControlSize) => string) => ({
+  xs: build('xs'),
+  sm: build('sm'),
+  md: build('md'),
+  lg: build('lg'),
+  xl: build('xl'),
+})
 
-export const buttonContentSizes = {
-  xs: 'px-2 text-label-xs',
-  sm: 'px-3 text-label-sm',
-  md: 'px-3.5 text-label-md',
-  lg: 'px-4 text-label-lg',
-  xl: 'px-5 text-label-xl',
-}
+const heights = sizeVariants(size => controlClass(size, 'text', 'py'))
+
+export const buttonContentSizes = sizeVariants(size =>
+  cn(controlClass(size, 'px', 'gap'), controlContent)
+)
+
+export const buttonIconOnlySizes = sizeVariants(size =>
+  controlClass(size, 'squarePx')
+)
 
 export const styles = {
   button: cva(
-    'inline-flex items-center justify-center gap-1.5 border whitespace-nowrap font-bold! tracking-wide cursor-pointer transition-all duration-300 ease-in-out outline-none',
+    cn(
+      'inline-flex items-center justify-center gap-1.5 border whitespace-nowrap cursor-pointer transition-all duration-300 ease-in-out outline-none',
+      controlWeights.action
+    ),
     {
       variants: {
         variant: {
@@ -94,9 +111,14 @@ export const styles = {
         },
 
         {
-          variant: ['primary', 'success', 'info', 'destructive'],
+          variant: 'primary',
           className:
             'not-disabled:text-ds-inverse dark:not-disabled:text-ds-default',
+        },
+
+        {
+          variant: ['success', 'info', 'destructive'],
+          className: 'not-disabled:text-ds-inverse',
         },
 
         {
@@ -126,10 +148,9 @@ export const styles = {
     'absolute flex gap-space-sm items-center justify-center cursor-not-allowed',
   loadingSpinner:
     'w-4 h-4 rounded-full inline-block border-t-[2px] border-r-[2px] border-ds-default dark:border-ds-inverse border-r-transparent box-border animate-spin',
-  contentWrapper: 'flex gap-space-sm items-center justify-center',
+  contentWrapper: 'flex items-center justify-center',
   contentHidden: 'invisible',
-  iconOnly: 'aspect-square',
-  iconOnlyContent: 'px-0',
+  iconOnlyContent: 'px-0 min-w-[1lh]',
   contentReverse: 'flex-row-reverse',
   iconSpan: 'contents self-stretch',
 }

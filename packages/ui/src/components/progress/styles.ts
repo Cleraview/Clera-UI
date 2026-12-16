@@ -1,8 +1,19 @@
 import { cva } from 'class-variance-authority'
+import { controlTextSizes } from '@/components/_core/sizes'
+
+const progressText = {
+  xs: controlTextSizes.xs,
+  sm: controlTextSizes.sm,
+  md: controlTextSizes.md,
+  lg: controlTextSizes.lg,
+}
 
 export const styles = {
   root: 'flex w-full flex-col gap-space-xs',
-  circleRoot: 'inline-flex items-center gap-space-sm',
+  circleRoot: cva('inline-flex items-center gap-space-sm', {
+    variants: { size: progressText },
+    defaultVariants: { size: 'md' },
+  }),
   circle: 'relative inline-flex shrink-0 items-center justify-center',
   circleSvg: 'absolute inset-0 size-full',
   circleValue: cva('relative font-medium tabular-nums text-ds-default', {
@@ -10,8 +21,8 @@ export const styles = {
       size: {
         xs: 'text-label-xs',
         sm: 'text-label-xs',
-        md: 'text-label-md',
-        lg: 'text-label-lg',
+        md: controlTextSizes.md,
+        lg: controlTextSizes.lg,
       },
     },
     defaultVariants: { size: 'md' },
@@ -19,7 +30,10 @@ export const styles = {
   border: 'relative w-fit',
   borderContent: 'contents',
   borderSvg: 'absolute inset-0 size-full',
-  header: 'flex items-center justify-between gap-space-sm text-label-md',
+  header: cva('flex items-center justify-between gap-space-sm', {
+    variants: { size: progressText },
+    defaultVariants: { size: 'md' },
+  }),
   label: 'font-medium text-ds-default',
   value: 'tabular-nums text-ds-subtle',
   track: cva('relative w-full overflow-hidden rounded-full bg-ds-neutral', {

@@ -1,4 +1,5 @@
 import { cva } from 'class-variance-authority'
+import { controlClass } from '@/components/_core/sizes'
 
 export const AVATAR_COLORS = [
   'blue',
@@ -34,11 +35,11 @@ export const styles = {
     {
       variants: {
         size: {
-          xs: 'size-5 text-label-xs',
-          sm: 'size-6 text-label-xs',
-          md: 'size-8 text-label-md',
-          lg: 'size-10 text-label-lg',
-          xl: 'size-14 text-label-xl',
+          xs: controlClass('xs', 'square', 'text'),
+          sm: controlClass('sm', 'square', 'text'),
+          md: controlClass('md', 'square', 'text'),
+          lg: controlClass('lg', 'square', 'text'),
+          xl: controlClass('xl', 'square', 'text'),
         },
         shape: {
           circle: 'rounded-full',

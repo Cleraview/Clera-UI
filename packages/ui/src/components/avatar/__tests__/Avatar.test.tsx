@@ -43,7 +43,7 @@ describe('components/Avatar', () => {
     )
     const avatar = screen.getByRole('img', { name: 'Sam, Busy' })
     expect(avatar).toHaveClass(
-      'size-14',
+      'size-12',
       'rounded-lg',
       'bg-ds-accent-teal-subtler'
     )

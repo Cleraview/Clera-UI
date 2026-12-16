@@ -1,4 +1,6 @@
 import { cva } from 'class-variance-authority'
+import { cn } from '@/utils/tailwind'
+import { controlSizes } from '@/components/_core/sizes'
 
 export const styles = {
   list: cva('flex min-w-0 flex-wrap items-center', {
@@ -25,8 +27,10 @@ export const styles = {
     defaultVariants: { size: 'md' },
   }),
   separator: 'inline-flex shrink-0 items-center text-ds-subtlest',
-  collapse:
-    'inline-flex h-6 min-w-6 cursor-pointer items-center justify-center rounded-sm px-1 text-ds-subtle transition-colors hover:bg-ds-neutral-subtle-hovered hover:text-ds-default focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--border-color-ds-focused)',
+  collapse: cn(
+    controlSizes.xs.square,
+    'inline-flex cursor-pointer items-center justify-center rounded-sm text-ds-subtle transition-colors hover:bg-ds-neutral-subtle-hovered hover:text-ds-default focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--border-color-ds-focused)'
+  ),
   menuLink: 'flex w-full items-center gap-space-xs no-underline text-inherit',
 }
 

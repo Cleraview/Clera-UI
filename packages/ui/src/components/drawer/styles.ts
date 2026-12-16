@@ -3,7 +3,8 @@ export const styles = {
   overlay: 'absolute inset-0',
   overlayBlur: 'backdrop-blur-ds-overlay',
   overlayTint: 'absolute inset-0 bg-ds-elevation-surface-overlay',
-  drawer: 'absolute bg-ds-elevation-surface shadow-2xl flex flex-col',
+  drawer:
+    'absolute flex flex-col bg-ds-elevation-surface text-body-md text-ds-default shadow-2xl',
   header: 'flex items-center gap-2 p-space-md border-b border-ds-default',
   closeButton:
     'p-space-xs rounded-full hover:bg-ds-inverse-subtle-hovered/20 transition-colors cursor-pointer',

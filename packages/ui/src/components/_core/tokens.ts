@@ -6,23 +6,6 @@ export const tokenHeadingSizes = {
   xs: 'text-heading-sm',
 }
 
-export const tokenTextSizes = {
-  xl: 'text-label-2xl',
-  lg: 'text-label-xl',
-  md: 'text-label-lg',
-  sm: 'text-label-md',
-  xs: 'text-label-sm',
-  xxs: 'text-label-xs',
-}
-
-export const tokenHeights = {
-  xs: 'h-6',
-  sm: 'h-8',
-  md: 'h-9',
-  lg: 'h-10',
-  xl: 'h-12',
-} as const
-
 export const tokenRadii = {
   none: 'rounded-none',
   sm: 'rounded-sm',

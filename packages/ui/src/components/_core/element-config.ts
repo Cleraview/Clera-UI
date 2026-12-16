@@ -1,10 +1,5 @@
-import {
-  tokenHeights,
-  tokenRadii,
-  tokenPaddings,
-  tokenTextSizes,
-  tokenHeadingSizes,
-} from './tokens'
+import { tokenRadii, tokenPaddings, tokenHeadingSizes } from './tokens'
+import { controlTextSizes } from './sizes'
 
 export const elementVariants = {
   primary: 'bg-ds-primary-bold',
@@ -29,8 +24,6 @@ export const elementRadius = tokenRadii
 
 export const elementPaddings = tokenPaddings
 
-export const elementHeights = tokenHeights
-
 export const elementMenuItemPaddings = {
   default: 'px-2 py-1.5',
   indicator: 'pl-space-md pr-2 py-1.5',
@@ -44,21 +37,9 @@ export const elementTextHeadingSizes = {
   xl: tokenHeadingSizes.lg,
 } as const
 
-export const elementTextSizes = {
-  xs: tokenTextSizes.xxs,
-  sm: tokenTextSizes.xs,
-  md: tokenTextSizes.sm,
-  lg: tokenTextSizes.md,
-  xl: tokenTextSizes.lg,
-} as const
+export const elementTextSizes = controlTextSizes
 
-export const elementIconSizes = {
-  xs: tokenTextSizes.xxs,
-  sm: tokenTextSizes.xs,
-  md: tokenTextSizes.sm,
-  lg: tokenTextSizes.md,
-  xl: tokenTextSizes.lg,
-} as const
+export const elementIconSizes = controlTextSizes
 
 export const elementVariantKeys = Object.keys(elementVariants)
 export const elementRadiusKeys = Object.keys(elementRadius)

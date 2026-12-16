@@ -3,13 +3,18 @@ import {
   elementRadius,
   elementVariants,
 } from '@/components/_core/element-config'
+import { cn } from '@/utils/tailwind'
+import { type ControlSize, compactSizes } from '@/components/_core/sizes'
+
+const badgeSize = (size: ControlSize) =>
+  cn(compactSizes[size].text, compactSizes[size].py, compactSizes[size].px)
 
 const sizes = {
-  xs: 'h-4 px-1.5 text-label-xs',
-  sm: 'h-4.5 px-1.5 text-label-sm',
-  md: 'h-5 px-2 text-label-md',
-  lg: 'h-6 px-2.5 text-label-lg',
-  xl: 'h-7 px-3 text-label-xl',
+  xs: badgeSize('xs'),
+  sm: badgeSize('sm'),
+  md: badgeSize('md'),
+  lg: badgeSize('lg'),
+  xl: badgeSize('xl'),
 }
 
 export const styles = {
@@ -42,8 +47,12 @@ export const styles = {
         },
 
         {
-          variant: ['primary', 'success', 'info', 'destructive'],
+          variant: 'primary',
           className: 'text-ds-inverse dark:text-ds-default',
+        },
+        {
+          variant: ['success', 'info', 'destructive'],
+          className: 'text-ds-inverse',
         },
       ],
     }

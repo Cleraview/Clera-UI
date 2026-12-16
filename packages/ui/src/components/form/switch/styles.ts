@@ -1,4 +1,6 @@
 import { cva } from 'class-variance-authority'
+import { cn } from '@/utils/tailwind'
+import { compactSizes, controlSizes } from '@/components/_core/sizes'
 
 export const styles = {
   root: cva(
@@ -10,9 +12,21 @@ export const styles = {
     {
       variants: {
         size: {
-          sm: 'h-4 min-w-7 text-label-xs [--switch-edge:4px] [--switch-thumb:12px]',
-          md: 'h-5 min-w-9 text-label-xs [--switch-edge:6px] [--switch-thumb:16px]',
-          lg: 'h-6 min-w-11 text-label-sm [--switch-edge:8px] [--switch-thumb:20px]',
+          sm: cn(
+            compactSizes.xs.track,
+            controlSizes.xs.text,
+            'min-w-7 [--switch-edge:4px] [--switch-thumb:12px]'
+          ),
+          md: cn(
+            compactSizes.sm.track,
+            controlSizes.xs.text,
+            'min-w-9 [--switch-edge:6px] [--switch-thumb:16px]'
+          ),
+          lg: cn(
+            compactSizes.md.track,
+            controlSizes.sm.text,
+            'min-w-11 [--switch-edge:8px] [--switch-thumb:20px]'
+          ),
         },
         variant: {
           primary:
@@ -20,12 +34,12 @@ export const styles = {
           secondary:
             'data-[state=checked]:bg-ds-neutral-bold data-[state=checked]:text-ds-inverse',
           success:
-            'data-[state=checked]:bg-ds-success-bold data-[state=checked]:text-ds-inverse dark:data-[state=checked]:text-ds-default',
-          info: 'data-[state=checked]:bg-ds-info-bold data-[state=checked]:text-ds-inverse dark:data-[state=checked]:text-ds-default',
+            'data-[state=checked]:bg-ds-success-bold data-[state=checked]:text-ds-inverse',
+          info: 'data-[state=checked]:bg-ds-info-bold data-[state=checked]:text-ds-inverse',
           warning:
             'data-[state=checked]:bg-ds-warning-bold data-[state=checked]:text-ds-warning-inverse',
           destructive:
-            'data-[state=checked]:bg-ds-destructive-bold data-[state=checked]:text-ds-inverse dark:data-[state=checked]:text-ds-default',
+            'data-[state=checked]:bg-ds-destructive-bold data-[state=checked]:text-ds-inverse',
           light:
             'data-[state=checked]:bg-ds-neutral data-[state=checked]:text-ds-default data-[state=checked]:shadow-[inset_0_0_0_1px_var(--border-color-ds-input)]',
         },

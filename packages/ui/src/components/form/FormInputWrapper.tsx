@@ -71,18 +71,16 @@ export const FormInputWrapper = ({
   return (
     <div className={cn(formRoot(fullWidth, disabled), className)}>
       <div className={cn(inputContentWrapper(fullWidth, disabled))}>
+        <div
+          className={cn(sizingShim(inputSize, icon ? iconPosition : undefined))}
+        >
+          <span aria-hidden className={sizingShimSpan}>
+            {label || ' '}
+          </span>
+        </div>
+
         {label && (
           <Fragment>
-            <div
-              className={cn(
-                sizingShim(inputSize, icon ? iconPosition : undefined)
-              )}
-            >
-              <span aria-hidden className={sizingShimSpan}>
-                {label}
-              </span>
-            </div>
-
             <label
               htmlFor={inputId}
               className={labelClass({

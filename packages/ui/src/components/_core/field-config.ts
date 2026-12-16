@@ -1,83 +1,111 @@
-import { tokenHeights, tokenPaddings, tokenTextSizes } from './tokens'
+import { cn } from '@/utils/tailwind'
+import { controlSizes } from './sizes'
 
 export type FieldSize = 'sm' | 'md' | 'lg'
 export type FieldState = 'default' | 'focused' | 'error' | 'disabled'
 
-export const fieldHorizontalPadding: Record<FieldSize, string> = {
-  sm: 'px-2',
-  md: 'px-2.5',
-  lg: 'px-3',
-}
+const fieldMetrics = {
+  sm: {
+    py: 'py-1.5',
+    labelOffset: 'translate-y-1.5',
+    inset: 'px-2.5',
+    insetLeft: 'pl-2.5',
+    insetRight: 'pr-2.5',
+    labelActive: 'px-4',
+    iconLeft: 'left-2.5',
+    iconRight: 'right-2.5',
+    withIconLeft: 'pl-7.5',
+    withIconRight: 'pr-7.5',
+  },
+  md: {
+    py: 'py-1.5',
+    labelOffset: 'translate-y-1.5',
+    inset: 'px-3',
+    insetLeft: 'pl-3',
+    insetRight: 'pr-3',
+    labelActive: 'px-4.5',
+    iconLeft: 'left-3',
+    iconRight: 'right-3',
+    withIconLeft: 'pl-8.5',
+    withIconRight: 'pr-8.5',
+  },
+  lg: {
+    py: 'py-2',
+    labelOffset: 'translate-y-2',
+    inset: 'px-4',
+    insetLeft: 'pl-4',
+    insetRight: 'pr-4',
+    labelActive: 'px-5.5',
+    iconLeft: 'left-4',
+    iconRight: 'right-4',
+    withIconLeft: 'pl-10',
+    withIconRight: 'pr-10',
+  },
+} as const satisfies Record<FieldSize, Record<string, string>>
 
-export const floatingLabelBase: Record<FieldSize, string> = {
-  sm: 'px-2 translate-y-[10px]',
-  md: 'px-2.5 translate-y-[10px]',
-  lg: 'px-3 translate-y-[10px]',
-}
+const bySize = (build: (size: FieldSize) => string) =>
+  ({ sm: build('sm'), md: build('md'), lg: build('lg') }) as Record<
+    FieldSize,
+    string
+  >
 
-export const floatingLabelActive: Record<FieldSize, string> = {
-  sm: 'px-3.5 -translate-y-1',
-  md: 'px-4 -translate-y-1',
-  lg: 'px-4.5 -translate-y-1.5',
-}
+export const fieldHorizontalPadding = bySize(size => fieldMetrics[size].inset)
 
-export const floatingLabelBaseText: Record<FieldSize, string> = {
-  sm: tokenTextSizes.xs,
-  md: tokenTextSizes.sm,
-  lg: tokenTextSizes.md,
-}
+export const floatingLabelBase = bySize(size =>
+  cn(fieldMetrics[size].inset, fieldMetrics[size].labelOffset)
+)
 
-export const floatingLabelTextActive: Record<FieldSize, string> = {
-  sm: tokenTextSizes.xxs,
-  md: tokenTextSizes.xs,
-  lg: tokenTextSizes.sm,
-}
+export const floatingLabelActive = bySize(size =>
+  cn(fieldMetrics[size].labelActive, '-translate-y-1.5')
+)
 
-export const fieldPaddings: Record<FieldSize, string | string[]> = {
-  sm: [tokenHeights.sm, tokenPaddings.sm],
-  md: [tokenHeights.md, tokenPaddings.md],
-  lg: [tokenHeights.lg, tokenPaddings.lg],
-}
+export const floatingLabelBaseText = bySize(size => controlSizes[size].text)
+
+export const floatingLabelTextActive = bySize(() => controlSizes.sm.text)
+
+export const fieldPaddings = bySize(size =>
+  cn(fieldMetrics[size].py, fieldMetrics[size].inset)
+)
 
 export const fieldIconPosition = {
-  left: {
-    sm: 'left-2',
-    md: 'left-2.5',
-    lg: 'left-3',
-  },
-  right: {
-    sm: 'right-2',
-    md: 'right-2.5',
-    lg: 'right-3',
-  },
+  left: bySize(size => fieldMetrics[size].iconLeft),
+  right: bySize(size => fieldMetrics[size].iconRight),
 }
 
-export const fieldPaddingsWithIcon: Record<FieldSize, string> = {
-  sm: 'h-8 py-2 pl-7 pr-2',
-  md: 'h-9 py-2.5 pl-8 pr-2.5',
-  lg: 'h-10 py-3 pl-9 pr-3',
-}
+export const fieldPaddingsWithIcon = bySize(size =>
+  cn(
+    fieldMetrics[size].py,
+    fieldMetrics[size].withIconLeft,
+    fieldMetrics[size].insetRight
+  )
+)
 
-export const fieldPaddingsWithIconRight: Record<FieldSize, string> = {
-  sm: 'h-8 py-2 pl-2 pr-8',
-  md: 'h-9 py-2.5 pl-2.5 pr-8',
-  lg: 'h-10 py-3 pl-3 pr-8',
-}
+export const fieldPaddingsWithIconRight = bySize(size =>
+  cn(
+    fieldMetrics[size].py,
+    fieldMetrics[size].insetLeft,
+    fieldMetrics[size].withIconRight
+  )
+)
 
 export const floatingLabelBaseWithIcon: Record<
   'left' | 'right',
   Record<FieldSize, string>
 > = {
-  left: {
-    sm: 'pl-8 pr-2 translate-y-[10px]',
-    md: 'pl-8 pr-2.5 translate-y-[10px]',
-    lg: 'pl-8 pr-3 translate-y-[10px]',
-  },
-  right: {
-    sm: 'pl-2 pr-8 translate-y-[10px]',
-    md: 'pl-2.5 pr-8 translate-y-[10px]',
-    lg: 'pl-3 pr-8 translate-y-[10px]',
-  },
+  left: bySize(size =>
+    cn(
+      fieldMetrics[size].withIconLeft,
+      fieldMetrics[size].insetRight,
+      fieldMetrics[size].labelOffset
+    )
+  ),
+  right: bySize(size =>
+    cn(
+      fieldMetrics[size].insetLeft,
+      fieldMetrics[size].withIconRight,
+      fieldMetrics[size].labelOffset
+    )
+  ),
 }
 
 export const fieldStateStyles: Record<

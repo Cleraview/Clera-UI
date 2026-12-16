@@ -1,5 +1,8 @@
 import { cn } from '@/utils'
-import { elementMenuItemPaddings } from '@/components/_core/element-config'
+import {
+  elementMenuItemPaddings,
+  elementTextSizes,
+} from '@/components/_core/element-config'
 
 export const styles = {
   triggerBase:
@@ -24,6 +27,7 @@ export const styles = {
 
   commandItem: cn(
     'relative flex cursor-pointer select-none items-center rounded-sm outline-none text-ds-default transition-colors',
+    elementTextSizes.md,
     elementMenuItemPaddings.default
   ),
   commandItemUnselected: 'aria-selected:bg-ds-neutral-subtle-hovered',
@@ -33,7 +37,7 @@ export const styles = {
 
   group: cn(
     'overflow-hidden text-ds-default',
-    '[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-body-sm [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:text-ds-subtle',
+    '[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-label-sm [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:text-ds-subtle',
     '[&+cmdk-group]:relative [&+cmdk-group]:after:content-[""] [&+cmdk-group]:after:absolute [&+cmdk-group]:after:top-0 [&+cmdk-group]:after:left-0 [&+cmdk-group]:after:w-full [&+cmdk-group]:after:h-px [&+cmdk-group]:after:bg-ds-accent-gray-subtlest'
   ),
 

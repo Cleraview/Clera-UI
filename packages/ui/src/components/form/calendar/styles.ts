@@ -1,4 +1,5 @@
 import { cn } from '@/utils/tailwind'
+import { controlClass } from '@/components/_core/sizes'
 
 export const triggerWrapper = 'w-full [&>input]:cursor-pointer'
 
@@ -54,7 +55,8 @@ export const getClassNamesCommon = (
   disabled:
     'hover:bg-transparent text-ds-subtle/30! [&>button]:cursor-not-allowed!',
   day: cn(
-    'h-9 w-9 text-label-md text-ds-default transition font-semibold',
+    controlClass('md', 'square', 'text'),
+    'text-ds-default transition font-semibold',
     'hover:bg-ds-neutral-subtle-hovered',
     isSameDayInRange ? 'rounded-md!' : 'rounded-md'
   ),

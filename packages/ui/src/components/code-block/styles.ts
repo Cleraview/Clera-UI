@@ -35,7 +35,7 @@ export const styles = {
   }),
   fade: 'pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-linear-to-t from-(--background-color-ds-elevation-surface-sunken) to-transparent',
   pre: cva(
-    'scrollbar-thin m-0 overflow-x-auto bg-transparent py-space-sm font-mono text-body-md text-ds-code',
+    'scrollbar-thin m-0 overflow-x-auto bg-transparent py-space-sm font-mono text-mono leading-5 text-ds-code',
     {
       variants: {
         wrap: {

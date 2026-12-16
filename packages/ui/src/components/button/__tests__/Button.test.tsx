@@ -126,7 +126,8 @@ describe('components/Button', () => {
   it('renders a square button with only an icon', () => {
     render(<Button icon={<svg data-testid="icon" />} aria-label="Attach" />)
     const button = screen.getByRole('button', { name: 'Attach' })
-    expect(button).toHaveClass('aspect-square')
+    expect(button).toHaveClass('py-1.25', 'px-1.25')
+    expect(button.firstElementChild).toHaveClass('min-w-[1lh]', 'min-h-[1lh]')
     expect(button.querySelectorAll('span')).toHaveLength(1)
   })
 })

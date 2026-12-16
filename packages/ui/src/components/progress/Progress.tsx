@@ -62,7 +62,7 @@ export const Progress = forwardRef<
     return (
       <div className={cn(styles.root, className)} data-testid="progress">
         {hasHeader && (
-          <div className={styles.header}>
+          <div className={styles.header({ size })}>
             {label && (
               <span id={labelId} className={styles.label}>
                 {label}

@@ -10,7 +10,7 @@ import { type VariantProps } from 'class-variance-authority'
 import { Slot, Slottable } from '@radix-ui/react-slot'
 import { cn } from '@/utils/tailwind/tailwind'
 import { type ElementSize } from '@/components/_core/element-config'
-import { buttonContentSizes, styles } from './styles'
+import { buttonContentSizes, buttonIconOnlySizes, styles } from './styles'
 
 export interface ButtonProps
   extends
@@ -63,7 +63,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         disabled={disabled || loading}
         className={cn(
           styles.button({ variant, size, fullWidth, rounded, disabled }),
-          iconOnly && styles.iconOnly,
+          iconOnly && buttonIconOnlySizes[size as ElementSize],
           asChild && childContentStyles,
           className
         )}

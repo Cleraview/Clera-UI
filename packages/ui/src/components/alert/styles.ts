@@ -3,9 +3,11 @@ import {
   elementRadius,
   elementVariants,
 } from '@/components/_core/element-config'
+import { controlTextSizes } from '@/components/_core/sizes'
+import { cn } from '@/utils/tailwind'
 
 export const alertStyles = {
-  root: cva('relative flex items-center p-2.5', {
+  root: cva(cn('relative flex items-center p-2.5', controlTextSizes.md), {
     variants: {
       variant: elementVariants,
       rounded: elementRadius,
@@ -21,12 +23,16 @@ export const alertStyles = {
     },
     compoundVariants: [
       {
-        variant: ['primary', 'success', 'info', 'destructive'],
+        variant: 'primary',
         className: 'text-ds-inverse dark:text-ds-default',
+      },
+      {
+        variant: ['success', 'info', 'destructive'],
+        className: 'text-ds-inverse',
       },
     ],
   }),
-  icon: 'h-5 mr-2 self-start flex items-center text-label-xl',
+  icon: 'mr-2 flex h-[1lh] shrink-0 items-center self-start text-lg leading-5',
   content: 'flex-1 flex flex-col gap-0.5',
   title: 'font-semibold',
   description: cva('font-medium', {
@@ -34,10 +40,10 @@ export const alertStyles = {
       variant: {
         primary: 'text-ds-inverse/80 dark:text-ds-default/80',
         secondary: 'text-ds-inverse/80',
-        success: 'text-ds-inverse/80 dark:text-ds-default/80',
-        info: 'text-ds-inverse/80 dark:text-ds-default/80',
+        success: 'text-ds-inverse/80',
+        info: 'text-ds-inverse/80',
         warning: 'text-ds-warning-inverse/80',
-        destructive: 'text-ds-inverse/80 dark:text-ds-default/80',
+        destructive: 'text-ds-inverse/80',
         outlinePrimary: 'text-ds-subtle',
         outlineSecondary: 'text-ds-subtle',
         outlineSuccess: 'text-ds-subtle',

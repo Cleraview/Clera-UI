@@ -18,7 +18,7 @@ const twMerge = extendTailwindMerge<string, string>({
                 formattedValue.startsWith('body-') ||
                 formattedValue.startsWith('heading-') ||
                 formattedValue.startsWith('display-') ||
-                /^(2xs|xs|sm|base|md|lg|xl|[2-9]xl)$/.test(formattedValue)
+                /^(2xs|xs|sm|mono|base|md|lg|xl|[2-9]xl)$/.test(formattedValue)
               )
             },
           ],
@@ -45,7 +45,7 @@ const twMerge = extendTailwindMerge<string, string>({
                 formattedValue.startsWith('body-') ||
                 formattedValue.startsWith('heading-') ||
                 formattedValue.startsWith('display-') ||
-                /^(2xs|xs|sm|base|md|lg|xl|[2-9]xl)$/.test(formattedValue)
+                /^(2xs|xs|sm|mono|base|md|lg|xl|[2-9]xl)$/.test(formattedValue)
               )
             },
           ],
