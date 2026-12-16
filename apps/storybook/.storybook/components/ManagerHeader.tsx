@@ -170,6 +170,19 @@ export const ManagerHeader = () => {
     document.body.classList.toggle('clera-nav-hidden', navHidden)
   }, [navHidden])
 
+  const isFullscreen = api.getIsFullscreen()
+
+  useEffect(() => {
+    document.body.classList.toggle(
+      'clera-story-view',
+      state.viewMode === 'story'
+    )
+  }, [state.viewMode])
+
+  useEffect(() => {
+    document.body.classList.toggle('clera-fullscreen', isFullscreen)
+  }, [isFullscreen])
+
   useEffect(() => {
     document.body.classList.toggle('clera-panel-open', panelOpen)
   }, [panelOpen])
@@ -282,12 +295,12 @@ export const ManagerHeader = () => {
           <div className="header-tooltip-anchor">
             <button
               type="button"
-              className="search-trigger"
+              className="header-icon-button"
               onClick={() => setSearchOpen(true)}
               aria-label="Search stories"
               aria-describedby="search-trigger-tooltip"
             >
-              <FiSearch className="search-icon" aria-hidden="true" />
+              <FiSearch className="header-icon-button-icon" aria-hidden="true" />
             </button>
             <span
               id="search-trigger-tooltip"
@@ -298,20 +311,6 @@ export const ManagerHeader = () => {
             </span>
           </div>
 
-          {state.viewMode === 'story' && (
-            <button
-              className="control-toggle"
-              onClick={onTogglePanel}
-              title="Toggle controls panel (A)"
-              aria-label="Toggle controls panel"
-            >
-              {FiSliders && <FiSliders className="header-icon" />}
-              <span className="control-toggle-kbd" aria-hidden="true">
-                Ctrl + A
-              </span>
-            </button>
-          )}
-
           <a
             href="https://github.com/Cleraview/Clera-UI"
             target="_blank"
@@ -321,6 +320,27 @@ export const ManagerHeader = () => {
           >
             {FaGithub && <FaGithub className="icon-github" />}
           </a>
+
+          {state.viewMode === 'story' && (
+            <div className="header-tooltip-anchor">
+              <button
+                type="button"
+                className="header-icon-button"
+                onClick={onTogglePanel}
+                aria-label="Toggle controls panel"
+                aria-describedby="controls-toggle-tooltip"
+              >
+                <FiSliders className="header-icon-button-icon" aria-hidden="true" />
+              </button>
+              <span
+                id="controls-toggle-tooltip"
+                role="tooltip"
+                className="header-tooltip"
+              >
+                Controls <kbd>A</kbd>
+              </span>
+            </div>
+          )}
           
           <div className="divider" aria-hidden="true" />
 

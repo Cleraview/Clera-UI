@@ -34,7 +34,7 @@ svg {
 }
 /* Stroke icons */
 .header-icon,
-.search-icon,
+.header-icon-button-icon,
 .theme-icon,
 .sidebar-toggle-handle svg {
   fill: none;
@@ -127,7 +127,7 @@ div:has(> #preview-loader) {
 .manager-header .manager-header-wrapper .nav-menu .nav-button:not(.active):hover {
   background-color: var(--background-color-ds-neutral-subtle-hovered)!important;
 }
-.manager-header .manager-header-wrapper .search-trigger {
+.manager-header .manager-header-wrapper .header-icon-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -139,14 +139,14 @@ div:has(> #preview-loader) {
   background: transparent;
   cursor: pointer;
 }
-.manager-header .manager-header-wrapper .search-trigger:hover {
+.manager-header .manager-header-wrapper .header-icon-button:hover {
   background-color: var(--background-color-ds-neutral-subtle-hovered);
 }
-.manager-header .manager-header-wrapper .search-trigger:focus-visible {
+.manager-header .manager-header-wrapper .header-icon-button:focus-visible {
   outline: 2px solid var(--border-color-ds-focused);
   outline-offset: 2px;
 }
-.manager-header .manager-header-wrapper .search-trigger .search-icon {
+.manager-header .manager-header-wrapper .header-icon-button-icon {
   width: 18px;
   height: 18px;
   flex-shrink: 0;
@@ -220,32 +220,6 @@ div:has(> #preview-loader) {
   width: 16px;
   height: 16px;
   pointer-events: none;
-}
-.manager-header .manager-header-wrapper .control-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: transparent;
-  border: 1px solid var(--border-color-ds-default);
-  color: var(--text-color-ds-default);
-  padding: 6px 8px 6px 10px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: var(--sb-text-xs);
-}
-.manager-header .manager-header-wrapper .control-toggle:hover {
-  background-color: var(--background-color-ds-elevation-surface-hovered);
-}
-.manager-header .manager-header-wrapper .control-toggle-label {
-  color: var(--text-color-ds-subtle);
-}
-.manager-header .manager-header-wrapper .control-toggle-kbd {
-  font-size: var(--sb-text-xs);
-  line-height: var(--sb-leading-none);
-  color: var(--text-color-ds-subtle);
-  border: 1px solid var(--border-color-ds-default);
-  border-radius: 4px;
-  padding: 2px 5px;
 }
 .manager-header .manager-header-wrapper .theme-dropdown {
   position: relative;
@@ -351,7 +325,7 @@ div:has(> .sidebar-header) {
   z-index: 4;
   background: var(--background-color-ds-elevation-surface);
   padding-top: 69px!important;
-  transition: transform 0.2s ease;
+  transition: left 0.2s ease;
 }
 .container.sidebar-container::after {
   content: "";
@@ -396,7 +370,7 @@ body.clera-landing div:has(> div > nav.container.sidebar-container) {
   grid-template-columns: 0 minmax(0, 1fr) 0 !important;
 }
 body.clera-landing .container.sidebar-container {
-  transform: translateX(-100%);
+  left: calc(-1 * var(--sidebar-width));
 }
 body.clera-landing .sidebar-toggle-handle {
   display: none;
@@ -537,6 +511,72 @@ main section[aria-labelledby="main-preview-heading"] {
   margin-top: var(--header-height);
 }
 
+/* Canvas tools: Storybook's own toolbar buttons, pinned to the top right of the story canvas */
+section.sb-bar div[role="toolbar"] {
+  position: fixed;
+  top: calc(var(--header-height) + 10px);
+  right: 12px;
+  left: auto;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  width: auto;
+  height: auto;
+  padding: 0;
+  background: transparent;
+}
+body.clera-story-view section.sb-bar div[role="toolbar"] {
+  padding: 3px;
+  border: 1px solid var(--border-color-ds-default);
+  border-radius: 8px;
+  background: var(--background-color-ds-elevation-surface);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+body:not(.clera-story-view) section.sb-bar div[role="toolbar"] > div > :not(.manager-header) {
+  display: none !important;
+}
+section.sb-bar div[role="toolbar"] > div {
+  display: contents;
+}
+section.sb-bar div[role="toolbar"] > div > button {
+  min-width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  color: var(--fill-ds-icon-subtle, var(--text-color-ds-subtle));
+}
+section.sb-bar div[role="toolbar"] > div > button:hover {
+  background: var(--background-color-ds-neutral-subtle-hovered);
+  color: var(--text-color-ds-default);
+}
+section.sb-bar div[role="toolbar"] > div > button svg {
+  fill: currentColor;
+}
+section.sb-bar div[role="toolbar"] > div > button[aria-label="Share"],
+section.sb-bar div[role="toolbar"] > div > [aria-label="Open in editor"] {
+  display: none;
+}
+section.sb-bar div[role="toolbar"] > div > span:not([id]) {
+  width: 1px;
+  height: 16px;
+  margin: 0 3px;
+  background: var(--border-color-ds-default);
+}
+
+/* Full screen: hide the header, sidebar and handle so the canvas fills the window */
+body.clera-fullscreen {
+  --header-height: 0px;
+}
+body.clera-fullscreen .manager-header,
+body.clera-fullscreen .sidebar-toggle-handle,
+body.clera-fullscreen .clera-nav-backdrop,
+body.clera-fullscreen .container.sidebar-container {
+  display: none !important;
+}
+body.clera-fullscreen div:has(> div > nav.container.sidebar-container) {
+  grid-template-columns: 0 minmax(0, 1fr) 0 !important;
+}
+
 /* Hide the panel "change position" (perspective) toggle in the panel header */
 button[aria-label^="Move addon panel"] {
   display: none !important;
@@ -670,7 +710,7 @@ div:has(> div[orientation]) [data-radix-scroll-area-viewport] {
 
 /* Sidebar collapse handle */
 body.clera-nav-hidden .container.sidebar-container {
-  transform: translateX(-100%);
+  left: calc(-1 * var(--sidebar-width));
 }
 .sidebar-toggle-handle {
   position: fixed;
@@ -717,6 +757,20 @@ a[title="Skip to sidebar"] {
 }
 
 /* Mobile */
+div:has(> div > button[aria-label="Dismiss notification"]) {
+  position: fixed !important;
+  top: calc(var(--header-height) + 12px);
+  left: 50%;
+  bottom: auto !important;
+  z-index: 10001 !important;
+  width: min(calc(100vw - 32px), 380px);
+  margin: 0 !important;
+  transform: translateX(-50%);
+}
+div:has(> div > button[aria-label="Dismiss notification"]) > div {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18) !important;
+}
+
 @media (max-width: 768px) {
   :root {
     --header-height: 52px;
@@ -738,13 +792,25 @@ a[title="Skip to sidebar"] {
   .manager-header .manager-header-wrapper .nav-menu {
     display: none;
   }
+  div:has(> div > button[aria-label="Dismiss notification"]) {
+    top: calc(var(--header-height) + 52px);
+  }
   .manager-header .manager-header-wrapper .header-tooltip {
     display: none;
   }
-  .manager-header .manager-header-wrapper .control-toggle-label,
-  .manager-header .manager-header-wrapper .control-toggle-kbd,
-  .manager-header .manager-header-wrapper .icon-link,
+  .manager-header .manager-header-wrapper .right-section {
+    flex-shrink: 0;
+    gap: 4px;
+  }
+  .manager-header .manager-header-wrapper .icon-link {
+    width: 32px;
+    height: 32px;
+    justify-content: center;
+  }
   .manager-header .manager-header-wrapper .divider {
+    margin: 0 4px;
+  }
+  .manager-header .manager-header-wrapper .theme-trigger span {
     display: none;
   }
 
