@@ -6,14 +6,20 @@ import {
 import { controlTextSizes } from '@/components/_core/sizes'
 import { cn } from '@/utils/tailwind'
 
+const selfAlign = {
+  start: 'self-start',
+  center: 'self-center',
+  end: 'self-end',
+}
+
 export const alertStyles = {
-  root: cva(cn('relative flex items-center p-2.5', controlTextSizes.md), {
+  root: cva(cn('relative flex items-center gap-2 p-2.5', controlTextSizes.md), {
     variants: {
       variant: elementVariants,
       rounded: elementRadius,
       banner: {
-        true: 'w-full flex items-center',
-        false: '',
+        true: 'w-full',
+        false: 'min-w-64',
       },
     },
     defaultVariants: {
@@ -32,10 +38,25 @@ export const alertStyles = {
       },
     ],
   }),
-  icon: 'mr-2 flex h-[1lh] shrink-0 items-center self-start text-lg leading-5',
-  content: 'flex-1 flex flex-col gap-0.5',
-  title: 'font-semibold',
-  description: cva('font-medium', {
+  icon: cva('flex h-[1lh] shrink-0 items-center text-lg leading-5', {
+    variants: { align: selfAlign },
+    defaultVariants: { align: 'center' },
+  }),
+  leading: cva('flex shrink-0 items-center', {
+    variants: { align: selfAlign },
+    defaultVariants: { align: 'center' },
+  }),
+  content: 'flex min-w-0 flex-1 flex-col gap-0.5',
+  title: cva('font-semibold', {
+    variants: {
+      truncate: {
+        true: 'truncate',
+        false: 'wrap-break-word',
+      },
+    },
+    defaultVariants: { truncate: true },
+  }),
+  description: cva('font-medium wrap-break-word', {
     variants: {
       variant: {
         primary: 'text-ds-inverse/80 dark:text-ds-default/80',
@@ -59,16 +80,30 @@ export const alertStyles = {
       variant: 'primary',
     },
   }),
-  action: 'ml-space-sm',
-  close: cva('ml-2 opacity-70 hover:opacity-100 transition cursor-pointer', {
+  action: cva('flex shrink-0 gap-2', {
     variants: {
-      aligned: {
-        start: 'self-start',
-        center: '',
+      align: selfAlign,
+      direction: {
+        horizontal: 'flex-row items-center',
+        vertical: 'flex-col items-stretch',
       },
     },
-    defaultVariants: {
-      aligned: 'center',
-    },
+    defaultVariants: { align: 'center', direction: 'horizontal' },
   }),
+  actionBottom: cva('mt-1.5 flex gap-2', {
+    variants: {
+      direction: {
+        horizontal: 'flex-row flex-wrap items-center',
+        vertical: 'flex-col items-start',
+      },
+    },
+    defaultVariants: { direction: 'horizontal' },
+  }),
+  close: cva(
+    'flex h-[1lh] shrink-0 cursor-pointer items-center opacity-70 transition hover:opacity-100',
+    {
+      variants: { align: selfAlign },
+      defaultVariants: { align: 'center' },
+    }
+  ),
 }

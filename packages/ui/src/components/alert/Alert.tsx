@@ -7,11 +7,21 @@ import { type ElementVariant } from '@/components/_core/element-config'
 import { cn } from '@/utils/tailwind/tailwind'
 import { alertStyles } from './styles'
 
+export type AlertAlign = 'auto' | 'start' | 'center' | 'end'
+export type AlertActionPlacement = 'side' | 'bottom'
+export type AlertActionDirection = 'horizontal' | 'vertical'
+
 export interface AlertProps extends VariantProps<typeof alertStyles.root> {
   title?: React.ReactNode | string
   description?: React.ReactNode | string
   icon?: React.ReactNode
+  leading?: React.ReactNode
+  leadingAlign?: AlertAlign
   action?: React.ReactNode
+  actionAlign?: AlertAlign
+  actionPlacement?: AlertActionPlacement
+  actionDirection?: AlertActionDirection
+  truncate?: boolean
   variant?: ElementVariant
   banner?: boolean
   closable?: boolean
@@ -20,11 +30,20 @@ export interface AlertProps extends VariantProps<typeof alertStyles.root> {
   className?: string
 }
 
+const isFilled = (node: React.ReactNode) =>
+  node !== null && node !== undefined && node !== false && node !== ''
+
 export const Alert: React.FC<AlertProps> = ({
   title,
   description,
   icon,
+  leading,
+  leadingAlign = 'auto',
   action,
+  actionAlign = 'auto',
+  actionPlacement = 'side',
+  actionDirection = 'horizontal',
+  truncate = true,
   variant = 'primary',
   rounded,
   banner = false,
@@ -45,34 +64,93 @@ export const Alert: React.FC<AlertProps> = ({
 
   if (!visible) return null
 
-  const shouldAlignCloseStart = !banner && title && description
+  const hasTitle = isFilled(title)
+  const hasDescription = isFilled(description)
+  const hasAction = isFilled(action)
+  const actionBelow = hasAction && actionPlacement === 'bottom'
+  const multiRow =
+    (hasTitle && hasDescription) ||
+    actionBelow ||
+    (hasAction && actionDirection === 'vertical')
+  const resolve = (align: AlertAlign) =>
+    align === 'auto' ? (multiRow ? 'start' : 'center') : align
+
+  const resolvedLeading = resolve(leadingAlign)
+  const resolvedAction = resolve(actionAlign)
 
   return (
     <div
       role="alert"
       className={cn(alertStyles.root({ variant, rounded, banner }), className)}
     >
-      {icon && <div className={alertStyles.icon}>{icon}</div>}
+      {isFilled(leading) ? (
+        <div
+          data-slot="leading"
+          className={alertStyles.leading({ align: resolvedLeading })}
+        >
+          {leading}
+        </div>
+      ) : (
+        isFilled(icon) && (
+          <div
+            data-slot="icon"
+            aria-hidden="true"
+            className={alertStyles.icon({ align: resolvedLeading })}
+          >
+            {icon}
+          </div>
+        )
+      )}
 
-      <div className={alertStyles.content}>
-        {title && <div className={alertStyles.title}>{title}</div>}
-        {description && (
-          <div className={alertStyles.description({ variant })}>
+      <div data-slot="content" className={alertStyles.content}>
+        {hasTitle && (
+          <div
+            data-slot="title"
+            className={alertStyles.title({ truncate })}
+            title={truncate && typeof title === 'string' ? title : undefined}
+          >
+            {title}
+          </div>
+        )}
+        {hasDescription && (
+          <div
+            data-slot="description"
+            className={alertStyles.description({ variant })}
+          >
             {description}
+          </div>
+        )}
+        {actionBelow && (
+          <div
+            data-slot="action"
+            className={alertStyles.actionBottom({ direction: actionDirection })}
+          >
+            {action}
           </div>
         )}
       </div>
 
-      {action && <div className={alertStyles.action}>{action}</div>}
+      {hasAction && !actionBelow && (
+        <div
+          data-slot="action"
+          className={alertStyles.action({
+            align: resolvedAction,
+            direction: actionDirection,
+          })}
+        >
+          {action}
+        </div>
+      )}
 
       {closable && (
         <button
-          className={alertStyles.close({
-            aligned: shouldAlignCloseStart ? 'start' : 'center',
-          })}
+          type="button"
+          aria-label="Close"
+          data-slot="close"
+          className={alertStyles.close({ align: resolvedAction })}
           onClick={handleClose}
         >
-          {AiOutlineClose && <AiOutlineClose />}
+          <AiOutlineClose />
         </button>
       )}
     </div>
