@@ -19,6 +19,7 @@ const theme: ThemeColors = {
   sunken: 'rgb(5, 5, 5)',
   neutral: 'rgb(6, 6, 6)',
   inverse: 'rgb(7, 7, 7)',
+  tooltip: 'rgb(8, 8, 8)',
 }
 
 describe('utils/theme', () => {
@@ -42,18 +43,18 @@ describe('utils/tooltip', () => {
     expect(buildTooltipChrome(theme, 'axis').padding).toEqual([6, 10])
   })
 
-  it('styles the tooltip from the theme', () => {
+  it('styles the tooltip as an inverted neutral like the UI Tooltip', () => {
     const chrome = buildTooltipChrome(theme)
-    expect(chrome.backgroundColor).toBe(theme.surface)
-    expect(chrome.borderColor).toBe(theme.border)
-    expect(chrome.textStyle.color).toBe(theme.text)
+    expect(chrome.backgroundColor).toBe(theme.tooltip)
+    expect(chrome.borderWidth).toBe(0)
+    expect(chrome.textStyle.color).toBe(theme.inverse)
   })
 
   it('styles the axis pointer label and dashed cross from the theme', () => {
     expect(buildAxisPointerLabel(theme)).toMatchObject({
-      backgroundColor: theme.surface,
-      color: theme.text,
-      borderColor: theme.border,
+      backgroundColor: theme.tooltip,
+      color: theme.inverse,
+      borderWidth: 0,
     })
     const cross = buildCrossAxisPointer(theme)
     expect(cross.type).toBe('cross')

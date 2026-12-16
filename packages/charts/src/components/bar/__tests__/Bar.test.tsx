@@ -835,14 +835,13 @@ describe('components/charts/Bar', () => {
     expect(lastOption().tooltip.show).toBe(false)
   })
 
-  it('styles the tooltip with small theme-aware text and a border', () => {
+  it('styles the tooltip with small theme-aware text and no border', () => {
     render(<Bar data={sample} />)
     const { tooltip } = lastOption()
     expect(tooltip.textStyle.fontSize).toBe(11)
     expect(tooltip.textStyle.color).toMatch(/^rgb/)
     expect(tooltip.backgroundColor).toMatch(/^rgb/)
-    expect(tooltip.borderColor).toMatch(/^rgb/)
-    expect(tooltip.borderWidth).toBe(1)
+    expect(tooltip.borderWidth).toBe(0)
   })
 
   it('triggers the tooltip per-bar (item), with no axis-band shadow', () => {

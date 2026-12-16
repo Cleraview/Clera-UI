@@ -7,21 +7,22 @@ export function buildTooltipChrome(
   density: TooltipDensity = 'item'
 ) {
   return {
-    backgroundColor: theme.surface,
-    borderColor: theme.border,
-    borderWidth: 1,
+    backgroundColor: theme.tooltip,
+    borderColor: theme.tooltip,
+    borderWidth: 0,
     padding: (density === 'axis' ? [6, 10] : [4, 8]) as [number, number],
-    textStyle: { color: theme.text, fontSize: 11 },
-    extraCssText: 'border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.08);',
+    textStyle: { color: theme.inverse, fontSize: 11 },
+    extraCssText:
+      'border-radius:6px;box-shadow:0 4px 6px -1px rgba(0,0,0,0.1),0 2px 4px -2px rgba(0,0,0,0.1);',
   }
 }
 
 export function buildAxisPointerLabel(theme: ThemeColors) {
   return {
-    backgroundColor: theme.surface,
-    color: theme.text,
-    borderColor: theme.border,
-    borderWidth: 1,
+    backgroundColor: theme.tooltip,
+    color: theme.inverse,
+    borderColor: theme.tooltip,
+    borderWidth: 0,
     shadowBlur: 0,
     fontSize: 11,
   }

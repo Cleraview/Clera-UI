@@ -8,6 +8,7 @@ export interface ThemeColors {
   sunken: string
   neutral: string
   inverse: string
+  tooltip: string
 }
 
 export function readThemeColors(): ThemeColors {
@@ -28,6 +29,10 @@ export function readThemeColors(): ThemeColors {
       'rgb(245, 245, 245)'
     ),
     inverse: readCssColor('--text-color-ds-inverse', 'rgb(250, 250, 250)'),
+    tooltip: readCssColor(
+      '--background-color-ds-neutral-bold',
+      'rgb(41, 42, 46)'
+    ),
   }
 }
 
