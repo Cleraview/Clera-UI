@@ -1,21 +1,28 @@
-import React, { isValidElement, useLayoutEffect, useRef, useState } from 'react'
+import React, {
+  isValidElement,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react'
 import type { ReactNode } from 'react'
 import {
   RiListSettingsLine,
   RiFileCopyLine,
+  RiCheckLine,
   RiArrowDownSLine,
   RiArrowUpSLine,
 } from 'react-icons/ri'
 import { GoChevronDown } from 'react-icons/go'
 import { Dropdown } from '@ui/components/dropdown-menu'
 import { Button } from '@ui/components/button'
-import { Tooltip } from '@ui/components/tooltip'
 import { useTheme } from '@ui/theme'
 import { cn } from '@ui/utils/tailwind'
 import { dedent } from '@ui/utils/dedent'
 
 export const COLLAPSED_HEIGHT = 230
 export const COLLAPSE_TOLERANCE = 48
+export const COPY_RESET_MS = 2000
 
 type CanvasProps = {
   children: React.ReactNode
@@ -31,6 +38,9 @@ export const Canvas = ({ children }: CanvasProps) => {
     'dark' | 'light' | 'system' | null
   >(null)
   const [isCopied, setIsCopied] = useState(false)
+  const copyTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
+
+  useEffect(() => () => clearTimeout(copyTimer.current), [])
 
   const [isExpanded, setIsExpanded] = useState(false)
   const [isOverflowing, setIsOverflowing] = useState<boolean | null>(null)
@@ -63,18 +73,21 @@ export const Canvas = ({ children }: CanvasProps) => {
 
   const isCollapsed = !isExpanded && isOverflowing !== false
 
-  const handleCopy = () => {
+  const handleCopy = async () => {
     const sourceElement = source as React.ReactElement<
       Record<string, Record<string, Record<string, string>>>
     >
-    let rawCode = sourceElement?.props?.children?.props?.code
+    const rawCode = sourceElement?.props?.children?.props?.code
+    if (!rawCode) return
 
-    if (rawCode) {
-      const cleanCode = dedent(rawCode)
-      navigator.clipboard.writeText(cleanCode)
-      setIsCopied(true)
-      setTimeout(() => setIsCopied(false), 2000)
+    try {
+      await navigator.clipboard.writeText(dedent(rawCode))
+    } catch {
+      return
     }
+    setIsCopied(true)
+    clearTimeout(copyTimer.current)
+    copyTimer.current = setTimeout(() => setIsCopied(false), COPY_RESET_MS)
   }
 
   const themeSelectionItem = (
@@ -188,22 +201,26 @@ export const Canvas = ({ children }: CanvasProps) => {
           />
         )}
 
-        <Tooltip
-          open={isCopied ? true : undefined}
-          content={isCopied ? 'Copied!' : 'Copy to clipboard'}
+        <button
+          type="button"
+          onClick={handleCopy}
+          data-copied={isCopied || undefined}
+          className={cn(
+            'px-space-sm py-space-xs bg-ds-transparent outline-none rounded cursor-pointer flex items-center gap-space-xs font-semibold',
+            'hover:bg-ds-neutral-hovered border border-transparent transition-colors',
+            isCopied ? 'text-ds-success' : 'text-ds-default'
+          )}
         >
-          <button
-            onClick={handleCopy}
-            className={cn(
-              'px-space-sm py-space-xs bg-ds-transparent outline-none rounded cursor-pointer flex items-center gap-space-xs font-semibold',
-              'hover:bg-ds-neutral-hovered text-ds-default border border-transparent transition-colors'
-            )}
-            aria-label="Copy code"
-          >
-            Copy code
-            {RiFileCopyLine && <RiFileCopyLine />}
-          </button>
-        </Tooltip>
+          {isCopied ? 'Copied!' : 'Copy code'}
+          {isCopied ? (
+            <RiCheckLine aria-hidden="true" />
+          ) : (
+            <RiFileCopyLine aria-hidden="true" />
+          )}
+        </button>
+        <span role="status" className="sr-only">
+          {isCopied ? 'Copied!' : ''}
+        </span>
       </div>
 
       <div className="bg-ds-elevation-surface-sunken">
