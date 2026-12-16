@@ -1,4 +1,9 @@
-import { Pagination } from '@/components/pagination'
+import {
+  Pagination,
+  PaginationInfo,
+  PaginationPages,
+  PaginationProvider,
+} from '@/components/pagination'
 
 const rows = ['INV-1042', 'INV-1041', 'INV-1040', 'INV-1039', 'INV-1038']
 
@@ -16,12 +21,12 @@ export function TableFooterScene() {
           </li>
         ))}
       </ul>
-      <div className="flex items-center justify-between">
-        <span className="text-body-sm text-ds-subtle">
-          Showing 1 to 5 of 120
-        </span>
-        <Pagination currentPage={1} totalCount={120} pageSize={5} />
-      </div>
+      <PaginationProvider totalCount={120} pageSize={5} size="sm">
+        <div className="flex items-center justify-between">
+          <PaginationInfo />
+          <PaginationPages navigation="icon" />
+        </div>
+      </PaginationProvider>
     </div>
   )
 }
@@ -29,10 +34,11 @@ export function TableFooterScene() {
 export function CompactRangePreview() {
   return (
     <Pagination
-      currentPage={12}
+      defaultPage={12}
       totalCount={500}
-      pageSize={10}
       siblingCount={1}
+      navigation="icon"
+      size="sm"
     />
   )
 }
@@ -54,27 +60,31 @@ export function EveryPagePreview() {
 
 export function ShowTotalPreview() {
   return (
-    <div className="flex w-full items-center justify-between gap-space-sm">
-      <span className="text-body-sm text-ds-subtle">41 to 50 of 120</span>
-      <Pagination
-        currentPage={5}
-        totalCount={120}
-        pageSize={10}
-        siblingCount={0}
-      />
-    </div>
+    <PaginationProvider
+      totalCount={120}
+      defaultPage={5}
+      siblingCount={0}
+      size="sm"
+    >
+      <div className="flex w-full items-center justify-between gap-space-sm">
+        <PaginationInfo />
+        <PaginationPages navigation="icon" />
+      </div>
+    </PaginationProvider>
   )
 }
 
 export function NoContextPreview() {
   return (
-    <div className="flex w-full justify-end">
-      <Pagination
-        currentPage={5}
-        totalCount={120}
-        pageSize={10}
-        siblingCount={0}
-      />
-    </div>
+    <PaginationProvider
+      totalCount={120}
+      defaultPage={5}
+      siblingCount={0}
+      size="sm"
+    >
+      <div className="flex w-full justify-end">
+        <PaginationPages navigation="icon" />
+      </div>
+    </PaginationProvider>
   )
 }

@@ -2,7 +2,7 @@ import { Meta, Story, ArgTypes, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
 import config from "@/config/site"
 import * as PaginationStories from "./Pagination.stories"
-import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, TableOfContents, UsageScene } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { CompactRangePreview, EveryPagePreview, NoContextPreview, ShowTotalPreview, TableFooterScene } from "@/components/pagination/__stories__/paginationUsage"
 
 <Meta title="UI/Pagination" of={PaginationStories} />
@@ -10,27 +10,26 @@ import { CompactRangePreview, EveryPagePreview, NoContextPreview, ShowTotalPrevi
 <DocTabs>
 # Pagination
 
-A navigation component that allows users to browse through a large set of data split into discrete pages.
-It includes logic for handling page ranges, ellipsis truncation, and navigation boundaries.
+Pagination splits a long set of items into pages and lets people move between them.
+Use the `Pagination` shortcut for the common case, or compose the parts for table footers, page selects and go to page fields.
 
 <DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
     ## **Overview**
 
-    The `Pagination` component is essential for managing large datasets (like tables, lists, or grids) where displaying all items at once would affect performance or usability.
-    It provides a predictable interface for users to navigate linearly through content.
+    Pagination keeps long tables, lists and search results easy to move through.
 
-    It is designed to:
-    -   **Manage Range Logic**: Automatically calculates which page numbers to show and where to place ellipsis (`...`).
-    -   **Handle States**: Visually distinguishes the current page, hover states, and disabled states.
-    -   **Support Accessibility**: Uses correct ARIA roles (`navigation`, `aria-current`, `aria-disabled`) and keyboard navigation support.
+    -   **Range logic**: works out which pages to show and where the ellipsis goes.
+    -   **Shared state**: `PaginationProvider` holds the page and page size, so the info, selects and pages stay in sync.
+    -   **Same scale as Button**: every size matches the `Button` with the same name.
+    -   **Accessible**: a `nav` landmark, `aria-current` on the active page and a label on every arrow.
 
     <br />
 
     ## **Default**
 
-    A standard pagination setup. It calculates the total pages based on `totalCount` and `pageSize` (default 10).
+    A standard setup. The page count comes from `totalCount` and `pageSize`, which defaults to 10.
     <Canvas>
       <Canvas.Story>
         <Story of={PaginationStories.Default} />
@@ -41,13 +40,13 @@ It includes logic for handling page ranges, ellipsis truncation, and navigation 
           import { useState } from 'react'
           import { Pagination } from '@clera/ui'
 
-          const DefaultExample = () => {
+          export function DefaultPagination() {
             const [page, setPage] = useState(1)
 
             return (
               <Pagination
-                currentPage={page}
                 totalCount={100}
+                currentPage={page}
                 onPageChange={setPage}
               />
             )
@@ -58,9 +57,9 @@ It includes logic for handling page ranges, ellipsis truncation, and navigation 
 
     <br />
 
-    ## **Many Pages (Ellipsis)**
+    ## **Many Pages**
 
-    When the page count exceeds the available space, the component automatically adds ellipsis to keep the UI clean.
+    When there are more pages than fit, an ellipsis replaces the pages that are far from the current one.
     <Canvas>
       <Canvas.Story>
         <Story of={PaginationStories.ManyPages} />
@@ -68,12 +67,20 @@ It includes logic for handling page ranges, ellipsis truncation, and navigation 
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          <Pagination
-            currentPage={page}
-            totalCount={500}
-            pageSize={10}
-            onPageChange={setPage}
-          />
+          import { useState } from 'react'
+          import { Pagination } from '@clera/ui'
+
+          export function ManyPagesPagination() {
+            const [page, setPage] = useState(1)
+
+            return (
+              <Pagination
+                totalCount={500}
+                currentPage={page}
+                onPageChange={setPage}
+              />
+            )
+          }
         `} />
       </Canvas.Source>
     </Canvas>
@@ -82,7 +89,7 @@ It includes logic for handling page ranges, ellipsis truncation, and navigation 
 
     ## **Custom Siblings**
 
-    You can control how many pages are visible around the current page using the `siblingCount` prop.
+    `siblingCount` sets how many pages stay visible on each side of the current page.
     <Canvas>
       <Canvas.Story>
         <Story of={PaginationStories.CustomSiblings} />
@@ -90,12 +97,21 @@ It includes logic for handling page ranges, ellipsis truncation, and navigation 
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          <Pagination
-            currentPage={page}
-            totalCount={100}
-            siblingCount={2}
-            onPageChange={setPage}
-          />
+          import { useState } from 'react'
+          import { Pagination } from '@clera/ui'
+
+          export function SiblingsPagination() {
+            const [page, setPage] = useState(1)
+
+            return (
+              <Pagination
+                totalCount={100}
+                siblingCount={2}
+                currentPage={page}
+                onPageChange={setPage}
+              />
+            )
+          }
         `} />
       </Canvas.Source>
     </Canvas>
@@ -104,7 +120,7 @@ It includes logic for handling page ranges, ellipsis truncation, and navigation 
 
     ## **Sizes**
 
-    Use `size` to match the buttons around it. Each size has the same height as the `Button` size with the same name, with `md` as the default.
+    Each size has the same height, padding, text size and weight as the `Button` with the same name, so both line up in a toolbar.
     <Canvas>
       <Canvas.Story>
         <Story of={PaginationStories.Sizes} />
@@ -112,21 +128,193 @@ It includes logic for handling page ranges, ellipsis truncation, and navigation 
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          <Pagination
-            size="sm"
-            currentPage={page}
-            totalCount={100}
-            onPageChange={setPage}
-          />
+          import { useState } from 'react'
+          import { Button, Pagination } from '@clera/ui'
+
+          export function SizedPagination() {
+            const [page, setPage] = useState(1)
+
+            return (
+              <div className="flex items-center gap-4">
+                <Pagination
+                  size="sm"
+                  totalCount={100}
+                  currentPage={page}
+                  onPageChange={setPage}
+                />
+                <Button size="sm" variant="outlinePrimary">
+                  Export
+                </Button>
+              </div>
+            )
+          }
         `} />
       </Canvas.Source>
     </Canvas>
 
     <br />
 
-    ## **Disabled State**
+    ## **Variants**
 
-    Disables all interactions and updates visual styles (e.g., during loading states).
+    `variant` sets the look of the pages that are not active. `ghost` stays quiet, `outline` boxes every page and `light` gives each page a soft fill.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={PaginationStories.Variants} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { useState } from 'react'
+          import { Pagination } from '@clera/ui'
+
+          export function OutlinePagination() {
+            const [page, setPage] = useState(1)
+
+            return (
+              <Pagination
+                variant="outline"
+                totalCount={100}
+                currentPage={page}
+                onPageChange={setPage}
+              />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **Shapes**
+
+    `shape` sets how the active page is marked. Pick `rounded`, `square`, `circle` or `underline`.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={PaginationStories.Shapes} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { useState } from 'react'
+          import { Pagination } from '@clera/ui'
+
+          export function CirclePagination() {
+            const [page, setPage] = useState(1)
+
+            return (
+              <Pagination
+                shape="circle"
+                totalCount={100}
+                currentPage={page}
+                onPageChange={setPage}
+              />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **Colors**
+
+    `color` picks a theme color for the active page. For a brand color outside the theme, pass any CSS color to `accentColor` and its text color to `accentForegroundColor`.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={PaginationStories.Colors} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { useState } from 'react'
+          import { Pagination } from '@clera/ui'
+
+          export function ColoredPagination() {
+            const [page, setPage] = useState(1)
+
+            return (
+              <Pagination
+                color="success"
+                totalCount={100}
+                currentPage={page}
+                onPageChange={setPage}
+              />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **Arrows Only**
+
+    `PaginationNav` shows only the first, previous, next and last arrows. It suits feeds and compact toolbars.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={PaginationStories.ArrowsOnly} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { PaginationInfo, PaginationNav, PaginationProvider } from '@clera/ui'
+
+          export function ArrowsOnlyPagination() {
+            return (
+              <PaginationProvider totalCount={100}>
+                <div className="flex items-center gap-4">
+                  <PaginationInfo format="page" />
+                  <PaginationNav variant="outline" />
+                </div>
+              </PaginationProvider>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **Custom Arrows and Pages**
+
+    Replace the arrows with the icon props, rename them with the label props, and change what each page shows with `renderPage`.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={PaginationStories.CustomArrowsAndPages} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { useState } from 'react'
+          import { FiArrowLeft, FiArrowRight } from 'react-icons/fi'
+          import { Pagination } from '@clera/ui'
+
+          export function CustomPagination() {
+            const [page, setPage] = useState(1)
+
+            return (
+              <Pagination
+                shape="circle"
+                totalCount={100}
+                currentPage={page}
+                onPageChange={setPage}
+                previousIcon={<FiArrowLeft />}
+                nextIcon={<FiArrowRight />}
+                previousLabel="Back"
+                nextLabel="Forward"
+                renderPage={(value, { active }) => (active ? \`Page \${value}\` : value)}
+              />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **Disabled**
+
+    `disabled` turns off every page and arrow, for example while the next page loads.
     <Canvas>
       <Canvas.Story>
         <Story of={PaginationStories.Disabled} />
@@ -134,14 +322,229 @@ It includes logic for handling page ranges, ellipsis truncation, and navigation 
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          <Pagination
-            currentPage={page}
-            totalCount={100}
-            disabled={true}
-          />
+          import { Pagination } from '@clera/ui'
+
+          export function DisabledPagination() {
+            return <Pagination totalCount={100} currentPage={5} disabled />
+          }
         `} />
       </Canvas.Source>
     </Canvas>
+
+    <br />
+
+    ## **Layouts**
+
+    Compose `PaginationProvider` with the parts below to build common footers.
+
+    ### **Rows Per Page With Range**
+
+    A rows per page select on the left, then the visible range and the arrows. A common table footer.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={PaginationStories.RowsPerPageWithRange} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { PaginationInfo, PaginationNav, PaginationPageSize, PaginationProvider } from '@clera/ui'
+
+          export function TableFooter() {
+            return (
+              <PaginationProvider totalCount={248}>
+                <div className="flex items-center justify-between gap-4">
+                  <PaginationPageSize options={[10, 25, 50]} />
+                  <div className="flex items-center gap-4">
+                    <PaginationInfo />
+                    <PaginationNav variant="outline" />
+                  </div>
+                </div>
+              </PaginationProvider>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Outline Buttons**
+
+    Every page and arrow gets a border, with first and last buttons at both ends.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={PaginationStories.OutlineButtons} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { useState } from 'react'
+          import { Pagination } from '@clera/ui'
+
+          export function OutlineButtonsPagination() {
+            const [page, setPage] = useState(1)
+
+            return (
+              <Pagination
+                variant="outline"
+                showFirstLast
+                totalCount={100}
+                currentPage={page}
+                onPageChange={setPage}
+              />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Page Select**
+
+    A page select between the arrows lets people reach any page in two clicks.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={PaginationStories.PageSelectWithFirstLast} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { PaginationNav, PaginationPageSelect, PaginationProvider } from '@clera/ui'
+
+          export function PageSelectPagination() {
+            return (
+              <PaginationProvider totalCount={500}>
+                <div className="flex items-center gap-2">
+                  <PaginationNav variant="outline" showNext={false} />
+                  <PaginationPageSelect />
+                  <PaginationNav variant="outline" showPrevious={false} />
+                </div>
+              </PaginationProvider>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Go to Page**
+
+    Numbered pages with a go to page field. Press Enter or Go. A number outside the range lands on the nearest page.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={PaginationStories.GoToPage} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { PaginationJump, PaginationPages, PaginationProvider } from '@clera/ui'
+
+          export function GoToPagePagination() {
+            return (
+              <PaginationProvider totalCount={500} defaultPage={12}>
+                <div className="flex flex-wrap items-center gap-4">
+                  <PaginationPages navigation="icon" />
+                  <PaginationJump />
+                </div>
+              </PaginationProvider>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Info, Pages and Per Page**
+
+    The range on the left, numbered pages in the middle and a per page select on the right.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={PaginationStories.InfoPagesAndPerPage} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { PaginationInfo, PaginationPageSize, PaginationPages, PaginationProvider } from '@clera/ui'
+
+          export function FullFooter() {
+            return (
+              <PaginationProvider totalCount={1240} defaultPageSize={20}>
+                <div className="flex items-center justify-between gap-4">
+                  <PaginationInfo />
+                  <PaginationPages navigation="icon" />
+                  <PaginationPageSize options={[20, 50, 100]} label="Per page" />
+                </div>
+              </PaginationProvider>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **In a Card**
+
+    The pages and arrows sit inside a `Card` with `bordered`, which turns the card into a plain frame for any content.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={PaginationStories.InCard} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { Card, PaginationInfo, PaginationPages, PaginationProvider } from '@clera/ui'
+
+          export function CardPagination() {
+            return (
+              <Card bordered roundedSize="lg" padding="sm">
+                <Card.Content className="flex items-center justify-between gap-4">
+                  <PaginationProvider totalCount={248}>
+                    <PaginationInfo />
+                    <PaginationPages navigation="icon" />
+                  </PaginationProvider>
+                </Card.Content>
+              </Card>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Centered Info**
+
+    Previous and next on the sides with the page info in the center.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={PaginationStories.CenteredInfo} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { PaginationInfo, PaginationNav, PaginationProvider } from '@clera/ui'
+
+          export function CenteredInfoPagination() {
+            return (
+              <PaginationProvider totalCount={120}>
+                <div className="flex items-center justify-between">
+                  <PaginationNav navigation="label" variant="outline" showFirstLast={false} showNext={false} />
+                  <PaginationInfo format="page" />
+                  <PaginationNav navigation="label" variant="outline" showFirstLast={false} showPrevious={false} />
+                </div>
+              </PaginationProvider>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
   </div>
 
   <div>
@@ -149,10 +552,28 @@ It includes logic for handling page ranges, ellipsis truncation, and navigation 
       items={[
         { id: "overview", label: "Overview" },
         { id: "default", label: "Default" },
-        { id: "many-pages-ellipsis", label: "Many Pages (Ellipsis)" },
+        { id: "many-pages", label: "Many Pages" },
         { id: "custom-siblings", label: "Custom Siblings" },
         { id: "sizes", label: "Sizes" },
-        { id: "disabled-state", label: "Disabled State" }
+        { id: "variants", label: "Variants" },
+        { id: "shapes", label: "Shapes" },
+        { id: "colors", label: "Colors" },
+        { id: "arrows-only", label: "Arrows Only" },
+        { id: "custom-arrows-and-pages", label: "Custom Arrows and Pages" },
+        { id: "disabled", label: "Disabled" },
+        {
+          id: "layouts",
+          label: "Layouts",
+          children: [
+            { id: "rows-per-page-with-range", label: "Rows Per Page With Range" },
+            { id: "outline-buttons", label: "Outline Buttons" },
+            { id: "page-select", label: "Page Select" },
+            { id: "go-to-page", label: "Go to Page" },
+            { id: "info-pages-and-per-page", label: "Info, Pages and Per Page" },
+            { id: "in-a-card", label: "In a Card" },
+            { id: "centered-info", label: "Centered Info" }
+          ]
+        }
       ]}
     />
   </div>
@@ -183,28 +604,29 @@ It includes logic for handling page ranges, ellipsis truncation, and navigation 
 
     ## **Import**
 
-    <DocInfo 
-      importStatement={`import { Pagination } from '@clera/ui'`} 
-      sourcePath={`components/pagination`} 
+    <DocInfo
+      importStatement={`import { Pagination, PaginationProvider, PaginationPages } from '@clera/ui'`}
+      sourcePath={`components/pagination`}
     />
 
     <br />
 
     ## **Component Structure**
 
-    The system offers two ways to build pagination:
+    ### **1. The `Pagination` shortcut**
+    One component with pages and arrows. It takes the provider props and the look props together, and hides itself when there is only one page.
 
-    ### **1. The Smart `Pagination` (Recommended)**
-    A single component that handles all the heavy lifting of range calculation and rendering.
-    -   **`Pagination`**: The smart wrapper. Accepts `totalCount`, `currentPage`, `pageSize`, etc.
+    ### **2. The provider and its parts**
+    `PaginationProvider` holds the page and page size. Every part inside it reads and updates the same state.
+    -   **`PaginationPages`**: numbered pages with previous and next, plus optional first and last.
+    -   **`PaginationNav`**: arrows only, with first and last shown by default.
+    -   **`PaginationInfo`**: the range, like "Showing 21–30 of 250", or the page, like "Page 3 of 25".
+    -   **`PaginationPageSize`**: a rows per page select.
+    -   **`PaginationPageSelect`**: a select that jumps to any page.
+    -   **`PaginationJump`**: a go to page field with a Go button.
 
-    ### **2. The Primitives (Advanced)**
-    Direct access to the underlying styled components for manual composition.
-    -   **`PaginationRoot`**: The `nav` container.
-    -   **`PaginationContent`**: The `ul` list wrapper.
-    -   **`PaginationItem`**: The `li` list item.
-    -   **`PaginationLink`**: The `a` tag link (used for numbers and prev/next buttons).
-    -   **`PaginationEllipsis`**: The visual indicator for skipped pages.
+    ### **3. The primitives**
+    Styled pieces for a fully manual layout: `PaginationRoot`, `PaginationContent`, `PaginationItem`, `PaginationLink` and `PaginationEllipsis`.
 
     <br />
 
@@ -212,50 +634,71 @@ It includes logic for handling page ranges, ellipsis truncation, and navigation 
 
     ### **Pagination Props**
 
-    The smart component configuration.
+    <PropsTable />
+
+    <br />
+
+    ### **PaginationProvider Props**
+
     | Prop | Type | Default | Description |
     |------|------|---------|-------------|
-    | `currentPage` | `number` | **Required** | The current active page (1-based index). |
-    | `totalCount` | `number` | **Required** | The total number of items to paginate. |
-    | `onPageChange` | `(page: number) => void` | - | Callback fired when a page is clicked. |
-    | `pageSize` | `number` | `10` | Number of items per page. |
-    | `siblingCount` | `number` | `1` | Number of page buttons to show on each side of the current page. |
-    | `disabled` | `boolean` | `false` | Disables all pagination links. |
-    | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Height and text size of the links, on the same scale as `Button`. |
-    | `previousLabel` | `ReactNode` | `'Previous'` | Label/Icon for the previous button. |
-    | `nextLabel` | `ReactNode` | `'Next'` | Label/Icon for the next button. |
-    | `className` | `string` | - | Optional classes for the root container. |
+    | `totalCount` | `number` | **Required** | Total number of items. |
+    | `currentPage` | `number` | - | The active page when you control it. |
+    | `defaultPage` | `number` | `1` | The first active page when the provider controls it. |
+    | `onPageChange` | `(page: number) => void` | - | Called with the new page. |
+    | `pageSize` | `number` | - | Items per page when you control it. |
+    | `defaultPageSize` | `number` | `10` | The first page size when the provider controls it. |
+    | `onPageSizeChange` | `(pageSize: number) => void` | - | Called with the new page size. The page moves so the first visible item stays on screen. |
+    | `siblingCount` | `number` | `1` | Pages shown on each side of the active page. |
+    | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Size for every part inside, on the same scale as `Button`. |
+    | `disabled` | `boolean` | `false` | Turns off every part inside. |
+    | `getPageHref` | `(page: number) => string` | - | Renders pages as links to these urls instead of buttons. |
+
+    <br />
+
+    ### **Parts Props**
+
+    | Part | Props |
+    |------|-------|
+    | `PaginationPages` | `size`, `variant`, `shape`, `color`, `accentColor`, `accentForegroundColor`, `navigation`, `showFirstLast`, `showPages`, `showPrevious`, `showNext`, the `*Label` and `*Icon` props, `renderPage` |
+    | `PaginationNav` | Same as `PaginationPages`, with `navigation="icon"`, `showFirstLast` on and the pages hidden. |
+    | `PaginationInfo` | `format`: `'range'`, `'page'` or a function that gets the state. `size`. |
+    | `PaginationPageSize` | `options` (default `[10, 20, 50, 100]`), `label` (default "Rows per page"), `size`. |
+    | `PaginationPageSelect` | `label` (default "Page"), `showTotal`, `size`. |
+    | `PaginationJump` | `label` (default "Go to page"), `buttonLabel`, `showButton`, `size`. |
 
     <br />
 
     ## **FAQ**
 
-    #### **1. How do I build a custom layout manually?**
-    If the smart `Pagination` doesn't fit your needs, you can compose the primitives directly.
+    #### **1. How do I keep the page in the url?**
+    Pass `getPageHref` and every page becomes a link. Read the page from the url and pass it as `currentPage`.
     <Canvas.Source>
       <Source className="my-0!" dark code={`
-        import { PaginationRoot, PaginationContent, PaginationItem, PaginationLink } from '@clera/ui'
+        import { Pagination } from '@clera/ui'
 
-        <PaginationRoot>
-          <PaginationContent>
-            <PaginationItem>
-              <PaginationLink href="/prev">Prev</PaginationLink>
-            </PaginationItem>
-            <PaginationItem>
-              <PaginationLink href="/1" isActive>1</PaginationLink>
-            </PaginationItem>
-             <PaginationItem>
-              <PaginationLink href="/next">Next</PaginationLink>
-            </PaginationItem>
-          </PaginationContent>
-        </PaginationRoot>
+        export function ResultsPagination({ page }: { page: number }) {
+          return (
+            <Pagination
+              totalCount={500}
+              currentPage={page}
+              getPageHref={value => \`?page=\${value}\`}
+            />
+          )
+        }
       `} />
     </Canvas.Source>
 
     <br />
 
-    #### **2. Why isn't the component rendering?**
-    The component returns `null` if the calculated page count is less than 2 (i.e., if there is only 1 page, pagination is usually hidden to reduce clutter).
+    #### **2. How do I read the state in my own component?**
+    Call `usePaginationState` inside a `PaginationProvider`. It returns the page, page count, range and the setters.
+
+    <br />
+
+    #### **3. Why isn't the component rendering?**
+    `Pagination` hides itself when there is only one page. Set `hideOnSinglePage={false}` to keep it on screen.
+
   </div>
 
   <div>
@@ -267,28 +710,27 @@ It includes logic for handling page ranges, ellipsis truncation, and navigation 
           id: "component-structure",
           label: "Component Structure",
           children: [
-            { id: "1-the-smart-pagination-recommended", label: "1. The Smart Pagination (Recommended)" },
-            { id: "2-the-primitives-advanced", label: "2. The Primitives (Advanced)" }
+            { id: "1-the-pagination-shortcut", label: "1. The Pagination shortcut" },
+            { id: "2-the-provider-and-its-parts", label: "2. The provider and its parts" },
+            { id: "3-the-primitives", label: "3. The primitives" }
           ]
         },
         {
           id: "api",
           label: "API",
           children: [
-            { id: "pagination-props", label: "Pagination Props" }
+            { id: "pagination-props", label: "Pagination Props" },
+            { id: "paginationprovider-props", label: "PaginationProvider Props" },
+            { id: "parts-props", label: "Parts Props" }
           ]
         },
         {
           id: "faq",
           label: "FAQ",
           children: [
-            {
-              id: "1-how-do-i-build-a-custom-layout-manually",
-              label: "1. How do I build a custom layout manually?",
-              children: [
-                { id: "2-why-isnt-the-component-rendering", label: "2. Why isn't the component rendering?" }
-              ]
-            }
+            { id: "1-how-do-i-keep-the-page-in-the-url", label: "1. How do I keep the page in the url?" },
+            { id: "2-how-do-i-read-the-state-in-my-own-component", label: "2. How do I read the state in my own component?" },
+            { id: "3-why-isnt-the-component-rendering", label: "3. Why isn't the component rendering?" }
           ]
         }
       ]}
@@ -359,6 +801,7 @@ It includes logic for handling page ranges, ellipsis truncation, and navigation 
     -   Put pagination right under the content it controls.
     -   Keep the page in the url, so the back button and shared links work.
     -   Scroll back to the top of the list when the page changes.
+
   </div>
 
   <div>
