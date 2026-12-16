@@ -498,109 +498,92 @@ To show how values move over time.
     #### **How do I use a real time axis?**
 
     Set `xAxisType="time"` and give each series `[x, y]` pairs, where `x` is a timestamp (ms) or a date string. The axis spaces points by their actual time, and `formatX` formats the ticks and tooltip header.
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <Line
           xAxisType="time"
           formatX={(v) => new Date(v).toLocaleDateString()}
           series={[{ name: 'Price', data: [[1710420600000, 179.1], [1710420900000, 179.4]] }]}
         />
       `} />
-    </Canvas.Source>
 
     <br />
 
     #### **How do I color a line above/below a baseline?**
 
     Pass `threshold={{ value, above?, below? }}`. Segments at or above `value` use the `above` color, below use `below`. Each accepts a token variant (`success`, `destructive`, and so on) or a raw color. Applies to the first series, which is drawn with straight segments (per-segment color mapping does not support smoothing).
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <Line
           threshold={{ value: 0, above: 'success', below: 'destructive' }}
           series={[{ name: 'P&L', data: pnl }]}
         />
       `} />
-    </Canvas.Source>
 
     <br />
 
     #### **How do I add an area fill?**
 
     Set `area` for a flat tint or `area="gradient"` to fade to transparent. Set it on the whole chart, or per series with `series[].area`. Give two or more series a shared `stack` name to stack their areas.
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <Line area="gradient" series={[{ name: 'Visits', data }]} />
       `} />
-    </Canvas.Source>
 
     <br />
 
     #### **How do I mark a target, SLA, or previous close?**
 
     Pass `referenceLine={{ value, label?, axis?, color? }}` (or an array for several). It defaults to the value (`y`) axis and renders a dashed line with a pill label.
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <Line
           referenceLine={[{ value: 80, label: 'SLA' }, { value: 95, label: 'Critical', color: 'rgb(220, 38, 38)' }]}
           series={[{ name: 'CPU', data: cpu }]}
         />
       `} />
-    </Canvas.Source>
 
     <br />
 
     #### **How do I shade a region?**
 
     Pass `markArea={{ from, to, label?, color?, axis? }}` (or an array). It defaults to a vertical band over the x-axis, handy for an incident window or an after-hours range.
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <Line
           markArea={{ from: '13:30', to: '13:39', label: 'Incident' }}
           series={[{ name: 'Latency', data }]}
         />
       `} />
-    </Canvas.Source>
 
     <br />
 
     #### **How do I render a sparkline?**
 
     Set `sparkline` to strip the axes, grid, legend, and tooltip down to a pure trend line. Pair it with a short, fixed `height` and an `area` fill.
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <Line sparkline height={48} area series={[{ name: 'MRR', data }]} />
       `} />
-    </Canvas.Source>
 
     <br />
 
     #### **How do I handle long series?**
 
     Turn on `zoom` for a bottom slider plus scroll-to-zoom and grab-to-pan. Rendering uses LTTB down-sampling, so hundreds of points stay smooth.
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <Line xAxisType="time" zoom series={[{ name: 'DAU', data: yearOfDays }]} />
       `} />
-    </Canvas.Source>
 
     <br />
 
     #### **How do I move the y-axis to the right?**
 
     Give the axis `side: 'right'`, as in `yAxes={[{ side: 'right' }]}`, and it (with its label space) flips to the right. The same array holds a left-and-right pair, or several axes, each with its own `side`.
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <Line yAxes={[{ side: 'right' }]} series={[{ name: 'Views', data }]} />
       `} />
-    </Canvas.Source>
 
     <br />
 
     #### **How do I put icons on the x-axis labels (like YouTube analytics)?**
 
     Use the `xAxisLabel` escape hatch. Its `formatter` is the render function, returning ECharts rich-text markup, and `rich` defines the style blocks, including images via `backgroundColor.image` (any URL or data URI, e.g. a video thumbnail). Available on `Bar`, `Line`, and `Combo`.
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <Line
           categories={['Mon', 'Tue', 'Wed']}
           series={[{ name: 'Views', data }]}
@@ -613,32 +596,27 @@ To show how values move over time.
           }}
         />
       `} />
-    </Canvas.Source>
 
     <br />
 
     #### **How do I access the ECharts instance directly?**
 
     Pass `onReady` and it's called once on mount with the underlying ECharts instance. Use it for streaming updates or anything the props don't cover.
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <Line
           series={[{ name: 'Live', data }]}
           onReady={(chart) => chart.setOption({ series: [{ data: next }] })}
         />
       `} />
-    </Canvas.Source>
 
     <br />
 
     #### **Does the chart adapt to light and dark themes?**
 
     Yes. All colors resolve from `@clera/tokens` CSS variables at render time, and the chart re-resolves them when the active theme changes, so no manual theming is required.
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <Line series={[{ name: 'Visits', data }]} />
       `} />
-    </Canvas.Source>
   </div>
 
   <div>

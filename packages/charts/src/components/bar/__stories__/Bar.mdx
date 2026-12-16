@@ -662,20 +662,17 @@ To compare values across categories.
     #### **How do I show the value axis and grid lines?**
 
     Set `showValueAxis` to render the numeric axis with a `formatValue`-formatted scale. Grid lines follow the axis by default, but you can toggle them on their own with `gridLines`.
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <Bar showValueAxis data={data} />
         <Bar showValueAxis gridLines={false} data={data} />
       `} />
-    </Canvas.Source>
 
     <br />
 
     #### **How do I render grouped bars with a legend?**
 
     Provide shared `categories` and one or more `series`. Each series renders as a legend entry with its own color. Use `showLegend` to hide it, and `legendPosition` to move it to the `top`, `bottom`, `left`, or `right`. Margin is reserved automatically so it never overlaps the plot.
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <Bar
           showLegend
           legendPosition="right"
@@ -686,15 +683,13 @@ To compare values across categories.
           ]}
         />
       `} />
-    </Canvas.Source>
 
     <br />
 
     #### **How do I recolor individual bars?**
 
     Colors resolve in this order: a custom `color` on the datum/series → its `variant` (a token) → the chart `palette` (token default). So use `variant` to stay on-token, switch the whole chart to `palette="categorical"`, or pass a raw `color` for a one-off.
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <Bar
           data={[
             { label: 'Mobile', value: 482, variant: 'success' },
@@ -702,15 +697,13 @@ To compare values across categories.
           ]}
         />
       `} />
-    </Canvas.Source>
 
     <br />
 
     #### **How do I create a stacked bar chart?**
 
     Use grouped mode (`categories` + `series`) and add `stacked`. Series stack into one bar per category, only the outer segment is rounded, and labels render inside the segments.
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <Bar
           stacked
           showLegend
@@ -721,15 +714,13 @@ To compare values across categories.
           ]}
         />
       `} />
-    </Canvas.Source>
 
     <br />
 
     #### **How do I show a background rail behind each bar?**
 
     Set `showTrack` for a faint full-length rail (great for usage/quota meters). Pair it with `max` for a meaningful 100%, and override the rail color with `trackColor` if needed (it defaults to a theme token).
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <Bar
           showTrack
           max={100}
@@ -737,37 +728,31 @@ To compare values across categories.
           data={[{ label: 'Storage', value: 82, variant: 'warning' }]}
         />
       `} />
-    </Canvas.Source>
 
     <br />
 
     #### **How do I add a target or average line?**
 
     Pass `referenceLine={{ value, label? }}`. The label renders as a pill positioned at the end of the line so it never overlaps the bar color, and it stays horizontal in both orientations.
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <Bar referenceLine={{ value: 55000, label: 'Target' }} data={data} />
       `} />
-    </Canvas.Source>
 
     <br />
 
     #### **How do I format values as currency or percentages?**
 
     Provide a `formatValue` callback. It is applied consistently to bar labels, value-axis ticks, the reference line, and the tooltip.
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <Bar formatValue={(v) => '$' + (v / 1000).toFixed(1) + 'k'} data={data} />
       `} />
-    </Canvas.Source>
 
     <br />
 
     #### **How do I react to bar clicks or hover?**
 
     Pass `onBarClick`, `onBarHover`, or `onBarLeave`. Each receives the datum and its index (mapped back to the original, unsorted data), so you can drive selection, tooltips, or a drilldown.
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <Bar
           data={data}
           onBarClick={(datum, index) => console.log('click', datum, index)}
@@ -775,15 +760,13 @@ To compare values across categories.
           onBarLeave={() => setActive(null)}
         />
       `} />
-    </Canvas.Source>
 
     <br />
 
     #### **How do I access the ECharts instance directly?**
 
     Pass `onReady` and it's called once on mount with the underlying ECharts instance. Use it as an escape hatch for anything the props don't cover (dataZoom, brush selection, drilldown, custom events) without forking the component.
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <Bar
           data={data}
           onReady={(chart) => {
@@ -792,30 +775,25 @@ To compare values across categories.
           }}
         />
       `} />
-    </Canvas.Source>
 
     <br />
 
     #### **How do I show loading and empty states?**
 
     Set `loading` to overlay a spinner while data is being fetched. When `data` is empty, a centered `emptyMessage` is shown instead of the chart.
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <Bar loading data={data} />
         <Bar data={[]} emptyMessage="No revenue yet" />
       `} />
-    </Canvas.Source>
 
     <br />
 
     #### **Does the chart adapt to light and dark themes?**
 
     Yes. All colors resolve from `@clera/tokens` CSS variables at render time, and the chart re-resolves them when the active theme changes, so no manual theming is required.
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <Bar data={data} />
       `} />
-    </Canvas.Source>
   </div>
 
   <div>

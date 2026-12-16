@@ -153,8 +153,7 @@ To compare series that don't share an x-axis.
     #### **How do I add a second x-axis?**
 
     Pass a second entry in `xAxes`. The first renders on the bottom and the second on top, each with its own `categories` and `series`. Further axes alternate bottom/top, offset outward.
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <MultiXLine
           xAxes={[
             { name: '2016', categories: months2016, series: [{ name: '2016', data: a }] },
@@ -162,15 +161,13 @@ To compare series that don't share an x-axis.
           ]}
         />
       `} />
-    </Canvas.Source>
 
     <br />
 
     #### **How do I color each axis?**
 
     Set `color` on the axis (or a `variant`/`color` on its series). The x-axis line, its labels, and the series all pick up that color so the two axes stay distinguishable.
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <MultiXLine
           xAxes={[
             { color: 'rgb(84,112,198)', categories: c1, series: [{ name: 'A', data: a }] },
@@ -178,18 +175,15 @@ To compare series that don't share an x-axis.
           ]}
         />
       `} />
-    </Canvas.Source>
 
     <br />
 
     #### **Does the chart adapt to light and dark themes?**
 
     Yes. All colors resolve from `@clera/tokens` CSS variables at render time, and the chart re-resolves them when the active theme changes, so no manual theming is required.
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <MultiXLine xAxes={xAxes} />
       `} />
-    </Canvas.Source>
   </div>
 
   <div>

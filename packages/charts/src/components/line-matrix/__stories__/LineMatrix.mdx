@@ -199,45 +199,38 @@ To compare many small trends at once.
     #### **How do I add a group divider row?**
 
     Pass a row as `{ label, divider: true }` instead of a string. It renders as a single merged cell spanning all columns, which is useful for separating groups (majors vs. commodity pairs, for example). Don't give that row any cells.
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <LineMatrix
           columns={['Mon', 'Tue']}
           rows={['EUR/USD', { label: 'Commodity', divider: true }, 'AUD/USD']}
           cells={cells}
         />
       `} />
-    </Canvas.Source>
 
     <br />
 
     #### **How do I color cells by direction?**
 
     Set `colorByTrend` and each cell turns green if its line ended up over the data and red if it ended down. Override any single cell with its own `color` or `variant`.
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <LineMatrix columns={cols} rows={rows} cells={cells} colorByTrend />
       `} />
-    </Canvas.Source>
 
     <br />
 
     #### **How do I zoom a long series?**
 
     Turn on `zoom` for a single shared dataZoom slider (plus scroll/drag) that scrubs the x range of **every** cell at once, so the whole grid stays in sync.
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <LineMatrix columns={cols} rows={rows} cells={cells} zoom />
       `} />
-    </Canvas.Source>
 
     <br />
 
     #### **How do I use real timestamps?**
 
     Give each cell `[x, y]` pairs, where `x` is a date string or timestamp, and format the tooltip header with `formatX`.
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <LineMatrix
           columns={cols}
           rows={rows}
@@ -245,18 +238,15 @@ To compare many small trends at once.
           formatX={(v) => new Date(v).toLocaleDateString()}
         />
       `} />
-    </Canvas.Source>
 
     <br />
 
     #### **Does the chart adapt to light and dark themes?**
 
     Yes. All colors resolve from `@clera/tokens` CSS variables at render time, and the chart re-resolves them when the active theme changes, so no manual theming is required.
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <LineMatrix columns={cols} rows={rows} cells={cells} />
       `} />
-    </Canvas.Source>
   </div>
 
   <div>

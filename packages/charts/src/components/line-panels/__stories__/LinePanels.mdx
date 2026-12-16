@@ -142,8 +142,7 @@ To correlate several series on different scales.
     #### **How do I invert a panel (grow downward)?**
 
     Set `inverse: true` on that panel. Its value axis flips, so the series reads as spikes hanging from the top, ideal for a rainfall panel beneath a flow panel.
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <LinePanels
           panels={[
             { label: 'Flow', series: [{ name: 'Flow', data: flow }] },
@@ -151,15 +150,13 @@ To correlate several series on different scales.
           ]}
         />
       `} />
-    </Canvas.Source>
 
     <br />
 
     #### **How do I give each panel its own scale and format?**
 
     Every panel takes its own `min`, `max`, and `formatValue`, so a percentage panel and a throughput panel can sit together without sharing an axis.
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <LinePanels
           panels={[
             { label: 'CPU %', min: 0, max: 100, formatValue: (v) => v + '%', series: [{ name: 'CPU', data: cpu }] },
@@ -167,29 +164,24 @@ To correlate several series on different scales.
           ]}
         />
       `} />
-    </Canvas.Source>
 
     <br />
 
     #### **How do I zoom all panels together?**
 
     Turn on `zoom` for a single dataZoom that scrubs every panel’s x range at once (with `zoomSlider={false}` for inside-only scroll/drag). The crosshair is linked across panels automatically.
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <LinePanels zoom panels={panels} />
       `} />
-    </Canvas.Source>
 
     <br />
 
     #### **Does the chart adapt to light and dark themes?**
 
     Yes. All colors resolve from `@clera/tokens` CSS variables at render time, and the chart re-resolves them when the active theme changes, so no manual theming is required.
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <LinePanels panels={panels} />
       `} />
-    </Canvas.Source>
   </div>
 
   <div>

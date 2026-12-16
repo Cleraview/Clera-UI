@@ -274,8 +274,7 @@ To overlay different series types on a shared category axis.
     #### **How do I plot two different units?**
 
     Declare two `yAxes` (the second with `side: 'right'`) and bind a series to it with `yAxis: 'right'`. Each axis's `format` applies to its own ticks and tooltip rows.
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <Combo
           categories={categories}
           yAxes={[
@@ -288,32 +287,27 @@ To overlay different series types on a shared category axis.
           ]}
         />
       `} />
-    </Canvas.Source>
 
     <br />
 
     #### **How do I make a smooth or filled line?**
 
     Use `type: 'line'` with `smooth: true`, or `type: 'area'` for a translucent fill under the line.
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <Combo
           categories={categories}
           series={[{ name: 'Active', type: 'area', smooth: true, data }]}
         />
       `} />
-    </Canvas.Source>
 
     <br />
 
     #### **How do I access the ECharts instance?**
 
     Pass `onReady` and it fires once on mount with the instance, so you can wire up dataZoom, brush, or any ECharts API directly.
-    <Canvas.Source>
-      <Source className="my-0!" dark code={`
+    <CodeBlock language="tsx" code={`
         <Combo categories={categories} series={series} onReady={(chart) => { /* ... */ }} />
       `} />
-    </Canvas.Source>
   </div>
 
   <div>
