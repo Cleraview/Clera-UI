@@ -68,7 +68,12 @@ export const ChartsLanding = () => {
   return (
     <div className="sb-unstyled flex flex-col gap-space-xl px-space-xs">
       <header className="flex flex-col items-center gap-space-sm py-space-lg">
-        <Badge variant="light" size="sm" rounded="full" icon={<LuChartPie />}>
+        <Badge
+          variant="secondary"
+          size="sm"
+          rounded="full"
+          icon={<LuChartPie />}
+        >
           Introducing {chartGroups.length} charts
         </Badge>
 
@@ -84,7 +89,7 @@ export const ChartsLanding = () => {
 
         <div className="flex flex-wrap items-center gap-space-sm">
           <Button
-            variant="light"
+            variant="secondary"
             iconPosition="right"
             icon={<LuArrowRight />}
             onClick={() => openDocs('charts-bar--docs')}
