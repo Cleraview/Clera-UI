@@ -37,7 +37,7 @@ A popup that displays information related to an element when the element receive
 
     ## **Default**
 
-    The standard tooltip behavior with dark theme and top positioning.
+    The default tooltip shows on top with inverted colors. It is dark on a light page and light on a dark page, so it always stands out from the content.
     <Canvas>
       <Canvas.Story>
         <Story of={TooltipStories.Default} />
@@ -306,7 +306,8 @@ A popup that displays information related to an element when the element receive
 
     -   Attach tooltips to elements that can take focus, so keyboard users see them too.
     -   Keep the default `delayDuration`, so tooltips do not pop up while the mouse passes by.
-    -   Use the `light` theme on dark surfaces and the default elsewhere.
+    -   Keep the default theme in most places. It flips with the page theme and stays readable in both.
+    -   Use the `light` theme when a tooltip should blend in with the surface instead of standing out.
   </div>
 
   <div>

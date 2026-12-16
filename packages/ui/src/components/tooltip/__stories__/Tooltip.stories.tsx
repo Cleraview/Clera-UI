@@ -32,7 +32,8 @@ const meta: Meta<typeof Tooltip> = {
     theme: {
       control: 'radio',
       options: ['dark', 'light'],
-      description: 'Controls the color theme of the tooltip.',
+      description:
+        'The color theme. `dark` inverts the page colors, so it is dark in light mode and light in dark mode. `light` uses a soft neutral fill.',
       table: {
         defaultValue: { summary: 'dark' },
       },

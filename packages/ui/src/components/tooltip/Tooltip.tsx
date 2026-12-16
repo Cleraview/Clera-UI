@@ -64,10 +64,6 @@ export const Tooltip = ({
                   d="M0 0L5 5L10 0Z"
                   className={dark ? styles.arrowDark : styles.arrowLight}
                 />
-                <path
-                  d="M0 0L5 5L10 0"
-                  className={dark ? styles.arrowStrokeDark : styles.arrowStroke}
-                />
               </svg>
             </RadixTooltip.Arrow>
           </RadixTooltip.Content>

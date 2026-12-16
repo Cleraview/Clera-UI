@@ -30,24 +30,20 @@ describe('Tooltip', () => {
     expect(await screen.findByRole('tooltip')).toHaveTextContent('Saved')
   })
 
-  it('keeps the dark theme dark in dark mode and the light theme light', async () => {
+  it('uses inverted colors that flip with the page theme', async () => {
     const { rerender } = render(
       <Tooltip content="Saved" open>
         <button type="button">Save</button>
       </Tooltip>
     )
-    expect(content()).toHaveClass(
-      'bg-ds-neutral-bold',
-      'dark:bg-ds-elevation-surface-raised',
-      'dark:text-ds-default'
-    )
+    expect(content()).toHaveClass('bg-ds-neutral-bold', 'text-ds-inverse')
+    expect(content().className).not.toMatch(/dark:/)
     rerender(
       <Tooltip content="Saved" open theme="light">
         <button type="button">Save</button>
       </Tooltip>
     )
-    expect(content()).toHaveClass('bg-ds-neutral')
-    expect(content()).not.toHaveClass('dark:bg-ds-elevation-surface-raised')
+    expect(content()).toHaveClass('bg-ds-neutral', 'text-ds-default')
   })
 
   it('passes extra props and its ref to the trigger', () => {
