@@ -88,6 +88,15 @@ const meta: Meta<typeof Card> = {
         defaultValue: { summary: 'none' },
       },
     },
+    bordered: {
+      control: 'boolean',
+      description:
+        'Adds a border and a surface background, so the card works as a plain frame around free content.',
+      table: {
+        type: { summary: 'boolean' },
+        defaultValue: { summary: 'false' },
+      },
+    },
     className: {
       control: 'text',
       description: 'Additional CSS classes for the card',

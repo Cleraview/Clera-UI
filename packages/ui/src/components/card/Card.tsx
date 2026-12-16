@@ -50,6 +50,7 @@ export const CardComponent = forwardRef<HTMLDivElement, CardProps>(
       roundedSize = 'md',
       padding = 'sm',
       shadow = 'none',
+      bordered = false,
       titleSpacing = 'sm',
       paddingAxis = 'y',
       contentSpacing = 'sm',
@@ -90,7 +91,7 @@ export const CardComponent = forwardRef<HTMLDivElement, CardProps>(
         ref={ref}
         className={cn(
           styles.root,
-          styles.card({ roundedSize, shadow }),
+          styles.card({ roundedSize, shadow, bordered }),
           !hasThumbnail &&
             padding &&
             styles.card({ padding, paddingAxis: 'all' }),

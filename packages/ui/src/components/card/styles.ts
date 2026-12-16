@@ -53,6 +53,9 @@ export const styles = {
       hasFooterAction: {
         true: '',
       },
+      bordered: {
+        true: 'border border-ds-default bg-ds-elevation-surface',
+      },
     },
     compoundVariants: [
       {
