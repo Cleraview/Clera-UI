@@ -32,46 +32,46 @@
   @apply text-sm font-semibold leading-5;
 }
 @utility text-body-3xl {
-  @apply text-2xl md:text-2xl leading-relaxed;
+  @apply text-2xl leading-relaxed;
 }
 @utility text-body-2xl {
-  @apply text-xl md:text-xl leading-relaxed;
+  @apply text-xl leading-relaxed;
 }
 @utility text-body-xl {
-  @apply text-lg md:text-lg leading-relaxed;
+  @apply text-lg leading-relaxed;
 }
 @utility text-body-lg {
-  @apply text-base md:text-base leading-relaxed;
+  @apply text-base leading-6;
 }
 @utility text-body-md {
-  @apply text-sm md:text-sm leading-relaxed;
+  @apply text-sm leading-5;
 }
 @utility text-body-sm {
-  @apply text-xs md:text-xs leading-normal;
+  @apply text-xs leading-4;
 }
 @utility text-label-2xl {
-  @apply text-xl md:text-xl leading-7 tracking-tight;
+  @apply text-xl leading-7 tracking-tight;
 }
 @utility text-label-xl {
-  @apply text-lg md:text-lg leading-6 tracking-tight;
+  @apply text-lg leading-7;
 }
 @utility text-label-lg {
-  @apply text-base md:text-base leading-5;
+  @apply text-base leading-6;
 }
 @utility text-label-md {
-  @apply text-sm md:text-sm leading-4;
+  @apply text-sm leading-5;
 }
 @utility text-label-sm {
-  @apply text-xs md:text-xs leading-3;
+  @apply text-xs leading-4;
 }
 @utility text-label-xs {
-  @apply text-2xs md:text-2xs leading-none;
+  @apply text-2xs leading-3;
 }
 @utility text-helper-text {
-  @apply text-xs text-ds-subtle leading-normal;
+  @apply text-xs text-ds-subtle leading-4;
 }
 @utility text-helper-error {
-  @apply text-xs font-medium text-ds-destructive leading-normal;
+  @apply text-xs font-medium text-ds-destructive leading-4;
 }
 @utility text-code-lg {
   @apply font-mono text-base text-ds-accent-violet bg-ds-neutral-subtle px-1.5 py-0.5 rounded-md;

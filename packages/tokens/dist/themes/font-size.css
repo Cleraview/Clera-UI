@@ -2,6 +2,7 @@
   --text-2xs: calc(var(--font-size-base, 0.875rem) * 10 / 14);
   --text-xs: calc(var(--font-size-base, 0.875rem) * 12 / 14);
   --text-sm: var(--font-size-base, 0.875rem);
+  --text-mono: calc(var(--font-size-base, 0.875rem) * 13 / 14);
   --text-base: calc(var(--font-size-base, 0.875rem) * 16 / 14);
   --text-lg: calc(var(--font-size-base, 0.875rem) * 18 / 14);
   --text-xl: calc(var(--font-size-base, 0.875rem) * 20 / 14);

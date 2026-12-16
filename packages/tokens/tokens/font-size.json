@@ -15,6 +15,10 @@
       "$type": "fontSize",
       "$value": "var(--font-size-base, 0.875rem)"
     },
+    "mono": {
+      "$type": "fontSize",
+      "$value": "calc(var(--font-size-base, 0.875rem) * 13 / 14)"
+    },
     "base": {
       "$type": "fontSize",
       "$value": "calc(var(--font-size-base, 0.875rem) * 16 / 14)"
