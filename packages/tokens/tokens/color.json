@@ -3657,19 +3657,19 @@
         },
         "neutral": {
           "$type": "color",
-          "$value": "{color.neutral.500}",
+          "$value": "#8C8F97",
           "hovered": {
             "$type": "color",
-            "$value": "{color.neutral.600}",
+            "$value": "#7D818A",
             "$extensions": {
               "mode": {
-                "dark": "{color.neutral.700}"
+                "dark": "#96999E"
               }
             }
           },
           "$extensions": {
             "mode": {
-              "dark": "{color.neutral.600}"
+              "dark": "#7E8188"
             }
           }
         },
@@ -4197,181 +4197,181 @@
         },
         "destructive": {
           "$type": "color",
-          "$value": "{color.red.600}",
+          "$value": "#E2483D",
           "hovered": {
             "$type": "color",
-            "$value": "{color.red.700}",
+            "$value": "#C9372C",
             "$extensions": {
               "mode": {
-                "dark": "{color.red.500}"
+                "dark": "#F15B50"
               }
             }
           },
           "bold": {
             "$type": "color",
-            "$value": "{color.red.800}",
+            "$value": "#872821",
             "hovered": {
               "$type": "color",
-              "$value": "{color.red.900}",
+              "$value": "#5D1F1A",
               "$extensions": {
                 "mode": {
-                  "dark": "{color.red.300}"
+                  "dark": "#FD9891"
                 }
               }
             },
             "$extensions": {
               "mode": {
-                "dark": "{color.red.200}"
+                "dark": "#FFB8B2"
               }
             }
           },
           "$extensions": {
             "mode": {
-              "dark": "{color.red.600}"
+              "dark": "#E2483D"
             }
           }
         },
         "warning": {
           "$type": "color",
-          "$value": "{color.orange.500}",
+          "$value": "#F68909",
           "hovered": {
             "$type": "color",
-            "$value": "{color.orange.600}",
+            "$value": "#E06C00",
             "$extensions": {
               "mode": {
-                "dark": "{color.orange.400}"
+                "dark": "#FCA700"
               }
             }
           },
           "bold": {
             "$type": "color",
-            "$value": "{color.orange.700}",
+            "$value": "#BD5B00",
             "hovered": {
               "$type": "color",
-              "$value": "{color.orange.800}",
+              "$value": "#9E4C00",
               "$extensions": {
                 "mode": {
-                  "dark": "{color.orange.200}"
+                  "dark": "#FCE4A6"
                 }
               }
             },
             "$extensions": {
               "mode": {
-                "dark": "{color.orange.300}"
+                "dark": "#FBC828"
               }
             }
           },
           "$extensions": {
             "mode": {
-              "dark": "{color.orange.500}"
+              "dark": "#F68909"
             }
           }
         },
         "success": {
           "$type": "color",
-          "$value": "{color.green.500}",
+          "$value": "#82B536",
           "hovered": {
             "$type": "color",
-            "$value": "{color.green.600}",
+            "$value": "#6A9A23",
             "$extensions": {
               "mode": {
-                "dark": "{color.green.400}"
+                "dark": "#94C748"
               }
             }
           },
           "bold": {
             "$type": "color",
-            "$value": "{color.green.700}",
+            "$value": "#5B7F24",
             "hovered": {
               "$type": "color",
-              "$value": "{color.green.800}",
+              "$value": "#4C6B1F",
               "$extensions": {
                 "mode": {
-                  "dark": "{color.green.200}"
+                  "dark": "#D3F1A7"
                 }
               }
             },
             "$extensions": {
               "mode": {
-                "dark": "{color.green.300}"
+                "dark": "#B3DF72"
               }
             }
           },
           "$extensions": {
             "mode": {
-              "dark": "{color.green.500}"
+              "dark": "#82B536"
             }
           }
         },
         "discovery": {
           "$type": "color",
-          "$value": "{color.purple.500}",
+          "$value": "#BF63F3",
           "hovered": {
             "$type": "color",
-            "$value": "{color.purple.600}",
+            "$value": "#AF59E1",
             "$extensions": {
               "mode": {
-                "dark": "{color.purple.400}"
+                "dark": "#C97CF4"
               }
             }
           },
           "bold": {
             "$type": "color",
-            "$value": "{color.purple.800}",
+            "$value": "#803FA5",
             "hovered": {
               "$type": "color",
-              "$value": "{color.purple.700}",
+              "$value": "#964AC0",
               "$extensions": {
                 "mode": {
-                  "dark": "{color.purple.200}"
+                  "dark": "#EED7FC"
                 }
               }
             },
             "$extensions": {
               "mode": {
-                "dark": "{color.purple.300}"
+                "dark": "#D8A0F7"
               }
             }
           },
           "$extensions": {
             "mode": {
-              "dark": "{color.purple.500}"
+              "dark": "#BF63F3"
             }
           }
         },
         "info": {
           "$type": "color",
-          "$value": "{color.blue.600}",
+          "$value": "#357DE8",
           "hovered": {
             "$type": "color",
-            "$value": "{color.blue.700}",
+            "$value": "#1868DB",
             "$extensions": {
               "mode": {
-                "dark": "{color.blue.400}"
+                "dark": "#669DF1"
               }
             }
           },
           "bold": {
             "$type": "color",
-            "$value": "{color.blue.800}",
+            "$value": "#1558BC",
             "hovered": {
               "$type": "color",
-              "$value": "{color.blue.900}",
+              "$value": "#123263",
               "$extensions": {
                 "mode": {
-                  "dark": "{color.blue.200}"
+                  "dark": "#CFE1FD"
                 }
               }
             },
             "$extensions": {
               "mode": {
-                "dark": "{color.blue.300}"
+                "dark": "#8FB8F6"
               }
             }
           },
           "$extensions": {
             "mode": {
-              "dark": "{color.blue.500}"
+              "dark": "#4688EC"
             }
           }
         }
