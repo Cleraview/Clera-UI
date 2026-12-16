@@ -11,6 +11,9 @@
     --sb-text-lg: var(--text-lg, 18px);
     --sb-text-xl: var(--text-xl, 20px);
     --sb-text-2xl: var(--text-2xl, 24px);
+    --sb-text-body: var(--sb-text-md);
+    --sb-text-code: var(--text-mono, 13px);
+    --sb-leading-code: var(--leading-5, 20px);
     --sb-weight-regular: 400;
     --sb-weight-medium: 500;
     --sb-weight-semibold: 600;
@@ -200,12 +203,15 @@
     color: var(--text-color-ds-default)!important;
   }
 
-  .sbdocs.sbdocs-content :where(p:not(.sb-anchor, .sb-unstyled, .sb-unstyled p)),
-  .sbdocs.sbdocs-content :where(li:not(.sb-anchor, .sb-unstyled, .sb-unstyled li)),
   .sbdocs.sbdocs-content :where(div:not(.sb-anchor, .sb-unstyled, .sb-unstyled div)),
-  .sbdocs.sbdocs-content :where(a:not(.sb-anchor, .sb-unstyled, .sb-unstyled a)),
   .sbdocs.sbdocs-content :where(button:not(.sb-unstyled, .sb-unstyled button)) {
     font-size: var(--sb-text-sm);
+    line-height: var(--sb-leading-normal);
+  }
+
+  .sbdocs.sbdocs-content :where(p:not(.sb-anchor, .sb-unstyled, .sb-unstyled p)),
+  .sbdocs.sbdocs-content :where(li:not(.sb-anchor, .sb-unstyled, .sb-unstyled li)) {
+    font-size: var(--sb-text-body);
     line-height: var(--sb-leading-normal);
   }
 
@@ -242,8 +248,8 @@
   .sbdocs.sbdocs-content .docblock-source pre,
   .sbdocs.sbdocs-content .docblock-source pre code,
   .sbdocs.sbdocs-content .docblock-source .token {
-    font-size: var(--sb-text-sm)!important;
-    line-height: var(--sb-leading-relaxed)!important;
+    font-size: var(--sb-text-code)!important;
+    line-height: var(--sb-leading-code)!important;
   }
 
   /* DOCS BLOCK SOURCE: same code tokens as the CodeBlock component */

@@ -279,18 +279,24 @@ export const ManagerHeader = () => {
         </nav>
 
         <div className="right-section">
-          <button
-            type="button"
-            className="search-trigger"
-            onClick={() => setSearchOpen(true)}
-            aria-label="Search stories"
-          >
-            <FiSearch className="search-icon" aria-hidden="true" />
-            <span className="search-trigger-label">Search...</span>
-            <span className="search-kbd" aria-hidden="true">
-              {isMac ? '⌘K' : 'Ctrl K'}
+          <div className="header-tooltip-anchor">
+            <button
+              type="button"
+              className="search-trigger"
+              onClick={() => setSearchOpen(true)}
+              aria-label="Search stories"
+              aria-describedby="search-trigger-tooltip"
+            >
+              <FiSearch className="search-icon" aria-hidden="true" />
+            </button>
+            <span
+              id="search-trigger-tooltip"
+              role="tooltip"
+              className="header-tooltip"
+            >
+              Search <kbd>{isMac ? '⌘K' : 'Ctrl K'}</kbd>
             </span>
-          </button>
+          </div>
 
           {state.viewMode === 'story' && (
             <button

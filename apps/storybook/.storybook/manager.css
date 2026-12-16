@@ -12,6 +12,7 @@
   --sb-text-lg: var(--text-lg, 18px);
   --sb-text-xl: var(--text-xl, 20px);
   --sb-text-2xl: var(--text-2xl, 24px);
+  --sb-text-nav: 13px;
   --sb-weight-regular: 400;
   --sb-weight-medium: 500;
   --sb-weight-semibold: 600;
@@ -127,39 +128,66 @@ div:has(> #preview-loader) {
   background-color: var(--background-color-ds-neutral-subtle-hovered)!important;
 }
 .manager-header .manager-header-wrapper .search-trigger {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-width: 220px;
-  padding: 7px 8px 7px 10px;
-  border-radius: 6px;
-  border: 1px solid var(--border-color-ds-default);
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
   background: transparent;
-  color: var(--text-color-ds-subtle);
-  font-size: var(--sb-text-xs);
   cursor: pointer;
 }
 .manager-header .manager-header-wrapper .search-trigger:hover {
-  background-color: var(--background-color-ds-elevation-surface-hovered);
+  background-color: var(--background-color-ds-neutral-subtle-hovered);
+}
+.manager-header .manager-header-wrapper .search-trigger:focus-visible {
+  outline: 2px solid var(--border-color-ds-focused);
+  outline-offset: 2px;
 }
 .manager-header .manager-header-wrapper .search-trigger .search-icon {
-  width: 15px;
-  height: 15px;
+  width: 18px;
+  height: 18px;
   flex-shrink: 0;
+  stroke: var(--text-color-ds-default);
+  color: var(--text-color-ds-default);
 }
-.manager-header .manager-header-wrapper .search-trigger-label {
-  flex: 1;
-  text-align: left;
+.manager-header .manager-header-wrapper .header-tooltip-anchor {
+  position: relative;
+  display: inline-flex;
 }
-.manager-header .manager-header-wrapper .search-kbd {
+.manager-header .manager-header-wrapper .header-tooltip {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  z-index: 10002;
   display: inline-flex;
   align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background-color: var(--background-color-ds-neutral-bold);
+  color: var(--text-color-ds-inverse);
   font-size: var(--sb-text-xs);
-  line-height: var(--sb-leading-none);
-  color: var(--text-color-ds-subtle);
-  border: 1px solid var(--border-color-ds-default);
-  border-radius: 4px;
-  padding: 2px 5px;
+  font-weight: var(--sb-weight-medium);
+  line-height: var(--sb-leading-row);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -2px);
+  transition: opacity 120ms ease, transform 120ms ease;
+}
+.manager-header .manager-header-wrapper .header-tooltip kbd {
+  font-family: inherit;
+  font-size: inherit;
+  opacity: .7;
+}
+.manager-header .manager-header-wrapper .header-tooltip-anchor:hover .header-tooltip,
+.manager-header .manager-header-wrapper .header-tooltip-anchor:has(:focus-visible) .header-tooltip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  transition-delay: 300ms;
 }
 .manager-header .manager-header-wrapper .divider {
   width: 1px;
@@ -439,6 +467,9 @@ div:has(> nav[aria-label="Global"]) > div:first-child {
 .sidebar-item:has([data-sidebar-depth="4"]) :is(a, button) {
   padding-left: calc(var(--sidebar-row-indent) + 3 * var(--sidebar-child-indent)) !important;
 }
+.sidebar-item[data-nodetype="document"][data-parent-id="hooks"] a {
+  padding-left: calc(var(--sidebar-row-indent) + 16px) !important;
+}
 .sidebar-item[data-nodetype="document"]:has([data-sidebar-depth="0"], [data-sidebar-depth="1"]) a {
   font-weight: var(--sb-weight-bold) !important;
 }
@@ -474,7 +505,7 @@ div:has(> nav[aria-label="Global"]) > div:first-child {
 .sidebar-item button {
   padding-top: 7px;
   padding-bottom: 7px;
-  font-size: var(--sb-text-sm);
+  font-size: var(--sb-text-nav);
   line-height: var(--sb-leading-row);
   letter-spacing: var(--sb-tracking-wide);
   display: flex;
@@ -707,11 +738,9 @@ a[title="Skip to sidebar"] {
   .manager-header .manager-header-wrapper .nav-menu {
     display: none;
   }
-  .manager-header .manager-header-wrapper .search-trigger {
-    min-width: 0;
+  .manager-header .manager-header-wrapper .header-tooltip {
+    display: none;
   }
-  .manager-header .manager-header-wrapper .search-trigger-label,
-  .manager-header .manager-header-wrapper .search-kbd,
   .manager-header .manager-header-wrapper .control-toggle-label,
   .manager-header .manager-header-wrapper .control-toggle-kbd,
   .manager-header .manager-header-wrapper .icon-link,
