@@ -494,6 +494,7 @@ export const Playground: React.FC<PlaygroundProps> = ({ of, height = 360 }) => {
               argTypes={argTypes}
               onChange={updateArgs}
               onReset={resetArgs}
+              fields={parameters.fields}
             />
           )}
           {panel === 'actions' && (

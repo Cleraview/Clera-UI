@@ -6,7 +6,11 @@ import { cn } from '@ui/utils/tailwind'
 import { focusRingClass } from '../layout'
 import { resolveControl, splitDescription } from '../../utils/playground'
 import { PropControl, controlId } from './PropControl'
-import type { PlaygroundArgTypes, PlaygroundArgs } from './types'
+import type {
+  PlaygroundArgTypes,
+  PlaygroundArgs,
+  PlaygroundParameters,
+} from './types'
 
 export interface PropsPanelProps {
   args: PlaygroundArgs
@@ -14,6 +18,7 @@ export interface PropsPanelProps {
   argTypes: PlaygroundArgTypes
   onChange: (updated: PlaygroundArgs) => void
   onReset: (names?: string[]) => void
+  fields?: PlaygroundParameters['fields']
 }
 
 const sameValue = (a: unknown, b: unknown) =>
@@ -66,6 +71,7 @@ export const PropsPanel: React.FC<PropsPanelProps> = ({
   argTypes,
   onChange,
   onReset,
+  fields,
 }) => {
   const rows = Object.entries(argTypes)
     .map(([name, argType]) => ({
@@ -169,6 +175,8 @@ export const PropsPanel: React.FC<PropsPanelProps> = ({
                   kind={kind}
                   argType={argType}
                   value={args[name]}
+                  fields={fields?.[name]}
+                  args={args}
                   onChange={value => onChange({ [name]: value })}
                 />
               )}

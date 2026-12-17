@@ -123,14 +123,14 @@ describe('PropControl', () => {
     expect(onChange).toHaveBeenCalledWith('Saved')
   })
 
-  it('commits valid JSON on blur and flags invalid JSON', () => {
+  it('falls back to JSON when the shape is unknown', () => {
     const onChange = jest.fn()
     render(
       <PropControl
         name="data"
         kind="json"
-        argType={{}}
-        value={{ a: 1 }}
+        argType={{ table: { type: { summary: 'Partial<Options>' } } }}
+        value={undefined}
         onChange={onChange}
       />
     )

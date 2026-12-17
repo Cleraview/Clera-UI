@@ -419,3 +419,51 @@ it('treats arrays matching the documented default as default', () => {
   expect(isDefaultValue(['hover', 'longpress'], argType)).toBe(true)
   expect(isDefaultValue(['hover'], argType)).toBe(false)
 })
+
+it('breaks long lists into one entry per line', () => {
+  const code = buildPlaygroundCode({
+    component: 'Breadcrumb',
+    args: {
+      items: [
+        { label: 'Home', href: '#home', onClick: () => undefined },
+        { label: 'Projects', href: '#projects' },
+        { label: 'Members' },
+      ],
+    },
+    argTypes: {},
+  })
+  expect(code).toContain(
+    [
+      '      items={[',
+      "        { label: 'Home', href: '#home' },",
+      "        { label: 'Projects', href: '#projects' },",
+      "        { label: 'Members' },",
+      '      ]}',
+    ].join('\n')
+  )
+})
+
+it('prints component references and drops handlers and JSX in hooks', () => {
+  const FaUser = () => null
+  const code = buildPlaygroundCode({
+    component: 'Dropdown',
+    args: {
+      items: [
+        { label: 'Profile', icon: FaUser, onClick: () => undefined },
+        { label: 'Badge', icon: { $$typeof: Symbol.for('react.element') } },
+        'Log out',
+      ],
+    },
+    argTypes: {},
+    code: { hooks: ['const items = {{items}}'], bind: { items: 'items' } },
+  })
+  expect(code).toContain(
+    [
+      '  const items = [',
+      "    { label: 'Profile', icon: FaUser },",
+      "    { label: 'Badge' },",
+      "    'Log out',",
+      '  ]',
+    ].join('\n')
+  )
+})

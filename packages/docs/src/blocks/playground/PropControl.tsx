@@ -1,11 +1,24 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { Input, RadioGroup, Select, Switch } from '@ui/components/form'
+import {
+  Input,
+  RadioGroup,
+  Select,
+  Switch,
+  TagInput,
+} from '@ui/components/form'
 import { cn } from '@ui/utils/tailwind'
 import { parseDefault } from '../../utils/playground'
 import type {
   PlaygroundArgType,
   PlaygroundControlKind,
 } from '../../utils/playground'
+import {
+  isPrimitiveList,
+  kindOf,
+  resolveOptions,
+  type PlaygroundFieldsConfig,
+} from '../../utils/playgroundFields'
+import { ObjectControl, isListType } from './ObjectControl'
 
 export interface PropControlProps {
   name: string
@@ -13,7 +26,11 @@ export interface PropControlProps {
   argType: PlaygroundArgType
   value: unknown
   onChange: (value: unknown) => void
+  fields?: PlaygroundFieldsConfig
+  args?: Record<string, unknown>
 }
+
+const PRIMITIVE_LIST = /^(string|number)\[\]$|^Array<(string|number)>$/
 
 export const controlId = (name: string) => `playground-prop-${name}`
 
@@ -137,6 +154,8 @@ export const PropControl: React.FC<PropControlProps> = ({
   argType,
   onChange,
   value: raw,
+  fields,
+  args = {},
 }) => {
   const value =
     raw === undefined ? parseDefault(argType.table?.defaultValue?.summary) : raw
@@ -204,8 +223,54 @@ export const PropControl: React.FC<PropControlProps> = ({
           </code>
         </div>
       )
-    case 'json':
+    case 'json': {
+      const typeSummary = argType.table?.type?.summary?.trim()
+      const options = resolveOptions(fields?.$self, args)
+      const numeric =
+        /^number\[\]$|^Array<number>$/.test(typeSummary ?? '') ||
+        (Array.isArray(value) &&
+          value.length > 0 &&
+          value.every(item => typeof item === 'number'))
+      if (
+        (Array.isArray(value) &&
+          isPrimitiveList(value) &&
+          (value.length || PRIMITIVE_LIST.test(typeSummary ?? ''))) ||
+        (value === undefined && PRIMITIVE_LIST.test(typeSummary ?? ''))
+      )
+        return (
+          <TagInput
+            id={controlId(name)}
+            label={name}
+            inputSize="sm"
+            fullWidth
+            options={options}
+            value={Array.isArray(value) ? value.map(String) : []}
+            validate={
+              numeric
+                ? tag => !Number.isNaN(Number(tag)) || 'Enter a number'
+                : undefined
+            }
+            onChange={tags => onChange(numeric ? tags.map(Number) : tags)}
+          />
+        )
+      const kind = kindOf(value)
+      if (
+        kind === 'array' ||
+        kind === 'object' ||
+        (kind === 'empty' && (isListType(typeSummary) || fields))
+      )
+        return (
+          <ObjectControl
+            name={name}
+            value={value}
+            typeSummary={typeSummary}
+            fields={fields}
+            args={args}
+            onChange={onChange}
+          />
+        )
       return <JsonControl name={name} value={value} onChange={onChange} />
+    }
     default:
       return (
         <DraftInput

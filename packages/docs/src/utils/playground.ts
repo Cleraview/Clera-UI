@@ -167,18 +167,59 @@ const IDENTIFIER = /^[A-Za-z_$][\w$]*$/
 const quote = (text: string) =>
   /['\\\n]/.test(text) ? JSON.stringify(text) : `'${text}'`
 
-const toLiteral = (value: unknown): string => {
+const COMPONENT_NAME = /^[A-Z][\w$]*$/
+
+const INLINE_LIMIT = 60
+
+const componentName = (value: unknown) => {
+  if (typeof value !== 'function') return null
+  const named = value as { displayName?: string; name?: string }
+  const name = named.displayName || named.name || ''
+  return COMPONENT_NAME.test(name) ? name : null
+}
+
+const printable = (value: unknown) =>
+  value !== undefined &&
+  !isElementLike(value) &&
+  (typeof value !== 'function' || componentName(value) !== null)
+
+const wrapParts = (
+  parts: string[],
+  depth: number,
+  [open, close]: [string, string],
+  spaced: boolean
+) => {
+  if (!parts.length) return `${open}${close}`
+  const inline = spaced
+    ? `${open} ${parts.join(', ')} ${close}`
+    : `${open}${parts.join(', ')}${close}`
+  if (inline.length <= INLINE_LIMIT && !inline.includes('\n')) return inline
+  const pad = '  '.repeat(depth + 1)
+  return `${open}\n${parts.map(part => `${pad}${part}`).join(',\n')},\n${'  '.repeat(depth)}${close}`
+}
+
+const toLiteral = (value: unknown, depth = 0): string => {
   if (typeof value === 'string') return quote(value)
-  if (Array.isArray(value)) return `[${value.map(toLiteral).join(', ')}]`
-  if (typeof value === 'object' && value !== null) {
-    const entries = Object.entries(value)
-      .filter(([, item]) => item !== undefined && typeof item !== 'function')
-      .map(
-        ([key, item]) =>
-          `${IDENTIFIER.test(key) ? key : JSON.stringify(key)}: ${toLiteral(item)}`
-      )
-    return entries.length ? `{ ${entries.join(', ')} }` : '{}'
-  }
+  if (typeof value === 'function') return componentName(value) ?? 'undefined'
+  if (Array.isArray(value))
+    return wrapParts(
+      value.filter(printable).map(item => toLiteral(item, depth + 1)),
+      depth,
+      ['[', ']'],
+      false
+    )
+  if (typeof value === 'object' && value !== null)
+    return wrapParts(
+      Object.entries(value)
+        .filter(([, item]) => printable(item))
+        .map(
+          ([key, item]) =>
+            `${IDENTIFIER.test(key) ? key : JSON.stringify(key)}: ${toLiteral(item, depth + 1)}`
+        ),
+      depth,
+      ['{', '}'],
+      true
+    )
   return value === undefined ? 'undefined' : JSON.stringify(value)
 }
 
@@ -247,7 +288,6 @@ export const buildPlaygroundCode = ({
     `import { ${name} } from '${code.importPath ?? '@clera/ui'}'`,
     ...(code.imports ?? []),
   ]
-  const hooks: string[] = code.hooks?.length ? [code.hooks.join('\n')] : []
   const guards: string[] = []
   const props: string[] = []
   const handlers: string[] = []
@@ -259,6 +299,9 @@ export const buildPlaygroundCode = ({
         args[key] ?? parseDefault(argTypes[key]?.table?.defaultValue?.summary)
       )
     )
+  const hooks: string[] = code.hooks?.length
+    ? [code.hooks.map(fill).join('\n')]
+    : []
 
   const keys = [
     ...Object.keys(argTypes),
@@ -339,11 +382,11 @@ export const buildPlaygroundCode = ({
     }
     if (isDefaultValue(value, argType)) return
     const formatted = formatProp(key, value)
-    if (formatted) props.push(formatted)
+    if (formatted) props.push(...formatted.split('\n'))
   })
 
   nested.forEach((value, parent) =>
-    props.push(`${parent}={${toLiteral(value)}}`)
+    props.push(...`${parent}={${toLiteral(value)}}`.split('\n'))
   )
 
   const attributes = [...props, ...handlers]
