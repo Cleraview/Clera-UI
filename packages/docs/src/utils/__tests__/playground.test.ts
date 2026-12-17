@@ -311,7 +311,7 @@ describe('buildPlaygroundCode objects and mapped children', () => {
       code: { props: { children: { card: { jsx: '<div>\n  Card\n</div>' } } } },
     })
     expect(code).toContain(
-      `items={[{ label: "a, b", href: "#a" }, { "data-x": 1 }]}`
+      `items={[{ label: 'a, b', href: '#a' }, { "data-x": 1 }]}`
     )
     expect(code).toContain(
       [
@@ -371,7 +371,7 @@ it('folds dotted deep-control args into one object prop', () => {
       'badge.spacing': { table: { defaultValue: { summary: 'md' } } },
     },
   })
-  expect(code).toContain('badge={{ label: "Agile", size: "sm" }}')
+  expect(code).toContain("badge={{ label: 'Agile', size: 'sm' }}")
 })
 
 it('keeps repeated lines inside one hook block and drops duplicate blocks', () => {

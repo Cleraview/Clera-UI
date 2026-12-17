@@ -164,7 +164,11 @@ const isElementLike = (value: unknown) =>
 
 const IDENTIFIER = /^[A-Za-z_$][\w$]*$/
 
+const quote = (text: string) =>
+  /['\\\n]/.test(text) ? JSON.stringify(text) : `'${text}'`
+
 const toLiteral = (value: unknown): string => {
+  if (typeof value === 'string') return quote(value)
   if (Array.isArray(value)) return `[${value.map(toLiteral).join(', ')}]`
   if (typeof value === 'object' && value !== null) {
     const entries = Object.entries(value)
@@ -178,10 +182,8 @@ const toLiteral = (value: unknown): string => {
   return value === undefined ? 'undefined' : JSON.stringify(value)
 }
 
-const literal = (value: unknown) => {
-  if (typeof value === 'string' && !/['\\\n]/.test(value)) return `'${value}'`
-  return value === undefined ? 'undefined' : toLiteral(value)
-}
+const literal = (value: unknown) =>
+  value === undefined ? 'undefined' : toLiteral(value)
 
 const formatProp = (name: string, value: unknown): string | null => {
   if (typeof value === 'boolean') return value ? name : `${name}={false}`
