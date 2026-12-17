@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { Input, RadioGroup, Select, Switch } from '@ui/components/form'
 import { cn } from '@ui/utils/tailwind'
 import { parseDefault } from '../../utils/playground'
@@ -77,6 +77,60 @@ const JsonControl = ({
   )
 }
 
+export const DRAFT_DELAY_MS = 150
+
+const toText = (value: unknown) =>
+  value === undefined || value === null ? '' : String(value)
+
+const DraftInput = ({
+  name,
+  type,
+  value,
+  parse,
+  onChange,
+}: Pick<PropControlProps, 'name' | 'value' | 'onChange'> & {
+  type?: string
+  parse: (text: string) => unknown
+}) => {
+  const external = toText(value)
+  const [draft, setDraft] = useState(external)
+  const sent = useRef(external)
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
+
+  useEffect(() => {
+    if (external === sent.current) return
+    sent.current = external
+    setDraft(external)
+  }, [external])
+
+  useEffect(() => () => clearTimeout(timer.current), [])
+
+  const flush = (text: string) => {
+    clearTimeout(timer.current)
+    if (text === sent.current) return
+    sent.current = text
+    onChange(parse(text))
+  }
+
+  return (
+    <Input
+      id={controlId(name)}
+      label=""
+      inputSize="sm"
+      fullWidth
+      type={type}
+      value={draft}
+      onChange={event => {
+        const text = event.target.value
+        setDraft(text)
+        clearTimeout(timer.current)
+        timer.current = setTimeout(() => flush(text), DRAFT_DELAY_MS)
+      }}
+      onBlur={() => flush(draft)}
+    />
+  )
+}
+
 export const PropControl: React.FC<PropControlProps> = ({
   name,
   kind,
@@ -112,34 +166,27 @@ export const PropControl: React.FC<PropControlProps> = ({
     case 'radio': {
       const options = optionsOf(argType)
       return (
-        <div role="group" aria-label={name}>
-          <RadioGroup
-            name={controlId(name)}
-            inputSize="sm"
-            layout={options.length > 4 ? 'vertical' : 'horizontal'}
-            gap="md"
-            className="flex-wrap"
-            options={options}
-            value={value === undefined ? '' : String(value)}
-            onChange={onChange}
-          />
-        </div>
+        <RadioGroup
+          aria-label={name}
+          name={controlId(name)}
+          inputSize="sm"
+          layout={options.length > 4 ? 'vertical' : 'horizontal'}
+          gap="md"
+          className="flex-wrap"
+          options={options}
+          value={value === undefined ? '' : String(value)}
+          onChange={onChange}
+        />
       )
     }
     case 'number':
       return (
-        <Input
-          id={controlId(name)}
-          label=""
-          inputSize="sm"
-          fullWidth
+        <DraftInput
+          name={name}
           type="number"
-          value={value === undefined ? '' : String(value)}
-          onChange={event =>
-            onChange(
-              event.target.value === '' ? undefined : Number(event.target.value)
-            )
-          }
+          value={value}
+          onChange={onChange}
+          parse={text => (text === '' ? undefined : Number(text))}
         />
       )
     case 'color':
@@ -161,13 +208,11 @@ export const PropControl: React.FC<PropControlProps> = ({
       return <JsonControl name={name} value={value} onChange={onChange} />
     default:
       return (
-        <Input
-          id={controlId(name)}
-          label=""
-          inputSize="sm"
-          fullWidth
-          value={value === undefined || value === null ? '' : String(value)}
-          onChange={event => onChange(event.target.value)}
+        <DraftInput
+          name={name}
+          value={value}
+          onChange={onChange}
+          parse={text => text}
         />
       )
   }

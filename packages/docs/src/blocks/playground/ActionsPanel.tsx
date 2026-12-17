@@ -23,8 +23,13 @@ export const ActionsPanel: React.FC<ActionsPanelProps> = ({
 }) => (
   <div data-testid="playground-actions" className="flex flex-col">
     <div className="flex items-center justify-between pb-space-sm">
-      <span className="text-label-sm! text-ds-subtle">
+      <span
+        role="status"
+        aria-live="polite"
+        className="text-label-sm! text-ds-subtle"
+      >
         {entries.length} {entries.length === 1 ? 'event' : 'events'}
+        {entries[0] ? `, last ${entries[0].name}` : ''}
       </span>
       <Button
         type="button"

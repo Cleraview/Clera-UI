@@ -1,6 +1,5 @@
 import React from 'react'
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
 import { Playground } from '../Playground'
 import { STORY_EVENTS } from '../usePlaygroundStory'
 
@@ -82,7 +81,7 @@ beforeEach(() => {
 })
 
 const openPanel = async (label: RegExp) =>
-  userEvent.click(
+  fireEvent.click(
     within(screen.getByRole('toolbar', { name: 'Playground tools' })).getByRole(
       'button',
       { name: label }
@@ -100,14 +99,14 @@ describe('Playground', () => {
     render(<Playground of={of} />)
     const frame = screen.getByTestId('playground-frame')
     expect(frame).toHaveStyle({ width: '100%' })
-    await userEvent.click(screen.getByRole('button', { name: 'Mobile 375px' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Mobile 375px' }))
     expect(frame).toHaveStyle({ width: '375px' })
     expect(screen.getByText('375px')).toBeInTheDocument()
   })
 
   it('zooms in, out and resets', () => {
     render(<Playground of={of} />)
-    const reset = screen.getByRole('button', { name: 'Reset zoom' })
+    const reset = screen.getByRole('button', { name: /zoom, reset/ })
     fireEvent.click(screen.getByRole('button', { name: 'Zoom in' }))
     expect(reset).toHaveTextContent('125%')
     fireEvent.click(screen.getByRole('button', { name: 'Zoom out' }))
@@ -129,9 +128,11 @@ describe('Playground', () => {
   it('sends prop changes to the story', async () => {
     render(<Playground of={of} />)
     await openPanel(/Props/)
-    fireEvent.change(screen.getByLabelText('title'), {
+    const field = screen.getByLabelText('title')
+    fireEvent.change(field, {
       target: { value: 'Saved' },
     })
+    fireEvent.blur(field)
     expect(emit).toHaveBeenCalledWith(STORY_EVENTS.update, {
       storyId: 'ui-alert--solid',
       updatedArgs: { title: 'Saved' },
@@ -146,7 +147,7 @@ describe('Playground', () => {
       args: { ...mockStory.initialArgs, title: 'Changed' },
     })
     expect(screen.getByLabelText('title')).toHaveValue('Changed')
-    await userEvent.click(screen.getByRole('button', { name: 'Reset title' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Reset title' }))
     expect(emit).toHaveBeenCalledWith(STORY_EVENTS.reset, {
       storyId: 'ui-alert--solid',
       argNames: ['title'],
@@ -166,9 +167,7 @@ describe('Playground', () => {
     expect(within(log).getAllByRole('listitem')).toHaveLength(1)
     expect(within(log).getByText('onClose')).toBeInTheDocument()
 
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Show alert again' })
-    )
+    fireEvent.click(screen.getByRole('button', { name: 'Show alert again' }))
     expect(
       screen.queryByRole('button', { name: 'Show alert again' })
     ).not.toBeInTheDocument()
@@ -181,5 +180,40 @@ describe('Playground', () => {
     expect(within(code).getByText('Install the package')).toBeInTheDocument()
     expect(code).toHaveTextContent('export function AlertExample()')
     expect(code).toHaveTextContent('onClose={() => setOpen(false)}')
+  })
+
+  it('moves between drawer tabs with the arrow keys', async () => {
+    render(<Playground of={of} />)
+    await openPanel(/Props/)
+    const props = screen.getByRole('tab', { name: 'Props' })
+    expect(props).toHaveAttribute('tabindex', '0')
+    expect(screen.getByRole('tab', { name: 'Code' })).toHaveAttribute(
+      'tabindex',
+      '-1'
+    )
+    props.focus()
+    fireEvent.keyDown(props, { key: 'ArrowRight' })
+    const actions = screen.getByRole('tab', { name: /Actions/ })
+    expect(actions).toHaveAttribute('aria-selected', 'true')
+    expect(actions).toHaveFocus()
+    expect(screen.getByRole('tabpanel')).toHaveAttribute(
+      'aria-labelledby',
+      actions.id
+    )
+    fireEvent.keyDown(actions, { key: 'End' })
+    expect(screen.getByRole('tab', { name: 'Code' })).toHaveFocus()
+  })
+
+  it('marks active tools with the shared active style', async () => {
+    render(<Playground of={of} />)
+    expect(screen.getByRole('button', { name: 'Fill' })).toHaveClass(
+      'text-ds-accent-violet!'
+    )
+    await openPanel(/Props/)
+    const toolbar = screen.getByRole('toolbar', { name: 'Playground tools' })
+    expect(within(toolbar).getByRole('button', { name: /Props/ })).toHaveClass(
+      'bg-ds-selected!',
+      'text-ds-accent-violet!'
+    )
   })
 })

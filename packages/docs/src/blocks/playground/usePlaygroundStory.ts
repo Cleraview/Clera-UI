@@ -47,9 +47,13 @@ export const usePlaygroundStory = (
 ): PlaygroundStoryState => {
   const context = useContext(DocsContext)
   const { story } = useOf(of, ['story'])
-  const [args, setArgs] = useState<PlaygroundArgs>(
-    () => context.getStoryContext(story).args
-  )
+  const [args, setArgs] = useState<PlaygroundArgs>(() => {
+    const storyContext = context.getStoryContext(story) as {
+      args: PlaygroundArgs
+      unmappedArgs?: PlaygroundArgs
+    }
+    return storyContext.unmappedArgs ?? storyContext.args
+  })
 
   useEffect(() => {
     const onUpdated = ({

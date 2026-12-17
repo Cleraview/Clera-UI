@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react'
+import React, { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Story } from '@storybook/addon-docs/blocks'
 import {
   FiCode,
@@ -26,6 +26,7 @@ import {
   isActionArg,
   summarizePayload,
 } from '../../utils/playground'
+import { activeItemClass, focusRingClass } from '../layout'
 import { ActionsPanel } from './ActionsPanel'
 import { CodePanel } from './CodePanel'
 import { PropsPanel } from './PropsPanel'
@@ -104,7 +105,7 @@ const ToolButton = ({
       disabled={disabled}
       onClick={onClick}
       icon={children}
-      className={cn(active && 'bg-ds-selected! text-ds-selected!')}
+      className={cn(active && activeItemClass)}
     />
   </Tooltip>
 )
@@ -229,6 +230,26 @@ export const Playground: React.FC<PlaygroundProps> = ({ of, height = 360 }) => {
     })
   }, [name, args, argTypes, parameters])
 
+  const baseId = useId()
+  const tabListRef = useRef<HTMLDivElement>(null)
+
+  const onTabKeyDown = (event: React.KeyboardEvent, index: number) => {
+    const last = PANEL_TABS.length - 1
+    const keys: Record<string, number> = {
+      ArrowRight: index === last ? 0 : index + 1,
+      ArrowLeft: index === 0 ? last : index - 1,
+      Home: 0,
+      End: last,
+    }
+    const next = keys[event.key]
+    if (next === undefined) return
+    event.preventDefault()
+    setPanel(PANEL_TABS[next].id)
+    tabListRef.current
+      ?.querySelectorAll<HTMLButtonElement>('[role="tab"]')
+      [next]?.focus()
+  }
+
   const togglePanel = (tab: PanelTab) =>
     setPanel(current => (current === tab ? null : tab))
 
@@ -282,9 +303,12 @@ export const Playground: React.FC<PlaygroundProps> = ({ of, height = 360 }) => {
             </ToolButton>
             <button
               type="button"
-              aria-label="Reset zoom"
+              aria-label={`${Math.round(zoom * 100)}% zoom, reset to 100%`}
               onClick={() => setZoomIndex(ZOOM_STEPS.indexOf(1))}
-              className="min-w-12 cursor-pointer rounded px-space-xs text-label-sm! text-ds-default tabular-nums hover:bg-ds-neutral-hovered"
+              className={cn(
+                'min-h-6 min-w-12 cursor-pointer rounded px-space-xs text-label-sm! text-ds-default tabular-nums hover:bg-ds-neutral-hovered',
+                focusRingClass
+              )}
             >
               {Math.round(zoom * 100)}%
             </button>
@@ -336,9 +360,7 @@ export const Playground: React.FC<PlaygroundProps> = ({ of, height = 360 }) => {
               icon={<FiSliders />}
               aria-pressed={panel === 'props'}
               onClick={() => togglePanel('props')}
-              className={cn(
-                panel === 'props' && 'bg-ds-selected! text-ds-selected!'
-              )}
+              className={cn(panel === 'props' && activeItemClass)}
             >
               Props
             </Button>
@@ -350,13 +372,14 @@ export const Playground: React.FC<PlaygroundProps> = ({ of, height = 360 }) => {
               icon={<FiZap />}
               aria-pressed={panel === 'actions'}
               onClick={() => togglePanel('actions')}
-              className={cn(
-                panel === 'actions' && 'bg-ds-selected! text-ds-selected!'
-              )}
+              className={cn(panel === 'actions' && activeItemClass)}
             >
               Actions
               {entries.length > 0 && (
-                <span className="ml-1.5 rounded-full bg-ds-primary-bold px-1.5 text-label-xs! text-ds-inverse tabular-nums">
+                <span
+                  aria-label={`${entries.length} events`}
+                  className="ml-1.5 rounded-full bg-ds-primary-bold px-1.5 text-label-xs! text-ds-inverse tabular-nums"
+                >
                   {entries.length}
                 </span>
               )}
@@ -420,22 +443,28 @@ export const Playground: React.FC<PlaygroundProps> = ({ of, height = 360 }) => {
         title={`${name} playground`}
       >
         <div
+          ref={tabListRef}
           role="tablist"
           aria-label="Playground panels"
           className="flex gap-space-lg border-b border-ds-default px-space-md"
         >
-          {PANEL_TABS.map(tab => {
+          {PANEL_TABS.map((tab, index) => {
             const selected = panel === tab.id
             return (
               <button
                 key={tab.id}
                 type="button"
                 role="tab"
+                id={`${baseId}-tab-${tab.id}`}
                 aria-selected={selected}
+                aria-controls={`${baseId}-panel`}
+                tabIndex={selected ? 0 : -1}
                 onClick={() => setPanel(tab.id)}
+                onKeyDown={event => onTabKeyDown(event, index)}
                 className={cn(
-                  '-mb-px cursor-pointer border-b-2 border-transparent py-space-sm text-label-md font-semibold text-ds-subtle transition-colors hover:text-ds-default',
-                  selected && 'border-ds-selected text-ds-default'
+                  '-mb-px min-h-6 cursor-pointer rounded-t-sm border-b-2 border-transparent py-space-sm text-label-md font-semibold text-ds-subtle transition-colors hover:text-ds-default',
+                  focusRingClass,
+                  selected && 'border-ds-selected text-ds-accent-violet'
                 )}
               >
                 {tab.label}
@@ -448,7 +477,13 @@ export const Playground: React.FC<PlaygroundProps> = ({ of, height = 360 }) => {
             )
           })}
         </div>
-        <div role="tabpanel" className="flex-1 overflow-auto p-space-md">
+        <div
+          id={`${baseId}-panel`}
+          role="tabpanel"
+          aria-labelledby={panel ? `${baseId}-tab-${panel}` : undefined}
+          tabIndex={0}
+          className={cn('flex-1 overflow-auto p-space-md', focusRingClass)}
+        >
           {panel === 'props' && (
             <PropsPanel
               args={args}

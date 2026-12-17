@@ -1,6 +1,5 @@
-import { fireEvent, render, screen } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
-import { PropControl } from '../PropControl'
+import { act, fireEvent, render, screen } from '@testing-library/react'
+import { DRAFT_DELAY_MS, PropControl } from '../PropControl'
 
 describe('PropControl', () => {
   it('toggles booleans with our Switch', async () => {
@@ -14,7 +13,7 @@ describe('PropControl', () => {
         onChange={onChange}
       />
     )
-    await userEvent.click(screen.getByRole('switch'))
+    fireEvent.click(screen.getByRole('switch'))
     expect(onChange).toHaveBeenCalledWith(true)
   })
 
@@ -31,13 +30,15 @@ describe('PropControl', () => {
         onChange={jest.fn()}
       />
     )
-    const [auto, start] = screen.getAllByRole('radio')
-    expect(auto).toHaveAttribute('value', 'auto')
-    expect(auto).toBeChecked()
-    expect(start).not.toBeChecked()
+    expect(
+      screen.getByRole('radiogroup', { name: 'align' })
+    ).toBeInTheDocument()
+    expect(screen.getByRole('radio', { name: 'auto' })).toBeChecked()
+    expect(screen.getByRole('radio', { name: 'start' })).not.toBeChecked()
   })
 
-  it('parses numbers and clears them to undefined', () => {
+  it('parses numbers and clears them to undefined after a pause', () => {
+    jest.useFakeTimers()
     const onChange = jest.fn()
     const { container } = render(
       <PropControl
@@ -50,9 +51,76 @@ describe('PropControl', () => {
     )
     const input = container.querySelector('input') as HTMLInputElement
     fireEvent.change(input, { target: { value: '4' } })
+    expect(input).toHaveValue(4)
+    expect(onChange).not.toHaveBeenCalled()
+    act(() => jest.advanceTimersByTime(DRAFT_DELAY_MS))
     expect(onChange).toHaveBeenLastCalledWith(4)
     fireEvent.change(input, { target: { value: '' } })
+    act(() => jest.advanceTimersByTime(DRAFT_DELAY_MS))
     expect(onChange).toHaveBeenLastCalledWith(undefined)
+    jest.useRealTimers()
+  })
+
+  it('shows typed text right away, sends it once and follows resets', () => {
+    jest.useFakeTimers()
+    const onChange = jest.fn()
+    const { container, rerender } = render(
+      <PropControl
+        name="title"
+        kind="text"
+        argType={{}}
+        value="Hi"
+        onChange={onChange}
+      />
+    )
+    const input = container.querySelector('input') as HTMLInputElement
+    fireEvent.change(input, { target: { value: 'Hi t' } })
+    fireEvent.change(input, { target: { value: 'Hi th' } })
+    fireEvent.change(input, { target: { value: 'Hi there' } })
+    expect(input).toHaveValue('Hi there')
+    act(() => jest.advanceTimersByTime(DRAFT_DELAY_MS))
+    expect(onChange).toHaveBeenCalledTimes(1)
+    expect(onChange).toHaveBeenCalledWith('Hi there')
+
+    rerender(
+      <PropControl
+        name="title"
+        kind="text"
+        argType={{}}
+        value="Hi there"
+        onChange={onChange}
+      />
+    )
+    expect(input).toHaveValue('Hi there')
+
+    rerender(
+      <PropControl
+        name="title"
+        kind="text"
+        argType={{}}
+        value="Hi"
+        onChange={onChange}
+      />
+    )
+    expect(input).toHaveValue('Hi')
+    jest.useRealTimers()
+  })
+
+  it('sends pending text on blur', () => {
+    const onChange = jest.fn()
+    const { container } = render(
+      <PropControl
+        name="title"
+        kind="text"
+        argType={{}}
+        value=""
+        onChange={onChange}
+      />
+    )
+    const input = container.querySelector('input') as HTMLInputElement
+    fireEvent.change(input, { target: { value: 'Saved' } })
+    fireEvent.blur(input)
+    expect(onChange).toHaveBeenCalledWith('Saved')
   })
 
   it('commits valid JSON on blur and flags invalid JSON', () => {

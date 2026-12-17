@@ -2,6 +2,8 @@ import React from 'react'
 import { FiInfo, FiRotateCcw } from 'react-icons/fi'
 import { Button } from '@ui/components/button'
 import { Tooltip } from '@ui/components/tooltip'
+import { cn } from '@ui/utils/tailwind'
+import { focusRingClass } from '../layout'
 import { resolveControl, splitDescription } from '../../utils/playground'
 import { PropControl, controlId } from './PropControl'
 import type { PlaygroundArgTypes, PlaygroundArgs } from './types'
@@ -82,7 +84,10 @@ export const PropsPanel: React.FC<PropsPanelProps> = ({
                         type="button"
                         aria-label={`Reset ${name}`}
                         onClick={() => onReset([name])}
-                        className="flex cursor-pointer rounded p-0.5 text-ds-subtle hover:bg-ds-neutral-hovered hover:text-ds-default"
+                        className={cn(
+                          'flex size-6 cursor-pointer items-center justify-center rounded text-ds-subtle hover:bg-ds-neutral-hovered hover:text-ds-default',
+                          focusRingClass
+                        )}
                       >
                         <FiRotateCcw className="size-3" />
                       </button>
@@ -110,7 +115,10 @@ export const PropsPanel: React.FC<PropsPanelProps> = ({
                       <button
                         type="button"
                         aria-label={`More about ${name}`}
-                        className="mt-0.5 flex shrink-0 cursor-help text-ds-subtle hover:text-ds-default"
+                        className={cn(
+                          '-my-1 flex size-6 shrink-0 cursor-help items-center justify-center rounded text-ds-subtle hover:text-ds-default',
+                          focusRingClass
+                        )}
                       >
                         <FiInfo className="size-3.5" />
                       </button>
