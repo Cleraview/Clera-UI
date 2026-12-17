@@ -11,8 +11,8 @@ export type { InputProps, MaskedInputProps } from './input'
 export { Select } from './select'
 export type { SelectOption, SelectProps } from './select'
 
-export { Checkbox } from './checkbox'
-export type { CheckboxProps } from './checkbox'
+export { Checkbox, CheckboxGroup } from './checkbox'
+export type { CheckboxProps, CheckboxGroupProps } from './checkbox'
 
 export { AsyncComboBox, ComboBox } from './combobox'
 export type {
