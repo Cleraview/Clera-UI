@@ -133,6 +133,51 @@ A panel that slides in from the side of the screen to display additional content
         `} />
       </Canvas.Source>
     </Canvas>
+
+    <br />
+
+    ## **Without Overlay**
+
+    Set `modal` to `false` to open the drawer with no overlay. The page stays scrollable and clickable, which suits side panels that people use while they keep working, like filters or settings that update a preview.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={DrawerStories.WithoutOverlay} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import { useState } from 'react'
+          import { Button, Drawer } from '@clera/ui'
+
+          export function FilterDrawer() {
+            const [open, setOpen] = useState(false)
+            const [count, setCount] = useState(0)
+
+            return (
+              <div className="flex items-center gap-3">
+                <Button onClick={() => setOpen(true)}>Open Drawer</Button>
+                <Button variant="outlinePrimary" onClick={() => setCount(count + 1)}>
+                  Clicked {count} times
+                </Button>
+
+                <Drawer
+                  open={open}
+                  onClose={() => setOpen(false)}
+                  position="right"
+                  modal={false}
+                  title="Filters"
+                >
+                  <Drawer.Content position="right">
+                    The page behind stays usable while this drawer is open.
+                  </Drawer.Content>
+                </Drawer>
+              </div>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
   </div>
 
   <div>
@@ -141,7 +186,8 @@ A panel that slides in from the side of the screen to display additional content
         { id: "overview", label: "Overview" },
         { id: "default", label: "Default" },
         { id: "left-position", label: "Left Position" },
-        { id: "full-screen", label: "Full Screen" }
+        { id: "full-screen", label: "Full Screen" },
+        { id: "without-overlay", label: "Without Overlay" }
       ]}
     />
   </div>

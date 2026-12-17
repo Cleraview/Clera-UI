@@ -1,5 +1,7 @@
 export const styles = {
   portal: 'fixed inset-0 z-[9999]',
+  portalModeless: 'pointer-events-none',
+  drawerModeless: 'pointer-events-auto',
   overlay: 'absolute inset-0',
   overlayBlur: 'backdrop-blur-ds-overlay',
   overlayTint: 'absolute inset-0 bg-ds-elevation-surface-overlay',

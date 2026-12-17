@@ -20,6 +20,7 @@ export type DrawerProps = {
   showCloseButton?: boolean
   closeIcon?: ReactNode
   fullScreen?: boolean
+  modal?: boolean
 }
 
 type DrawerSubcomponents = {
@@ -44,6 +45,7 @@ const Drawer: React.FC<DrawerProps> & DrawerSubcomponents = ({
   showCloseButton = true,
   closeIcon,
   fullScreen = false,
+  modal = true,
 }) => {
   const [isMounted, setIsMounted] = useState(false)
   const [isVisible, setIsVisible] = useState(false)
@@ -92,35 +94,41 @@ const Drawer: React.FC<DrawerProps> & DrawerSubcomponents = ({
   }, [onClose])
 
   useEffect(() => {
+    if (!modal) return
     document.body.style.overflow = open ? 'hidden' : ''
     return () => {
       document.body.style.overflow = ''
     }
-  }, [open])
+  }, [open, modal])
 
   if (!isMounted) return null
 
   return (
-    <Portal.Root className={styles.portal}>
-      <div
-        data-testid="drawer-overlay"
-        className={cn(styles.overlay, blur && styles.overlayBlur)}
-        style={{
-          opacity: isVisible ? 1 : 0,
-          transition: `opacity ${duration}ms ease-out`,
-          pointerEvents: isVisible ? 'auto' : 'none',
-        }}
-        onClick={onClose}
-      >
+    <Portal.Root className={cn(styles.portal, !modal && styles.portalModeless)}>
+      {modal && (
         <div
-          className={styles.overlayTint}
-          style={{ opacity: overlayOpacity }}
-        />
-      </div>
+          data-testid="drawer-overlay"
+          className={cn(styles.overlay, blur && styles.overlayBlur)}
+          style={{
+            opacity: isVisible ? 1 : 0,
+            transition: `opacity ${duration}ms ease-out`,
+            pointerEvents: isVisible ? 'auto' : 'none',
+          }}
+          onClick={onClose}
+        >
+          <div
+            className={styles.overlayTint}
+            style={{ opacity: overlayOpacity }}
+          />
+        </div>
+      )}
 
       <div
         ref={drawerRef}
-        className={styles.drawer}
+        role="dialog"
+        aria-modal={modal}
+        aria-label={title}
+        className={cn(styles.drawer, !modal && styles.drawerModeless)}
         style={{
           ...getPositionStyles(position, fullScreen, size),
           ...getTransformStyles(position, isVisible),

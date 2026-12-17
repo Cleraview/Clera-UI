@@ -62,6 +62,15 @@ const meta: Meta<typeof Drawer> = {
         defaultValue: { summary: 'true' },
       },
     },
+    modal: {
+      control: 'boolean',
+      description:
+        'When false, the drawer opens without an overlay and leaves the page scrollable and clickable, so people can keep working next to it. Escape still closes it.',
+      table: {
+        type: { summary: 'boolean' },
+        defaultValue: { summary: 'true' },
+      },
+    },
     title: {
       control: 'text',
       description: 'The title of the drawer',
@@ -187,6 +196,35 @@ export const FullScreen: Story = {
               className="[&>*]:text-ds-default"
               dangerouslySetInnerHTML={{ __html: args.children }}
             />
+          </Drawer.Content>
+        </Drawer>
+      </div>
+    )
+  },
+}
+
+export const WithoutOverlay: Story = {
+  args: {
+    position: 'right',
+    modal: false,
+    title: 'Filters',
+  },
+  render: args => {
+    const [open, setOpen] = useState(args.open)
+    const [count, setCount] = useState(0)
+
+    return (
+      <div className="flex items-center gap-space-sm">
+        <Button onClick={() => setOpen(true)}>Open Drawer</Button>
+        <Button variant="outlinePrimary" onClick={() => setCount(count + 1)}>
+          Clicked {count} times
+        </Button>
+
+        <Drawer {...args} open={open} onClose={() => setOpen(false)}>
+          <Drawer.Content position="right">
+            <p className="text-ds-default">
+              The page behind stays usable while this drawer is open.
+            </p>
           </Drawer.Content>
         </Drawer>
       </div>
