@@ -9,7 +9,25 @@ const meta: Meta<typeof Input> = {
   title: 'UI/Form/Input',
   component: Input,
   tags: [],
-  parameters: {},
+  parameters: {
+    playground: {
+      code: {
+        props: {
+          icon: {
+            none: null,
+            search: {
+              jsx: '<FiSearch />',
+              imports: ["import { FiSearch } from 'react-icons/fi'"],
+            },
+            user: {
+              jsx: '<FiUser />',
+              imports: ["import { FiUser } from 'react-icons/fi'"],
+            },
+          },
+        },
+      },
+    },
+  },
   argTypes: {
     fullWidth: {
       control: 'boolean',
@@ -84,8 +102,9 @@ const meta: Meta<typeof Input> = {
       description:
         'Icon node to render inside the input. Only works with types other than password.',
       table: { type: { summary: 'ReactNode' } },
-      options: ['search', 'user'],
+      options: ['none', 'search', 'user'],
       mapping: {
+        none: undefined,
         search: <FiSearch />,
         user: <FiUser />,
       },
@@ -407,4 +426,8 @@ export const AdvancedValidation: Story = {
       </div>
     )
   },
+}
+
+export const Playground: Story = {
+  args: { placeholder: 'Type something', icon: 'none' as never },
 }

@@ -10,6 +10,30 @@ const meta: Meta<typeof ContextMenu> = {
   tags: [],
   parameters: {
     layout: 'centered',
+    playground: {
+      code: {
+        hooks: [
+          'const items = [',
+          "  { label: 'Back', shortcut: '⌘[', value: 'back' },",
+          "  { label: 'Forward', shortcut: '⌘]', disabled: true, value: 'forward' },",
+          "  { label: 'Reload', shortcut: '⌘R', value: 'reload' },",
+          "  { type: 'separator' },",
+          "  { label: 'Save As...', shortcut: '⌘S', value: 'save-as' },",
+          "  { label: 'Print...', shortcut: '⌘P', value: 'print' },",
+          ']',
+        ],
+        bind: {
+          items: 'items',
+          trigger:
+            '<div className="h-36 w-72 border border-dashed">Right click here</div>',
+        },
+      },
+      actions: {
+        onSelect: {
+          code: { handler: "value => console.log('Selected', value)" },
+        },
+      },
+    },
   },
   argTypes: {
     width: {

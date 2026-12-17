@@ -1,7 +1,7 @@
 import { Meta, Story, ArgTypes, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
 import * as PaginationStories from "./Pagination.stories"
-import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { CompactRangePreview, EveryPagePreview, NoContextPreview, ShowTotalPreview, TableFooterScene } from "@/components/pagination/__stories__/paginationUsage"
 
 <Meta title="UI/Pagination" of={PaginationStories} />
@@ -806,6 +806,10 @@ Use the `Pagination` shortcut for the common case, or compose the parts for tabl
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={PaginationStories.Default} />
 </DocTab>
 
 </DocTabs>

@@ -1,7 +1,7 @@
 import { Meta, Story, ArgTypes, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
 import * as CommandStories from "./Command.stories"
-import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, TableOfContents, UsageScene } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, TableOfContents, UsageScene } from "@clera/docs"
 import { CommandPaletteScene, FlatPalettePreview, GroupedPalettePreview } from "@/components/command/__stories__/commandUsage"
 
 <Meta title="UI/Command" of={CommandStories} />
@@ -1192,6 +1192,10 @@ A `Command` is a powerful and flexible component for building command palettes, 
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={CommandStories.Playground} />
 </DocTab>
 
 </DocTabs>

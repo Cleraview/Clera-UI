@@ -1,7 +1,7 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
 import * as MaskedInputStories from "./MaskedInput.stories"
-import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { FixedFormatPreview, FreeTextMaskPreview, PaymentScene } from "@/components/form/input/__stories__/inputUsage"
 
 <Meta title="UI/Form/Input/Masked Input" of={MaskedInputStories} />
@@ -309,6 +309,10 @@ A component for accepting user input with predefined formatting. it is useful fo
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={MaskedInputStories.Playground} />
 </DocTab>
 
 </DocTabs>

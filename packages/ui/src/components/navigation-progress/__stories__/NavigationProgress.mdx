@@ -1,7 +1,7 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
 import * as NavigationProgressStories from "./NavigationProgress.stories"
-import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { ManyBarsPreview, OneBarPreview, PageChangeScene } from "@/components/navigation-progress/__stories__/navigationProgressUsage"
 
 <Meta title="UI/Progress/Navigation Progress" of={NavigationProgressStories} />
@@ -373,6 +373,10 @@ A thin bar across the top of the window that shows a page is loading after someo
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={NavigationProgressStories.Default} />
 </DocTab>
 
 </DocTabs>

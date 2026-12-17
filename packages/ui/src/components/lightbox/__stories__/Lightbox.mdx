@@ -1,7 +1,7 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
 import * as LightboxStories from "./Lightbox.stories"
-import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { CaptionedPreview, GalleryScene, NewTabPreview, OpenFromThumbnailPreview, UncaptionedPreview } from "@/components/lightbox/__stories__/lightboxUsage"
 
 <Meta title="UI/Lightbox" of={LightboxStories} />
@@ -581,6 +581,10 @@ A full screen viewer that pages through a set of photos.
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={LightboxStories.Playground} />
 </DocTab>
 
 </DocTabs>

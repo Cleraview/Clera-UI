@@ -1,7 +1,7 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
 import * as CardStories from "./Card.stories"
-import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { ArticleGridScene, ConsistentCardsPreview, LongCopyPreview, MixedCardsPreview, ShortCopyPreview } from "@/components/card/__stories__/cardUsage"
 
 <Meta title="UI/Card" of={CardStories} />
@@ -431,6 +431,10 @@ A flexible container for grouping and displaying related content.
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={CardStories.Playground} />
 </DocTab>
 
 </DocTabs>

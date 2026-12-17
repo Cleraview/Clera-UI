@@ -5,6 +5,11 @@ import { Radio } from '../Radio'
 import PromoSaleIcon from '@/assets/images/promo-sale.svg'
 import PromoVipIcon from '@/assets/images/promo-vip.svg'
 
+type PlaygroundRun = {
+  value: unknown
+  updateArgs: (args: Record<string, unknown>) => void
+}
+
 const meta: Meta<typeof RadioGroup> = {
   title: 'UI/Form/Radio/Radio Group',
   component: RadioGroup,
@@ -60,6 +65,28 @@ const meta: Meta<typeof RadioGroup> = {
   },
   parameters: {
     layout: 'centered',
+    playground: {
+      code: {
+        imports: ["import { Radio } from '@clera/ui'"],
+        children: [
+          '<Radio label="Monthly" value="monthly" />',
+          '<Radio label="Yearly" value="yearly" />',
+          '<Radio label="Lifetime" value="lifetime" />',
+        ],
+      },
+      actions: {
+        onChange: {
+          run: ({ value, updateArgs }: PlaygroundRun) =>
+            updateArgs({ value: value }),
+          code: {
+            imports: ["import { useState } from 'react'"],
+            hooks: ['const [value, setValue] = useState({{value}})'],
+            handler: 'setValue',
+            bind: { value: 'value' },
+          },
+        },
+      },
+    },
   },
 }
 export default meta
@@ -254,4 +281,15 @@ export const GroupsWithTitles: Story = {
       },
     },
   },
+}
+
+export const Playground: Story = {
+  args: { value: 'monthly', name: 'billingCycle' },
+  render: args => (
+    <RadioGroup {...args}>
+      <Radio label="Monthly" value="monthly" />
+      <Radio label="Yearly" value="yearly" />
+      <Radio label="Lifetime" value="lifetime" />
+    </RadioGroup>
+  ),
 }

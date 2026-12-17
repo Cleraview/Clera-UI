@@ -4,10 +4,32 @@ import { Checkbox } from '../Checkbox'
 import { Card } from '@/components/card'
 import { cn } from '@/utils/tailwind'
 
+type PlaygroundRun = {
+  value: unknown
+  updateArgs: (args: Record<string, unknown>) => void
+}
+
 const meta: Meta<typeof Checkbox> = {
   title: 'UI/Form/Checkbox',
   component: Checkbox,
   tags: ['dev'],
+  parameters: {
+    layout: 'centered',
+    playground: {
+      actions: {
+        onChange: {
+          run: ({ value, updateArgs }: PlaygroundRun) =>
+            updateArgs({ checked: value }),
+          code: {
+            imports: ["import { useState } from 'react'"],
+            hooks: ['const [checked, setChecked] = useState({{checked}})'],
+            handler: 'setChecked',
+            bind: { checked: 'checked' },
+          },
+        },
+      },
+    },
+  },
   argTypes: {
     label: {
       control: 'text',
@@ -61,9 +83,6 @@ const meta: Meta<typeof Checkbox> = {
       description: 'Additional CSS classes for custom styling.',
       table: { type: { summary: 'string' } },
     },
-  },
-  parameters: {
-    layout: 'centered',
   },
   args: {
     label: 'Accept terms and conditions',
@@ -171,4 +190,8 @@ export const Sizes: Story = {
       },
     },
   },
+}
+
+export const Playground: Story = {
+  args: { checked: false },
 }

@@ -14,6 +14,23 @@ const meta: Meta<typeof Button> = {
   component: Button,
   parameters: {
     layout: 'centered',
+    playground: {
+      code: {
+        props: {
+          icon: {
+            none: null,
+            user: {
+              jsx: '<FiUser />',
+              imports: ["import { FiUser } from 'react-icons/fi'"],
+            },
+            arrow: {
+              jsx: '<FiArrowRight />',
+              imports: ["import { FiArrowRight } from 'react-icons/fi'"],
+            },
+          },
+        },
+      },
+    },
   },
   tags: [],
   argTypes: {
@@ -273,4 +290,8 @@ export const Disabled: Story = {
       </div>
     )
   },
+}
+
+export const Playground: Story = {
+  args: { icon: 'none' as never },
 }

@@ -2,6 +2,11 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { Select } from '../Select'
 import { useState } from 'react'
 
+type PlaygroundRun = {
+  value: unknown
+  updateArgs: (args: Record<string, unknown>) => void
+}
+
 const meta: Meta<typeof Select> = {
   title: 'UI/Form/Select',
   component: Select,
@@ -9,6 +14,20 @@ const meta: Meta<typeof Select> = {
   parameters: {
     actions: { argTypesRegex: '^on.*' },
     layout: 'centered',
+    playground: {
+      actions: {
+        onChange: {
+          run: ({ value, updateArgs }: PlaygroundRun) =>
+            updateArgs({ value: value }),
+          code: {
+            imports: ["import { useState } from 'react'"],
+            hooks: ['const [value, setValue] = useState({{value}})'],
+            handler: 'setValue',
+            bind: { value: 'value' },
+          },
+        },
+      },
+    },
   },
   argTypes: {
     fullWidth: {
@@ -100,7 +119,7 @@ const meta: Meta<typeof Select> = {
       action: 'changed',
       description: 'Callback fired when the value is changed',
       table: {
-        type: { summary: '(event: ChangeEvent<HTMLSelectElement>) => void' },
+        type: { summary: '(value: string) => void' },
         defaultValue: { summary: '' },
       },
     },
@@ -193,5 +212,5 @@ export const NoLabel: Story = {
   },
 }
 export const Playground: Story = {
-  args: {},
+  args: { value: 'option2' },
 }

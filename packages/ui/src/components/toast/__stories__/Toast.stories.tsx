@@ -479,3 +479,81 @@ export const SonnerDemo: Story = {
     </div>
   ),
 }
+
+const TOAST_ICONS: Record<string, [string, string]> = {
+  info: ['AiOutlineInfoCircle', 'react-icons/ai'],
+  success: ['MdCheckCircle', 'react-icons/md'],
+  error: ['MdErrorOutline', 'react-icons/md'],
+}
+
+const toastCode = (args: Record<string, unknown>) => {
+  const icon = TOAST_ICONS[String(args.icon)]
+  const title = String(args.title || 'Notification')
+  const options = [
+    args.description && `description: ${JSON.stringify(args.description)},`,
+    icon && `icon: <${icon[0]} />,`,
+    args.variant &&
+      args.variant !== 'primary' &&
+      `variant: '${String(args.variant)}',`,
+    args.closable && 'closable: true,',
+  ].filter(Boolean)
+  const position = String(args.position ?? 'bottom-right')
+  const call = options.length
+    ? [
+        `customToast(${JSON.stringify(title)}, {`,
+        ...options.map(line => `  ${line}`),
+        '})',
+      ]
+    : [`customToast(${JSON.stringify(title)})`]
+  return [
+    "import { Button, SonnerToaster, customToast } from '@clera/ui'",
+    ...(icon ? [`import { ${icon[0]} } from '${icon[1]}'`] : []),
+    '',
+    'export function ToastExample() {',
+    '  const notify = () =>',
+    ...call.map(line => `    ${line}`),
+    '',
+    '  return (',
+    '    <>',
+    '      <Button onClick={notify}>Show notification</Button>',
+    `      <SonnerToaster position="${position}" />`,
+    '    </>',
+    '  )',
+    '}',
+    '',
+  ].join('\n')
+}
+
+export const Playground: Story = {
+  parameters: {
+    playground: { code: { template: toastCode } },
+  },
+  argTypes: {
+    rounded: { table: { disable: true } },
+    action: { table: { disable: true } },
+    onClose: { table: { disable: true } },
+    afterClose: { table: { disable: true } },
+    className: { table: { disable: true } },
+  },
+  args: { icon: 'none' as never },
+  render: args => (
+    <div className="space-y-4">
+      <Button
+        variant="outlineLight"
+        onClick={() =>
+          toast(args.title || 'Notification', {
+            description: args.description,
+            icon: args.icon,
+            variant: args.variant,
+            closable: args.closable,
+            position: args.position,
+            duration: 5000,
+          })
+        }
+      >
+        Show notification
+      </Button>
+      <SonnerToaster position={args.position} />
+    </div>
+  ),
+}

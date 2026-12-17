@@ -41,6 +41,42 @@ const meta: Meta<typeof Avatar> = {
   tags: ['dev'],
   parameters: {
     layout: 'centered',
+    playground: {
+      code: {
+        props: {
+          src: {
+            [people[0].src]: { jsx: '"/avatars/daniela-moore.jpg"' },
+          },
+          status: { none: null },
+          icon: {
+            none: null,
+            bot: {
+              jsx: '<FiCpu />',
+              imports: ["import { FiCpu } from 'react-icons/fi'"],
+            },
+            team: {
+              jsx: '<FiUsers />',
+              imports: ["import { FiUsers } from 'react-icons/fi'"],
+            },
+          },
+          badge: {
+            none: null,
+            verified: {
+              jsx: '<FiCheck strokeWidth={3} />',
+              imports: ["import { FiCheck } from 'react-icons/fi'"],
+            },
+            star: {
+              jsx: '<FiStar />',
+              imports: ["import { FiStar } from 'react-icons/fi'"],
+            },
+            zap: {
+              jsx: '<FiZap />',
+              imports: ["import { FiZap } from 'react-icons/fi'"],
+            },
+          },
+        },
+      },
+    },
   },
   argTypes: {
     src: {

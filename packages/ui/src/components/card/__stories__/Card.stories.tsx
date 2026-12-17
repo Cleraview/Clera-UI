@@ -40,6 +40,16 @@ const meta: Meta<typeof Card> = {
       enabled: true,
     },
     layout: 'centered',
+    playground: {
+      code: {
+        component: 'Card',
+        props: {
+          thumbnail: {
+            'Agile Image': { jsx: '"/images/agile-methodology.jpg"' },
+          },
+        },
+      },
+    },
   },
   argTypes: {
     title: {
@@ -436,3 +446,11 @@ export const CustomNode: Story = {
 }
 
 CustomNode.decorators = [CenteredDecorator]
+
+export const Playground: Story = {
+  args: {
+    metaItems: ['Product', '28.2025'],
+    metaLinkLabel: 'Read more',
+  },
+  decorators: [CenteredDecorator],
+}

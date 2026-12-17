@@ -1,7 +1,7 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
 import * as ToastStories from "./Toast.stories"
-import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { ArchivedScene, BriefPreview, ConfirmFirstPreview, CriticalPreview, UndoPreview } from "@/components/toast/__stories__/toastUsage"
 
 <Meta title="UI/Toast" of={ToastStories} />
@@ -561,6 +561,10 @@ A transient, non-blocking notification used to surface short status or feedback 
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={ToastStories.Playground} />
 </DocTab>
 
 </DocTabs>

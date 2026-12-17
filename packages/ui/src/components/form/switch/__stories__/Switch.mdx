@@ -1,7 +1,7 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
 import * as Switch from "./Switch.stories"
-import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { InstantPreview, NeedsSavePreview, SettingsScene } from "@/components/form/switch/__stories__/switchUsage"
 
 <Meta title="UI/Form/Switch" of={Switch} />
@@ -287,6 +287,10 @@ A component for toggling between two states, typically "on" and "off". It is com
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={Switch.Playground} />
 </DocTab>
 
 </DocTabs>

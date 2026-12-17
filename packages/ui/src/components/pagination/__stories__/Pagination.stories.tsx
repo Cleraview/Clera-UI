@@ -23,6 +23,18 @@ const meta: Meta<typeof Pagination> = {
   title: 'UI/Pagination',
   component: Pagination,
   parameters: {
+    playground: {
+      actions: {
+        onPageChange: {
+          code: {
+            imports: ["import { useState } from 'react'"],
+            hooks: ['const [page, setPage] = useState(1)'],
+            handler: 'setPage',
+            bind: { currentPage: 'page' },
+          },
+        },
+      },
+    },
     layout: 'centered',
   },
   tags: ['dev'],

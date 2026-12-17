@@ -1,7 +1,7 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
 import * as ComboBoxStories from "./ComboBox.stories"
-import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { LongListPreview, ShortListPreview, ShortListSelectPreview, TimezoneScene } from "@/components/form/combobox/__stories__/comboBoxUsage"
 
 <Meta title="UI/Form/Combo Box" of={ComboBoxStories} />
@@ -401,6 +401,10 @@ A `ComboBox` combines a text input with a dropdown list, allowing users to selec
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={ComboBoxStories.Playground} />
 </DocTab>
 
 </DocTabs>

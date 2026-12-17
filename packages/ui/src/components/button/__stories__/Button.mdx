@@ -1,7 +1,7 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
 import * as ButtonStories from "./Button.stories"
-import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { DoubleSubmitPreview, FormFooterScene, LoadingPreview, ManyPrimaryPreview, OnePrimaryPreview, ToolbarScene, VagueLabelPreview, VerbLabelPreview } from "@/components/button/__stories__/buttonUsage"
 
 <Meta title="UI/Button" of={ButtonStories} />
@@ -360,6 +360,10 @@ To trigger an operation.
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={ButtonStories.Playground} />
 </DocTab>
 
 </DocTabs>

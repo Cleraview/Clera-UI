@@ -46,6 +46,17 @@ const meta: Meta<typeof NavigationProgress> = {
   parameters: {
     layout: 'centered',
     chromatic: { disableSnapshot: true },
+    playground: {
+      code: {
+        props: {
+          active: {
+            automatic: null,
+            active: { jsx: 'true' },
+            inactive: { jsx: 'false' },
+          },
+        },
+      },
+    },
   },
   tags: ['dev'],
   argTypes: {

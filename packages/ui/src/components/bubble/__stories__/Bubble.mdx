@@ -1,7 +1,7 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
 import * as BubbleStories from "./Bubble.stories"
-import { Canvas, CodeBlock, DocInfo, DocTab, DocTabs, DocsLayout, Do, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { bubbleGroupArgTypes } from "@/components/bubble/__stories__/bubbleGroupArgTypes"
 import { audioArgTypes, fileArgTypes, imageArgTypes, linkArgTypes, quoteArgTypes, videoArgTypes } from "@/components/bubble/__stories__/partsArgTypes"
 import { EveryStatusPreview, GroupedRunPreview, LastStatusPreview, RepeatedSenderPreview, SameSidePreview, SidesPreview, SupportChatScene, TeamChatScene } from "@/components/bubble/__stories__/bubbleUsage"
@@ -2119,6 +2119,10 @@ A chat message with its sender, time, delivery status and any files sent with it
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={BubbleStories.Playground} />
 </DocTab>
 
 </DocTabs>

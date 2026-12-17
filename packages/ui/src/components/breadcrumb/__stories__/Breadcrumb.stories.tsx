@@ -36,6 +36,27 @@ const meta: Meta<typeof Breadcrumb> = {
   tags: ['dev'],
   parameters: {
     layout: 'centered',
+    playground: {
+      code: {
+        props: {
+          separator: {
+            chevron: null,
+            slash: {
+              jsx: '<FiSlash />',
+              imports: ["import { FiSlash } from 'react-icons/fi'"],
+            },
+            text: { jsx: '"/"' },
+          },
+          renderLink: {
+            anchor: null,
+            'router link': {
+              jsx: '(item, props) => <Link {...props} href={item.href ?? "#"} />',
+              imports: ["import Link from 'next/link'"],
+            },
+          },
+        },
+      },
+    },
   },
   argTypes: {
     items: {

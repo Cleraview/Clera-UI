@@ -39,12 +39,76 @@ import {
 } from '..'
 import { Button } from '@/components/button'
 
+const commandCode = (args: Record<string, unknown>) => {
+  const dialogProps = [
+    'open={open}',
+    'onOpenChange={setOpen}',
+    `title=${JSON.stringify(String(args.title ?? ''))}`,
+    args.dialogSize && args.dialogSize !== 'md'
+      ? `size="${String(args.dialogSize)}"`
+      : null,
+    args.autoFocusInput === false ? 'autoFocusInput={false}' : null,
+  ].filter(Boolean)
+  const menuProps = [
+    'groups={groups}',
+    args.placeholder
+      ? `placeholder=${JSON.stringify(String(args.placeholder))}`
+      : null,
+    args.emptyState && args.emptyState !== 'No results found.'
+      ? `emptyState=${JSON.stringify(String(args.emptyState))}`
+      : null,
+  ].filter(Boolean)
+  return [
+    "import { useState } from 'react'",
+    "import { Button, CommandDialog, CommandMenu } from '@clera/ui'",
+    "import { FiCalendar, FiHome, FiSettings, FiUser } from 'react-icons/fi'",
+    '',
+    'const groups = [',
+    '  {',
+    "    id: 'suggestions',",
+    "    heading: 'Suggestions',",
+    '    items: [',
+    "      { id: 'calendar', label: 'Calendar', icon: FiCalendar },",
+    "      { id: 'dashboard', label: 'Dashboard', icon: FiHome },",
+    '    ],',
+    '  },',
+    '  {',
+    "    id: 'settings',",
+    "    heading: 'Settings',",
+    '    items: [',
+    "      { id: 'profile', label: 'Profile', icon: FiUser },",
+    "      { id: 'settings', label: 'Settings', icon: FiSettings },",
+    '    ],',
+    '  },',
+    ']',
+    '',
+    'export function CommandExample() {',
+    '  const [open, setOpen] = useState(false)',
+    '',
+    '  return (',
+    '    <>',
+    '      <Button onClick={() => setOpen(true)}>Open command</Button>',
+    '      <CommandDialog',
+    ...dialogProps.map(prop => `        ${prop}`),
+    '      >',
+    '        <CommandMenu',
+    ...menuProps.map(prop => `          ${prop}`),
+    '        />',
+    '      </CommandDialog>',
+    '    </>',
+    '  )',
+    '}',
+    '',
+  ].join('\n')
+}
+
 const meta: Meta<typeof Command> = {
   title: 'UI/Command',
   component: Command,
   tags: ['dev'],
   parameters: {
     layout: 'centered',
+    playground: { code: { template: commandCode } },
   },
   subcomponents: {
     CommandDialog,

@@ -5,10 +5,31 @@ import { MaskedInput } from '../MaskedInput'
 import { Select } from '@/components/form/select'
 import { Button } from '@/components/button'
 
+type PlaygroundRun = {
+  value: unknown
+  updateArgs: (args: Record<string, unknown>) => void
+}
+
 const meta: Meta<typeof MaskedInput> = {
   title: 'UI/Form/Input/Masked Input',
   component: MaskedInput,
   tags: [],
+  parameters: {
+    playground: {
+      actions: {
+        onRawChange: {
+          run: ({ value, updateArgs }: PlaygroundRun) =>
+            updateArgs({ rawValue: value }),
+          code: {
+            imports: ["import { useState } from 'react'"],
+            hooks: ['const [rawValue, setRawValue] = useState({{rawValue}})'],
+            handler: 'setRawValue',
+            bind: { rawValue: 'rawValue' },
+          },
+        },
+      },
+    },
+  },
   args: {
     inputSize: 'md',
   },
@@ -298,5 +319,15 @@ export const ControlledExample: Story = {
         <p className="text-body-sm text-ds-subtlest">Raw: {raw}</p>
       </div>
     )
+  },
+}
+
+export const Playground: Story = {
+  args: {
+    label: 'Card number',
+    maskPreset: 'card16',
+    inputMode: 'numeric',
+    autoComplete: 'cc-number',
+    rawValue: '4111111111111111',
   },
 }

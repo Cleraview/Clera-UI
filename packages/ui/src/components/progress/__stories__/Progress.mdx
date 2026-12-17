@@ -1,7 +1,7 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
 import * as ProgressStories from "./Progress.stories"
-import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { BareBarPreview, FakeValuePreview, ImportScene, IndeterminatePreview, LabeledBarPreview } from "@/components/progress/__stories__/progressUsage"
 
 <Meta title="UI/Progress/Progress Bar" of={ProgressStories} />
@@ -287,6 +287,10 @@ A bar that shows how far along a task is, or that something is still working whe
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={ProgressStories.Default} />
 </DocTab>
 
 </DocTabs>

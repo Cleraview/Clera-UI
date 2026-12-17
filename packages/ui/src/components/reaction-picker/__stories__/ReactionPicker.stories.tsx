@@ -17,7 +17,56 @@ const meta: Meta<typeof ReactionPicker> = {
   title: 'UI/Reaction Picker',
   component: ReactionPicker,
   tags: ['dev'],
-  parameters: { layout: 'centered' },
+  parameters: {
+    layout: 'centered',
+    playground: {
+      code: {
+        skip: ['anchor'],
+        props: {
+          trigger: {
+            'like button': {
+              jsx: '<Button variant="ghost" size="sm" icon={<FiThumbsUp />}>\n  Like\n</Button>',
+              imports: [
+                "import { Button } from '@clera/ui'",
+                "import { FiThumbsUp } from 'react-icons/fi'",
+              ],
+            },
+            'icon button': {
+              jsx: '<Button variant="ghost" size="sm" aria-label="Add reaction" icon={<FiSmile />} />',
+              imports: [
+                "import { Button } from '@clera/ui'",
+                "import { FiSmile } from 'react-icons/fi'",
+              ],
+            },
+            'outlined button': {
+              jsx: '<Button variant="outlineSecondary" size="sm">\n  React\n</Button>',
+              imports: ["import { Button } from '@clera/ui'"],
+            },
+          },
+          options: {
+            default: null,
+            custom: {
+              jsx: "[\n  { emoji: '🔥', label: 'Fire' },\n  { emoji: '🚀', label: 'Rocket' },\n  { emoji: '👀', label: 'Eyes' },\n  { emoji: '✅', label: 'Done' },\n]",
+            },
+          },
+          extra: {
+            none: null,
+            'more button': {
+              jsx: '<Button variant="ghost" size="sm" aria-label="More reactions" icon={<FiPlus />} />',
+              imports: [
+                "import { Button } from '@clera/ui'",
+                "import { FiPlus } from 'react-icons/fi'",
+              ],
+            },
+          },
+          onPick: {
+            off: null,
+            on: { jsx: "emoji => console.log('Picked', emoji)" },
+          },
+        },
+      },
+    },
+  },
   argTypes: reactionPickerArgTypes,
   args: {
     trigger: 'like button' as never,

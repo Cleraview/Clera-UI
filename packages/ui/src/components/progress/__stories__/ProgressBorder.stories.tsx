@@ -46,6 +46,24 @@ const meta: Meta<typeof ProgressBorder> = {
   component: ProgressBorder,
   parameters: {
     layout: 'centered',
+    playground: {
+      code: {
+        props: {
+          radius: {
+            auto: null,
+            mixed: { jsx: '{ tl: 16, tr: 4, br: 16, bl: 4 }' },
+          },
+          children: {
+            card: {
+              jsx: '<div className="w-64 rounded-xl border p-4">\n  <p>Quarterly report</p>\n  <p>Exporting to PDF</p>\n</div>',
+            },
+            button: { jsx: '<button type="button">Syncing</button>' },
+            avatar: { jsx: '<div className="size-14 rounded-full">FA</div>' },
+            square: { jsx: '<div className="size-20">Square</div>' },
+          },
+        },
+      },
+    },
   },
   tags: ['dev'],
   argTypes: {

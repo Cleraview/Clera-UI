@@ -1,7 +1,7 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
 import * as AsyncComboBoxStories from "./AsyncComboBox.stories"
-import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { AssigneeScene } from "@/components/form/combobox/__stories__/comboBoxUsage"
 
 <Meta title="UI/Form/Combo Box/Async Combo Box" of={AsyncComboBoxStories} />
@@ -436,6 +436,10 @@ It is ideal for searching large, remote datasets.
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={AsyncComboBoxStories.Playground} />
 </DocTab>
 
 </DocTabs>

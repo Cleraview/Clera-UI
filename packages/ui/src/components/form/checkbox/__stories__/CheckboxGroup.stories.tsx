@@ -2,12 +2,31 @@ import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import CheckboxGroup, { CheckboxOption } from '../CheckboxGroup'
 
+type PlaygroundRun = {
+  value: unknown
+  updateArgs: (args: Record<string, unknown>) => void
+}
+
 const meta: Meta<typeof CheckboxGroup> = {
   title: 'UI/Form/Checkbox/Checkbox Group',
   component: CheckboxGroup,
   tags: [],
   parameters: {
     layout: 'centered',
+    playground: {
+      actions: {
+        onChange: {
+          run: ({ value, updateArgs }: PlaygroundRun) =>
+            updateArgs({ value: value }),
+          code: {
+            imports: ["import { useState } from 'react'"],
+            hooks: ['const [value, setValue] = useState({{value}})'],
+            handler: 'setValue',
+            bind: { value: 'value' },
+          },
+        },
+      },
+    },
   },
   argTypes: {
     layout: {
@@ -94,6 +113,7 @@ export const Playground: Story = {
   args: {
     name: 'example',
     options,
+    value: ['one'],
   },
 }
 

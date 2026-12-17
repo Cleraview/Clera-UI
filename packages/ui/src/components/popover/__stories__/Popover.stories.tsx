@@ -68,6 +68,63 @@ const meta: Meta<typeof Popover> = {
   tags: ['dev'],
   parameters: {
     layout: 'centered',
+    playground: {
+      code: {
+        skip: ['anchor'],
+        props: {
+          trigger: {
+            button: {
+              jsx: '<Button variant="outlinePrimary">Open popover</Button>',
+              imports: ["import { Button } from '@clera/ui'"],
+            },
+            'icon button': {
+              jsx: '<Button variant="ghost" icon={<FiInfo />} aria-label="More info" />',
+              imports: [
+                "import { Button } from '@clera/ui'",
+                "import { FiInfo } from 'react-icons/fi'",
+              ],
+            },
+            text: { jsx: '<button type="button">What is this?</button>' },
+          },
+          children: {
+            text: {
+              jsx: '<p>Popovers hold short, related content next to the element that opened it.</p>',
+            },
+            form: {
+              jsx: '<form>\n  <Input label="Email" type="email" fullWidth inputSize="sm" />\n  <Button size="sm" type="submit">\n    Send invite\n  </Button>\n</form>',
+              imports: ["import { Button, Input } from '@clera/ui'"],
+            },
+            list: {
+              jsx: '<ul>\n  <li>Newest first</li>\n  <li>Oldest first</li>\n  <li>Most liked</li>\n</ul>',
+            },
+          },
+          onOpenChange: {
+            off: null,
+            on: { jsx: "open => console.log('Open', open)" },
+          },
+          onOpenAutoFocus: {
+            off: null,
+            log: { jsx: 'event => console.log(event.type)' },
+            prevent: { jsx: 'event => event.preventDefault()' },
+          },
+          onCloseAutoFocus: {
+            off: null,
+            log: { jsx: 'event => console.log(event.type)' },
+            prevent: { jsx: 'event => event.preventDefault()' },
+          },
+          onEscapeKeyDown: {
+            off: null,
+            log: { jsx: 'event => console.log(event.type)' },
+            prevent: { jsx: 'event => event.preventDefault()' },
+          },
+          onInteractOutside: {
+            off: null,
+            log: { jsx: 'event => console.log(event.type)' },
+            prevent: { jsx: 'event => event.preventDefault()' },
+          },
+        },
+      },
+    },
   },
   argTypes: {
     ...popoverArgTypes,

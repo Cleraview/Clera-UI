@@ -2,7 +2,7 @@ import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
 import * as InputStories from "./Input.stories"
 import { validationArgTypes } from "@/components/form/input/__stories__/inputArgTypes"
-import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { FieldErrorPreview, GenericErrorPreview, PlaceholderOnlyPreview, SignUpScene, VisibleLabelPreview } from "@/components/form/input/__stories__/inputUsage"
 
 <Meta title="UI/Form/Input" of={InputStories} />
@@ -756,6 +756,10 @@ A component for accepting user input.
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={InputStories.Playground} />
 </DocTab>
 
 </DocTabs>

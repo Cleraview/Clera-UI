@@ -1,7 +1,7 @@
 import { Meta, Story, ArgTypes, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
 import * as BrandLogoStories from "./BrandLogo.stories"
-import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, TableOfContents, UsageScene } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, TableOfContents, UsageScene } from "@clera/docs"
 import { AppHeaderScene, ClearSpacePreview, ConsoleHeaderScene, CrowdedPreview } from "@/components/brand-logo/__stories__/brandLogoUsage"
 
 <Meta title="UI/Brand Logo" of={BrandLogoStories} />
@@ -167,6 +167,10 @@ A component to display the brand's logo.
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={BrandLogoStories.Default} />
 </DocTab>
 
 </DocTabs>

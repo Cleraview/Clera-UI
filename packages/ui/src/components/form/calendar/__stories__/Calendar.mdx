@@ -1,7 +1,7 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
 import * as CalendarStories from "./Calendar.stories"
-import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { BookingScene, PickerForFarPreview, TypedFarPreview } from "@/components/form/calendar/__stories__/calendarUsage"
 
 <Meta title="UI/Form/Calendar" of={CalendarStories} />
@@ -337,6 +337,10 @@ A component for selecting dates and date ranges, built upon `react-day-picker`.
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={CalendarStories.Playground} />
 </DocTab>
 
 </DocTabs>

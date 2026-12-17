@@ -386,17 +386,56 @@ const fakeDefaultApi = (): Promise<Record<string, AsyncComboBoxOption[]>> => {
   })
 }
 
+type PlaygroundRun = {
+  value: unknown
+  updateArgs: (args: Record<string, unknown>) => void
+}
+
 const meta: Meta<typeof AsyncComboBox> = {
   title: 'UI/Form/Combo Box/Async Combo Box',
   component: AsyncComboBox,
   tags: [],
+  parameters: {
+    playground: {
+      code: {
+        hooks: [
+          'const loadOptions = async (search: string) => {',
+          '  const response = await fetch(`/api/destinations?q=${search}`)',
+          '  return { Destinations: await response.json() }',
+          '}',
+        ],
+        bind: { loadOptions: 'loadOptions' },
+      },
+      actions: {
+        onChange: {
+          run: ({ value, updateArgs }: PlaygroundRun) =>
+            updateArgs({ value: value }),
+          code: {
+            imports: ["import { useState } from 'react'"],
+            hooks: ['const [value, setValue] = useState({{value}})'],
+            handler: 'setValue',
+            bind: { value: 'value' },
+          },
+        },
+      },
+    },
+  },
   argTypes: {
+    value: {
+      control: 'text',
+      description: 'The selected value, for a controlled combobox.',
+      table: { type: { summary: 'string' } },
+    },
+    onChange: {
+      action: 'changed',
+      description: 'Called with the value of the option the user picks.',
+      table: { type: { summary: '(value: string) => void' } },
+    },
     label: {
       control: 'text',
       description: 'Label for the async combobox input.',
       table: {
         type: { summary: 'string' },
-        defaultValue: { summary: 'Search' },
       },
     },
     placeholder: {
@@ -404,7 +443,6 @@ const meta: Meta<typeof AsyncComboBox> = {
       description: 'Placeholder text for the async combobox.',
       table: {
         type: { summary: 'string' },
-        defaultValue: { summary: 'Search for anything...' },
       },
     },
     disabled: {
@@ -695,5 +733,16 @@ export const CustomLoadingSkeletons: Story = {
   render: args => {
     const [value, setValue] = useState('')
     return <AsyncComboBox {...args} value={value} onChange={setValue} />
+  },
+}
+
+export const Playground: Story = {
+  args: {
+    label: 'Search destination',
+    placeholder: 'e.g., Paris, Tokyo...',
+    loadOptions: async search => ({
+      Destinations: (await fakeApi(search, destinations))['Products'],
+    }),
+    value: '',
   },
 }

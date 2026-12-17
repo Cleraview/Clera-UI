@@ -45,6 +45,19 @@ const meta: Meta<typeof Bubble> = {
   tags: ['dev'],
   parameters: {
     layout: 'centered',
+    playground: {
+      code: {
+        props: {
+          avatar: {
+            none: null,
+            avatar: {
+              jsx: '<Avatar name="Daniela Moore" size="sm" />',
+              imports: ["import { Avatar } from '@clera/ui'"],
+            },
+          },
+        },
+      },
+    },
   },
   decorators: [
     Story => (
@@ -673,4 +686,8 @@ export const Quote: Story = {
       },
     },
   },
+}
+
+export const Playground: Story = {
+  render: args => <ReactionsDemo {...args} />,
 }

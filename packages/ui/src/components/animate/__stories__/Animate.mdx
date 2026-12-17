@@ -2,7 +2,7 @@ import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
 import * as AnimateStories from "./Animate.stories"
 import { animatedNumberArgTypes, burstArgTypes } from "@/components/animate/__stories__/animateArgTypes"
-import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { CustomTimingPreview, DecorativeMotionPreview, LiveCountScene, PurposefulMotionPreview, SavedNoticeScene, SharedTimingPreview } from "@/components/animate/__stories__/animateUsage"
 
 <Meta title="UI/Animate" of={AnimateStories} />
@@ -349,6 +349,10 @@ Enter and exit animations, rolling numbers and a burst effect, built on CSS and 
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={AnimateStories.Default} />
 </DocTab>
 
 </DocTabs>

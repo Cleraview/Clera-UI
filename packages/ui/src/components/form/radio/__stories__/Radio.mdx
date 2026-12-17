@@ -1,7 +1,7 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
 import * as RadioStories from "./Radio.stories"
-import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { CheckboxesForOnePreview, PlanScene, SingleChoicePreview } from "@/components/form/radio/__stories__/radioUsage"
 
 <Meta title="UI/Form/Radio" of={RadioStories} />
@@ -270,6 +270,10 @@ The `Radio` component represents a single choice input. It is intended for use b
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={RadioStories.Playground} />
 </DocTab>
 
 </DocTabs>

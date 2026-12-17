@@ -38,7 +38,36 @@ const frameworkItemsWithIcons = frameworkItems.map(item => ({
 const meta: Meta<typeof CodeBlock> = {
   title: 'UI/Code Block',
   component: CodeBlock,
-  parameters: { layout: 'padded' },
+  parameters: {
+    layout: 'padded',
+    playground: {
+      code: {
+        props: {
+          icon: {
+            none: null,
+            terminal: {
+              jsx: '<MdTerminal />',
+              imports: ["import { MdTerminal } from 'react-icons/md'"],
+            },
+          },
+          classNames: {
+            default: null,
+            custom: {
+              jsx: "{ root: 'border-ds-selected', header: 'bg-ds-elevation-surface', lineNumber: 'text-ds-code-comment' }",
+            },
+          },
+          onCopy: {
+            off: null,
+            on: { jsx: "code => console.log('Copied', code)" },
+          },
+          onValueChange: {
+            off: null,
+            on: { jsx: "value => console.log('Selected', value)" },
+          },
+        },
+      },
+    },
+  },
   args: {
     code: messageCode,
     language: 'tsx',

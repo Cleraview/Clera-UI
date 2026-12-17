@@ -152,6 +152,43 @@ const meta: Meta<typeof Upload> = {
   component: Upload,
   parameters: {
     layout: 'centered',
+    playground: {
+      code: {
+        props: {
+          icon: {
+            cloud: null,
+            file: {
+              jsx: '<FiFilePlus />',
+              imports: ["import { FiFilePlus } from 'react-icons/fi'"],
+            },
+            image: {
+              jsx: '<FiImage />',
+              imports: ["import { FiImage } from 'react-icons/fi'"],
+            },
+            paperclip: {
+              jsx: '<FiPaperclip />',
+              imports: ["import { FiPaperclip } from 'react-icons/fi'"],
+            },
+          },
+          title: {
+            default: null,
+            'with browse': {
+              jsx: '({ browse }) => <>Drop your design files or {browse}</>',
+            },
+          },
+          onRemove: {
+            off: null,
+            on: { jsx: "item => console.log('Remove', item.name)" },
+          },
+          onRetry: {
+            off: null,
+            on: { jsx: "item => console.log('Retry', item.name)" },
+          },
+          confirmRemove: { off: null, default: { jsx: 'true' } },
+          confirmRetry: { off: null, default: { jsx: 'true' } },
+        },
+      },
+    },
   },
   decorators: [
     (Story, { parameters }) =>

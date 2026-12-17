@@ -1,7 +1,7 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
 import * as SelectStories from "./Select.stories"
-import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { FewOptionsRadioPreview, FewOptionsSelectPreview, ShippingScene } from "@/components/form/select/__stories__/selectUsage"
 
 <Meta title="UI/Form/Select" of={SelectStories} />
@@ -385,6 +385,10 @@ The `Select` component is a versatile dropdown menu that allows users to choose 
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={SelectStories.Playground} />
 </DocTab>
 
 </DocTabs>

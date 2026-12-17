@@ -177,6 +177,61 @@ const meta: Meta<typeof Attachment> = {
   component: Attachment,
   parameters: {
     layout: 'centered',
+    playground: {
+      code: {
+        props: {
+          onRemove: { on: { jsx: '() => {}' }, off: null },
+          onRetry: { on: { jsx: '() => {}' }, off: null },
+          confirmRemove: {
+            off: null,
+            default: { jsx: 'true' },
+            custom: {
+              jsx: "{ title: 'Delete this file?', message: 'You can upload it again later.', okText: 'Delete', cancelText: 'Keep' }",
+            },
+          },
+          confirmRetry: {
+            off: null,
+            default: { jsx: 'true' },
+            custom: {
+              jsx: "{ title: 'Upload again?', message: 'The file will upload from the start.', okText: 'Upload', cancelText: 'Not now' }",
+            },
+          },
+          icon: {
+            detected: null,
+            paperclip: {
+              jsx: '<FiPaperclip />',
+              imports: ["import { FiPaperclip } from 'react-icons/fi'"],
+            },
+            star: {
+              jsx: '<FiStar />',
+              imports: ["import { FiStar } from 'react-icons/fi'"],
+            },
+            user: {
+              jsx: '<FiUser />',
+              imports: ["import { FiUser } from 'react-icons/fi'"],
+            },
+          },
+        },
+      },
+      actions: {
+        onRemove: {
+          code: {
+            imports: ["import { useState } from 'react'"],
+            hooks: ['const [visible, setVisible] = useState(true)'],
+            guard: 'if (!visible) return null',
+            handler: '() => setVisible(false)',
+          },
+        },
+        onRetry: {
+          code: {
+            imports: ["import { useState } from 'react'"],
+            hooks: ['const [status, setStatus] = useState({{status}})'],
+            handler: "() => setStatus('uploading')",
+            bind: { status: 'status' },
+          },
+        },
+      },
+    },
   },
   decorators: [
     Story => (

@@ -12,6 +12,18 @@ const meta: Meta<typeof Calendar> = {
   parameters: {
     layout: 'centered',
     actions: { argTypesRegex: '^on.*' },
+    playground: {
+      actions: {
+        onSelect: {
+          code: {
+            imports: ["import { useState } from 'react'"],
+            hooks: ['const [selected, setSelected] = useState<Date>()'],
+            handler: 'setSelected',
+            bind: { selected: 'selected' },
+          },
+        },
+      },
+    },
   },
   argTypes: {
     label: {

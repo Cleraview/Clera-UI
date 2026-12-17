@@ -4,6 +4,11 @@ import { ComboBox, ComboBoxOption } from '../ComboBox'
 import { Form } from '@/components/form'
 import { Button } from '@/components/button'
 
+type PlaygroundRun = {
+  value: unknown
+  updateArgs: (args: Record<string, unknown>) => void
+}
+
 const meta: Meta<typeof ComboBox> = {
   title: 'UI/Form/Combo Box',
   component: ComboBox,
@@ -11,6 +16,20 @@ const meta: Meta<typeof ComboBox> = {
   parameters: {
     actions: { argTypesRegex: '^on.*' },
     layout: 'centered',
+    playground: {
+      actions: {
+        onChange: {
+          run: ({ value, updateArgs }: PlaygroundRun) =>
+            updateArgs({ value: value }),
+          code: {
+            imports: ["import { useState } from 'react'"],
+            hooks: ['const [value, setValue] = useState({{value}})'],
+            handler: 'setValue',
+            bind: { value: 'value' },
+          },
+        },
+      },
+    },
   },
   argTypes: {
     label: {
@@ -18,7 +37,6 @@ const meta: Meta<typeof ComboBox> = {
       description: 'Label for the combobox input.',
       table: {
         type: { summary: 'string' },
-        defaultValue: { summary: 'Country' },
       },
     },
     options: {
@@ -48,7 +66,7 @@ const meta: Meta<typeof ComboBox> = {
       description: 'Placeholder text when no value is selected.',
       table: {
         type: { summary: 'string' },
-        defaultValue: { summary: 'Select a country...' },
+        defaultValue: { summary: 'Select...' },
       },
     },
     emptyMessage: {
@@ -285,4 +303,15 @@ export const WithDisabledItems: Story = {
     label: 'Select a country',
     placeholder: 'Search...',
   },
+}
+
+export const Playground: Story = {
+  args: { options: countryOptions, value: 'id' },
+  decorators: [
+    Story => (
+      <div className="w-64">
+        <Story />
+      </div>
+    ),
+  ],
 }

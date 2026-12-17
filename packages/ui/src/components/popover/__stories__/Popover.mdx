@@ -1,7 +1,7 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
 import * as PopoverStories from "./Popover.stories"
-import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { BigFormPreview, DueDateScene, ProfileCardScene, SmallFormPreview } from "@/components/popover/__stories__/popoverUsage"
 
 <Meta title="UI/Popover" of={PopoverStories} />
@@ -514,6 +514,10 @@ A floating panel of rich content, opened from a trigger and placed next to it.
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={PopoverStories.Default} />
 </DocTab>
 
 </DocTabs>

@@ -2,7 +2,7 @@ import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
 import { id } from "zod/locales"
 import * as BadgeStories from "./Badge.stories"
-import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { FewBadgesPreview, ManyBadgesPreview, NavCountScene, SentenceLabelPreview, ShortLabelPreview, TaskListScene } from "@/components/badge/__stories__/badgeUsage"
 
 <Meta title="UI/Badge" of={BadgeStories} />
@@ -406,6 +406,10 @@ A small, visually distinct element used to highlight or label items.
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={BadgeStories.Playground} />
 </DocTab>
 
 </DocTabs>

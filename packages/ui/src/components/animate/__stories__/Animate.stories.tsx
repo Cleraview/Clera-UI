@@ -34,6 +34,36 @@ const meta: Meta<typeof Animate> = {
   parameters: {
     layout: 'centered',
     chromatic: { disableSnapshot: true },
+    playground: {
+      code: {
+        imports: [
+          "import { useState } from 'react'",
+          "import { Button } from '@clera/ui'",
+        ],
+        hooks: ['const [show, setShow] = useState(true)'],
+        bind: { show: 'show' },
+        props: {
+          children: {
+            text: { jsx: 'Hello there' },
+            card: {
+              jsx: '<div className="rounded-md border p-4">Hello there</div>',
+            },
+            badge: { jsx: '<span className="rounded-full px-2">New</span>' },
+          },
+          onExited: {
+            off: null,
+            on: { jsx: "() => console.log('Exited')" },
+          },
+        },
+        wrap: {
+          before: [
+            '<>',
+            '  <Button onClick={() => setShow(!show)}>Toggle</Button>',
+          ],
+          after: ['</>'],
+        },
+      },
+    },
   },
   argTypes: {
     show: {

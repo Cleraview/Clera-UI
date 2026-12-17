@@ -1,7 +1,7 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
 import * as CodeBlockStories from "./CodeBlock.stories"
-import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { ApiSnippetScene, CommandWithNumbersPreview, CommandWithoutNumbersPreview, InstallGuideScene, StackedVariantsPreview, TabbedVariantsPreview } from "@/components/code-block/__stories__/codeBlockUsage"
 
 <Meta title="UI/Code Block" of={CodeBlockStories} />
@@ -586,6 +586,10 @@ Shows code with syntax colors, line numbers, a copy button and tabs for each lan
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={CodeBlockStories.Default} />
 </DocTab>
 
 </DocTabs>

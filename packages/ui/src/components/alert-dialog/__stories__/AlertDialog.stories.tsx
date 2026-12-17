@@ -9,6 +9,21 @@ const meta: Meta<typeof AlertDialog> = {
   tags: ['dev'],
   parameters: {
     layout: 'centered',
+    playground: {
+      code: {
+        imports: ["import { Button } from '@clera/ui'"],
+        hooks: [
+          'const deleteProject = async () => {',
+          "  await fetch('/api/projects/42', { method: 'DELETE' })",
+          '}',
+        ],
+        bind: {
+          trigger:
+            '<Button variant="destructive" size="sm">Delete project</Button>',
+          onOk: 'deleteProject',
+        },
+      },
+    },
   },
   argTypes: {
     title: {
@@ -16,7 +31,6 @@ const meta: Meta<typeof AlertDialog> = {
       description: 'Alert dialog title text',
       table: {
         type: { summary: 'string' },
-        defaultValue: { summary: 'Delete Project' },
       },
     },
     message: {

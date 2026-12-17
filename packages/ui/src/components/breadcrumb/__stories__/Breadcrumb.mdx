@@ -1,7 +1,7 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
 import * as BreadcrumbStories from "./Breadcrumb.stories"
-import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { AllLinksPreview, CollapsedTrailPreview, CurrentPageLastPreview, FileBrowserScene, SettingsScene, WrappingTrailPreview } from "@/components/breadcrumb/__stories__/breadcrumbUsage"
 
 <Meta title="UI/Breadcrumb" of={BreadcrumbStories} />
@@ -320,6 +320,10 @@ A trail of links that shows where the current page sits and lets people go back 
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={BreadcrumbStories.Default} />
 </DocTab>
 
 </DocTabs>

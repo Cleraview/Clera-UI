@@ -3,7 +3,7 @@ import { MdTerminal } from "react-icons/md"
 import * as AttachmentStories from "./Attachment.stories"
 import * as QueueStories from "../../../hooks/use-upload-queue/__stories__/useUploadQueue.stories"
 import QueueDoc, { toc as queueToc } from "@/hooks/use-upload-queue/__stories__/_useUploadQueue.mdx"
-import { Canvas, CodeBlock, Do, DocInfo, DocSeparator, DocsLayout, DocTab, DocTabs, DoDont, Dont, NestedDoc, prefixToc, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocSeparator, DocsLayout, DocTab, DocTabs, DoDont, Dont, NestedDoc, Playground, prefixToc, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { ClearErrorPreview, FullNamePreview, RenamedPreview, TicketScene, VagueErrorPreview } from "@/components/attachment/__stories__/attachmentUsage"
 
 <Meta title="UI/Attachment" of={AttachmentStories} />
@@ -672,6 +672,10 @@ A row that shows one file with its icon, size and upload state.
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={AttachmentStories.Default} />
 </DocTab>
 
 </DocTabs>

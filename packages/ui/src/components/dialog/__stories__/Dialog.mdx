@@ -1,7 +1,7 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
 import * as DialogStories from "./Dialog.stories"
-import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { EditProfileScene, SingleDialogPreview, StackedDialogsPreview, TitledDialogPreview, UntitledDialogPreview } from "@/components/dialog/__stories__/dialogUsage"
 
 <Meta title="UI/Dialog" of={DialogStories} />
@@ -380,6 +380,10 @@ A modal component for displaying structured content, forms, or confirmation flow
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={DialogStories.Playground} />
 </DocTab>
 
 </DocTabs>

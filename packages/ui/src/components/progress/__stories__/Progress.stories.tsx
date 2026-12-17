@@ -7,6 +7,17 @@ const meta: Meta<typeof Progress> = {
   component: Progress,
   parameters: {
     layout: 'centered',
+    playground: {
+      code: {
+        props: {
+          formatValue: {
+            percent: null,
+            fraction: { jsx: '(value, max) => `${value} of ${max}`' },
+            remaining: { jsx: '(value, max) => `${max - value} left`' },
+          },
+        },
+      },
+    },
   },
   decorators: [
     Story => (

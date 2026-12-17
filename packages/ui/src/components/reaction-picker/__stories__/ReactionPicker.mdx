@@ -1,7 +1,7 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
 import * as ReactionPickerStories from "./ReactionPicker.stories"
-import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { FeedPostScene, FewReactionsPreview, ManyReactionsPreview } from "@/components/reaction-picker/__stories__/reactionPickerUsage"
 
 <Meta title="UI/Reaction Picker" of={ReactionPickerStories} />
@@ -493,6 +493,10 @@ A row of emoji that pops up from a button or any element so people can react wit
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={ReactionPickerStories.Default} />
 </DocTab>
 
 </DocTabs>

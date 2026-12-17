@@ -1,7 +1,7 @@
 import { Meta, Story, ArgTypes, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
 import * as ContextMenuStories from "./ContextMenu.stories"
-import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, TableOfContents, UsageScene } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, TableOfContents, UsageScene } from "@clera/docs"
 import { FileListScene, GroupedMenuPreview, HiddenOnlyPreview, LongMenuPreview, VisibleTriggerPreview } from "@/components/context-menu/__stories__/contextMenuUsage"
 
 <Meta title="UI/Dropdown Menu/Context Menu" of={ContextMenuStories} />
@@ -436,6 +436,10 @@ It supports nested submenus, selection states (checkbox/radio), and keyboard sho
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={ContextMenuStories.Default} />
 </DocTab>
 
 </DocTabs>

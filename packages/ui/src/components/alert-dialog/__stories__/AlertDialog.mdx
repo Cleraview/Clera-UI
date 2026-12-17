@@ -1,7 +1,7 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
 import * as AlertDialogStories from "./AlertDialog.stories"
-import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { DeleteProjectScene, DestructiveOnlyPreview, RoutineConfirmPreview, SpecificActionPreview, VagueActionPreview } from "@/components/alert-dialog/__stories__/alertDialogUsage"
 
 <Meta title="UI/Dialog/Alert Dialog" of={AlertDialogStories} />
@@ -384,6 +384,10 @@ A component for critical user confirmations and irreversible actions.
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={AlertDialogStories.Default} />
 </DocTab>
 
 </DocTabs>

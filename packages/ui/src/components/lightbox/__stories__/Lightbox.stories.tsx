@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
+import { useArgs } from 'storybook/preview-api'
 import { action } from 'storybook/actions'
 import { FiDownload, FiShare2 } from 'react-icons/fi'
 import { Button } from '@/components/button'
@@ -29,7 +30,50 @@ const downloadAction = (image: LightboxImage) => (
 const meta: Meta<typeof Lightbox> = {
   title: 'UI/Lightbox',
   component: Lightbox,
-  parameters: { layout: 'centered' },
+  parameters: {
+    layout: 'centered',
+    playground: {
+      code: {
+        imports: [
+          "import { useState } from 'react'",
+          "import { Button } from '@clera/ui'",
+        ],
+        hooks: [
+          'const [open, setOpen] = useState(false)',
+          'const images = [',
+          "  { src: '/photos/kickoff.jpg', alt: 'Team sharing ideas around a table' },",
+          "  { src: '/photos/desk.jpg', alt: 'Two people working at one desk' },",
+          ']',
+        ],
+        bind: { images: 'images', open: 'open', onOpenChange: 'setOpen' },
+        props: {
+          actions: {
+            none: null,
+            download: {
+              jsx: 'image => (\n  <a href={image.src} download>\n    Download\n  </a>\n)',
+            },
+          },
+          counterLabel: {
+            default: null,
+            words: {
+              jsx: '(index, total) => `Photo ${index + 1} of ${total}`',
+            },
+          },
+          onIndexChange: {
+            off: null,
+            on: { jsx: "index => console.log('Showing', index)" },
+          },
+        },
+        wrap: {
+          before: [
+            '<>',
+            '  <Button onClick={() => setOpen(true)}>View photos</Button>',
+          ],
+          after: ['</>'],
+        },
+      },
+    },
+  },
   argTypes: {
     images: {
       control: 'object',
@@ -363,5 +407,25 @@ export const ShareAction: Story = {
           'Any of our buttons fit in the top bar. Use the `bg-ds-scrim` and `text-ds-on-scrim` tokens so they read on the dark backdrop in both themes.',
       },
     },
+  },
+}
+
+export const Playground: Story = {
+  args: { open: false },
+  render: function Render({ onOpenChange, ...args }) {
+    const [{ open }, updateArgs] = useArgs()
+    return (
+      <>
+        <Button onClick={() => updateArgs({ open: true })}>View photos</Button>
+        <Lightbox
+          {...args}
+          open={Boolean(open)}
+          onOpenChange={next => {
+            updateArgs({ open: next })
+            onOpenChange?.(next)
+          }}
+        />
+      </>
+    )
   },
 }

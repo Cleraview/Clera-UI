@@ -17,6 +17,28 @@ const meta: Meta<typeof ProgressCircle> = {
   component: ProgressCircle,
   parameters: {
     layout: 'centered',
+    playground: {
+      code: {
+        props: {
+          formatValue: {
+            percent: null,
+            fraction: { jsx: '(value, max) => `${value}/${max}`' },
+            remaining: { jsx: '(value, max) => `${max - value}`' },
+          },
+          children: {
+            none: null,
+            'upload icon': {
+              jsx: '<FiUploadCloud aria-hidden="true" />',
+              imports: ["import { FiUploadCloud } from 'react-icons/fi'"],
+            },
+            'check icon': {
+              jsx: '<FiCheck aria-hidden="true" />',
+              imports: ["import { FiCheck } from 'react-icons/fi'"],
+            },
+          },
+        },
+      },
+    },
   },
   tags: ['dev'],
   argTypes: {

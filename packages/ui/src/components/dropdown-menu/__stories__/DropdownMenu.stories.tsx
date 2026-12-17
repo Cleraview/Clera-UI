@@ -23,11 +23,96 @@ const meta: Meta<typeof Dropdown> = {
   tags: ['dev'],
   parameters: {
     layout: 'centered',
+    playground: {
+      code: {
+        imports: [
+          "import { Button } from '@clera/ui'",
+          "import { FaCog, FaCreditCard, FaUser } from 'react-icons/fa'",
+          "import { FaGear } from 'react-icons/fa6'",
+        ],
+        hooks: [
+          'const items = [',
+          "  { type: 'label', label: 'My Account' },",
+          "  { type: 'separator' },",
+          "  { label: 'Profile', icon: FaUser, shortcut: '⇧⌘P' },",
+          "  { label: 'Billing', icon: FaCreditCard, shortcut: '⌘B' },",
+          "  { label: 'Settings', icon: FaCog, shortcut: '⌘S' },",
+          "  { type: 'separator' },",
+          "  'Log out',",
+          ']',
+        ],
+        bind: { items: 'items' },
+        children: [
+          '<Button variant="ghost" icon={<FaGear />}>',
+          '  My Account',
+          '</Button>',
+        ],
+      },
+      actions: {
+        onSelect: {
+          code: { handler: "value => console.log('Selected', value)" },
+        },
+      },
+    },
   },
   argTypes: {
+    items: {
+      control: 'object',
+      description:
+        'Menu entries. A string is a plain item. An object can be an item with `label`, `icon`, `shortcut` and `disabled`, a `label`, a `separator`, a `checkbox`, a `radio` group or a `submenu`.',
+      table: { type: { summary: 'DropdownItemDef[]' } },
+    },
     align: {
       control: 'radio',
       options: ['start', 'center', 'end'],
+      description: 'Where the menu lines up against the trigger.',
+      table: {
+        type: { summary: "'start' | 'center' | 'end'" },
+        defaultValue: { summary: 'end' },
+      },
+    },
+    width: {
+      control: 'number',
+      description: 'Width of the menu in pixels, or any CSS width.',
+      table: {
+        type: { summary: 'number | string' },
+        defaultValue: { summary: '240' },
+      },
+    },
+    closeOnSelect: {
+      control: 'boolean',
+      description: 'Closes the menu after an item is picked.',
+      table: {
+        type: { summary: 'boolean' },
+        defaultValue: { summary: 'true' },
+      },
+    },
+    className: {
+      control: 'text',
+      description: 'Additional classes for the menu content.',
+      table: { type: { summary: 'string' } },
+    },
+    trigger: {
+      control: false,
+      description: 'Element that opens the menu. Children work too.',
+      table: { type: { summary: 'ReactNode' } },
+    },
+    onSelect: {
+      action: 'selected',
+      description: 'Called with the value of the item the user picks.',
+      table: {
+        type: { summary: '(value: string, item?: DropdownItemDef) => void' },
+      },
+    },
+    onGroupSelect: {
+      action: 'groupSelected',
+      description: 'Called when the user picks an option in a radio group.',
+      table: {
+        type: {
+          summary:
+            '(groupId: string, value: string, item?: DropdownItemDef) => void',
+        },
+      },
     },
   },
 }

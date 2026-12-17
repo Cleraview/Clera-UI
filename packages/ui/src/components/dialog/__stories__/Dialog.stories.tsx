@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
+import { useArgs } from 'storybook/preview-api'
 import Dialog from '..'
 import { Button } from '@/components/button'
 import { Switch } from '@/components/form'
@@ -10,6 +11,34 @@ const meta: Meta<typeof Dialog> = {
   tags: ['dev'],
   parameters: {
     layout: 'centered',
+    playground: {
+      code: {
+        imports: ["import { Button } from '@clera/ui'"],
+        skip: ['children'],
+        children: [
+          '<Dialog.Content>',
+          '  <p>This is a sample dialog content body.</p>',
+          '</Dialog.Content>',
+        ],
+        wrap: {
+          before: [
+            '<>',
+            '  <Button onClick={() => setOpen(true)}>Open dialog</Button>',
+          ],
+          after: ['</>'],
+        },
+      },
+      actions: {
+        onOpenChange: {
+          code: {
+            imports: ["import { useState } from 'react'"],
+            hooks: ['const [open, setOpen] = useState(false)'],
+            handler: 'setOpen',
+            bind: { open: 'open' },
+          },
+        },
+      },
+    },
   },
   argTypes: {
     open: {
@@ -99,6 +128,12 @@ const meta: Meta<typeof Dialog> = {
       table: {
         type: { summary: '(event: KeyboardEvent<HTMLDivElement>) => void' },
       },
+    },
+    onOpenChange: {
+      action: 'openChanged',
+      description:
+        'Called with the next open state when the dialog opens or closes, including Escape and outside clicks.',
+      table: { type: { summary: '(open: boolean) => void' } },
     },
     children: {
       control: 'text',
@@ -290,5 +325,30 @@ export const FullScreen: Story = {
           'A full screen dialog with a hidden title. The title still names the dialog for screen readers. Press any key to see `onKeyDown`, and Escape to close.',
       },
     },
+  },
+}
+
+export const Playground: Story = {
+  argTypes: {
+    children: { control: false },
+  },
+  render: function Render(args) {
+    const [, updateArgs] = useArgs()
+    const setOpen = (open: boolean) => {
+      updateArgs({ open })
+      args.onOpenChange?.(open)
+    }
+    return (
+      <>
+        <Button onClick={() => setOpen(true)}>Open dialog</Button>
+        <Dialog {...args} onOpenChange={setOpen}>
+          <Dialog.Content>
+            <p className="text-ds-default">
+              This is a sample dialog content body.
+            </p>
+          </Dialog.Content>
+        </Dialog>
+      </>
+    )
   },
 }

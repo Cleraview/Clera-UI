@@ -118,3 +118,7 @@ export const Sizes: Story = {
     },
   },
 }
+
+export const Playground: Story = {
+  args: { label: 'Option One', value: 'one', checked: true },
+}

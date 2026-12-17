@@ -12,6 +12,23 @@ const meta: Meta<typeof Badge> = {
   component: Badge,
   parameters: {
     layout: 'centered',
+    playground: {
+      code: {
+        props: {
+          icon: {
+            none: null,
+            user: {
+              jsx: '<FiUser />',
+              imports: ["import { FiUser } from 'react-icons/fi'"],
+            },
+            arrow: {
+              jsx: '<FiArrowRight />',
+              imports: ["import { FiArrowRight } from 'react-icons/fi'"],
+            },
+          },
+        },
+      },
+    },
   },
   tags: ['dev'],
   argTypes: {
@@ -87,7 +104,7 @@ const meta: Meta<typeof Badge> = {
     variant: 'primary',
     size: 'md',
     children: 'Feature',
-    icon: null,
+    icon: 'none' as never,
     iconPosition: 'left',
   },
 }

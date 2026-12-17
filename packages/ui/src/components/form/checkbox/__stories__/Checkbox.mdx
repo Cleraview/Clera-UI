@@ -1,7 +1,7 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
 import * as CheckboxStories from "./Checkbox.stories"
-import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { CheckboxForFormPreview, NegativeLabelPreview, PositiveLabelPreview, SwitchForFormPreview, TermsScene } from "@/components/form/checkbox/__stories__/checkboxUsage"
 
 <Meta title="UI/Form/Checkbox" of={CheckboxStories} />
@@ -356,6 +356,10 @@ A control that allows the user to toggle between checked and unchecked states.
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={CheckboxStories.Playground} />
 </DocTab>
 
 </DocTabs>

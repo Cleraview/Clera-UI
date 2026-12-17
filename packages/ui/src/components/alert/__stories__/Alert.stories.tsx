@@ -45,7 +45,7 @@ const meta: Meta<typeof Alert> = {
       },
     },
   },
-  tags: ['dev', 'docs-playground'],
+  tags: ['dev'],
   args: {
     variant: 'primary',
     icon: 'info',

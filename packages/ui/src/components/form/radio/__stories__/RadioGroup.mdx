@@ -1,7 +1,7 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
 import * as RadioGroupStories from "./RadioGroup.stories"
-import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { DefaultChoicePreview, NoDefaultPreview, PlanScene } from "@/components/form/radio/__stories__/radioUsage"
 
 <Meta title="UI/Form/Radio/Radio Group" of={RadioGroupStories} />
@@ -318,6 +318,10 @@ A component for selecting a single option from a set of choices. It is typically
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={RadioGroupStories.Playground} />
 </DocTab>
 
 </DocTabs>

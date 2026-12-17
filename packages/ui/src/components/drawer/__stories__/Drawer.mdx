@@ -1,7 +1,7 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
 import * as DrawerStories from "./Drawer.stories"
-import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { FilterDrawerScene, MainFlowPreview, SupportingTaskPreview } from "@/components/drawer/__stories__/drawerUsage"
 
 <Meta title="UI/Drawer" of={DrawerStories} />
@@ -329,6 +329,10 @@ A panel that slides in from the side of the screen to display additional content
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={DrawerStories.Playground} />
 </DocTab>
 
 </DocTabs>

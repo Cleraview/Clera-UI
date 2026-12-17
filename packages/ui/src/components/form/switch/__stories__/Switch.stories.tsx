@@ -4,12 +4,49 @@ import { FaCheck } from 'react-icons/fa'
 import { HiXMark } from 'react-icons/hi2'
 import { Switch } from '..'
 
+type PlaygroundRun = {
+  value: unknown
+  updateArgs: (args: Record<string, unknown>) => void
+}
+
 const meta: Meta<typeof Switch> = {
   title: 'UI/Form/Switch',
   component: Switch,
   tags: ['dev'],
   parameters: {
     layout: 'centered',
+    playground: {
+      code: {
+        props: {
+          checkedChildren: {
+            none: null,
+            check: {
+              jsx: '<FaCheck />',
+              imports: ["import { FaCheck } from 'react-icons/fa'"],
+            },
+          },
+          unCheckedChildren: {
+            none: null,
+            x: {
+              jsx: '<HiXMark />',
+              imports: ["import { HiXMark } from 'react-icons/hi2'"],
+            },
+          },
+        },
+      },
+      actions: {
+        onChange: {
+          run: ({ value, updateArgs }: PlaygroundRun) =>
+            updateArgs({ checked: value }),
+          code: {
+            imports: ["import { useState } from 'react'"],
+            hooks: ['const [checked, setChecked] = useState({{checked}})'],
+            handler: 'setChecked',
+            bind: { checked: 'checked' },
+          },
+        },
+      },
+    },
   },
   argTypes: {
     autoFocus: {
@@ -106,7 +143,23 @@ export const Default: Story = {
 }
 
 export const Playground: Story = {
-  render: args => <Switch {...args} />,
+  argTypes: {
+    checkedChildren: {
+      control: { type: 'inline-radio' },
+      options: ['none', 'check'],
+      mapping: { none: undefined, check: <FaCheck /> },
+    },
+    unCheckedChildren: {
+      control: { type: 'inline-radio' },
+      options: ['none', 'x'],
+      mapping: { none: undefined, x: <HiXMark /> },
+    },
+  },
+  args: {
+    checked: false,
+    checkedChildren: 'check' as never,
+    unCheckedChildren: 'x' as never,
+  },
 }
 
 export const Sizes: Story = {

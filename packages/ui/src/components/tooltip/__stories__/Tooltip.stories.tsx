@@ -7,6 +7,12 @@ const meta: Meta<typeof Tooltip> = {
   component: Tooltip,
   parameters: {
     layout: 'centered',
+    playground: {
+      code: {
+        imports: ["import { Button } from '@clera/ui'"],
+        children: ['<Button variant="outlinePrimary">Hover me</Button>'],
+      },
+    },
   },
   tags: ['dev'],
   argTypes: {

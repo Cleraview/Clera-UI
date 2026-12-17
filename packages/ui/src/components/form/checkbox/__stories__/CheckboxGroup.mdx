@@ -1,7 +1,7 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
 import * as CheckboxGroupStories from "./CheckboxGroup.stories"
-import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { NotificationsScene } from "@/components/form/checkbox/__stories__/checkboxUsage"
 
 <Meta title="UI/Form/Checkbox/Checkbox Group" of={CheckboxGroupStories} />
@@ -210,6 +210,10 @@ A component that renders a related set of checkboxes and manages their collectiv
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={CheckboxGroupStories.Playground} />
 </DocTab>
 
 </DocTabs>

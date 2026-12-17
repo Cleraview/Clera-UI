@@ -1,7 +1,7 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
 import * as ProgressCircleStories from "./ProgressCircle.stories"
-import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { BigCirclePreview, CircleInRowPreview, FileRowsScene } from "@/components/progress/__stories__/progressUsage"
 
 <Meta title="UI/Progress/Progress Circle" of={ProgressCircleStories} />
@@ -268,6 +268,10 @@ A ring that fills as a task moves along, with room for the value or an icon in t
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={ProgressCircleStories.Default} />
 </DocTab>
 
 </DocTabs>

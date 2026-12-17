@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
+import { useArgs } from 'storybook/preview-api'
 import Drawer from '..'
 import { Button } from '@/components/button'
 import { Switch } from '@/components/form'
@@ -10,6 +11,34 @@ const meta: Meta<typeof Drawer> = {
   tags: ['dev'],
   parameters: {
     layout: 'centered',
+    playground: {
+      code: {
+        imports: ["import { Button } from '@clera/ui'"],
+        skip: ['children'],
+        children: [
+          '<Drawer.Content>',
+          '  <p>Drawer content</p>',
+          '</Drawer.Content>',
+        ],
+        wrap: {
+          before: [
+            '<>',
+            '  <Button onClick={() => setOpen(true)}>Open drawer</Button>',
+          ],
+          after: ['</>'],
+        },
+      },
+      actions: {
+        onClose: {
+          code: {
+            imports: ["import { useState } from 'react'"],
+            hooks: ['const [open, setOpen] = useState(false)'],
+            handler: '() => setOpen(false)',
+            bind: { open: 'open' },
+          },
+        },
+      },
+    },
   },
   argTypes: {
     open: {
@@ -78,6 +107,12 @@ const meta: Meta<typeof Drawer> = {
         type: { summary: 'string' },
         defaultValue: { summary: '' },
       },
+    },
+    onClose: {
+      action: 'closed',
+      description:
+        'Called when the drawer asks to close, from the overlay, the close button or Escape.',
+      table: { type: { summary: '() => void' } },
     },
     children: {
       control: 'text',
@@ -228,6 +263,31 @@ export const WithoutOverlay: Story = {
           </Drawer.Content>
         </Drawer>
       </div>
+    )
+  },
+}
+
+export const Playground: Story = {
+  argTypes: {
+    children: { control: false },
+  },
+  render: function Render(args) {
+    const [, updateArgs] = useArgs()
+    return (
+      <>
+        <Button onClick={() => updateArgs({ open: true })}>Open drawer</Button>
+        <Drawer
+          {...args}
+          onClose={() => {
+            updateArgs({ open: false })
+            args.onClose?.()
+          }}
+        >
+          <Drawer.Content>
+            <p className="text-ds-default">Drawer content</p>
+          </Drawer.Content>
+        </Drawer>
+      </>
     )
   },
 }
