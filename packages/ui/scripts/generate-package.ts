@@ -120,6 +120,7 @@ const distPackageJson = {
     './styles.css': './es/clera-ui.css',
     './styles/globals.css': './es/clera-ui.css',
     './styles/satoshi.css': './es/satoshi.css',
+    './styles/jetbrains-mono.css': './es/jetbrains-mono.css',
     './package.json': './package.json',
   },
   sideEffects: SIDE_EFFECTS,
