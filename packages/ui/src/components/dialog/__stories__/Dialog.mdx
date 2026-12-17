@@ -14,20 +14,6 @@ A modal component for displaying structured content, forms, or confirmation flow
 <DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    ## **Overview**
-
-    The `Dialog` component presents content in a focused overlay, blocking interaction with the background until dismissed.  
-    It is typically used to confirm user actions, edit content, display forms, or show detailed information without leaving the current view.
-
-    Core capabilities:
-    - Configurable **size** (`sm`, `md`, `lg`, `xl`, `full`).
-    - Flexible **position** (`center`, `top`, `bottom`).
-    - Optional **header and footer** structure.
-    - **Close control** visibility.
-    - Supports **loading states** for async actions.
-
-    <br />
-
     ## **Default**
 
     A standard centered dialog.
@@ -186,7 +172,6 @@ A modal component for displaying structured content, forms, or confirmation flow
   <div>
     <TableOfContents
       items={[
-        { id: "overview", label: "Overview" },
         { id: "default", label: "Default" },
         { id: "position-variants", label: "Position Variants" },
         { id: "large-dialog", label: "Large Dialog" },
@@ -285,22 +270,7 @@ A modal component for displaying structured content, forms, or confirmation flow
         { id: "installation", label: "Installation" },
         { id: "import", label: "Import" },
         { id: "api", label: "API" },
-        {
-          id: "faq",
-          label: "FAQ",
-          children: [
-            {
-              id: "how-do-i-control-the-dialog-visibility",
-              label: "How do I control the dialog visibility?",
-              children: [
-                { id: "how-can-i-customize-dialog-size", label: "How can I customize dialog size?" },
-                { id: "can-i-move-the-dialog-to-the-top-or-bottom", label: "Can I move the dialog to the top or bottom?" },
-                { id: "how-do-i-show-a-footer-section", label: "How do I show a footer section?" },
-                { id: "how-to-display-a-loading-state-for-async-actions", label: "How to display a loading state for async actions?" }
-              ]
-            }
-          ]
-        }
+        { id: "faq", label: "FAQ" }
       ]}
     />
   </div>

@@ -1,6 +1,5 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
-import config from "@/config/site"
 import * as TooltipStories from "./Tooltip.stories"
 import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { EssentialInfoPreview, IconLabelPreview, RichTipPreview, ShortTipPreview, ToolbarScene } from "@/components/tooltip/__stories__/tooltipUsage"
@@ -15,26 +14,6 @@ A popup that displays information related to an element when the element receive
 <DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    ## **Overview**
-
-    Tooltips are transient views that appear when a user interacts with an element. They provide context, help, or extra information without cluttering the UI.
-    They are commonly used to:
-
-    -   Label icons or buttons that don't have text labels.
-    -   Provide additional context or explanations for specific terms.
-    -   Display full text for truncated content.
-    -   Offer shortcuts or keyboard commands for an action.
-
-    In {config.title}, tooltips are customizable and accessible, built on top of Radix UI:
-
-    -   **Content**: The message or element to display inside the tooltip.
-    -   **Side**: Controls the positioning of the tooltip relative to the trigger (top, right, bottom, left).
-    -   **Theme**: Switches between light and dark visual styles.
-    -   **Delay Duration**: Adjusts how long the user must hover before the tooltip appears.
-    -   **Size**: Controls the padding and text size of the tooltip.
-
-    <br />
-
     ## **Default**
 
     The default tooltip shows on top with inverted colors. It is dark on a light page and light on a dark page, so it always stands out from the content.
@@ -118,7 +97,6 @@ A popup that displays information related to an element when the element receive
   <div>
     <TableOfContents
       items={[
-        { id: "overview", label: "Overview" },
         { id: "default", label: "Default" },
         { id: "light-theme", label: "Light Theme" },
         { id: "positioning", label: "Positioning" }
@@ -219,20 +197,7 @@ A popup that displays information related to an element when the element receive
         { id: "installation", label: "Installation" },
         { id: "import", label: "Import" },
         { id: "api", label: "API" },
-        {
-          id: "faq",
-          label: "FAQ",
-          children: [
-            {
-              id: "how-do-i-change-the-position-of-the-tooltip",
-              label: "How do I change the position of the tooltip?",
-              children: [
-                { id: "how-do-i-change-the-color-theme", label: "How do I change the color theme?" },
-                { id: "how-do-i-adjust-the-hover-delay", label: "How do I adjust the hover delay?" }
-              ]
-            }
-          ]
-        }
+        { id: "faq", label: "FAQ" }
       ]}
     />
   </div>

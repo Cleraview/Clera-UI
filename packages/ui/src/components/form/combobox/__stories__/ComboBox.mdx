@@ -7,26 +7,13 @@ import { LongListPreview, ShortListPreview, ShortListSelectPreview, TimezoneScen
 <Meta title="UI/Form/Combo Box" of={ComboBoxStories} />
 
 <DocTabs>
-# ComboBox
+# Combo Box
 
 A `ComboBox` combines a text input with a dropdown list, allowing users to select a value from a list or type to filter and find a value. It is an essential component for forms with long lists of options.
 
 <DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    ## **Overview**
-
-    The `ComboBox` is designed for performance and user experience when dealing with extensive datasets. Unlike a standard `Select` component which renders every option, the `ComboBox` (built on `cmdk`) efficiently filters and displays only relevant items as the user types.
-
-    It is the ideal choice over a `Select` component when:
-    -   You have more than 20 options (e.g., a list of countries, users, or search tags).
-    -   You want to provide a "search" or "filter" functionality within the dropdown.
-    -   You are fetching data asynchronously (though this component is the client-side version).
-
-    This component is fully integrated with your `FormInputWrapper`, supporting floating labels, error states, and all standard form props.
-
-    <br />
-
     ## **Default**
 
     A standard ComboBox. The dropdown opens, and users can type to filter the list of frameworks.
@@ -172,7 +159,6 @@ A `ComboBox` combines a text input with a dropdown list, allowing users to selec
   <div>
     <TableOfContents
       items={[
-        { id: "overview", label: "Overview" },
         { id: "default", label: "Default" },
         { id: "disabled-state", label: "Disabled State" },
         { id: "with-error", label: "With Error" },
@@ -333,22 +319,7 @@ A `ComboBox` combines a text input with a dropdown list, allowing users to selec
         { id: "installation", label: "Installation" },
         { id: "import", label: "Import" },
         { id: "api", label: "API" },
-        {
-          id: "faq",
-          label: "FAQ",
-          children: [
-            {
-              id: "1-how-do-i-use-the-combobox-with-react-hook-form",
-              label: "1. How do I use the ComboBox with react-hook-form?",
-              children: [
-                { id: "2-whats-the-difference-between-select-and-combobox", label: "2. What's the difference between Select and ComboBox?" },
-                { id: "3-how-do-i-set-a-default-value", label: "3. How do I set a default value?" },
-                { id: "4-how-does-the-no-results-found-message-work", label: "4. How does the \"No results found\" message work?" },
-                { id: "5-how-do-i-make-the-dropdown-align-with-the-input-width", label: "5. How do I make the dropdown align with the input width?" }
-              ]
-            }
-          ]
-        }
+        { id: "faq", label: "FAQ" }
       ]}
     />
   </div>

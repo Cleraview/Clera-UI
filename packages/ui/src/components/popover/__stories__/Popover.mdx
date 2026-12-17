@@ -14,19 +14,6 @@ A floating panel of rich content, opened from a trigger and placed next to it.
 <DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    ## **Overview**
-
-    A popover shows content that belongs to one element without leaving the page, like a short form, a list of choices or details about who did something. Unlike a tooltip it opens on click, can hold buttons and fields, and stays open until the user is done.
-
-    -   **Trigger or anchor**: pass `trigger` for the usual click to open, or set `openOn="hover"` to also open it when the mouse rests on the trigger. Pass `anchor`, a ref to any element, to place one controlled popover next to different elements.
-    -   **Placement**: `side` and `align` pick where it opens. It flips and shifts to stay on screen, and renders at the end of the page so scrolling containers never cut it off.
-    -   **Focus**: focus moves inside when it opens and back to the trigger when it closes. Escape and a click outside close it.
-    -   **Surface**: `padding`, `radius` and `arrow` cover cards, lists and pill toolbars. It opens with the same pop and scale motion as the rest of Clera, and stays still for people who reduce motion.
-
-    Use a `Tooltip` for a short hint on hover, a `Dropdown` for a menu of actions and a `Dialog` for a task that needs the whole screen.
-
-    <br />
-
     ## **Default**
 
     Click the trigger to open the popover. Switch `anchor` to `box` in the panel to place it against the dashed box instead.
@@ -369,7 +356,6 @@ A floating panel of rich content, opened from a trigger and placed next to it.
   <div>
     <TableOfContents
       items={[
-        { id: "overview", label: "Overview" },
         { id: "default", label: "Default" },
         { id: "sides", label: "Sides" },
         { id: "with-form", label: "With Form" },

@@ -14,17 +14,6 @@ Wraps an element and fills its outline as a task moves along, following the elem
 <DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    ## **Overview**
-
-    Use Progress Border when the progress belongs to a thing on the page, like a card that is exporting, a button that is syncing or an avatar that is uploading. The stroke starts at the top center and runs clockwise. It is built on Radix Progress, so screen readers get the `progressbar` role and values. Name it with `aria-label`.
-
-    -   **Shape**: It reads the `border-radius` of the wrapped element, one value per corner, and redraws when the element resizes. Rounded, square, pill and circle shapes all work. Shapes made with `clip-path` can not be traced.
-    -   **`radius`**: Set it when you want a different radius than the element has, as one number or `{ tl, tr, br, bl }`.
-    -   **`placement`**: `inside` keeps the stroke within the element edge, which is safe inside containers that clip. `center` draws it on the edge.
-    -   **Wrap one element**: The border reads the first child, so wrap a single element.
-
-    <br />
-
     ## **Default**
 
     <Canvas>
@@ -112,7 +101,6 @@ Wraps an element and fills its outline as a task moves along, following the elem
   <div>
     <TableOfContents
       items={[
-        { id: "overview", label: "Overview" },
         { id: "default", label: "Default" },
         { id: "shapes", label: "Shapes" },
         { id: "indeterminate", label: "Indeterminate" },

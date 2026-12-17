@@ -4,10 +4,10 @@ import * as AsyncComboBoxStories from "./AsyncComboBox.stories"
 import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { AssigneeScene } from "@/components/form/combobox/__stories__/comboBoxUsage"
 
-<Meta title="UI/Form/Async Combo Box" of={AsyncComboBoxStories} />
+<Meta title="UI/Form/Combo Box/Async Combo Box" of={AsyncComboBoxStories} />
 
 <DocTabs>
-# AsyncComboBox
+# Async Combo Box
 
 An advanced `ComboBox` that fetches and filters options from a server as the user types.
 It is ideal for searching large, remote datasets.
@@ -15,22 +15,6 @@ It is ideal for searching large, remote datasets.
 <DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    ## **Overview**
-
-    The `AsyncComboBox` is a crucial component for modern data-driven applications. While a standard `ComboBox` is excellent for filtering a *known* list of items on the client, the `AsyncComboBox` is built for cases where the data lives on a server and the list is too large (e.g., thousands or millions of items) to load into memory at once.
-
-    It provides a "search-as-you-type" experience by sending user input to your API and displaying the results. This is the standard component used for searching destinations, products, flights, or users in a database.
-
-    Key features include:
-    -   **Asynchronous Data Fetching**: A required `loadOptions` prop fetches data as the user types. The function must return a `Promise` that resolves to a grouped object (e.g., `{"Products": [...]}`).
-    -   **Default State**: An optional `loadDefaultOptions` prop populates the dropdown with initial content (like "Popular Searches" or "Trending") when it's first opened with an empty search field.
-    -   **Custom Item Rendering**: A required `renderItem` prop gives you full control over how each result is displayed, allowing for rich content like images, icons, multi-line text, and even other components like sliders.
-    -   **Loading State**: Automatically shows a `Skeleton` loader while fetching. This can be completely customized with the `loading` and `loadingItemCount` props.
-    -   **Custom Empty State**: An optional `notFoundContent` prop allows you to render a custom component when a user's search returns no results, replacing the default "No results found." text.
-    -   **Built-in Debouncing**: Includes a 300ms debounce on user input to prevent excessive API calls. This is now configurable via the `debounceMs` prop.
-
-    <br />
-
     ## **E-commerce Product Search**
 
     A complex example showing grouped default items (Popular, Trends, Categories) and a different set of results when searching.
@@ -239,7 +223,6 @@ It is ideal for searching large, remote datasets.
   <div>
     <TableOfContents
       items={[
-        { id: "overview", label: "Overview" },
         { id: "e-commerce-product-search", label: "E-commerce Product Search" },
         { id: "custom-not-found", label: "Custom Not Found" },
         {
@@ -393,22 +376,7 @@ It is ideal for searching large, remote datasets.
         { id: "installation", label: "Installation" },
         { id: "import", label: "Import" },
         { id: "api", label: "API" },
-        {
-          id: "faq",
-          label: "FAQ",
-          children: [
-            {
-              id: "1-how-is-this-different-from-the-combobox",
-              label: "1. How is this different from the ComboBox?",
-              children: [
-                { id: "2-how-do-i-handle-grouped-results-eg-destinations-and-hotels", label: "2. How do I handle grouped results (e.g., \"Destinations\" and \"Hotels\")?" },
-                { id: "3-can-i-use-this-with-react-hook-form", label: "3. Can I use this with react-hook-form?" },
-                { id: "4-how-do-i-change-the-debounce-time", label: "4. How do I change the debounce time?" },
-                { id: "5-how-does-the-selected-values-label-get-displayed-on-load", label: "5. How does the selected value's label get displayed on load?" }
-              ]
-            }
-          ]
-        }
+        { id: "faq", label: "FAQ" }
       ]}
     />
   </div>

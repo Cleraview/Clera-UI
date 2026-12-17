@@ -14,24 +14,6 @@ A `Command` is a powerful and flexible component for building command palettes, 
 <DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    ## **Overview**
-
-    The `Command` component family is designed to create accessible, performant command interfaces. It is ideal for:
-    - **Command Palettes**: Similar to VS Code's command palette (⌘K)
-    - **Keyboard Shortcuts**: Application-wide keyboard shortcut lists and navigation
-    - **Search & Filter**: Large lists that benefit from real-time filtering
-    - **Mobile Menus**: Responsive command menus and navigation dropdowns
-    - **Global Navigation**: Quick access to pages, actions, and commands
-
-    Unlike `ComboBox`, which is form-focused, `Command` is designed for actions and navigation. It shines when you need:
-    - Keyboard-first interaction with arrow keys and Enter
-    - Grouped items with optional headings
-    - Search/filter across multiple categories
-    - Keyboard shortcuts displayed alongside items
-    - Dialog integration for command palettes
-
-    <br />
-
     ## **Default (Command Dialog)**
 
     A standard `CommandDialog` with grouped items. Press ⌘C or click the button to open. This demonstrates keyboard shortcuts triggered with `useEffect` and a global event listener.
@@ -557,7 +539,6 @@ A `Command` is a powerful and flexible component for building command palettes, 
   <div>
     <TableOfContents
       items={[
-        { id: "overview", label: "Overview" },
         { id: "default-command-dialog", label: "Default (Command Dialog)" },
         { id: "static-command-menu", label: "Static Command Menu" },
         { id: "sized-items", label: "Sized Items" },
@@ -1113,29 +1094,7 @@ A `Command` is a powerful and flexible component for building command palettes, 
             { id: "commandmenuitem-type", label: "CommandMenuItem Type" }
           ]
         },
-        {
-          id: "faq",
-          label: "FAQ",
-          children: [
-            {
-              id: "1-whats-the-difference-between-command-and-combobox",
-              label: "1. What's the difference between Command and ComboBox?",
-              children: [
-                { id: "2-how-do-i-add-a-global-keyboard-shortcut-to-open-the-command-palette", label: "2. How do I add a global keyboard shortcut to open the command palette?" },
-                { id: "3-how-do-i-handle-item-selection-and-close-the-dialog", label: "3. How do I handle item selection and close the dialog?" },
-                { id: "4-can-i-disable-items-in-the-command-menu", label: "4. Can I disable items in the command menu?" },
-                { id: "5-how-do-i-customize-the-empty-state-message", label: "5. How do I customize the empty state message?" },
-                { id: "6-how-do-i-use-icons-with-command-items", label: "6. How do I use icons with command items?" },
-                { id: "7-how-do-i-display-keyboard-shortcuts-alongside-items", label: "7. How do I display keyboard shortcuts alongside items?" },
-                { id: "8-can-i-use-command-outside-of-a-dialog", label: "8. Can I use Command outside of a dialog?" },
-                { id: "9-how-do-i-track-which-item-is-selected", label: "9. How do I track which item is selected?" },
-                { id: "10-how-do-i-adjust-text-sizes", label: "10. How do I adjust text sizes?" },
-                { id: "11-how-do-i-trigger-actions-on-item-selection", label: "11. How do I trigger actions on item selection?" },
-                { id: "12-can-i-customize-the-appearance-of-the-command-dialog", label: "12. Can I customize the appearance of the command dialog?" }
-              ]
-            }
-          ]
-        }
+        { id: "faq", label: "FAQ" }
       ]}
     />
   </div>

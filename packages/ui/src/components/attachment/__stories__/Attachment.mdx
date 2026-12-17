@@ -16,18 +16,6 @@ A row that shows one file with its icon, size and upload state.
 <DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    ## **Overview**
-
-    Use Attachment to list files that are being uploaded or are already attached, for example in a form, a message or a ticket. `Upload` uses it for its file list, and you can also use it on its own.
-
-    -   **`status`**: `idle`, `uploading`, `success` or `error`. While uploading, a spinner takes the place of the icon and the progress is drawn as a border around it. Error shows the `error` message.
-    -   **`layout`**: A full width `row`, or a compact `card` with a large thumbnail. Put them in an `AttachmentGroup` to scroll them sideways or up and down.
-    -   **`shape`** and **`rounded`**: Pick a `circle` or rounded icon area, and set the corners to `none`, `sm`, `md` or `lg`. The progress border always follows the shape.
-    -   **`onRemove`** and **`onRetry`**: Each one adds its button only when you pass it. Retry only shows in the error state.
-    -   **Icons**: The icon is picked from the MIME `type` and the file extension. Pass `previewUrl` to show an image instead, or `icon` for your own.
-
-    <br />
-
     ## **Default**
 
     <Canvas>
@@ -498,7 +486,6 @@ A row that shows one file with its icon, size and upload state.
   <div>
     <TableOfContents
       items={[
-        { id: "overview", label: "Overview" },
         { id: "default", label: "Default" },
         { id: "uploading", label: "Uploading" },
         { id: "success", label: "Success" },

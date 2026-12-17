@@ -14,18 +14,6 @@ A bar that shows how far along a task is, or that something is still working whe
 <DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    ## **Overview**
-
-    Use Progress for tasks that take more than a moment, like uploads, imports or multi step flows. It is built on Radix Progress, so it has the `progressbar` role and the right ARIA values out of the box.
-
-    -   **`value`**: A number between `0` and `max`. Leave it out or pass `null` when you can not measure progress, and the bar animates instead.
-    -   **`label`**: Text above the bar. It also names the bar for screen readers. Without a label, pass `aria-label`.
-    -   **`showValue`**: Shows the value as a percentage, or in your own format with `formatValue`.
-
-    For a ring, use Progress Circle. To fill the outline of a card, button or avatar, use Progress Border. Both take the same value props.
-
-    <br />
-
     ## **Default**
 
     <Canvas>
@@ -150,7 +138,6 @@ A bar that shows how far along a task is, or that something is still working whe
   <div>
     <TableOfContents
       items={[
-        { id: "overview", label: "Overview" },
         { id: "default", label: "Default" },
         { id: "with-label", label: "With Label" },
         { id: "indeterminate", label: "Indeterminate" },

@@ -14,18 +14,6 @@ A full screen viewer that pages through a set of photos.
 <DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    ## **Overview**
-
-    Use a lightbox when people need to see a photo bigger than the layout allows, like images in a chat, a product gallery, attachments or a media library.
-
-    -   **Moving around**: previous and next buttons, the arrow keys, Home and End, a horizontal swipe and a strip of thumbnails.
-    -   **Context**: a counter like 2 / 6 and a `caption` under each photo.
-    -   **Your actions**: `actions` adds buttons to the top bar for the photo on screen, like download or share.
-    -   **Controlled or not**: pass `open` and `index` with their change handlers, or let it keep its own state with `defaultOpen` and `defaultIndex`.
-    -   **Built on Dialog**: focus stays inside while it is open, Escape closes it and focus goes back to the photo that opened it.
-
-    <br />
-
     ## **Default**
 
     Open the viewer on the photo that was clicked. Keep `open` and `index` in your own state so the grid and the viewer agree.
@@ -428,7 +416,6 @@ A full screen viewer that pages through a set of photos.
   <div>
     <TableOfContents
       items={[
-        { id: "overview", label: "Overview" },
         { id: "default", label: "Default" },
         { id: "with-actions", label: "With Actions" },
         { id: "share-action", label: "Share Action" },

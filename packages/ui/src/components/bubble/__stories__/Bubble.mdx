@@ -15,19 +15,6 @@ A chat message with its sender, time, delivery status and any files sent with it
 <DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    ## **Overview**
-
-    -   **Two sides**: `start` for messages from others and `end` for your own, each with its own color by default.
-    -   **Runs of messages**: `BubbleGroup` joins messages from the same sender, shows the name once on top and the avatar and time once at the bottom.
-    -   **Delivery**: `status` shows sending, sent, delivered and read, and a failed message gets "Not sent" with a retry button.
-    -   **More than text**: `attachments` takes files or media, `actions` adds buttons like reply, and `typing` shows that someone is writing.
-    -   **Reacting**: `defaultReactions` gives a bubble its own reactions. It adds a reaction picker that opens on hover, click, long press or double click, makes each chip a toggle and plays every reaction animation, with no state of your own.
-    -   **Styling**: `classNames` styles any part, like the time or the ticks, and each reaction can have its own `color` and `variant`, all with design tokens. See [Custom Time and Status](#custom-time-and-status) and [Reaction Colors](#reaction-colors).
-    -   **Photos**: `BubbleImage` reports clicks with `onImageClick`, so you can open every photo in the chat in a `Lightbox`.
-    -   **Motion**: `animate` pops new messages in from the sender side. Every animation turns off when the user asks their system to reduce motion.
-
-    <br />
-
     ## **Default**
 
     A message from someone else, with the sender, an avatar and the time.
@@ -1769,7 +1756,6 @@ A chat message with its sender, time, delivery status and any files sent with it
   <div>
     <TableOfContents
       items={[
-        { id: "overview", label: "Overview" },
         {
           id: "default",
           label: "Default",

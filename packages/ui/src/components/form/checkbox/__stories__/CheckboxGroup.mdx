@@ -4,27 +4,16 @@ import * as CheckboxGroupStories from "./CheckboxGroup.stories"
 import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { NotificationsScene } from "@/components/form/checkbox/__stories__/checkboxUsage"
 
-<Meta title="UI/Form/Checkbox Group" of={CheckboxGroupStories} />
+<Meta title="UI/Form/Checkbox/Checkbox Group" of={CheckboxGroupStories} />
 
 <DocTabs>
-# CheckboxGroup
+# Checkbox Group
 
 A component that renders a related set of checkboxes and manages their collective selection state.
 
 <DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    ## **Overview**
-
-    `CheckboxGroup` is useful when you need to present multiple related boolean options and allow the user to pick any number of them. It groups items for accessibility and simplifies controlled/uncontrolled state handling.
-
-    - **Grouping**: Presents semantically related options as a single group.
-    - **State patterns**: Supports both controlled (`value`) and uncontrolled (`defaultValue`) usage.
-    - **Disabled handling**: Accepts a `disabled` prop to disable all items, and individual options may be disabled.
-    - **Layout**: Use the `layout` prop to switch between vertical (default) and horizontal arrangement. If you provide a custom `className`, the layout variant is not applied.
-
-    <br />
-
     ## **Playground**
 
     A basic uncontrolled example using `options` and the `layout` prop.
@@ -84,7 +73,6 @@ A component that renders a related set of checkboxes and manages their collectiv
   <div>
     <TableOfContents
       items={[
-        { id: "overview", label: "Overview" },
         { id: "playground", label: "Playground" },
         { id: "controlled", label: "Controlled" }
       ]}
@@ -161,13 +149,7 @@ A component that renders a related set of checkboxes and manages their collectiv
         { id: "installation", label: "Installation" },
         { id: "import", label: "Import" },
         { id: "api", label: "API" },
-        {
-          id: "faq",
-          label: "FAQ",
-          children: [
-            { id: "how-do-i-use-this-in-a-form", label: "How do I use this in a Form?" }
-          ]
-        }
+        { id: "faq", label: "FAQ" }
       ]}
     />
   </div>

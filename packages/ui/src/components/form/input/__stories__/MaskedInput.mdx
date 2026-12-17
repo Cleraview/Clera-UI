@@ -4,35 +4,16 @@ import * as MaskedInputStories from "./MaskedInput.stories"
 import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { FixedFormatPreview, FreeTextMaskPreview, PaymentScene } from "@/components/form/input/__stories__/inputUsage"
 
-<Meta title="UI/Form/Masked Input" of={MaskedInputStories} />
+<Meta title="UI/Form/Input/Masked Input" of={MaskedInputStories} />
 
 <DocTabs>
-# MaskedInput
+# Masked Input
 
 A component for accepting user input with predefined formatting. it is useful for inputs like phone numbers, credit card numbers, and dates.
 
 <DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    ## **Overview**
-
-    The `MaskedInput` component is designed to enhance user experience by providing a structured way to input data that requires specific formatting. It helps users enter information correctly and reduces errors by enforcing a predefined format.
-
-    -  **MaskPreset**: Choose from predefined mask patterns for common input types such as credit card numbers, expiration dates, CVC codes, and phone numbers.
-    -  **InputMode**: Specify the type of data expected, which can influence the virtual keyboard layout on mobile devices.
-    -  **Placeholder**: Display a hint to guide users on what to enter.
-
-    In addition to these, the `MaskedInput` component inherits all standard HTML input attributes, allowing for extensive customization and flexibility. This includes attributes such as:
-    -  `type`: Define the type of input (e.g., text, email, password).
-    -  `value`: Set the current value of the input.
-    -  `onChange`: Handle changes to the input value.
-    -  `disabled`: Disable the input to prevent user interaction.
-    -  `readOnly`: Make the input read-only, preventing user edits.
-    -  `required`: Mark the input as required for form submission.
-    -  `maxLength`: Limit the number of characters that can be entered.
-
-    <br />
-
     ## **CreditCard**
 
     A credit card input with a mask for 16-digit card numbers. It formats the input as `1234 5678 9012 3456`.
@@ -167,7 +148,6 @@ A component for accepting user input with predefined formatting. it is useful fo
   <div>
     <TableOfContents
       items={[
-        { id: "overview", label: "Overview" },
         { id: "creditcard", label: "CreditCard" },
         { id: "expiry-date", label: "Expiry Date" },
         { id: "cvc-code", label: "CVC Code" },
@@ -246,15 +226,7 @@ A component for accepting user input with predefined formatting. it is useful fo
         { id: "installation", label: "Installation" },
         { id: "import", label: "Import" },
         { id: "api", label: "API" },
-        {
-          id: "faq",
-          label: "FAQ",
-          children: [
-            { id: "what-are-the-different-preset-types-available", label: "What are the different preset types available?" },
-            { id: "how-do-i-make-an-autocomplete-input", label: "How do I make an autoComplete input?" },
-            { id: "how-do-i-make-an-input-required", label: "How do I make an input required?" }
-          ]
-        }
+        { id: "faq", label: "FAQ" }
       ]}
     />
   </div>

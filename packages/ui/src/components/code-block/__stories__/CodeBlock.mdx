@@ -7,25 +7,13 @@ import { ApiSnippetScene, CommandWithNumbersPreview, CommandWithoutNumbersPrevie
 <Meta title="UI/Code Block" of={CodeBlockStories} />
 
 <DocTabs>
-# CodeBlock
+# Code Block
 
 Shows code with syntax colors, line numbers, a copy button and tabs for each language or framework.
 
 <DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    ## **Overview**
-
-    Use a code block wherever people read code to copy it, like documentation, setup guides, API references or a settings page that hands out a snippet.
-
-    -   **Colors from tokens**: every color comes from the `ds-code` tokens, so it follows the light and dark themes and matches the code under every story in these docs.
-    -   **Tabs**: show the same idea in React, Next.js, JavaScript or TypeScript, or the same command for each package manager.
-    -   **Copy**: one click copies the code on screen without the line numbers.
-    -   **Reading help**: line numbers, highlighted lines, a file name in the header and a collapsed view for long code.
-    -   **Indent friendly**: the indent every line shares is removed, so template strings can sit indented in your file.
-
-    <br />
-
     ## **Default**
 
     Pass `code` and `language`. The header shows the language and the copy button.
@@ -425,7 +413,6 @@ Shows code with syntax colors, line numbers, a copy button and tabs for each lan
   <div>
     <TableOfContents
       items={[
-        { id: "overview", label: "Overview" },
         { id: "default", label: "Default" },
         { id: "tabs", label: "Tabs" },
         { id: "install-commands", label: "Install Commands" },

@@ -4,32 +4,16 @@ import * as AlertDialogStories from "./AlertDialog.stories"
 import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { DeleteProjectScene, DestructiveOnlyPreview, RoutineConfirmPreview, SpecificActionPreview, VagueActionPreview } from "@/components/alert-dialog/__stories__/alertDialogUsage"
 
-<Meta title="UI/Alert Dialog" of={AlertDialogStories} />
+<Meta title="UI/Dialog/Alert Dialog" of={AlertDialogStories} />
 
 <DocTabs>
-# AlertDialog
+# Alert Dialog
 
 A component for critical user confirmations and irreversible actions.
 
 <DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    ## **Overview**
-
-    The `AlertDialog` component is used to present users with critical actions that require confirmation, such as deleting data, archiving projects, or performing irreversible operations. It ensures users make deliberate choices before continuing.
-
-    Use `AlertDialog` when:
-    - Confirming destructive or sensitive actions.
-    - Warning users about irreversible operations.
-    - Asking for acknowledgment of critical information.
-
-    Key features:
-    - Prevents accidental closure during loading or processing.
-    - Flexible size, position, and footer actions.
-    - Can be triggered programmatically or via a button.
-
-    <br />
-
     ## **Default**
 
     A standard alert dialog with confirmation and cancellation actions.
@@ -168,7 +152,6 @@ A component for critical user confirmations and irreversible actions.
   <div>
     <TableOfContents
       items={[
-        { id: "overview", label: "Overview" },
         { id: "default", label: "Default" },
         { id: "with-trigger-button", label: "With Trigger Button" },
         { id: "with-loading-state", label: "With Loading State" },
@@ -291,22 +274,7 @@ A component for critical user confirmations and irreversible actions.
         { id: "installation", label: "Installation" },
         { id: "import", label: "Import" },
         { id: "api", label: "API" },
-        {
-          id: "faq",
-          label: "FAQ",
-          children: [
-            {
-              id: "when-should-i-use-alertdialog-instead-of-dialog",
-              label: "When should I use AlertDialog instead of Dialog?",
-              children: [
-                { id: "how-can-i-prevent-users-from-closing-the-dialog-during-loading", label: "How can I prevent users from closing the dialog during loading?" },
-                { id: "can-i-use-a-custom-button-to-trigger-the-alert-dialog", label: "Can I use a custom button to trigger the alert dialog?" },
-                { id: "how-can-i-customize-button-labels", label: "How can I customize button labels?" },
-                { id: "how-can-i-perform-async-confirmation-actions", label: "How can I perform async confirmation actions?" }
-              ]
-            }
-          ]
-        }
+        { id: "faq", label: "FAQ" }
       ]}
     />
   </div>

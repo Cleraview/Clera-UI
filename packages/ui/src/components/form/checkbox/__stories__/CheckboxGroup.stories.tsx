@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import CheckboxGroup, { CheckboxOption } from '../CheckboxGroup'
 
 const meta: Meta<typeof CheckboxGroup> = {
-  title: 'UI/Form/Checkbox Group',
+  title: 'UI/Form/Checkbox/Checkbox Group',
   component: CheckboxGroup,
   tags: [],
   parameters: {

@@ -1,6 +1,5 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
-import config from "@/config/site"
 import * as CardStories from "./Card.stories"
 import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { ArticleGridScene, ConsistentCardsPreview, LongCopyPreview, MixedCardsPreview, ShortCopyPreview } from "@/components/card/__stories__/cardUsage"
@@ -15,31 +14,6 @@ A flexible container for grouping and displaying related content.
 <DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    ## **Overview**
-
-    Cards are versatile UI elements used to organize and present information in a concise and visually appealing manner. They are commonly used to:
-
-    -   Display summaries of articles or blog posts.
-    -   Showcase product listings or services.
-    -   Present user profiles or team member information.
-    -   Group related actions or options.
-
-    In {config.title}, cards are highly customizable and can be adapted to different contexts through their props:
-
-    -   **Title**: Provides a clear heading for the card's content.
-    -   **Description**: Offers a brief summary or overview of the card's content.
-    -   **Thumbnail**: Displays an image to visually represent the card's content.
-    -   **Rounded Size**: Controls the roundness of the card's corners.
-    -   **Padding**: Adjusts the spacing within the card.
-    -   **ClassName**: Allows for custom styling with Tailwind CSS classes.
-    -   **Link**: Makes the entire card clickable, navigating to a specified URL.
-    -   **Meta Items**: Displays additional information or metadata.
-    -   **Meta Link Label**: Adds a call-to-action button in the card's footer.
-    -   **Text Size**: Controls the text size for the title, description, and footer action.
-    -   **Badge**: Adds a badge to highlight specific aspects of the card.
-
-    <br />
-
     ## **With Image**
 
     A card with a thumbnail image, meta items, and a footer action.
@@ -247,7 +221,6 @@ A flexible container for grouping and displaying related content.
   <div>
     <TableOfContents
       items={[
-        { id: "overview", label: "Overview" },
         { id: "with-image", label: "With Image" },
         { id: "with-custom-content", label: "With Custom Content" },
         { id: "with-custom-node", label: "With Custom Node" },
@@ -349,21 +322,7 @@ A flexible container for grouping and displaying related content.
         { id: "installation", label: "Installation" },
         { id: "import", label: "Import" },
         { id: "api", label: "API" },
-        {
-          id: "faq",
-          label: "FAQ",
-          children: [
-            {
-              id: "how-do-i-add-a-title-and-description-to-a-card",
-              label: "How do I add a title and description to a card?",
-              children: [
-                { id: "how-do-i-add-a-thumbnail-image-to-a-card", label: "How do I add a thumbnail image to a card?" },
-                { id: "how-do-i-add-meta-items-to-a-card", label: "How do I add meta items to a card?" },
-                { id: "how-do-i-add-a-footer-action-to-a-card", label: "How do I add a footer action to a card?" }
-              ]
-            }
-          ]
-        }
+        { id: "faq", label: "FAQ" }
       ]}
     />
   </div>

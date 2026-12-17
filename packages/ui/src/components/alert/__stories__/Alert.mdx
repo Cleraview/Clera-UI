@@ -1,6 +1,5 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
-import config from "@/config/site"
 import * as AlertStories from "./Alert.stories"
 import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { BannerScene, BillingNoticeScene, MatchingVariantPreview, ShortAlertPreview, SingleAlertPreview, StackedAlertsPreview, WordyAlertPreview, WrongVariantPreview } from "@/components/alert/__stories__/alertUsage"
@@ -419,7 +418,6 @@ Displays an important, time-sensitive message to the user.
   <div>
     <TableOfContents
       items={[
-        { id: "overview", label: "Overview" },
         { id: "basic", label: "Basic" },
         { id: "success", label: "Success" },
         { id: "warning", label: "Warning" },
@@ -607,10 +605,7 @@ Displays an important, time-sensitive message to the user.
           ]
         },
         { id: "accessibility", label: "Accessibility" },
-        {
-          id: "faq",
-          label: "FAQ"
-        }
+        { id: "faq", label: "FAQ" }
       ]}
     />
   </div>

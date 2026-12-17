@@ -1,6 +1,5 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
-import config from "@/config/site"
 import * as DrawerStories from "./Drawer.stories"
 import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { FilterDrawerScene, MainFlowPreview, SupportingTaskPreview } from "@/components/drawer/__stories__/drawerUsage"
@@ -15,25 +14,6 @@ A panel that slides in from the side of the screen to display additional content
 <DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    ## **Overview**
-
-    Drawers are used to present supplementary information or actions without navigating away from the current page. They are commonly used for:
-
-    -   Navigation menus
-    -   Settings panels
-    -   Filter options
-    -   Detailed views of items
-
-    In {config.title}, drawers are customizable through their props:
-
-    -   **Open**: Controls whether the drawer is visible or hidden.
-    -   **Position**: Determines the side of the screen from which the drawer appears (left, right, top, bottom).
-    -   **FullScreen**: Makes the drawer occupy the entire screen.
-    -   **Duration**: Sets the animation speed for the drawer's appearance and disappearance.
-    -   **Title**: Provides a heading for the drawer's content.
-
-    <br />
-
     ## **Default**
 
     A basic drawer that slides in from the bottom.
@@ -183,7 +163,6 @@ A panel that slides in from the side of the screen to display additional content
   <div>
     <TableOfContents
       items={[
-        { id: "overview", label: "Overview" },
         { id: "default", label: "Default" },
         { id: "left-position", label: "Left Position" },
         { id: "full-screen", label: "Full Screen" },
@@ -267,20 +246,7 @@ A panel that slides in from the side of the screen to display additional content
         { id: "installation", label: "Installation" },
         { id: "import", label: "Import" },
         { id: "api", label: "API" },
-        {
-          id: "faq",
-          label: "FAQ",
-          children: [
-            {
-              id: "how-do-i-control-whether-the-drawer-is-open-or-closed",
-              label: "How do I control whether the drawer is open or closed?",
-              children: [
-                { id: "how-do-i-change-the-position-of-the-drawer", label: "How do I change the position of the drawer?" },
-                { id: "how-do-i-make-the-drawer-full-screen", label: "How do I make the drawer full screen?" }
-              ]
-            }
-          ]
-        }
+        { id: "faq", label: "FAQ" }
       ]}
     />
   </div>

@@ -14,19 +14,6 @@ A thin bar across the top of the window that shows a page is loading after someo
 <DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    ## **Overview**
-
-    Use Navigation Progress in apps where moving between pages can take a moment, like client side routing that waits for data. Render it once near the root of the app and it works with any router.
-
-    -   **Automatic**: It starts when someone clicks a link to another page in the same app and finishes when the url changes. Next.js, React Router, TanStack Router and other routers all update the url through the browser history, so no router code is needed.
-    -   **No flashing**: The bar waits 150ms before it shows, so fast navigations never flash it. Once it shows, it stays for at least 300ms.
-    -   **Safe**: If a click never leads to a url change, the bar gives up after 10 seconds instead of getting stuck. It also clears when the page is hidden, so it never comes back stuck from the back and forward cache.
-    -   **Looks**: A soft glow at the leading edge by default, an optional spinner in the corner and a choice of the top or bottom edge.
-
-    Every Navigation Progress without `active` reads the same shared state, so render one per app.
-
-    <br />
-
     ## **Default**
 
     Slow and fast navigations side by side. The examples use `strategy="absolute"` so the bar stays inside the frame instead of the top of the window.
@@ -216,7 +203,6 @@ A thin bar across the top of the window that shows a page is loading after someo
   <div>
     <TableOfContents
       items={[
-        { id: "overview", label: "Overview" },
         { id: "default", label: "Default" },
         { id: "auto-detect", label: "Auto Detect" },
         { id: "controlled", label: "Controlled" },

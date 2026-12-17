@@ -1,6 +1,5 @@
 import { Meta, Story, ArgTypes, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
-import config from "@/config/site"
 import * as BrandLogoStories from "./BrandLogo.stories"
 import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, TableOfContents, UsageScene } from "@clera/docs"
 import { AppHeaderScene, ClearSpacePreview, ConsoleHeaderScene, CrowdedPreview } from "@/components/brand-logo/__stories__/brandLogoUsage"
@@ -8,24 +7,13 @@ import { AppHeaderScene, ClearSpacePreview, ConsoleHeaderScene, CrowdedPreview }
 <Meta title="UI/Brand Logo" of={BrandLogoStories} />
 
 <DocTabs>
-# BrandLogo
+# Brand Logo
 
 A component to display the brand's logo.
 
 <DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    ## **Overview**
-
-    The `BrandLogo` component is used to consistently display the brand's logo throughout the application. It helps reinforce brand recognition and provides a visual anchor for users.
-
-    In {config.title}, the `BrandLogo` component can be customized through its props:
-
-    -   **Size**: Adjust the logo size to fit different contexts (e.g., header, footer, sidebar).
-    -   **Variant**: Choose a visual style (e.g., color, monochrome) to match the background and overall design.
-
-    <br />
-
     ## **Default**
 
     A basic BrandLogo component with default settings.
@@ -52,7 +40,6 @@ A component to display the brand's logo.
   <div>
     <TableOfContents
       items={[
-        { id: "overview", label: "Overview" },
         { id: "default", label: "Default" }
       ]}
     />

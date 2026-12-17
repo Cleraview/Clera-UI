@@ -1,6 +1,5 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
-import config from "@/config/site"
 import * as InputStories from "./Input.stories"
 import { validationArgTypes } from "@/components/form/input/__stories__/inputArgTypes"
 import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
@@ -16,27 +15,6 @@ A component for accepting user input.
 <DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    ## **Overview**
-
-    The `Input` component is a fundamental UI element used to collect information from users. It provides a versatile way to capture various types of data, such as text, numbers, email addresses, and passwords. Use it to:
-
-    -   Gather user credentials for authentication.
-    -   Collect personal information for profiles or forms.
-    -   Enable users to search for content.
-    -   Accept numerical data for calculations or settings.
-
-    In {config.title}, the `Input` component is highly customizable through its props:
-
-    -   **Type**: Specify the type of input (e.g., text, email, password) to enable appropriate validation and keyboard layouts.
-    -   **FullWidth**: Control whether the input takes up the full width of its container.
-    -   **Required**: Indicate that the input is mandatory.
-    -   **InputSize**: Adjust the size of the input to fit the surrounding content.
-    -   **ReadOnly**: Prevent users from editing the input's value.
-    -   **Disabled**: Disable the input, preventing any interaction.
-    -   **Label**: Display a hint to guide users on what to enter.
-
-    <br />
-
     ## **Text**
 
     A basic text input for accepting general text.
@@ -548,7 +526,6 @@ A component for accepting user input.
   <div>
     <TableOfContents
       items={[
-        { id: "overview", label: "Overview" },
         { id: "text", label: "Text" },
         { id: "password", label: "Password" },
         { id: "number", label: "Number" },
@@ -687,23 +664,7 @@ A component for accepting user input.
         { id: "import", label: "Import" },
         { id: "implementation-notes", label: "Implementation Notes" },
         { id: "api", label: "API" },
-        {
-          id: "faq",
-          label: "FAQ",
-          children: [
-            {
-              id: "what-are-the-different-input-types-available",
-              label: "What are the different input types available?",
-              children: [
-                { id: "how-do-i-make-an-input-full-width", label: "How do I make an input full width?" },
-                { id: "how-do-i-make-an-input-required", label: "How do I make an input required?" },
-                { id: "how-do-i-change-the-size-of-an-input", label: "How do I change the size of an input?" },
-                { id: "how-do-i-make-an-input-read-only", label: "How do I make an input read-only?" },
-                { id: "how-do-i-disable-an-input", label: "How do I disable an input?" }
-              ]
-            }
-          ]
-        }
+        { id: "faq", label: "FAQ" }
       ]}
     />
   </div>

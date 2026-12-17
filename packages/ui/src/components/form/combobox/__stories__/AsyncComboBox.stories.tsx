@@ -387,7 +387,7 @@ const fakeDefaultApi = (): Promise<Record<string, AsyncComboBoxOption[]>> => {
 }
 
 const meta: Meta<typeof AsyncComboBox> = {
-  title: 'UI/Form/Async Combo Box',
+  title: 'UI/Form/Combo Box/Async Combo Box',
   component: AsyncComboBox,
   tags: [],
   argTypes: {

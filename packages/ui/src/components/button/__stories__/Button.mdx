@@ -1,6 +1,5 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
-import config from "@/config/site"
 import * as ButtonStories from "./Button.stories"
 import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { DoubleSubmitPreview, FormFooterScene, LoadingPreview, ManyPrimaryPreview, OnePrimaryPreview, ToolbarScene, VagueLabelPreview, VerbLabelPreview } from "@/components/button/__stories__/buttonUsage"
@@ -15,36 +14,6 @@ To trigger an operation.
 <DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    ## **Overview**
-
-    Buttons represent actions a user can take. They should clearly communicate intent and guide interaction. Use them thoughtfully to ensure a consistent and accessible experience.
-
-    In {config.title}, buttons are highly flexible and can adapt to different contexts through their props:
-
-      - **Variant**: Choose a visual style that reflects the purpose of the action.  
-        - `Primary`: For main actions.  
-        - `Secondary`: For supporting actions.  
-        - `Success`, `Info`: For positive or informative actions.  
-        - `Destructive`: For dangerous or irreversible actions (e.g., delete).  
-        - `Outline` / `Ghost`: For less prominent actions where subtlety is preferred.
-
-      - **Size**: Adjust the button to match the interface context.  
-        - `xs` / `sm`: Compact actions, toolbars, or dense UIs.  
-        - `md`: Default and most common usage.  
-        - `lg`: Prominent actions requiring emphasis.
-
-    - **Icon & Icon Position**: Add optional icons to reinforce meaning. Place them on the *left* or *right* of the label to guide visual flow.
-    - **Full Width**: Use when the button should span the entire width of its container, common in forms or mobile layouts.
-    - **Loading**: Indicate an action is processing and prevent multiple submissions. The button becomes disabled while loading.
-    - **Disabled**: Clearly signal when an action is unavailable. Disabled buttons cannot be interacted with.
-    - **Rounded**: Control the button's shape, from sharp corners (`none`) to fully pill-shaped (`full`).
-    - **As Child**: Render the button as a child element (via `Slot`), useful for integrating with other UI primitives or custom wrappers.
-    - **Inner Class Name**: Apply custom styles to the inner content wrapper when fine-grained control of padding or spacing is needed.
-
-    These options make the button a versatile building block that fits many use cases, while maintaining a consistent foundation across the product.
-
-    <br />
-
     ## **Solid**
     
     Solid buttons are used for primary actions that require emphasis. They have a filled background and are the most visually prominent button style.
@@ -111,7 +80,6 @@ To trigger an operation.
   <div>
     <TableOfContents
       items={[
-        { id: "overview", label: "Overview" },
         { id: "solid", label: "Solid" },
         { id: "outline", label: "Outline" },
         { id: "loading", label: "Loading" }
@@ -260,27 +228,7 @@ To trigger an operation.
         { id: "installation", label: "Installation" },
         { id: "import", label: "Import" },
         { id: "api", label: "API" },
-        {
-          id: "faq",
-          label: "FAQ",
-          children: [
-            {
-              id: "how-to-choose-variant-type",
-              label: "How to choose variant type?",
-              children: [
-                { id: "what-are-the-different-button-variants-available", label: "What are the different button variants available?" },
-                { id: "how-do-i-change-the-size-of-a-button", label: "How do I change the size of a button?" },
-                { id: "how-do-i-add-an-icon-to-a-button", label: "How do I add an icon to a button?" },
-                { id: "how-do-i-make-a-button-take-up-the-full-width-of-its-container", label: "How do I make a button take up the full width of its container?" },
-                { id: "how-do-i-show-a-loading-indicator-on-a-button", label: "How do I show a loading indicator on a button?" },
-                { id: "how-do-i-disable-a-button", label: "How do I disable a button?" },
-                { id: "how-do-i-control-the-buttons-border-radius", label: "How do I control the button's border radius?" },
-                { id: "can-i-render-the-button-component-as-a-child-of-another-component", label: "Can I render the Button component as a child of another component?" },
-                { id: "how-can-i-apply-custom-styles-to-the-inner-content-of-the-button", label: "How can I apply custom styles to the inner content of the button?" }
-              ]
-            }
-          ]
-        }
+        { id: "faq", label: "FAQ" }
       ]}
     />
   </div>

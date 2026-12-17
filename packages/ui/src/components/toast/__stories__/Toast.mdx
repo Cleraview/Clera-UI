@@ -1,6 +1,5 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
-import config from "@/config/site"
 import * as ToastStories from "./Toast.stories"
 import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { ArchivedScene, BriefPreview, ConfirmFirstPreview, CriticalPreview, UndoPreview } from "@/components/toast/__stories__/toastUsage"
@@ -15,27 +14,6 @@ A transient, non-blocking notification used to surface short status or feedback 
 <DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    ## **Overview**
-
-    Toasts are best for short, low-priority feedback that does not require an explicit acknowledgment from the user. They appear briefly, then dismiss automatically, so they should never carry information the user must read to continue their task.
-
-    In {config.title}, toasts are configurable through their props:
-
-    -   **Variant**: Choose a visual style that matches the semantic purpose of the message.
-        -   *Primary*: Default notification.
-        -   *Success*: Confirms a successful action.
-        -   *Info*: Conveys neutral, contextual information.
-        -   *Warning*: Highlights a potential issue that needs attention.
-        -   *Destructive*: Reports a failure or error.
-    -   **Title**: Short heading that summarizes the message at a glance.
-    -   **Description**: Optional supporting detail rendered below the title.
-    -   **Icon**: Optional leading icon to reinforce the message's intent.
-    -   **Action**: Optional inline action (e.g., *Undo*, *Retry*) that gives the user a follow-up choice.
-    -   **Position**: Screen placement of the toast, combining `top` / `bottom` with `left` / `center` / `right`.
-    -   **Closable**: Whether the toast renders a manual close button in addition to auto-dismiss.
-
-    <br />
-
     ## **Basic**
     Default toast triggered imperatively via `customToast`. Render a single `<SonnerToaster />` once in your app to host all toasts.
     <Canvas>
@@ -253,7 +231,6 @@ A transient, non-blocking notification used to surface short status or feedback 
   <div>
     <TableOfContents
       items={[
-        { id: "overview", label: "Overview" },
         { id: "basic", label: "Basic" },
         { id: "success", label: "Success" },
         { id: "destructive", label: "Destructive" },
@@ -488,25 +465,7 @@ A transient, non-blocking notification used to surface short status or feedback 
           ]
         },
         { id: "accessibility", label: "Accessibility" },
-        {
-          id: "faq",
-          label: "FAQ",
-          children: [
-            {
-              id: "how-do-i-trigger-a-toast",
-              label: "How do I trigger a toast?",
-              children: [
-                { id: "how-do-i-change-where-toasts-appear-on-screen", label: "How do I change where toasts appear on screen?" },
-                { id: "how-do-i-add-a-description-to-a-toast", label: "How do I add a description to a toast?" },
-                { id: "how-do-i-make-a-toast-non-dismissable", label: "How do I make a toast non-dismissable?" },
-                { id: "how-do-i-add-an-action-button", label: "How do I add an action button?" },
-                { id: "how-do-i-run-an-async-task-from-the-action-button", label: "How do I run an async task from the action button?" },
-                { id: "how-do-i-reflect-the-in-flight-state-on-the-trigger-button-not-the-toast", label: "How do I reflect the in-flight state on the trigger button (not the toast)?" },
-                { id: "how-do-i-control-how-long-a-toast-stays-visible", label: "How do I control how long a toast stays visible?" }
-              ]
-            }
-          ]
-        }
+        { id: "faq", label: "FAQ" }
       ]}
     />
   </div>

@@ -15,19 +15,6 @@ Enter and exit animations, rolling numbers and a burst effect, built on CSS and 
 <DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    ## **Overview**
-
-    Motion helps people follow what changed, like a message that arrived, a menu that opened or a count that went up. Clera keeps it in two layers.
-
-    -   **Hooks** do the work. `usePresence` keeps an element mounted until its exit animation ends, `usePresenceList` does the same for each item of a list and `useBurst` plays a one off effect on demand. Components like Bubble use them directly.
-    -   **`Animate`** wraps `usePresence` for everyday use. Give it `show` and a `preset` and it handles the rest.
-    -   **Tokens** set the timing. Durations live in `--duration-ds-*` and curves in `--ease-ds-*`, so every component moves the same way.
-    -   **Reduced motion** is respected everywhere. Animations turn off and exits finish at once when the user asks their system to reduce motion.
-
-    The animations are plain CSS keyframes driven by a `data-state` attribute, so nothing extra ships to the browser and server rendering works as usual.
-
-    <br />
-
     ## **Default**
 
     Toggle `show` to play the enter and exit animation. The content stays mounted until the exit ends.
@@ -160,7 +147,6 @@ Enter and exit animations, rolling numbers and a burst effect, built on CSS and 
   <div>
     <TableOfContents
       items={[
-        { id: "overview", label: "Overview" },
         { id: "default", label: "Default" },
         { id: "presets", label: "Presets" },
         { id: "staggered", label: "Staggered" },

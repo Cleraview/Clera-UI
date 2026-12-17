@@ -4,32 +4,16 @@ import * as RadioGroupStories from "./RadioGroup.stories"
 import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { DefaultChoicePreview, NoDefaultPreview, PlanScene } from "@/components/form/radio/__stories__/radioUsage"
 
-<Meta title="UI/Form/Radio Group" of={RadioGroupStories} />
+<Meta title="UI/Form/Radio/Radio Group" of={RadioGroupStories} />
 
 <DocTabs>
-# RadioGroup
+# Radio Group
 
 A component for selecting a single option from a set of choices. It is typically used in forms where only one selection is allowed.
 
 <DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    ## **Overview**
-
-    The `RadioGroup` component is designed to provide users with a clear and intuitive way to select one option from a group. It is commonly used in scenarios such as surveys, preference settings, and any form where exclusive selection is required.
-
-    -  **Checked**: Indicates whether the radio button is selected.
-    -  **Disabled**: Disables the radio button, preventing user interaction.
-    -  **Label**: The text label associated with the radio button, providing context for the choice.
-
-    In addition to these, the `Radio` component inherits all standard HTML input attributes, allowing for extensive customization and flexibility. This includes attributes such as:
-    -  `name`: Groups radio buttons together, allowing only one to be selected at a time.
-    -  `value`: The value associated with the radio button when selected.
-    -  `onChange`: Handles changes to the selection state.
-    -  `required`: Marks the radio button as required for form submission.
-
-    <br />
-
     ## **Basic Radio Button**
 
     A simple radio button with a label.
@@ -102,7 +86,6 @@ A component for selecting a single option from a set of choices. It is typically
   <div>
     <TableOfContents
       items={[
-        { id: "overview", label: "Overview" },
         { id: "basic-radio-button", label: "Basic Radio Button" },
         { id: "custom-label-content-image--text", label: "Custom Label Content (Image + Text)" }
       ]}
@@ -252,15 +235,7 @@ A component for selecting a single option from a set of choices. It is typically
         { id: "import", label: "Import" },
         { id: "api", label: "API" },
         { id: "options-api", label: "Options API" },
-        {
-          id: "faq",
-          label: "FAQ",
-          children: [
-            { id: "what-are-the-different-states-of-radio-buttons", label: "What are the different states of radio buttons?" },
-            { id: "how-do-i-group-multiple-radio-buttons", label: "How do I group multiple radio buttons?" },
-            { id: "how-do-i-make-a-radio-button-required", label: "How do I make a radio button required?" }
-          ]
-        }
+        { id: "faq", label: "FAQ" }
       ]}
     />
   </div>

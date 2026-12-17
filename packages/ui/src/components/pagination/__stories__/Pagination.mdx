@@ -1,6 +1,5 @@
 import { Meta, Story, ArgTypes, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
-import config from "@/config/site"
 import * as PaginationStories from "./Pagination.stories"
 import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { CompactRangePreview, EveryPagePreview, NoContextPreview, ShowTotalPreview, TableFooterScene } from "@/components/pagination/__stories__/paginationUsage"
@@ -16,17 +15,6 @@ Use the `Pagination` shortcut for the common case, or compose the parts for tabl
 <DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    ## **Overview**
-
-    Pagination keeps long tables, lists and search results easy to move through.
-
-    -   **Range logic**: works out which pages to show and where the ellipsis goes.
-    -   **Shared state**: `PaginationProvider` holds the page and page size, so the info, selects and pages stay in sync.
-    -   **Same scale as Button**: every size matches the `Button` with the same name.
-    -   **Accessible**: a `nav` landmark, `aria-current` on the active page and a label on every arrow.
-
-    <br />
-
     ## **Default**
 
     A standard setup. The page count comes from `totalCount` and `pageSize`, which defaults to 10.
@@ -550,7 +538,6 @@ Use the `Pagination` shortcut for the common case, or compose the parts for tabl
   <div>
     <TableOfContents
       items={[
-        { id: "overview", label: "Overview" },
         { id: "default", label: "Default" },
         { id: "many-pages", label: "Many Pages" },
         { id: "custom-siblings", label: "Custom Siblings" },
@@ -722,15 +709,7 @@ Use the `Pagination` shortcut for the common case, or compose the parts for tabl
             { id: "parts-props", label: "Parts Props" }
           ]
         },
-        {
-          id: "faq",
-          label: "FAQ",
-          children: [
-            { id: "1-how-do-i-keep-the-page-in-the-url", label: "1. How do I keep the page in the url?" },
-            { id: "2-how-do-i-read-the-state-in-my-own-component", label: "2. How do I read the state in my own component?" },
-            { id: "3-why-isnt-the-component-rendering", label: "3. Why isn't the component rendering?" }
-          ]
-        }
+        { id: "faq", label: "FAQ" }
       ]}
     />
   </div>

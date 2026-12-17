@@ -1,11 +1,10 @@
 import { Meta, Story, ArgTypes, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
-import config from "@/config/site"
 import * as ContextMenuStories from "./ContextMenu.stories"
 import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, TableOfContents, UsageScene } from "@clera/docs"
 import { FileListScene, GroupedMenuPreview, HiddenOnlyPreview, LongMenuPreview, VisibleTriggerPreview } from "@/components/context-menu/__stories__/contextMenuUsage"
 
-<Meta title="UI/Context Menu" of={ContextMenuStories} />
+<Meta title="UI/Dropdown Menu/Context Menu" of={ContextMenuStories} />
 
 <DocTabs>
 # Context Menu
@@ -16,20 +15,6 @@ It supports nested submenus, selection states (checkbox/radio), and keyboard sho
 <DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    ## **Overview**
-
-    The `ContextMenu` component is a high-level abstraction built on top of Radix UI primitives.
-    It simplifies the creation of right-click interactions using a data-driven approach.
-    It is commonly used to:
-
-    -   **Secondary Actions**: Provide actions relevant to a specific object (e.g., "Open in New Tab", "Properties").
-    -   **Data-Dense UI**: Offer options in tables, file trees, or canvas elements without cluttering the visible interface.
-    -   **Desktop-Like Experience**: Mimic native operating system behaviors in web applications.
-
-    Unlike the `Dropdown` which is triggered by a left-click on a button, the **Context Menu** is triggered by a right-click (or long press) on a specific area.
-
-    <br />
-
     ## **Simple**
 
     A standard menu with icons, labels, shortcuts, and separators.
@@ -182,7 +167,6 @@ It supports nested submenus, selection states (checkbox/radio), and keyboard sho
   <div>
     <TableOfContents
       items={[
-        { id: "overview", label: "Overview" },
         { id: "simple", label: "Simple" },
         { id: "icons--nested-submenus", label: "Icons & Nested Submenus" },
         { id: "checkboxes--radios", label: "Checkboxes & Radios" }
@@ -357,20 +341,7 @@ It supports nested submenus, selection states (checkbox/radio), and keyboard sho
             { id: "contextmenuitemdef-type", label: "ContextMenuItemDef Type" }
           ]
         },
-        {
-          id: "faq",
-          label: "FAQ",
-          children: [
-            {
-              id: "1-why-isnt-my-trigger-working",
-              label: "1. Why isn't my trigger working?",
-              children: [
-                { id: "2-can-i-use-the-primitives-directly", label: "2. Can I use the primitives directly?" },
-                { id: "3-how-do-i-disable-items", label: "3. How do I disable items?" }
-              ]
-            }
-          ]
-        }
+        { id: "faq", label: "FAQ" }
       ]}
     />
   </div>

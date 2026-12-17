@@ -14,18 +14,6 @@ A trail of links that shows where the current page sits and lets people go back 
 <DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    ## **Overview**
-
-    Use a breadcrumb on pages that sit inside a hierarchy, like a file inside folders or a setting inside a project. It answers "where am I" and gives a one click way back to any level above.
-
-    -   **Data in, trail out**: Pass the pages as `items`. The last one is the current page and is not a link.
-    -   **Works with your router**: `renderLink` renders each link, so Next.js `Link` or any router link fits.
-    -   **Long trails**: `maxItems` moves the middle pages into a menu so the trail stays on one line.
-
-    Skip it on top level pages and in flat apps with only one or two levels, where it repeats the main navigation.
-
-    <br />
-
     ## **Default**
 
     <Canvas>
@@ -165,7 +153,6 @@ A trail of links that shows where the current page sits and lets people go back 
   <div>
     <TableOfContents
       items={[
-        { id: "overview", label: "Overview" },
         { id: "default", label: "Default" },
         { id: "with-icons", label: "With Icons" },
         { id: "collapsed", label: "Collapsed" },

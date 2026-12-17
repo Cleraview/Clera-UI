@@ -18,16 +18,6 @@ A drop area for picking files, with type, size and count checks and a list of th
 <DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    ## **Overview**
-
-    Upload handles choosing files and showing their progress. It never talks to a server itself. You give it one function that sends a file, so it works with any backend, like presigned S3 URLs, a REST endpoint, GraphQL or the AWS SDK.
-
-    -   **Picking files**: People can drop files on the area or click it. The area is a single tab stop and opens the file picker with Enter or Space.
-    -   **Checks**: `accept`, `maxSize` and `maxFiles` run before your code sees the files. Files that pass go to `onFilesAdded`. Files that fail go to `onFilesRejected` and get a message under the area.
-    -   **Uploading**: Pass `upload` and Upload keeps the list, progress, retry and cancel for you. Pass a `queue` from `useUploadQueue` when other parts of the page need the same state, or keep the list yourself with `items`.
-
-    <br />
-
     ## **Default**
 
     <Canvas>
@@ -511,7 +501,6 @@ A drop area for picking files, with type, size and count checks and a list of th
   <div>
     <TableOfContents
       items={[
-        { id: "overview", label: "Overview" },
         { id: "default", label: "Default" },
         { id: "interactive", label: "Interactive" },
         { id: "sources", label: "Sources" },

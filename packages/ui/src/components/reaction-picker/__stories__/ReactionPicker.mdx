@@ -14,19 +14,6 @@ A row of emoji that pops up from a button or any element so people can react wit
 <DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    ## **Overview**
-
-    Feeds, comments and chats let people react with more than a like. The picker wraps the element people already use, like a Like button, and opens a strip of reactions above it without taking over its click.
-
-    -   **Opening**: `openOn` picks how it opens. `hover` when the mouse rests on the trigger, `longpress` for a press and hold on phones, `click` to toggle it, or `manual` to control it with `open`. The default is `hover` and `longpress`, so a click on the trigger still does its own thing.
-    -   **Any emoji**: `options` are plain strings or objects with an `icon`, which can be a GIF, WebP or PNG image, an SVG icon, an animation component or a native emoji. `emoji` stays the plain text you save.
-    -   **Look and motion**: `size` scales everything together. `animation` and `hoverEffect` turn the pop in and the hover lift on or off, and `tooltip` shows a label over each reaction.
-    -   **Placement**: built on Popover, so `side`, `align` and the offsets work the same way. Pass `anchor` to open it against something other than the trigger.
-
-    Bubble uses this picker for its reactions. Use a `Dropdown` for a menu of actions and a `Popover` for other floating content.
-
-    <br />
-
     ## **Default**
 
     Rest the mouse on the Like button, or press and hold it on a touch screen.
@@ -356,7 +343,6 @@ A row of emoji that pops up from a button or any element so people can react wit
   <div>
     <TableOfContents
       items={[
-        { id: "overview", label: "Overview" },
         { id: "default", label: "Default" },
         { id: "like-button", label: "Like Button" },
         { id: "sizes", label: "Sizes" },

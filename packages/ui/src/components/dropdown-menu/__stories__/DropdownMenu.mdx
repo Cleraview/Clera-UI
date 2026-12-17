@@ -1,6 +1,5 @@
 import { Meta, Story, ArgTypes, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
-import config from "@/config/site"
 import * as DropdownStories from "./DropdownMenu.stories"
 import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, TableOfContents, UsageScene } from "@clera/docs"
 import { AccountMenuScene, ConsistentIconsPreview, DestructiveLastPreview, DestructiveMixedPreview, MixedIconsPreview, RowActionsScene } from "@/components/dropdown-menu/__stories__/dropdownMenuUsage"
@@ -16,23 +15,6 @@ It supports nested drill-down navigation, selection states (checkbox/radio), and
 <DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    ## **Overview**
-
-    The `Dropdown` component is a high-level abstraction built on top of Radix UI primitives. It simplifies the creation of complex menus by using a data-driven approach.
-    It is commonly used to:
-
-    -   **Group Actions**: Hide secondary actions behind a "More" button (e.g., Edit, Delete, Share).
-    -   **Navigation**: Create user account menus or application settings menus.
-    -   **Filtering**: Allow users to toggle multiple options (checkboxes) or select a single mode (radios).
-    -   **Deep Hierarchies**: Navigate through multi-level categories using a mobile-friendly "drill-down" animation instead of flying out.
-
-    Unlike standard fly-out menus, the **Drill-Down** pattern keeps the UI compact, making it ideal for:
-    -   Complex settings panels.
-    -   Mobile interfaces where screen width is limited.
-    -   Menus with deep nesting (3+ levels).
-
-    <br />
-
     ## **Simple**
 
     A standard menu with icons, labels, shortcuts, and separators.
@@ -309,7 +291,6 @@ It supports nested drill-down navigation, selection states (checkbox/radio), and
   <div>
     <TableOfContents
       items={[
-        { id: "overview", label: "Overview" },
         { id: "simple", label: "Simple" },
         { id: "drill-down-navigation", label: "Drill-Down Navigation" },
         { id: "controls-controlled-example", label: "Controls (Controlled example)" },
@@ -501,22 +482,7 @@ It supports nested drill-down navigation, selection states (checkbox/radio), and
             { id: "dropdownitemdef-type", label: "DropdownItemDef Type" }
           ]
         },
-        {
-          id: "faq",
-          label: "FAQ",
-          children: [
-            {
-              id: "1-how-does-the-drill-down-animation-work",
-              label: "1. How does the drill-down animation work?",
-              children: [
-                { id: "2-can-i-use-the-primitives-directly", label: "2. Can I use the primitives directly?" },
-                { id: "3-how-do-i-disable-items", label: "3. How do I disable items?" },
-                { id: "4-how-do-i-control-the-menu-state-programmatically", label: "4. How do I control the menu state programmatically?" },
-                { id: "5-how-do-i-change-the-menu-width-or-alignment", label: "5. How do I change the menu width or alignment?" }
-              ]
-            }
-          ]
-        }
+        { id: "faq", label: "FAQ" }
       ]}
     />
   </div>

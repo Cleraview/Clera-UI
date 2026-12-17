@@ -14,18 +14,6 @@ A component for selecting dates and date ranges, built upon `react-day-picker`.
 <DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    ## **Overview**
-
-    The `Calendar` component provides a flexible and interactive way for users to select dates. It is integrated into the form system and supports various selection modes.
-
-    -   **Modes**: Can be set to `single`, `range`, or `multiple` date selection.
-    -   **Formatting**: Allows custom date formatting for the display value via the `formatDate` prop (using `date-fns` format strings). The default is `MM/dd/yyyy`.
-    -   **Controlled/Uncontrolled**: Works with `selected` and `onSelect` for controlled state, or can manage its own state.
-    -   **Form Integration**: Designed to work seamlessly with `Form.Item`, automatically handling `value`, `onChange`, and `hasError`.
-    -   **Customization**: Supports passing `options` directly to the underlying `react-day-picker` component for advanced configurations (e.g., disabling dates, setting navigation layout).
-
-    <br />
-
     ## **Single Date**
 
     The default mode, allowing a single date selection.
@@ -162,7 +150,6 @@ A component for selecting dates and date ranges, built upon `react-day-picker`.
   <div>
     <TableOfContents
       items={[
-        { id: "overview", label: "Overview" },
         { id: "single-date", label: "Single Date" },
         { id: "date-range", label: "Date Range" },
         { id: "multiple-dates", label: "Multiple Dates" },
@@ -267,20 +254,7 @@ A component for selecting dates and date ranges, built upon `react-day-picker`.
         { id: "installation", label: "Installation" },
         { id: "import", label: "Import" },
         { id: "api", label: "API" },
-        {
-          id: "faq",
-          label: "FAQ",
-          children: [
-            {
-              id: "how-do-i-change-the-date-format",
-              label: "How do I change the date format?",
-              children: [
-                { id: "how-do-i-disable-dates", label: "How do I disable dates?" },
-                { id: "how-do-i-use-this-component-in-a-form", label: "How do I use this component in a form?" }
-              ]
-            }
-          ]
-        }
+        { id: "faq", label: "FAQ" }
       ]}
     />
   </div>
