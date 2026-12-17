@@ -1,0 +1,521 @@
+import { Meta, Story, Source } from '@storybook/addon-docs/blocks'
+import { MdTerminal } from 'react-icons/md'
+import * as TagInputStories from './TagInput.stories'
+import {
+  Canvas,
+  CodeBlock,
+  Do,
+  DocInfo,
+  DocsLayout,
+  DocTab,
+  DocTabs,
+  DoDont,
+  Dont,
+  Playground,
+  PropsTable,
+  TableOfContents,
+  UsageScene,
+} from '@clera/docs'
+import {
+  FreeTypedLabelsPreview,
+  InviteScene,
+  IssueLabelsScene,
+  ListedPreview,
+  SingleTagPreview,
+  SingleValuePreview,
+} from '@/components/form/tag-input/__stories__/tagInputUsage'
+
+<Meta title="Component/Form/Tag Input" of={TagInputStories} />
+
+<DocTabs>
+# Tag Input
+
+A `TagInput` collects several short values in one field. People type a value and press Enter, or pick from a suggestion list when the values are known ahead of time.
+
+<DocTab id="examples" label="Examples">
+<DocsLayout>
+  <div>
+    ## **Default**
+
+    Type a value and press Enter or comma to add it. Backspace in an empty field highlights the last tag, and a second press removes it.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={TagInputStories.Default} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { useState } from 'react'
+          import { TagInput } from '@clera/ui'
+
+          export function TopicsField() {
+            const [tags, setTags] = useState(['design', 'tokens'])
+
+            return (
+              <TagInput
+                label="Topics"
+                placeholder="Type and press Enter"
+                value={tags}
+                onChange={setTags}
+                fullWidth
+              />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **With Options**
+
+    Pass `options` to turn the field into a picker. Typing filters the list, arrow keys move through it and Enter adds the active option. Only listed values can be added, and tags show the option label.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={TagInputStories.WithOptions} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { useState } from 'react'
+          import { TagInput } from '@clera/ui'
+
+          const frameworks = [
+            { value: 'next', label: 'Next.js' },
+            { value: 'remix', label: 'Remix' },
+            { value: 'astro', label: 'Astro' },
+            { value: 'gatsby', label: 'Gatsby', disabled: true },
+          ]
+
+          export function FrameworksField() {
+            const [tags, setTags] = useState(['next'])
+
+            return (
+              <TagInput
+                label="Frameworks"
+                placeholder="Search frameworks"
+                options={frameworks}
+                value={tags}
+                onChange={setTags}
+                fullWidth
+              />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **Allow Custom Values**
+
+    Add `allowCustom` to suggest options while still accepting new values. When nothing matches, the list tells people that Enter adds what they typed.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={TagInputStories.AllowCustom} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { useState } from 'react'
+          import { TagInput } from '@clera/ui'
+
+          export function FrameworksField() {
+            const [tags, setTags] = useState(['astro'])
+
+            return (
+              <TagInput
+                label="Frameworks"
+                placeholder="Pick or type a framework"
+                options={frameworks}
+                allowCustom
+                value={tags}
+                onChange={setTags}
+                fullWidth
+              />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **Validation**
+
+    `validate` runs before a tag is added. Return `true` to accept it or a message to show below the field. The typed text stays so people can fix it.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={TagInputStories.Validation} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { useState } from 'react'
+          import { TagInput } from '@clera/ui'
+
+          const isEmail = (tag: string) =>
+            /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(tag) || 'Enter a valid email address'
+
+          export function InviteField() {
+            const [emails, setEmails] = useState(['daniela@example.com'])
+
+            return (
+              <TagInput
+                label="Invite by email"
+                placeholder="name@example.com"
+                validate={isEmail}
+                value={emails}
+                onChange={setEmails}
+                fullWidth
+              />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **Max Tags**
+
+    `maxTags` stops new tags once the limit is reached. Existing tags can still be removed.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={TagInputStories.MaxTags} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { useState } from 'react'
+          import { TagInput } from '@clera/ui'
+
+          export function LabelsField() {
+            const [labels, setLabels] = useState(['urgent', 'billing'])
+
+            return (
+              <TagInput
+                label="Labels"
+                maxTags={3}
+                value={labels}
+                onChange={setLabels}
+                fullWidth
+              />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **Sizes**
+
+    `inputSize` matches the other form fields. Tags scale with the field so a single row keeps the same height as an `Input`.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={TagInputStories.Sizes} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { TagInput } from '@clera/ui'
+
+          export function TagInputSizes() {
+            return (
+              <>
+                <TagInput label="Size sm" inputSize="sm" defaultValue={['design']} />
+                <TagInput label="Size md" inputSize="md" defaultValue={['design']} />
+                <TagInput label="Size lg" inputSize="lg" defaultValue={['design']} />
+              </>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **States**
+
+    Disabled and read only fields keep their tags visible and hide the remove buttons. `hasError` shows the error outline.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={TagInputStories.States} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { TagInput } from '@clera/ui'
+
+          export function TagInputStates() {
+            return (
+              <>
+                <TagInput label="Topics" defaultValue={['design']} disabled />
+                <TagInput label="Topics" defaultValue={['design']} readOnly />
+                <TagInput label="Topics" defaultValue={['design']} hasError />
+              </>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **With Form**
+
+    Inside `Form.Item` the field gets its value, `onChange`, `onBlur` and error state from the form.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={TagInputStories.WithForm} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { Button, Form, TagInput } from '@clera/ui'
+
+          export function TopicsForm() {
+            return (
+              <Form
+                defaultValues={{ topics: ['design'] }}
+                onSubmit={data => console.log(data.topics)}
+              >
+                <Form.Item name="topics">
+                  <TagInput label="Topics" fullWidth />
+                </Form.Item>
+                <Button type="submit">Save</Button>
+              </Form>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "default", label: "Default" },
+        { id: "with-options", label: "With Options" },
+        { id: "allow-custom-values", label: "Allow Custom Values" },
+        { id: "validation", label: "Validation" },
+        { id: "max-tags", label: "Max Tags" },
+        { id: "sizes", label: "Sizes" },
+        { id: "states", label: "States" },
+        { id: "with-form", label: "With Form" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    <br />
+
+    ## **Import**
+
+    <DocInfo
+      importStatement={`import { TagInput } from '@clera/ui'`}
+      sourcePath={`components/form/tag-input`}
+    />
+
+    <br />
+
+    ## **API**
+
+    Below is every prop the `TagInput` component accepts, with its type, default value and description.
+
+    <PropsTable />
+
+    <br />
+
+    ## **FAQ**
+
+    #### **1. How do I store numbers as tags?**
+
+    Tags are always strings. Convert at the edge of your component.
+
+    <CodeBlock language="tsx" code={`
+      import { useState } from 'react'
+      import { TagInput } from '@clera/ui'
+
+      export function LinesField() {
+        const [lines, setLines] = useState<number[]>([1, 4])
+
+        return (
+          <TagInput
+            label="Highlighted lines"
+            value={lines.map(String)}
+            onChange={tags => setLines(tags.map(Number))}
+            validate={tag => /^\\d+$/.test(tag) || 'Enter a line number'}
+          />
+        )
+      }
+    `} />
+
+    <br />
+
+    #### **2. When should I use options instead of free typing?**
+
+    Use `options` when the set of values is known, like labels or team members. It prevents typos and near duplicates. Keep free typing for open ended values like email addresses or keywords.
+
+    <br />
+
+    #### **3. Which keys add a tag?**
+
+    Enter and comma by default. Change them with `separators`. Single character separators also split pasted text, and pasted lines always become separate tags.
+
+    <CodeBlock language="tsx" code={`
+      <TagInput label="Keywords" separators={['Enter', ',', ' ']} />
+    `} />
+
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
+        { id: "api", label: "API" },
+        { id: "faq", label: "FAQ" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use a tag input when one field holds several short values.
+
+    -   Email addresses to invite.
+    -   Labels, topics or keywords on an item.
+
+    <br />
+
+    ## **Where it fits**
+
+    ### **Inviting teammates**
+
+    <UsageScene label="Settings" title="Inviting teammates" description="People paste or type several addresses, and each one is checked before it is added.">
+      <InviteScene />
+    </UsageScene>
+
+    <br />
+
+    ### **Labeling an issue**
+
+    <UsageScene label="Issue tracker" title="Labeling an issue" description="Labels come from a fixed list, so people search and pick instead of typing freely.">
+      <IssueLabelsScene />
+    </UsageScene>
+
+    <br />
+
+    ## **When not to use**
+
+    -   For a single value. Use `Select`, `ComboBox` or `Input`.
+    -   For a short fixed set people can scan at once. Use `CheckboxGroup`.
+
+    <br />
+
+    ## **Do and Don't**
+
+    ### **Use options for known values**
+
+    <DoDont>
+      <Do caption="Give a fixed list through options so every tag matches an existing value.">
+        <ListedPreview />
+      </Do>
+      <Dont caption="Let people type values that should come from a list. Typos and near duplicates pile up.">
+        <FreeTypedLabelsPreview />
+      </Dont>
+    </DoDont>
+
+    <br />
+
+    ### **Keep it for several values**
+
+    <DoDont>
+      <Do caption="Use a select when the field holds one value.">
+        <SingleValuePreview />
+      </Do>
+      <Dont caption="Use a tag input limited to one tag. It looks like a list but only takes one value.">
+        <SingleTagPreview />
+      </Dont>
+    </DoDont>
+
+    <br />
+
+    ## **Guidelines**
+
+    -   Use a `placeholder` that says how to add a tag, like "Type and press Enter".
+    -   Add `validate` when tags have a format, so mistakes show before the form is sent.
+    -   Set `maxTags` when the backend has a limit, so people learn it while typing.
+
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "inviting-teammates", label: "Inviting teammates" },
+            { id: "labeling-an-issue", label: "Labeling an issue" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "use-options-for-known-values", label: "Use options for known values" },
+            { id: "keep-it-for-several-values", label: "Keep it for several values" }
+          ]
+        },
+        { id: "guidelines", label: "Guidelines" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={TagInputStories.Playground} />
+</DocTab>
+
+</DocTabs>

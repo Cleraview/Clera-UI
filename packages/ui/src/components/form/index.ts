@@ -30,3 +30,6 @@ export type { CalendarProps } from './calendar'
 
 export { Radio, RadioGroup } from './radio'
 export type { RadioProps, RadioGroupProps } from './radio'
+
+export { TagInput } from './tag-input'
+export type { TagInputOption, TagInputProps } from './tag-input'
