@@ -40,10 +40,7 @@ const meta: Meta<typeof Lightbox> = {
         ],
         hooks: [
           'const [open, setOpen] = useState(false)',
-          'const images = [',
-          "  { src: '/photos/kickoff.jpg', alt: 'Team sharing ideas around a table' },",
-          "  { src: '/photos/desk.jpg', alt: 'Two people working at one desk' },",
-          ']',
+          'const images = {{images}}',
         ],
         bind: { images: 'images', open: 'open', onOpenChange: 'setOpen' },
         props: {

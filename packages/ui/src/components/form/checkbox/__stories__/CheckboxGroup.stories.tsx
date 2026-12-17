@@ -14,6 +14,10 @@ const meta: Meta<typeof CheckboxGroup> = {
   parameters: {
     layout: 'centered',
     playground: {
+      fields: {
+        value: { $self: { optionsFrom: 'options' } },
+        defaultValue: { $self: { optionsFrom: 'options' } },
+      },
       actions: {
         onChange: {
           run: ({ value, updateArgs }: PlaygroundRun) =>

@@ -178,6 +178,11 @@ const meta: Meta<typeof Attachment> = {
   parameters: {
     layout: 'centered',
     playground: {
+      fields: {
+        table: {
+          status: { options: ['idle', 'uploading', 'success', 'error'] },
+        },
+      },
       code: {
         props: {
           onRemove: { on: { jsx: '() => {}' }, off: null },

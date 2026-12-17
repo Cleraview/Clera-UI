@@ -11,17 +11,16 @@ const meta: Meta<typeof ContextMenu> = {
   parameters: {
     layout: 'centered',
     playground: {
+      fields: {
+        items: {
+          type: {
+            options: ['item', 'label', 'separator', 'checkbox', 'radio'],
+          },
+          $template: { label: 'New item' },
+        },
+      },
       code: {
-        hooks: [
-          'const items = [',
-          "  { label: 'Back', shortcut: '⌘[', value: 'back' },",
-          "  { label: 'Forward', shortcut: '⌘]', disabled: true, value: 'forward' },",
-          "  { label: 'Reload', shortcut: '⌘R', value: 'reload' },",
-          "  { type: 'separator' },",
-          "  { label: 'Save As...', shortcut: '⌘S', value: 'save-as' },",
-          "  { label: 'Print...', shortcut: '⌘P', value: 'print' },",
-          ']',
-        ],
+        hooks: ['const items = {{items}}'],
         bind: {
           items: 'items',
           trigger:

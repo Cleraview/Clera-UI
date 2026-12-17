@@ -41,6 +41,19 @@ const meta: Meta<typeof CodeBlock> = {
   parameters: {
     layout: 'padded',
     playground: {
+      fields: {
+        items: {
+          code: { kind: 'multiline' },
+          language: {
+            options: ['tsx', 'ts', 'jsx', 'js', 'json', 'css', 'html', 'bash'],
+          },
+          $template: {
+            label: 'App.tsx',
+            language: 'tsx',
+            code: 'export const App = () => null',
+          },
+        },
+      },
       code: {
         props: {
           icon: {

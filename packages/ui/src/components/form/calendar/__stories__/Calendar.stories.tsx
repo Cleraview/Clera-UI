@@ -13,6 +13,15 @@ const meta: Meta<typeof Calendar> = {
     layout: 'centered',
     actions: { argTypesRegex: '^on.*' },
     playground: {
+      fields: {
+        options: {
+          numberOfMonths: { kind: 'number' },
+          weekStartsOn: { kind: 'number' },
+          showOutsideDays: { kind: 'boolean' },
+          fixedWeeks: { kind: 'boolean' },
+          showWeekNumber: { kind: 'boolean' },
+        },
+      },
       actions: {
         onSelect: {
           code: {

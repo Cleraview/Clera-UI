@@ -153,6 +153,11 @@ const meta: Meta<typeof Upload> = {
   parameters: {
     layout: 'centered',
     playground: {
+      fields: {
+        items: {
+          status: { options: ['idle', 'uploading', 'success', 'error'] },
+        },
+      },
       code: {
         props: {
           icon: {
