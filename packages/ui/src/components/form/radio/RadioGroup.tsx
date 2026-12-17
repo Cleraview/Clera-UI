@@ -42,6 +42,8 @@ export type RadioGroupProps = {
   layout?: RadioGroupVariantProps['layout']
   gap?: RadioGroupVariantProps['gap']
   inputSize?: ChoiceSize
+  'aria-label'?: string
+  'aria-labelledby'?: string
 }
 
 export const RadioGroup: React.FC<RadioGroupProps> = ({
@@ -54,10 +56,15 @@ export const RadioGroup: React.FC<RadioGroupProps> = ({
   layout,
   gap,
   inputSize,
+  ...aria
 }) => {
   return (
     <RadioGroupContext.Provider value={{ value, onChange, name, inputSize }}>
-      <div className={styles.container({ layout, gap }, className)}>
+      <div
+        role="radiogroup"
+        {...aria}
+        className={styles.container({ layout, gap }, className)}
+      >
         {options
           ? options.map((opt, index) => {
               const id = opt.id ?? `${name ?? 'radio'}-${opt.value}-${index}`

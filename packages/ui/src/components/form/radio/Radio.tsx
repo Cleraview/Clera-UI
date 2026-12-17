@@ -47,7 +47,7 @@ export const Radio = forwardRef<HTMLInputElement, RadioProps>(
     const inputSize = inputSizeProp ?? group.inputSize ?? 'md'
 
     const handleWrapperClick = (e: React.MouseEvent) => {
-      if ((e.target as HTMLElement).closest('input')) return
+      if ((e.target as HTMLElement).closest('input, label')) return
       if (disabled) return
       internalRef.current?.click()
     }
@@ -89,14 +89,15 @@ export const Radio = forwardRef<HTMLInputElement, RadioProps>(
           <span className={innerDot(inputSize)} />
         </div>
         {label && (
-          <span
+          <label
+            htmlFor={id}
             className={cn(
               styles.labelBase,
               disabled ? styles.labelDisabledCursor : styles.labelDefaultCursor
             )}
           >
             {label}
-          </span>
+          </label>
         )}
       </div>
     )
