@@ -18,7 +18,7 @@ export const styles = {
     'w-4 h-4 ml-space-sm text-ds-subtlest shrink-0 transition-transform duration-200',
 
   popoverContent:
-    'w-(--radix-popover-trigger-width) z-50 rounded-md bg-ds-elevation-surface shadow-md border border-ds-default animate-in fade-in-0 zoom-in-95',
+    'w-(--radix-popover-trigger-width) z-[10000] rounded-md bg-ds-elevation-surface shadow-md border border-ds-default animate-in fade-in-0 zoom-in-95',
 
   command: 'flex flex-col overflow-hidden rounded-md',
   commandInputBase:

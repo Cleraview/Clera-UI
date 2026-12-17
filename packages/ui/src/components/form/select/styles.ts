@@ -65,7 +65,7 @@ export const styles = {
   iconError: 'text-ds-destructive!',
 
   content:
-    'w-[var(--radix-select-trigger-width)] z-50 bg-ds-elevation-surface rounded-md bg-default shadow-md border border-ds-default',
+    'w-[var(--radix-select-trigger-width)] z-[10000] bg-ds-elevation-surface rounded-md bg-default shadow-md border border-ds-default',
   viewport: 'p-space-xs',
 
   itemIndicatorIcon: 'w-4 h-4 ml-space-md text-(--fill-ds-icon-primary)',

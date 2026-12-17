@@ -1,7 +1,7 @@
 import { cva } from 'class-variance-authority'
 
 export const tooltipVariants = cva(
-  'z-50 rounded-md shadow-md animate-in fade-in-0 zoom-in-95',
+  'z-[10000] rounded-md shadow-md animate-in fade-in-0 zoom-in-95',
   {
     variants: {
       size: {

@@ -14,9 +14,9 @@ export const styles = {
   ),
   subTriggerInset: 'pl-space-md',
   subContent:
-    'z-50 min-w-[8rem] overflow-hidden rounded-md border border-ds-default bg-ds-elevation-surface shadow-ds-elevation-overlay p-space-xs max-h-[60vh]',
+    'z-[10000] min-w-[8rem] overflow-hidden rounded-md border border-ds-default bg-ds-elevation-surface shadow-ds-elevation-overlay p-space-xs max-h-[60vh]',
   content:
-    'z-50 min-w-[8rem] overflow-hidden rounded-md border border-ds-default bg-ds-elevation-surface shadow-ds-elevation-overlay max-h-[60vh]',
+    'z-[10000] min-w-[8rem] overflow-hidden rounded-md border border-ds-default bg-ds-elevation-surface shadow-ds-elevation-overlay max-h-[60vh]',
   item: cn(
     'relative flex select-none items-center rounded-sm outline-none transition-colors',
     'text-ds-default cursor-pointer',
