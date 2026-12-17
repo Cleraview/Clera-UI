@@ -2,6 +2,7 @@
 import { addons, types } from 'storybook/manager-api'
 import { ADDON_ID, TOOL_ID, ManagerHeader } from './components/ManagerHeader'
 import customSidebar from './addons/custom-sidebar'
+import { registerGroupDocs } from './addons/group-docs'
 import { light } from './theme'
 import '@clera/tokens/native/color.css'
 import '@clera/tokens/native/font-size.css'
@@ -37,6 +38,8 @@ addons.register(ADDON_ID, () => {
     render: ManagerHeader,
   })
 })
+
+registerGroupDocs()
 
 addons.setConfig({
   theme: light,

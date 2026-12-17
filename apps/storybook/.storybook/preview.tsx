@@ -33,6 +33,7 @@ const preview: PreviewConfig = {
       panelPosition: 'bottom',
       bottomPanelHeight: 300,
       storySort: {
+        method: 'alphabetical',
         // A nested array orders that group's children: Charts lists its
         // Overview landing page first, then everything else alphabetically.
         order: [

@@ -65,22 +65,30 @@ export type SidebarItemProps = {
 }
 
 /**
- * Tags only the Charts Overview landing page, so manager.css can indent it to
- * line up with its component siblings and bold it. Anchoring to a class we
- * emit here beats guessing Storybook's `data-*` attributes, and keeping it to
- * this one row leaves every other menu and submenu at its native indent.
+ * Tags rows manager.css hides: the Charts Overview landing page, and a
+ * group's own docs entry, which the group row opens instead (see
+ * addons/group-docs). Anchoring to a class we emit here beats guessing
+ * Storybook's `data-*` attributes.
  */
-const labelClass = (id?: string, parent?: string) =>
-  parent === 'charts' && id?.startsWith('charts-overview')
-    ? 'clera-charts-overview'
-    : undefined
+const labelClass = (id?: string, parent?: string) => {
+  if (parent === 'charts' && id?.startsWith('charts-overview'))
+    return 'clera-charts-overview'
+  if (parent && id === `${parent}--docs`) return 'clera-group-docs'
+  return undefined
+}
 
 const DISPLAY_NAMES: Record<string, string> = {
   'Hooks Index': 'Hooks',
 }
 
-const displayName = (name: string, parent?: string) =>
-  (!parent && DISPLAY_NAMES[name]) || name
+const ROOT_NAMES: Record<string, string> = {
+  UI: 'Component',
+}
+
+const displayName = (name: string, type: string, parent?: string) => {
+  if (type === 'root') return ROOT_NAMES[name] ?? name
+  return (!parent && DISPLAY_NAMES[name]) || name
+}
 
 const SidebarItem = ({
   tags,
@@ -94,7 +102,7 @@ const SidebarItem = ({
 }: SidebarItemProps) => {
   let statusBadge = null
   const className = labelClass(id, parent)
-  const label = displayName(name, parent)
+  const label = displayName(name, type, parent)
 
   if (tags) {
     for (const tag of tags) {

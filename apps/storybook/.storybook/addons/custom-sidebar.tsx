@@ -3,8 +3,7 @@ import { renderSidebarItem, type SidebarItemProps } from '../components/SidebarI
 export default {
   filters: {
     patterns: (item: { tags: string[]; type: string }) =>
-      !item.tags?.includes('hidden') &&
-      !(item.type === 'story' && item.tags?.includes('docs-playground')),
+      !item.tags?.includes('hidden') && item.type !== 'story',
   },
   renderLabel: (item: SidebarItemProps) => {
     const { tags, type, name, children, storiesImports, id, parent, depth } =
