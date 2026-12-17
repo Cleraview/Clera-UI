@@ -33,5 +33,3 @@ export const styles = {
   ),
   menuLink: 'flex w-full items-center gap-space-xs no-underline text-inherit',
 }
-
-export default styles

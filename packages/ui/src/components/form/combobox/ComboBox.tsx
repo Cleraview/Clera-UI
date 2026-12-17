@@ -1,6 +1,6 @@
 'use client'
 
-import React, { forwardRef, ReactNode, useState } from 'react'
+import { forwardRef, ReactNode, useState } from 'react'
 import { FiCheck } from 'react-icons/fi'
 import { type FieldSize } from '@/components/_core/field-config'
 import { BaseComboBox, ComboBoxItem, ComboBoxGroup } from './BaseComboBox'

@@ -83,15 +83,3 @@ export const contentWrapper = 'px-space-md py-space-sm overflow-auto'
 
 export const footer =
   'border-t border-ds-default p-space-sm flex justify-end gap-space-sm bg-ds-elevation-surface'
-
-export default {
-  overlay,
-  content,
-  header,
-  title,
-  closeButton,
-  description,
-  head,
-  contentWrapper,
-  footer,
-}

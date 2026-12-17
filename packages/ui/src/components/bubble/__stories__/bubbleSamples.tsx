@@ -111,7 +111,7 @@ export const manyReactions: BubbleReaction[] = [
   { emoji: '🚀', count: 1, label: 'Rocket' },
 ]
 
-export const people = {
+const people = {
   daniela: { name: 'Daniela Moore', avatar: urlOf(Daniela) },
   james: { name: 'James Carter', avatar: urlOf(James) },
   sarah: { name: 'Sarah Corneli', avatar: urlOf(Sarah) },

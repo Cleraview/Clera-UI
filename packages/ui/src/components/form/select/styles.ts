@@ -73,5 +73,3 @@ export const styles = {
 
   itemIndicatorIcon: 'w-4 h-4 ml-space-md text-(--fill-ds-icon-primary)',
 }
-
-export default styles

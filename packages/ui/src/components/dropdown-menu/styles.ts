@@ -89,5 +89,3 @@ export const styles = {
     'data-[state=checked]:bg-ds-selected data-[state=checked]:text-ds-default data-[state=checked]:hover:bg-ds-selected data-[state=checked]:focus:bg-ds-selected',
   contentPadding: 'p-space-xs',
 }
-
-export default styles

@@ -17,8 +17,6 @@ import { ChartShell } from '@/components/shell'
 import { buildLineMatrixOption } from './buildOption'
 import type { LineMatrixProps } from './types'
 
-export type { LineMatrixProps, LineMatrixRow, LineMatrixCell } from './types'
-
 echarts.use([
   LineChart,
   MatrixComponent,

@@ -306,13 +306,6 @@ const Dropdown = ({
   const currentLayer = history[history.length - 1]
   const isRoot = history.length === 1
 
-  const _placement =
-    align === 'start'
-      ? 'bottom-start'
-      : align === 'end'
-        ? 'bottom-end'
-        : 'bottom'
-
   const navigateToSubmenu = (
     e: MouseEvent | Event,
     subItems: DropdownItemDef[],
@@ -518,8 +511,6 @@ const Dropdown = ({
         )
     }
   }
-
-  const _triggerElement = trigger ?? children
 
   return (
     <DropdownMenuRoot {...props} onOpenChange={onOpenChange}>

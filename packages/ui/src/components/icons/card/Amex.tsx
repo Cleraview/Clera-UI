@@ -17,5 +17,3 @@ export const AmexIcon: React.FC<{ className?: string }> = ({ className }) => (
     />
   </svg>
 )
-
-export default AmexIcon

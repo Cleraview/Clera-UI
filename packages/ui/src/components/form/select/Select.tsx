@@ -1,6 +1,6 @@
 'use client'
 
-import React, { FC, ReactNode, SyntheticEvent, useId, useState } from 'react'
+import { FC, ReactNode, SyntheticEvent, useId, useState } from 'react'
 import * as SelectPrimitive from '@radix-ui/react-select'
 import { FormInputWrapper } from '../FormInputWrapper'
 import { GoChevronDown } from 'react-icons/go'

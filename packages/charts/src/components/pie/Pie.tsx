@@ -24,22 +24,6 @@ const COMPACT_WIDTH = 680
 const EMPTY_DATA: PieDatum[] = []
 const defaultFormatValue = (value: number) => String(value)
 
-export type {
-  PieProps,
-  PieDatum,
-  PieDetail,
-  PieDetailRow,
-  PieCustomLabel,
-  PieSeries,
-  PiePalette,
-  PieGeo,
-  PieCalendar,
-  PieRoseType,
-  PieLabelPosition,
-  PieLabelAlignTo,
-  PieLabelDatum,
-} from './types'
-
 echarts.use([
   PieChart,
   TooltipComponent,

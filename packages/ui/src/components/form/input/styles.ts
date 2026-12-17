@@ -29,7 +29,3 @@ export function inputClasses(
     hasError && fieldStateStyles.error.text
   )
 }
-
-export default {
-  inputClasses,
-}

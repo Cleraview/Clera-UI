@@ -69,5 +69,3 @@ export const DocsLayout: React.FC<Props> = ({ children, className }) => {
     </div>
   )
 }
-
-export default DocsLayout

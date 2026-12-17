@@ -177,5 +177,3 @@ export const styles = {
   pageSelect: 'w-24',
   jumpInput: 'w-20',
 }
-
-export default styles

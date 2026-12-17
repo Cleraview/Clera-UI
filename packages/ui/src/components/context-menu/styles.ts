@@ -83,5 +83,3 @@ export const styles = {
   shortcut: 'ml-auto text-label-sm tracking-widest opacity-60',
   contentPadding: 'p-space-xs',
 }
-
-export default styles

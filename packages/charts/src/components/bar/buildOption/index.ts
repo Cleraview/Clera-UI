@@ -12,7 +12,7 @@ import type { BuildBarOptionParams } from './params'
 import type { BarSeries } from '../types'
 
 export type { BuildBarOptionParams } from './params'
-export { orderBarData, getBarCategories } from './order'
+export { getBarCategories } from './order'
 
 export function buildBarOption(params: BuildBarOptionParams) {
   const theme = readThemeColors()

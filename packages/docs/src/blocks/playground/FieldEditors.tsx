@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useId, useState } from 'react'
+import { createContext, useContext, useId, useState } from 'react'
 import {
   FiArrowDown,
   FiArrowUp,
@@ -49,7 +49,7 @@ const useEditor = () => useContext(EditorContext)
 
 const fieldLabelClass = 'font-mono text-label-sm! font-semibold text-ds-default'
 
-export const ReadOnlyValue = ({ value }: { value: unknown }) => (
+const ReadOnlyValue = ({ value }: { value: unknown }) => (
   <span className="flex min-w-0 items-center gap-space-xs text-label-sm! text-ds-subtle">
     <code className="truncate rounded bg-ds-neutral px-1 font-mono text-ds-default">
       {describeReadOnly(value)}

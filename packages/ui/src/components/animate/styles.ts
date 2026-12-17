@@ -38,5 +38,3 @@ export const styles = {
     'absolute size-full rounded-full border-solid border-current animate-ds-burst-ring',
   burstDot: 'absolute size-1 rounded-full animate-ds-burst-dot',
 }
-
-export default styles

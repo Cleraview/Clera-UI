@@ -53,13 +53,9 @@ const preview: PreviewConfig = {
     },
     docs: {
       container: ({ children, context }: DocsContainerArgs): React.ReactElement => {
-        const stories = context?.componentStories?.() ?? []
-        const storyTitle = stories[0]?.title ?? ''
-        const isFoundations = storyTitle.startsWith('Foundations')
-
         return (
           <ThemeProvider>
-            <DocWrapper context={context} isFoundations={isFoundations}>
+            <DocWrapper context={context}>
               {children}
             </DocWrapper>
           </ThemeProvider>

@@ -7,7 +7,7 @@ export type BubbleProgressVariant = 'bar' | 'border' | 'skeleton'
 
 const clamp = (value: number) => Math.min(Math.max(value, 0), 100)
 
-export const progressAria = (progress: number | null, label: string) => ({
+const progressAria = (progress: number | null, label: string) => ({
   role: 'progressbar' as const,
   'aria-label': label,
   'aria-valuemin': 0,

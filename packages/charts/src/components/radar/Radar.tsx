@@ -16,16 +16,6 @@ import { buildRadarOption } from './buildOption'
 import { resolveSeriesClick } from './helpers'
 import type { RadarProps } from './types'
 
-export type {
-  RadarProps,
-  RadarSeries,
-  RadarIndicator,
-  RadarVariant,
-  RadarPalette,
-  RadarShape,
-  RadarSeriesClick,
-} from './types'
-
 echarts.use([
   RadarChart,
   TooltipComponent,

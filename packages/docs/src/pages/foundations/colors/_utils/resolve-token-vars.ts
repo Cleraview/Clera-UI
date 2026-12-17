@@ -19,7 +19,7 @@ export type ColorVariableThemes = {
 
 export type DynamicToken = TokenRecord
 
-export function scanColorVariables(): ColorVariableThemes {
+function scanColorVariables(): ColorVariableThemes {
   const rootVars: Record<string, string> = {}
   const darkVars: Record<string, string> = {}
 
@@ -103,5 +103,3 @@ export const resolveAllColorTokens = (): TokenRecord[] => {
   out.sort((a, b) => a.name.localeCompare(b.name))
   return out
 }
-
-export default resolveAllColorTokens

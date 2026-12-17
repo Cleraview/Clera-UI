@@ -29,7 +29,7 @@ export function prefersReducedMotion(): boolean {
   )
 }
 
-export function readFontFamily(): string {
+function readFontFamily(): string {
   if (typeof document === 'undefined') return ''
   const host = colorScope?.isConnected ? colorScope : document.body
   return getComputedStyle(host).fontFamily || ''

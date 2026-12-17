@@ -17,13 +17,6 @@ import { ChartShell } from '@/components/shell'
 import { buildMultiXLineOption } from './buildOption'
 import type { MultiXLineProps } from './types'
 
-export type {
-  MultiXLineProps,
-  MultiXLineXAxis,
-  MultiXLineYAxis,
-  MultiXSeries,
-} from './types'
-
 echarts.use([
   LineChart,
   GridComponent,

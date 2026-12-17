@@ -16,7 +16,7 @@ import Fire from '@/assets/emoji/fire.gif'
 import { Button } from '@/components/button'
 import { DEFAULT_REACTIONS, type ReactionPickerOption } from '..'
 
-export const srcOf = (image: unknown) =>
+const srcOf = (image: unknown) =>
   typeof image === 'string' ? image : (image as { src: string }).src
 
 const animatedImages: Record<string, unknown> = {
@@ -28,7 +28,7 @@ const animatedImages: Record<string, unknown> = {
   '🙏': Thanks,
 }
 
-export const animatedImage = (emoji: string) => (
+const animatedImage = (emoji: string) => (
   <img alt="" src={srcOf(animatedImages[emoji])} />
 )
 
@@ -36,7 +36,7 @@ export const animatedReactions: ReactionPickerOption[] = DEFAULT_REACTIONS.map(
   option => ({ ...option, icon: animatedImage(option.emoji) })
 )
 
-export const mixedReactions: ReactionPickerOption[] = [
+const mixedReactions: ReactionPickerOption[] = [
   { emoji: '🔥', label: 'Fire, a GIF', icon: <img alt="" src={srcOf(Fire)} /> },
   { emoji: '❤️', label: 'Love, a WebP', icon: animatedImage('❤️') },
   {
@@ -47,7 +47,7 @@ export const mixedReactions: ReactionPickerOption[] = [
   { emoji: '🎉', label: 'Party, a native emoji' },
 ]
 
-export const customReactions: ReactionPickerOption[] = [
+const customReactions: ReactionPickerOption[] = [
   { emoji: '🔥', label: 'Fire' },
   { emoji: '🚀', label: 'Rocket' },
   { emoji: '👀', label: 'Eyes' },

@@ -1,7 +1,7 @@
 import { addons, type API } from 'storybook/manager-api'
 import { CURRENT_STORY_WAS_SET, STORY_CHANGED } from 'storybook/internal/core-events'
 
-export const GROUP_DOCS_ADDON_ID = 'clera/group-docs'
+const GROUP_DOCS_ADDON_ID = 'clera/group-docs'
 const STYLE_ID = 'clera-group-docs'
 const DOCS_SUFFIX = '--docs'
 

@@ -60,5 +60,3 @@ export const styles = {
   labelDisabledCursor: 'pointer-events-none [&>*]:text-ds-disabled!',
   labelDefaultCursor: 'cursor-pointer text-ds-default ',
 }
-
-export default styles

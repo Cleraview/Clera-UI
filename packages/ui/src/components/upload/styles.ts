@@ -84,5 +84,3 @@ export const styles = {
   browse: 'font-medium text-ds-link underline-offset-4 hover:underline',
   errors: 'flex shrink-0 flex-col gap-1 text-label-sm text-ds-destructive',
 }
-
-export default styles

@@ -74,5 +74,3 @@ export const CheckboxGroup: FC<CheckboxGroupProps> = ({
     </div>
   )
 }
-
-export default CheckboxGroup

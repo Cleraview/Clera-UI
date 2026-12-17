@@ -26,16 +26,6 @@ import { ChartShell } from '@/components/shell'
 import { buildBarOption, getBarCategories } from './buildOption'
 import type { BarProps } from './types'
 
-export type {
-  BarProps,
-  BarDatum,
-  BarSeries,
-  BarVariant,
-  BarPalette,
-  BarSort,
-  BarReferenceLine,
-} from './types'
-
 echarts.use([
   EBarChart,
   GridComponent,

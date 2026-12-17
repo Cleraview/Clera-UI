@@ -25,7 +25,6 @@ import {
 
 export {
   formatReactionCount,
-  reactionKey,
   type BubbleReaction,
   type BubbleReactionAppearance,
   type BubbleReactionColor,
@@ -119,7 +118,7 @@ const ReactEmoji = ({
   </span>
 )
 
-export const pickVisibleReactions = (
+const pickVisibleReactions = (
   reactions: BubbleReaction[],
   max: number
 ): number[] => {

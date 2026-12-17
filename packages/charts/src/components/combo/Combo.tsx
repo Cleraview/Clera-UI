@@ -27,15 +27,6 @@ import {
 } from './buildOption'
 import type { ComboProps, ComboSummaryPie } from './types'
 
-export type {
-  ComboProps,
-  ComboSeries,
-  ComboSeriesType,
-  ComboYAxis,
-  ComboXAxis,
-  ComboSummaryPie,
-} from './types'
-
 echarts.use([
   EBarChart,
   ELineChart,

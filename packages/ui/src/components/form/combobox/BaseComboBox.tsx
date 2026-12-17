@@ -294,12 +294,4 @@ export const ComboBoxGroup = forwardRef<
 ))
 ComboBoxGroup.displayName = 'ComboBoxGroup'
 
-export const ComboBoxEmpty = forwardRef<
-  ElementRef<typeof CommandEmpty>,
-  ComponentPropsWithoutRef<typeof CommandEmpty>
->(({ className, ...props }, ref) => (
-  <CommandEmpty ref={ref} className={cn(styles.empty, className)} {...props} />
-))
-ComboBoxEmpty.displayName = 'ComboBoxEmpty'
-
 export const ComboBoxLoading = CommandLoading

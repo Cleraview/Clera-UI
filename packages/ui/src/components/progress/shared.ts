@@ -1,4 +1,4 @@
-export const clampValue = (value: number, max: number) =>
+const clampValue = (value: number, max: number) =>
   Math.min(Math.max(value, 0), max)
 
 export const defaultFormat = (value: number, max: number) =>

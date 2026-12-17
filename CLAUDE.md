@@ -104,7 +104,7 @@ Each component lives in `src/components/<name>/` with `styles.ts` (`cva` variant
 `packages/docs/src` layout:
 
 - `blocks/`: building blocks re-exported from `index.ts` for component MDX pages.
-- `components/`: internal pieces used by the pages (`CodeBlock`, `DocContainer`, `ComponentIndex`, ...).
+- `components/`: internal pieces used by the pages (`CodeBlock`, `ComponentIndex`, ...).
 - `utils/`: pure logic with tests (`storyIndex.ts` turns Storybook's `index.json` into the auto-generated component list).
 - `pages/`: top-level MDX pages, with `pages/foundations/{colors,spacing,typography}`.
 - `assets/`: images used by the docs pages, served by Storybook at `/assets`.

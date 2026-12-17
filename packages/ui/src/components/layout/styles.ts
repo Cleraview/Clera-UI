@@ -7,5 +7,3 @@ export const styles = {
   main: 'main-app pt-[86px]',
   baseMain: 'main-app',
 }
-
-export default styles

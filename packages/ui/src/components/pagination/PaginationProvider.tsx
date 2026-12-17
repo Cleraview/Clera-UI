@@ -50,7 +50,7 @@ export const usePaginationState = (component: string) => {
   return context
 }
 
-export const clampPage = (page: number, pageCount: number) =>
+const clampPage = (page: number, pageCount: number) =>
   Math.min(Math.max(1, Math.round(page)), Math.max(1, pageCount))
 
 export const PaginationProvider = ({

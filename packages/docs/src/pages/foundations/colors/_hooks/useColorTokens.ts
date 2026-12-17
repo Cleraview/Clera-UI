@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from 'react'
-import resolveAllColorTokens, {
+import {
   DynamicToken,
+  resolveAllColorTokens,
 } from '../_utils/resolve-token-vars'
 
 const SUFFIX_PRIORITY: Record<string, number> = {

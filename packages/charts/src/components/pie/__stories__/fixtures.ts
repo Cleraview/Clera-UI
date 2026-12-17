@@ -102,41 +102,6 @@ export const nestedOuter: PieDatum[] = [
   { label: 'Others', value: 102 },
 ]
 
-export const quarters: { name: string; data: PieDatum[] }[] = [
-  {
-    name: 'Q1',
-    data: [
-      { label: 'New', value: 42 },
-      { label: 'Returning', value: 38 },
-      { label: 'Referred', value: 20 },
-    ],
-  },
-  {
-    name: 'Q2',
-    data: [
-      { label: 'New', value: 50 },
-      { label: 'Returning', value: 34 },
-      { label: 'Referred', value: 16 },
-    ],
-  },
-  {
-    name: 'Q3',
-    data: [
-      { label: 'New', value: 46 },
-      { label: 'Returning', value: 40 },
-      { label: 'Referred', value: 14 },
-    ],
-  },
-  {
-    name: 'Q4',
-    data: [
-      { label: 'New', value: 55 },
-      { label: 'Returning', value: 30 },
-      { label: 'Referred', value: 15 },
-    ],
-  },
-]
-
 export const regions: { name: string; data: PieDatum[] }[] = [
   {
     name: 'Americas',

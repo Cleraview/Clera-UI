@@ -15,5 +15,3 @@ export const styles = {
   contentBase: 'flex-1 overflow-auto p-space-md',
   closeIcon: 'w-5 h-5 text-(--fill-ds-icon-subtle)',
 }
-
-export default styles

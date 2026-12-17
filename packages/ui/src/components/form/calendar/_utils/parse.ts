@@ -3,7 +3,7 @@
 import { parse as parseDateFns, isValid as isValidDate } from 'date-fns'
 import type { DateRange } from 'react-day-picker'
 
-export function safeParse(value: string, format: string): Date | undefined {
+function safeParse(value: string, format: string): Date | undefined {
   try {
     const parsed = parseDateFns(value, format, new Date())
     return isValidDate(parsed) ? parsed : undefined

@@ -87,5 +87,3 @@ export const styles = {
 
   srOnly: 'sr-only',
 }
-
-export default styles

@@ -17,14 +17,6 @@ import { ChartShell } from '@/components/shell'
 import { buildPolarBarOption } from './buildOption'
 import type { PolarBarProps } from './types'
 
-export type {
-  PolarBarProps,
-  PolarBarDatum,
-  PolarBarSeries,
-  PolarBarOrientation,
-  PolarBarPalette,
-} from './types'
-
 echarts.use([
   EBarChart,
   PolarComponent,

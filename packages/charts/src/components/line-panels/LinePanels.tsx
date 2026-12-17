@@ -17,8 +17,6 @@ import { ChartShell } from '@/components/shell'
 import { buildLinePanelsOption } from './buildOption'
 import type { LinePanelsProps } from './types'
 
-export type { LinePanelsProps, LinePanel, LinePanelSeries } from './types'
-
 echarts.use([
   LineChart,
   GridComponent,

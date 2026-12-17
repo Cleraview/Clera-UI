@@ -591,5 +591,3 @@ export const styles = {
   typing: 'flex h-5 items-center gap-1',
   dot: 'size-1.5 rounded-full bg-current opacity-60 motion-safe:animate-bounce',
 }
-
-export default styles

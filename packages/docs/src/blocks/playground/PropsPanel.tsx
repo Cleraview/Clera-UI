@@ -24,7 +24,7 @@ export interface PropsPanelProps {
 const sameValue = (a: unknown, b: unknown) =>
   JSON.stringify(a) === JSON.stringify(b)
 
-export const DEFAULT_INLINE_MAX = 24
+const DEFAULT_INLINE_MAX = 24
 
 const defaultChipClass =
   'block truncate rounded bg-ds-neutral px-1 font-mono text-ds-default'

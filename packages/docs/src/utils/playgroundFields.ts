@@ -25,7 +25,7 @@ export type PlaygroundFieldsConfig = Record<string, PlaygroundFieldConfig> & {
 
 export type Path = (string | number)[]
 
-export const isElement = (value: unknown) =>
+const isElement = (value: unknown) =>
   typeof value === 'object' &&
   value !== null &&
   '$$typeof' in (value as Record<string, unknown>)
@@ -158,7 +158,7 @@ export const knownFields = (items: unknown[]): KnownField[] => {
   return [...fields.values()]
 }
 
-export const optionValues = (options: readonly FieldOption[] = []) =>
+const optionValues = (options: readonly FieldOption[] = []) =>
   options.map(option =>
     typeof option === 'string' ? { value: option, label: option } : option
   )

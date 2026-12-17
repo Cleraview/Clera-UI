@@ -15,5 +15,3 @@ export const VisaIcon: React.FC<{ className?: string }> = ({ className }) => (
     />
   </svg>
 )
-
-export default VisaIcon

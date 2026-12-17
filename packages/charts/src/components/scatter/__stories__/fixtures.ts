@@ -682,7 +682,7 @@ export const clusteringData: [number, number][] = [
   [0.639276, -3.41284],
 ]
 
-export function kMeans(
+function kMeans(
   points: [number, number][],
   clusterCount: number,
   iterations = 24

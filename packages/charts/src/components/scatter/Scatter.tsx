@@ -30,23 +30,6 @@ import {
 import { resolvePoint } from './helpers'
 import type { ScatterProps, ScatterView } from './types'
 
-export type {
-  ScatterProps,
-  ScatterSeries,
-  ScatterPoint,
-  ScatterVariant,
-  ScatterPalette,
-  ScatterXAxis,
-  ScatterYAxis,
-  ScatterTrendLine,
-  ScatterRegression,
-  ScatterPointClick,
-  ScatterBoundary,
-  ScatterStep,
-  ScatterAggregate,
-  ScatterView,
-} from './types'
-
 echarts.use([
   EScatterChart,
   CustomChart,

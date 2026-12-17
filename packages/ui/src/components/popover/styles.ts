@@ -34,5 +34,3 @@ export const styles = {
   arrowFill: 'fill-(--background-color-ds-elevation-surface)',
   arrowStroke: 'fill-none stroke-(--border-color-ds-default) [stroke-width:1]',
 }
-
-export default styles

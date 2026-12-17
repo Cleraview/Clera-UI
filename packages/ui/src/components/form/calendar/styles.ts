@@ -27,9 +27,6 @@ export const weekday = (isSun?: boolean) =>
     isSun ? 'text-ds-destructive' : 'text-ds-subtle'
   )
 
-export const iconClass =
-  'h-4 w-4 absolute inset-y-0 right-3 my-auto flex-shrink-0 text-(--fill-ds-icon) opacity-70 pointer-events-none'
-
 export const monthCaption = (className?: string) =>
   cn('flex items-center justify-between', className)
 
@@ -78,21 +75,3 @@ export const getClassNamesCommon = (
     mode === 'range' ? 'bg-ds-primary' : selectedDay
   ),
 })
-
-export default {
-  triggerWrapper,
-  inputText,
-  content,
-  prevButton,
-  nextButton,
-  dropdownRoot,
-  dropdownSelect,
-  weekday,
-  iconClass,
-  monthCaption,
-  dropdownNav,
-  chevronIcon,
-  selectBase,
-  optionClass,
-  getClassNamesCommon,
-}

@@ -25,5 +25,3 @@ export const MastercardIcon: React.FC<{ className?: string }> = ({
     />
   </svg>
 )
-
-export default MastercardIcon

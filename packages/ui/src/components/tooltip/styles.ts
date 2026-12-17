@@ -23,5 +23,3 @@ export const styles = {
   arrowDark: 'fill-(--background-color-ds-neutral-bold)',
   arrowLight: 'fill-(--background-color-ds-neutral)',
 }
-
-export default styles

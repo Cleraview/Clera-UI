@@ -26,7 +26,7 @@ export const radioGroupVariants = cva('w-full', {
 
 export type RadioGroupVariantProps = VariantProps<typeof radioGroupVariants>
 
-export const styles = {
+const styles = {
   container: (props?: RadioGroupVariantProps, className?: string) =>
     cn(radioGroupVariants(props), className),
 
@@ -44,7 +44,7 @@ export const styles = {
   labelDefaultCursor: 'cursor-pointer text-ds-default',
 }
 
-export const root = 'inline-flex items-center'
+const root = 'inline-flex items-center'
 
 export const wrapper = cn('relative', choiceSlot)
 

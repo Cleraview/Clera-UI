@@ -133,5 +133,3 @@ export const styles = {
   }),
   overflow: 'bg-ds-neutral text-ds-subtle',
 }
-
-export default styles

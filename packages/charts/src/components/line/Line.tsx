@@ -24,21 +24,6 @@ import { buildLineOption } from './buildOption'
 import { resolvePoint } from './helpers'
 import type { LineProps } from './types'
 
-export type {
-  LineProps,
-  LineSeries,
-  LinePoint,
-  LineVariant,
-  LinePalette,
-  LineCurve,
-  LineXAxisType,
-  LineMarkPoint,
-  LineReferenceLine,
-  LineMarkArea,
-  LineThreshold,
-  LinePointClick,
-} from './types'
-
 echarts.use([
   ELineChart,
   GridComponent,

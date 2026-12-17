@@ -32,7 +32,7 @@ export interface ValidationResult {
   value: string
 }
 
-export const ValidationMessages = {
+const ValidationMessages = {
   required: 'This field is required',
   pattern: {
     numeric: 'Only numbers are allowed',
@@ -150,8 +150,6 @@ export class InputValidator {
 
     if (config.pattern) {
       if (!this.validatePattern(transformedValue, config.pattern)) {
-        const _patternKey =
-          typeof config.pattern === 'string' ? config.pattern : 'pattern'
         const defaultMessage =
           typeof config.pattern === 'string'
             ? ValidationMessages.pattern[config.pattern]

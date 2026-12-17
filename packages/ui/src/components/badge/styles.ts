@@ -59,5 +59,3 @@ export const styles = {
   ),
   reverse: 'flex-row-reverse',
 }
-
-export default styles

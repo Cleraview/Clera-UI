@@ -3,10 +3,7 @@ import type React from 'react'
 import { DocsContainer } from '@storybook/addon-docs/blocks'
 import { useTheme, getInitialTheme, THEME_STORAGE_KEY } from '@clera/ui/theme'
 
-type StoryTitle = { title?: string }
-export type DocsContext = {
-  componentStories?: () => StoryTitle[]
-}
+export type DocsContext = Record<string, unknown>
 
 export type DocsContainerArgs = {
   children: React.ReactNode
@@ -14,12 +11,11 @@ export type DocsContainerArgs = {
 }
 
 export type DocWrapperProps = {
-  isFoundations: boolean
   context: DocsContext
   children: React.ReactNode
 }
 
-export const DocWrapper: React.FC<DocWrapperProps> = ({ isFoundations, context, children }) => {
+export const DocWrapper: React.FC<DocWrapperProps> = ({ context, children }) => {
   const { handleSetTheme } = useTheme()
 
   useLayoutEffect(() => {

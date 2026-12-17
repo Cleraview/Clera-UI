@@ -50,5 +50,3 @@ export const styles = {
   separator:
     'py-space-sm flex items-center after:w-full after:h-[1px] after:bg-ds-accent-gray-subtlest',
 }
-
-export default styles

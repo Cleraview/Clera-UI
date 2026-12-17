@@ -118,6 +118,5 @@ const pick = <K extends ControlSizePart>(part: K) =>
     Object.entries(controlSizes).map(([size, spec]) => [size, spec[part]])
   ) as { [S in ControlSize]: (typeof controlSizes)[S][K] }
 
-export const controlSquares = pick('square')
 export const controlTextSizes = pick('text')
 export const controlIconSizes = pick('icon')

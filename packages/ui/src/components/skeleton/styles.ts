@@ -14,7 +14,3 @@ export const skeletonVariants = cva('animate-pulse bg-ds-skeleton shrink-0', {
     rounded: 'md',
   },
 })
-
-export default {
-  skeletonVariants,
-}

@@ -254,5 +254,3 @@ export function customToast(
     sonnerOptions
   )
 }
-
-export default showSonnerToast

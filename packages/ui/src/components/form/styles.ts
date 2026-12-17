@@ -114,9 +114,6 @@ export const interactiveLayer = (disabled: boolean | undefined) =>
     disabled && 'pointer-events-none'
   )
 
-export const container = (disabled?: boolean | undefined) =>
-  cn('relative', disabled && '[&>*]:cursor-not-allowed!')
-
 export const fieldset = (
   state: FieldState,
   active?: boolean,
@@ -152,14 +149,3 @@ export const iconClass = (
     elementIconSizes[inputSize],
     fieldIconPosition[position][inputSize]
   )
-
-export default {
-  root,
-  inputContentWrapper,
-  labelClass,
-  container,
-  fieldset,
-  legendClass,
-  errorText,
-  itemRoot,
-}

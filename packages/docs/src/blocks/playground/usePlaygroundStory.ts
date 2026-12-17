@@ -18,7 +18,7 @@ export const PLAYGROUND_EVENT = 'clera/playground'
 
 type ComponentLike = { displayName?: string; name?: string }
 
-export const componentName = (component: unknown, fallback: string) => {
+const componentName = (component: unknown, fallback: string) => {
   const target = component as ComponentLike | undefined
   return target?.displayName || target?.name || fallback
 }
