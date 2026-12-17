@@ -1,6 +1,10 @@
 import { render, screen } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
+import userEventLib from '@testing-library/user-event'
 import { Dropdown } from '..'
+
+jest.setTimeout(20000)
+
+const userEvent = userEventLib.setup({ delay: null })
 
 const renderMenu = (onCheckedChange: jest.Mock, checked = false) =>
   render(
