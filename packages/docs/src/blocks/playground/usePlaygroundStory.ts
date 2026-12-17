@@ -37,6 +37,7 @@ export interface PlaygroundStoryState {
   initialArgs: PlaygroundArgs
   argTypes: PlaygroundArgTypes
   parameters: PlaygroundParameters
+  fill: boolean
   name: string
   updateArgs: (updated: PlaygroundArgs) => void
   resetArgs: (argNames?: string[]) => void
@@ -93,6 +94,7 @@ export const usePlaygroundStory = (
     initialArgs: story.initialArgs as PlaygroundArgs,
     argTypes: story.argTypes as unknown as PlaygroundArgTypes,
     parameters: (story.parameters.playground ?? {}) as PlaygroundParameters,
+    fill: (story.parameters.layout ?? 'centered') !== 'centered',
     name: componentName(story.component, story.title.split('/').pop() ?? ''),
     updateArgs,
     resetArgs,

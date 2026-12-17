@@ -153,17 +153,32 @@ const ValueControl = ({
           }
         />
       )
-    default:
+    default: {
+      const text = value === undefined || value === null ? '' : String(value)
+      if (kind === 'multiline' || text.includes('\n'))
+        return (
+          <textarea
+            id={id}
+            value={text}
+            rows={Math.min(Math.max(text.split('\n').length, 3), 12)}
+            spellCheck={false}
+            onChange={event => set(event.target.value)}
+            className={cn(
+              'w-full resize-y rounded-md border border-ds-default bg-ds-elevation-surface px-space-sm py-space-xs font-mono text-label-sm! text-ds-default outline-none focus:border-ds-selected'
+            )}
+          />
+        )
       return (
         <Input
           id={id}
           label=""
           inputSize="sm"
           fullWidth
-          value={value === undefined || value === null ? '' : String(value)}
+          value={text}
           onChange={event => set(event.target.value)}
         />
       )
+    }
   }
 }
 
@@ -209,7 +224,9 @@ const configFields = (fields: PlaygroundFieldsConfig): KnownField[] =>
       kind:
         config.kind === 'tags'
           ? ('array' as const)
-          : (config.kind ?? ('string' as const)),
+          : config.kind === 'multiline' || !config.kind
+            ? ('string' as const)
+            : config.kind,
       sample: undefined,
     }))
 

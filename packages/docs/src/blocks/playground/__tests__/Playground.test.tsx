@@ -95,6 +95,21 @@ describe('Playground', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 
+  it('centers centered stories and lets other layouts fill the width', () => {
+    const { unmount } = render(<Playground of={of} />)
+    const centered = screen.getByTestId('story').parentElement as HTMLElement
+    expect(centered.className).toContain('items-center')
+    unmount()
+
+    const parameters = mockStory.parameters as Record<string, unknown>
+    parameters.layout = 'fullscreen'
+    render(<Playground of={of} />)
+    const filled = screen.getByTestId('story').parentElement as HTMLElement
+    expect(filled.className).toContain('[&_.sb-story>div]:w-full')
+    expect(filled.className).not.toContain('items-center')
+    delete parameters.layout
+  })
+
   it('switches the viewport width', async () => {
     render(<Playground of={of} />)
     const frame = screen.getByTestId('playground-frame')

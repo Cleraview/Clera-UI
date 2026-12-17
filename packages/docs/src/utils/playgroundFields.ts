@@ -15,7 +15,7 @@ export interface PlaygroundFieldConfig {
   options?: readonly FieldOption[]
   optionsFrom?: string
   readOnly?: boolean
-  kind?: 'string' | 'number' | 'boolean' | 'tags'
+  kind?: 'string' | 'multiline' | 'number' | 'boolean' | 'tags'
 }
 
 export type PlaygroundFieldsConfig = Record<string, PlaygroundFieldConfig> & {

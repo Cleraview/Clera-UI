@@ -153,6 +153,30 @@ describe('ObjectControl', () => {
   })
 })
 
+describe('ObjectControl multi-line strings', () => {
+  it('edits code in a textarea', async () => {
+    const onChange = jest.fn()
+    render(
+      <ObjectControl
+        name="items"
+        value={[{ label: 'React', code: 'const a = 1\nconst b = 2' }]}
+        args={{}}
+        onChange={onChange}
+      />
+    )
+    const dialog = await openDialog()
+    const code = within(dialog).getByLabelText('code')
+
+    expect(code.tagName).toBe('TEXTAREA')
+    await userEvent.type(code, '\nconst c = 3')
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Apply' }))
+
+    expect(onChange.mock.calls[0][0][0].code).toBe(
+      'const a = 1\nconst b = 2\nconst c = 3'
+    )
+  })
+})
+
 describe('PropControl json routing', () => {
   it('uses a tag input for lists of strings and numbers', async () => {
     const onChange = jest.fn()

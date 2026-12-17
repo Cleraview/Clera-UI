@@ -130,6 +130,7 @@ export const Playground: React.FC<PlaygroundProps> = ({ of, height = 360 }) => {
     argTypes,
     parameters,
     name,
+    fill,
     updateArgs,
     resetArgs,
   } = usePlaygroundStory(of)
@@ -404,7 +405,7 @@ export const Playground: React.FC<PlaygroundProps> = ({ of, height = 360 }) => {
         <div
           data-testid="playground-stage"
           className="overflow-auto bg-ds-elevation-surface-sunken p-space-md"
-          style={{ height }}
+          style={fill ? { minHeight: height } : { height }}
         >
           <div
             data-theme={scopedTheme}
@@ -417,7 +418,12 @@ export const Playground: React.FC<PlaygroundProps> = ({ of, height = 360 }) => {
           >
             <div
               key={revision}
-              className="w-full [&_.docs-story]:bg-transparent! [&_.sb-story>div]:flex [&_.sb-story>div]:flex-col [&_.sb-story>div]:items-center [&_.sb-story>div>.w-full]:w-fit [&_.sb-story>div>.w-full]:max-w-full"
+              className={cn(
+                'w-full [&_.docs-story]:bg-transparent!',
+                fill
+                  ? '[&_.sb-story>div]:w-full'
+                  : '[&_.sb-story>div]:flex [&_.sb-story>div]:flex-col [&_.sb-story>div]:items-center [&_.sb-story>div>.w-full]:w-fit [&_.sb-story>div>.w-full]:max-w-full'
+              )}
             >
               <Story of={of} />
             </div>
