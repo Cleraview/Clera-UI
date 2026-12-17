@@ -12,7 +12,7 @@ import type {
 } from '../types'
 
 const meta: Meta<typeof LineMatrix> = {
-  title: 'Charts/Line Matrix',
+  title: 'Charts/Line/Line Matrix',
   component: LineMatrix,
   tags: [],
   parameters: {

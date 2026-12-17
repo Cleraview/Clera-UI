@@ -5,7 +5,7 @@ import * as LineMatrixStories from "./LineMatrix.stories"
 import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { HugeGridPreview, RegionMetricsScene, SmallGridPreview } from "@/components/line-matrix/__stories__/lineMatrixUsage"
 
-<Meta title="Charts/Line Matrix" of={LineMatrixStories} />
+<Meta title="Charts/Line/Line Matrix" of={LineMatrixStories} />
 
 <DocTabs>
 # Line Matrix
@@ -15,23 +15,6 @@ To compare many small trends at once.
 <DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    ## **Overview**
-
-    The Line Matrix is a **small-multiples** grid: a single chart, built on the [Apache ECharts](https://echarts.apache.org/) matrix coordinate system, lays out one tiny line per cell so you can scan a whole table of trends at a glance, whether that is FX pairs by weekday, sectors by quarter, or servers by region. It resolves every color from `@clera/tokens`, so it adapts to light/dark mode automatically, and shares the same `useEChart` runtime as the other charts.
-
-    In {config.title}, the matrix adapts through its props:
-
-    - **Columns & Rows**: `columns` are the x dimension, `rows` are the y dimension. A row can be a plain string, or `{ label, divider }` to render a **merged group header** that spans the full width (like a section break).
-    - **Cells**: each `{ col, row, data }` places one mini line at that intersection. `data` is plain values or `[x, y]` pairs.
-    - **Trend coloring**: `colorByTrend` paints each cell green or red by whether its line ended up or down, which makes the grid fast to read.
-    - **Area & Curve**: fill under each line with `area`, and choose the line shape with `curve` (`straight`, `smooth`, `stepped`).
-    - **Zoom**: `zoom` adds a single shared dataZoom that scrubs every cell's x range together.
-    - **Cell label**: `showCellLabel` prints the per-cell value on the y axis, and `cornerLabel` labels the top-left corner.
-
-    This makes the Line Matrix ideal for dashboards that would otherwise need a wall of separate charts or legends.
-
-    <br />
-
     ## **FX rates**
 
     Rows are currency pairs, columns are weekdays, and each cell trends that pair's weekly mid-rate. A merged divider row separates the majors from the commodity / safe-haven block, `colorByTrend` colors each cell by direction, and the shared slider zooms every cell at once.
@@ -149,7 +132,6 @@ To compare many small trends at once.
   <div>
     <TableOfContents
       items={[
-        { id: "overview", label: "Overview" },
         { id: "fx-rates", label: "FX rates" },
         { id: "sector-returns", label: "Sector returns" },
         { id: "interactive-playground", label: "Interactive playground" }
@@ -255,22 +237,7 @@ To compare many small trends at once.
         { id: "installation", label: "Installation" },
         { id: "import", label: "Import" },
         { id: "api", label: "API" },
-        {
-          id: "faq",
-          label: "FAQ",
-          children: [
-            {
-              id: "how-do-i-add-a-group-divider-row",
-              label: "How do I add a group divider row?",
-              children: [
-                { id: "how-do-i-color-cells-by-direction", label: "How do I color cells by direction?" },
-                { id: "how-do-i-zoom-a-long-series", label: "How do I zoom a long series?" },
-                { id: "how-do-i-use-real-timestamps", label: "How do I use real timestamps?" },
-                { id: "does-the-chart-adapt-to-light-and-dark-themes", label: "Does the chart adapt to light and dark themes?" }
-              ]
-            }
-          ]
-        }
+        { id: "faq", label: "FAQ" }
       ]}
     />
   </div>

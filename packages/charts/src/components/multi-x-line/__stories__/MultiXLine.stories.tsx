@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs'
 import { MultiXLine } from '../MultiXLine'
 
 const meta: Meta<typeof MultiXLine> = {
-  title: 'Charts/Multi-X Line',
+  title: 'Charts/Line/Multi-X Line',
   component: MultiXLine,
   tags: [],
   parameters: {

@@ -4,7 +4,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs'
 import { PolarBar } from '../PolarBar'
 
 const meta: Meta<typeof PolarBar> = {
-  title: 'Charts/Polar Bar',
+  title: 'Charts/Bar/Polar Bar',
   component: PolarBar,
   tags: [],
   parameters: {

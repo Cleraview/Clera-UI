@@ -15,22 +15,6 @@ To show a part-to-whole breakdown as slices of a circle.
 <DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    ## **Overview**
-
-    The Pie shows how a total splits into parts. It is powered by [Apache ECharts](https://echarts.apache.org/), shares the same `useEChart` runtime, hover/emphasis behavior, and `@clera/tokens` colors as `Bar`/`Combo`/`PolarBar`, and adapts to light/dark mode automatically.
-
-    Reach for it when the whole matters as much as the parts:
-
-      - **Shape**: `innerRadius` turns the pie into a doughnut, `startAngle`/`endAngle` make a half doughnut, and `padAngle` plus `borderRadius` add breathing room and rounded corners.
-      - **Nightingale**: `roseType="area"` (or `"radius"`) grows slices by radius instead of angle, so small differences read more clearly.
-      - **Labels**: put labels `outside`/`inside`/`center`, line them up with `labelAlignTo`, or format them with `labelFormatter` (`{ name, value, percent }`).
-      - **Legend**: on for a single pie, off for multiple. Set `scrollableLegend` when there are many slices.
-      - **Multiple pies**: pass `series` to draw several pies in one chart, whether nested rings, partitioned, or one per facet.
-
-    A caveat worth knowing: pies are hard to read precisely once you pass ~6 slices, so prefer a `Bar` for exact comparison and keep the pie for at-a-glance share.
-
-    <br />
-
     ## **Basic**
 
     One slice per datum, outside labels with leader lines, and a legend below. A `labelFormatter` prints each share as a percentage.
@@ -593,7 +577,6 @@ To show a part-to-whole breakdown as slices of a circle.
   <div>
     <TableOfContents
       items={[
-        { id: "overview", label: "Overview" },
         { id: "basic", label: "Basic" },
         { id: "doughnut", label: "Doughnut" },
         { id: "half-doughnut", label: "Half doughnut" },

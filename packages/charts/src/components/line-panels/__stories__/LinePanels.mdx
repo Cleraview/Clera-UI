@@ -5,7 +5,7 @@ import * as LinePanelsStories from "./LinePanels.stories"
 import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { ServerHealthScene, SqueezedLinePreview, StackedPanelsPreview } from "@/components/line-panels/__stories__/linePanelsUsage"
 
-<Meta title="Charts/Line Panels" of={LinePanelsStories} />
+<Meta title="Charts/Line/Line Panels" of={LinePanelsStories} />
 
 <DocTabs>
 # Line Panels
@@ -15,20 +15,6 @@ To correlate several series on different scales.
 <DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    ## **Overview**
-
-    Line Panels stacks two or more line charts as **synced panels** on a shared x-axis. Each panel is its own grid and value axis, so series on very different scales (river flow vs. rainfall, CPU vs. memory vs. network) sit together without fighting over one axis. Powered by [Apache ECharts](https://echarts.apache.org/), it resolves colors from `@clera/tokens` and shares the `useEChart` runtime with the other charts.
-
-    What makes it a *panel* chart rather than N separate charts:
-
-    - **One shared x-axis** with a **linked crosshair**, so hovering lines up the same instant across every panel and the tooltip lists all series at that x.
-    - **One dataZoom** spanning every panel, so zoom/pan stays in sync.
-    - **Per-panel value axis**, where each `{ label, min, max, formatValue }` is independent and `inverse` grows a panel downward (the classic rainfall-vs-flow look).
-
-    It stays declarative: pass `categories` (or `[x, y]` pairs on a `time` axis) and a `panels` array, and the component lays out the grids, axes, linked pointer, and zoom for you.
-
-    <br />
-
     ## **Rainfall vs evaporation**
 
     The hydrology pattern: flow on top, rainfall below with an **inverted** axis so storms read as spikes hanging from the divider. One crosshair aligns both panels, and the slider zooms them together.
@@ -93,7 +79,6 @@ To correlate several series on different scales.
   <div>
     <TableOfContents
       items={[
-        { id: "overview", label: "Overview" },
         { id: "rainfall-vs-evaporation", label: "Rainfall vs evaporation" },
         { id: "server-metrics", label: "Server metrics" }
       ]}
@@ -190,21 +175,7 @@ To correlate several series on different scales.
         { id: "installation", label: "Installation" },
         { id: "import", label: "Import" },
         { id: "api", label: "API" },
-        {
-          id: "faq",
-          label: "FAQ",
-          children: [
-            {
-              id: "how-do-i-invert-a-panel-grow-downward",
-              label: "How do I invert a panel (grow downward)?",
-              children: [
-                { id: "how-do-i-give-each-panel-its-own-scale-and-format", label: "How do I give each panel its own scale and format?" },
-                { id: "how-do-i-zoom-all-panels-together", label: "How do I zoom all panels together?" },
-                { id: "does-the-chart-adapt-to-light-and-dark-themes", label: "Does the chart adapt to light and dark themes?" }
-              ]
-            }
-          ]
-        }
+        { id: "faq", label: "FAQ" }
       ]}
     />
   </div>

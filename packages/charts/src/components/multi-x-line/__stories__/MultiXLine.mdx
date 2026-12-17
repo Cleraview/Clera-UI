@@ -5,7 +5,7 @@ import * as MultiXLineStories from "./MultiXLine.stories"
 import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { MatchingPeriodsPreview, MismatchedPeriodsPreview, YearOverYearScene } from "@/components/multi-x-line/__stories__/multiXLineUsage"
 
-<Meta title="Charts/Multi-X Line" of={MultiXLineStories} />
+<Meta title="Charts/Line/Multi-X Line" of={MultiXLineStories} />
 
 <DocTabs>
 # Multi-X Line
@@ -15,20 +15,6 @@ To compare series that don't share an x-axis.
 <DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    ## **Overview**
-
-    Multi-X Line overlays series that have **different x categories** on a single shared value axis, giving each its own x-axis, the first on the bottom and the second on top. Powered by [Apache ECharts](https://echarts.apache.org/), it resolves colors from `@clera/tokens` and shares the `useEChart` runtime with the other charts.
-
-    Reach for it when the x labels line up index-by-index but belong to different scales. The classic case is **period over period** (this year vs. last year), where January 2016 sits above January 2015 but the two axes are distinct.
-
-    - **Per-axis data**: each entry in `xAxes`, shaped `{ categories, name?, color?, series }`, carries its own labels, unlike `Line`/`Combo`, where every series shares one `categories` axis. The shared value axis is configured through `yAxis`.
-    - **Color-matched axes**: each x-axis line and labels take the series' color, so you can tell them apart at a glance.
-    - **Crosshair readout**: a cross axis-pointer reads out every axis at the hovered position, and hovering a series isolates it and dims the rest.
-
-    > For series that **share** an x-axis, use [`Line`](?path=/docs/charts-line--docs) (or [`Combo`](?path=/docs/charts-combo--docs) for a second value axis) instead.
-
-    <br />
-
     ## **Precipitation year over year**
 
     Two years of monthly precipitation on one value axis: 2016 on the bottom axis, 2015 on the top, each colored to match. Hover to isolate a year and read both off the crosshair.
@@ -103,7 +89,6 @@ To compare series that don't share an x-axis.
   <div>
     <TableOfContents
       items={[
-        { id: "overview", label: "Overview" },
         { id: "precipitation-year-over-year", label: "Precipitation year over year" },
         { id: "with-gradient-fill", label: "With gradient fill" },
         { id: "value-axis-title-position", label: "Value-axis title (position)" }
@@ -192,20 +177,7 @@ To compare series that don't share an x-axis.
         { id: "installation", label: "Installation" },
         { id: "import", label: "Import" },
         { id: "api", label: "API" },
-        {
-          id: "faq",
-          label: "FAQ",
-          children: [
-            {
-              id: "how-do-i-add-a-second-x-axis",
-              label: "How do I add a second x-axis?",
-              children: [
-                { id: "how-do-i-color-each-axis", label: "How do I color each axis?" },
-                { id: "does-the-chart-adapt-to-light-and-dark-themes", label: "Does the chart adapt to light and dark themes?" }
-              ]
-            }
-          ]
-        }
+        { id: "faq", label: "FAQ" }
       ]}
     />
   </div>

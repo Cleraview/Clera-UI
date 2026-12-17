@@ -90,7 +90,7 @@ export const chartGroups: ChartGroup[] = [
     label: 'Polar Bar',
     component: 'PolarBar',
     icon: <LuTarget />,
-    docsId: 'charts-polar-bar--docs',
+    docsId: 'charts-bar-polar-bar--docs',
     stories: PolarBarStories,
   },
   {
@@ -98,7 +98,7 @@ export const chartGroups: ChartGroup[] = [
     label: 'Multi-axis',
     component: 'MultiXLine',
     icon: <LuColumns3 />,
-    docsId: 'charts-multi-x-line--docs',
+    docsId: 'charts-line-multi-x-line--docs',
     stories: MultiXLineStories,
   },
   {
@@ -106,7 +106,7 @@ export const chartGroups: ChartGroup[] = [
     label: 'Panels',
     component: 'LinePanels',
     icon: <LuLayoutGrid />,
-    docsId: 'charts-line-panels--docs',
+    docsId: 'charts-line-line-panels--docs',
     stories: LinePanelsStories,
   },
   {
@@ -114,7 +114,7 @@ export const chartGroups: ChartGroup[] = [
     label: 'Matrix',
     component: 'LineMatrix',
     icon: <LuLayoutGrid />,
-    docsId: 'charts-line-matrix--docs',
+    docsId: 'charts-line-line-matrix--docs',
     stories: LineMatrixStories,
   },
 ]

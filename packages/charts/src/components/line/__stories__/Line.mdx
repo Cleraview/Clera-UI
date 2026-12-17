@@ -15,32 +15,6 @@ To show how values move over time.
 <DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    ## **Overview**
-
-    The Line chart visualizes trends, like a stock price through the day, traffic over the week, or a metric over the year. It is powered by [Apache ECharts](https://echarts.apache.org/) and resolves every color from `@clera/tokens`, so it adapts to light/dark mode automatically. Where [`Combo`](?path=/docs/charts-combo--docs) mixes bars and lines on a category axis, `Line` specializes in time-series and trend work.
-
-    In {config.title}, the chart adapts to different contexts through its props:
-
-      - **X axis**: Choose how points are positioned.
-        - `category`: Evenly spaced labels, best for periodic data (days, months).
-        - `time`: A real time axis that positions each point by its timestamp, so pass `[x, y]` pairs. Best for intraday or irregular data.
-
-      - **Curve**: Choose the line shape.
-        - `straight`: Segments between points.
-        - `smooth`: A spline through the points.
-        - `stepped`: Holds each value until the next, for things that change in jumps.
-
-    - **Area Fill**: Add `area` (a flat tint) or `area="gradient"` (fades to transparent) under any line, and override it per series.
-    - **Threshold Coloring**: Color the line green-above / red-below a baseline with `threshold`, the classic finance look.
-    - **Annotations**: Mark a `referenceLine` (target, SLA, previous close) or shade a `markArea` (an incident window, after-hours).
-    - **Zoom**: Turn on `zoom` to page through long series with a slider plus scroll/drag.
-    - **Sparkline**: The `sparkline` preset strips everything down to a pure trend line for KPI cards.
-    - **Loading & Empty**: Show a spinner with `loading`, or a centered message with `emptyMessage` when there is no data.
-
-    These options make the Line a versatile building block for dashboards, finance, and observability, while staying consistent with the rest of the system.
-
-    <br />
-
     ## **Stock price (intraday)**
 
     A Google-Finance-style intraday chart on a real `time` axis: a single line with a gradient area fill, a dashed **previous close** reference line, and a color driven by whether the day is up or down. Points stay hidden until you hover.
@@ -440,7 +414,6 @@ To show how values move over time.
   <div>
     <TableOfContents
       items={[
-        { id: "overview", label: "Overview" },
         { id: "stock-price-intraday", label: "Stock price (intraday)" },
         { id: "threshold-above--below", label: "Threshold (above / below)" },
         { id: "multi-ticker-comparison", label: "Multi-ticker comparison" },
@@ -625,28 +598,7 @@ To show how values move over time.
         { id: "installation", label: "Installation" },
         { id: "import", label: "Import" },
         { id: "api", label: "API" },
-        {
-          id: "faq",
-          label: "FAQ",
-          children: [
-            {
-              id: "how-do-i-use-a-real-time-axis",
-              label: "How do I use a real time axis?",
-              children: [
-                { id: "how-do-i-color-a-line-abovebelow-a-baseline", label: "How do I color a line above/below a baseline?" },
-                { id: "how-do-i-add-an-area-fill", label: "How do I add an area fill?" },
-                { id: "how-do-i-mark-a-target-sla-or-previous-close", label: "How do I mark a target, SLA, or previous close?" },
-                { id: "how-do-i-shade-a-region", label: "How do I shade a region?" },
-                { id: "how-do-i-render-a-sparkline", label: "How do I render a sparkline?" },
-                { id: "how-do-i-handle-long-series", label: "How do I handle long series?" },
-                { id: "how-do-i-move-the-y-axis-to-the-right", label: "How do I move the y-axis to the right?" },
-                { id: "how-do-i-put-icons-on-the-x-axis-labels-like-youtube-analytics", label: "How do I put icons on the x-axis labels (like YouTube analytics)?" },
-                { id: "how-do-i-access-the-echarts-instance-directly", label: "How do I access the ECharts instance directly?" },
-                { id: "does-the-chart-adapt-to-light-and-dark-themes", label: "Does the chart adapt to light and dark themes?" }
-              ]
-            }
-          ]
-        }
+        { id: "faq", label: "FAQ" }
       ]}
     />
   </div>

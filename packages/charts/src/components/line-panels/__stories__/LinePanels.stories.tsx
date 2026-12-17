@@ -3,7 +3,7 @@ import { LinePanels } from '../LinePanels'
 import type { LinePanel, LinePoint } from '../types'
 
 const meta: Meta<typeof LinePanels> = {
-  title: 'Charts/Line Panels',
+  title: 'Charts/Line/Line Panels',
   component: LinePanels,
   tags: [],
   parameters: {

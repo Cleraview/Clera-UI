@@ -14,20 +14,6 @@ To plot `[x, y]` points on two numeric axes.
 <DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
-    ## **Overview**
-
-    The Scatter chart plots raw `[x, y]` points instead of category-aligned bars or lines. It is powered by [Apache ECharts](https://echarts.apache.org/), shares the same `useEChart` runtime and `@clera/tokens` colors as `Bar`/`Line`, and adapts to light/dark mode automatically.
-
-    Reach for it when you need to show correlation, distribution, or clustering between two numeric values:
-
-      - **Series**: One or more `series`, each `{ name, data, variant?, color?, symbolSize? }`, where `data` is `[x, y][]`. A single series hides the legend by default, and more than one shows it.
-      - **Coloring**: `palette="categorical"` cycles the design-system colors across series, or set `variant`/`color` per series.
-      - **Axes**: Both `xAxis` and `yAxis` are numeric, each `{ name?, min?, max?, format? }`, with the same title-placement options as the other charts.
-      - **Legend, hover, tooltip**: Same ergonomics as `Bar`/`Line`, so `legendPosition`/`legendIcon`/`legendAlign`/`legendStyle` for the legend, `highlightOnHover` to dim other series while one is hovered.
-      - **Escape hatch**: `onReady(chart)` exposes the ECharts instance for anything else.
-
-    <br />
-
     ## **Basic**
 
     A single series of `[x, y]` points, plotting height vs. weight for a sample of people.
@@ -299,7 +285,6 @@ To plot `[x, y]` points on two numeric axes.
   <div>
     <TableOfContents
       items={[
-        { id: "overview", label: "Overview" },
         { id: "basic", label: "Basic" },
         { id: "multiple-series", label: "Multiple series" },
         { id: "anscombes-quartet", label: "Anscombe's quartet" },
