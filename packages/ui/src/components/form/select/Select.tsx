@@ -51,16 +51,13 @@ export const Select: FC<SelectProps> = ({
   const inputId = idProp ?? autoId
   const placeholder = disabled ? 'Disabled' : readOnly ? 'Read Only' : label
   const [focused, setFocused] = useState(false)
-  const [filled, setFilled] = useState(
-    value !== undefined
-      ? String(value) !== ''
-      : defaultValue !== undefined
-        ? String(defaultValue) !== ''
-        : false
+  const [uncontrolledFilled, setUncontrolledFilled] = useState(
+    defaultValue !== undefined && String(defaultValue) !== ''
   )
+  const filled = value !== undefined ? String(value) !== '' : uncontrolledFilled
 
   const handleChange = (val: string) => {
-    setFilled(val !== '')
+    setUncontrolledFilled(val !== '')
     onChange?.(val)
   }
 

@@ -9,6 +9,8 @@ import { getPaddingClass } from '@/components/form/styles'
 const base = {
   trigger:
     'w-full bg-transparent text-left whitespace-nowrap overflow-hidden truncate',
+  triggerValue:
+    '[&>span]:inline-block [&>span]:min-h-[1lh] [&>span]:max-w-full [&>span]:truncate [&>span]:align-top',
   triggerFilledFalse: '[&>[data-filled="false"]]:invisible',
   triggerHasError: '[&>[data-has-error="true"]]:text-ds-destructive',
   triggerDisabled: 'text-ds-subtlest cursor-not-allowed',
@@ -38,6 +40,7 @@ type TriggerOptions = {
 export const triggerClass = (opts: TriggerOptions) =>
   cn(
     base.trigger,
+    base.triggerValue,
     base.triggerFilledFalse,
     getPaddingClass(opts.inputSize, 'right'),
     floatingLabelBaseText[opts.inputSize],
