@@ -56,7 +56,7 @@ const LABEL_TEXT = '[&>*]:text-label-sm!'
 
 export const ZOOM_STEPS = [0.5, 0.75, 1, 1.25, 1.5, 2]
 
-export const PLAYGROUND_DRAWER_WIDTH = 440
+export const PLAYGROUND_DRAWER_WIDTH = 520
 
 const DRAWER_GUTTER = 16
 
@@ -177,7 +177,7 @@ export const Playground: React.FC<PlaygroundProps> = ({ of, height = 360 }) => {
   useEffect(() => {
     const onAction = (event: {
       id?: string
-      data?: { name?: string; args?: unknown[] }
+      data?: { name?: string; args?: unknown }
     }) => {
       const {
         args: current,
@@ -189,7 +189,9 @@ export const Playground: React.FC<PlaygroundProps> = ({ of, height = 360 }) => {
         Object.entries(types).find(
           ([, argType]) => argType.action === actionName
         )?.[0] ?? actionName
-      const payload = event.data?.args ?? []
+      const value = event.data?.args
+      const payload =
+        value === undefined ? [] : Array.isArray(value) ? value : [value]
       const now = Date.now()
       const last = seen.current.get(key)
       seen.current.set(key, now)
@@ -207,6 +209,7 @@ export const Playground: React.FC<PlaygroundProps> = ({ of, height = 360 }) => {
       config.actions?.[key]?.run?.({
         args: current,
         payload,
+        value,
         updateArgs: latest.current.updateArgs,
         reload,
         restore: setRestoreLabel,
@@ -414,7 +417,7 @@ export const Playground: React.FC<PlaygroundProps> = ({ of, height = 360 }) => {
           >
             <div
               key={revision}
-              className="w-full [&_.docs-story]:bg-transparent!"
+              className="w-full [&_.docs-story]:bg-transparent! [&_.sb-story>div]:flex [&_.sb-story>div]:flex-col [&_.sb-story>div]:items-center [&_.sb-story>div>.w-full]:w-fit [&_.sb-story>div>.w-full]:max-w-full"
             >
               <Story of={of} />
             </div>

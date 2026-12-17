@@ -202,6 +202,88 @@ describe('buildPlaygroundCode', () => {
     })
     expect(code).toContain('<Alert />')
   })
+
+  it('writes text children between tags and escapes JSX characters', () => {
+    expect(
+      buildPlaygroundCode({
+        component: 'Button',
+        args: { children: 'Save' },
+        argTypes: { children: {} },
+      })
+    ).toContain(['    <Button>', '      Save', '    </Button>'].join('\n'))
+    expect(
+      buildPlaygroundCode({
+        component: 'Badge',
+        args: { children: 'a < b', variant: 'info' },
+        argTypes: { children: {}, variant: {} },
+      })
+    ).toContain(
+      [
+        '    <Badge',
+        '      variant="info"',
+        '    >',
+        '      {"a < b"}',
+        '    </Badge>',
+      ].join('\n')
+    )
+  })
+
+  it('binds state, fills hook placeholders, wraps and skips story-only args', () => {
+    const code = buildPlaygroundCode({
+      component: 'Dialog',
+      args: { open: true, title: 'Hi', triggerLabel: 'Open' },
+      argTypes: {
+        open: { table: { defaultValue: { summary: 'false' } } },
+        title: {},
+        triggerLabel: {},
+        onOpenChange: { action: 'openChanged' },
+      },
+      code: {
+        imports: ["import { Button } from '@clera/ui'"],
+        bind: { open: 'open' },
+        skip: ['triggerLabel'],
+        children: ['<p>Body</p>'],
+        wrap: {
+          before: [
+            '<>',
+            '  <Button onClick={() => setOpen(true)}>Open</Button>',
+          ],
+          after: ['</>'],
+        },
+      },
+      actions: {
+        onOpenChange: {
+          handler: 'setOpen',
+          hooks: ['const [open, setOpen] = useState({{open}})'],
+          imports: ["import { useState } from 'react'"],
+        },
+      },
+    })
+    expect(code).toBe(
+      [
+        "import { useState } from 'react'",
+        "import { Button, Dialog } from '@clera/ui'",
+        '',
+        'export function DialogExample() {',
+        '  const [open, setOpen] = useState(true)',
+        '',
+        '  return (',
+        '    <>',
+        '      <Button onClick={() => setOpen(true)}>Open</Button>',
+        '      <Dialog',
+        '        open={open}',
+        '        title="Hi"',
+        '        onOpenChange={setOpen}',
+        '      >',
+        '        <p>Body</p>',
+        '      </Dialog>',
+        '    </>',
+        '  )',
+        '}',
+        '',
+      ].join('\n')
+    )
+  })
 })
 
 describe('summarizePayload', () => {
@@ -212,4 +294,128 @@ describe('summarizePayload', () => {
     )
     expect(summarizePayload(['a'.repeat(200)], 10)).toHaveLength(10)
   })
+})
+
+describe('buildPlaygroundCode objects and mapped children', () => {
+  it('prints objects as JS literals and mapped children as JSX', () => {
+    const code = buildPlaygroundCode({
+      component: 'Breadcrumb',
+      args: {
+        items: [
+          { label: 'a, b', href: '#a', onClick: () => undefined },
+          { 'data-x': 1 },
+        ],
+        children: 'card',
+      },
+      argTypes: { items: {}, children: {} },
+      code: { props: { children: { card: { jsx: '<div>\n  Card\n</div>' } } } },
+    })
+    expect(code).toContain(
+      `items={[{ label: "a, b", href: "#a" }, { "data-x": 1 }]}`
+    )
+    expect(code).toContain(
+      [
+        '    >',
+        '      <div>',
+        '        Card',
+        '      </div>',
+        '    </Breadcrumb>',
+      ].join('\n')
+    )
+  })
+})
+
+describe('buildPlaygroundCode action binds', () => {
+  const input = (onRetry: string) => ({
+    component: 'Attachment',
+    args: { status: 'error', onRetry },
+    argTypes: { status: {}, onRetry: {} },
+    code: { props: { onRetry: { on: { jsx: '() => {}' }, off: null } } },
+    actions: {
+      onRetry: {
+        handler: "() => setStatus('uploading')",
+        hooks: ['const [status, setStatus] = useState({{status}})'],
+        bind: { status: 'status' },
+      },
+    },
+  })
+
+  it('binds state only while the action is on', () => {
+    const on = buildPlaygroundCode(input('on'))
+    expect(on).toContain("const [status, setStatus] = useState('error')")
+    expect(on).toContain('status={status}')
+    expect(on).toContain("onRetry={() => setStatus('uploading')}")
+    const off = buildPlaygroundCode(input('off'))
+    expect(off).toContain('status="error"')
+    expect(off).not.toContain('onRetry')
+    expect(off).not.toContain('useState')
+  })
+})
+
+it('uses a code template when one is given', () => {
+  expect(
+    buildPlaygroundCode({
+      component: 'Toast',
+      args: { title: 'Saved' },
+      argTypes: {},
+      code: { template: args => `toast('${String(args.title)}')` },
+    })
+  ).toBe("toast('Saved')")
+})
+
+it('folds dotted deep-control args into one object prop', () => {
+  const code = buildPlaygroundCode({
+    component: 'Card',
+    args: { 'badge.label': 'Agile', 'badge.size': 'sm', 'badge.spacing': 'md' },
+    argTypes: {
+      'badge.spacing': { table: { defaultValue: { summary: 'md' } } },
+    },
+  })
+  expect(code).toContain('badge={{ label: "Agile", size: "sm" }}')
+})
+
+it('keeps repeated lines inside one hook block and drops duplicate blocks', () => {
+  const code = buildPlaygroundCode({
+    component: 'Dropdown',
+    args: { onSelect: 'x', onOpen: 'y' },
+    argTypes: {},
+    code: { hooks: ['const items = [', "  'a',", "  'a',", ']'] },
+    actions: {
+      onSelect: {
+        handler: 'h',
+        hooks: ['const [open, setOpen] = useState(false)'],
+      },
+      onOpen: {
+        handler: 'h',
+        hooks: ['const [open, setOpen] = useState(false)'],
+      },
+    },
+  })
+  expect(code.match(/ {2}'a',/g)).toHaveLength(2)
+  expect(code.match(/useState\(false\)/g)).toHaveLength(1)
+})
+
+it('resolves story mappings to primitives and drops unmapped elements', () => {
+  const code = buildPlaygroundCode({
+    component: 'Bubble',
+    args: { separator: 'text', avatar: 'avatar', active: 'on', tail: 'none' },
+    argTypes: {
+      separator: { mapping: { text: '/' } },
+      avatar: { mapping: { avatar: { type: 'span', props: {} } } },
+      active: { mapping: { on: true } },
+      tail: { mapping: { none: undefined } },
+    },
+  })
+  expect(code).toContain('separator="/"')
+  expect(code).toContain('      active\n')
+  expect(code).not.toContain('avatar')
+  expect(code).not.toContain('tail')
+})
+
+it('treats arrays matching the documented default as default', () => {
+  const argType = {
+    table: { defaultValue: { summary: "['hover', 'longpress']" } },
+  }
+  expect(isDefaultValue(['hover', 'longpress'], argType)).toBe(true)
+  expect(isDefaultValue(['hover'], argType)).toBe(false)
 })

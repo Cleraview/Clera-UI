@@ -12,6 +12,7 @@ export interface PlaygroundArgType {
   description?: string
   control?: string | false | { type?: string; disable?: boolean } | null
   options?: readonly unknown[]
+  mapping?: Record<string, unknown>
   labels?: Record<string, string>
   action?: string
   table?: {
@@ -28,15 +29,28 @@ export interface PlaygroundCodeValue {
 
 export interface PlaygroundActionCode {
   handler: string
+  bind?: Record<string, string>
   hooks?: string[]
   guard?: string
   imports?: string[]
 }
 
+export interface PlaygroundCodeWrap {
+  before: string[]
+  after: string[]
+}
+
 export interface PlaygroundCodeConfig {
   component?: string
   importPath?: string
+  imports?: string[]
+  hooks?: string[]
   props?: Record<string, Record<string, PlaygroundCodeValue | null>>
+  bind?: Record<string, string>
+  skip?: string[]
+  children?: string[]
+  wrap?: PlaygroundCodeWrap
+  template?: (args: Record<string, unknown>) => string
 }
 
 export interface BuildPlaygroundCodeInput {
@@ -111,8 +125,14 @@ const isEmpty = (value: unknown) =>
   value === undefined || value === null || value === ''
 
 export const isDefaultValue = (value: unknown, argType?: PlaygroundArgType) => {
-  const fallback = parseDefault(argType?.table?.defaultValue?.summary)
+  const summary = argType?.table?.defaultValue?.summary
+  const fallback = parseDefault(summary)
   if (isEmpty(value)) return true
+  if (typeof value === 'object' && summary)
+    return (
+      JSON.stringify(value).replace(/\s/g, '') ===
+      summary.replace(/'/g, '"').replace(/\s/g, '')
+    )
   if (typeof value === 'boolean' && fallback === undefined) return !value
   return value === fallback
 }
@@ -142,16 +162,43 @@ const isElementLike = (value: unknown) =>
   value !== null &&
   '$$typeof' in (value as Record<string, unknown>)
 
+const IDENTIFIER = /^[A-Za-z_$][\w$]*$/
+
+const toLiteral = (value: unknown): string => {
+  if (Array.isArray(value)) return `[${value.map(toLiteral).join(', ')}]`
+  if (typeof value === 'object' && value !== null) {
+    const entries = Object.entries(value)
+      .filter(([, item]) => item !== undefined && typeof item !== 'function')
+      .map(
+        ([key, item]) =>
+          `${IDENTIFIER.test(key) ? key : JSON.stringify(key)}: ${toLiteral(item)}`
+      )
+    return entries.length ? `{ ${entries.join(', ')} }` : '{}'
+  }
+  return value === undefined ? 'undefined' : JSON.stringify(value)
+}
+
+const literal = (value: unknown) => {
+  if (typeof value === 'string' && !/['\\\n]/.test(value)) return `'${value}'`
+  return value === undefined ? 'undefined' : toLiteral(value)
+}
+
 const formatProp = (name: string, value: unknown): string | null => {
   if (typeof value === 'boolean') return value ? name : `${name}={false}`
   if (typeof value === 'number') return `${name}={${value}}`
+  if (
+    typeof value === 'string' &&
+    value.includes('\n') &&
+    !/[`\\]|\$\{/.test(value)
+  )
+    return `${name}={\`${value}\`}`
   if (typeof value === 'string')
     return /["\n\\{}]/.test(value)
       ? `${name}={${JSON.stringify(value)}}`
       : `${name}="${value}"`
   if (typeof value === 'function' || isElementLike(value)) return null
   if (typeof value === 'object' && value !== null)
-    return `${name}={${JSON.stringify(value)}}`
+    return `${name}={${toLiteral(value)}}`
   return null
 }
 
@@ -179,7 +226,7 @@ export const mergeImports = (lines: string[]): string[] => {
   return [
     ...sorted.map(
       ([source, names]) =>
-        `import { ${[...names].join(', ')} } from '${source}'`
+        `import { ${[...names].sort().join(', ')} } from '${source}'`
     ),
     ...others,
   ]
@@ -192,37 +239,100 @@ export const buildPlaygroundCode = ({
   code = {},
   actions = {},
 }: BuildPlaygroundCodeInput): string => {
+  if (code.template) return code.template(args)
   const name = code.component ?? component
   const imports = [
     `import { ${name} } from '${code.importPath ?? '@clera/ui'}'`,
+    ...(code.imports ?? []),
   ]
-  const hooks: string[] = []
+  const hooks: string[] = code.hooks?.length ? [code.hooks.join('\n')] : []
   const guards: string[] = []
   const props: string[] = []
   const handlers: string[] = []
+  let children = code.children ?? []
+  const skip = new Set(code.skip ?? [])
+  const fill = (line: string) =>
+    line.replace(/\{\{(\w+)\}\}/g, (_, key: string) =>
+      literal(
+        args[key] ?? parseDefault(argTypes[key]?.table?.defaultValue?.summary)
+      )
+    )
 
   const keys = [
     ...Object.keys(argTypes),
     ...Object.keys(args).filter(key => !(key in argTypes)),
   ]
 
+  const isOff = (key: string) => {
+    const value = args[key]
+    const mapped = code.props?.[key]
+    return Boolean(
+      mapped && typeof value === 'string' && value in mapped && !mapped[value]
+    )
+  }
+  const binds: Record<string, string> = { ...code.bind }
+  Object.entries(actions).forEach(([key, action]) => {
+    if (action?.bind && !isOff(key)) Object.assign(binds, action.bind)
+  })
+
+  const nested = new Map<string, Record<string, unknown>>()
+
   keys.forEach(key => {
+    if (skip.has(key)) return
     const argType = argTypes[key] ?? {}
+    const dot = key.indexOf('.')
+    if (dot > 0) {
+      const value = args[key]
+      if (isDefaultValue(value, argType)) return
+      const parent = key.slice(0, dot)
+      nested.set(parent, { ...nested.get(parent), [key.slice(dot + 1)]: value })
+      return
+    }
     const action = actions[key]
+    if (action && isOff(key)) return
     if (action) {
       imports.push(...(action.imports ?? []))
-      hooks.push(...(action.hooks ?? []))
+      if (action.hooks?.length) hooks.push(action.hooks.map(fill).join('\n'))
       if (action.guard) guards.push(action.guard)
       handlers.push(`${key}={${action.handler}}`)
       return
     }
+    const bound = binds[key]
+    if (bound) {
+      props.push(`${key}={${bound}}`)
+      return
+    }
     const value = args[key]
     const mapped = code.props?.[key]
+    if (key === 'children') {
+      if (mapped && typeof value === 'string' && value in mapped) {
+        const entry = mapped[value]
+        imports.push(...(entry?.imports ?? []))
+        children = entry ? entry.jsx.split('\n') : []
+      } else if (typeof value === 'string' && value !== '')
+        children = [/[{}<>]/.test(value) ? `{${JSON.stringify(value)}}` : value]
+      return
+    }
     if (mapped && typeof value === 'string' && value in mapped) {
       const entry = mapped[value]
       if (!entry) return
       imports.push(...(entry.imports ?? []))
-      props.push(`${key}={${entry.jsx}}`)
+      const text = /^"[^"]*"$/.test(entry.jsx)
+        ? `${key}=${entry.jsx}`
+        : `${key}={${entry.jsx}}`
+      props.push(...text.split('\n'))
+      return
+    }
+    const storyMapping = argType.mapping
+    if (storyMapping && typeof value === 'string' && value in storyMapping) {
+      const resolved = storyMapping[value]
+      if (
+        ['string', 'number', 'boolean'].includes(typeof resolved) &&
+        !isDefaultValue(resolved, argType)
+      ) {
+        const formatted = formatProp(key, resolved)
+        if (formatted) props.push(formatted)
+      }
       return
     }
     if (isDefaultValue(value, argType)) return
@@ -230,16 +340,28 @@ export const buildPlaygroundCode = ({
     if (formatted) props.push(formatted)
   })
 
+  nested.forEach((value, parent) =>
+    props.push(`${parent}={${toLiteral(value)}}`)
+  )
+
   const attributes = [...props, ...handlers]
   const indent = (lines: string[], depth: number) =>
     lines.map(line => `${' '.repeat(depth)}${line}`)
-  const jsx =
+  const close = children.length ? '>' : '/>'
+  const open =
     attributes.length === 0
-      ? [`<${name} />`]
-      : [`<${name}`, ...indent(attributes, 2), '/>']
-  const setup = [[...new Set(hooks)], [...new Set(guards)]].filter(
-    block => block.length > 0
-  )
+      ? [`<${name}${children.length ? '>' : ' />'}`]
+      : [`<${name}`, ...indent(attributes, 2), close]
+  const element = children.length
+    ? [...open, ...indent(children, 2), `</${name}>`]
+    : open
+  const jsx = code.wrap
+    ? [...code.wrap.before, ...indent(element, 2), ...code.wrap.after]
+    : element
+  const setup = [
+    [...new Set(hooks)].flatMap(block => block.split('\n')),
+    [...new Set(guards)],
+  ].filter(block => block.length > 0)
   const body = [
     ...setup.flatMap(block => [...indent(block, 2), '']),
     '  return (',

@@ -173,6 +173,19 @@ describe('Playground', () => {
     ).not.toBeInTheDocument()
   })
 
+  it('passes a single unwrapped action argument as value and payload', async () => {
+    render(<Playground of={of} />)
+    fire(STORY_EVENTS.action, {
+      id: 'a3',
+      data: { name: 'onClose', args: true },
+    })
+    expect(restoreRun).toHaveBeenLastCalledWith(
+      expect.objectContaining({ value: true, payload: [true] })
+    )
+    await openPanel(/Actions/)
+    expect(screen.getByText('true')).toBeInTheDocument()
+  })
+
   it('shows generated code with install steps', async () => {
     render(<Playground of={of} />)
     await openPanel(/Code/)

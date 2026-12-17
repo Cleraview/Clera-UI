@@ -13,6 +13,7 @@ export type PlaygroundArgs = Record<string, unknown>
 export interface PlaygroundActionApi {
   args: PlaygroundArgs
   payload: unknown[]
+  value: unknown
   updateArgs: (updated: PlaygroundArgs) => void
   reload: () => void
   restore: (label: string) => void
