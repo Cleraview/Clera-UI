@@ -150,7 +150,7 @@ export const DocTabs: React.FC<DocTabsProps> = ({
     <div data-doc-tabs="" data-wide={wide || undefined} className={className}>
       <div className={docsColumns.row}>
         <div className={wide ? docsColumns.wide : docsColumns.main}>
-          {header}
+          <div className="[&>p]:text-body-xl! [&>p]:font-medium!">{header}</div>
           <div
             ref={listRef}
             role="tablist"
