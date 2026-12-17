@@ -8,7 +8,7 @@ const baseTheme = {
   inputBorderRadius: 6,
   appBorderRadius: 8,
   fontBase: '"Satoshi", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Ubuntu, "Helvetica Neue", sans-serif',
-  fontCode: 'ui-monospace, Menlo, "Segoe UI Mono", "Ubuntu Mono", monospace',
+  fontCode: '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace',
 }
 
 export const light =  create({

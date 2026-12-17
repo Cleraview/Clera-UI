@@ -5,7 +5,7 @@
   --sidebar-row-indent: 10px;
   --sidebar-child-indent: 28px;
   --sidebar-chevron-space: 16px;
-  --font-code: ui-monospace, Menlo, "Segoe UI Mono", "Ubuntu Mono", monospace;
+  --font-code: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   --sb-text-2xs: var(--text-2xs, 10px);
   --sb-text-xs: var(--text-xs, 12px);
   --sb-text-sm: var(--text-sm, 14px);

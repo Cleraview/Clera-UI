@@ -5,8 +5,9 @@ import { chartLayoutDecorator } from '@clera/docs'
 import { withThemeProvider } from './decorator/withThemeProvider'
 import { DocsContainerArgs, DocWrapper } from './components/DocWrapper'
 import '@clera/ui/styles/satoshi.css'
-import '@clera/ui/styles/globals.css'
+import '@clera/ui/styles/jetbrains-mono.css'
 import '@clera/ui/styles/prose.css'
+import '@clera/ui/styles/globals.css'
 import './theme-light-scope.css'
 
 type PreviewConfig = {
