@@ -19,6 +19,47 @@ export interface PropsPanelProps {
 const sameValue = (a: unknown, b: unknown) =>
   JSON.stringify(a) === JSON.stringify(b)
 
+export const DEFAULT_INLINE_MAX = 24
+
+const defaultChipClass =
+  'block truncate rounded bg-ds-neutral px-1 font-mono text-ds-default'
+
+const DefaultValue = ({ name, value }: { name: string; value?: string }) => {
+  const text = value === undefined || value === '' ? '""' : value
+  const long = text.length > DEFAULT_INLINE_MAX || text.includes('\n')
+  const flat = text.replace(/\s+/g, ' ')
+
+  return (
+    <span className="flex min-w-0 max-w-[55%] items-center gap-1 text-label-xs! text-ds-subtle">
+      <span className="shrink-0">Default</span>
+      {long ? (
+        <Tooltip
+          side="left"
+          content={
+            <pre className="m-0! max-h-64 max-w-80 overflow-auto font-mono text-label-xs! break-words whitespace-pre-wrap">
+              {text}
+            </pre>
+          }
+        >
+          <button
+            type="button"
+            aria-label={`Default value of ${name}: ${flat}`}
+            className={cn(
+              defaultChipClass,
+              'min-w-0 cursor-help text-left',
+              focusRingClass
+            )}
+          >
+            {flat}
+          </button>
+        </Tooltip>
+      ) : (
+        <code className={defaultChipClass}>{text}</code>
+      )}
+    </span>
+  )
+}
+
 export const PropsPanel: React.FC<PropsPanelProps> = ({
   args,
   initialArgs,
@@ -94,19 +135,14 @@ export const PropsPanel: React.FC<PropsPanelProps> = ({
                     </Tooltip>
                   )}
                 </div>
-                <span className="shrink-0 text-label-xs! text-ds-subtle">
-                  Default{' '}
-                  <code className="rounded bg-ds-neutral px-1 font-mono text-ds-default">
-                    {fallback === undefined || fallback === ''
-                      ? '""'
-                      : fallback}
-                  </code>
-                </span>
+                <DefaultValue name={name} value={fallback} />
               </div>
 
               {short && (
                 <p className="m-0! flex items-start gap-space-xs text-label-sm! text-ds-subtle">
-                  <span className="line-clamp-2">{short}</span>
+                  <span className="line-clamp-2 min-w-0 break-words">
+                    {short}
+                  </span>
                   {truncated && (
                     <Tooltip
                       content={<span className="block max-w-72">{full}</span>}
