@@ -24,23 +24,21 @@ const meta: Meta<typeof Dropdown> = {
   parameters: {
     layout: 'centered',
     playground: {
+      fields: {
+        items: {
+          type: {
+            options: ['item', 'label', 'separator', 'checkbox', 'radio'],
+          },
+          $template: { label: 'New item' },
+        },
+      },
       code: {
         imports: [
           "import { Button } from '@clera/ui'",
           "import { FaCog, FaCreditCard, FaUser } from 'react-icons/fa'",
           "import { FaGear } from 'react-icons/fa6'",
         ],
-        hooks: [
-          'const items = [',
-          "  { type: 'label', label: 'My Account' },",
-          "  { type: 'separator' },",
-          "  { label: 'Profile', icon: FaUser, shortcut: '⇧⌘P' },",
-          "  { label: 'Billing', icon: FaCreditCard, shortcut: '⌘B' },",
-          "  { label: 'Settings', icon: FaCog, shortcut: '⌘S' },",
-          "  { type: 'separator' },",
-          "  'Log out',",
-          ']',
-        ],
+        hooks: ['const items = {{items}}'],
         bind: { items: 'items' },
         children: [
           '<Button variant="ghost" icon={<FaGear />}>',
