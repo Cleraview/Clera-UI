@@ -39,6 +39,7 @@ const meta: Meta<typeof Pie> = {
   tags: [],
   parameters: {
     layout: 'fullscreen',
+    playground: { code: { importPath: '@clera/charts' } },
     chartLayout: { maxWidth: 760, padding: 4 },
     docs: {
       description: {

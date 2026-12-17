@@ -2,7 +2,7 @@ import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
 import config from "@ui/config/site"
 import * as MultiXLineStories from "./MultiXLine.stories"
-import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { MatchingPeriodsPreview, MismatchedPeriodsPreview, YearOverYearScene } from "@/components/multi-x-line/__stories__/multiXLineUsage"
 
 <Meta title="Charts/Line/Multi-X Line" of={MultiXLineStories} />
@@ -266,6 +266,10 @@ To compare series that don't share an x-axis.
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={MultiXLineStories.Precipitation} />
 </DocTab>
 
 </DocTabs>

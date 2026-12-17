@@ -8,6 +8,7 @@ const meta: Meta<typeof LinePanels> = {
   tags: [],
   parameters: {
     layout: 'fullscreen',
+    playground: { code: { importPath: '@clera/charts' } },
     chartLayout: { maxWidth: 820 },
     docs: {
       description: {

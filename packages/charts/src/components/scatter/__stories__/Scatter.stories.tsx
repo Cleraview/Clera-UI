@@ -19,6 +19,7 @@ const meta: Meta<typeof Scatter> = {
   tags: [],
   parameters: {
     layout: 'fullscreen',
+    playground: { code: { importPath: '@clera/charts' } },
     chartLayout: { maxWidth: 720, padding: 4 },
     docs: {
       description: {

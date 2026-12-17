@@ -2,7 +2,7 @@ import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
 import config from "@ui/config/site"
 import * as PieStories from "./Pie.stories"
-import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { FewSlicesPreview, ManySlicesPreview, NotAWholePreview, PartsOfWholePreview, PlanMixScene, StorageScene } from "@/components/pie/__stories__/pieUsage"
 
 <Meta title="Charts/Pie" of={PieStories} />
@@ -753,6 +753,10 @@ To show a part-to-whole breakdown as slices of a circle.
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={PieStories.Basic} />
 </DocTab>
 
 </DocTabs>

@@ -2,7 +2,7 @@ import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
 import config from "@ui/config/site"
 import * as BarStories from "./Bar.stories"
-import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { CroppedBaselinePreview, HighlightOnePreview, HorizontalLabelsPreview, RainbowPreview, RevenueByRegionScene, RotatedLabelsPreview, TopPagesScene, ZeroBaselinePreview } from "@/components/bar/__stories__/barUsage"
 
 <Meta title="Charts/Bar" of={BarStories} />
@@ -907,6 +907,10 @@ To compare values across categories.
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={BarStories.Basic} />
 </DocTab>
 
 </DocTabs>

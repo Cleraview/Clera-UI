@@ -17,6 +17,7 @@ const meta: Meta<typeof LineMatrix> = {
   tags: [],
   parameters: {
     layout: 'fullscreen',
+    playground: { code: { importPath: '@clera/charts' } },
     chartLayout: {},
     docs: {
       description: {

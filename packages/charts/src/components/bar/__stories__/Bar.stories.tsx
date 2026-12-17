@@ -18,6 +18,7 @@ const meta: Meta<typeof Bar> = {
   tags: [],
   parameters: {
     layout: 'fullscreen',
+    playground: { code: { importPath: '@clera/charts' } },
     chartLayout: { maxWidth: 820 },
     docs: {
       description: {

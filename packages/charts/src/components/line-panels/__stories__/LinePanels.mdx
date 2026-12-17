@@ -2,7 +2,7 @@ import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
 import config from "@ui/config/site"
 import * as LinePanelsStories from "./LinePanels.stories"
-import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { ServerHealthScene, SqueezedLinePreview, StackedPanelsPreview } from "@/components/line-panels/__stories__/linePanelsUsage"
 
 <Meta title="Charts/Line/Line Panels" of={LinePanelsStories} />
@@ -269,6 +269,10 @@ To correlate several series on different scales.
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={LinePanelsStories.RainfallVsEvaporation} />
 </DocTab>
 
 </DocTabs>

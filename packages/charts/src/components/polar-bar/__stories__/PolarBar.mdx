@@ -2,7 +2,7 @@ import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
 import config from "@ui/config/site"
 import * as PolarBarStories from "./PolarBar.stories"
-import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { FewRingsPreview, GoalsScene, ManyRingsPreview } from "@/components/polar-bar/__stories__/polarBarUsage"
 
 <Meta title="Charts/Bar/Polar Bar" of={PolarBarStories} />
@@ -346,6 +346,10 @@ To plot bars on a circular (polar) coordinate system.
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={PolarBarStories.Angular} />
 </DocTab>
 
 </DocTabs>

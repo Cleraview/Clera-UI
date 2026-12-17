@@ -29,6 +29,7 @@ const meta: Meta<typeof Line> = {
   tags: [],
   parameters: {
     layout: 'fullscreen',
+    playground: { code: { importPath: '@clera/charts' } },
     chartLayout: { maxWidth: 720, padding: 4 },
     docs: {
       description: {

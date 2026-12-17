@@ -1,7 +1,7 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
 import * as RadarStories from "./Radar.stories"
-import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { ManySeriesPreview, PlanComparisonScene, TwoSeriesPreview } from "@/components/radar/__stories__/radarUsage"
 
 <Meta title="Charts/Radar" of={RadarStories} />
@@ -290,6 +290,10 @@ To compare several series across the same set of axes.
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={RadarStories.Basic} />
 </DocTab>
 
 </DocTabs>
