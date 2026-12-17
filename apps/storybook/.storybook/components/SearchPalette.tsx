@@ -14,7 +14,7 @@ type IndexEntry = {
 type Item = { id: string; name: string; description: string; section: string }
 type Group = { heading: string; items: Item[] }
 
-const DEFAULT_CAPS: Record<string, number> = { Component: 5, Charts: 3 }
+const DEFAULT_CAPS: Record<string, number> = { Components: 5, Charts: 3 }
 const FALLBACK_CAP = 5
 
 export type SearchPaletteProps = {

@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { Progress, type ProgressProps } from '..'
 
 const meta: Meta<typeof Progress> = {
-  title: 'Component/Progress/Progress Bar',
+  title: 'Components/Progress/Progress Bar',
   component: Progress,
   parameters: {
     layout: 'centered',

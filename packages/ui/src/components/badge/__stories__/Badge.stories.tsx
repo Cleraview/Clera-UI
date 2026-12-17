@@ -8,7 +8,7 @@ import {
 } from '@/components/_core/element-config'
 
 const meta: Meta<typeof Badge> = {
-  title: 'Component/Badge',
+  title: 'Components/Badge',
   component: Badge,
   parameters: {
     layout: 'centered',

@@ -10,7 +10,7 @@ type PlaygroundRun = {
 }
 
 const meta: Meta<typeof Switch> = {
-  title: 'Component/Form/Switch',
+  title: 'Components/Form/Switch',
   component: Switch,
   tags: ['dev'],
   parameters: {

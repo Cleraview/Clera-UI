@@ -18,7 +18,7 @@ import { useState } from 'react'
 import { DropdownItemDef } from '../DropdownMenu'
 
 const meta: Meta<typeof Dropdown> = {
-  title: 'Component/Dropdown Menu',
+  title: 'Components/Dropdown Menu',
   component: Dropdown,
   tags: ['dev'],
   parameters: {

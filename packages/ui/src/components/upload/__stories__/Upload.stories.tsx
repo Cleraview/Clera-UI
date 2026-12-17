@@ -148,7 +148,7 @@ const savedFiles: StoredFile[] = [
 ]
 
 const meta: Meta<typeof Upload> = {
-  title: 'Component/Upload',
+  title: 'Components/Upload',
   component: Upload,
   parameters: {
     layout: 'centered',

@@ -27,7 +27,7 @@ type ToastStoryArgs = React.ComponentProps<typeof Toast> & {
 }
 
 const meta: Meta<ToastStoryArgs> = {
-  title: 'Component/Toast',
+  title: 'Components/Toast',
   component: Toast,
   parameters: {
     layout: 'centered',

@@ -36,7 +36,7 @@ const COLORS = [
 ] as const
 
 const meta: Meta<typeof Avatar> = {
-  title: 'Component/Avatar',
+  title: 'Components/Avatar',
   component: Avatar,
   tags: ['dev'],
   parameters: {

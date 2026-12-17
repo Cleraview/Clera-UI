@@ -13,7 +13,7 @@ export interface ComponentLink {
   href: string
 }
 
-const COMPONENT_ROOT = 'Component/'
+const COMPONENT_ROOT = 'Components/'
 const HOOK_ROOT = 'Hooks/'
 const HOOK_NAME = /^use[A-Z]/
 

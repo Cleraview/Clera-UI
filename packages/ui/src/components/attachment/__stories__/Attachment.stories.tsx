@@ -173,7 +173,7 @@ const galleryFiles: SampleFile[] = [
 ]
 
 const meta: Meta<typeof Attachment> = {
-  title: 'Component/Attachment',
+  title: 'Components/Attachment',
   component: Attachment,
   parameters: {
     layout: 'centered',

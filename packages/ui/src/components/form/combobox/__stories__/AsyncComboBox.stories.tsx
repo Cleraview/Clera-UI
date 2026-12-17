@@ -392,7 +392,7 @@ type PlaygroundRun = {
 }
 
 const meta: Meta<typeof AsyncComboBox> = {
-  title: 'Component/Form/Combo Box/Async Combo Box',
+  title: 'Components/Form/Combo Box/Async Combo Box',
   component: AsyncComboBox,
   tags: [],
   parameters: {

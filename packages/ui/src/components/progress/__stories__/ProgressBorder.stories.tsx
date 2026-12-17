@@ -42,7 +42,7 @@ const squareContent = (
 )
 
 const meta: Meta<typeof ProgressBorder> = {
-  title: 'Component/Progress/Progress Border',
+  title: 'Components/Progress/Progress Border',
   component: ProgressBorder,
   parameters: {
     layout: 'centered',

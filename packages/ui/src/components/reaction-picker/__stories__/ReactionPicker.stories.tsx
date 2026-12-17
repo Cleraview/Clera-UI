@@ -14,7 +14,7 @@ import { reactionPickerArgTypes } from './reactionPickerArgTypes'
 import { anchorBox, postActions } from './reactionPickerSamples'
 
 const meta: Meta<typeof ReactionPicker> = {
-  title: 'Component/Reaction Picker',
+  title: 'Components/Reaction Picker',
   component: ReactionPicker,
   tags: ['dev'],
   parameters: {

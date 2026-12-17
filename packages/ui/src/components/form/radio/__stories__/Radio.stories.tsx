@@ -4,7 +4,7 @@ import { Radio } from '../Radio'
 import PromoVipIcon from '@/assets/images/promo-vip.svg'
 
 const meta: Meta<typeof Radio> = {
-  title: 'Component/Form/Radio',
+  title: 'Components/Form/Radio',
   component: Radio,
   tags: ['dev'],
   argTypes: {

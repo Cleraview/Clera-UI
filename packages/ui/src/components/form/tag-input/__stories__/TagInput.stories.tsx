@@ -22,7 +22,7 @@ const isEmail = (tag: string) =>
   /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(tag) || 'Enter a valid email address'
 
 const meta: Meta<typeof TagInput> = {
-  title: 'Component/Form/Tag Input',
+  title: 'Components/Form/Tag Input',
   component: TagInput,
   tags: ['dev'],
   parameters: {

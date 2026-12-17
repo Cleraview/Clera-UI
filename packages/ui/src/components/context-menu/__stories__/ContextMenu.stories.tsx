@@ -5,7 +5,7 @@ import type { ContextMenuItemDef } from '../types'
 import { FaPaste, FaTrash, FaCog } from 'react-icons/fa'
 
 const meta: Meta<typeof ContextMenu> = {
-  title: 'Component/Dropdown Menu/Context Menu',
+  title: 'Components/Dropdown Menu/Context Menu',
   component: ContextMenu,
   tags: [],
   parameters: {

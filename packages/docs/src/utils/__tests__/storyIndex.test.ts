@@ -9,24 +9,24 @@ const index: StoryIndex = {
       title: 'Charts/Bar',
       type: 'docs',
     },
-    'component-button--primary': {
-      id: 'component-button--primary',
-      title: 'Component/Button',
+    'components-button--primary': {
+      id: 'components-button--primary',
+      title: 'Components/Button',
       type: 'story',
     },
-    'component-button--docs': {
-      id: 'component-button--docs',
-      title: 'Component/Button',
+    'components-button--docs': {
+      id: 'components-button--docs',
+      title: 'Components/Button',
       type: 'docs',
     },
-    'component-form-combobox--docs': {
-      id: 'component-form-combobox--docs',
-      title: 'Component/Form/ComboBox',
+    'components-form-combobox--docs': {
+      id: 'components-form-combobox--docs',
+      title: 'Components/Form/ComboBox',
       type: 'docs',
     },
-    'component-alert-dialog--basic': {
-      id: 'component-alert-dialog--basic',
-      title: 'Component/Alert Dialog',
+    'components-alert-dialog--basic': {
+      id: 'components-alert-dialog--basic',
+      title: 'Components/Alert Dialog',
       type: 'story',
     },
   },
@@ -43,12 +43,12 @@ describe('listComponents', () => {
 
   it('links to the docs page when a component has one', () => {
     const button = listComponents(index).find(c => c.name === 'Button')
-    expect(button?.href).toBe('./?path=/docs/component-button--docs')
+    expect(button?.href).toBe('./?path=/docs/components-button--docs')
   })
 
   it('falls back to the first story when there is no docs page', () => {
     const dialog = listComponents(index).find(c => c.name === 'Alert Dialog')
-    expect(dialog?.href).toBe('./?path=/story/component-alert-dialog--basic')
+    expect(dialog?.href).toBe('./?path=/story/components-alert-dialog--basic')
   })
 
   it('returns an empty list for an empty index', () => {
@@ -79,9 +79,9 @@ describe('listHooks', () => {
         title: 'Hooks/useElementSize',
         type: 'docs',
       },
-      'component-button--docs': {
-        id: 'component-button--docs',
-        title: 'Component/Button',
+      'components-button--docs': {
+        id: 'components-button--docs',
+        title: 'Components/Button',
         type: 'docs',
       },
     },

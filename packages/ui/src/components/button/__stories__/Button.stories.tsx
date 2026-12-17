@@ -10,7 +10,7 @@ import {
 } from '@/components/_core/element-config'
 
 const meta: Meta<typeof Button> = {
-  title: 'Component/Button',
+  title: 'Components/Button',
   component: Button,
   parameters: {
     layout: 'centered',

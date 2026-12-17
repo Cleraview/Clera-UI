@@ -20,7 +20,7 @@ import {
 const sizeOptions = ['xs', 'sm', 'md', 'lg', 'xl']
 
 const meta: Meta<typeof Pagination> = {
-  title: 'Component/Pagination',
+  title: 'Components/Pagination',
   component: Pagination,
   parameters: {
     playground: {

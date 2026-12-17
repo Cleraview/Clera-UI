@@ -31,7 +31,7 @@ const routerLink = (item: BreadcrumbItem, props: BreadcrumbLinkProps) => (
 )
 
 const meta: Meta<typeof Breadcrumb> = {
-  title: 'Component/Breadcrumb',
+  title: 'Components/Breadcrumb',
   component: Breadcrumb,
   tags: ['dev'],
   parameters: {

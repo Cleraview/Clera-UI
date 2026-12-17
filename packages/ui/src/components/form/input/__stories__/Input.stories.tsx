@@ -6,7 +6,7 @@ import { FiSearch, FiUser } from 'react-icons/fi'
 import { validationArgTypes } from './inputArgTypes'
 
 const meta: Meta<typeof Input> = {
-  title: 'Component/Form/Input',
+  title: 'Components/Form/Input',
   component: Input,
   tags: [],
   parameters: {

@@ -35,7 +35,7 @@ const THEME_MODES: { mode: ThemeMode; label: string }[] = [
 const UI_COMPONENTS_STORY_ID = 'components--docs'
 
 const isComponentsStory = (id: string) =>
-  id === UI_COMPONENTS_STORY_ID || id.startsWith('component-')
+  id === UI_COMPONENTS_STORY_ID || id.startsWith('components-')
 
 const isChartsStory = (id: string) => id.startsWith('charts-')
 
@@ -66,7 +66,7 @@ export const ManagerHeader = () => {
       isActive: (id: string) => !isComponentsStory(id) && !isChartsStory(id),
     },
     {
-      label: 'Component',
+      label: 'Components',
       url: UI_COMPONENTS_STORY_ID,
       isActive: isComponentsStory,
     },

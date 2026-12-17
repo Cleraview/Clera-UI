@@ -28,7 +28,7 @@ const childOptions = {
 }
 
 const meta: Meta<typeof Animate> = {
-  title: 'Component/Animate',
+  title: 'Components/Animate',
   component: Animate,
   tags: ['dev'],
   parameters: {

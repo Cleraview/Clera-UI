@@ -28,7 +28,7 @@ const downloadAction = (image: LightboxImage) => (
 )
 
 const meta: Meta<typeof Lightbox> = {
-  title: 'Component/Lightbox',
+  title: 'Components/Lightbox',
   component: Lightbox,
   parameters: {
     layout: 'centered',

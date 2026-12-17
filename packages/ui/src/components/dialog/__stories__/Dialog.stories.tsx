@@ -6,7 +6,7 @@ import { Button } from '@/components/button'
 import { Switch } from '@/components/form'
 
 const meta: Meta<typeof Dialog> = {
-  title: 'Component/Dialog',
+  title: 'Components/Dialog',
   component: Dialog,
   tags: ['dev'],
   parameters: {
