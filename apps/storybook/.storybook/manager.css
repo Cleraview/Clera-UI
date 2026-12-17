@@ -1,6 +1,6 @@
 :root {
   --header-height: 70px;
-  --sidebar-width: 240px;
+  --sidebar-width: 272px;
   --page-gutter: 12px;
   --sidebar-row-indent: 10px;
   --sidebar-child-indent: 28px;
@@ -349,7 +349,7 @@ div:has(> .sidebar-header) {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 56px;
+  height: 88px;
   z-index: 1;
   pointer-events: none;
   background: linear-gradient(

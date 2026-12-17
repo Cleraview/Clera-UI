@@ -17,6 +17,7 @@ export const ADDON_ID = 'custom-header'
 export const TOOL_ID = `${ADDON_ID}/tool`
 
 const LANDING_STORY_ID = 'charts-overview--docs'
+const PLAYGROUND_EVENT = 'clera/playground'
 
 type ThemeMode = 'light' | 'dark' | 'system'
 
@@ -169,6 +170,26 @@ export const ManagerHeader = () => {
   useEffect(() => {
     document.body.classList.toggle('clera-nav-hidden', navHidden)
   }, [navHidden])
+
+  const navBeforePlayground = useRef<boolean | null>(null)
+
+  useEffect(() => {
+    const onPlayground = ({ active }: { active: boolean }) => {
+      if (active) {
+        setNavHidden(hidden => {
+          if (navBeforePlayground.current === null)
+            navBeforePlayground.current = hidden
+          return true
+        })
+        return
+      }
+      const previous = navBeforePlayground.current
+      navBeforePlayground.current = null
+      if (previous !== null) setNavHidden(previous)
+    }
+    api.on(PLAYGROUND_EVENT, onPlayground)
+    return () => api.off(PLAYGROUND_EVENT, onPlayground)
+  }, [api])
 
   const isFullscreen = api.getIsFullscreen()
 
