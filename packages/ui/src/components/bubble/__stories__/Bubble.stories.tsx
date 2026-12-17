@@ -40,7 +40,7 @@ import {
 } from './bubbleDemos'
 
 const meta: Meta<typeof Bubble> = {
-  title: 'UI/Bubble',
+  title: 'Component/Bubble',
   component: Bubble,
   tags: ['dev'],
   parameters: {

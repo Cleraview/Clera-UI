@@ -13,7 +13,7 @@ const VARIANTS = [
 ] as const
 
 const meta: Meta<typeof ProgressCircle> = {
-  title: 'UI/Progress/Progress Circle',
+  title: 'Component/Progress/Progress Circle',
   component: ProgressCircle,
   parameters: {
     layout: 'centered',

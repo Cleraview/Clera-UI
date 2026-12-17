@@ -3,7 +3,7 @@ import { Tooltip } from '..'
 import { Button } from '@/components/button'
 
 const meta: Meta<typeof Tooltip> = {
-  title: 'UI/Tooltip',
+  title: 'Component/Tooltip',
   component: Tooltip,
   parameters: {
     layout: 'centered',

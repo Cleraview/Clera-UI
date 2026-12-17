@@ -8,7 +8,7 @@ type PlaygroundRun = {
 }
 
 const meta: Meta<typeof Select> = {
-  title: 'UI/Form/Select',
+  title: 'Component/Form/Select',
   component: Select,
   tags: ['dev'],
   parameters: {

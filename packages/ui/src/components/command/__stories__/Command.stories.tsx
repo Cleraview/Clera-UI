@@ -103,7 +103,7 @@ const commandCode = (args: Record<string, unknown>) => {
 }
 
 const meta: Meta<typeof Command> = {
-  title: 'UI/Command',
+  title: 'Component/Command',
   component: Command,
   tags: ['dev'],
   parameters: {

@@ -23,8 +23,8 @@ const fire = (event: string, payload: unknown) =>
 const restoreRun = jest.fn(({ restore }) => restore('Show alert again'))
 
 const mockStory = {
-  id: 'ui-alert--solid',
-  title: 'UI/Alert',
+  id: 'component-alert--solid',
+  title: 'Component/Alert',
   component: { displayName: 'Alert' },
   initialArgs: { title: 'Hello', closable: true, variant: 'primary' },
   argTypes: {
@@ -134,7 +134,7 @@ describe('Playground', () => {
     })
     fireEvent.blur(field)
     expect(emit).toHaveBeenCalledWith(STORY_EVENTS.update, {
-      storyId: 'ui-alert--solid',
+      storyId: 'component-alert--solid',
       updatedArgs: { title: 'Saved' },
     })
   })
@@ -143,13 +143,13 @@ describe('Playground', () => {
     render(<Playground of={of} />)
     await openPanel(/Props/)
     fire(STORY_EVENTS.updated, {
-      storyId: 'ui-alert--solid',
+      storyId: 'component-alert--solid',
       args: { ...mockStory.initialArgs, title: 'Changed' },
     })
     expect(screen.getByLabelText('title')).toHaveValue('Changed')
     fireEvent.click(screen.getByRole('button', { name: 'Reset title' }))
     expect(emit).toHaveBeenCalledWith(STORY_EVENTS.reset, {
-      storyId: 'ui-alert--solid',
+      storyId: 'component-alert--solid',
       argNames: ['title'],
     })
   })

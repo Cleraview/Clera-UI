@@ -35,7 +35,7 @@ const THEME_MODES: { mode: ThemeMode; label: string }[] = [
 const UI_COMPONENTS_STORY_ID = 'components--docs'
 
 const isComponentsStory = (id: string) =>
-  id === UI_COMPONENTS_STORY_ID || id.startsWith('ui-')
+  id === UI_COMPONENTS_STORY_ID || id.startsWith('component-')
 
 const isChartsStory = (id: string) => id.startsWith('charts-')
 

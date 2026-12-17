@@ -10,7 +10,7 @@ type PlaygroundRun = {
 }
 
 const meta: Meta<typeof ComboBox> = {
-  title: 'UI/Form/Combo Box',
+  title: 'Component/Form/Combo Box',
   component: ComboBox,
   tags: ['dev'],
   parameters: {

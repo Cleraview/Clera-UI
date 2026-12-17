@@ -6,7 +6,7 @@ import { DateRange } from 'react-day-picker'
 import { format as formatDateFns } from 'date-fns'
 
 const meta: Meta<typeof Calendar> = {
-  title: 'UI/Form/Calendar',
+  title: 'Component/Form/Calendar',
   component: Calendar,
   tags: ['dev'],
   parameters: {

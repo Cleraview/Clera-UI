@@ -63,7 +63,7 @@ const contents = {
 }
 
 const meta: Meta<typeof Popover> = {
-  title: 'UI/Popover',
+  title: 'Component/Popover',
   component: Popover,
   tags: ['dev'],
   parameters: {

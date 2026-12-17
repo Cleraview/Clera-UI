@@ -31,7 +31,7 @@ const MultiDecorator = (Story: React.ComponentType) => (
 )
 
 const meta: Meta<typeof Card> = {
-  title: 'UI/Card',
+  title: 'Component/Card',
   component: Card,
   tags: ['dev'],
   parameters: {

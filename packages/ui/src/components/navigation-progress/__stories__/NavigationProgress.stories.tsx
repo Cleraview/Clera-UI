@@ -41,7 +41,7 @@ const BrowserFrame = ({
 )
 
 const meta: Meta<typeof NavigationProgress> = {
-  title: 'UI/Progress/Navigation Progress',
+  title: 'Component/Progress/Navigation Progress',
   component: NavigationProgress,
   parameters: {
     layout: 'centered',

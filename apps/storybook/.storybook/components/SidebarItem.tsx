@@ -81,12 +81,8 @@ const DISPLAY_NAMES: Record<string, string> = {
   'Hooks Index': 'Hooks',
 }
 
-const ROOT_NAMES: Record<string, string> = {
-  UI: 'Component',
-}
-
 const displayName = (name: string, type: string, parent?: string) => {
-  if (type === 'root') return ROOT_NAMES[name] ?? name
+  if (type === 'root') return name
   return (!parent && DISPLAY_NAMES[name]) || name
 }
 

@@ -44,7 +44,7 @@ const preview: PreviewConfig = {
           'Layout',
           'Section',
           'Features',
-          'UI',
+          'Component',
           'Hooks',
           'Charts',
           ['Overview', '*'],

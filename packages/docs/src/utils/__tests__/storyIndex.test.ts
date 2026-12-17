@@ -9,24 +9,24 @@ const index: StoryIndex = {
       title: 'Charts/Bar',
       type: 'docs',
     },
-    'ui-button--primary': {
-      id: 'ui-button--primary',
-      title: 'UI/Button',
+    'component-button--primary': {
+      id: 'component-button--primary',
+      title: 'Component/Button',
       type: 'story',
     },
-    'ui-button--docs': {
-      id: 'ui-button--docs',
-      title: 'UI/Button',
+    'component-button--docs': {
+      id: 'component-button--docs',
+      title: 'Component/Button',
       type: 'docs',
     },
-    'ui-form-combobox--docs': {
-      id: 'ui-form-combobox--docs',
-      title: 'UI/Form/ComboBox',
+    'component-form-combobox--docs': {
+      id: 'component-form-combobox--docs',
+      title: 'Component/Form/ComboBox',
       type: 'docs',
     },
-    'ui-alert-dialog--basic': {
-      id: 'ui-alert-dialog--basic',
-      title: 'UI/Alert Dialog',
+    'component-alert-dialog--basic': {
+      id: 'component-alert-dialog--basic',
+      title: 'Component/Alert Dialog',
       type: 'story',
     },
   },
@@ -43,12 +43,12 @@ describe('listComponents', () => {
 
   it('links to the docs page when a component has one', () => {
     const button = listComponents(index).find(c => c.name === 'Button')
-    expect(button?.href).toBe('./?path=/docs/ui-button--docs')
+    expect(button?.href).toBe('./?path=/docs/component-button--docs')
   })
 
   it('falls back to the first story when there is no docs page', () => {
     const dialog = listComponents(index).find(c => c.name === 'Alert Dialog')
-    expect(dialog?.href).toBe('./?path=/story/ui-alert-dialog--basic')
+    expect(dialog?.href).toBe('./?path=/story/component-alert-dialog--basic')
   })
 
   it('returns an empty list for an empty index', () => {
@@ -79,9 +79,9 @@ describe('listHooks', () => {
         title: 'Hooks/useElementSize',
         type: 'docs',
       },
-      'ui-button--docs': {
-        id: 'ui-button--docs',
-        title: 'UI/Button',
+      'component-button--docs': {
+        id: 'component-button--docs',
+        title: 'Component/Button',
         type: 'docs',
       },
     },

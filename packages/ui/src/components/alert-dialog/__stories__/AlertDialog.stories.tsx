@@ -4,7 +4,7 @@ import { Button } from '@/components/button'
 import { elementVariantKeys } from '@/components/_core/element-config'
 
 const meta: Meta<typeof AlertDialog> = {
-  title: 'UI/Dialog/Alert Dialog',
+  title: 'Component/Dialog/Alert Dialog',
   component: AlertDialog,
   tags: ['dev'],
   parameters: {

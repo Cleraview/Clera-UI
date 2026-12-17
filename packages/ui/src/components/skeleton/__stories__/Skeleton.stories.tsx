@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { Skeleton } from '..'
 
 const meta: Meta<typeof Skeleton> = {
-  title: 'UI/Skeleton',
+  title: 'Component/Skeleton',
   component: Skeleton,
   parameters: {
     layout: 'centered',

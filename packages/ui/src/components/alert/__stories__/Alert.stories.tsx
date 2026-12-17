@@ -7,7 +7,7 @@ import { Button } from '@/components/button'
 import { elementVariantKeys } from '@/components/_core/element-config'
 
 const meta: Meta<typeof Alert> = {
-  title: 'UI/Alert',
+  title: 'Component/Alert',
   component: Alert,
   parameters: {
     layout: 'centered',

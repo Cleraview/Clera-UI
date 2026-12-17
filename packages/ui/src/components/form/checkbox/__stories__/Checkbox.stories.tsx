@@ -10,7 +10,7 @@ type PlaygroundRun = {
 }
 
 const meta: Meta<typeof Checkbox> = {
-  title: 'UI/Form/Checkbox',
+  title: 'Component/Form/Checkbox',
   component: Checkbox,
   tags: ['dev'],
   parameters: {
