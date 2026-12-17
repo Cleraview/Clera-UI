@@ -1,0 +1,96 @@
+import { useCallback, useContext, useEffect, useState } from 'react'
+import { DocsContext, useOf } from '@storybook/addon-docs/blocks'
+import type {
+  PlaygroundArgTypes,
+  PlaygroundArgs,
+  PlaygroundParameters,
+  PlaygroundStoryExport,
+} from './types'
+
+export const STORY_EVENTS = {
+  update: 'updateStoryArgs',
+  updated: 'storyArgsUpdated',
+  reset: 'resetStoryArgs',
+  action: 'storybook/actions/action-event',
+} as const
+
+export const PLAYGROUND_EVENT = 'clera/playground'
+
+type ComponentLike = { displayName?: string; name?: string }
+
+export const componentName = (component: unknown, fallback: string) => {
+  const target = component as ComponentLike | undefined
+  return target?.displayName || target?.name || fallback
+}
+
+type Listener = (...args: never[]) => void
+
+export interface PlaygroundChannel {
+  on: (event: string, listener: Listener) => void
+  off: (event: string, listener: Listener) => void
+  emit: (event: string, payload: unknown) => void
+}
+
+export interface PlaygroundStoryState {
+  channel: PlaygroundChannel
+  args: PlaygroundArgs
+  initialArgs: PlaygroundArgs
+  argTypes: PlaygroundArgTypes
+  parameters: PlaygroundParameters
+  name: string
+  updateArgs: (updated: PlaygroundArgs) => void
+  resetArgs: (argNames?: string[]) => void
+}
+
+export const usePlaygroundStory = (
+  of: PlaygroundStoryExport
+): PlaygroundStoryState => {
+  const context = useContext(DocsContext)
+  const { story } = useOf(of, ['story'])
+  const [args, setArgs] = useState<PlaygroundArgs>(
+    () => context.getStoryContext(story).args
+  )
+
+  useEffect(() => {
+    const onUpdated = ({
+      storyId,
+      args: next,
+    }: {
+      storyId: string
+      args: PlaygroundArgs
+    }) => {
+      if (storyId === story.id) setArgs(next)
+    }
+    context.channel.on(STORY_EVENTS.updated, onUpdated)
+    return () => context.channel.off(STORY_EVENTS.updated, onUpdated)
+  }, [context, story.id])
+
+  const updateArgs = useCallback(
+    (updatedArgs: PlaygroundArgs) =>
+      context.channel.emit(STORY_EVENTS.update, {
+        storyId: story.id,
+        updatedArgs,
+      }),
+    [context, story.id]
+  )
+
+  const resetArgs = useCallback(
+    (argNames?: string[]) =>
+      context.channel.emit(STORY_EVENTS.reset, {
+        storyId: story.id,
+        argNames,
+      }),
+    [context, story.id]
+  )
+
+  return {
+    channel: context.channel as unknown as PlaygroundChannel,
+    args,
+    initialArgs: story.initialArgs as PlaygroundArgs,
+    argTypes: story.argTypes as unknown as PlaygroundArgTypes,
+    parameters: (story.parameters.playground ?? {}) as PlaygroundParameters,
+    name: componentName(story.component, story.title.split('/').pop() ?? ''),
+    updateArgs,
+    resetArgs,
+  }
+}

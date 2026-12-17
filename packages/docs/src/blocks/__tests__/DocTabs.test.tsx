@@ -117,4 +117,53 @@ describe('DocTabs', () => {
     await userEvent.click(screen.getByRole('tab', { name: 'B' }))
     expect(window.location.hash).toBe('')
   })
+
+  describe('desktop only tabs', () => {
+    const original = window.matchMedia
+    const mockMatchMedia = (matches: boolean) => {
+      window.matchMedia = jest.fn().mockReturnValue({
+        matches,
+        addEventListener: jest.fn(),
+        removeEventListener: jest.fn(),
+      })
+    }
+
+    afterEach(() => {
+      window.matchMedia = original
+    })
+
+    const renderDesktopTabs = () =>
+      render(
+        <DocTabs>
+          <DocTab id="examples" label="Examples">
+            <p>Examples body</p>
+          </DocTab>
+          <DocTab id="playground" label="Playground" desktopOnly>
+            <p>Playground body</p>
+          </DocTab>
+        </DocTabs>
+      )
+
+    it('shows the tab on wide screens', () => {
+      mockMatchMedia(true)
+      renderDesktopTabs()
+      expect(
+        screen.getByRole('tab', { name: 'Playground' })
+      ).toBeInTheDocument()
+    })
+
+    it('hides the tab and ignores its hash on narrow screens', () => {
+      mockMatchMedia(false)
+      window.history.replaceState(null, '', '/#playground')
+      renderDesktopTabs()
+      expect(
+        screen.queryByRole('tab', { name: 'Playground' })
+      ).not.toBeInTheDocument()
+      expect(screen.getByRole('tab', { name: 'Examples' })).toHaveAttribute(
+        'aria-selected',
+        'true'
+      )
+      expect(screen.queryByText('Playground body')).not.toBeInTheDocument()
+    })
+  })
 })

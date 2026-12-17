@@ -13,6 +13,8 @@ export interface DocTabProps {
   id: string
   label: React.ReactNode
   children: React.ReactNode
+  desktopOnly?: boolean
+  wide?: boolean
 }
 
 export const DocTab: React.FC<DocTabProps> = ({ children }) => <>{children}</>
@@ -26,6 +28,23 @@ export interface DocTabsProps {
   className?: string
 }
 
+export const DESKTOP_QUERY = '(min-width: 1024px)'
+
+const useDesktop = () => {
+  const [desktop, setDesktop] = useState(
+    () => hostWindow().matchMedia?.(DESKTOP_QUERY).matches ?? true
+  )
+  useEffect(() => {
+    const query = hostWindow().matchMedia?.(DESKTOP_QUERY)
+    if (!query) return
+    const update = () => setDesktop(query.matches)
+    update()
+    query.addEventListener('change', update)
+    return () => query.removeEventListener('change', update)
+  }, [])
+  return desktop
+}
+
 const isTab = (
   child: React.ReactNode
 ): child is React.ReactElement<DocTabProps> =>
@@ -37,9 +56,12 @@ export const DocTabs: React.FC<DocTabsProps> = ({
   syncHash = true,
   className,
 }) => {
+  const desktop = useDesktop()
   const { tabs, header, entries } = useMemo(() => {
     const parts = React.Children.toArray(children)
-    const tabs = parts.filter(isTab)
+    const tabs = parts
+      .filter(isTab)
+      .filter(tab => desktop || !tab.props.desktopOnly)
     return {
       tabs,
       header: parts.filter(child => !isTab(child)),
@@ -48,7 +70,7 @@ export const DocTabs: React.FC<DocTabsProps> = ({
         headingIds: collectHeadingIds(tab.props.children),
       })),
     }
-  }, [children])
+  }, [children, desktop])
   const [active, setActive] = useState(defaultTab ?? tabs[0]?.props.id)
   const [pendingHeading, setPendingHeading] = useState<string | null>(null)
   const baseId = useId()
@@ -122,11 +144,12 @@ export const DocTabs: React.FC<DocTabsProps> = ({
   }
 
   const current = tabs.find(tab => tab.props.id === active) ?? tabs[0]
+  const wide = Boolean(current?.props.wide)
 
   return (
-    <div data-doc-tabs="" className={className}>
+    <div data-doc-tabs="" data-wide={wide || undefined} className={className}>
       <div className={docsColumns.row}>
-        <div className={docsColumns.main}>
+        <div className={wide ? docsColumns.wide : docsColumns.main}>
           {header}
           <div
             ref={listRef}
@@ -158,7 +181,7 @@ export const DocTabs: React.FC<DocTabsProps> = ({
             })}
           </div>
         </div>
-        <div aria-hidden className={docsColumns.side} />
+        {!wide && <div aria-hidden className={docsColumns.side} />}
       </div>
 
       {current ? (
