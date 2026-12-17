@@ -25,10 +25,10 @@ A component for selecting dates and date ranges, built upon `react-day-picker`.
 
       <Canvas.Source>
         <Source dark code={`
-          import { useState } from 'react'
+          import { useState, type FC } from 'react'
           import { Calendar } from '@clera/ui'
 
-          const CalendarSingleExample = () => {
+          const CalendarSingleExample: FC = () => {
             const [date, setDate] = useState('')
 
             return (
@@ -56,11 +56,11 @@ A component for selecting dates and date ranges, built upon `react-day-picker`.
 
       <Canvas.Source>
         <Source dark code={`
-          import { useState } from 'react'
+          import { useState, type FC } from 'react'
           import { Calendar } from '@clera/ui'
-          import { DateRange } from 'react-day-picker'
+          import type { DateRange } from 'react-day-picker'
 
-          const CalendarRangeExample = () => {
+          const CalendarRangeExample: FC = () => {
             const [range, setRange] = useState<DateRange | undefined>()
 
             return (
@@ -69,7 +69,7 @@ A component for selecting dates and date ranges, built upon `react-day-picker`.
                 mode="range"
                 formatDate="d MMM yyy"
                 selected={range}
-                onSelect={(val) => setRange(val as DateRange)}
+                onSelect={value => setRange(value as DateRange | undefined)}
               />
             )
           }
@@ -89,10 +89,10 @@ A component for selecting dates and date ranges, built upon `react-day-picker`.
 
       <Canvas.Source>
         <Source dark code={`
-          import { useState } from 'react'
+          import { useState, type FC } from 'react'
           import { Calendar } from '@clera/ui'
 
-          const CalendarMultipleExample = () => {
+          const CalendarMultipleExample: FC = () => {
             const [dates, setDates] = useState<string[]>([])
 
             return (
@@ -120,11 +120,11 @@ A component for selecting dates and date ranges, built upon `react-day-picker`.
 
       <Canvas.Source>
         <Source dark code={`
-          import { useState } from 'react'
+          import { useState, type FC } from 'react'
           import { Calendar } from '@clera/ui'
           import { Button } from '@clera/ui'
 
-          const CalendarControlledExample = () => {
+          const CalendarControlledExample: FC = () => {
             const [date, setDate] = useState('01/01/2025')
 
             return (

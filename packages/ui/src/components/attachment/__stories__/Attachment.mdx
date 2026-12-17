@@ -25,15 +25,20 @@ A row that shows one file with its icon, size and upload state.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Attachment } from '@clera/ui'
 
-          const AttachmentExample = () => {
+          interface AttachmentExampleProps {
+            onRemove: () => void
+          }
+
+          const AttachmentExample: FC<AttachmentExampleProps> = ({ onRemove }) => {
             return (
               <Attachment
                 name="quarterly-report.pdf"
                 fileSize={2400000}
                 type="application/pdf"
-                onRemove={() => removeFile()}
+                onRemove={onRemove}
               />
             )
           }
@@ -317,9 +322,22 @@ A row that shows one file with its icon, size and upload state.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Attachment, AttachmentGroup } from '@clera/ui'
 
-          const AttachmentGroupExample = () => {
+          interface UploadedFile {
+            id: string
+            name: string
+            size: number
+            previewUrl?: string
+          }
+
+          interface AttachmentGroupExampleProps {
+            files: UploadedFile[]
+            onRemove: (id: string) => void
+          }
+
+          const AttachmentGroupExample: FC<AttachmentGroupExampleProps> = ({ files, onRemove }) => {
             return (
               <AttachmentGroup>
                 {files.map(file => (
@@ -329,7 +347,7 @@ A row that shows one file with its icon, size and upload state.
                     name={file.name}
                     fileSize={file.size}
                     previewUrl={file.previewUrl}
-                    onRemove={() => remove(file.id)}
+                    onRemove={() => onRemove(file.id)}
                   />
                 ))}
               </AttachmentGroup>

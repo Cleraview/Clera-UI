@@ -25,7 +25,7 @@ A full screen viewer that pages through a set of photos.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { useState } from 'react'
+          import { useState, type FC } from 'react'
           import { Lightbox, type LightboxImage } from '@clera/ui'
 
           const PHOTOS: LightboxImage[] = [
@@ -34,7 +34,7 @@ A full screen viewer that pages through a set of photos.
             { src: '/photos/outside.jpg', alt: 'Colleagues catching up outside' },
           ]
 
-          export function PhotoGrid() {
+          export const PhotoGrid: FC = () => {
             const [open, setOpen] = useState(false)
             const [index, setIndex] = useState(0)
 
@@ -85,7 +85,7 @@ A full screen viewer that pages through a set of photos.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { useState } from 'react'
+          import { useState, type FC } from 'react'
           import { FiDownload } from 'react-icons/fi'
           import { Button, Lightbox, type LightboxImage } from '@clera/ui'
 
@@ -108,7 +108,7 @@ A full screen viewer that pages through a set of photos.
             </Button>
           )
 
-          export function DownloadablePhotos() {
+          export const DownloadablePhotos: FC = () => {
             const [open, setOpen] = useState(false)
 
             return (
@@ -135,7 +135,7 @@ A full screen viewer that pages through a set of photos.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { useState } from 'react'
+          import { useState, type FC } from 'react'
           import { FiShare2 } from 'react-icons/fi'
           import { Button, Lightbox, type LightboxImage } from '@clera/ui'
 
@@ -144,7 +144,7 @@ A full screen viewer that pages through a set of photos.
             onShare: (photo: LightboxImage) => void
           }
 
-          export function SharePhotos({ photos, onShare }: SharePhotosProps) {
+          export const SharePhotos: FC<SharePhotosProps> = ({ photos, onShare }) => {
             const [open, setOpen] = useState(false)
 
             return (
@@ -186,14 +186,14 @@ A full screen viewer that pages through a set of photos.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { useState } from 'react'
+          import { useState, type FC } from 'react'
           import { Button, Lightbox, type LightboxImage } from '@clera/ui'
 
           const COVER: LightboxImage[] = [
             { src: '/photos/kickoff.jpg', alt: 'Team sharing ideas around a table', caption: 'Kickoff on Monday morning' },
           ]
 
-          export function CoverPhoto() {
+          export const CoverPhoto: FC = () => {
             const [open, setOpen] = useState(false)
 
             return (
@@ -220,14 +220,14 @@ A full screen viewer that pages through a set of photos.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { useState } from 'react'
+          import { useState, type FC } from 'react'
           import { Button, Lightbox, type LightboxImage } from '@clera/ui'
 
           interface QuietViewerProps {
             photos: LightboxImage[]
           }
 
-          export function QuietViewer({ photos }: QuietViewerProps) {
+          export const QuietViewer: FC<QuietViewerProps> = ({ photos }) => {
             const [open, setOpen] = useState(false)
 
             return (
@@ -248,6 +248,7 @@ A full screen viewer that pages through a set of photos.
     When you do not need to know which photo is on screen, skip `open` and `index`. `defaultOpen` and `defaultIndex` set where it starts, and the viewer keeps its own state. Listen with `onOpenChange` and `onIndexChange` if you still want to know.
 
     <CodeBlock code={`
+          import type { FC } from 'react'
           import { Lightbox, type LightboxImage } from '@clera/ui'
 
           interface ReceiptPreviewProps {
@@ -255,7 +256,7 @@ A full screen viewer that pages through a set of photos.
             onClose: () => void
           }
 
-          export function ReceiptPreview({ receipts, onClose }: ReceiptPreviewProps) {
+          export const ReceiptPreview: FC<ReceiptPreviewProps> = ({ receipts, onClose }) => {
             return (
               <Lightbox
                 images={receipts}
@@ -283,7 +284,7 @@ A full screen viewer that pages through a set of photos.
     | `thumbnail` | `string` | A smaller image for the strip |
 
     <CodeBlock code={`
-          import { useState } from 'react'
+          import { useState, type FC } from 'react'
           import { Button, Lightbox, type LightboxImage } from '@clera/ui'
 
           const PHOTOS: LightboxImage[] = [
@@ -301,7 +302,7 @@ A full screen viewer that pages through a set of photos.
             },
           ]
 
-          export function OffsiteAlbum() {
+          export const OffsiteAlbum: FC = () => {
             const [open, setOpen] = useState(false)
 
             return (
@@ -329,7 +330,7 @@ A full screen viewer that pages through a set of photos.
     | `counterLabel` | "2 / 6" |
 
     <CodeBlock code={`
-          import { useState } from 'react'
+          import { useState, type FC } from 'react'
           import { Button, Lightbox, type LightboxImage } from '@clera/ui'
 
           const counterLabel = (index: number, total: number) => 'Foto ' + (index + 1) + ' dari ' + total
@@ -338,7 +339,7 @@ A full screen viewer that pages through a set of photos.
             photos: LightboxImage[]
           }
 
-          export function GaleriFoto({ photos }: GaleriFotoProps) {
+          export const GaleriFoto: FC<GaleriFotoProps> = ({ photos }) => {
             const [open, setOpen] = useState(false)
 
             return (
@@ -367,14 +368,14 @@ A full screen viewer that pages through a set of photos.
     The arrow keys move between photos, and they flip in right to left layouts. Home and End jump to the first and last photo, and Escape closes the viewer. A horizontal swipe or drag of at least 48 pixels moves too, while a vertical drag is ignored so the page can still scroll. Turn swiping off with `swipe={false}`, for example when the photos can be zoomed with a pinch.
 
     <CodeBlock code={`
-          import { useState } from 'react'
+          import { useState, type FC } from 'react'
           import { Button, Lightbox, type LightboxImage } from '@clera/ui'
 
           interface FloorPlansProps {
             plans: LightboxImage[]
           }
 
-          export function FloorPlans({ plans }: FloorPlansProps) {
+          export const FloorPlans: FC<FloorPlansProps> = ({ plans }) => {
             const [open, setOpen] = useState(false)
 
             return (
@@ -393,14 +394,14 @@ A full screen viewer that pages through a set of photos.
     The viewer is built from design tokens. The backdrop uses `bg-ds-scrim-bold` and the text and buttons use `text-ds-on-scrim`, which stay the same in light and dark themes because photos need a dark frame. Add classes to the panel with `className`, and use the scrim tokens for your own buttons in `actions` so they match.
 
     <CodeBlock code={`
-          import { useState } from 'react'
+          import { useState, type FC } from 'react'
           import { Button, Lightbox, type LightboxImage } from '@clera/ui'
 
           interface ProductPhotosProps {
             photos: LightboxImage[]
           }
 
-          export function ProductPhotos({ photos }: ProductPhotosProps) {
+          export const ProductPhotos: FC<ProductPhotosProps> = ({ photos }) => {
             const [open, setOpen] = useState(false)
 
             return (

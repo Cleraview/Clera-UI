@@ -25,9 +25,10 @@ To show a part-to-whole breakdown as slices of a circle.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Pie } from '@clera/charts'
 
-          const Traffic = () => (
+          const Traffic: FC = () => (
             <Pie
               data={[
                 { label: 'Search', value: 1048 },
@@ -55,9 +56,14 @@ To show a part-to-whole breakdown as slices of a circle.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Pie } from '@clera/charts'
+          import type { FC } from 'react'
+          import { Pie, type PieDatum } from '@clera/charts'
 
-          const Doughnut = () => (
+          interface DoughnutProps {
+            data: PieDatum[]
+          }
+
+          const Doughnut: FC<DoughnutProps> = ({ data }) => (
             <Pie
               data={data}
               innerRadius="55%"
@@ -81,9 +87,10 @@ To show a part-to-whole breakdown as slices of a circle.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Pie } from '@clera/charts'
 
-          const Sentiment = () => (
+          const Sentiment: FC = () => (
             <Pie
               data={[
                 { label: 'Positive', value: 62, variant: 'success' },
@@ -113,9 +120,14 @@ To show a part-to-whole breakdown as slices of a circle.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Pie } from '@clera/charts'
+          import type { FC } from 'react'
+          import { Pie, type PieDatum } from '@clera/charts'
 
-          const Devices = () => (
+          interface DevicesProps {
+            data: PieDatum[]
+          }
+
+          const Devices: FC<DevicesProps> = ({ data }) => (
             <Pie data={data} innerRadius="45%" padAngle={3} borderRadius={8} />
           )
 
@@ -134,9 +146,15 @@ To show a part-to-whole breakdown as slices of a circle.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Pie } from '@clera/charts'
+          import type { FC } from 'react'
+          import { Pie, type PieDatum } from '@clera/charts'
 
-          const Rose = () => (
+          interface RoseProps {
+            radiusData: PieDatum[]
+            areaData: PieDatum[]
+          }
+
+          const Rose: FC<RoseProps> = ({ radiusData, areaData }) => (
             <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
               <Pie
                 data={radiusData}
@@ -174,9 +192,14 @@ To show a part-to-whole breakdown as slices of a circle.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Pie } from '@clera/charts'
+          import type { FC } from 'react'
+          import { Pie, type PieDatum } from '@clera/charts'
 
-          const Aligned = () => (
+          interface AlignedProps {
+            data: PieDatum[]
+          }
+
+          const Aligned: FC<AlignedProps> = ({ data }) => (
             <Pie data={data} innerRadius="40%" labelAlignTo="edge" showLegend={false} />
           )
 
@@ -195,9 +218,14 @@ To show a part-to-whole breakdown as slices of a circle.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Pie } from '@clera/charts'
+          import type { FC } from 'react'
+          import { Pie, type PieDatum } from '@clera/charts'
 
-          const Spend = () => (
+          interface SpendProps {
+            data: PieDatum[]
+          }
+
+          const Spend: FC<SpendProps> = ({ data }) => (
             <Pie
               data={data}
               innerRadius="42%"
@@ -224,9 +252,14 @@ To show a part-to-whole breakdown as slices of a circle.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Pie } from '@clera/charts'
+          import type { FC } from 'react'
+          import { Pie, type PieDatum } from '@clera/charts'
 
-          const Languages = () => (
+          interface LanguagesProps {
+            data: PieDatum[]
+          }
+
+          const Languages: FC<LanguagesProps> = ({ data }) => (
             <Pie
               data={data}
               innerRadius="40%"
@@ -252,16 +285,27 @@ To show a part-to-whole breakdown as slices of a circle.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Pie } from '@clera/charts'
 
           // Inline SVG -> data URI (no external asset)
-          const icon = (paths) =>
+          const icon = (paths: string) =>
             'data:image/svg+xml,' + encodeURIComponent(
               '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="22" viewBox="0 0 64 22" fill="none" stroke="#737373" stroke-width="2"><g transform="translate(1 1) scale(0.83)">' + paths + '</g></svg>'
             )
-          const sparkline = (pts, color) => '...svg polyline -> data URI...'
+          const sparkline = (points: number[], color: string) => {
+            const min = Math.min(...points)
+            const range = Math.max(...points) - min || 1
+            const step = 88 / (points.length - 1)
+            const coords = points
+              .map((p, i) => \`\${(i * step).toFixed(1)},\${(24 - ((p - min) / range) * 22).toFixed(1)}\`)
+              .join(' ')
+            return 'data:image/svg+xml,' + encodeURIComponent(
+              \`<svg xmlns="http://www.w3.org/2000/svg" width="88" height="26" viewBox="0 0 88 26"><polyline points="\${coords}" fill="none" stroke="\${color}" stroke-width="2"/></svg>\`
+            )
+          }
 
-          const SpecialLabel = () => (
+          const SpecialLabel: FC = () => (
             <Pie
               selectedMode="single"
               outerRadius="46%"
@@ -316,9 +360,15 @@ To show a part-to-whole breakdown as slices of a circle.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Pie } from '@clera/charts'
+          import type { FC } from 'react'
+          import { Pie, type PieDatum } from '@clera/charts'
 
-          const TotalCard = ({ total, top }) => (
+          interface TotalCardProps {
+            total: number
+            top: string
+          }
+
+          const TotalCard: FC<TotalCardProps> = ({ total, top }) => (
             <div className="rounded-xl border border-ds-default bg-ds-elevation-surface px-space-md py-space-sm text-center shadow-ds-elevation-overlay">
               <div className="text-heading-xl text-ds-default">{total.toLocaleString()}</div>
               <div className="text-label-xs uppercase tracking-wide text-ds-subtle">total sessions</div>
@@ -326,7 +376,11 @@ To show a part-to-whole breakdown as slices of a circle.
             </div>
           )
 
-          const CenterLabel = () => (
+          interface CenterLabelProps {
+            data: PieDatum[]
+          }
+
+          const CenterLabel: FC<CenterLabelProps> = ({ data }) => (
             <div className="relative">
               <Pie data={data} innerRadius="66%" showLabels={false} labelOnHover legendPosition="bottom" />
               <div className="pointer-events-none absolute left-1/2 -translate-x-1/2 -translate-y-1/2" style={{ top: '46%' }}>
@@ -350,9 +404,14 @@ To show a part-to-whole breakdown as slices of a circle.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Pie } from '@clera/charts'
+          import type { FC } from 'react'
+          import { Pie, type PieDatum } from '@clera/charts'
 
-          const Nested = () => (
+          interface NestedProps {
+            outer: PieDatum[]
+          }
+
+          const Nested: FC<NestedProps> = ({ outer }) => (
             <div>
               <Pie
                 showLegend={false}
@@ -388,8 +447,13 @@ To show a part-to-whole breakdown as slices of a circle.
                   },
                 ]}
               />
-              {/* legend below the chart, in the DOM, so it never collides */}
-              <ul className="legend">{/* color dot + name per outer slice */}</ul>
+              <ul className="mt-space-md flex flex-wrap justify-center gap-space-md">
+                {outer.map(slice => (
+                  <li key={slice.label} className="text-body-sm text-ds-subtle">
+                    {slice.label}
+                  </li>
+                ))}
+              </ul>
             </div>
           )
 
@@ -408,9 +472,15 @@ To show a part-to-whole breakdown as slices of a circle.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Pie } from '@clera/charts'
+          import type { FC } from 'react'
+          import { Pie, type PieDatum } from '@clera/charts'
 
-          const Partition = () => (
+          interface PartitionProps {
+            opex: PieDatum[]
+            marketing: PieDatum[]
+          }
+
+          const Partition: FC<PartitionProps> = ({ opex, marketing }) => (
             <Pie
               labelPosition="inside"
               showLabelLine={false}
@@ -437,20 +507,32 @@ To show a part-to-whole breakdown as slices of a circle.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Pie } from '@clera/charts'
+          import { useMemo, type FC } from 'react'
+          import { Pie, type PieDatum, type PieSeries } from '@clera/charts'
 
-          const Arrangement = () => (
-            <Pie
-              showLabels={false}
-              highlightOnHover
-              series={regions.map((r, i) => ({
-                name: r.name,
-                data: r.data,
-                center: [(i % 2 === 0 ? 30 : 70) + '%', (i < 2 ? 32 : 74) + '%'],
-                outerRadius: '26%',
-              }))}
-            />
-          )
+          interface Region {
+            name: string
+            data: PieDatum[]
+          }
+
+          interface ArrangementProps {
+            regions: Region[]
+          }
+
+          const Arrangement: FC<ArrangementProps> = ({ regions }) => {
+            const series = useMemo<PieSeries[]>(
+              () =>
+                regions.map((r, i) => ({
+                  name: r.name,
+                  data: r.data,
+                  center: [(i % 2 === 0 ? 30 : 70) + '%', (i < 2 ? 32 : 74) + '%'],
+                  outerRadius: '26%',
+                })),
+              [regions]
+            )
+
+            return <Pie showLabels={false} highlightOnHover series={series} />
+          }
 
           export default Arrangement
         `} />
@@ -467,28 +549,40 @@ To show a part-to-whole breakdown as slices of a circle.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Pie, registerGeoMap } from '@clera/charts'
+          import { useMemo, type FC } from 'react'
+          import { Pie, registerGeoMap, type PieDatum, type PieSeries } from '@clera/charts'
+          import singaporeGeoJson from './singapore.geo.json'
 
           registerGeoMap('singapore', singaporeGeoJson)
 
-          const series = regions.map((r) => ({
-            name: r.name,
-            data: r.data,
-            center: r.coord, // [lng, lat]
-            outerRadius: 22,
-          }))
+          interface Region {
+            name: string
+            data: PieDatum[]
+            coord: [number, number]
+          }
 
-          const GeoPie = () => (
-            <Pie
-              geo={{ map: 'singapore' }}
-              series={series}
-              height={460}
-              showLabels={false}
-              showLabelLine={false}
-              showLegend
-              highlightOnHover
-            />
-          )
+          interface GeoPieProps {
+            regions: Region[]
+          }
+
+          const GeoPie: FC<GeoPieProps> = ({ regions }) => {
+            const series = useMemo<PieSeries[]>(
+              () => regions.map(r => ({ name: r.name, data: r.data, center: r.coord, outerRadius: 22 })),
+              [regions]
+            )
+
+            return (
+              <Pie
+                geo={{ map: 'singapore' }}
+                series={series}
+                height={460}
+                showLabels={false}
+                showLabelLine={false}
+                showLegend
+                highlightOnHover
+              />
+            )
+          }
 
           export default GeoPie
         `} />
@@ -505,29 +599,40 @@ To show a part-to-whole breakdown as slices of a circle.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Pie, registerCalendar } from '@clera/charts'
+          import { useMemo, type FC } from 'react'
+          import { Pie, registerCalendar, type PieDatum, type PieSeries } from '@clera/charts'
 
           registerCalendar()
 
-          const series = days.map((day) => ({
-            name: day.date,
-            date: day.date,
-            data: day.data,
-          }))
+          interface CalendarDay {
+            date: string
+            data: PieDatum[]
+          }
 
-          const CalendarPie = () => (
-            <Pie
-              calendar={{ range: '2024-03', cellSize: 80, orient: 'vertical' }}
-              series={series}
-              height={520}
-              labelPosition="inside"
-              labelFormatter={(d) => String(d.value)}
-              showLabelLine={false}
-              showLegend
-              highlightOnHover
-              formatValue={(v) => \`\${v}h\`}
-            />
-          )
+          interface CalendarPieProps {
+            days: CalendarDay[]
+          }
+
+          const CalendarPie: FC<CalendarPieProps> = ({ days }) => {
+            const series = useMemo<PieSeries[]>(
+              () => days.map(day => ({ name: day.date, date: day.date, data: day.data })),
+              [days]
+            )
+
+            return (
+              <Pie
+                calendar={{ range: '2024-03', cellSize: 80, orient: 'vertical' }}
+                series={series}
+                height={520}
+                labelPosition="inside"
+                labelFormatter={d => String(d.value)}
+                showLabelLine={false}
+                showLegend
+                highlightOnHover
+                formatValue={v => \`\${v}h\`}
+              />
+            )
+          }
 
           export default CalendarPie
         `} />
@@ -546,18 +651,19 @@ To show a part-to-whole breakdown as slices of a circle.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Combo } from '@clera/charts'
+          import type { FC } from 'react'
+          import { Combo, type ComboSeries } from '@clera/charts'
 
           const categories = ['2012', '2013', '2014', '2015', '2016', '2017']
 
-          const series = [
+          const series: ComboSeries[] = [
             { name: 'Milk Tea', type: 'line', smooth: true, data: [56.5, 82.1, 88.7, 70.1, 53.4, 85.1] },
             { name: 'Matcha Latte', type: 'line', smooth: true, data: [51.1, 51.4, 55.1, 53.3, 73.8, 68.7] },
             { name: 'Cheese Cocoa', type: 'line', smooth: true, data: [40.1, 62.2, 69.5, 36.4, 45.2, 32.5] },
             { name: 'Walnut Brownie', type: 'line', smooth: true, data: [25.2, 37.1, 41.2, 18, 33.9, 49.1] },
           ]
 
-          const ShareDataset = () => (
+          const ShareDataset: FC = () => (
             <Combo
               categories={categories}
               series={series}

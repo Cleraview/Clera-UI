@@ -25,9 +25,10 @@ A floating panel of rich content, opened from a trigger and placed next to it.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Button, Popover } from '@clera/ui'
 
-          export function AboutPopover() {
+          export const AboutPopover: FC = () => {
             return (
               <Popover
                 title="About popovers"
@@ -57,9 +58,10 @@ A floating panel of rich content, opened from a trigger and placed next to it.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Button, Popover, POPOVER_SIDES } from '@clera/ui'
 
-          export function PopoverSides() {
+          export const PopoverSides: FC = () => {
             return (
               <div className="grid grid-cols-2 gap-space-md">
                 {POPOVER_SIDES.map(side => (
@@ -92,10 +94,11 @@ A floating panel of rich content, opened from a trigger and placed next to it.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { FiShare2 } from 'react-icons/fi'
           import { Button, Input, Popover } from '@clera/ui'
 
-          export function SharePopover({ onInvite }: { onInvite: (email: string) => void }) {
+          export const SharePopover: FC<{ onInvite: (email: string) => void }> = ({ onInvite }) => {
             const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
               event.preventDefault()
               const email = new FormData(event.currentTarget).get('email')
@@ -139,7 +142,7 @@ A floating panel of rich content, opened from a trigger and placed next to it.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { useState } from 'react'
+          import { useState, type FC } from 'react'
           import { FiFilter } from 'react-icons/fi'
           import { Button, Popover } from '@clera/ui'
 
@@ -147,7 +150,7 @@ A floating panel of rich content, opened from a trigger and placed next to it.
 
           type SortOption = (typeof SORT_OPTIONS)[number]
 
-          export function SortMenu({ onSort }: { onSort: (option: SortOption) => void }) {
+          export const SortMenu: FC<{ onSort: (option: SortOption) => void }> = ({ onSort }) => {
             const [open, setOpen] = useState(false)
 
             const choose = (option: SortOption) => {
@@ -201,12 +204,12 @@ A floating panel of rich content, opened from a trigger and placed next to it.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { useRef, useState } from 'react'
+          import { useRef, useState, type FC } from 'react'
           import { Popover } from '@clera/ui'
 
           const PEOPLE = ['Daniela Moore', 'James Carter', 'Sarah Corneli']
 
-          export function PeopleList() {
+          export const PeopleList: FC = () => {
             const anchor = useRef<HTMLElement | null>(null)
             const [person, setPerson] = useState<string | null>(null)
 
@@ -260,6 +263,7 @@ A floating panel of rich content, opened from a trigger and placed next to it.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Avatar, Popover } from '@clera/ui'
 
           interface Person {
@@ -268,7 +272,7 @@ A floating panel of rich content, opened from a trigger and placed next to it.
             avatar: string
           }
 
-          export function Mention({ person }: { person: Person }) {
+          export const Mention: FC<{ person: Person }> = ({ person }) => {
             return (
               <Popover
                 openOn="hover"
@@ -312,12 +316,13 @@ A floating panel of rich content, opened from a trigger and placed next to it.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { FiInfo } from 'react-icons/fi'
           import { Button, Popover } from '@clera/ui'
 
           const EMOJI = ['👍', '❤️', '😂', '😮']
 
-          export function QuickReactions({ onReact }: { onReact: (emoji: string) => void }) {
+          export const QuickReactions: FC<{ onReact: (emoji: string) => void }> = ({ onReact }) => {
             return (
               <Popover
                 aria-label="Reactions"

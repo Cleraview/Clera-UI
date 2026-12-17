@@ -25,11 +25,17 @@ To show how values move over time.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Line } from '@clera/charts'
+          import type { FC } from 'react'
+          import { Line, type LinePoint } from '@clera/charts'
 
           const PREV_CLOSE = 178.6
 
-          const StockChart = ({ points, last }) => (
+          interface StockChartProps {
+            points: LinePoint[]
+            last: number
+          }
+
+          const StockChart: FC<StockChartProps> = ({ points, last }) => (
             <Line
               xAxisType="time"
               area="gradient"
@@ -55,9 +61,15 @@ To show how values move over time.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Line } from '@clera/charts'
 
-          const PnL = ({ days, values }) => (
+          interface PnLProps {
+            days: string[]
+            values: number[]
+          }
+
+          const PnL: FC<PnLProps> = ({ days, values }) => (
             <Line
               threshold={{ value: 0, above: 'success', below: 'destructive' }}
               referenceLine={{ value: 0, label: 'Break-even' }}
@@ -82,9 +94,10 @@ To show how values move over time.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Line } from '@clera/charts'
 
-          const Returns = () => (
+          const Returns: FC = () => (
             <Line
               curve="smooth"
               yAxes={[{ name: 'Return' }]}
@@ -115,9 +128,10 @@ To show how values move over time.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Line } from '@clera/charts'
 
-          const Traffic = () => (
+          const Traffic: FC = () => (
             <Line
               curve="smooth"
               area
@@ -146,9 +160,17 @@ To show how values move over time.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Line } from '@clera/charts'
+          import type { FC } from 'react'
+          import { Line, type LinePoint } from '@clera/charts'
 
-          const Monitor = ({ cpu, memory, incidentStart, incidentEnd }) => (
+          interface MonitorProps {
+            cpu: LinePoint[]
+            memory: LinePoint[]
+            incidentStart: number
+            incidentEnd: number
+          }
+
+          const Monitor: FC<MonitorProps> = ({ cpu, memory, incidentStart, incidentEnd }) => (
             <Line
               xAxisType="time"
               curve="smooth"
@@ -180,9 +202,10 @@ To show how values move over time.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Line } from '@clera/charts'
 
-          const Revenue = () => (
+          const Revenue: FC = () => (
             <Line
               curve="smooth"
               area
@@ -212,9 +235,10 @@ To show how values move over time.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Line } from '@clera/charts'
 
-          const PolicyRate = () => (
+          const PolicyRate: FC = () => (
             <Line
               curve="stepped"
               area
@@ -241,9 +265,16 @@ To show how values move over time.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Line } from '@clera/charts'
 
-          const Kpi = ({ label, value, data }) => (
+          interface KpiProps {
+            label: string
+            value: string
+            data: number[]
+          }
+
+          const Kpi: FC<KpiProps> = ({ label, value, data }) => (
             <div className="rounded-lg border p-4">
               <div>{label}</div>
               <div>{value}</div>
@@ -271,9 +302,14 @@ To show how values move over time.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Line } from '@clera/charts'
+          import type { FC } from 'react'
+          import { Line, type LinePoint } from '@clera/charts'
 
-          const Yearly = ({ points }) => (
+          interface YearlyProps {
+            points: LinePoint[]
+          }
+
+          const Yearly: FC<YearlyProps> = ({ points }) => (
             <Line
               xAxisType="time"
               area="gradient"
@@ -304,9 +340,15 @@ To show how values move over time.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Line } from '@clera/charts'
+          import type { FC } from 'react'
+          import { Line, type LinePoint } from '@clera/charts'
 
-          const RainfallFlow = ({ flow, rainfall }) => (
+          interface RainfallFlowProps {
+            flow: LinePoint[]
+            rainfall: LinePoint[]
+          }
+
+          const RainfallFlow: FC<RainfallFlowProps> = ({ flow, rainfall }) => (
             <Line
               xAxisType="time"
               curve="smooth"
@@ -339,9 +381,17 @@ To show how values move over time.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Line } from '@clera/charts'
 
-          const Weather = ({ categories, temp, rain, pressure }) => (
+          interface WeatherProps {
+            categories: string[]
+            temp: number[]
+            rain: number[]
+            pressure: number[]
+          }
+
+          const Weather: FC<WeatherProps> = ({ categories, temp, rain, pressure }) => (
             <Line
               categories={categories}
               curve="smooth"
@@ -374,11 +424,26 @@ To show how values move over time.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { useEffect, useRef, useState } from 'react'
+          import { useEffect, useRef, useState, type FC } from 'react'
+          import type { ECharts } from 'echarts/core'
           import { Line } from '@clera/charts'
 
-          const Live = () => {
-            const chartRef = useRef(null)
+          const WINDOW = 20
+          const TICK_MS = 1100
+
+          const clock = (date: Date) => date.toLocaleTimeString('en-US', { hour12: false })
+          const nextReading = () => Math.round(400 + Math.random() * 200)
+
+          const makeWindow = () => {
+            const now = Date.now()
+            return {
+              categories: Array.from({ length: WINDOW }, (_, i) => clock(new Date(now - (WINDOW - 1 - i) * TICK_MS))),
+              values: Array.from({ length: WINDOW }, nextReading),
+            }
+          }
+
+          const Live: FC = () => {
+            const chartRef = useRef<ECharts | null>(null)
             const [seed] = useState(() => makeWindow())
 
             useEffect(() => {
@@ -390,7 +455,7 @@ To show how values move over time.
                   xAxis: { data: live.categories },
                   series: [{ data: live.values }],
                 })
-              }, 1100)
+              }, TICK_MS)
               return () => clearInterval(id)
             }, [seed])
 
@@ -400,7 +465,7 @@ To show how values move over time.
                 area
                 categories={seed.categories}
                 series={[{ name: 'Throughput', variant: 'primary', data: seed.values }]}
-                onReady={(chart) => { chartRef.current = chart }}
+                onReady={chart => { chartRef.current = chart }}
               />
             )
           }

@@ -24,13 +24,20 @@ The `Select` component is a versatile dropdown menu that allows users to choose 
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Select } from '@clera/ui'
+          import type { FC } from 'react'
+          import { Select, type SelectOption } from '@clera/ui'
 
-          const SelectDefaultExample = () => {
+          const OPTIONS: SelectOption[] = [
+            { value: 'option-1', label: 'Option 1' },
+            { value: 'option-2', label: 'Option 2' },
+            { value: 'option-3', label: 'Option 3' },
+          ]
+
+          const SelectDefaultExample: FC = () => {
             return (
-              <Select 
-                placeholder="Select an option" 
-                options={["Option 1", "Option 2", "Option 3"]} 
+              <Select
+                label="Option"
+                options={OPTIONS}
               />
             )
           }
@@ -52,14 +59,21 @@ The `Select` component is a versatile dropdown menu that allows users to choose 
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Select } from '@clera/ui'
+          import type { FC } from 'react'
+          import { Select, type SelectOption } from '@clera/ui'
 
-          const SelectFullWidthExample = () => {
+          const OPTIONS: SelectOption[] = [
+            { value: 'option-1', label: 'Option 1' },
+            { value: 'option-2', label: 'Option 2' },
+            { value: 'option-3', label: 'Option 3' },
+          ]
+
+          const SelectFullWidthExample: FC = () => {
             return (
-              <Select 
-                placeholder="Select an option" 
-                options={["Option 1", "Option 2", "Option 3"]} 
-                fullWidth 
+              <Select
+                label="Option"
+                options={OPTIONS}
+                fullWidth
               />
             )
           }
@@ -81,14 +95,21 @@ The `Select` component is a versatile dropdown menu that allows users to choose 
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Select } from '@clera/ui'
+          import type { FC } from 'react'
+          import { Select, type SelectOption } from '@clera/ui'
 
-          const SelectDisabledExample = () => {
+          const OPTIONS: SelectOption[] = [
+            { value: 'option-1', label: 'Option 1' },
+            { value: 'option-2', label: 'Option 2' },
+            { value: 'option-3', label: 'Option 3' },
+          ]
+
+          const SelectDisabledExample: FC = () => {
             return (
-              <Select 
-                placeholder="Select an option" 
-                options={["Option 1", "Option 2", "Option 3"]} 
-                disabled 
+              <Select
+                label="Option"
+                options={OPTIONS}
+                disabled
               />
             )
           }
@@ -110,14 +131,21 @@ The `Select` component is a versatile dropdown menu that allows users to choose 
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Select } from '@clera/ui'
+          import type { FC } from 'react'
+          import { Select, type SelectOption } from '@clera/ui'
 
-          const SelectReadOnlyExample = () => {
+          const OPTIONS: SelectOption[] = [
+            { value: 'option-1', label: 'Option 1' },
+            { value: 'option-2', label: 'Option 2' },
+            { value: 'option-3', label: 'Option 3' },
+          ]
+
+          const SelectReadOnlyExample: FC = () => {
             return (
-              <Select 
-                placeholder="Select an option" 
-                options={["Option 1", "Option 2", "Option 3"]} 
-                readOnly 
+              <Select
+                label="Option"
+                options={OPTIONS}
+                readOnly
               />
             )
           }
@@ -139,14 +167,21 @@ The `Select` component is a versatile dropdown menu that allows users to choose 
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Select } from '@clera/ui'
+          import type { FC } from 'react'
+          import { Select, type SelectOption } from '@clera/ui'
 
-          const SelectWithErrorExample = () => {
+          const OPTIONS: SelectOption[] = [
+            { value: 'option-1', label: 'Option 1' },
+            { value: 'option-2', label: 'Option 2' },
+            { value: 'option-3', label: 'Option 3' },
+          ]
+
+          const SelectWithErrorExample: FC = () => {
             return (
-              <Select 
-                error="This field is required" 
-                placeholder="Select an option" 
-                options={["Option 1", "Option 2", "Option 3"]} 
+              <Select
+                hasError
+                label="Option"
+                options={OPTIONS}
               />
             )
           }
@@ -168,18 +203,24 @@ The `Select` component is a versatile dropdown menu that allows users to choose 
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { useState } from 'react'
-          import { Select } from '@clera/ui'
+          import { useState, type FC } from 'react'
+          import { Select, type SelectOption } from '@clera/ui'
 
-          const SelectControlledExample = () => {
-            const [value, setValue] = useState("")
+          const OPTIONS: SelectOption[] = [
+            { value: 'option-1', label: 'Option 1' },
+            { value: 'option-2', label: 'Option 2' },
+            { value: 'option-3', label: 'Option 3' },
+          ]
+
+          const SelectControlledExample: FC = () => {
+            const [value, setValue] = useState('')
 
             return (
               <Select
                 value={value}
-                onChange={(e) => setValue(e.target.value)}
-                placeholder="Select an option"
-                options={["Option 1", "Option 2", "Option 3"]}
+                onChange={setValue}
+                label="Option"
+                options={OPTIONS}
               />
             )
           }

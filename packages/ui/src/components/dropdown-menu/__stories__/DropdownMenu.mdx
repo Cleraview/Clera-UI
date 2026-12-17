@@ -25,11 +25,12 @@ It supports nested drill-down navigation, selection states (checkbox/radio), and
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Dropdown } from '@clera/ui'
-          import { Button } from '@clera/ui/button'
-          import { FaUser, FaCreditCard, FaCog, FaGear } from 'react-icons/fa'
+          import type { FC } from 'react'
+          import { Button, Dropdown } from '@clera/ui'
+          import { FaCog, FaCreditCard, FaUser } from 'react-icons/fa'
+          import { FaGear } from 'react-icons/fa6'
 
-          const SimpleExample = () => {
+          const SimpleExample: FC = () => {
             return (
               <Dropdown
                 align="end"
@@ -69,11 +70,11 @@ It supports nested drill-down navigation, selection states (checkbox/radio), and
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Dropdown } from '@clera/ui'
-          import { Button } from '@clera/ui/button'
-          import { FaCog, FaGlobe, FaLock } from 'react-icons/fa'
+          import { useState, type FC } from 'react'
+          import { Button, Dropdown, type DropdownItemDef } from '@clera/ui'
+          import { FaCog, FaGlobe, FaLock, FaPalette, FaShieldAlt, FaSignOutAlt } from 'react-icons/fa'
 
-          const DrillDownExample = () => {
+          const DrillDownExample: FC = () => {
             const [open, setOpen] = useState(false)
             const [selectedLabel, setSelectedLabel] = useState<string | null>(null)
 
@@ -139,9 +140,7 @@ It supports nested drill-down navigation, selection states (checkbox/radio), and
               <Dropdown
                 open={open}
                 onOpenChange={setOpen}
-                onSelect={(value) => {
-                  setSelectedLabel(value)
-                }}
+                onSelect={setSelectedLabel}
                 width={280}
                 items={items}
                 trigger={<Button variant="primary">Open Settings</Button>}
@@ -167,11 +166,10 @@ It supports nested drill-down navigation, selection states (checkbox/radio), and
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { useState } from 'react'
-          import { Dropdown } from '@clera/ui'
-          import { Button } from '@clera/ui/button'
+          import { useState, type FC } from 'react'
+          import { Button, Dropdown, type DropdownItemDef } from '@clera/ui'
 
-          const ControlsExample = () => {
+          const ControlsExample: FC = () => {
             const [statusBar, setStatusBar] = useState(true)
             const [fullPath, setFullPath] = useState(false)
             const [notifEmail, setNotifEmail] = useState(true)
@@ -180,9 +178,9 @@ It supports nested drill-down navigation, selection states (checkbox/radio), and
             const [layoutGrid, setLayoutGrid] = useState(true)
             const [layoutRulers, setLayoutRulers] = useState(false)
             const [layoutGuides, setLayoutGuides] = useState(true)
-            const [theme, setTheme] = useState('light')
+            const [theme, setTheme] = useState<string>('light')
 
-            const items = [
+            const items: DropdownItemDef[] = [
               { type: 'label', label: 'General' },
               { type: 'checkbox', label: 'Show Status Bar', value: 'statusBar', checked: statusBar, groupId: 'general' },
               { type: 'checkbox', label: 'Show Full Path', value: 'fullPath', checked: fullPath, disabled: true, groupId: 'general' },
@@ -226,7 +224,7 @@ It supports nested drill-down navigation, selection states (checkbox/radio), and
                       break
                   }
                 }}
-                onSelect={(value) => setTheme(value)}
+                onSelect={setTheme}
               />
             )
           }
@@ -248,11 +246,11 @@ It supports nested drill-down navigation, selection states (checkbox/radio), and
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Dropdown } from '@clera/ui'
-          import { Button } from '@clera/ui/button'
+          import type { FC } from 'react'
+          import { Button, Dropdown } from '@clera/ui'
           import { FaSignOutAlt, FaPalette } from 'react-icons/fa'
 
-          const AdvancedExample = () => {
+          const AdvancedExample: FC = () => {
             return (
               <Dropdown
                 width={260}
@@ -268,7 +266,7 @@ It supports nested drill-down navigation, selection states (checkbox/radio), and
                     ],
                   },
                   { type: 'separator' },
-                  <div className="p-2 text-body-sm text-ds-subtle bg-ds-neutral-subtle rounded m-1 text-center">
+                  <div key="version" className="p-2 text-body-sm text-ds-subtle bg-ds-neutral-subtle rounded m-1 text-center">
                     Version 2.0.1
                   </div>,
                   { type: 'separator' },

@@ -25,14 +25,16 @@ A panel that slides in from the side of the screen to display additional content
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Drawer } from '@clera/ui'
-          import { Button } from "@clera/ui"
+          import { useState, type FC } from 'react'
+          import { Button, Drawer } from '@clera/ui'
 
-          const DrawerDefaultExample = () => {
+          const DrawerDefaultExample: FC = () => {
+            const [open, setOpen] = useState(false)
+
             return (
               <div>
-                <Button onClick={() => console.log('Open Drawer Clicked')}>Open Drawer</Button>
-                <Drawer open={true}>
+                <Button onClick={() => setOpen(true)}>Open Drawer</Button>
+                <Drawer open={open} onClose={() => setOpen(false)}>
                   <Drawer.Content>
                     Drawer Content
                   </Drawer.Content>
@@ -59,14 +61,16 @@ A panel that slides in from the side of the screen to display additional content
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Drawer } from '@clera/ui'
-          import { Button } from '@clera/ui'
+          import { useState, type FC } from 'react'
+          import { Button, Drawer } from '@clera/ui'
 
-          const DrawerLeftPositionExample = () => {
+          const DrawerLeftPositionExample: FC = () => {
+            const [open, setOpen] = useState(false)
+
             return (
               <div>
-                <Button onClick={() => console.log('Open Drawer Clicked')}>Open Drawer</Button>
-                <Drawer position="left" open={true}>
+                <Button onClick={() => setOpen(true)}>Open Drawer</Button>
+                <Drawer position="left" open={open} onClose={() => setOpen(false)}>
                   <Drawer.Content>
                     Drawer Content
                   </Drawer.Content>
@@ -93,14 +97,16 @@ A panel that slides in from the side of the screen to display additional content
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Drawer } from '@clera/ui'
-          import { Button } from '@clera/ui'
+          import { useState, type FC } from 'react'
+          import { Button, Drawer } from '@clera/ui'
 
-          const DrawerFullScreenExample = () => {
+          const DrawerFullScreenExample: FC = () => {
+            const [open, setOpen] = useState(false)
+
             return (
               <div>
-                <Button onClick={() => console.log('Open Drawer Clicked')}>Open Drawer</Button>
-                <Drawer fullScreen open={true}>
+                <Button onClick={() => setOpen(true)}>Open Drawer</Button>
+                <Drawer fullScreen open={open} onClose={() => setOpen(false)}>
                   <Drawer.Content>
                     Drawer Content
                   </Drawer.Content>
@@ -127,10 +133,10 @@ A panel that slides in from the side of the screen to display additional content
 
       <Canvas.Source>
         <Source className="my-0!" dark language="tsx" code={`
-          import { useState } from 'react'
+          import { useState, type FC } from 'react'
           import { Button, Drawer } from '@clera/ui'
 
-          export function FilterDrawer() {
+          export const FilterDrawer: FC = () => {
             const [open, setOpen] = useState(false)
             const [count, setCount] = useState(0)
 

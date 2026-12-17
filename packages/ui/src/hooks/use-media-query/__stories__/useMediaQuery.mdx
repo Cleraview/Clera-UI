@@ -30,11 +30,37 @@ import { CodeBlock } from "@clera/docs"
     ## **Usage**
 
     <CodeBlock code={`
+      import { useState, type FC } from 'react'
+      import { Button, Drawer, Dropdown } from '@clera/ui'
       import { useMediaQuery } from '@clera/ui/hooks'
 
-      const ShareMenu = () => {
+      const ACTIONS = [
+        { label: 'Copy link', value: 'copy' },
+        { label: 'Share by email', value: 'email' },
+      ]
+
+      const ShareMenu: FC = () => {
         const isDesktop = useMediaQuery('(min-width: 768px)')
-        return isDesktop ? <Dropdown items={actions} /> : <Drawer>{actions}</Drawer>
+        const [open, setOpen] = useState(false)
+
+        if (isDesktop) {
+          return <Dropdown trigger={<Button>Share</Button>} items={ACTIONS} />
+        }
+
+        return (
+          <>
+            <Button onClick={() => setOpen(true)}>Share</Button>
+            <Drawer open={open} onClose={() => setOpen(false)}>
+              <Drawer.Content>
+                {ACTIONS.map(action => (
+                  <Button key={action.value} variant="ghost" fullWidth onClick={() => setOpen(false)}>
+                    {action.label}
+                  </Button>
+                ))}
+              </Drawer.Content>
+            </Drawer>
+          </>
+        )
       }
     `} />
 

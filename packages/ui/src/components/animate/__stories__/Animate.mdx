@@ -115,18 +115,20 @@ Enter and exit animations, rolling numbers and a burst effect, built on CSS and 
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import { useState, type FC } from 'react'
+          import { FiHeart } from 'react-icons/fi'
           import { AnimatedNumber, Burst } from '@clera/ui'
           import { useBurst } from '@clera/ui/hooks'
 
-          const LikeButton = () => {
+          const LikeButton: FC = () => {
             const [liked, setLiked] = useState(false)
             const [count, setCount] = useState(41)
             const burst = useBurst()
 
             const toggle = () => {
               if (!liked) burst.fire()
-              setLiked(!liked)
-              setCount(count + (liked ? -1 : 1))
+              setLiked(current => !current)
+              setCount(current => current + (liked ? -1 : 1))
             }
 
             return (

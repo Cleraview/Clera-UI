@@ -217,67 +217,68 @@ export const GroupsWithTitles: Story = {
     docs: {
       source: {
         code: `
-          import { useState } from 'react'
-          import { RadioGroup } from '@clera-ui/form'
-          import PromoSaleIcon from '@/assets/images/promo-sale.svg'
-          import PromoVipIcon from '@/assets/images/promo-vip.svg'
+          import { useState, type FC } from 'react'
+          import { RadioGroup } from '@clera/ui'
+          import PromoSaleIcon from './promo-sale.svg'
+          import PromoVipIcon from './promo-vip.svg'
 
-          export const Example = () => {
+          const PAYMENT_OPTIONS = [
+            { label: 'Monthly', value: 'monthly' },
+            { label: 'Yearly', value: 'yearly' },
+            { label: 'One-time', value: 'one_time' },
+          ]
+
+          const SHIPPING_OPTIONS = [
+            { label: 'Standard', value: 'standard' },
+            { label: 'Express', value: 'express' },
+            { label: 'Overnight', value: 'overnight' },
+          ]
+
+          const PROMO_OPTIONS = [
+            { label: 'No Promotion', value: 'none' },
+            {
+              label: (
+                <div className="flex items-center gap-space-sm">
+                  <PromoSaleIcon aria-label="Sale" className="w-8 h-8" />
+                  <span>Sale, 20% off</span>
+                </div>
+              ),
+              value: 'sale',
+            },
+            {
+              label: (
+                <div className="flex items-center gap-space-sm">
+                  <PromoVipIcon aria-label="Exclusive" className="w-8 h-8" />
+                  <span>Exclusive Offer</span>
+                </div>
+              ),
+              value: 'exclusive',
+            },
+          ]
+
+          export const Example: FC = () => {
             const [paymentPlan, setPaymentPlan] = useState('monthly')
             const [shippingMethod, setShippingMethod] = useState('standard')
             const [promotion, setPromotion] = useState('none')
-
-            const paymentOptions = [
-              { label: 'Monthly', value: 'monthly' },
-              { label: 'Yearly', value: 'yearly' },
-              { label: 'One-time', value: 'one_time' },
-            ]
-
-            const shippingOptions = [
-              { label: 'Standard', value: 'standard' },
-              { label: 'Express', value: 'express' },
-              { label: 'Overnight', value: 'overnight' },
-            ]
-
-            const promoOptions = [
-              { label: 'No Promotion', value: 'none' },
-              {
-                label: (
-                  <div className="flex items-center gap-space-sm">
-                    <PromoSaleIcon aria-label="Sale" className="w-8 h-8" />
-                    <span>Sale, 20% off</span>
-                  </div>
-                ),
-                value: 'sale',
-              },
-              {
-                label: (
-                  <div className="flex items-center gap-space-sm">
-                    <PromoVipIcon aria-label="Exclusive" className="w-8 h-8" />
-                    <span>Exclusive Offer</span>
-                  </div>
-                ),
-                value: 'exclusive',
-              },
-            ]
 
             return (
               <div className="flex flex-col gap-space-md">
                 <div>
                   <h3 className="mb-space-sm text-heading-sm text-ds-default">Payment Plan</h3>
-                  <RadioGroup value={paymentPlan} onChange={setPaymentPlan} name="billingPlan" options={paymentOptions} />
+                  <RadioGroup value={paymentPlan} onChange={setPaymentPlan} name="billingPlan" options={PAYMENT_OPTIONS} />
                 </div>
                 <div>
                   <h3 className="mb-space-sm text-heading-sm text-ds-default">Shipping Method</h3>
-                  <RadioGroup value={shippingMethod} onChange={setShippingMethod} name="shippingMethod" options={shippingOptions} />
+                  <RadioGroup value={shippingMethod} onChange={setShippingMethod} name="shippingMethod" options={SHIPPING_OPTIONS} />
                 </div>
                 <div>
                   <h3 className="mb-space-sm text-heading-sm text-ds-default">Promotions</h3>
-                  <RadioGroup value={promotion} onChange={setPromotion} name="promotion" options={promoOptions} />
+                  <RadioGroup value={promotion} onChange={setPromotion} name="promotion" options={PROMO_OPTIONS} />
                 </div>
               </div>
             )
-          }`,
+          }
+`,
       },
     },
   },

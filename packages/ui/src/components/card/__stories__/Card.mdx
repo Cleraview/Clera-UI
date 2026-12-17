@@ -25,15 +25,16 @@ A flexible container for grouping and displaying related content.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Card } from '@clera/ui'
-          import AgileImage from "@/assets/images/agile-methodology.jpg"
+          import agileImage from './agile-methodology.jpg'
 
-          const CardWithImageExample = () => {
+          const CardWithImageExample: FC = () => {
             return (
               <Card
                 title="Project Report"
                 description="Real-time metrics with a clear layout."
-                thumbnail={AgileImage}
+                thumbnail={agileImage}
                 metaItems={["Product", "28.2025"]}
                 metaLinkLabel="Read more"
               />
@@ -58,9 +59,10 @@ A flexible container for grouping and displaying related content.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Card } from '@clera/ui'
 
-          const CardWithCustomContentExample = () => {
+          const CardWithCustomContentExample: FC = () => {
             return (
               <Card>
                 <Card.Content>
@@ -90,10 +92,11 @@ A flexible container for grouping and displaying related content.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Card } from '@clera/ui'
           import { AiFillStar, AiOutlineStar } from 'react-icons/ai'
 
-          const CustomNodeExample = () => {
+          const CustomNodeExample: FC = () => {
             return (
               <Card
                 title={
@@ -139,9 +142,10 @@ A flexible container for grouping and displaying related content.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Card } from '@clera/ui'
 
-          const CardWithBadgeExample = () => {
+          const CardWithBadgeExample: FC = () => {
             return (
               <Card
                 title="Card with Badge"
@@ -176,9 +180,10 @@ A flexible container for grouping and displaying related content.
       </Canvas.Story>
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Card } from '@clera/ui'
 
-          const RoundedShadowExample = () => (
+          const RoundedShadowExample: FC = () => (
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-space-md">
               <Card title="Small / none" roundedSize="sm" shadow="none" padding="md" />
               <Card title="Medium / md" roundedSize="md" shadow="md" padding="md" paddingAxis="all" />
@@ -199,14 +204,16 @@ A flexible container for grouping and displaying related content.
       </Canvas.Story>
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Card } from '@clera/ui'
 
-          const TextSizeMatrixExample = () => {
-            const sizes = ['md','lg','xl','2xl']
+          const SIZES = ['md', 'lg', 'xl', '2xl'] as const
+
+          const TextSizeMatrixExample: FC = () => {
             return (
               <div className="space-y-space-md">
-                {sizes.map(s => (
-                  <Card key={s} title="Heading md" description="Description with heading md" textSize={{ title: s as string, description: 'md', footerAction: 'md' }} />
+                {SIZES.map(s => (
+                  <Card key={s} title="Heading md" description="Description with heading md" textSize={{ title: s, description: 'md', footerAction: 'md' }} />
                 ))}
               </div>
             )
@@ -274,9 +281,10 @@ A flexible container for grouping and displaying related content.
     Use the `title` and `description` props to specify the title and description text for the card.
 
     <CodeBlock language="tsx" code={`
+        import type { FC } from 'react'
         import { Card } from '@clera/ui'
 
-        const CardExample = () => {
+        const CardExample: FC = () => {
           return (
             <Card
               title="My Card"

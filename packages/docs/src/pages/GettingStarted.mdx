@@ -105,16 +105,18 @@ import '@clera/ui/styles/satoshi.css'
 Wrap your application with the `ThemeProvider` to enable dynamic theme switching and context access.
 
 <CodeBlock language="tsx" code={`
-import type { ReactNode } from 'react'
+import type { FC, ReactNode } from 'react'
 import { ThemeProvider } from '@clera/ui'
 
 interface RootLayoutProps {
   children: ReactNode
 }
 
-export default function RootLayout({ children }: RootLayoutProps) {
+const RootLayout: FC<RootLayoutProps> = ({ children }) => {
   return <ThemeProvider>{children}</ThemeProvider>
 }
+
+export default RootLayout
 `} />
 
 ---
@@ -124,10 +126,11 @@ export default function RootLayout({ children }: RootLayoutProps) {
 Once installed, you can import components individually. This example demonstrates how to build a simple card layout using {config.title} components.
 
 <CodeBlock language="tsx" code={`
+import type { FC } from 'react'
 import { Badge, Button, Card } from '@clera/ui'
 import cover from './cover.jpg'
 
-export default function FeatureCard() {
+const FeatureCard: FC = () => {
   return (
     <Card className="max-w-sm" thumbnail={cover} thumbnailMeta="Team planning around a table">
       <Card.Content>
@@ -151,6 +154,8 @@ export default function FeatureCard() {
     </Card>
   )
 }
+
+export default FeatureCard
 ` }
 />
 

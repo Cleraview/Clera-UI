@@ -32,9 +32,14 @@ import { CodeBlock } from "@clera/docs"
     ## **Usage**
 
     <CodeBlock code={`
+      import type { FC } from 'react'
       import { usePresence } from '@clera/ui/hooks'
 
-      const Panel = ({ open }) => {
+      interface PanelProps {
+        open: boolean
+      }
+
+      const Panel: FC<PanelProps> = ({ open }) => {
         const presence = usePresence(open)
         if (!presence.mounted) return null
         return (

@@ -25,11 +25,10 @@ A modal component for displaying structured content, forms, or confirmation flow
 
       <Canvas.Source>
         <Source dark code={`
-          import { useState } from 'react'
-          import { Button } from '@clera/ui'
-          import Dialog from '@clera/ui'
+          import { useState, type FC } from 'react'
+          import { Button, Dialog } from '@clera/ui'
 
-          const Example = () => {
+          const Example: FC = () => {
             const [open, setOpen] = useState(false)
             return (
               <>
@@ -136,10 +135,10 @@ A modal component for displaying structured content, forms, or confirmation flow
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { useState } from 'react'
+          import { useState, type FC } from 'react'
           import { Button, Dialog } from '@clera/ui'
 
-          export function ReleaseNotes() {
+          export const ReleaseNotes: FC = () => {
             const [open, setOpen] = useState(false)
             const [lastKey, setLastKey] = useState('none yet')
 

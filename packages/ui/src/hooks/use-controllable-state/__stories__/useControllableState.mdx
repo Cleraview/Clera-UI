@@ -27,9 +27,16 @@ import { CodeBlock } from "@clera/docs"
     ## **Usage**
 
     <CodeBlock code={`
+      import type { FC } from 'react'
       import { useControllableState } from '@clera/ui/hooks'
 
-      const Rating = ({ value, defaultValue = 0, onChange }) => {
+      interface RatingProps {
+        value?: number
+        defaultValue?: number
+        onChange?: (value: number) => void
+      }
+
+      const Rating: FC<RatingProps> = ({ value, defaultValue = 0, onChange }) => {
         const [rating, setRating] = useControllableState({
           value,
           defaultValue,
@@ -47,8 +54,7 @@ import { CodeBlock } from "@clera/docs"
         ))
       }
 
-      <Rating defaultValue={3} />
-      <Rating value={rating} onChange={setRating} />
+      export default Rating
     `} />
 
     The setter also takes an updater function, and any extra arguments are passed on to `onChange`. Use them to say what caused the change.

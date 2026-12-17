@@ -24,14 +24,15 @@ To plot `[x, y]` points on two numeric axes.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Scatter } from '@clera/charts'
 
-          const HeightWeight = () => (
+          const HeightWeight: FC = () => (
             <Scatter
               xAxis={{ name: 'Height (cm)' }}
               yAxis={{ name: 'Weight (kg)' }}
               series={[
-                { name: 'Sample', data: [[160, 58], [172, 70], [181, 85], [ /* ... */ ]] },
+                { name: 'Sample', data: [[160, 58], [172, 70], [181, 85] /* ... */] },
               ]}
             />
           )
@@ -51,16 +52,17 @@ To plot `[x, y]` points on two numeric axes.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Scatter } from '@clera/charts'
 
-          const Clusters = () => (
+          const Clusters: FC = () => (
             <Scatter
               highlightOnHover
               xAxis={{ name: 'Score A' }}
               yAxis={{ name: 'Score B' }}
               series={[
-                { name: 'Group A', data: [[24, 62], [31, 75], [ /* ... */ ]] },
-                { name: 'Group B', data: [[58, 28], [70, 41], [ /* ... */ ]] },
+                { name: 'Group A', data: [[24, 62], [31, 75] /* ... */] },
+                { name: 'Group B', data: [[58, 28], [70, 41] /* ... */] },
               ]}
             />
           )
@@ -80,11 +82,12 @@ To plot `[x, y]` points on two numeric axes.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Scatter } from '@clera/charts'
+          import type { FC } from 'react'
+          import { Scatter, type ScatterTrendLine } from '@clera/charts'
 
-          const trend = { from: [0, 3], to: [20, 13], label: 'y = 0.5 * x + 3' }
+          const trend: ScatterTrendLine = { from: [0, 3], to: [20, 13], label: 'y = 0.5 * x + 3' }
 
-          const AnscombesQuartet = () => (
+          const AnscombesQuartet: FC = () => (
             <Scatter
               title="Anscombe's quartet"
               columns={2}
@@ -92,10 +95,10 @@ To plot `[x, y]` points on two numeric axes.
               xAxis={{ min: 0, max: 20 }}
               yAxis={{ min: 0, max: 15 }}
               series={[
-                { name: 'I', data: [[10, 8.04], [ /* ... */ ]], variant: 'info', gridIndex: 0, trendLine: trend },
-                { name: 'II', data: [[10, 9.14], [ /* ... */ ]], variant: 'success', gridIndex: 1, trendLine: trend },
-                { name: 'III', data: [[10, 7.46], [ /* ... */ ]], variant: 'neutral', gridIndex: 2, trendLine: trend },
-                { name: 'IV', data: [[8, 6.58], [ /* ... */ ]], variant: 'warning', gridIndex: 3, trendLine: trend },
+                { name: 'I', data: [[10, 8.04] /* ... */], variant: 'info', gridIndex: 0, trendLine: trend },
+                { name: 'II', data: [[10, 9.14] /* ... */], variant: 'success', gridIndex: 1, trendLine: trend },
+                { name: 'III', data: [[10, 7.46] /* ... */], variant: 'neutral', gridIndex: 2, trendLine: trend },
+                { name: 'IV', data: [[8, 6.58] /* ... */], variant: 'warning', gridIndex: 3, trendLine: trend },
               ]}
             />
           )
@@ -115,16 +118,17 @@ To plot `[x, y]` points on two numeric axes.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Scatter } from '@clera/charts'
 
-          const Clustering = () => (
+          const Clustering: FC = () => (
             <Scatter
               highlightOnHover
               symbolSize={15}
               legendPosition="left"
               series={[
-                { name: 'cluster 0', data: [[3.2, 2.9], [ /* ... */ ]] },
-                { name: 'cluster 1', data: [[-3.3, 2.6], [ /* ... */ ]] },
+                { name: 'cluster 0', data: [[3.2, 2.9] /* ... */] },
+                { name: 'cluster 1', data: [[-3.3, 2.6] /* ... */] },
                 // ...one series per cluster
               ]}
             />
@@ -145,9 +149,10 @@ To plot `[x, y]` points on two numeric axes.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Scatter } from '@clera/charts'
 
-          const ClusteringProcess = () => (
+          const ClusteringProcess: FC = () => (
             <Scatter
               autoPlay
               symbolSize={12}
@@ -180,11 +185,12 @@ To plot `[x, y]` points on two numeric axes.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Scatter } from '@clera/charts'
+          import type { FC } from 'react'
+          import { Scatter, type ScatterPoint } from '@clera/charts'
 
-          const gdp = [[1, 4862.4], [2, 5294.7], [ /* ... */ ]]
+          const gdp: ScatterPoint[] = [[1, 4862.4], [2, 5294.7] /* ... */]
 
-          const ExponentialRegression = () => (
+          const ExponentialRegression: FC = () => (
             <Scatter
               title="1981–1998 GDP (trillion yuan)"
               xAxis={{ name: 'Year' }}
@@ -195,7 +201,7 @@ To plot `[x, y]` points on two numeric axes.
                   variant: 'info',
                   data: gdp,
                   regression: {
-                    points: [[1, 4116.5], [ /* ...fitted curve */ ]],
+                    points: [[1, 4116.5] /* ...fitted curve */],
                     label: 'y = 4116.55 * e^(0.19x)',
                   },
                 },
@@ -220,16 +226,17 @@ To plot `[x, y]` points on two numeric axes.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Scatter } from '@clera/charts'
 
-          const Loading = () => (
+          const Loading: FC = () => (
             <Scatter
               loading
               loadingVariant="dots"                             // 'spinner' | 'dots' | 'bars' | 'pulse'
               loadingSize="md"                                  // 'sm' | 'md' | 'lg'
               // loadingColor="#7c3aed"                          // same in both themes
               // loadingMask={{ light: 'rgba(255,255,255,0.7)', dark: 'rgba(0,0,0,0.5)' }}
-              series={[{ name: 'Sample', data: [[12, 40], [ /* ... */ ]] }]}
+              series={[{ name: 'Sample', data: [[12, 40] /* ... */] }]}
             />
           )
 
@@ -248,11 +255,11 @@ To plot `[x, y]` points on two numeric axes.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { useEffect, useState } from 'react'
+          import { useEffect, useState, type FC } from 'react'
           import { Scatter } from '@clera/charts'
           import type { ScatterView } from '@clera/charts'
 
-          const AggregateTransition = () => {
+          const AggregateTransition: FC = () => {
             const [view, setView] = useState<ScatterView>('scatter')
             useEffect(() => {
               const id = setInterval(
@@ -269,8 +276,8 @@ To plot `[x, y]` points on two numeric axes.
                 xAxis={{ name: 'Height (cm)' }}
                 yAxis={{ name: 'Weight (kg)' }}
                 series={[
-                  { name: 'Female', variant: 'destructive', data: [[161.2, 51.6], [ /* ... */ ]] },
-                  { name: 'Male', variant: 'info', data: [[174.0, 65.6], [ /* ... */ ]] },
+                  { name: 'Female', variant: 'destructive', data: [[161.2, 51.6] /* ... */] },
+                  { name: 'Male', variant: 'info', data: [[174.0, 65.6] /* ... */] },
                 ]}
               />
             )

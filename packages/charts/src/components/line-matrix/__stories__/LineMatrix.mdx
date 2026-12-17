@@ -25,9 +25,14 @@ To compare many small trends at once.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { LineMatrix } from '@clera/charts'
+          import type { FC } from 'react'
+          import { LineMatrix, type LineMatrixCell } from '@clera/charts'
 
-          const FxMatrix = ({ cells }) => (
+          interface FxMatrixProps {
+            cells: LineMatrixCell[]
+          }
+
+          const FxMatrix: FC<FxMatrixProps> = ({ cells }) => (
             <LineMatrix
               columns={['Mon', 'Tue', 'Wed', 'Thu', 'Fri']}
               rows={[
@@ -63,9 +68,14 @@ To compare many small trends at once.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { LineMatrix } from '@clera/charts'
+          import type { FC } from 'react'
+          import { LineMatrix, type LineMatrixCell } from '@clera/charts'
 
-          const Sectors = ({ cells }) => (
+          interface SectorsProps {
+            cells: LineMatrixCell[]
+          }
+
+          const Sectors: FC<SectorsProps> = ({ cells }) => (
             <LineMatrix
               columns={['Q1', 'Q2', 'Q3', 'Q4']}
               rows={['Tech', 'Energy', 'Financials', 'Health']}
@@ -93,26 +103,59 @@ To compare many small trends at once.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { useState } from 'react'
-          import { Badge, Button, Dropdown } from '@clera/ui'
-          import { LineMatrix } from '@clera/charts'
+          import { useCallback, useMemo, useState, type FC } from 'react'
+          import { Badge, Button, Dropdown, type DropdownItemDef } from '@clera/ui'
+          import { LineMatrix, type LineMatrixCell, type LineMatrixRow } from '@clera/charts'
 
-          const Playground = ({ datasets }) => {
-            const [key, setKey] = useState('fx')
-            const [hidden, setHidden] = useState(new Set())
-            const dataset = datasets.find((d) => d.key === key)
-            const rows = dataset.rows.filter((r) => typeof r !== 'string' || !hidden.has(r))
-            const cells = dataset.cells.filter((c) => !hidden.has(c.row))
+          interface MatrixDataset {
+            key: string
+            label: string
+            columns: string[]
+            rows: (string | LineMatrixRow)[]
+            cells: LineMatrixCell[]
+            instruments: string[]
+          }
+
+          interface PlaygroundProps {
+            datasets: MatrixDataset[]
+          }
+
+          const Playground: FC<PlaygroundProps> = ({ datasets }) => {
+            const [key, setKey] = useState(datasets[0].key)
+            const [hidden, setHidden] = useState<Set<string>>(() => new Set())
+            const dataset = datasets.find(d => d.key === key) ?? datasets[0]
+
+            const rows = useMemo(
+              () => dataset.rows.filter(r => typeof r !== 'string' || !hidden.has(r)),
+              [dataset, hidden]
+            )
+            const cells = useMemo(
+              () => dataset.cells.filter(c => !hidden.has(c.row)),
+              [dataset, hidden]
+            )
+            const items = useMemo<DropdownItemDef[]>(
+              () => datasets.map(d => ({ type: 'radio', label: d.label, value: d.key, checked: d.key === key })),
+              [datasets, key]
+            )
+
+            const toggle = useCallback((label: string) => {
+              setHidden(current => {
+                const next = new Set(current)
+                if (next.has(label)) next.delete(label)
+                else next.add(label)
+                return next
+              })
+            }, [])
 
             return (
               <div>
                 <Dropdown
                   trigger={<Button size="sm" variant="outlineSecondary">{dataset.label} ▾</Button>}
-                  items={datasets.map((d) => ({ type: 'radio', label: d.label, value: d.key, checked: d.key === key }))}
-                  onSelect={(value) => setKey(value)}
+                  items={items}
+                  onSelect={setKey}
                 />
 
-                {dataset.instruments.map((label) => (
+                {dataset.instruments.map(label => (
                   <Badge key={label} variant="outlineSecondary" onClick={() => toggle(label)}>
                     {label}
                   </Badge>

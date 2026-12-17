@@ -24,9 +24,10 @@ To compare several series across the same set of axes.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Radar } from '@clera/charts'
 
-          const Vehicles = () => (
+          const Vehicles: FC = () => (
             <Radar
               indicators={[
                 { name: 'Speed', max: 100 },
@@ -58,9 +59,10 @@ To compare several series across the same set of axes.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Radar } from '@clera/charts'
 
-          const Budget = () => (
+          const Budget: FC = () => (
             <Radar
               area
               highlightOnHover
@@ -95,9 +97,10 @@ To compare several series across the same set of axes.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Radar } from '@clera/charts'
 
-          const Circle = () => (
+          const Circle: FC = () => (
             <Radar
               area
               shape="circle"
@@ -125,9 +128,10 @@ To compare several series across the same set of axes.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Radar } from '@clera/charts'
 
-          const Loading = () => (
+          const Loading: FC = () => (
             <Radar
               loading
               loadingVariant="bars"   // 'spinner' | 'dots' | 'bars' | 'pulse'

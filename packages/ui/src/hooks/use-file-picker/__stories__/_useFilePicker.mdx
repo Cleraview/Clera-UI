@@ -45,9 +45,16 @@ Browsers only open the file dialog from a file input. `useFilePicker` owns that 
 Render `inputProps` on an input once, then call `open` from the trigger. Files that pass arrive in `onFilesAdded`.
 
 <CodeBlock code={`
+  import type { FC } from 'react'
+  import { Button } from '@clera/ui'
   import { useFilePicker } from '@clera/ui/hooks'
 
-  const AttachButton = ({ files, onAdd }) => {
+  interface AttachButtonProps {
+    files: File[]
+    onAdd: (added: File[]) => void
+  }
+
+  const AttachButton: FC<AttachButtonProps> = ({ files, onAdd }) => {
     const picker = useFilePicker({
       accept: 'image/*,.pdf',
       maxSize: 5 * 1024 * 1024,

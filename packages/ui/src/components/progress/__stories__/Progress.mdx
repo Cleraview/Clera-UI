@@ -23,9 +23,10 @@ A bar that shows how far along a task is, or that something is still working whe
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Progress } from '@clera/ui'
 
-          const ProgressExample = () => {
+          const ProgressExample: FC = () => {
             return <Progress value={40} aria-label="Upload progress" />
           }
         `} />

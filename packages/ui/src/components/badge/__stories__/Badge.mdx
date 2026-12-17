@@ -26,9 +26,10 @@ A small, visually distinct element used to highlight or label items.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Badge } from '@clera/ui'
 
-          const BadgeBasicExample = () => {
+          const BadgeBasicExample: FC = () => {
             return <Badge>Feature</Badge>
           }
 
@@ -50,9 +51,10 @@ A small, visually distinct element used to highlight or label items.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Badge } from '@clera/ui'
 
-          const BadgeVariantsExample = () => {
+          const BadgeVariantsExample: FC = () => {
             return (
               <div className="flex gap-2">
                 <Badge variant="primary">Primary</Badge>
@@ -83,9 +85,10 @@ A small, visually distinct element used to highlight or label items.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Badge } from '@clera/ui'
 
-          const BadgeVariantsExample = () => {
+          const BadgeVariantsExample: FC = () => {
             return (
               <div className="flex gap-2">
                 <Badge variant="outlinePrimary">Outline Primary</Badge>
@@ -116,9 +119,10 @@ A small, visually distinct element used to highlight or label items.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Badge } from '@clera/ui'
 
-          const BadgeSizesExample = () => {
+          const BadgeSizesExample: FC = () => {
             return (
               <div className="flex gap-2">
                 <Badge size="xs">Extra Small</Badge>
@@ -147,9 +151,10 @@ A small, visually distinct element used to highlight or label items.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Badge } from '@clera/ui'
 
-          const BadgeRoundedExample = () => {
+          const BadgeRoundedExample: FC = () => {
             return (
               <div className="flex gap-2">
                 <Badge rounded="none">None</Badge>
@@ -178,10 +183,11 @@ A small, visually distinct element used to highlight or label items.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Badge } from '@clera/ui'
           import { FiUser, FiArrowRight } from 'react-icons/fi'
 
-          const BadgeWithIconExample = () => {
+          const BadgeWithIconExample: FC = () => {
             return (
               <div className="flex gap-2">
                 <Badge icon={<FiUser />} iconPosition="left">User</Badge>

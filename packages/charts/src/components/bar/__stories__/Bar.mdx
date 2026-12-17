@@ -25,9 +25,10 @@ To compare values across categories.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Bar } from '@clera/charts'
 
-          const Highlight = () => (
+          const Highlight: FC = () => (
             <Bar
               direction="vertical"
               data={[
@@ -56,9 +57,10 @@ To compare values across categories.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Bar } from '@clera/charts'
 
-          const MonthlyRevenue = () => {
+          const MonthlyRevenue: FC = () => {
             return (
               <Bar
                 direction="vertical"
@@ -94,9 +96,10 @@ To compare values across categories.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Bar } from '@clera/charts'
 
-          const RevenueByQuarter = () => {
+          const RevenueByQuarter: FC = () => {
             return (
               <Bar
                 direction="vertical"
@@ -128,9 +131,10 @@ To compare values across categories.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Bar } from '@clera/charts'
 
-          const Traffic = () => (
+          const Traffic: FC = () => (
             <Bar
               direction="vertical"
               stacked
@@ -161,9 +165,10 @@ To compare values across categories.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Bar } from '@clera/charts'
 
-          const Channels = () => (
+          const Channels: FC = () => (
             <Bar
               direction="vertical"
               showLegend
@@ -198,9 +203,10 @@ To compare values across categories.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Bar } from '@clera/charts'
 
-          const UsageMeters = () => {
+          const UsageMeters: FC = () => {
             return (
               <Bar
                 direction="horizontal"
@@ -232,9 +238,10 @@ To compare values across categories.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Bar } from '@clera/charts'
 
-          const MonthlyGrowth = () => (
+          const MonthlyGrowth: FC = () => (
             <Bar
               direction="vertical"
               showValueAxis
@@ -264,6 +271,7 @@ To compare values across categories.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Bar } from '@clera/charts'
 
           // Turn deltas into a transparent base + a visible change series.
@@ -283,7 +291,7 @@ To compare values across categories.
           })
           const change = steps.map((s) => Math.abs(s.delta))
 
-          const CashFlow = () => (
+          const CashFlow: FC = () => (
             <Bar
               direction="vertical"
               stacked
@@ -312,9 +320,10 @@ To compare values across categories.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Bar } from '@clera/charts'
 
-          const ChannelMix = () => (
+          const ChannelMix: FC = () => (
             <Bar
               direction="horizontal"
               stackMode="percent"
@@ -345,9 +354,14 @@ To compare values across categories.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Bar } from '@clera/charts'
+          import type { FC } from 'react'
+          import { Bar, type BarDatum } from '@clera/charts'
 
-          const Daily = ({ data }) => (
+          interface DailyProps {
+            data: BarDatum[]
+          }
+
+          const Daily: FC<DailyProps> = ({ data }) => (
             <Bar
               direction="vertical"
               zoom="category"
@@ -373,9 +387,16 @@ To compare values across categories.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Bar } from '@clera/charts'
 
-          const Budgets = ({ departments, b2011, b2012 }) => (
+          interface BudgetsProps {
+            departments: string[]
+            b2011: number[]
+            b2012: number[]
+          }
+
+          const Budgets: FC<BudgetsProps> = ({ departments, b2011, b2012 }) => (
             <Bar
               direction="vertical"
               zoom="category"
@@ -406,9 +427,14 @@ To compare values across categories.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { Bar } from '@clera/charts'
+          import type { FC } from 'react'
+          import { Bar, type BarDatum } from '@clera/charts'
 
-          const Selectable = ({ data }) => (
+          interface SelectableProps {
+            data: BarDatum[]
+          }
+
+          const Selectable: FC<SelectableProps> = ({ data }) => (
             <Bar
               direction="vertical"
               selectable
@@ -433,9 +459,10 @@ To compare values across categories.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Bar } from '@clera/charts'
 
-          const Weather = () => (
+          const Weather: FC = () => (
             <Bar
               showValueAxis
               markPoints={['max', 'min']}
@@ -463,9 +490,10 @@ To compare values across categories.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Bar } from '@clera/charts'
 
-          const Revenue = () => (
+          const Revenue: FC = () => (
             <Bar
               direction="vertical"
               showValueAxis
@@ -493,6 +521,7 @@ To compare values across categories.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Bar, useBarDrilldown } from '@clera/charts'
 
           const tree = [
@@ -506,7 +535,7 @@ To compare values across categories.
             { label: 'EMEA', value: 900, children: [/* ... */] },
           ]
 
-          const Sales = () => {
+          const Sales: FC = () => {
             const { data, path, onBarClick, drillTo } = useBarDrilldown(tree)
             return (
               <div>
@@ -535,14 +564,15 @@ To compare values across categories.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Bar } from '@clera/charts'
 
-          const compact = (v) =>
+          const compact = (v: number) =>
             v >= 1_000_000 ? \`\${(v / 1_000_000).toFixed(1)}M\`
             : v >= 1_000 ? \`\${(v / 1_000).toFixed(1)}k\`
             : String(v)
 
-          const Outliers = () => (
+          const Outliers: FC = () => (
             <Bar
               direction="vertical"
               showValueAxis

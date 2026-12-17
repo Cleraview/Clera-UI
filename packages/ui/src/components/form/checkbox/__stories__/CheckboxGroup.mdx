@@ -51,20 +51,20 @@ A component that renders a related set of checkboxes and manages their collectiv
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { useState } from 'react'
-          import CheckboxGroup from '@clera/ui'
+          import { useState, type FC } from 'react'
+          import { CheckboxGroup } from '@clera/ui'
 
           const options = [
             { value: 'x', label: 'X' },
             { value: 'y', label: 'Y' },
           ]
 
-          function ControlledExample() {
-            const [vals, setVals] = useState(['y'])
+          const ControlledExample: FC = () => {
+            const [vals, setVals] = useState<string[]>(['y'])
             return <CheckboxGroup options={options} value={vals} onChange={setVals} />
           }
 
-          <ControlledExample />
+          export default ControlledExample
         `} />
       </Canvas.Source>
     </Canvas>
@@ -125,21 +125,36 @@ A component that renders a related set of checkboxes and manages their collectiv
     When integrating with form libraries like `react-hook-form`, map the array of selected values to the form field. Because `CheckboxGroup` emits an array of strings via `onChange`, you can directly use the array as the field value.
 
     <CodeBlock language="tsx" code={`
-        // Pseudocode with react-hook-form
-        import { useForm } from 'react-hook-form'
-        import CheckboxGroup from '@clera/ui'
+        import type { FC } from 'react'
+        import { Controller, useForm } from 'react-hook-form'
+        import { CheckboxGroup } from '@clera/ui'
 
-        function FormExample() {
-          const { control, setValue } = useForm()
+        interface PreferencesForm {
+          selectedOptions: string[]
+        }
 
-          // when CheckboxGroup changes, call setValue('selectedOptions', values)
+        const OPTIONS = [
+          { value: 'email', label: 'Email' },
+          { value: 'sms', label: 'SMS' },
+        ]
+
+        const FormExample: FC = () => {
+          const { control } = useForm<PreferencesForm>({
+            defaultValues: { selectedOptions: [] },
+          })
+
           return (
-            <CheckboxGroup
-              options={[{value:'a', label:'A'}]}
-              onChange={(vals) => setValue('selectedOptions', vals)}
+            <Controller
+              control={control}
+              name="selectedOptions"
+              render={({ field }) => (
+                <CheckboxGroup options={OPTIONS} value={field.value} onChange={field.onChange} />
+              )}
             />
           )
         }
+
+        export default FormExample
       `} />
   </div>
 

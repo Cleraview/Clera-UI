@@ -25,10 +25,10 @@ A control that allows the user to toggle between checked and unchecked states.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { useState } from 'react'
+          import { useState, type FC } from 'react'
           import { Checkbox } from '@clera/ui'
 
-          const CheckboxExample = () => {
+          const CheckboxExample: FC = () => {
             const [checked, setChecked] = useState(false)
             
             return (
@@ -56,9 +56,10 @@ A control that allows the user to toggle between checked and unchecked states.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Checkbox } from '@clera/ui'
 
-          const DisabledCheckboxExample = () => {
+          const DisabledCheckboxExample: FC = () => {
             return (
               <div className="flex flex-col gap-4">
                 <Checkbox 
@@ -90,9 +91,10 @@ A control that allows the user to toggle between checked and unchecked states.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Checkbox } from '@clera/ui'
 
-          export function SmallCheckbox() {
+          export const SmallCheckbox: FC = () => {
             return <Checkbox inputSize="sm" label="Email me about updates" />
           }
         `} />
@@ -127,23 +129,19 @@ A control that allows the user to toggle between checked and unchecked states.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { useState } from 'react'
-          import { Checkbox } from '@clera/ui'
-          import { Card } from '@clera/ui'
-          import { cn } from '@/utils/tailwind'
+          import { useState, type FC } from 'react'
+          import { Card, Checkbox } from '@clera/ui'
 
-          const CustomLabelExample = () => {
+          const CustomLabelExample: FC = () => {
             const [checked, setChecked] = useState(false)
 
             return (
-              <Card 
-                padding="none" 
-                className={cn(
-                  'border border-ds-default',
-                  checked 
-                    ? 'bg-ds-accent-violet-subtlest border-ds-selected' 
-                    : 'hover:bg-ds-neutral-hovered/10 transition-colors duration-200'
-                )}
+              <Card
+                className={
+                  checked
+                    ? 'border border-ds-selected bg-ds-accent-violet-subtlest'
+                    : 'border border-ds-default transition-colors duration-200 hover:bg-ds-neutral-hovered/10'
+                }
               >
                 <Card.Content className="flex flex-col gap-space-md">
                   <Checkbox

@@ -25,10 +25,10 @@ Use the `Pagination` shortcut for the common case, or compose the parts for tabl
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { useState } from 'react'
+          import { useState, type FC } from 'react'
           import { Pagination } from '@clera/ui'
 
-          export function DefaultPagination() {
+          export const DefaultPagination: FC = () => {
             const [page, setPage] = useState(1)
 
             return (
@@ -55,10 +55,10 @@ Use the `Pagination` shortcut for the common case, or compose the parts for tabl
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { useState } from 'react'
+          import { useState, type FC } from 'react'
           import { Pagination } from '@clera/ui'
 
-          export function ManyPagesPagination() {
+          export const ManyPagesPagination: FC = () => {
             const [page, setPage] = useState(1)
 
             return (
@@ -85,10 +85,10 @@ Use the `Pagination` shortcut for the common case, or compose the parts for tabl
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { useState } from 'react'
+          import { useState, type FC } from 'react'
           import { Pagination } from '@clera/ui'
 
-          export function SiblingsPagination() {
+          export const SiblingsPagination: FC = () => {
             const [page, setPage] = useState(1)
 
             return (
@@ -116,10 +116,10 @@ Use the `Pagination` shortcut for the common case, or compose the parts for tabl
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { useState } from 'react'
+          import { useState, type FC } from 'react'
           import { Button, Pagination } from '@clera/ui'
 
-          export function SizedPagination() {
+          export const SizedPagination: FC = () => {
             const [page, setPage] = useState(1)
 
             return (
@@ -152,10 +152,10 @@ Use the `Pagination` shortcut for the common case, or compose the parts for tabl
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { useState } from 'react'
+          import { useState, type FC } from 'react'
           import { Pagination } from '@clera/ui'
 
-          export function OutlinePagination() {
+          export const OutlinePagination: FC = () => {
             const [page, setPage] = useState(1)
 
             return (
@@ -183,10 +183,10 @@ Use the `Pagination` shortcut for the common case, or compose the parts for tabl
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { useState } from 'react'
+          import { useState, type FC } from 'react'
           import { Pagination } from '@clera/ui'
 
-          export function CirclePagination() {
+          export const CirclePagination: FC = () => {
             const [page, setPage] = useState(1)
 
             return (
@@ -214,10 +214,10 @@ Use the `Pagination` shortcut for the common case, or compose the parts for tabl
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { useState } from 'react'
+          import { useState, type FC } from 'react'
           import { Pagination } from '@clera/ui'
 
-          export function ColoredPagination() {
+          export const ColoredPagination: FC = () => {
             const [page, setPage] = useState(1)
 
             return (
@@ -245,9 +245,10 @@ Use the `Pagination` shortcut for the common case, or compose the parts for tabl
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { PaginationInfo, PaginationNav, PaginationProvider } from '@clera/ui'
 
-          export function ArrowsOnlyPagination() {
+          export const ArrowsOnlyPagination: FC = () => {
             return (
               <PaginationProvider totalCount={100}>
                 <div className="flex items-center gap-4">
@@ -273,11 +274,11 @@ Use the `Pagination` shortcut for the common case, or compose the parts for tabl
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { useState } from 'react'
+          import { useState, type FC } from 'react'
           import { FiArrowLeft, FiArrowRight } from 'react-icons/fi'
           import { Pagination } from '@clera/ui'
 
-          export function CustomPagination() {
+          export const CustomPagination: FC = () => {
             const [page, setPage] = useState(1)
 
             return (
@@ -310,9 +311,10 @@ Use the `Pagination` shortcut for the common case, or compose the parts for tabl
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Pagination } from '@clera/ui'
 
-          export function DisabledPagination() {
+          export const DisabledPagination: FC = () => {
             return <Pagination totalCount={100} currentPage={5} disabled />
           }
         `} />
@@ -335,9 +337,10 @@ Use the `Pagination` shortcut for the common case, or compose the parts for tabl
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { PaginationInfo, PaginationNav, PaginationPageSize, PaginationProvider } from '@clera/ui'
 
-          export function TableFooter() {
+          export const TableFooter: FC = () => {
             return (
               <PaginationProvider totalCount={248}>
                 <div className="flex items-center justify-between gap-4">
@@ -366,10 +369,10 @@ Use the `Pagination` shortcut for the common case, or compose the parts for tabl
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { useState } from 'react'
+          import { useState, type FC } from 'react'
           import { Pagination } from '@clera/ui'
 
-          export function OutlineButtonsPagination() {
+          export const OutlineButtonsPagination: FC = () => {
             const [page, setPage] = useState(1)
 
             return (
@@ -398,9 +401,10 @@ Use the `Pagination` shortcut for the common case, or compose the parts for tabl
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { PaginationNav, PaginationPageSelect, PaginationProvider } from '@clera/ui'
 
-          export function PageSelectPagination() {
+          export const PageSelectPagination: FC = () => {
             return (
               <PaginationProvider totalCount={500}>
                 <div className="flex items-center gap-2">
@@ -427,9 +431,10 @@ Use the `Pagination` shortcut for the common case, or compose the parts for tabl
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { PaginationJump, PaginationPages, PaginationProvider } from '@clera/ui'
 
-          export function GoToPagePagination() {
+          export const GoToPagePagination: FC = () => {
             return (
               <PaginationProvider totalCount={500} defaultPage={12}>
                 <div className="flex flex-wrap items-center gap-4">
@@ -455,9 +460,10 @@ Use the `Pagination` shortcut for the common case, or compose the parts for tabl
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { PaginationInfo, PaginationPageSize, PaginationPages, PaginationProvider } from '@clera/ui'
 
-          export function FullFooter() {
+          export const FullFooter: FC = () => {
             return (
               <PaginationProvider totalCount={1240} defaultPageSize={20}>
                 <div className="flex items-center justify-between gap-4">
@@ -484,9 +490,10 @@ Use the `Pagination` shortcut for the common case, or compose the parts for tabl
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Card, PaginationInfo, PaginationPages, PaginationProvider } from '@clera/ui'
 
-          export function CardPagination() {
+          export const CardPagination: FC = () => {
             return (
               <Card bordered roundedSize="lg" padding="sm">
                 <Card.Content className="flex items-center justify-between gap-4">
@@ -514,9 +521,10 @@ Use the `Pagination` shortcut for the common case, or compose the parts for tabl
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { PaginationInfo, PaginationNav, PaginationProvider } from '@clera/ui'
 
-          export function CenteredInfoPagination() {
+          export const CenteredInfoPagination: FC = () => {
             return (
               <PaginationProvider totalCount={120}>
                 <div className="flex items-center justify-between">
@@ -661,9 +669,10 @@ Use the `Pagination` shortcut for the common case, or compose the parts for tabl
     #### **1. How do I keep the page in the url?**
     Pass `getPageHref` and every page becomes a link. Read the page from the url and pass it as `currentPage`.
     <CodeBlock language="tsx" code={`
+        import type { FC } from 'react'
         import { Pagination } from '@clera/ui'
 
-        export function ResultsPagination({ page }: { page: number }) {
+        export const ResultsPagination: FC<{ page: number }> = ({ page }) => {
           return (
             <Pagination
               totalCount={500}

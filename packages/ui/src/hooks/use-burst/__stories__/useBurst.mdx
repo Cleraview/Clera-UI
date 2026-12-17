@@ -30,10 +30,11 @@ import { CodeBlock } from "@clera/docs"
     ## **Usage**
 
     <CodeBlock code={`
+      import type { FC } from 'react'
       import { Burst } from '@clera/ui'
       import { useBurst } from '@clera/ui/hooks'
 
-      const Celebrate = () => {
+      const Celebrate: FC = () => {
         const burst = useBurst()
         return (
           <button type="button" className="relative" onClick={() => burst.fire()}>

@@ -25,11 +25,17 @@ To compare series that don't share an x-axis.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { MultiXLine } from '@clera/charts'
 
-          const months = (year) => Array.from({ length: 12 }, (_, i) => year + '-' + (i + 1))
+          const months = (year: number) => Array.from({ length: 12 }, (_, i) => year + '-' + (i + 1))
 
-          const Rainfall = () => (
+          interface RainfallProps {
+            p2015: number[]
+            p2016: number[]
+          }
+
+          const Rainfall: FC<RainfallProps> = ({ p2015, p2016 }) => (
             <MultiXLine
               yAxis={{ name: 'Precipitation (mm)' }}
               xAxes={[

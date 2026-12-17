@@ -25,9 +25,10 @@ A component for accepting user input with predefined formatting. it is useful fo
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { MaskedInput } from '@clera/ui'
 
-          const MaskedInputExample = () => {
+          const MaskedInputExample: FC = () => {
             return <MaskedInput 
               label="Expiry (MM/YY)"
               maskPreset="expiryMMYY"
@@ -54,9 +55,10 @@ A component for accepting user input with predefined formatting. it is useful fo
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { MaskedInput } from '@clera/ui'
 
-          const MaskedInputExample = () => {
+          const MaskedInputExample: FC = () => {
             return <MaskedInput 
               label="Expiry (MM/YY)"
               maskPreset="expiryMMYY"
@@ -83,9 +85,10 @@ A component for accepting user input with predefined formatting. it is useful fo
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { MaskedInput } from '@clera/ui'
 
-          const MaskedInputExample = () => {
+          const MaskedInputExample: FC = () => {
             return <MaskedInput 
               label="CVC"
               maskPreset="cvc3"
@@ -112,10 +115,10 @@ A component for accepting user input with predefined formatting. it is useful fo
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { useState } from 'react'
+          import { useState, type FC } from 'react'
           import { MaskedInput } from '@clera/ui'
 
-          const ControlledMaskedInputExample = () => {
+          const ControlledMaskedInputExample: FC = () => {
             const [value, setValue] = useState('')
 
             return (

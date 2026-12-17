@@ -25,9 +25,14 @@ A thin bar across the top of the window that shows a page is loading after someo
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { NavigationProgress, navigationProgress } from '@clera/ui'
+          import type { FC } from 'react'
+          import { Button, NavigationProgress, navigationProgress } from '@clera/ui'
 
-          const Example = () => {
+          interface ExampleProps {
+            loadNextPage: () => Promise<void>
+          }
+
+          const Example: FC<ExampleProps> = ({ loadNextPage }) => {
             const navigate = () => navigationProgress.track(loadNextPage())
 
             return (
@@ -144,12 +149,13 @@ A thin bar across the top of the window that shows a page is loading after someo
     <CodeBlock code={`
       'use client'
 
+      import type { FC } from 'react'
       import { useRouter } from 'next/navigation'
-      import { withNavigationProgress } from '@clera/ui'
+      import { Button, withNavigationProgress } from '@clera/ui'
 
       export const useProgressRouter = () => withNavigationProgress(useRouter())
 
-      const SaveButton = () => {
+      const SaveButton: FC = () => {
         const router = useProgressRouter()
         return <Button onClick={() => router.push('/dashboard')}>Save</Button>
       }
@@ -256,9 +262,14 @@ A thin bar across the top of the window that shows a page is loading after someo
       // Next.js App Router: app/layout.tsx
       // Next.js Pages Router: pages/_app.tsx
       // React Router, TanStack Router or Vite: your root component
+      import type { FC, ReactNode } from 'react'
       import { NavigationProgress } from '@clera/ui'
 
-      export default function RootLayout({ children }) {
+      interface RootLayoutProps {
+        children: ReactNode
+      }
+
+      const RootLayout: FC<RootLayoutProps> = ({ children }) => {
         return (
           <html lang="en">
             <body>
@@ -268,6 +279,8 @@ A thin bar across the top of the window that shows a page is loading after someo
           </html>
         )
       }
+
+      export default RootLayout
     `} />
 
     <br />

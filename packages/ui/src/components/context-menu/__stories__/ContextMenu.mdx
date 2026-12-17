@@ -25,9 +25,10 @@ It supports nested submenus, selection states (checkbox/radio), and keyboard sho
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { ContextMenu } from '@clera/ui'
           
-          const SimpleExample = () => {
+          const SimpleExample: FC = () => {
             return (
               <ContextMenu
                 trigger={
@@ -65,10 +66,11 @@ It supports nested submenus, selection states (checkbox/radio), and keyboard sho
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { ContextMenu } from '@clera/ui'
           import { FaCopy, FaPaste, FaTrash, FaCog } from 'react-icons/fa'
 
-          const NestedExample = () => {
+          const NestedExample: FC = () => {
             return (
               <ContextMenu
                 trigger={<div className="h-32 border border-dashed rounded flex items-center justify-center">Right click here</div>}
@@ -116,10 +118,10 @@ It supports nested submenus, selection states (checkbox/radio), and keyboard sho
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { useState } from 'react'
+          import { useState, type FC } from 'react'
           import { ContextMenu } from '@clera/ui'
 
-          const CheckboxExample = () => {
+          const CheckboxExample: FC = () => {
             const [showStatus, setShowStatus] = useState(true)
 
             return (

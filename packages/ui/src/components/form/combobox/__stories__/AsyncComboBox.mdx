@@ -26,68 +26,73 @@ It is ideal for searching large, remote datasets.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { useState } from 'react'
-          import { AsyncComboBox, AsyncComboBoxOption } from '@clera/ui'
-          import { FiShoppingBag, FiTrendingUp } from 'react-icons/fi'
-          
-          
-          const loadDefaultProducts = () => {
-            
-            return Promise.resolve({
-              "Popular Products": [
-                { value: 'pop-txt-01', label: 'iPhone 15 Pro', type: 'text' },
-                { value: 'pop-img-01', label: 'Sony Headphones', type: 'image', img: '...' },
-              ],
-              "Trending Searches": [
-                { value: 'trend-01', label: 'Smart Watches', type: 'trend' },
-              ],
-              "Shop by Category": [
-                { value: 'cat-slider-01', type: 'slider', categories: [...] },
-              ]
-            })
+          import { useState, type FC, type ReactNode } from 'react'
+          import { AsyncComboBox, type AsyncComboBoxOption } from '@clera/ui'
+          import { FiGrid, FiShoppingBag, FiTrendingUp } from 'react-icons/fi'
+
+          type ProductOption = AsyncComboBoxOption & {
+            kind: 'product' | 'trend' | 'category'
+            category?: string
+            image?: string
           }
 
-          const searchAllProducts = (search: string) => {
-            const results = allProducts.filter(...)
-            return Promise.resolve({ "Products": results })
+          type ProductGroups = Record<string, ProductOption[]>
+
+          const DEFAULT_GROUPS: ProductGroups = {
+            'Popular Products': [
+              { value: 'iphone-15-pro', label: 'iPhone 15 Pro', kind: 'product', category: 'Phones' },
+              { value: 'sony-wh-1000xm5', label: 'Sony Headphones', kind: 'product', category: 'Audio', image: '/products/sony.jpg' },
+            ],
+            'Trending Searches': [{ value: 'smart-watches', label: 'Smart Watches', kind: 'trend' }],
+            'Shop by Category': [
+              { value: 'laptops', label: 'Laptops', kind: 'category' },
+              { value: 'cameras', label: 'Cameras', kind: 'category' },
+            ],
           }
 
-          
-          const renderProductItem = (option) => {
-            switch (option.type) {
-              case 'text':
-                return (
-                  <div className="flex items-center gap-3 p-space-sm">
-                    <FiShoppingBag className="w-4 h-4 text-ds-subtle" />
-                    <span>{option.label}</span>
-                  </div>
-                )
-              case 'trend':
-                return (
-                  <div className="flex items-center gap-3 p-space-sm">
-                    <FiTrendingUp className="w-4 h-4 text-ds-subtle" />
-                    <span>{option.label}</span>
-                  </div>
-                )
-              case 'slider':
-                return <ImageSlider categories={option.categories} /> 
-              case 'product':
-                return (
-                  <div className="flex items-center gap-3 p-space-sm">
-                    <img src={option.img} className="w-10 h-10 rounded-md" />
-                    <div className="flex flex-col">
-                      <span>{option.label}</span>
-                      <span className="text-body-sm text-ds-subtle">{option.category}</span>
-                    </div>
-                  </div>
-                )
-              default:
-                return <div className="p-space-sm">{option.label}</div>
+          const PRODUCTS: ProductOption[] = [
+            ...DEFAULT_GROUPS['Popular Products'],
+            { value: 'macbook-air', label: 'MacBook Air', kind: 'product', category: 'Laptops', image: '/products/macbook.jpg' },
+          ]
+
+          const loadDefaultProducts = (): Promise<ProductGroups> => Promise.resolve(DEFAULT_GROUPS)
+
+          const searchAllProducts = (search: string): Promise<ProductGroups> => {
+            const query = search.toLowerCase()
+            const results = PRODUCTS.filter(product => String(product.label).toLowerCase().includes(query))
+            return Promise.resolve({ Products: results })
+          }
+
+          const renderProductItem = (option: AsyncComboBoxOption): ReactNode => {
+            const { kind, category, image } = option as ProductOption
+
+            if (kind === 'trend' || kind === 'category') {
+              const Icon = kind === 'trend' ? FiTrendingUp : FiGrid
+              return (
+                <div className="flex items-center gap-3 p-space-sm">
+                  <Icon className="h-4 w-4 text-ds-subtle" aria-hidden="true" />
+                  <span>{option.label}</span>
+                </div>
+              )
             }
+
+            return (
+              <div className="flex items-center gap-3 p-space-sm">
+                {image ? (
+                  <img src={image} alt="" className="h-10 w-10 rounded-md" />
+                ) : (
+                  <FiShoppingBag className="h-4 w-4 text-ds-subtle" aria-hidden="true" />
+                )}
+                <div className="flex flex-col">
+                  <span>{option.label}</span>
+                  {category && <span className="text-body-sm text-ds-subtle">{category}</span>}
+                </div>
+              </div>
+            )
           }
-          
-          const ProductSearch = () => {
-            const [value, setValue] = useState("")
+
+          const ProductSearch: FC = () => {
+            const [value, setValue] = useState('')
 
             return (
               <AsyncComboBox
@@ -101,6 +106,8 @@ It is ideal for searching large, remote datasets.
               />
             )
           }
+
+          export default ProductSearch
         `} />
       </Canvas.Source>
     </Canvas>
@@ -118,10 +125,28 @@ It is ideal for searching large, remote datasets.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { AsyncComboBox } from '@clera/ui'
+          import type { FC } from 'react'
+          import { AsyncComboBox, type AsyncComboBoxOption } from '@clera/ui'
           import { FiDatabase } from 'react-icons/fi'
 
-          const MyCustomNotFound = () => (
+          const DESTINATIONS: AsyncComboBoxOption[] = [
+            { value: 'bali', label: 'Bali, Indonesia' },
+            { value: 'kyoto', label: 'Kyoto, Japan' },
+            { value: 'lisbon', label: 'Lisbon, Portugal' },
+          ]
+
+          const searchDestinations = async (search: string) => {
+            const query = search.toLowerCase()
+            return {
+              Destinations: DESTINATIONS.filter(item => String(item.label).toLowerCase().includes(query)),
+            }
+          }
+
+          const renderDestination = (option: AsyncComboBoxOption) => (
+            <div className="p-space-sm">{option.label}</div>
+          )
+
+          const MyCustomNotFound: FC = () => (
             <div className="flex flex-col items-center justify-center p-space-lg text-ds-subtle gap-2">
               <FiDatabase className="w-8 h-8" />
               <span className="text-body-md font-semibold">No Data</span>
@@ -130,18 +155,19 @@ It is ideal for searching large, remote datasets.
               </p>
             </div>
           )
-          
-          const DestinationSearch = () => {
-            
+
+          const DestinationSearch: FC = () => {
             return (
               <AsyncComboBox
                 label="Search Destination"
-                loadOptions={...}
-                renderItem={...}
+                loadOptions={searchDestinations}
+                renderItem={renderDestination}
                 notFoundContent={<MyCustomNotFound />}
               />
             )
           }
+
+          export default DestinationSearch
         `} />
       </Canvas.Source>
     </Canvas>
@@ -191,8 +217,25 @@ It is ideal for searching large, remote datasets.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { AsyncComboBox } from '@clera/ui'
-          import { Skeleton } from '@clera/ui'
+          import type { FC } from 'react'
+          import { AsyncComboBox, Skeleton, type AsyncComboBoxOption } from '@clera/ui'
+
+          const DESTINATIONS: AsyncComboBoxOption[] = [
+            { value: 'bali', label: 'Bali, Indonesia' },
+            { value: 'kyoto', label: 'Kyoto, Japan' },
+            { value: 'lisbon', label: 'Lisbon, Portugal' },
+          ]
+
+          const searchDestinations = async (search: string) => {
+            const query = search.toLowerCase()
+            return {
+              Destinations: DESTINATIONS.filter(item => String(item.label).toLowerCase().includes(query)),
+            }
+          }
+
+          const renderDestination = (option: AsyncComboBoxOption) => (
+            <div className="p-space-sm">{option.label}</div>
+          )
 
           const renderLoading = (count: number) => (
             Array.from({ length: count }, (_, i) => (
@@ -202,19 +245,20 @@ It is ideal for searching large, remote datasets.
               </div>
             ))
           )
-          
-          const SkeletonLoaderStory = () => {
-            
+
+          const SkeletonLoaderExample: FC = () => {
             return (
               <AsyncComboBox
                 label="Custom Skeletons"
-                loadOptions={...}
-                renderItem={...}
+                loadOptions={searchDestinations}
+                renderItem={renderDestination}
                 loading={renderLoading}
                 loadingItemCount={4}
               />
             )
           }
+
+          export default SkeletonLoaderExample
         `} />
       </Canvas.Source>
     </Canvas>

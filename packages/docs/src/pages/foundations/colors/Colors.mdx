@@ -57,6 +57,7 @@ import { CodeBlock } from "@clera/docs"
     | `--text-color-ds-on-scrim` | `text-ds-on-scrim` | Text and icons on any scrim |
 
     <CodeBlock code={`
+    import type { FC } from 'react'
     import { FiPlay } from 'react-icons/fi'
 
     interface VideoThumbnailProps {
@@ -65,7 +66,7 @@ import { CodeBlock } from "@clera/docs"
       onPlay: () => void
     }
 
-    export function VideoThumbnail({ poster, duration, onPlay }: VideoThumbnailProps) {
+    export const VideoThumbnail: FC<VideoThumbnailProps> = ({ poster, duration, onPlay }) => {
       return (
         <button type="button" aria-label="Play video" className="relative overflow-hidden rounded-md" onClick={onPlay}>
           <img src={poster} alt="" className="size-full object-cover" />

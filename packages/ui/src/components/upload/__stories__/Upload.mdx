@@ -27,14 +27,19 @@ A drop area for picking files, with type, size and count checks and a list of th
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Upload } from '@clera/ui'
 
-          const UploadExample = () => {
+          interface UploadExampleProps {
+            onUpload: (files: File[]) => void
+          }
+
+          const UploadExample: FC<UploadExampleProps> = ({ onUpload }) => {
             return (
               <Upload
                 maxSize={10 * 1024 * 1024}
                 maxFiles={5}
-                onFilesAdded={files => startUploads(files)}
+                onFilesAdded={onUpload}
               />
             )
           }

@@ -23,9 +23,10 @@ Displays an important, time-sensitive message to the user.
 
       <Canvas.Source>
         <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
           import { Alert } from '@clera/ui'
 
-          const AlertPrimaryExample = () => {
+          const AlertPrimaryExample: FC = () => {
             return (
               <Alert
                 title="Brand"
@@ -51,9 +52,10 @@ Displays an important, time-sensitive message to the user.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Alert } from '@clera/ui'
 
-          const AlertSuccessExample = () => {
+          const AlertSuccessExample: FC = () => {
             return (
               <Alert
                 title="Your data has been successfully saved."
@@ -78,9 +80,10 @@ Displays an important, time-sensitive message to the user.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Alert } from '@clera/ui'
 
-          const AlertWarningExample = () => {
+          const AlertWarningExample: FC = () => {
             return (
               <Alert
                 title="Account under review"
@@ -110,9 +113,10 @@ Displays an important, time-sensitive message to the user.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Alert } from '@clera/ui'
 
-          const AlertInfoExample = () => {
+          const AlertInfoExample: FC = () => {
             return (
               <Alert
                 description={(
@@ -143,9 +147,10 @@ Displays an important, time-sensitive message to the user.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Alert } from '@clera/ui'
 
-          const AlertDestructiveExample = () => {
+          const AlertDestructiveExample: FC = () => {
             return (
               <Alert
                 title="Your account has been disabled."
@@ -170,9 +175,10 @@ Displays an important, time-sensitive message to the user.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Alert, Button } from '@clera/ui'
 
-          const AlertWithIconExample = () => {
+          const AlertWithIconExample: FC = () => {
             return <Alert
               title="Action Alert"
               description="This alert includes an action button."
@@ -202,10 +208,11 @@ Displays an important, time-sensitive message to the user.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Alert, Button } from '@clera/ui'
           import { AiOutlineInfoCircle } from 'react-icons/ai'
 
-          const AlertAlignmentExample = () => {
+          const AlertAlignmentExample: FC = () => {
             return (
               <Alert
                 variant="outlineWarning"
@@ -236,9 +243,10 @@ Displays an important, time-sensitive message to the user.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Alert, Avatar, Button } from '@clera/ui'
 
-          const AlertMentionExample = () => {
+          const AlertMentionExample: FC = () => {
             return (
               <Alert
                 variant="outlineSecondary"
@@ -267,9 +275,10 @@ Displays an important, time-sensitive message to the user.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Alert } from '@clera/ui'
 
-          const AlertTruncationExample = () => {
+          const AlertTruncationExample: FC = () => {
             return (
               <div className="w-[360px]">
                 <Alert
@@ -297,9 +306,10 @@ Displays an important, time-sensitive message to the user.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Alert, Button } from '@clera/ui'
 
-          const AlertUpdateExample = () => {
+          const AlertUpdateExample: FC = () => {
             return (
               <Alert
                 variant="outlineInfo"
@@ -333,9 +343,10 @@ Displays an important, time-sensitive message to the user.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Alert, Button } from '@clera/ui'
 
-          const AlertPaymentExample = () => {
+          const AlertPaymentExample: FC = () => {
             return (
               <Alert
                 variant="outlineDestructive"
@@ -368,10 +379,11 @@ Displays an important, time-sensitive message to the user.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Alert } from '@clera/ui'
           import { AiOutlineInfoCircle } from 'react-icons/ai'
 
-          const AlertSavedExample = () => {
+          const AlertSavedExample: FC = () => {
             return (
               <Alert
                 variant="success"
@@ -398,9 +410,10 @@ Displays an important, time-sensitive message to the user.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Alert } from '@clera/ui'
 
-          const AlertBanner = () => {
+          const AlertBanner: FC = () => {
             return <Alert
               title="Banner Alert"
               variant="outlinePrimary"
@@ -573,10 +586,10 @@ Displays an important, time-sensitive message to the user.
     Pass a callback to `onClose`. It runs when someone clicks the close button, so you can hide the alert or record the dismissal.
 
     <CodeBlock language="tsx" code={`
-        import { useState } from 'react'
+        import { useState, type FC } from 'react'
         import { Alert } from '@clera/ui'
 
-        export function DismissibleAlert() {
+        export const DismissibleAlert: FC = () => {
           const [open, setOpen] = useState(true)
 
           if (!open) return null

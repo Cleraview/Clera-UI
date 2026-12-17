@@ -29,10 +29,15 @@ import { CodeBlock } from "@clera/docs"
     ## **Usage**
 
     <CodeBlock code={`
-      import { useRef, useState } from 'react'
+      import { useRef, useState, type FC, type ReactNode } from 'react'
       import { useIsomorphicLayoutEffect } from '@clera/ui/hooks'
 
-      const Tooltip = ({ anchor, children }) => {
+      interface TooltipProps {
+        anchor: HTMLElement
+        children: ReactNode
+      }
+
+      const Tooltip: FC<TooltipProps> = ({ anchor, children }) => {
         const ref = useRef<HTMLDivElement>(null)
         const [top, setTop] = useState(0)
 

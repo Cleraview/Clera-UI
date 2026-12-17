@@ -24,9 +24,10 @@ A popup that displays information related to an element when the element receive
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Button, Tooltip } from '@clera/ui'
 
-          export function SaveTooltip() {
+          export const SaveTooltip: FC = () => {
             return (
               <Tooltip content="Save your changes">
                 <Button variant="outlinePrimary">Save</Button>
@@ -49,9 +50,10 @@ A popup that displays information related to an element when the element receive
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Button, Tooltip } from '@clera/ui'
 
-          export function LightTooltip() {
+          export const LightTooltip: FC = () => {
             return (
               <Tooltip content="Light theme tooltip" theme="light">
                 <Button variant="outlinePrimary">Hover me</Button>
@@ -74,11 +76,12 @@ A popup that displays information related to an element when the element receive
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Button, Tooltip } from '@clera/ui'
 
           const SIDES = ['top', 'right', 'bottom', 'left'] as const
 
-          export function TooltipSides() {
+          export const TooltipSides: FC = () => {
             return (
               <div className="flex gap-space-md">
                 {SIDES.map(side => (
@@ -147,9 +150,10 @@ A popup that displays information related to an element when the element receive
 
     Use the `side` prop to specify the preferred side (`top`, `right`, `bottom`, `left`).
     <CodeBlock language="tsx" code={`
+        import type { FC } from 'react'
         import { Button, Tooltip } from '@clera/ui'
 
-        export function RightTooltip() {
+        export const RightTooltip: FC = () => {
           return (
             <Tooltip content="I'm on the right" side="right">
               <Button variant="outlinePrimary">Hover me</Button>
@@ -163,9 +167,10 @@ A popup that displays information related to an element when the element receive
 
     Use the `theme` prop to switch between `dark` (default) and `light` modes.
     <CodeBlock language="tsx" code={`
+        import type { FC } from 'react'
         import { Button, Tooltip } from '@clera/ui'
 
-        export function LightModeTooltip() {
+        export const LightModeTooltip: FC = () => {
           return (
             <Tooltip content="Light mode" theme="light">
               <Button variant="outlinePrimary">Hover me</Button>
@@ -179,9 +184,10 @@ A popup that displays information related to an element when the element receive
 
     Use the `delayDuration` prop to set the time in milliseconds before the tooltip appears.
     <CodeBlock language="tsx" code={`
+        import type { FC } from 'react'
         import { Button, Tooltip } from '@clera/ui'
 
-        export function FastTooltip() {
+        export const FastTooltip: FC = () => {
           return (
             <Tooltip content="Fast tooltip" delayDuration={100}>
               <Button variant="outlinePrimary">Hover me</Button>

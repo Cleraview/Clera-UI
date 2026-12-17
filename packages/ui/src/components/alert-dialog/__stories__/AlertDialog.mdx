@@ -25,9 +25,10 @@ A component for critical user confirmations and irreversible actions.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { AlertDialog } from '@clera/ui'
 
-          const Example = () => (
+          const Example: FC = () => (
             <AlertDialog
               title="Delete Project"
               message="Are you sure you want to delete this project? This action cannot be undone."
@@ -51,12 +52,12 @@ A component for critical user confirmations and irreversible actions.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { AlertDialog } from '@clera/ui'
-          import { Button } from "@clera/ui"
+          import type { FC } from 'react'
+          import { AlertDialog, Button } from '@clera/ui'
 
-          const Example = () => (
+          const Example: FC = () => (
             <AlertDialog
-              trigger={<Button variant="outline">Open Alert Dialog</Button>}
+              trigger={<Button variant="outlineSecondary">Open Alert Dialog</Button>}
               title="Delete Project"
               message="Are you sure you want to delete this project? This action cannot be undone."
               onOk={() => new Promise(resolve => setTimeout(resolve, 1000))}
@@ -79,9 +80,10 @@ A component for critical user confirmations and irreversible actions.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { AlertDialog } from '@clera/ui'
 
-          const Example = () => (
+          const Example: FC = () => (
             <AlertDialog
               title="Deleting Project"
               message="This process may take a few seconds. The dialog will be locked during the operation."
@@ -105,9 +107,10 @@ A component for critical user confirmations and irreversible actions.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { AlertDialog } from '@clera/ui'
 
-          const Example = () => (
+          const Example: FC = () => (
             <AlertDialog
               title="Processing Request"
               message="You cannot close this dialog while the request is being processed."
@@ -131,10 +134,11 @@ A component for critical user confirmations and irreversible actions.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { AlertDialog } from '@clera/ui'
           import { Button } from "@clera/ui"
 
-          const Example = () => (
+          const Example: FC = () => (
             <AlertDialog
               trigger={<Button variant="secondary">Open Custom Alert</Button>}
               title="Archive Project"

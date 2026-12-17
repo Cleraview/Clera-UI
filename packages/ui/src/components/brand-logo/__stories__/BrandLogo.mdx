@@ -25,9 +25,10 @@ A component to display the brand's logo.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { BrandLogo } from '@clera/ui'
 
-          const BrandLogoDefaultExample = () => {
+          const BrandLogoDefaultExample: FC = () => {
             return <BrandLogo />
           }
 

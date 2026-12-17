@@ -25,9 +25,10 @@ A component used to display a placeholder preview of content while it is loading
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Skeleton } from '@clera/ui'
 
-          const SkeletonExample = () => {
+          const SkeletonExample: FC = () => {
             return <Skeleton className="h-4 w-64" />
           }
         `} />
@@ -47,9 +48,10 @@ A component used to display a placeholder preview of content while it is loading
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Skeleton } from '@clera/ui'
 
-          const SkeletonExample = () => {
+          const SkeletonExample: FC = () => {
             return (
               <div className="flex flex-col gap-3 w-64">
                 <Skeleton rounded="none" className="h-4 w-full" />
@@ -77,9 +79,10 @@ A component used to display a placeholder preview of content while it is loading
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Skeleton } from '@clera/ui'
 
-          const SkeletonCardExample = () => {
+          const SkeletonCardExample: FC = () => {
             return (
               <div className="flex items-center space-x-4 p-4 border rounded-md w-96">
                 <Skeleton rounded="full" className="h-12 w-12" />

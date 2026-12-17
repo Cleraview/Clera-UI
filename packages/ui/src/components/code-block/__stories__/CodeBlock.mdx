@@ -25,6 +25,7 @@ Shows code with syntax colors, line numbers, a copy button and tabs for each lan
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { CodeBlock } from '@clera/ui'
 
           const CODE = \`
@@ -39,7 +40,7 @@ Shows code with syntax colors, line numbers, a copy button and tabs for each lan
             }
           \`
 
-          export function MessageSample() {
+          export const MessageSample: FC = () => {
             return <CodeBlock code={CODE} language="tsx" />
           }
         `} />
@@ -59,6 +60,7 @@ Shows code with syntax colors, line numbers, a copy button and tabs for each lan
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { SiJavascript, SiNextdotjs, SiReact } from 'react-icons/si'
           import { CodeBlock, type CodeBlockItem } from '@clera/ui'
 
@@ -109,7 +111,7 @@ Shows code with syntax colors, line numbers, a copy button and tabs for each lan
             },
           ]
 
-          export function FrameworkSetup() {
+          export const FrameworkSetup: FC = () => {
             return <CodeBlock items={ITEMS} defaultValue="react" />
           }
         `} />
@@ -129,6 +131,7 @@ Shows code with syntax colors, line numbers, a copy button and tabs for each lan
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { MdTerminal } from 'react-icons/md'
           import { CodeBlock, type CodeBlockItem } from '@clera/ui'
 
@@ -139,7 +142,7 @@ Shows code with syntax colors, line numbers, a copy button and tabs for each lan
             { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
           ]
 
-          export function InstallCommands() {
+          export const InstallCommands: FC = () => {
             return <CodeBlock items={INSTALL} icon={<MdTerminal />} lineNumbers={false} />
           }
         `} />
@@ -159,13 +162,14 @@ Shows code with syntax colors, line numbers, a copy button and tabs for each lan
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { CodeBlock } from '@clera/ui'
 
           const CODE = \`
-            import { useState } from 'react'
+            import { useState, type FC } from 'react'
             import { Bubble } from '@clera/ui'
 
-            export function ReactionMessage() {
+            export const ReactionMessage: FC = () => {
               const [reactions, setReactions] = useState([{ emoji: '👍', count: 2 }])
 
               return (
@@ -176,7 +180,7 @@ Shows code with syntax colors, line numbers, a copy button and tabs for each lan
             }
           \`
 
-          export function ReactionSample() {
+          export const ReactionSample: FC = () => {
             return <CodeBlock code={CODE} title="ReactionMessage.tsx" highlightLines={[5, 8]} />
           }
         `} />
@@ -196,13 +200,14 @@ Shows code with syntax colors, line numbers, a copy button and tabs for each lan
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { CodeBlock } from '@clera/ui'
 
           interface LongSampleProps {
             code: string
           }
 
-          export function LongSample({ code }: LongSampleProps) {
+          export const LongSample: FC<LongSampleProps> = ({ code }) => {
             return <CodeBlock code={code} title="Conversation.tsx" collapsible collapsedHeight={230} />
           }
         `} />
@@ -222,7 +227,7 @@ Shows code with syntax colors, line numbers, a copy button and tabs for each lan
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { useState } from 'react'
+          import { useState, type FC } from 'react'
           import { CodeBlock, type CodeBlockItem } from '@clera/ui'
 
           const INSTALL: CodeBlockItem[] = [
@@ -237,7 +242,7 @@ Shows code with syntax colors, line numbers, a copy button and tabs for each lan
             { label: 'yarn', language: 'bash', code: 'yarn dev' },
           ]
 
-          export function SetupSteps() {
+          export const SetupSteps: FC = () => {
             const [manager, setManager] = useState('pnpm')
 
             return (
@@ -268,6 +273,7 @@ Shows code with syntax colors, line numbers, a copy button and tabs for each lan
     | `bash`, `sh`, `shell` | Shell | Plain text |
 
     <CodeBlock title="TokenLink.tsx" code={`
+      import type { FC } from 'react'
       import { CodeBlock } from '@clera/ui'
 
       const CSS = \`
@@ -276,7 +282,7 @@ Shows code with syntax colors, line numbers, a copy button and tabs for each lan
         }
       \`
 
-      export function TokenLink() {
+      export const TokenLink: FC = () => {
         return <CodeBlock code={CSS} language="css" title="link.css" />
       }
     `} />
@@ -288,6 +294,7 @@ Shows code with syntax colors, line numbers, a copy button and tabs for each lan
     Numbers are on by default and are never copied with the code, by the copy button or by selecting text. Start from another number with `startLineNumber` when you show part of a file, and `highlightLines` counts from there too. Turn on `wrap` to wrap long lines instead of scrolling sideways.
 
     <CodeBlock title="PartOfAFile.tsx" code={`
+      import type { FC } from 'react'
       import { CodeBlock } from '@clera/ui'
 
       const EXCERPT = \`
@@ -298,7 +305,7 @@ Shows code with syntax colors, line numbers, a copy button and tabs for each lan
         )
       \`
 
-      export function PartOfAFile() {
+      export const PartOfAFile: FC = () => {
         return <CodeBlock code={EXCERPT} startLineNumber={42} highlightLines={[43]} wrap />
       }
     `} />
@@ -310,6 +317,7 @@ Shows code with syntax colors, line numbers, a copy button and tabs for each lan
     The copy button copies the code of the tab on screen and shows `copiedLabel` for two seconds. `onCopy` gets the code and the `value` of its tab, which is handy for analytics. Hide the button with `copyable={false}`.
 
     <CodeBlock title="TrackedSnippet.tsx" code={`
+      import type { FC } from 'react'
       import { CodeBlock, type CodeBlockItem } from '@clera/ui'
 
       interface TrackedSnippetProps {
@@ -317,7 +325,7 @@ Shows code with syntax colors, line numbers, a copy button and tabs for each lan
         onTrack: (event: string, data: Record<string, string>) => void
       }
 
-      export function TrackedSnippet({ items, onTrack }: TrackedSnippetProps) {
+      export const TrackedSnippet: FC<TrackedSnippetProps> = ({ items, onTrack }) => {
         return (
           <CodeBlock
             items={items}
@@ -342,13 +350,14 @@ Shows code with syntax colors, line numbers, a copy button and tabs for each lan
     | `tabsLabel` | "Code examples" |
 
     <CodeBlock title="ContohKode.tsx" code={`
+      import type { FC } from 'react'
       import { CodeBlock } from '@clera/ui'
 
       interface ContohKodeProps {
         code: string
       }
 
-      export function ContohKode({ code }: ContohKodeProps) {
+      export const ContohKode: FC<ContohKodeProps> = ({ code }) => {
         return (
           <CodeBlock
             code={code}
@@ -388,13 +397,14 @@ Shows code with syntax colors, line numbers, a copy button and tabs for each lan
     Add classes to the frame with `className`, or to each part with `classNames`. The parts are `root`, `header`, `title`, `tabs`, `tab`, `copy`, `body`, `pre`, `line`, `lineNumber` and `toggle`.
 
     <CodeBlock title="BrandedSnippet.tsx" code={`
+      import type { FC } from 'react'
       import { CodeBlock } from '@clera/ui'
 
       interface BrandedSnippetProps {
         code: string
       }
 
-      export function BrandedSnippet({ code }: BrandedSnippetProps) {
+      export const BrandedSnippet: FC<BrandedSnippetProps> = ({ code }) => {
         return (
           <CodeBlock
             code={code}

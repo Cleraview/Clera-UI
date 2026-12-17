@@ -23,9 +23,10 @@ Wraps an element and fills its outline as a task moves along, following the elem
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { ProgressBorder } from '@clera/ui'
 
-          const ProgressBorderExample = () => {
+          const ProgressBorderExample: FC = () => {
             return (
               <ProgressBorder value={40} aria-label="Export progress">
                 <div className="rounded-xl border p-4">Quarterly report</div>

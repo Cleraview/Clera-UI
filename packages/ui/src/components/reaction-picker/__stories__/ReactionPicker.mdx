@@ -25,10 +25,11 @@ A row of emoji that pops up from a button or any element so people can react wit
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { FiThumbsUp } from 'react-icons/fi'
           import { Button, ReactionPicker } from '@clera/ui'
 
-          export function ReactButton({ onReact }: { onReact: (emoji: string) => void }) {
+          export const ReactButton: FC<{ onReact: (emoji: string) => void }> = ({ onReact }) => {
             return (
               <ReactionPicker
                 onPick={onReact}
@@ -57,7 +58,7 @@ A row of emoji that pops up from a button or any element so people can react wit
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { useState } from 'react'
+          import { useState, type FC } from 'react'
           import { FiThumbsUp } from 'react-icons/fi'
           import {
             Button,
@@ -69,7 +70,7 @@ A row of emoji that pops up from a button or any element so people can react wit
 
           const LIKE = DEFAULT_REACTIONS[0]
 
-          export function LikePost() {
+          export const LikePost: FC = () => {
             const [reaction, setReaction] = useState<ReactionPickerOption | null>(null)
 
             const handlePick = (emoji: string, option: ReactionPickerOption) => {
@@ -128,9 +129,10 @@ A row of emoji that pops up from a button or any element so people can react wit
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Button, REACTION_PICKER_SIZES, ReactionPicker } from '@clera/ui'
 
-          export function ReactionPickerSizes() {
+          export const ReactionPickerSizes: FC = () => {
             return (
               <div className="flex gap-space-md">
                 {REACTION_PICKER_SIZES.map(size => (
@@ -162,6 +164,7 @@ A row of emoji that pops up from a button or any element so people can react wit
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Button, DEFAULT_REACTIONS, ReactionPicker } from '@clera/ui'
 
           const IMAGES: Record<string, string> = {
@@ -178,7 +181,7 @@ A row of emoji that pops up from a button or any element so people can react wit
             icon: <img alt="" src={IMAGES[option.emoji]} width={96} height={96} />,
           }))
 
-          export function AnimatedReactions() {
+          export const AnimatedReactions: FC = () => {
             return (
               <ReactionPicker
                 options={ANIMATED_REACTIONS}
@@ -203,6 +206,7 @@ A row of emoji that pops up from a button or any element so people can react wit
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { FiZap } from 'react-icons/fi'
           import { Button, ReactionPicker, type ReactionPickerOption } from '@clera/ui'
 
@@ -213,7 +217,7 @@ A row of emoji that pops up from a button or any element so people can react wit
             { emoji: '🎉', label: 'Party' },
           ]
 
-          export function MixedReactions() {
+          export const MixedReactions: FC = () => {
             return (
               <ReactionPicker
                 tooltip
@@ -239,11 +243,12 @@ A row of emoji that pops up from a button or any element so people can react wit
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Button, ReactionPicker, type ReactionPickerOption } from '@clera/ui'
 
           const reactWith = (option: ReactionPickerOption) => \`React with \${option.label}\`
 
-          export function ReactionTooltips() {
+          export const ReactionTooltips: FC = () => {
             return (
               <div className="flex gap-space-md">
                 <ReactionPicker
@@ -274,9 +279,10 @@ A row of emoji that pops up from a button or any element so people can react wit
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Button, ReactionPicker } from '@clera/ui'
 
-          export function StillReactionPicker() {
+          export const StillReactionPicker: FC = () => {
             return (
               <ReactionPicker
                 animation="none"
@@ -304,12 +310,12 @@ A row of emoji that pops up from a button or any element so people can react wit
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { useRef, useState } from 'react'
+          import { useRef, useState, type FC } from 'react'
           import { Button, Card, ReactionPicker, type ReactionPickerProps } from '@clera/ui'
 
           type InteractOutside = NonNullable<ReactionPickerProps['onInteractOutside']>
 
-          export function AnchoredPicker() {
+          export const AnchoredPicker: FC = () => {
             const cardRef = useRef<HTMLDivElement>(null)
             const toggleRef = useRef<HTMLButtonElement>(null)
             const [open, setOpen] = useState(false)

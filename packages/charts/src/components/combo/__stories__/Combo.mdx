@@ -25,9 +25,10 @@ To overlay different series types on a shared category axis.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Combo } from '@clera/charts'
 
-          const Performance = () => (
+          const Performance: FC = () => (
             <Combo
               categories={['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun']}
               yAxes={[
@@ -56,9 +57,10 @@ To overlay different series types on a shared category axis.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Combo } from '@clera/charts'
 
-          const Weather = () => (
+          const Weather: FC = () => (
             <Combo
               categories={['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun']}
               yAxes={[
@@ -88,9 +90,10 @@ To overlay different series types on a shared category axis.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Combo } from '@clera/charts'
 
-          const Growth = () => (
+          const Growth: FC = () => (
             <Combo
               categories={['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun']}
               yAxes={[{ name: 'Users' }]}
@@ -116,9 +119,10 @@ To overlay different series types on a shared category axis.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Combo } from '@clera/charts'
 
-          const Weather = () => (
+          const Weather: FC = () => (
             <Combo
               categories={['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']}
               yAxes={[
@@ -149,15 +153,16 @@ To overlay different series types on a shared category axis.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { useEffect, useMemo, useRef } from 'react'
+          import { useEffect, useMemo, useRef, type FC } from 'react'
+          import type { ECharts } from 'echarts/core'
           import { Combo } from '@clera/charts'
 
           const clock = () => new Date().toLocaleTimeString(undefined, { hour12: false })
           const price = () => +(Math.random() * 10 + 5).toFixed(1)
           const orders = () => Math.round(Math.random() * 1000)
 
-          const Live = () => {
-            const chartRef = useRef(null)
+          const Live: FC = () => {
+            const chartRef = useRef<ECharts | null>(null)
             const seed = useMemo(() => ({
               categories: Array.from({ length: 10 }, clock),
               price: Array.from({ length: 10 }, price),
@@ -189,7 +194,7 @@ To overlay different series types on a shared category axis.
                   { name: 'Dynamic Bar', type: 'bar', yAxis: 'right', data: seed.orders, variant: 'primary' },
                   { name: 'Dynamic Line', type: 'line', data: seed.price, variant: 'warning' },
                 ]}
-                onReady={(chart) => { chartRef.current = chart }}
+                onReady={chart => { chartRef.current = chart }}
               />
             )
           }

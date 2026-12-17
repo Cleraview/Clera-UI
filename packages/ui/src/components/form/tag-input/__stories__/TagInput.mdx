@@ -46,10 +46,10 @@ A `TagInput` collects several short values in one field. People type a value and
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { useState } from 'react'
+          import { useState, type FC } from 'react'
           import { TagInput } from '@clera/ui'
 
-          export function TopicsField() {
+          export const TopicsField: FC = () => {
             const [tags, setTags] = useState(['design', 'tokens'])
 
             return (
@@ -79,7 +79,7 @@ A `TagInput` collects several short values in one field. People type a value and
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { useState } from 'react'
+          import { useState, type FC } from 'react'
           import { TagInput } from '@clera/ui'
 
           const frameworks = [
@@ -89,7 +89,7 @@ A `TagInput` collects several short values in one field. People type a value and
             { value: 'gatsby', label: 'Gatsby', disabled: true },
           ]
 
-          export function FrameworksField() {
+          export const FrameworksField: FC = () => {
             const [tags, setTags] = useState(['next'])
 
             return (
@@ -120,17 +120,24 @@ A `TagInput` collects several short values in one field. People type a value and
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { useState } from 'react'
-          import { TagInput } from '@clera/ui'
+          import { useState, type FC } from 'react'
+          import { TagInput, type TagInputOption } from '@clera/ui'
 
-          export function FrameworksField() {
-            const [tags, setTags] = useState(['astro'])
+          const FRAMEWORKS: TagInputOption[] = [
+            { value: 'astro', label: 'Astro' },
+            { value: 'next', label: 'Next.js' },
+            { value: 'remix', label: 'Remix' },
+            { value: 'sveltekit', label: 'SvelteKit' },
+          ]
+
+          export const FrameworksField: FC = () => {
+            const [tags, setTags] = useState<string[]>(['astro'])
 
             return (
               <TagInput
                 label="Frameworks"
                 placeholder="Pick or type a framework"
-                options={frameworks}
+                options={FRAMEWORKS}
                 allowCustom
                 value={tags}
                 onChange={setTags}
@@ -155,13 +162,13 @@ A `TagInput` collects several short values in one field. People type a value and
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { useState } from 'react'
+          import { useState, type FC } from 'react'
           import { TagInput } from '@clera/ui'
 
           const isEmail = (tag: string) =>
             /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(tag) || 'Enter a valid email address'
 
-          export function InviteField() {
+          export const InviteField: FC = () => {
             const [emails, setEmails] = useState(['daniela@example.com'])
 
             return (
@@ -192,10 +199,10 @@ A `TagInput` collects several short values in one field. People type a value and
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { useState } from 'react'
+          import { useState, type FC } from 'react'
           import { TagInput } from '@clera/ui'
 
-          export function LabelsField() {
+          export const LabelsField: FC = () => {
             const [labels, setLabels] = useState(['urgent', 'billing'])
 
             return (
@@ -225,9 +232,10 @@ A `TagInput` collects several short values in one field. People type a value and
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { TagInput } from '@clera/ui'
 
-          export function TagInputSizes() {
+          export const TagInputSizes: FC = () => {
             return (
               <>
                 <TagInput label="Size sm" inputSize="sm" defaultValue={['design']} />
@@ -253,9 +261,10 @@ A `TagInput` collects several short values in one field. People type a value and
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { TagInput } from '@clera/ui'
 
-          export function TagInputStates() {
+          export const TagInputStates: FC = () => {
             return (
               <>
                 <TagInput label="Topics" defaultValue={['design']} disabled />
@@ -281,13 +290,18 @@ A `TagInput` collects several short values in one field. People type a value and
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Button, Form, TagInput } from '@clera/ui'
 
-          export function TopicsForm() {
+          interface TopicsValues {
+            topics: string[]
+          }
+
+          export const TopicsForm: FC = () => {
             return (
               <Form
                 defaultValues={{ topics: ['design'] }}
-                onSubmit={data => console.log(data.topics)}
+                onSubmit={(data: TopicsValues) => console.log(data.topics)}
               >
                 <Form.Item name="topics">
                   <TagInput label="Topics" fullWidth />
@@ -365,10 +379,10 @@ A `TagInput` collects several short values in one field. People type a value and
     Tags are always strings. Convert at the edge of your component.
 
     <CodeBlock language="tsx" code={`
-      import { useState } from 'react'
+      import { useState, type FC } from 'react'
       import { TagInput } from '@clera/ui'
 
-      export function LinesField() {
+      export const LinesField: FC = () => {
         const [lines, setLines] = useState<number[]>([1, 4])
 
         return (

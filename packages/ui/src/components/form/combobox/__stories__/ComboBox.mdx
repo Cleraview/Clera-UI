@@ -25,7 +25,7 @@ A `ComboBox` combines a text input with a dropdown list, allowing users to selec
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { useState } from 'react'
+          import { useState, type FC } from 'react'
           import { ComboBox } from '@clera/ui'
 
           const frameworks = [
@@ -36,7 +36,7 @@ A `ComboBox` combines a text input with a dropdown list, allowing users to selec
             { value: "astro", label: "Astro" },
           ]
 
-          const ComboBoxDefaultExample = () => {
+          const ComboBoxDefaultExample: FC = () => {
             const [value, setValue] = useState("")
 
             return (
@@ -67,6 +67,7 @@ A `ComboBox` combines a text input with a dropdown list, allowing users to selec
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { ComboBox } from '@clera/ui'
 
           const frameworks = [
@@ -74,7 +75,7 @@ A `ComboBox` combines a text input with a dropdown list, allowing users to selec
             // ...
           ]
 
-          const ComboBoxDisabledExample = () => {
+          const ComboBoxDisabledExample: FC = () => {
             return (
               <ComboBox
                 label="Select Framework"
@@ -102,6 +103,7 @@ A `ComboBox` combines a text input with a dropdown list, allowing users to selec
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { ComboBox } from '@clera/ui'
 
           const frameworks = [
@@ -109,7 +111,7 @@ A `ComboBox` combines a text input with a dropdown list, allowing users to selec
             // ...
           ]
 
-          const ComboBoxErrorExample = () => {
+          const ComboBoxErrorExample: FC = () => {
             return (
               <ComboBox
                 label="Select Framework"

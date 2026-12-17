@@ -32,15 +32,26 @@ import { CodeBlock } from "@clera/docs"
     ## **Usage**
 
     <CodeBlock code={`
+      import type { FC } from 'react'
       import { useElementSize } from '@clera/ui/hooks'
 
-      const Gallery = ({ images }) => {
+      interface GalleryImage {
+        id: string
+        src: string
+        alt: string
+      }
+
+      interface GalleryProps {
+        images: GalleryImage[]
+      }
+
+      const Gallery: FC<GalleryProps> = ({ images }) => {
         const [ref, { width }] = useElementSize<HTMLDivElement>()
         const columns = Math.max(1, Math.floor(width / 200))
 
         return (
           <div ref={ref} style={{ gridTemplateColumns: \`repeat(\${columns}, 1fr)\` }}>
-            {images.map(image => <img key={image.id} src={image.src} />)}
+            {images.map(image => <img key={image.id} src={image.src} alt={image.alt} />)}
           </div>
         )
       }

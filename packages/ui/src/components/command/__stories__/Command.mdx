@@ -25,21 +25,11 @@ A `Command` is a powerful and flexible component for building command palettes, 
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { useState, useEffect } from 'react'
-          import {
-            Command,
-            CommandDialog,
-            CommandInput,
-            CommandList,
-            CommandEmpty,
-            CommandGroup,
-            CommandItem,
-            CommandMenu,
-            CommandMenuGroup,
-          } from '@clera/ui'
+          import { useState, useEffect, type FC } from 'react'
+          import { Button, CommandDialog, CommandMenu, type CommandMenuGroup } from '@clera/ui'
           import { FiCalendar, FiHome, FiUser, FiSettings } from 'react-icons/fi'
 
-          const CommandDialogExample = () => {
+          const CommandDialogExample: FC = () => {
             const [open, setOpen] = useState(false)
             const [selectedValue, setSelectedValue] = useState('')
 
@@ -147,7 +137,7 @@ A `Command` is a powerful and flexible component for building command palettes, 
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { useState } from 'react'
+          import { useState, type FC } from 'react'
           import {
             Command,
             CommandInput,
@@ -160,7 +150,7 @@ A `Command` is a powerful and flexible component for building command palettes, 
           } from '@clera/ui'
           import { FiCalendar, FiHome } from 'react-icons/fi'
 
-          const StaticCommandMenuExample = () => {
+          const StaticCommandMenuExample: FC = () => {
             const [selectedValue, setSelectedValue] = useState('')
 
             const menuGroups: CommandMenuGroup[] = [
@@ -218,15 +208,11 @@ A `Command` is a powerful and flexible component for building command palettes, 
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { useState } from 'react'
-          import {
-            Command,
-            CommandMenu,
-            CommandMenuGroup,
-          } from '@clera/ui'
+          import { useState, type FC } from 'react'
+          import { Command, CommandMenu, type CommandMenuGroup } from '@clera/ui'
           import { FiCalendar, FiHome } from 'react-icons/fi'
 
-          const SizedItemsExample = () => {
+          const SizedItemsExample: FC = () => {
             const [selectedValue, setSelectedValue] = useState('')
 
             const menuGroups: CommandMenuGroup[] = [
@@ -252,30 +238,9 @@ A `Command` is a powerful and flexible component for building command palettes, 
             ]
 
             return (
-              <div className="flex flex-col gap-space-md w-full max-w-sm">
+              <div className="flex w-full max-w-sm flex-col gap-space-md">
                 <Command>
-                  <CommandMenu
-                    groups={menuGroups}
-                    placeholder="Small items (xs)..."
-                    size="xs"
-                    value={selectedValue}
-                  />
-                </Command>
-                <Command>
-                  <CommandMenu
-                    groups={menuGroups}
-                    placeholder="Medium items (sm)..."
-                    size="sm"
-                    value={selectedValue}
-                  />
-                </Command>
-                <Command>
-                  <CommandMenu
-                    groups={menuGroups}
-                    placeholder="Default items (md)..."
-                    size="md"
-                    value={selectedValue}
-                  />
+                  <CommandMenu groups={menuGroups} placeholder="Search..." value={selectedValue} />
                 </Command>
               </div>
             )
@@ -299,7 +264,7 @@ A `Command` is a powerful and flexible component for building command palettes, 
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { useState } from 'react'
+          import { useState, type FC } from 'react'
           import {
             Command,
             CommandMenu,
@@ -307,7 +272,7 @@ A `Command` is a powerful and flexible component for building command palettes, 
           } from '@clera/ui'
           import { FiCalendar, FiHome, FiUser } from 'react-icons/fi'
 
-          const ControlledSelectionExample = () => {
+          const ControlledSelectionExample: FC = () => {
             const [selectedValue, setSelectedValue] = useState('calendar')
 
             const menuGroups: CommandMenuGroup[] = [
@@ -377,34 +342,21 @@ A `Command` is a powerful and flexible component for building command palettes, 
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { useState, useEffect } from 'react'
+          import { useState, useEffect, type FC } from 'react'
+          import { Button, CommandDialog, CommandMenu, type CommandMenuGroup } from '@clera/ui'
           import {
-            CommandDialog,
-            CommandMenu,
-            CommandMenuGroup,
-          } from '@clera/ui'
-          import {
-            FiFilePlus,
-            FiFolder,
-            FiSave,
-            FiPrinter,
-            FiEdit,
-            FiScissors,
             FiCopy,
-            FiFile,
-            FiTrash,
-            FiCommand,
-            FiSearch,
+            FiEdit,
+            FiFilePlus,
             FiMaximize,
+            FiPrinter,
+            FiSave,
+            FiSearch,
             FiSidebar,
-            FiBox,
-            FiChevronsRight,
-            FiGitPullRequest,
-            FiHelpCircle,
-            FiSettings,
+            FiTrash,
           } from 'react-icons/fi'
 
-          const KeyboardShortcutsExample = () => {
+          const KeyboardShortcutsExample: FC = () => {
             const [open, setOpen] = useState(false)
             const [selectedValue, setSelectedValue] = useState('')
 
@@ -795,9 +747,14 @@ A `Command` is a powerful and flexible component for building command palettes, 
     Use `useEffect` with a global `keydown` event listener:
 
     <CodeBlock language="tsx" code={`
-        import { useEffect, useState } from 'react'
+        import { useEffect, useState, type FC } from 'react'
+        import { CommandDialog, CommandMenu, type CommandMenuGroup } from '@clera/ui'
 
-        const MyApp = () => {
+        interface MyAppProps {
+          menuGroups: CommandMenuGroup[]
+        }
+
+        const MyApp: FC<MyAppProps> = ({ menuGroups }) => {
           const [open, setOpen] = useState(false)
 
           useEffect(() => {
@@ -813,11 +770,9 @@ A `Command` is a powerful and flexible component for building command palettes, 
           }, [])
 
           return (
-            <>
-              <CommandDialog open={open} onOpenChange={setOpen}>
-                <CommandMenu groups={menuGroups} />
-              </CommandDialog>
-            </>
+            <CommandDialog open={open} onOpenChange={setOpen}>
+              <CommandMenu groups={menuGroups} />
+            </CommandDialog>
           )
         }
       `} />

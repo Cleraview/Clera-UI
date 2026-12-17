@@ -25,9 +25,15 @@ To correlate several series on different scales.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { LinePanels } from '@clera/charts'
+          import type { FC } from 'react'
+          import { LinePanels, type LinePoint } from '@clera/charts'
 
-          const Hydrology = ({ flow, rain }) => (
+          interface HydrologyProps {
+            flow: LinePoint[]
+            rain: LinePoint[]
+          }
+
+          const Hydrology: FC<HydrologyProps> = ({ flow, rain }) => (
             <LinePanels
               xAxisType="time"
               area="gradient"
@@ -54,9 +60,16 @@ To correlate several series on different scales.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { LinePanels } from '@clera/charts'
+          import type { FC } from 'react'
+          import { LinePanels, type LinePoint } from '@clera/charts'
 
-          const Metrics = ({ cpu, mem, net }) => (
+          interface MetricsProps {
+            cpu: LinePoint[]
+            mem: LinePoint[]
+            net: LinePoint[]
+          }
+
+          const Metrics: FC<MetricsProps> = ({ cpu, mem, net }) => (
             <LinePanels
               xAxisType="time"
               curve="smooth"

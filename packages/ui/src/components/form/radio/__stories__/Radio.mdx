@@ -23,10 +23,10 @@ The `Radio` component represents a single choice input. It is intended for use b
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { useState } from 'react'
+          import { useState, type FC } from 'react'
           import { Radio } from '@clera/ui'
 
-          const Example = () => {
+          const Example: FC = () => {
             const [value, setValue] = useState('one')
             return (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
@@ -48,9 +48,10 @@ The `Radio` component represents a single choice input. It is intended for use b
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Radio } from '@clera/ui'
 
-          const Example = () => <Radio label="Standalone" value="single" />
+          const Example: FC = () => <Radio label="Standalone" value="single" />
         `} />
       </Canvas.Source>
     </Canvas>
@@ -66,9 +67,10 @@ The `Radio` component represents a single choice input. It is intended for use b
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { RadioGroup } from '@clera/ui'
 
-          export function BillingRadios() {
+          export const BillingRadios: FC = () => {
             return (
               <RadioGroup
                 name="billing"
@@ -95,11 +97,11 @@ The `Radio` component represents a single choice input. It is intended for use b
   
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { useState } from 'react'
+          import { useState, type FC } from 'react'
           import { Radio } from '@clera/ui'
-          import PromoVipIcon from '@/assets/images/promo-vip.svg'
+          import PromoVipIcon from './promo-vip.svg'
 
-          const Example = () => {
+          const Example: FC = () => {
             const [value, setValue] = useState('vip')
 
             return (

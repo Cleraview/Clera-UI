@@ -25,9 +25,10 @@ To plot bars on a circular (polar) coordinate system.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { PolarBar } from '@clera/charts'
 
-          const Commits = () => (
+          const Commits: FC = () => (
             <PolarBar
               orientation="angular"
               palette="categorical"
@@ -59,9 +60,10 @@ To plot bars on a circular (polar) coordinate system.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { PolarBar } from '@clera/charts'
 
-          const Traffic = () => (
+          const Traffic: FC = () => (
             <PolarBar
               orientation="angular"
               stacked
@@ -90,9 +92,10 @@ To plot bars on a circular (polar) coordinate system.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { PolarBar } from '@clera/charts'
 
-          const Usage = () => (
+          const Usage: FC = () => (
             <PolarBar
               orientation="radial"
               palette="categorical"
@@ -123,9 +126,10 @@ To plot bars on a circular (polar) coordinate system.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { PolarBar } from '@clera/charts'
 
-          const Usage = () => (
+          const Usage: FC = () => (
             <PolarBar
               orientation="radial"
               palette="categorical"
@@ -156,7 +160,8 @@ To plot bars on a circular (polar) coordinate system.
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { useEffect, useRef } from 'react'
+          import { useEffect, useRef, type FC } from 'react'
+          import type { ECharts } from 'echarts/core'
           import { PolarBar } from '@clera/charts'
 
           const twoPolar = {
@@ -172,10 +177,11 @@ To plot bars on a circular (polar) coordinate system.
             ],
           }
 
-          const Usage = () => {
-            const chartRef = useRef(null)
+          const Usage: FC = () => {
+            const chartRef = useRef<ECharts | null>(null)
             useEffect(() => {
               const chart = chartRef.current
+              if (!chart) return
               const { tooltip } = chart.getOption()
               chart.setOption({ ...twoPolar, tooltip }, true)
             }, [])
@@ -188,7 +194,7 @@ To plot bars on a circular (polar) coordinate system.
                   { label: 'S2', value: 2 },
                   { label: 'S3', value: 3 },
                 ]}
-                onReady={(chart) => { chartRef.current = chart }}
+                onReady={chart => { chartRef.current = chart }}
               />
             )
           }

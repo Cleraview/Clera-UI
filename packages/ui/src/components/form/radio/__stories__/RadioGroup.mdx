@@ -25,9 +25,10 @@ A component for selecting a single option from a set of choices. It is typically
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { Radio } from '@clera/ui'
 
-          const RadioExample = () => {
+          const RadioExample: FC = () => {
             return <Radio 
               label="Option 1"
               name="example"
@@ -46,10 +47,10 @@ A component for selecting a single option from a set of choices. It is typically
 
     <Canvas.Source>
       <Source className="my-0!" dark code={`
-        import { useState } from 'react'
+        import { useState, type FC } from 'react'
         import { RadioGroup } from '@clera/ui'
-        import PromoSaleIcon from '@/assets/images/promo-sale.svg'
-        import PromoVipIcon from '@/assets/images/promo-vip.svg'
+        import PromoSaleIcon from './promo-sale.svg'
+        import PromoVipIcon from './promo-vip.svg'
 
         const promoOptions = [
           { label: 'No Promotion', value: 'none' },
@@ -73,7 +74,7 @@ A component for selecting a single option from a set of choices. It is typically
           },
         ]
 
-        const Example = () => {
+        const Example: FC = () => {
           const [value, setValue] = useState('none')
           return <RadioGroup name="promotion" value={value} onChange={setValue} options={promoOptions} />
         }
@@ -144,7 +145,7 @@ A component for selecting a single option from a set of choices. It is typically
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { useState } from 'react'
+          import { useState, type FC } from 'react'
           import { RadioGroup } from '@clera/ui'
 
           const options = [
@@ -153,7 +154,7 @@ A component for selecting a single option from a set of choices. It is typically
             { label: 'Lifetime', value: 'lifetime' },
           ]
 
-          const Example = () => {
+          const Example: FC = () => {
             const [value, setValue] = useState('monthly')
             return <RadioGroup value={value} onChange={setValue} name="billingCycle" options={options} />
           }

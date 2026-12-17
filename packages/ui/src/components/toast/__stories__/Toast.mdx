@@ -23,9 +23,10 @@ A transient, non-blocking notification used to surface short status or feedback 
 
       <Canvas.Source>
         <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
           import { customToast, SonnerToaster } from '@clera/ui'
 
-          const ToastBasicExample = () => {
+          const ToastBasicExample: FC = () => {
             return (
               <>
                 <button
@@ -154,11 +155,14 @@ A transient, non-blocking notification used to surface short status or feedback 
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { useState } from 'react'
-          import { customToast } from '@clera/ui'
-          import { Button } from '@clera/ui'
+          import { useState, type FC } from 'react'
+          import { Button, customToast } from '@clera/ui'
 
-          const SaveExample = () => {
+          interface SaveExampleProps {
+            saveChanges: () => Promise<void>
+          }
+
+          const SaveExample: FC<SaveExampleProps> = ({ saveChanges }) => {
             const [loading, setLoading] = useState(false)
 
             const triggerSave = () =>
@@ -166,7 +170,6 @@ A transient, non-blocking notification used to surface short status or feedback 
                 description: 'Click "Save" to persist your edits.',
                 action: {
                   label: 'Save',
-                  // Wrap onClick to drive the external Button's loading state.
                   onClick: async () => {
                     setLoading(true)
                     try {
@@ -333,9 +336,10 @@ A transient, non-blocking notification used to surface short status or feedback 
     Toasts are triggered imperatively via the `customToast(title, options)` helper. Mount `<SonnerToaster />` once in your app so toasts have a host to render into.
 
     <CodeBlock language="tsx" code={`
+        import type { FC } from 'react'
         import { customToast, SonnerToaster } from '@clera/ui'
 
-        const App = () => (
+        const App: FC = () => (
           <>
             <button onClick={() => customToast('Saved')}>Save</button>
             <SonnerToaster />

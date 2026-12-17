@@ -25,10 +25,10 @@ A component for toggling between two states, typically "on" and "off". It is com
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          import { useState } from 'react'
+          import { useState, type FC } from 'react'
           import { Switch } from '@clera/ui'
 
-          const SwitchExample = () => {
+          const SwitchExample: FC = () => {
             const [checked, setChecked] = useState(false)
             return <Switch checked={checked} onChange={setChecked} />
           }

@@ -23,9 +23,10 @@ A ring that fills as a task moves along, with room for the value or an icon in t
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
           import { ProgressCircle } from '@clera/ui'
 
-          const ProgressCircleExample = () => {
+          const ProgressCircleExample: FC = () => {
             return <ProgressCircle value={64} showValue aria-label="Upload progress" />
           }
         `} />

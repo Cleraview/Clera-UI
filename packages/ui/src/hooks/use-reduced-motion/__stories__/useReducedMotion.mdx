@@ -32,9 +32,11 @@ import { CodeBlock } from "@clera/docs"
     Swap motion for an instant change rather than removing feedback completely.
 
     <CodeBlock code={`
+      import type { FC } from 'react'
+      import { Button } from '@clera/ui'
       import { useReducedMotion } from '@clera/ui/hooks'
 
-      const ScrollToTop = () => {
+      const ScrollToTop: FC = () => {
         const reduced = useReducedMotion()
         return (
           <Button onClick={() => window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' })}>
