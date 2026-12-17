@@ -1,6 +1,7 @@
+import React from 'react'
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { DocTab, DocTabs } from '../DocTabs'
+import { DocTab, DocTabs, useDocTabActive } from '../DocTabs'
 import { TableOfContents } from '../TableOfContents'
 
 const renderTabs = () =>
@@ -116,6 +117,54 @@ describe('DocTabs', () => {
     )
     await userEvent.click(screen.getByRole('tab', { name: 'B' }))
     expect(window.location.hash).toBe('')
+  })
+
+  it('keeps a visited panel mounted and hidden after switching away', async () => {
+    const unmount = jest.fn()
+    const Probe = () => {
+      React.useEffect(() => unmount, [])
+      return <p>Probe</p>
+    }
+    render(
+      <DocTabs>
+        <DocTab id="examples" label="Examples">
+          <Probe />
+        </DocTab>
+        <DocTab id="usage" label="Usage">
+          <p>Usage body</p>
+        </DocTab>
+      </DocTabs>
+    )
+    await userEvent.click(screen.getByRole('tab', { name: 'Usage' }))
+    expect(unmount).not.toHaveBeenCalled()
+    expect(
+      screen.getByText('Probe').closest('[role="tabpanel"]')
+    ).toHaveAttribute('hidden')
+    expect(screen.getByRole('tabpanel')).toHaveTextContent('Usage body')
+  })
+
+  it('does not mount a tab until it is opened', () => {
+    renderTabs()
+    expect(screen.queryByText('When to use')).not.toBeInTheDocument()
+  })
+
+  it('tells each panel whether it is the active one', async () => {
+    const Status = ({ name }: { name: string }) => (
+      <p>{`${name} ${useDocTabActive() ? 'active' : 'idle'}`}</p>
+    )
+    render(
+      <DocTabs>
+        <DocTab id="a" label="A">
+          <Status name="a" />
+        </DocTab>
+        <DocTab id="b" label="B">
+          <Status name="b" />
+        </DocTab>
+      </DocTabs>
+    )
+    await userEvent.click(screen.getByRole('tab', { name: 'B' }))
+    expect(screen.getByText('a idle')).toBeInTheDocument()
+    expect(screen.getByText('b active')).toBeInTheDocument()
   })
 
   describe('desktop only tabs', () => {

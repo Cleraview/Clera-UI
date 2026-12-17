@@ -26,6 +26,7 @@ import {
   isActionArg,
   summarizePayload,
 } from '../../utils/playground'
+import { useDocTabActive } from '../DocTabs'
 import { activeItemClass, focusRingClass } from '../layout'
 import { ActionsPanel } from './ActionsPanel'
 import { CodePanel } from './CodePanel'
@@ -123,6 +124,7 @@ const prefersDark = () =>
 
 export const Playground: React.FC<PlaygroundProps> = ({ of, height = 360 }) => {
   const { theme } = useTheme()
+  const tabActive = useDocTabActive()
   const {
     channel,
     args,
@@ -171,9 +173,10 @@ export const Playground: React.FC<PlaygroundProps> = ({ of, height = 360 }) => {
   }, [args, parameters, argTypes, updateArgs])
 
   useEffect(() => {
+    if (!tabActive) return
     channel.emit(PLAYGROUND_EVENT, { active: true })
     return () => channel.emit(PLAYGROUND_EVENT, { active: false })
-  }, [channel])
+  }, [channel, tabActive])
 
   useEffect(() => {
     const onAction = (event: {

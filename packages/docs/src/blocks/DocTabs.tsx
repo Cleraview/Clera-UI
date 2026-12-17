@@ -1,4 +1,12 @@
-import React, { useEffect, useId, useMemo, useRef, useState } from 'react'
+import React, {
+  createContext,
+  useContext,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import { cn } from '@ui/utils/tailwind'
 import { useIsomorphicLayoutEffect } from '@ui/hooks/use-isomorphic-layout-effect'
 import {
@@ -16,6 +24,10 @@ export interface DocTabProps {
   desktopOnly?: boolean
   wide?: boolean
 }
+
+const DocTabActiveContext = createContext(true)
+
+export const useDocTabActive = () => useContext(DocTabActiveContext)
 
 export const DocTab: React.FC<DocTabProps> = ({ children }) => <>{children}</>
 
@@ -73,6 +85,9 @@ export const DocTabs: React.FC<DocTabsProps> = ({
   }, [children, desktop])
   const [active, setActive] = useState(defaultTab ?? tabs[0]?.props.id)
   const [pendingHeading, setPendingHeading] = useState<string | null>(null)
+  const [visited, setVisited] = useState<ReadonlySet<string>>(
+    () => new Set(active ? [active] : [])
+  )
   const baseId = useId()
   const listRef = useRef<HTMLDivElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
@@ -144,7 +159,15 @@ export const DocTabs: React.FC<DocTabsProps> = ({
   }
 
   const current = tabs.find(tab => tab.props.id === active) ?? tabs[0]
+  const currentId = current?.props.id
   const wide = Boolean(current?.props.wide)
+
+  useIsomorphicLayoutEffect(() => {
+    if (!currentId) return
+    setVisited(previous =>
+      previous.has(currentId) ? previous : new Set(previous).add(currentId)
+    )
+  }, [currentId])
 
   return (
     <div data-doc-tabs="" data-wide={wide || undefined} className={className}>
@@ -184,18 +207,27 @@ export const DocTabs: React.FC<DocTabsProps> = ({
         {!wide && <div aria-hidden className={docsColumns.side} />}
       </div>
 
-      {current ? (
-        <div
-          ref={panelRef}
-          key={current.props.id}
-          role="tabpanel"
-          id={`${baseId}-panel-${current.props.id}`}
-          aria-labelledby={`${baseId}-tab-${current.props.id}`}
-          className="[&_h2:first-child]:mt-space-md!"
-        >
-          {current}
-        </div>
-      ) : null}
+      <div ref={panelRef}>
+        {tabs.map(tab => {
+          const { id } = tab.props
+          const selected = tab === current
+          if (!selected && !visited.has(id)) return null
+          return (
+            <div
+              key={id}
+              role="tabpanel"
+              id={`${baseId}-panel-${id}`}
+              aria-labelledby={`${baseId}-tab-${id}`}
+              hidden={!selected}
+              className="[&_h2:first-child]:mt-space-md!"
+            >
+              <DocTabActiveContext.Provider value={selected}>
+                {tab}
+              </DocTabActiveContext.Provider>
+            </div>
+          )
+        })}
+      </div>
     </div>
   )
 }
