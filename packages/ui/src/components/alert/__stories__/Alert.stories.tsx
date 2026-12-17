@@ -11,8 +11,41 @@ const meta: Meta<typeof Alert> = {
   component: Alert,
   parameters: {
     layout: 'centered',
+    playground: {
+      code: {
+        props: {
+          icon: {
+            none: null,
+            info: {
+              jsx: '<AiOutlineInfoCircle />',
+              imports: ["import { AiOutlineInfoCircle } from 'react-icons/ai'"],
+            },
+            account: {
+              jsx: '<AiFillAccountBook />',
+              imports: ["import { AiFillAccountBook } from 'react-icons/ai'"],
+            },
+            disabled: {
+              jsx: '<MdDisabledByDefault />',
+              imports: ["import { MdDisabledByDefault } from 'react-icons/md'"],
+            },
+          },
+        },
+      },
+      actions: {
+        onClose: {
+          run: ({ restore }: { restore: (label: string) => void }) =>
+            restore('Show alert again'),
+          code: {
+            imports: ["import { useState } from 'react'"],
+            hooks: ['const [open, setOpen] = useState(true)'],
+            guard: 'if (!open) return null',
+            handler: '() => setOpen(false)',
+          },
+        },
+      },
+    },
   },
-  tags: ['dev'],
+  tags: ['dev', 'docs-playground'],
   args: {
     variant: 'primary',
     icon: 'info',

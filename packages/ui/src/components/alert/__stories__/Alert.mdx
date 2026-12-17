@@ -2,7 +2,7 @@ import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
 import config from "@/config/site"
 import * as AlertStories from "./Alert.stories"
-import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { BannerScene, BillingNoticeScene, MatchingVariantPreview, ShortAlertPreview, SingleAlertPreview, StackedAlertsPreview, WordyAlertPreview, WrongVariantPreview } from "@/components/alert/__stories__/alertUsage"
 
 <Meta title="UI/Alert" of={AlertStories} />
@@ -609,20 +609,7 @@ Displays an important, time-sensitive message to the user.
         { id: "accessibility", label: "Accessibility" },
         {
           id: "faq",
-          label: "FAQ",
-          children: [
-            {
-              id: "what-are-the-different-alert-variants-available",
-              label: "What are the different alert variants available?",
-              children: [
-                { id: "how-do-i-add-a-title-to-an-alert", label: "How do I add a title to an alert?" },
-                { id: "how-do-i-add-a-description-to-an-alert", label: "How do I add a description to an alert?" },
-                { id: "how-do-i-make-an-alert-closable", label: "How do I make an alert closable?" },
-                { id: "can-i-customize-the-icon-used-in-the-alert", label: "Can I customize the icon used in the alert?" },
-                { id: "how-do-i-handle-the-alert-being-closed", label: "How do I handle the alert being closed?" }
-              ]
-            }
-          ]
+          label: "FAQ"
         }
       ]}
     />
@@ -757,6 +744,10 @@ Displays an important, time-sensitive message to the user.
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={AlertStories.Solid} />
 </DocTab>
 
 </DocTabs>
