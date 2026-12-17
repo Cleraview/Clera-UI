@@ -78,7 +78,7 @@ const CONTROL_KINDS: Record<string, PlaygroundControlKind> = {
   file: 'json',
 }
 
-export const controlType = (argType: PlaygroundArgType): string | undefined => {
+const controlType = (argType: PlaygroundArgType): string | undefined => {
   const { control } = argType
   if (!control) return undefined
   return typeof control === 'string' ? control : control.type
@@ -145,7 +145,7 @@ const decodeEntities = (text: string) =>
     .replace(/&#39;/g, "'")
     .replace(/&amp;/g, '&')
 
-export const plainText = (html = '') =>
+const plainText = (html = '') =>
   decodeEntities(html.replace(/<[^>]+>/g, ''))
     .replace(/\s+/g, ' ')
     .trim()
@@ -245,7 +245,8 @@ const formatProp = (name: string, value: unknown): string | null => {
   return null
 }
 
-const IMPORT_PATTERN = /^import\s+\{\s*([^}]+?)\s*\}\s+from\s+['"]([^'"]+)['"]/
+const IMPORT_PATTERN =
+  /^import\s+(type\s+)?\{\s*([^}]+?)\s*\}\s+from\s+['"]([^'"]+)['"]/
 
 export const mergeImports = (lines: string[]): string[] => {
   const named = new Map<string, Set<string>>()
@@ -256,9 +257,15 @@ export const mergeImports = (lines: string[]): string[] => {
       if (!others.includes(line)) others.push(line)
       return
     }
-    const [, names, source] = match
+    const [, typeOnly, names, source] = match
     const set = named.get(source) ?? new Set<string>()
-    names.split(',').forEach(item => set.add(item.trim()))
+    names
+      .split(',')
+      .map(item => item.trim())
+      .filter(Boolean)
+      .forEach(item =>
+        set.add(typeOnly && !item.startsWith('type ') ? `type ${item}` : item)
+      )
     named.set(source, set)
   })
   const rank = (source: string) =>
@@ -266,13 +273,17 @@ export const mergeImports = (lines: string[]): string[] => {
   const sorted = [...named.entries()].sort(
     ([a], [b]) => rank(a) - rank(b) || a.localeCompare(b)
   )
-  return [
-    ...sorted.map(
-      ([source, names]) =>
-        `import { ${[...names].sort().join(', ')} } from '${source}'`
-    ),
-    ...others,
-  ]
+  const bare = (name: string) => name.replace(/^type\s+/, '')
+  const format = (source: string, names: Set<string>) => {
+    const list = [...names].sort((a, b) =>
+      bare(a) < bare(b) ? -1 : bare(a) > bare(b) ? 1 : 0
+    )
+    const allTypes = list.every(name => name.startsWith('type '))
+    return allTypes
+      ? `import type { ${list.map(bare).join(', ')} } from '${source}'`
+      : `import { ${list.join(', ')} } from '${source}'`
+  }
+  return [...sorted.map(([source, names]) => format(source, names)), ...others]
 }
 
 export const buildPlaygroundCode = ({
@@ -285,6 +296,7 @@ export const buildPlaygroundCode = ({
   if (code.template) return code.template(args)
   const name = code.component ?? component
   const imports = [
+    "import type { FC } from 'react'",
     `import { ${name} } from '${code.importPath ?? '@clera/ui'}'`,
     ...(code.imports ?? []),
   ]
@@ -417,7 +429,7 @@ export const buildPlaygroundCode = ({
   return [
     ...mergeImports(imports),
     '',
-    `export function ${name}Example() {`,
+    `export const ${name}Example: FC = () => {`,
     ...body,
     '}',
     '',

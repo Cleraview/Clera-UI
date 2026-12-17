@@ -206,7 +206,7 @@ describe('Playground', () => {
     await openPanel(/Code/)
     const code = screen.getByTestId('playground-code')
     expect(within(code).getByText('Install the package')).toBeInTheDocument()
-    expect(code).toHaveTextContent('export function AlertExample()')
+    expect(code).toHaveTextContent('export const AlertExample: FC = () =>')
     expect(code).toHaveTextContent('onClose={() => setOpen(false)}')
   })
 

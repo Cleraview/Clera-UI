@@ -102,6 +102,19 @@ describe('mergeImports', () => {
       "import { AiOutlineInfoCircle } from 'react-icons/ai'",
     ])
   })
+
+  it('folds type-only names into a value import or keeps a type import', () => {
+    expect(
+      mergeImports([
+        "import type { FC } from 'react'",
+        "import { useState } from 'react'",
+        "import type { DropdownItemDef } from '@clera/ui'",
+      ])
+    ).toEqual([
+      "import { type FC, useState } from 'react'",
+      "import type { DropdownItemDef } from '@clera/ui'",
+    ])
+  })
 })
 
 describe('buildPlaygroundCode', () => {
@@ -123,9 +136,10 @@ describe('buildPlaygroundCode', () => {
       })
     ).toBe(
       [
+        "import type { FC } from 'react'",
         "import { Alert } from '@clera/ui'",
         '',
-        'export function AlertExample() {',
+        'export const AlertExample: FC = () => {',
         '  return (',
         '    <Alert />',
         '  )',
@@ -168,11 +182,11 @@ describe('buildPlaygroundCode', () => {
     })
     expect(code).toBe(
       [
-        "import { useState } from 'react'",
+        "import { type FC, useState } from 'react'",
         "import { Alert } from '@clera/ui'",
         "import { AiOutlineInfoCircle } from 'react-icons/ai'",
         '',
-        'export function AlertExample() {',
+        'export const AlertExample: FC = () => {',
         '  const [dismissed, setDismissed] = useState(false)',
         '',
         '  if (dismissed) return null',
@@ -261,10 +275,10 @@ describe('buildPlaygroundCode', () => {
     })
     expect(code).toBe(
       [
-        "import { useState } from 'react'",
+        "import { type FC, useState } from 'react'",
         "import { Button, Dialog } from '@clera/ui'",
         '',
-        'export function DialogExample() {',
+        'export const DialogExample: FC = () => {',
         '  const [open, setOpen] = useState(true)',
         '',
         '  return (',

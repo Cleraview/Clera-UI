@@ -65,26 +65,31 @@ export function toCode(
   component: string,
   args: Record<string, unknown> = {}
 ): string {
+  const pad = INDENT.repeat(2)
   const props = Object.entries(args)
     .map(([key, value]) => {
       if (typeof value === 'function' || value === undefined) return null
-      if (value === true) return `${INDENT}${key}`
+      if (value === true) return `${pad}${key}`
       if (value === false) return null
 
-      const serialized = serialize(value, 1)
+      const serialized = serialize(value, 2)
       if (serialized === null) return null
-      if (typeof value === 'string') return `${INDENT}${key}=${serialized}`
-      return `${INDENT}${key}={${serialized}}`
+      if (typeof value === 'string')
+        return `${pad}${key}=${JSON.stringify(value)}`
+      return `${pad}${key}={${serialized}}`
     })
     .filter((prop): prop is string => prop !== null)
 
-  if (props.length === 0) return `<${component} />`
+  const element = props.length
+    ? [`${INDENT}<${component}`, ...props, `${INDENT}/>`]
+    : [`${INDENT}<${component} />`]
 
   return [
+    "import type { FC } from 'react'",
     `import { ${component} } from '@clera/charts'`,
     '',
-    `<${component}`,
-    ...props,
-    '/>',
+    `export const ${component}Example: FC = () => (`,
+    ...element,
+    ')',
   ].join('\n')
 }

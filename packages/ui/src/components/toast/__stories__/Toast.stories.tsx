@@ -506,10 +506,11 @@ const toastCode = (args: Record<string, unknown>) => {
       ]
     : [`customToast(${JSON.stringify(title)})`]
   return [
+    "import type { FC } from 'react'",
     "import { Button, SonnerToaster, customToast } from '@clera/ui'",
     ...(icon ? [`import { ${icon[0]} } from '${icon[1]}'`] : []),
     '',
-    'export function ToastExample() {',
+    'export const ToastExample: FC = () => {',
     '  const notify = () =>',
     ...call.map(line => `    ${line}`),
     '',
