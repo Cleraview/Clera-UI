@@ -284,7 +284,7 @@ const Calendar: React.FC<CalendarProps> = ({
     modifiersClassNames: {
       weekend: 'text-ds-destructive',
       outside:
-        '[&:not([data-selected="true"])]:text-ds-subtlest/40 [&:not([data-selected="true"])]:font-thin',
+        '[&:not([data-selected="true"])]:text-ds-subtlest [&:not([data-selected="true"])]:font-normal',
     },
     ...options,
   } as Partial<DayPickerProps>

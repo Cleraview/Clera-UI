@@ -46,16 +46,16 @@ export const optionClass = 'bg-ds-default'
 import type { ClassNames } from 'react-day-picker'
 
 const selectedDay =
-  'bg-ds-primary-bold hover:bg-ds-primary-bold-hovered! text-ds-inverse! dark:text-ds-default!'
+  'bg-ds-primary-bold hover:bg-ds-primary-bold-hovered! text-ds-inverse!'
 
 export const getClassNamesCommon = (
   mode: string,
   isSameDayInRange?: boolean
 ): Partial<ClassNames> => ({
   chevron: 'hover:bg-ds-input-hovered transition',
-  outside: 'text-ds-subtlest/20 font-thin',
+  outside: 'text-ds-subtlest font-normal',
   disabled:
-    'hover:bg-transparent text-ds-subtle/30! [&>button]:cursor-not-allowed!',
+    'hover:bg-transparent text-ds-disabled! [&>button]:cursor-not-allowed!',
   day: cn(
     controlClass('md', 'square', 'text'),
     'text-ds-default transition font-semibold',
