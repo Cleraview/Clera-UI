@@ -11,6 +11,7 @@ import { FaGithub } from 'react-icons/fa'
 import { WiMoonAltThirdQuarter } from 'react-icons/wi'
 import { light, dark } from '../theme'
 import { SearchPalette } from './SearchPalette'
+import { AnnouncementBar } from './AnnouncementBar'
 import { cn } from '@clera/ui/utils'
 
 export const ADDON_ID = 'custom-header'
@@ -264,6 +265,7 @@ export const ManagerHeader = () => {
 
   return (
     <div className="manager-header">
+      <AnnouncementBar />
       {typeof document !== 'undefined' &&
         createPortal(
           <button

@@ -1,9 +1,10 @@
 import type React from 'react'
 import type { Decorator } from '@storybook/nextjs'
 import { ThemeProvider } from '@clera/ui/theme'
-import { chartLayoutDecorator } from '@clera/docs'
+import { chartLayoutDecorator, NoticeHeading, NoticeTitle } from '@clera/docs'
 import { withThemeProvider } from './decorator/withThemeProvider'
 import { DocsContainerArgs, DocWrapper } from './components/DocWrapper'
+import { SITE_NOTICES } from './siteNotices'
 import '@clera/ui/styles/satoshi.css'
 import '@clera/ui/styles/jetbrains-mono.css'
 import '@clera/ui/styles/prose.css'
@@ -25,6 +26,7 @@ const preview: PreviewConfig = {
       },
     },
     layout: 'centered',
+    siteNotices: SITE_NOTICES,
     controls: {
       sort: 'alpha',
       expanded: true,
@@ -48,10 +50,15 @@ const preview: PreviewConfig = {
           'Hooks',
           'Charts',
           ['Overview', '*'],
+          'Guides',
         ],
       },
     },
     docs: {
+      components: {
+        h1: NoticeTitle,
+        h2: NoticeHeading,
+      },
       container: ({ children, context }: DocsContainerArgs): React.ReactElement => {
         return (
           <ThemeProvider>

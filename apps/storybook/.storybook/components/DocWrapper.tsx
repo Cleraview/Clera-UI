@@ -1,7 +1,9 @@
-import { useLayoutEffect } from 'react'
+import { useCallback, useLayoutEffect, useMemo } from 'react'
+import { SELECT_STORY } from 'storybook/internal/core-events'
 import type React from 'react'
 import { DocsContainer } from '@storybook/addon-docs/blocks'
 import { useTheme, getInitialTheme, THEME_STORAGE_KEY } from '@clera/ui/theme'
+import { NoticesProvider, PageNotices, readDocNotices } from '@clera/docs'
 
 export type DocsContext = Record<string, unknown>
 
@@ -17,6 +19,20 @@ export type DocWrapperProps = {
 
 export const DocWrapper: React.FC<DocWrapperProps> = ({ context, children }) => {
   const { handleSetTheme } = useTheme()
+  const source = useMemo(
+    () =>
+      readDocNotices(
+        context,
+        new URLSearchParams(window.location.search).get('id')
+      ),
+    [context]
+  )
+  const navigate = useCallback(
+    (storyId: string) =>
+      (context as { channel?: { emit: (event: string, payload: unknown) => void } })
+        .channel?.emit(SELECT_STORY, { storyId }),
+    [context]
+  )
 
   useLayoutEffect(() => {
     const handleStorageChange = (event: StorageEvent) => {
@@ -35,7 +51,14 @@ export const DocWrapper: React.FC<DocWrapperProps> = ({ context, children }) => 
     <DocsContainer 
       context={context as unknown as React.ComponentProps<typeof DocsContainer>['context']}
     >
-      {children}
+      <NoticesProvider
+        notices={source.notices}
+        tags={source.tags}
+        navigate={navigate}
+      >
+        <PageNotices />
+        {children}
+      </NoticesProvider>
     </DocsContainer>
   )
 }

@@ -1,9 +1,10 @@
 :root {
-  --header-height: 70px;
+  --header-base: 70px;
+  --announcement-height: 0px;
   --sidebar-width: 272px;
   --page-gutter: 12px;
   --sidebar-row-indent: 10px;
-  --sidebar-child-indent: 28px;
+  --sidebar-child-indent: 20px;
   --sidebar-chevron-space: 16px;
   --font-code: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   --sb-text-2xs: var(--text-2xs, 10px);
@@ -27,7 +28,12 @@
 }
 
 body {
+  --header-height: calc(var(--header-base) + var(--announcement-height));
   background-color: var(--background-color-ds-elevation-surface)!important;
+}
+
+body.clera-has-announcement {
+  --announcement-height: 40px;
 }
 
 svg {
@@ -86,7 +92,7 @@ div:has(> #preview-loader) {
 }
 .manager-header .manager-header-wrapper {
   margin: 0 auto;
-  height: 100%;
+  height: var(--header-base);
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
@@ -325,7 +331,7 @@ div:has(> .sidebar-header) {
   height: 100%;
   z-index: 4;
   background: var(--background-color-ds-elevation-surface);
-  padding-top: 69px!important;
+  padding-top: calc(var(--header-height) - 1px)!important;
   transition: left 0.2s ease;
 }
 .container.sidebar-container::after {
@@ -769,7 +775,7 @@ div:has(> div > button[aria-label="Dismiss notification"]) > div {
 
 @media (max-width: 768px) {
   :root {
-    --header-height: 52px;
+    --header-base: 52px;
     --sidebar-width: min(86vw, 320px);
   }
   .manager-header {
@@ -1011,4 +1017,225 @@ div:has(> div > button[aria-label="Dismiss notification"]) > div {
   background: var(--background-color-ds-neutral);
   border: 1px solid var(--border-color-ds-default);
   border-radius: 4px;
+}
+.clera-sidebar-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+.clera-sidebar-label-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.clera-status-badge {
+  flex-shrink: 0;
+  margin-right: 4px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 14px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: var(--badge-text);
+  background-color: var(--badge-bg);
+}
+
+.clera-status-badge[data-accent='violet'] {
+  --badge-text: var(--text-color-ds-accent-violet);
+  --badge-bg: var(--background-color-ds-accent-violet-subtlest);
+}
+
+.clera-status-badge[data-accent='blue'] {
+  --badge-text: var(--text-color-ds-accent-blue);
+  --badge-bg: var(--background-color-ds-accent-blue-subtlest);
+}
+
+.clera-status-badge[data-accent='orange'] {
+  --badge-text: var(--text-color-ds-accent-orange);
+  --badge-bg: var(--background-color-ds-accent-orange-subtlest);
+}
+
+.clera-status-badge[data-accent='gray'] {
+  --badge-text: var(--text-color-ds-accent-gray);
+  --badge-bg: var(--background-color-ds-accent-gray-subtlest);
+}
+
+.clera-status-badge[data-accent='red'] {
+  --badge-text: var(--text-color-ds-accent-red);
+  --badge-bg: var(--background-color-ds-accent-red-subtlest);
+}
+
+.clera-announcement {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--announcement-height);
+  padding: 0 44px;
+  font-size: var(--sb-text-sm);
+  line-height: var(--sb-leading-row);
+  color: var(--announcement-text);
+  background-color: var(--announcement-bg);
+  border-bottom: 1px solid var(--announcement-border, transparent);
+}
+
+.clera-announcement[data-variant='solid'][data-tone='primary'] {
+  --announcement-bg: var(--background-color-ds-primary-bold);
+  --announcement-text: var(--text-color-ds-inverse);
+}
+.clera-announcement[data-variant='solid'][data-tone='info'] {
+  --announcement-bg: var(--background-color-ds-info-bold);
+  --announcement-text: var(--text-color-ds-inverse);
+}
+.clera-announcement[data-variant='solid'][data-tone='success'] {
+  --announcement-bg: var(--background-color-ds-success-bold);
+  --announcement-text: var(--text-color-ds-inverse);
+}
+.clera-announcement[data-variant='solid'][data-tone='warning'] {
+  --announcement-bg: var(--background-color-ds-warning-bold);
+  --announcement-text: var(--text-color-ds-warning-inverse);
+}
+.clera-announcement[data-variant='solid'][data-tone='destructive'] {
+  --announcement-bg: var(--background-color-ds-destructive-bold);
+  --announcement-text: var(--text-color-ds-inverse);
+}
+.clera-announcement[data-variant='solid'][data-tone='light'] {
+  --announcement-bg: var(--background-color-ds-neutral);
+  --announcement-text: var(--text-color-ds-default);
+}
+
+.clera-announcement[data-variant='outline'] {
+  --announcement-bg: var(--background-color-ds-elevation-surface);
+  --announcement-text: var(--text-color-ds-default);
+  --announcement-border: var(--border-color-ds-default);
+}
+
+.clera-announcement-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.clera-announcement-icon {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.clera-announcement-text {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.clera-announcement-text > * + * {
+  margin-left: 6px;
+}
+
+.clera-announcement-title {
+  font-weight: var(--sb-weight-semibold);
+}
+
+.clera-announcement code {
+  padding: 0 4px;
+  border-radius: 4px;
+  font-family: var(--font-code);
+  font-size: 0.9em;
+  background-color: color-mix(in srgb, currentColor 14%, transparent);
+}
+
+.clera-announcement-link {
+  color: inherit;
+  font-weight: var(--sb-weight-semibold);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.clera-announcement-action {
+  flex-shrink: 0;
+  padding: 2px 10px;
+  border-radius: 999px;
+  color: inherit;
+  font-weight: var(--sb-weight-semibold);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.clera-announcement-action.is-primary {
+  background-color: color-mix(in srgb, currentColor 16%, transparent);
+}
+
+.clera-announcement-action.is-secondary {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 40%, transparent);
+}
+
+.clera-announcement-action.is-link {
+  padding: 2px 4px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.clera-announcement-action:hover {
+  background-color: color-mix(in srgb, currentColor 24%, transparent);
+}
+
+.clera-announcement-action:focus-visible,
+.clera-announcement-link:focus-visible,
+.clera-announcement-close:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.clera-announcement-close {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+.clera-announcement-close svg {
+  fill: none;
+  stroke: currentColor;
+}
+
+.clera-announcement-close:hover {
+  background-color: color-mix(in srgb, currentColor 16%, transparent);
+}
+
+@media (max-width: 768px) {
+  .clera-announcement {
+    justify-content: flex-start;
+    padding: 0 40px 0 var(--page-gutter);
+  }
+  .clera-announcement-action.is-link,
+  .clera-announcement-action.is-secondary {
+    display: none;
+  }
+}
+
+[data-theme='dark'] .clera-announcement[data-variant='solid'][data-tone='primary'] {
+  --announcement-text: var(--text-color-ds-default);
 }
