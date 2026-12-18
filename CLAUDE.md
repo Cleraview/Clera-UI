@@ -115,6 +115,10 @@ Storybook uses `@storybook/nextjs` (`Meta`, `StoryObj`). Each component has an M
 
 Page statuses and notices are data, never hand-written Alerts in MDX. A `status:new|updated|beta|experimental|deprecated` tag on the stories meta drives the sidebar badge, the title badge and a default notice. `parameters.notices` adds notices placed on the page, after the subtitle, at the top of a tab or under a `##` heading (see the Guides/Statuses and Notices page and `packages/docs/src/utils/notices.ts`).
 
+## Accessibility
+
+Everything targets WCAG 2.2 AA in light and dark. `DESIGN.md` holds the rules (contrast targets, token pairs, focus, target size, names, forms, motion) and the checklist for new or changed components.
+
 ## Writing conventions
 
 - No inline code comments in TS/TSX source, tests or stories.
