@@ -163,6 +163,7 @@ const Calendar: React.FC<CalendarProps> = ({
   formatDate = 'MM/dd/yyyy',
 }) => {
   const [focused, setFocused] = useState(false)
+  const [hasFocus, setHasFocus] = useState(false)
   const [isSameDayInRange, setSameDayInRange] = useState(false)
   const [filled, setFilled] = useState(false)
 
@@ -297,7 +298,7 @@ const Calendar: React.FC<CalendarProps> = ({
       required={required}
       disabled={disabled}
       readOnly={readOnly}
-      focused={focused}
+      focused={focused || hasFocus}
       filled={filled}
       fullWidth={fullWidth}
       icon={<FiCalendar />}
@@ -320,6 +321,8 @@ const Calendar: React.FC<CalendarProps> = ({
               title={displayValue || undefined}
               disabled={disabled}
               readOnly
+              onFocus={() => setHasFocus(true)}
+              onBlur={() => setHasFocus(false)}
             />
           </div>
         </Popover.Trigger>

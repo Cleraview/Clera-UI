@@ -51,6 +51,7 @@ export const Select: FC<SelectProps> = ({
   const inputId = idProp ?? autoId
   const placeholder = disabled ? 'Disabled' : readOnly ? 'Read Only' : label
   const [focused, setFocused] = useState(false)
+  const [hasFocus, setHasFocus] = useState(false)
   const [uncontrolledFilled, setUncontrolledFilled] = useState(
     defaultValue !== undefined && String(defaultValue) !== ''
   )
@@ -77,7 +78,7 @@ export const Select: FC<SelectProps> = ({
       required={required}
       disabled={disabled}
       readOnly={readOnly}
-      focused={focused}
+      focused={focused || hasFocus}
       filled={filled}
       fullWidth={fullWidth}
       icon={GoChevronDown ? <GoChevronDown /> : undefined}
@@ -93,7 +94,9 @@ export const Select: FC<SelectProps> = ({
         <SelectPrimitive.Trigger
           id={inputId}
           className={triggerClass({ inputSize, hasError, disabled, className })}
+          onFocus={() => setHasFocus(true)}
           onBlur={() => {
+            setHasFocus(false)
             onBlur?.()
           }}
           disabled={disabled || readOnly}

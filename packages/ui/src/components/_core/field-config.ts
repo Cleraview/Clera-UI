@@ -114,7 +114,7 @@ export const fieldStateStyles: Record<
 > = {
   default: {
     label: 'text-ds-subtlest',
-    border: 'border-2 border-ds-input',
+    border: 'border border-ds-input',
     text: 'text-ds-default',
   },
   focused: {
@@ -129,7 +129,7 @@ export const fieldStateStyles: Record<
   },
   disabled: {
     label: 'text-ds-disabled',
-    border: 'border-2 border-ds-disabled',
+    border: 'border border-ds-disabled',
     text: 'text-ds-disabled',
   },
 }

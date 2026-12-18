@@ -3,6 +3,7 @@
 import {
   forwardRef,
   useId,
+  useState,
   Children,
   isValidElement,
   Fragment,
@@ -94,6 +95,7 @@ export const BaseComboBox = forwardRef<HTMLButtonElement, BaseComboBoxProps>(
   ) => {
     const customId = useId()
     const inputId = idProp ?? customId
+    const [hasFocus, setHasFocus] = useState(false)
     const filled = !!value
 
     const flatten = (nodes: ReactNode): ReactElement[] => {
@@ -168,7 +170,7 @@ export const BaseComboBox = forwardRef<HTMLButtonElement, BaseComboBoxProps>(
         required={required}
         disabled={disabled}
         readOnly={readOnly}
-        focused={open}
+        focused={open || hasFocus}
         filled={filled}
         fullWidth={fullWidth}
         className={className}
@@ -189,6 +191,8 @@ export const BaseComboBox = forwardRef<HTMLButtonElement, BaseComboBoxProps>(
               triggerClassName
             )}
             onClick={() => !readOnly && onOpenChange(!open)}
+            onFocus={() => setHasFocus(true)}
+            onBlur={() => setHasFocus(false)}
           >
             <span
               className={cn(
