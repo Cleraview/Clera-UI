@@ -81,7 +81,7 @@ exports[`components/Button renders contents correctly 1`] = `
   "baseElement": <body>
     <div>
       <button
-        class="inline-flex items-center justify-center gap-1.5 border whitespace-nowrap cursor-pointer transition-all duration-300 ease-in-out outline-none font-bold! tracking-wide bg-ds-primary-bold hover:bg-ds-primary-bold-hovered active:bg-ds-primary-bold-pressed text-label-md py-1.25 rounded-md hover:rounded-xl not-disabled:text-ds-inverse border-transparent"
+        class="inline-flex items-center justify-center gap-1.5 border whitespace-nowrap cursor-pointer transition-all duration-300 ease-in-out outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--border-color-ds-focused) font-bold! tracking-wide bg-ds-primary-bold hover:bg-ds-primary-bold-hovered active:bg-ds-primary-bold-pressed text-label-md py-1.25 rounded-md hover:rounded-xl not-disabled:text-ds-inverse border-transparent"
         data-testid="btn"
       >
         <div
@@ -96,7 +96,7 @@ exports[`components/Button renders contents correctly 1`] = `
   </body>,
   "container": <div>
     <button
-      class="inline-flex items-center justify-center gap-1.5 border whitespace-nowrap cursor-pointer transition-all duration-300 ease-in-out outline-none font-bold! tracking-wide bg-ds-primary-bold hover:bg-ds-primary-bold-hovered active:bg-ds-primary-bold-pressed text-label-md py-1.25 rounded-md hover:rounded-xl not-disabled:text-ds-inverse border-transparent"
+      class="inline-flex items-center justify-center gap-1.5 border whitespace-nowrap cursor-pointer transition-all duration-300 ease-in-out outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--border-color-ds-focused) font-bold! tracking-wide bg-ds-primary-bold hover:bg-ds-primary-bold-hovered active:bg-ds-primary-bold-pressed text-label-md py-1.25 rounded-md hover:rounded-xl not-disabled:text-ds-inverse border-transparent"
       data-testid="btn"
     >
       <div

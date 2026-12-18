@@ -6,6 +6,7 @@ import {
   controlContent,
   controlWeights,
 } from '@/components/_core/sizes'
+import { focusRing } from '@/components/_core/focus'
 
 const sizeVariants = (build: (size: ControlSize) => string) => ({
   xs: build('xs'),
@@ -29,6 +30,7 @@ export const styles = {
   button: cva(
     cn(
       'inline-flex items-center justify-center gap-1.5 border whitespace-nowrap cursor-pointer transition-all duration-300 ease-in-out outline-none',
+      focusRing,
       controlWeights.action
     ),
     {

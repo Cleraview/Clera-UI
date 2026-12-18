@@ -5,6 +5,7 @@ import {
   choiceSizes,
   choiceSlot,
 } from '@/components/_core/sizes'
+import { focusRing } from '@/components/_core/focus'
 
 export const checkboxGroupVariants = cva('w-full', {
   variants: {
@@ -46,8 +47,7 @@ export const styles = {
     ),
   rootChecked:
     'data-[state=checked]:bg-ds-selected-bold data-[state=checked]:border-ds-selected',
-  rootFocus:
-    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
+  rootFocus: focusRing,
   rootDisabled:
     'data-[state=checked]:bg-ds-disabled data-[state=checked]:border-ds-disabled cursor-not-allowed',
   rootDefaultCursor: 'cursor-pointer',
