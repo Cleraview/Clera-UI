@@ -1236,6 +1236,3 @@ div:has(> div > button[aria-label="Dismiss notification"]) > div {
   }
 }
 
-[data-theme='dark'] .clera-announcement[data-variant='solid'][data-tone='primary'] {
-  --announcement-text: var(--text-color-ds-default);
-}
