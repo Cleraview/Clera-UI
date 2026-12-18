@@ -39,6 +39,7 @@
   },
   "defaults": {
     "themeRoot": ":root",
-    "darkSelector": "[data-theme='dark']"
+    "darkSelector": "[data-theme='dark']",
+    "lightScopeSelector": "[data-theme=\"light\"]"
   }
 }

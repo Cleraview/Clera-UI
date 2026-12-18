@@ -9,7 +9,7 @@ import '@clera/ui/styles/satoshi.css'
 import '@clera/ui/styles/jetbrains-mono.css'
 import '@clera/ui/styles/prose.css'
 import '@clera/ui/styles/globals.css'
-import './theme-light-scope.css'
+import '@clera/tokens/native/color-light-scope.css'
 
 type PreviewConfig = {
   decorators?: Decorator[]

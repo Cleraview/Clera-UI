@@ -17,7 +17,11 @@ type Outputs = {
   tailwind?: OutputCfg
   runtimeJs?: OutputCfg
 }
-type Defaults = { themeRoot?: string; darkSelector?: string }
+type Defaults = {
+  themeRoot?: string
+  darkSelector?: string
+  lightScopeSelector?: string
+}
 
 type FileOverride = {
   mode?: 'theme' | 'utility'
@@ -433,6 +437,22 @@ async function build() {
           console.log(`Wrote ${outNative}`)
         } else {
           console.log(`[dry-run] Would write ${outNative}`)
+        }
+
+        const lightScopeSelector = cfg.defaults?.lightScopeSelector
+        if (lightScopeSelector && linesDark.length) {
+          const outLightScope = outNative.replace(/\.css$/, '-light-scope.css')
+          const lightScope = [`${lightScopeSelector} {`, ...linesRoot, '}']
+          if (!dryRun) {
+            await fs.writeFile(
+              outLightScope,
+              lightScope.join('\n') + '\n',
+              'utf8'
+            )
+            console.log(`Wrote ${outLightScope}`)
+          } else {
+            console.log(`[dry-run] Would write ${outLightScope}`)
+          }
         }
       }
 

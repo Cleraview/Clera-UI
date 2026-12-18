@@ -1,4 +1,3 @@
-/* Generated from @clera/tokens (native/color.css :root). Lets a subtree opt into the LIGHT theme even when an ancestor is [data-theme="dark"], so Canvas can override the theme independently. */
 [data-theme="light"] {
   --theme: 'light';
   --text-color-ds-default: oklch(20.5% 0 0);
@@ -36,7 +35,7 @@
   --text-color-ds-discovery: oklch(43.8% 0.218 303.724);
   --text-color-ds-info: #1558BC;
   --text-color-ds-subtle: oklch(37.1% 0 0);
-  --text-color-ds-subtlest: oklch(55.6% 0 0);
+  --text-color-ds-subtlest: #6B6B6B;
   --text-color-ds-link: oklch(51.1% 0.096 186.391);
   --text-color-ds-link-pressed: oklch(43.7% 0.078 188.216);
   --text-color-ds-link-visited: oklch(37.1% 0 0);
@@ -52,8 +51,8 @@
   --text-color-ds-code-boolean: oklch(45.2% 0.211 324.591);
   --text-color-ds-code-number: oklch(45.2% 0.211 324.591);
   --text-color-ds-code-punctuation: oklch(26.9% 0 0);
-  --text-color-ds-code-comment: oklch(55.6% 0 0);
-  --text-color-ds-code-line-number: oklch(70.8% 0 0);
+  --text-color-ds-code-comment: #6B6B6B;
+  --text-color-ds-code-line-number: #6B6B6B;
   --fill-ds-icon: oklch(14.5% 0 0);
   --fill-ds-icon-accent-lime: oklch(64.8% 0.2 131.684);
   --fill-ds-icon-accent-red: oklch(50.5% 0.213 27.518);
@@ -90,7 +89,7 @@
   --border-color-ds-accent-gray: oklch(43.9% 0 0);
   --border-color-ds-disabled: oklch(87% 0 0);
   --border-color-ds-focused: oklch(60.6% 0.25 292.717);
-  --border-color-ds-input: oklch(92.2% 0 0);
+  --border-color-ds-input: #8A8A8A;
   --border-color-ds-inverse: oklch(20.5% 0 0);
   --border-color-ds-selected: oklch(49.1% 0.27 292.581);
   --border-color-ds-brand: oklch(49.1% 0.27 292.581);
@@ -314,9 +313,9 @@
   --background-color-ds-warning-pressed: #FBD779;
   --background-color-ds-success: #EFFFD6;
   --background-color-ds-success-hovered: #D3F1A7;
-  --background-color-ds-success-bold: #5B7F24;
-  --background-color-ds-success-bold-hovered: #4C6B1F;
-  --background-color-ds-success-bold-pressed: #3F5224;
+  --background-color-ds-success-bold: #4C6B1F;
+  --background-color-ds-success-bold-hovered: #3F5A19;
+  --background-color-ds-success-bold-pressed: #344A14;
   --background-color-ds-success-pressed: #BDE97C;
   --background-color-ds-discovery: oklch(94.6% 0.033 307.174);
   --background-color-ds-discovery-hovered: oklch(90.2% 0.063 306.703);
@@ -365,7 +364,7 @@
   --background-color-ds-elevation-surface-overlay: rgba(255, 255, 255, .6);
   --background-color-ds-elevation-surface-overlay-hovered: rgba(255, 255, 255, .5);
   --background-color-ds-elevation-surface-overlay-pressed: rgba(255, 255, 255, .6);
-  --background-color-ds-scrim: rgba(0, 0, 0, .5);
+  --background-color-ds-scrim: rgba(0, 0, 0, .6);
   --background-color-ds-scrim-hovered: rgba(0, 0, 0, .64);
   --background-color-ds-scrim-bold: rgba(0, 0, 0, .9);
   --background-color-ds-code-line-highlight: color-mix(in srgb, oklch(60.6% 0.25 292.717) 10%, transparent);
