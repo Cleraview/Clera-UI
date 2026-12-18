@@ -27,7 +27,10 @@ export const UsageScene: React.FC<UsageSceneProps> = ({
       className
     )}
   >
-    <div className="overflow-hidden rounded-lg border border-ds-default bg-ds-elevation-surface">
+    <div
+      data-theme="light"
+      className="overflow-hidden rounded-lg border border-ds-default bg-ds-elevation-surface text-ds-default"
+    >
       <div className="flex items-center gap-space-sm border-b border-ds-default bg-ds-elevation-surface-sunken px-space-md py-space-sm">
         <span aria-hidden className="flex gap-space-xs">
           <span className="size-2.5 rounded-full bg-ds-neutral-bold opacity-40" />
@@ -106,22 +109,28 @@ const GuidanceCard: React.FC<
       data-guidance={tone}
       padding={null}
       className={cn(
-        'flex flex-col border border-ds-default bg-ds-elevation-surface',
+        'row-span-2 grid grid-rows-subgrid gap-0 border-0 bg-transparent shadow-none',
         className
       )}
     >
-      <Card.Content className="flex h-full flex-col">
+      <Card.Content className="contents">
         <div
           inert
+          data-theme="light"
           className={cn(
-            'flex min-h-40 flex-1 items-center justify-center border-b-4 p-space-lg',
+            'flex min-h-40 items-center justify-center rounded-t-md border-b-4 bg-ds-elevation-surface-sunken p-space-lg text-ds-default',
             line,
             previewClassName
           )}
         >
           {children}
         </div>
-        <div className={cn('flex flex-col gap-space-xs p-space-md', tint)}>
+        <div
+          className={cn(
+            'flex flex-col gap-space-xs rounded-b-md p-space-md',
+            tint
+          )}
+        >
           <span
             className={cn(
               'flex items-center gap-space-xs text-label-md font-semibold',
