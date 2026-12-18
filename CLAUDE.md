@@ -113,6 +113,8 @@ Docs code reaches UI source through `@ui/` (its tsconfig also falls back `@/` to
 
 Storybook uses `@storybook/nextjs` (`Meta`, `StoryObj`). Each component has an MDX page built from `@clera/docs` components and a stories file where every prop has a full `argTypes` entry (`description`, `table.type.summary`, `table.defaultValue.summary`). Use `parameters.docs.description` for explanatory text instead of JSDoc. Stories with random or animated data set `chromatic: { disableSnapshot: true }`.
 
+Page statuses and notices are data, never hand-written Alerts in MDX. A `status:new|updated|beta|experimental|deprecated` tag on the stories meta drives the sidebar badge, the title badge and a default notice. `parameters.notices` adds notices placed on the page, after the subtitle, at the top of a tab or under a `##` heading (see the Guides/Statuses and Notices page and `packages/docs/src/utils/notices.ts`).
+
 ## Writing conventions
 
 - No inline code comments in TS/TSX source, tests or stories.
