@@ -26,6 +26,19 @@ export interface DocTabProps {
   wide?: boolean
 }
 
+const headerBand = cn(
+  'relative mb-space-sm! bg-ds-elevation-surface-sunken pt-space-4xl',
+  'shadow-[0_0_0_100vmax_var(--background-color-ds-elevation-surface-sunken)]',
+  '[clip-path:inset(-1rem_-100vmax_0_-100vmax)]',
+  'after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-(--border-color-ds-default)',
+  'after:shadow-[0_0_0_100vmax_var(--border-color-ds-default)] after:[clip-path:inset(0_-100vmax)]'
+)
+
+const headerText = cn(
+  '[&>p]:text-body-xl! [&>p]:font-medium!',
+  '[&_h1]:text-4xl! md:[&_h1]:text-[2.75rem]! [&_h1]:font-black! [&_h1]:leading-[1.1]! [&_h1]:tracking-tight!'
+)
+
 const DocTabActiveContext = createContext(true)
 
 export const useDocTabActive = () => useContext(DocTabActiveContext)
@@ -186,41 +199,43 @@ export const DocTabs: React.FC<DocTabsProps> = ({
       data-wide={wide || undefined}
       className={className}
     >
-      <div className={docsColumns.row}>
-        <div className={wide ? docsColumns.wide : docsColumns.main}>
-          <div className="[&>p]:text-body-xl! [&>p]:font-medium!">{header}</div>
-          <NoticeSlot placement="subtitle" className="mt-space-lg" />
-          <div
-            ref={listRef}
-            role="tablist"
-            aria-orientation="horizontal"
-            className="mb-space-sm! mt-space-2xl! flex scroll-mt-space-md gap-space-lg border-b border-ds-default"
-          >
-            {tabs.map((tab, index) => {
-              const selected = tab === current
-              return (
-                <button
-                  key={tab.props.id}
-                  type="button"
-                  role="tab"
-                  id={`${baseId}-tab-${tab.props.id}`}
-                  aria-selected={selected}
-                  aria-controls={`${baseId}-panel-${tab.props.id}`}
-                  tabIndex={selected ? 0 : -1}
-                  onClick={() => select(tab.props.id)}
-                  onKeyDown={event => onKeyDown(event, index)}
-                  className={cn(
-                    '-mb-px cursor-pointer border-b-2 border-transparent px-0 pb-space-sm text-label-md font-semibold text-ds-subtle transition-colors hover:text-ds-default focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--border-color-ds-focused)',
-                    selected && 'border-ds-selected text-ds-default'
-                  )}
-                >
-                  {tab.props.label}
-                </button>
-              )
-            })}
+      <div data-doc-header="" className={headerBand}>
+        <div className={docsColumns.row}>
+          <div className={wide ? docsColumns.wide : docsColumns.main}>
+            <div className={headerText}>{header}</div>
+            <NoticeSlot placement="subtitle" className="mt-space-lg" />
+            <div
+              ref={listRef}
+              role="tablist"
+              aria-orientation="horizontal"
+              className="relative z-10 mt-space-4xl! flex scroll-mt-space-md gap-space-lg border-b border-transparent"
+            >
+              {tabs.map((tab, index) => {
+                const selected = tab === current
+                return (
+                  <button
+                    key={tab.props.id}
+                    type="button"
+                    role="tab"
+                    id={`${baseId}-tab-${tab.props.id}`}
+                    aria-selected={selected}
+                    aria-controls={`${baseId}-panel-${tab.props.id}`}
+                    tabIndex={selected ? 0 : -1}
+                    onClick={() => select(tab.props.id)}
+                    onKeyDown={event => onKeyDown(event, index)}
+                    className={cn(
+                      '-mb-px cursor-pointer border-b-2 border-transparent px-0 pb-space-sm text-label-md font-semibold text-ds-subtle transition-colors hover:text-ds-default focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--border-color-ds-focused)',
+                      selected && 'border-ds-selected text-ds-default'
+                    )}
+                  >
+                    {tab.props.label}
+                  </button>
+                )
+              })}
+            </div>
           </div>
+          {!wide && <div aria-hidden className={docsColumns.side} />}
         </div>
-        {!wide && <div aria-hidden className={docsColumns.side} />}
       </div>
 
       <div>
