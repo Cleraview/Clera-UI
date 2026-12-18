@@ -58,6 +58,11 @@ const mockStory = {
   },
 }
 
+let mockTabActive = true
+jest.mock('../../DocTabs', () => ({
+  useDocTabActive: () => mockTabActive,
+}))
+
 jest.mock('@storybook/addon-docs/blocks', () => {
   const ReactModule = jest.requireActual('react')
   return {
@@ -75,6 +80,7 @@ jest.mock('@storybook/addon-docs/blocks', () => {
 const of = {} as React.ComponentProps<typeof Playground>['of']
 
 beforeEach(() => {
+  mockTabActive = true
   listeners.clear()
   emit.mockClear()
   restoreRun.mockClear()
@@ -89,10 +95,32 @@ const openPanel = async (label: RegExp) =>
   )
 
 describe('Playground', () => {
-  it('renders the story with the toolbar and no panel open', () => {
-    render(<Playground of={of} />)
+  it('opens the drawer while its tab is active and closes it when the tab is left', () => {
+    const { rerender } = render(<Playground of={of} />)
     expect(screen.getByTestId('story')).toBeInTheDocument()
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(
+      screen.getByRole('dialog', { name: 'Alert playground' })
+    ).toBeInTheDocument()
+    const props = within(
+      screen.getByRole('toolbar', { name: 'Playground tools' })
+    ).getByRole('button', { name: /Props/ })
+    expect(props).toHaveAttribute('aria-pressed', 'true')
+    mockTabActive = false
+    rerender(<Playground of={of} />)
+    expect(props).toHaveAttribute('aria-pressed', 'false')
+  })
+
+  it('reopens the drawer on the panel used last', async () => {
+    const { rerender } = render(<Playground of={of} />)
+    fireEvent.click(screen.getByRole('tab', { name: 'Code' }))
+    mockTabActive = false
+    rerender(<Playground of={of} />)
+    mockTabActive = true
+    rerender(<Playground of={of} />)
+    expect(screen.getByRole('tab', { name: 'Code' })).toHaveAttribute(
+      'aria-selected',
+      'true'
+    )
   })
 
   it('centers centered stories and lets other layouts fill the width', () => {
@@ -133,7 +161,6 @@ describe('Playground', () => {
 
   it('opens the props panel in a drawer without an overlay', async () => {
     render(<Playground of={of} />)
-    await openPanel(/Props/)
     const dialog = screen.getByRole('dialog', { name: 'Alert playground' })
     expect(dialog).toHaveAttribute('aria-modal', 'false')
     expect(screen.queryByTestId('drawer-overlay')).not.toBeInTheDocument()
@@ -142,7 +169,6 @@ describe('Playground', () => {
 
   it('sends prop changes to the story', async () => {
     render(<Playground of={of} />)
-    await openPanel(/Props/)
     const field = screen.getByLabelText('title')
     fireEvent.change(field, {
       target: { value: 'Saved' },
@@ -156,7 +182,6 @@ describe('Playground', () => {
 
   it('follows args updated by Storybook and resets them', async () => {
     render(<Playground of={of} />)
-    await openPanel(/Props/)
     fire(STORY_EVENTS.updated, {
       storyId: 'components-alert--solid',
       args: { ...mockStory.initialArgs, title: 'Changed' },
@@ -212,7 +237,6 @@ describe('Playground', () => {
 
   it('moves between drawer tabs with the arrow keys', async () => {
     render(<Playground of={of} />)
-    await openPanel(/Props/)
     const props = screen.getByRole('tab', { name: 'Props' })
     expect(props).toHaveAttribute('tabindex', '0')
     expect(screen.getByRole('tab', { name: 'Code' })).toHaveAttribute(
@@ -237,7 +261,6 @@ describe('Playground', () => {
     expect(screen.getByRole('button', { name: 'Fill' })).toHaveClass(
       'text-ds-accent-violet!'
     )
-    await openPanel(/Props/)
     const toolbar = screen.getByRole('toolbar', { name: 'Playground tools' })
     expect(within(toolbar).getByRole('button', { name: /Props/ })).toHaveClass(
       'bg-ds-selected!',

@@ -178,6 +178,15 @@ export const Playground: React.FC<PlaygroundProps> = ({ of, height = 360 }) => {
     return () => channel.emit(PLAYGROUND_EVENT, { active: false })
   }, [channel, tabActive])
 
+  const lastPanel = useRef<PanelTab>('props')
+  useEffect(() => {
+    if (panel) lastPanel.current = panel
+  }, [panel])
+
+  useEffect(() => {
+    setPanel(tabActive ? lastPanel.current : null)
+  }, [tabActive])
+
   useEffect(() => {
     const onAction = (event: {
       id?: string
