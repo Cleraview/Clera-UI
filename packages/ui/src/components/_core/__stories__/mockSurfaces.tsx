@@ -4,9 +4,11 @@ import { cn } from '@/utils/tailwind'
 
 export function MockPage({
   children,
+  banner,
   className,
 }: {
   children?: React.ReactNode
+  banner?: React.ReactNode
   className?: string
 }) {
   return (
@@ -16,6 +18,7 @@ export function MockPage({
         className
       )}
     >
+      {banner}
       <div className="flex flex-col gap-space-sm p-space-lg">
         <Skeleton className="h-5 w-40 animate-none" />
         <Skeleton className="h-3 w-full animate-none" />

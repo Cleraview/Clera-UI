@@ -32,15 +32,16 @@ export function BillingNoticeScene() {
 
 export function BannerScene() {
   return (
-    <MockPage className="min-h-56">
-      <div className="absolute inset-x-0 top-0">
+    <MockPage
+      className="min-h-56"
+      banner={
         <Alert
           banner
           variant="info"
           description="Scheduled maintenance on Sunday from 02:00 to 03:00 UTC."
         />
-      </div>
-    </MockPage>
+      }
+    />
   )
 }
 
