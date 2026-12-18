@@ -1,22 +1,15 @@
 'use client'
 
 import { useMemo, useRef, useState } from 'react'
-import { LuChartPie, LuArrowRight, LuBookOpen } from 'react-icons/lu'
-import { Badge, Button, cn } from '@clera/ui'
+import { LuChartPie } from 'react-icons/lu'
+import { Badge, cn } from '@clera/ui'
 import { CategoryTabs } from './CategoryTabs'
 import { ChartCard } from './ChartCard'
 import { chartGroups, featured } from './registry'
 import { toCode } from './toCode'
 
-/** Storybook renders docs in an iframe, so navigate the top-level window. */
-const openDocs = (docsId: string) => {
-  if (typeof window !== 'undefined')
-    window.parent.location.search = `?path=/docs/${docsId}`
-}
-
 const CARD_CHART_HEIGHT = 280
 
-/** `WithCustomLegendIcons` -> `With custom legend icons`. */
 const humanize = (key: string) => {
   const spaced = key.replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/_/g, ' ')
   return spaced.charAt(0).toUpperCase() + spaced.slice(1).toLowerCase()
@@ -40,8 +33,6 @@ export const ChartsLanding = () => {
       .filter(([, story]) => story && typeof story === 'object')
       .map(([key, story]: [string, any]) => {
         const storyArgs = { ...(meta?.args ?? {}), ...(story.args ?? {}) }
-        // Stories set their own heights (340, 620, ...) which would make the
-        // cards ragged, and the grid wants one height.
         const args = { ...storyArgs, height: CARD_CHART_HEIGHT }
         const name = story.name ?? humanize(key)
 
@@ -52,10 +43,6 @@ export const ChartsLanding = () => {
           code = `<${group.component} /* see the ${name} story */ />`
         }
 
-        // A story's `render` is a component, not a plain function, and several of
-        // them call hooks (Bar's Drilldown, for one). Hand it to React as a
-        // component so those hooks belong to it, rather than invoking it here
-        // and leaking them into this component's hook list.
         const Story: React.ComponentType =
           typeof story.render === 'function'
             ? () => story.render(args, { args })
@@ -68,12 +55,7 @@ export const ChartsLanding = () => {
   return (
     <div className="sb-unstyled flex flex-col gap-space-xl px-space-xs">
       <header className="flex flex-col items-center gap-space-sm py-space-lg">
-        <Badge
-          variant="secondary"
-          size="sm"
-          rounded="full"
-          icon={<LuChartPie />}
-        >
+        <Badge variant="primary" size="sm" rounded="full" icon={<LuChartPie />}>
           Introducing {chartGroups.length} charts
         </Badge>
 
@@ -86,29 +68,6 @@ export const ChartsLanding = () => {
           Clera design tokens. Copy and paste into your apps, and they adapt to
           light and dark mode out of the box.
         </p>
-
-        <div className="flex flex-wrap items-center gap-space-sm">
-          <Button
-            variant="secondary"
-            iconPosition="right"
-            icon={<LuArrowRight />}
-            onClick={() => openDocs('charts-bar--docs')}
-          >
-            Browse Charts
-          </Button>
-          <Button
-            variant="ghost"
-            icon={<LuBookOpen />}
-            onClick={() =>
-              listRef.current?.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start',
-              })
-            }
-          >
-            Documentation
-          </Button>
-        </div>
       </header>
 
       <ChartCard
