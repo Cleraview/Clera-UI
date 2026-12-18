@@ -5,7 +5,10 @@
   "description": "Shared Storybook MDX documentation building blocks for the Clera design system.",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./status": "./src/utils/status.ts",
+    "./notices": "./src/utils/notices.ts",
+    "./notice-icons": "./src/utils/noticeIcons.tsx"
   },
   "files": [
     "src"

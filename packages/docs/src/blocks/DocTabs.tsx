@@ -16,6 +16,7 @@ import {
   writeHash,
 } from '../utils/docTabs'
 import { docsColumns } from './layout'
+import { NoticeSlot } from './notices/NoticeSlot'
 
 export interface DocTabProps {
   id: string
@@ -57,6 +58,15 @@ const useDesktop = () => {
   return desktop
 }
 
+const TabNotices: React.FC<{ id: string; wide: boolean }> = ({ id, wide }) => (
+  <div className={docsColumns.row}>
+    <div className={wide ? docsColumns.wide : docsColumns.main}>
+      <NoticeSlot placement={{ tab: id }} className="mt-space-md" />
+    </div>
+    {!wide && <div aria-hidden className={docsColumns.side} />}
+  </div>
+)
+
 const isTab = (
   child: React.ReactNode
 ): child is React.ReactElement<DocTabProps> =>
@@ -90,7 +100,7 @@ export const DocTabs: React.FC<DocTabsProps> = ({
   )
   const baseId = useId()
   const listRef = useRef<HTMLDivElement>(null)
-  const panelRef = useRef<HTMLDivElement>(null)
+  const rootRef = useRef<HTMLDivElement>(null)
 
   useIsomorphicLayoutEffect(() => {
     if (!syncHash) return
@@ -116,8 +126,8 @@ export const DocTabs: React.FC<DocTabsProps> = ({
   }, [pendingHeading, active])
 
   useEffect(() => {
-    const panel = panelRef.current
-    if (!panel || !syncHash) return
+    const root = rootRef.current
+    if (!root || !syncHash) return
     const onClick = (event: MouseEvent) => {
       const link = (event.target as Element | null)?.closest<HTMLAnchorElement>(
         'a[href^="#"]'
@@ -130,8 +140,8 @@ export const DocTabs: React.FC<DocTabsProps> = ({
       setPendingHeading(match.heading)
       writeHash(match.heading)
     }
-    panel.addEventListener('click', onClick)
-    return () => panel.removeEventListener('click', onClick)
+    root.addEventListener('click', onClick)
+    return () => root.removeEventListener('click', onClick)
   }, [entries, active, syncHash])
 
   const select = (id: string) => {
@@ -170,10 +180,16 @@ export const DocTabs: React.FC<DocTabsProps> = ({
   }, [currentId])
 
   return (
-    <div data-doc-tabs="" data-wide={wide || undefined} className={className}>
+    <div
+      ref={rootRef}
+      data-doc-tabs=""
+      data-wide={wide || undefined}
+      className={className}
+    >
       <div className={docsColumns.row}>
         <div className={wide ? docsColumns.wide : docsColumns.main}>
           <div className="[&>p]:text-body-xl! [&>p]:font-medium!">{header}</div>
+          <NoticeSlot placement="subtitle" className="mt-space-lg" />
           <div
             ref={listRef}
             role="tablist"
@@ -207,7 +223,7 @@ export const DocTabs: React.FC<DocTabsProps> = ({
         {!wide && <div aria-hidden className={docsColumns.side} />}
       </div>
 
-      <div ref={panelRef}>
+      <div>
         {tabs.map(tab => {
           const { id } = tab.props
           const selected = tab === current
@@ -222,6 +238,7 @@ export const DocTabs: React.FC<DocTabsProps> = ({
               className="[&_h2:first-child]:mt-space-md!"
             >
               <DocTabActiveContext.Provider value={selected}>
+                <TabNotices id={id} wide={Boolean(tab.props.wide)} />
                 {tab}
               </DocTabActiveContext.Provider>
             </div>
