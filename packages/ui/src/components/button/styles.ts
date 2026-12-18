@@ -112,8 +112,7 @@ export const styles = {
 
         {
           variant: 'primary',
-          className:
-            'not-disabled:text-ds-inverse dark:not-disabled:text-ds-default',
+          className: 'not-disabled:text-ds-inverse',
         },
 
         {

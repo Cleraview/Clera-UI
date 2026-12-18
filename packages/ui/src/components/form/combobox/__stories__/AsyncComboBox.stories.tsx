@@ -557,7 +557,7 @@ const ImageSlider = ({
             e.stopPropagation()
             prev()
           }}
-          className="absolute left-1 top-1/2 -translate-y-1/2 p-1 rounded-full bg-ds-neutral-bold/30 text-ds-inverse hover:bg-ds-neutral-bold/50"
+          className="absolute left-1 top-1/2 -translate-y-1/2 p-1 rounded-full bg-ds-scrim text-ds-on-scrim hover:bg-ds-scrim-hovered"
         >
           <FiChevronsLeft className="w-4 h-4" />
         </button>
@@ -566,7 +566,7 @@ const ImageSlider = ({
             e.stopPropagation()
             next()
           }}
-          className="absolute right-1 top-1/2 -translate-y-1/2 p-1 rounded-full bg-ds-neutral-bold/30 text-ds-inverse hover:bg-ds-neutral-bold/50"
+          className="absolute right-1 top-1/2 -translate-y-1/2 p-1 rounded-full bg-ds-scrim text-ds-on-scrim hover:bg-ds-scrim-hovered"
         >
           <FiChevronsRight className="w-4 h-4" />
         </button>

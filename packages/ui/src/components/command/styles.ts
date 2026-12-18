@@ -47,7 +47,7 @@ export const styles = {
     {
       variants: {
         isSelected: {
-          true: 'bg-ds-primary-bold text-ds-inverse dark:text-ds-default [&>svg]:text-(--fill-ds-icon-inverse) dark:[&>svg]:text-(--fill-ds-icon-default)',
+          true: 'bg-ds-primary-bold text-ds-inverse [&>svg]:text-(--fill-ds-icon-inverse)',
           false: 'aria-selected:bg-ds-neutral-subtle-hovered',
         },
       },

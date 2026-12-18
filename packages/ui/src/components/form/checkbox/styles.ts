@@ -54,7 +54,7 @@ export const styles = {
 
   indicator: 'flex items-center justify-center',
   indicatorIcon: (size: ChoiceSize) =>
-    cn('text-ds-inverse dark:text-ds-default', choiceSizes[size].mark),
+    cn('text-ds-inverse', choiceSizes[size].mark),
 
   labelBase: 'text-ds-disabled select-none',
   labelDisabledCursor: 'pointer-events-none [&>*]:text-ds-disabled!',

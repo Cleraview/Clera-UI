@@ -22,7 +22,7 @@ export const toastStyles = {
       compoundVariants: [
         {
           variant: 'primary',
-          className: 'text-ds-inverse dark:text-ds-default',
+          className: 'text-ds-inverse',
         },
         {
           variant: ['success', 'info', 'destructive'],

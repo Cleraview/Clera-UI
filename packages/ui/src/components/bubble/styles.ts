@@ -40,7 +40,7 @@ const reactionTones = {
     text: 'text-ds-selected',
     bold: 'bg-ds-primary-bold',
     boldHover: 'hover:bg-ds-primary-bold-hovered',
-    onBold: 'text-ds-inverse dark:text-ds-default',
+    onBold: 'text-ds-inverse',
     ring: 'outline-(--border-color-ds-selected)',
   },
   success: {

@@ -30,7 +30,7 @@ export const alertStyles = {
     compoundVariants: [
       {
         variant: 'primary',
-        className: 'text-ds-inverse dark:text-ds-default',
+        className: 'text-ds-inverse',
       },
       {
         variant: ['success', 'info', 'destructive'],
@@ -59,12 +59,12 @@ export const alertStyles = {
   description: cva('font-medium wrap-break-word', {
     variants: {
       variant: {
-        primary: 'text-ds-inverse/80 dark:text-ds-default/80',
-        secondary: 'text-ds-inverse/80',
-        success: 'text-ds-inverse/80',
-        info: 'text-ds-inverse/80',
-        warning: 'text-ds-warning-inverse/80',
-        destructive: 'text-ds-inverse/80',
+        primary: 'text-ds-inverse',
+        secondary: 'text-ds-inverse',
+        success: 'text-ds-inverse',
+        info: 'text-ds-inverse',
+        warning: 'text-ds-warning-inverse',
+        destructive: 'text-ds-inverse',
         outlinePrimary: 'text-ds-subtle',
         outlineSecondary: 'text-ds-subtle',
         outlineSuccess: 'text-ds-subtle',
