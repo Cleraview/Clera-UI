@@ -127,6 +127,25 @@ describe('Bubble reaction appearance', () => {
   })
 
   it('styles a reaction added from the picker like its quick reaction', async () => {
+    const rect = jest
+      .spyOn(HTMLElement.prototype, 'getBoundingClientRect')
+      .mockReturnValue({
+        x: 100,
+        y: 100,
+        top: 100,
+        left: 100,
+        right: 220,
+        bottom: 140,
+        width: 120,
+        height: 40,
+        toJSON: () => ({}),
+      })
+    const width = jest
+      .spyOn(document.documentElement, 'clientWidth', 'get')
+      .mockReturnValue(1024)
+    const height = jest
+      .spyOn(document.documentElement, 'clientHeight', 'get')
+      .mockReturnValue(768)
     render(
       <Bubble
         defaultReactions={[]}
@@ -145,6 +164,9 @@ describe('Bubble reaction appearance', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Add reaction' }))
     await userEvent.click(screen.getByRole('button', { name: 'Love' }))
     expect(chip()).toHaveClass('bg-ds-destructive-bold')
+    rect.mockRestore()
+    width.mockRestore()
+    height.mockRestore()
   })
 })
 

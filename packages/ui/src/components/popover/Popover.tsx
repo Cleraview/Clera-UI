@@ -40,6 +40,7 @@ export interface PopoverProps extends Omit<
   alignOffset?: number
   avoidCollisions?: boolean
   collisionPadding?: number
+  hideWhenDetached?: boolean
   arrow?: boolean
   padding?: PopoverPadding
   radius?: PopoverRadius
@@ -70,6 +71,7 @@ export const Popover = forwardRef<HTMLDivElement, PopoverProps>(
       alignOffset = 0,
       avoidCollisions = true,
       collisionPadding = 8,
+      hideWhenDetached = false,
       arrow = false,
       padding = 'md',
       radius = 'lg',
@@ -105,6 +107,7 @@ export const Popover = forwardRef<HTMLDivElement, PopoverProps>(
         alignOffset={alignOffset}
         avoidCollisions={avoidCollisions}
         collisionPadding={collisionPadding}
+        hideWhenDetached={hideWhenDetached}
         aria-labelledby={labelled ? titleId : undefined}
         className={cn(popoverVariants({ padding, radius }), className)}
         {...props}

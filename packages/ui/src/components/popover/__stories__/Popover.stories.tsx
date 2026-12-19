@@ -141,6 +141,7 @@ const meta: Meta<typeof Popover> = {
     alignOffset: 0,
     avoidCollisions: true,
     collisionPadding: 8,
+    hideWhenDetached: false,
     arrow: false,
     padding: 'md',
     radius: 'lg',

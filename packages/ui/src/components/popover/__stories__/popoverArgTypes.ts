@@ -146,6 +146,15 @@ export const popoverArgTypes: Partial<ArgTypes> = {
       'Space in pixels kept between the popover and the edge of the screen.',
     table: { type: { summary: 'number' }, defaultValue: { summary: '8' } },
   },
+  hideWhenDetached: {
+    control: 'boolean',
+    description:
+      'Hides the popover while the trigger or anchor is out of view, for example scrolled away or inside a hidden panel, instead of leaving it floating on its own.',
+    table: {
+      type: { summary: 'boolean' },
+      defaultValue: { summary: 'false' },
+    },
+  },
   arrow: {
     control: 'boolean',
     description: 'Draws a small arrow that points at the trigger.',

@@ -247,6 +247,7 @@ export const ReactionPicker = forwardRef<HTMLDivElement, ReactionPickerProps>(
         sideOffset={sideOffset}
         alignOffset={alignOffset}
         collisionPadding={collisionPadding}
+        hideWhenDetached
         portal={portal}
         padding="none"
         radius="full"
