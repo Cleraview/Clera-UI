@@ -1,0 +1,160 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { Do, DocsLayout, DocTab, DocTabs, DoDont, Dont, Figure, TableOfContents } from "@clera/docs"
+
+<Meta title="Foundations/Tokens/Design Tokens" />
+
+<DocTabs>
+# Design Tokens
+
+Design tokens give each design decision one name and one home. They keep design and code in step across everything built with Clera.
+
+<DocTab id="overview" label="Overview">
+<DocsLayout>
+  <div>
+    ## **What design tokens are**
+
+    A design token pairs a name with a value. Each one records a small decision that repeats across the product, like the color of a success icon, the space inside a dialog or the size of a page heading.
+
+    Say an icon has to show that something went well. Instead of picking one of many greens by eye, you use `fill-ds-icon-success`. Every success icon uses that same token, so they all match and they all change together.
+
+    <Figure
+      src="/assets/foundations/design-tokens/icon-token.png"
+      alt="A success message whose check icon is labeled fill-ds-icon-success."
+    />
+
+    ## **What themes are**
+
+    A theme is a full set of values for the same tokens. Switching the theme swaps every value at once, while your code keeps using the same names.
+
+    Clera ships a light and a dark theme. The idea is not limited to color. Density, motion and type scale can be themed the same way.
+
+    <Figure
+      src="/assets/foundations/tokens/themes.png"
+      alt="The same card and Publish button in light and dark themes. Both buttons use bg-ds-primary-bold, which is deep violet in light and soft violet in dark."
+      caption="One token, two themes. The code stays the same."
+    />
+
+    ## **Why use them**
+
+    **Theming without extra work.** Dark mode works out of the box, because every color token already holds a light and a dark value.
+
+    **Fewer decisions.** Reach for the token named after your case instead of comparing shades and pixel values.
+
+    **One change, everywhere.** When a value improves, it changes once in the token source and reaches every component. Nobody has to hunt for hard coded values.
+
+    **Accessible by default.** A test checks token pairs against WCAG AA contrast in both themes, so the right pairing is also a readable one.
+
+    ## **How to read a token name**
+
+    A token name tells you how to use it. Each part narrows it down, from what it styles to the state it is for.
+
+    <Figure
+      src="/assets/foundations/tokens/anatomy.png"
+      alt="The class bg-ds-info-bold-pressed split into five numbered parts: bg, ds, info, bold and pressed."
+    />
+
+    The name starts with the property it styles, then `ds` for Clera, then the role and its emphasis, and ends with an interaction state when it has one. Parts that don't apply are left out, so the default text color is simply `text-ds-default`. The [Tokens](?path=/docs/foundations-tokens--docs#naming) page explains each part.
+
+    ### **One token, several names**
+
+    A semantic token is built on a palette color, which is built on a raw value. Where you work decides which name you see.
+
+    <Figure
+      src="/assets/foundations/design-tokens/environments.png"
+      alt="The raw value #7008E7 becomes the palette color violet.700, which backs the semantic token bg-ds-primary-bold. That token appears as a Tailwind class, a CSS variable and an entry in the token source."
+    />
+
+    | Where you work | Name |
+    | --- | --- |
+    | Markup, as a Tailwind class | `bg-ds-primary-bold` |
+    | Styles and scripts, as a CSS variable | `--background-color-ds-primary-bold` |
+    | The token source in `packages/tokens/tokens/color.json` | `color.background.ds.primary.bold` |
+
+    Use the semantic token in product code. Palette colors and raw values stay inside the token source.
+
+    ## **Best practices**
+
+    Choose tokens by what they mean, not by the color they happen to have today.
+
+    <DoDont>
+      <Do previewClassName="p-0!" caption="Use the token whose name matches the job. An info message gets the info icon color.">
+        <img className="block h-auto w-full" src="/assets/foundations/design-tokens/icon-do.png" alt="An info message whose icon uses fill-ds-icon-info." />
+      </Do>
+      <Dont previewClassName="p-0!" caption="Pick a token because it looks close. Accent blue is for decoration and can drift away from info in another theme or a later update.">
+        <img className="block h-auto w-full" src="/assets/foundations/design-tokens/icon-dont.png" alt="The same info message whose icon uses fill-ds-icon-accent-blue." />
+      </Dont>
+    </DoDont>
+
+    ## **Token examples**
+
+    ### **Color**
+
+    The dialog text uses the default text color, and the Delete button shows the destructive background in its hovered state.
+
+    <Figure
+      src="/assets/foundations/design-tokens/color-example.png"
+      alt="A dialog for deleting a workspace. Its message is labeled text-ds-default and its hovered Delete button is labeled bg-ds-destructive-bold-hovered."
+    />
+
+    Color tokens cover text, links, icons, borders, backgrounds, scrims, charts and skeleton loaders. See [Color](?path=/docs/foundations-color--docs) for how to pick and pair them.
+
+    ### **Elevation**
+
+    Elevation tokens show how high a surface sits, with a background and a matching shadow. A toast floats above the page, so it uses the overlay pair.
+
+    <Figure
+      src="/assets/foundations/design-tokens/elevation-example.png"
+      alt="A toast saying a revenue report is ready, labeled bg-ds-elevation-surface-overlay for its surface and shadow-ds-elevation-overlay for its shadow."
+    />
+
+    ### **Spacing**
+
+    Spacing tokens keep room inside and between elements consistent. Use them for padding, margins and gaps, both across and down.
+
+    <Figure
+      src="/assets/foundations/design-tokens/spacing-example.png"
+      alt="An upgrade dialog with its padding labeled p-space-lg and the gap between title and text labeled gap-space-sm."
+    />
+
+    See [Spacing](?path=/docs/foundations-spacing--docs) for the full scale.
+
+    ### **Typography**
+
+    Typography tokens bundle size, weight, line height and tracking into one class. Pick them by the role of the text, not by how big it should look.
+
+    <Figure
+      src="/assets/foundations/design-tokens/typography-example.png"
+      alt="A growth review with its title labeled text-heading-2xl and its two section headings labeled text-heading-md."
+    />
+
+    See [Typography](?path=/docs/foundations-typography--docs) for every text style.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "what-design-tokens-are", label: "What design tokens are" },
+        { id: "what-themes-are", label: "What themes are" },
+        { id: "why-use-them", label: "Why use them" },
+        {
+          id: "how-to-read-a-token-name",
+          label: "How to read a token name",
+          children: [{ id: "one-token-several-names", label: "One token, several names" }]
+        },
+        { id: "best-practices", label: "Best practices" },
+        {
+          id: "token-examples",
+          label: "Token examples",
+          children: [
+            { id: "color", label: "Color" },
+            { id: "elevation", label: "Elevation" },
+            { id: "spacing", label: "Spacing" },
+            { id: "typography", label: "Typography" }
+          ]
+        }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+</DocTabs>

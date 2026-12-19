@@ -1,0 +1,258 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { Button } from "@ui/components/button"
+import { CodeBlock, Do, DocsLayout, DocTab, DocTabs, DoDont, Dont, Figure, TableOfContents } from "@clera/docs"
+import { StepBadge, TokenPill } from "../scenes/Annotate"
+
+<Meta title="Foundations/Tokens" />
+
+<DocTabs>
+# Tokens
+
+Tokens are the named values behind every color, space, type size and motion in Clera. Use them instead of raw values so your interface stays consistent and follows the theme.
+
+<DocTab id="overview" label="Overview">
+<DocsLayout>
+  <div>
+    ## **What a token is**
+
+    A design token stores one design decision under a name, like the background of a raised card or the space inside it. Components use tokens instead of hex codes or pixel values. When a token changes, every place that uses it changes with it.
+
+    New to tokens? [Design Tokens](?path=/docs/foundations-tokens-design-tokens--docs) explains the idea, themes and best practices with examples.
+
+    <Figure
+      src="/assets/foundations/tokens/overview.png"
+      alt="A card labeled with the tokens it uses for its surface, shadow, padding, heading, body text and primary button."
+      caption="One card uses color, elevation, spacing and typography tokens."
+    />
+
+    ## **Naming**
+
+    Color tokens follow one pattern. Read a name from left to right, from the broadest part to the most specific one.
+
+    <Figure
+      src="/assets/foundations/tokens/anatomy.png"
+      alt="The class bg-ds-info-bold-pressed split into five numbered parts: bg, ds, info, bold and pressed."
+    />
+
+    <div className="flex flex-col gap-space-sm">
+      <div className="flex items-start gap-space-sm">
+        <StepBadge className="mt-0.5 size-6 shrink-0 text-xs">1</StepBadge>
+        <div className="[&>p]:m-0!">
+
+          **Property.** What the token colors. `bg` for backgrounds, `text` for text, `border` for borders and `fill-ds-icon` for icons.
+
+        </div>
+      </div>
+      <div className="flex items-start gap-space-sm">
+        <StepBadge className="mt-0.5 size-6 shrink-0 text-xs">2</StepBadge>
+        <div className="[&>p]:m-0!">
+
+          **System.** `ds` marks a Clera token, so it never clashes with Tailwind colors like `bg-blue-600`.
+
+        </div>
+      </div>
+      <div className="flex items-start gap-space-sm">
+        <StepBadge className="mt-0.5 size-6 shrink-0 text-xs">3</StepBadge>
+        <div className="[&>p]:m-0!">
+
+          **Role.** What the color means, like `default`, `primary`, `info`, `success`, `warning`, `destructive`, `discovery`, `neutral`, `selected` or `elevation-surface`.
+
+        </div>
+      </div>
+      <div className="flex items-start gap-space-sm">
+        <StepBadge className="mt-0.5 size-6 shrink-0 text-xs">4</StepBadge>
+        <div className="[&>p]:m-0!">
+
+          **Emphasis.** How strong the color is. From soft to strong the steps are `subtlest`, `subtle`, no suffix, `bold`, `bolder` and `boldest`. Not every role has every step.
+
+        </div>
+      </div>
+      <div className="flex items-start gap-space-sm">
+        <StepBadge className="mt-0.5 size-6 shrink-0 text-xs">5</StepBadge>
+        <div className="[&>p]:m-0!">
+
+          **State.** `hovered`, `pressed` or `disabled`. Leave it out for the resting state.
+
+        </div>
+      </div>
+    </div>
+
+    Short names are normal. `text-ds-default`, `bg-ds-info` and `border-ds-focused` simply skip the parts they don't need.
+
+    ### **Classes and CSS variables**
+
+    Every class reads a CSS variable with the same ending. Use the class in markup and the variable anywhere a class can't go.
+
+    | Tokens for | Class | CSS variable |
+    | --- | --- | --- |
+    | Backgrounds | `bg-ds-info-bold` | `--background-color-ds-info-bold` |
+    | Text | `text-ds-subtle` | `--text-color-ds-subtle` |
+    | Borders | `border-ds-focused` | `--border-color-ds-focused` |
+    | Icons | `text-(--fill-ds-icon-info)` | `--fill-ds-icon-info` |
+    | Shadows | `shadow-ds-elevation-overlay` | `--shadow-ds-elevation-overlay` |
+    | Charts | Read by `@clera/charts` | `--chart-ds-categorical-1` |
+
+    ## **Token types**
+
+    | Type | Example | Covers |
+    | --- | --- | --- |
+    | Color | `text-ds-subtle` | Text, links, icons, borders, backgrounds and charts |
+    | Elevation | `bg-ds-elevation-surface-raised` | Surfaces and their shadows |
+    | Spacing | `p-space-md` | Padding, margins and gaps |
+    | Typography | `text-heading-md` | Size, weight, line height and tracking in one class |
+    | Motion | `duration-ds-fast` | Durations and easing curves |
+    | Blur | `backdrop-blur-ds-overlay` | The frosted backdrop behind overlays |
+
+    Each type has its own page with the full list. Start with [Color](?path=/docs/foundations-color--docs), [Spacing](?path=/docs/foundations-spacing--docs) and [Typography](?path=/docs/foundations-typography--docs).
+
+    ## **Themes**
+
+    Color tokens hold one value for light and another for dark. Write the same class for both, and the theme picks the value.
+
+    <Figure
+      src="/assets/foundations/tokens/themes.png"
+      alt="The same card and Publish button in light and dark themes. Both buttons use bg-ds-primary-bold, which is deep violet in light and soft violet in dark."
+      caption="One class, two values. The button stays readable in both themes without extra code."
+    />
+
+    Dark mode turns on with `data-theme="dark"` on the `<html>` element. Spacing, typography and motion tokens are the same in both themes.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "what-a-token-is", label: "What a token is" },
+        {
+          id: "naming",
+          label: "Naming",
+          children: [{ id: "classes-and-css-variables", label: "Classes and CSS variables" }]
+        },
+        { id: "token-types", label: "Token types" },
+        { id: "themes", label: "Themes" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **Use the class**
+
+    Token classes work like any Tailwind class, in every package that loads the Clera styles.
+
+    <CodeBlock code={`
+    import type { FC } from 'react'
+
+    const UploadNotice: FC = () => {
+      return (
+        <div className="rounded-lg bg-ds-info p-space-md text-ds-default">
+          <p className="text-label-md">Upload finished</p>
+          <p className="text-body-md text-ds-subtle">3 files are ready to share.</p>
+        </div>
+      )
+    }
+
+    export default UploadNotice
+    `} />
+
+    ## **Use the variable**
+
+    Reach for the CSS variable when a class can't get there, like icon fills, inline styles, SVG attributes or a third party library.
+
+    <CodeBlock code={`
+    import type { FC } from 'react'
+    import { FiInfo } from 'react-icons/fi'
+
+    const InfoIcon: FC = () => {
+      return <FiInfo className="text-(--fill-ds-icon-info)" aria-hidden />
+    }
+
+    const Ring: FC = () => {
+      return <circle r={12} stroke="var(--border-color-ds-focused)" fill="none" />
+    }
+
+    export { InfoIcon, Ring }
+    `} />
+
+    ## **Do and Don't**
+
+    ### **Pick tokens by meaning**
+
+    <DoDont>
+      <Do caption="Choose the role that matches the action. Destructive tells people the action can't be undone.">
+        <div className="flex flex-col items-center gap-space-sm">
+          <Button variant="destructive">Delete project</Button>
+          <TokenPill>bg-ds-destructive-bold</TokenPill>
+        </div>
+      </Do>
+      <Dont caption="Use a Tailwind palette color. It skips the dark theme and every later token change.">
+        <div className="flex flex-col items-center gap-space-sm">
+          <span className="inline-flex h-9 items-center rounded-md bg-red-600 px-space-md text-label-md text-white">Delete project</span>
+          <TokenPill>bg-red-600</TokenPill>
+        </div>
+      </Dont>
+    </DoDont>
+
+    ### **Pair text with its background**
+
+    <DoDont>
+      <Do caption="Put inverse text on bold backgrounds. The pair is checked for contrast in both themes.">
+        <div className="flex flex-col items-center gap-space-sm">
+          <span className="inline-flex h-9 items-center rounded-md bg-ds-primary-bold px-space-md text-label-md text-ds-inverse">Continue</span>
+          <TokenPill>text-ds-inverse</TokenPill>
+        </div>
+      </Do>
+      <Dont caption="Mix text and backgrounds from different roles. Subtle text on a bold background is hard to read.">
+        <div className="flex flex-col items-center gap-space-sm">
+          <span className="inline-flex h-9 items-center rounded-md bg-ds-primary-bold px-space-md text-label-md text-ds-subtle">Continue</span>
+          <TokenPill>text-ds-subtle</TokenPill>
+        </div>
+      </Dont>
+    </DoDont>
+
+    ### **Use the spacing scale**
+
+    <DoDont>
+      <Do caption="Space things with the scale, so gaps line up with the rest of the product.">
+        <TokenPill>p-space-md gap-space-sm</TokenPill>
+      </Do>
+      <Dont caption="Type pixel values. One off sizes drift apart and are hard to update.">
+        <TokenPill>p-[18px] gap-[10px]</TokenPill>
+      </Dont>
+    </DoDont>
+
+    ## **Changing tokens**
+
+    Token sources live in `packages/tokens/tokens` as JSON. After editing one, build the CSS and run the contrast check.
+
+    <CodeBlock language="bash" code={`
+    pnpm --filter @clera/tokens build
+    pnpm --filter @clera/tokens test
+    `} />
+
+    The test checks every text, icon, border and chart token against the surfaces it sits on, in light and dark. Text needs 4.5:1 and everything else needs 3:1. A failing pair names both tokens and the ratio, so you know what to fix.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "use-the-class", label: "Use the class" },
+        { id: "use-the-variable", label: "Use the variable" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "pick-tokens-by-meaning", label: "Pick tokens by meaning" },
+            { id: "pair-text-with-its-background", label: "Pair text with its background" },
+            { id: "use-the-spacing-scale", label: "Use the spacing scale" }
+          ]
+        },
+        { id: "changing-tokens", label: "Changing tokens" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+</DocTabs>
