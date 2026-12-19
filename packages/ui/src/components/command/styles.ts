@@ -1,3 +1,4 @@
+import { selectedItem } from '@/components/_core/selection'
 import { cva } from 'class-variance-authority'
 import { cn } from '@/utils/tailwind'
 import {
@@ -47,7 +48,7 @@ export const styles = {
     {
       variants: {
         isSelected: {
-          true: 'bg-ds-primary-bold text-ds-inverse [&>svg]:text-(--fill-ds-icon-inverse)',
+          true: selectedItem,
           false: 'aria-selected:bg-ds-neutral-subtle-hovered',
         },
       },
@@ -59,12 +60,12 @@ export const styles = {
   menu: {
     list: 'bg-ds-elevation-surface',
     itemIcon: cn(
-      'mr-space-sm text-(--fill-ds-icon-accent-gray) dark:text-(--fill-ds-icon-default)',
+      'mr-space-sm text-(--fill-ds-icon-accent-gray)',
       elementTextSizes.md
     ),
     itemContent: 'ml-auto flex items-center gap-space-sm',
     shortcut:
       'h-5 select-none items-center gap-1 rounded bg-ds-inverse-subtle px-space-xs font-mono text-label-sm text-ds-default sm:inline-flex',
-    checkIcon: elementIconSizes.md,
+    checkIcon: cn('text-(--fill-ds-icon-selected)', elementIconSizes.md),
   },
 }

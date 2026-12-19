@@ -1,3 +1,4 @@
+import { checkedItem } from '@/components/_core/selection'
 import { cn } from '@/utils'
 import {
   type FieldSize,
@@ -22,12 +23,12 @@ const base = {
   item: cn(
     'flex items-center justify-between rounded-sm cursor-pointer outline-none',
     'text-ds-default focus:text-ds-default focus:bg-ds-neutral-subtle-hovered',
-    'data-[state=checked]:bg-ds-selected data-[state=checked]:text-ds-selected dark:data-[state=checked]:text-ds-default',
+    checkedItem,
     'data-[state=checked]:focus:bg-ds-selected',
     'data-[disabled]:text-ds-disabled data-[disabled]:cursor-not-allowed'
   ),
   itemDisabled:
-    'cursor-not-allowed text-ds-disabled [&>svg]:fill-ds-disabled hover:bg-transparent',
+    'cursor-not-allowed text-ds-disabled [&>svg]:text-(--fill-ds-icon-disabled) hover:bg-transparent',
 }
 
 type TriggerOptions = {
@@ -71,5 +72,5 @@ export const styles = {
     'w-[var(--radix-select-trigger-width)] z-[10000] bg-ds-elevation-surface rounded-md bg-default shadow-md border border-ds-default',
   viewport: 'p-space-xs',
 
-  itemIndicatorIcon: 'w-4 h-4 ml-space-md text-(--fill-ds-icon-primary)',
+  itemIndicatorIcon: 'w-4 h-4 ml-space-md text-(--fill-ds-icon-selected)',
 }

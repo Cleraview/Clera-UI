@@ -1,3 +1,4 @@
+import { selectedItem } from '@/components/_core/selection'
 import { cn } from '@/utils'
 import {
   elementMenuItemPaddings,
@@ -31,8 +32,10 @@ export const styles = {
     elementMenuItemPaddings.default
   ),
   commandItemUnselected: 'aria-selected:bg-ds-neutral-subtle-hovered',
-  commandItemSelected:
-    'bg-ds-selected text-ds-selected dark:text-ds-default dark:hover:text-ds-default outline-none',
+  commandItemSelected: cn(
+    selectedItem,
+    'dark:hover:text-ds-default outline-none'
+  ),
   commandItemDisabled: cn('cursor-not-allowed [&>*]:text-ds-disabled'),
 
   group: cn(
@@ -45,7 +48,7 @@ export const styles = {
   loadingRow: 'flex items-center space-x-2 px-2 py-2',
 
   optionLabel: 'truncate flex-1',
-  optionCheck: 'w-4 h-4 ml-2 text-(--fill-ds-icon-primary)',
+  optionCheck: 'w-4 h-4 ml-2 text-(--fill-ds-icon-selected)',
 
   separator:
     'py-space-sm flex items-center after:w-full after:h-[1px] after:bg-ds-accent-gray-subtlest',
