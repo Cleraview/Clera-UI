@@ -1,0 +1,10 @@
+:root {
+  --radius-ds-none: 0px;
+  --radius-ds-xs: 0.125rem;
+  --radius-ds-sm: 0.25rem;
+  --radius-ds-md: 0.375rem;
+  --radius-ds-lg: 0.5rem;
+  --radius-ds-xl: 0.75rem;
+  --radius-ds-2xl: 1rem;
+  --radius-ds-full: 9999px;
+}
