@@ -34,6 +34,7 @@ export const Checkbox = forwardRef<
   ) => {
     const autoId = useId()
     const id = idProp || autoId
+    const labelId = `${id}-label`
     const internalRef = useRef<HTMLButtonElement>(null)
     const hasCustomLabel = Boolean(typeof label !== 'string')
 
@@ -59,6 +60,7 @@ export const Checkbox = forwardRef<
           <CheckboxPrimitive.Root
             ref={internalRef}
             id={id}
+            aria-labelledby={label ? labelId : undefined}
             className={cn(
               styles.rootBase(inputSize),
               styles.rootChecked,
@@ -79,6 +81,7 @@ export const Checkbox = forwardRef<
         </span>
         {label && (
           <span
+            id={labelId}
             className={cn(
               styles.labelBase,
               disabled ? styles.labelDisabledCursor : styles.labelDefaultCursor
