@@ -1,0 +1,68 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { CodeBlock, DocsLayout, DocTab, DocTabs, Figure, TableOfContents } from "@clera/docs"
+import { IconSizeTable } from "../_components"
+
+<Meta title="Foundations/Sizing/Icon Sizes" />
+
+<DocTabs>
+# Icon Sizes
+
+Icons are sized to the text next to them, so a row of icon and label reads as one line.
+
+<DocTab id="icons" label="Icon Sizes">
+<DocsLayout>
+  <div>
+    ## **Icons follow the text**
+
+    <Figure
+      src="/assets/foundations/sizing/icon-sizes.png"
+      alt="Three Download buttons in sm, md and lg. Their icons are size-3.5 with 12px text, size-4 with 14px text and size-4.5 with 16px text."
+      caption="As the control grows, the icon and the text grow together."
+    />
+
+    An icon is a little taller than the capital letters of its label. Inside components you don't set this yourself. The control sizes the icon for you.
+
+    <IconSizeTable />
+
+    ## **Icons on their own**
+
+    When an icon stands alone in body text or a list, pick the size from the table that matches the text. A 14px line of `text-body-md` takes a `size-4` icon.
+
+    <CodeBlock code={`
+    import { FiAlertCircle } from 'react-icons/fi'
+    import type { FC } from 'react'
+
+    const OverdueNotice: FC<{ count: number }> = ({ count }) => {
+      return (
+        <p className="flex items-center gap-1.5 text-body-md text-ds-destructive">
+          <FiAlertCircle aria-hidden className="size-4 shrink-0" />
+          {count} invoices are overdue
+        </p>
+      )
+    }
+
+    export default OverdueNotice
+    `} />
+
+    ## **Keep the stroke**
+
+    Use one icon set with one stroke width. Don't scale an icon past `size-6` to fill space. For empty states and illustrations, use artwork drawn at that size.
+
+    ## **Decorative icons**
+
+    An icon next to a label repeats the label, so hide it from screen readers with `aria-hidden`. An icon with no label needs a name. See [Accessibility](?path=/docs/foundations-accessibility--docs).
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "icons-follow-the-text", label: "Icons follow the text" },
+        { id: "icons-on-their-own", label: "Icons on their own" },
+        { id: "keep-the-stroke", label: "Keep the stroke" },
+        { id: "decorative-icons", label: "Decorative icons" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+</DocTabs>

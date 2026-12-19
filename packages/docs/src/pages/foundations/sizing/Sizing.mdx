@@ -1,66 +1,149 @@
 import { Meta } from "@storybook/addon-docs/blocks"
-import { CodeBlock, DocsLayout, TableOfContents } from "@clera/docs"
-import { SizeScaleTable, SizingShowcase } from "./SizingShowcase"
+import { CodeBlock, Do, DocsLayout, DocTab, DocTabs, DoDont, Dont, Figure, TableOfContents } from "@clera/docs"
 
 <Meta title="Foundations/Sizing" />
 
+<DocTabs>
+# Sizing
+
+Every interactive component shares one size scale. A `md` button, a `md` input and a `md` pagination line up when they sit in the same row, and icons grow with the text next to them.
+
+<DocTab id="overview" label="Overview">
 <DocsLayout>
   <div>
-    # Sizing
+    ## **How height is built**
 
-    Every interactive component shares one size scale, so a `md` button, a `md` input and a `md` pagination line up when they sit in the same row. Text, line height, padding and icon sizes all come from one file, which keeps components consistent today and makes a future change a one line edit.
+    No control sets a fixed height. The height is the line height of its text, plus padding above and below, plus a 1px border on each side. That way it follows the type scale. If the base font size changes, every control grows with it.
 
-    No control sets a fixed height. The height is the line height plus the vertical padding plus a 1px border, so it follows the type scale. A `md` control uses `text-sm` (0.875rem) on a 20px line with 5px of padding above and below, which adds up to 32px.
+    <Figure
+      src="/assets/foundations/sizing/control-anatomy.png"
+      alt="A New button shown large. 5px of padding on top, a 20px text line, 5px of padding below and a 1px border on each side add up to 32px. The real size button sits underneath."
+      caption="A md button is 1px + 5px + 20px + 5px + 1px, which is 32px."
+    />
 
-    <br />
+    ## **Control sizes**
 
-    ## **The Size Scale**
+    Five sizes, from `xs` at 24px to `xl` at 48px. `md` is the default. [Control Sizes](?path=/docs/foundations-sizing-control-sizes--docs) lists every part of the scale.
 
-    Controls such as buttons, fields and pagination grow to the height in the table. Avatars use a square of the same size. Smaller inline elements such as badges and switches use the compact height, so they sit comfortably inside or next to a control.
+    <Figure
+      src="/assets/foundations/sizing/size-row.png"
+      alt="Five Export buttons from xs at 24px to xl at 48px."
+    />
 
-    <SizeScaleTable />
+    ## **Icons**
 
-    <br />
+    Icons take their size from the control, so an icon is always about as tall as the capital letters next to it. [Icon Sizes](?path=/docs/foundations-sizing-icon-sizes--docs) pairs each icon size with its text.
 
-    ## **Side by Side**
+    ## **Target size**
 
-    Each row puts components of the same size together. Fields come in `sm`, `md` and `lg`, and every other component follows the full scale.
+    Anything people click or tap is at least 24 by 24 pixels. [Target Size](?path=/docs/foundations-sizing-target-size--docs) shows how small controls reach that.
 
-    <SizingShowcase />
+    ## **Density**
 
-    <br />
+    Busy screens like tables and admin panels can step down a size. [Density](?path=/docs/foundations-sizing-density--docs) explains when.
+  </div>
 
-    ## **Font Weight**
+  <div>
+    <TableOfContents
+      items={[
+        { id: "how-height-is-built", label: "How height is built" },
+        { id: "control-sizes", label: "Control sizes" },
+        { id: "icons", label: "Icons" },
+        { id: "target-size", label: "Target size" },
+        { id: "density", label: "Density" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
 
-    Actions such as buttons and pagination links use a bold weight with wide tracking. Fields keep a regular weight so typed text reads as content rather than as a control.
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **Pick one size per row**
 
-    <br />
+    Controls that sit in the same row share a size. Start from `md`. Move the whole row up or down together, never one control on its own.
 
-    ## **Using the Scale**
+    ## **Do and Don't**
 
-    Components read the scale from `components/_core/sizes.ts`. A new component picks the parts it needs and gives its content `controlContent`, so content stays at least one line tall even when it is only an icon.
+    ### **Match sizes in a row**
+
+    <DoDont>
+      <Do previewClassName="p-0!" caption="Use the same size for the search field and both buttons.">
+        <img className="block h-auto w-full" src="/assets/foundations/sizing/matched-sizes-do.png" alt="A filter bar with a search field, a Filter button and an Export button, all 32px tall." />
+      </Do>
+      <Dont previewClassName="p-0!" caption="Mix sizes in one row. The edges don't line up and the small button looks less important.">
+        <img className="block h-auto w-full" src="/assets/foundations/sizing/matched-sizes-dont.png" alt="The same bar with a small field, a large Filter button and an extra small Export button." />
+      </Dont>
+    </DoDont>
+
+    ## **In code**
+
+    Components take a `size` prop, and fields take `inputSize`. Pass the same value to everything in the row.
+
+    <CodeBlock code={`
+    import { FiFilter } from 'react-icons/fi'
+    import { Button, Input } from '@clera/ui'
+    import type { FC } from 'react'
+
+    interface InvoiceFiltersProps {
+      size?: 'sm' | 'md' | 'lg'
+      onExport: () => void
+    }
+
+    const InvoiceFilters: FC<InvoiceFiltersProps> = ({ size = 'md', onExport }) => {
+      return (
+        <div className="flex items-end gap-space-xs">
+          <Input label="Search invoices" inputSize={size} fullWidth />
+          <Button size={size} variant="outlineLight" icon={<FiFilter aria-hidden />}>
+            Filter
+          </Button>
+          <Button size={size} onClick={onExport}>
+            Export
+          </Button>
+        </div>
+      )
+    }
+
+    export default InvoiceFilters
+    `} />
+
+    ## **Building a component**
+
+    New components read the scale from `components/_core/sizes.ts` instead of picking their own heights. Give the content `controlContent` so it stays at least one line tall, even when it is only an icon.
 
     <CodeBlock language="tsx" code={`
-      import { controlClass, controlContent, controlWeights } from '@/components/_core/sizes'
+    import { cva } from 'class-variance-authority'
+    import { controlClass, controlContent, controlWeights } from '@/components/_core/sizes'
+    import { cn } from '@/utils/tailwind'
 
-      const sizes = {
-        sm: controlClass('sm', 'height', 'px', 'text', 'gap'),
-        md: controlClass('md', 'height', 'px', 'text', 'gap'),
-        lg: controlClass('lg', 'height', 'px', 'text', 'gap'),
-      }
-
-      const base = cn('inline-flex items-center', controlWeights.action)
+    export const chipStyles = cva(cn('inline-flex items-center', controlWeights.action, controlContent), {
+      variants: {
+        size: {
+          sm: controlClass('sm', 'py', 'px', 'text', 'gap'),
+          md: controlClass('md', 'py', 'px', 'text', 'gap'),
+          lg: controlClass('lg', 'py', 'px', 'text', 'gap'),
+        },
+      },
+      defaultVariants: { size: 'md' },
+    })
     `} />
   </div>
 
   <div>
     <TableOfContents
       items={[
-        { id: "the-size-scale", label: "The Size Scale" },
-        { id: "side-by-side", label: "Side by Side" },
-        { id: "font-weight", label: "Font Weight" },
-        { id: "using-the-scale", label: "Using the Scale" },
+        { id: "pick-one-size-per-row", label: "Pick one size per row" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [{ id: "match-sizes-in-a-row", label: "Match sizes in a row" }]
+        },
+        { id: "in-code", label: "In code" },
+        { id: "building-a-component", label: "Building a component" }
       ]}
     />
   </div>
 </DocsLayout>
+</DocTab>
+</DocTabs>

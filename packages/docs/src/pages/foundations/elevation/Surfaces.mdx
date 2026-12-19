@@ -1,0 +1,60 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { DocsLayout, DocTab, DocTabs, Figure, TableOfContents } from "@clera/docs"
+import { SurfaceTable } from "../_components"
+
+<Meta title="Foundations/Elevation/Surfaces" />
+
+<DocTabs>
+# Surfaces
+
+Surfaces are the background colors of each elevation level. They tell people what sits where, even before a shadow does.
+
+<DocTab id="surfaces" label="Surfaces">
+<DocsLayout>
+  <div>
+    ## **The surfaces**
+
+    <SurfaceTable />
+
+    ## **Light and dark**
+
+    In light mode the page and raised surfaces are white, and shadows show the height. In dark mode the raised surface is lighter than the page, because a dark shadow on a dark page is hard to see.
+
+    Menus, popovers, dialogs and toasts use the page surface with a border and the overlay shadow. They stay solid, so text on them keeps full contrast.
+
+    `bg-ds-elevation-surface-overlay` is the blanket behind a dialog or drawer. It is 60% opaque in both themes. Pair it with `backdrop-blur-ds-overlay`, so the page behind softens and the dialog stands out.
+
+    <Figure
+      src="/assets/foundations/elevation/levels.png"
+      alt="The four levels in light mode."
+      caption="Light. The shadow does most of the work."
+    />
+
+    <Figure
+      src="/assets/foundations/elevation/dark-levels.png"
+      alt="The four levels in dark mode. The raised tile is lighter than the page and the overlay tile has a border."
+      caption="Dark. Raised is lighter than the page, and overlay adds a border so it stays apart."
+    />
+
+    ## **States**
+
+    Surfaces that people can click have `hovered` and `pressed` versions, like `bg-ds-elevation-surface-raised-hovered`. Use them for clickable cards and list rows, so the state stays on the right level.
+
+    ## **Content on surfaces**
+
+    Text and icon tokens are checked against every surface, so `text-ds-default` and `text-ds-subtle` work on all four. Use `bg-ds-neutral` or a subtle role background for things inside a surface, like tags, rather than another surface token.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "the-surfaces", label: "The surfaces" },
+        { id: "light-and-dark", label: "Light and dark" },
+        { id: "states", label: "States" },
+        { id: "content-on-surfaces", label: "Content on surfaces" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+</DocTabs>

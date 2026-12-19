@@ -1,0 +1,53 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { DocsLayout, DocTab, DocTabs, Figure, TableOfContents } from "@clera/docs"
+
+<Meta title="Foundations/Radius/Shapes" />
+
+<DocTabs>
+# Shapes
+
+Beyond the radius steps, a few shapes carry their own meaning. Use them consistently so people learn what each one means.
+
+<DocTab id="shapes" label="Shapes">
+<DocsLayout>
+  <div>
+    ## **The shapes**
+
+    <Figure
+      src="/assets/foundations/radius/shapes.png"
+      alt="Four shapes side by side: pill tags, circle avatars, rounded square icon buttons and a switch track."
+    />
+
+    | Shape | Made with | Use it for |
+    | --- | --- | --- |
+    | Pill | `rounded-ds-full` on a wide element | Badges, filter chips, counts |
+    | Circle | `rounded-ds-full` on a square | Avatars, status dots, round icon buttons |
+    | Rounded square | `rounded-ds-md` on a square | Icon buttons in toolbars, app icons |
+    | Track | `rounded-ds-full` on a long bar | Switches, progress and sliders |
+
+    ## **Circles are for people**
+
+    Keep circles for people and their presence, like avatars and online dots. Workspaces, teams and apps use rounded squares, so a person and a team never look alike in the same list.
+
+    ## **Pills are small**
+
+    Pills work for short labels of one or two words. Longer text in a pill becomes hard to scan, so switch to a tag with `rounded-ds-sm`.
+
+    ## **Icon buttons**
+
+    Toolbar icon buttons use rounded squares to match the buttons next to them. Use a circle only for a floating action, like a play button over a video or a close button on an image.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "the-shapes", label: "The shapes" },
+        { id: "circles-are-for-people", label: "Circles are for people" },
+        { id: "pills-are-small", label: "Pills are small" },
+        { id: "icon-buttons", label: "Icon buttons" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+</DocTabs>

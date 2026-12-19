@@ -1,106 +1,134 @@
-import { Meta, Canvas } from "@storybook/addon-docs/blocks";
-import { SpacingList } from "./SpacingList";
-import { FlexSpacing } from "./FlexSpacing";
-import { LayoutSpacing } from "./LayoutSpacing";
-import { TableOfContents } from "@clera/docs";
-import { DocsLayout } from "@clera/docs";
-import { CodeBlock } from "@clera/docs"
+import { Meta } from "@storybook/addon-docs/blocks"
+import { CodeBlock, Do, DocsLayout, DocTab, DocTabs, DoDont, Dont, Figure, TableOfContents } from "@clera/docs"
+import { SpacingTable } from "../_components"
 
 <Meta title="Foundations/Spacing" />
 
+<DocTabs>
+# Spacing
+
+Spacing is the empty room between and inside things. It groups what belongs together, separates what doesn't and gives the page a steady rhythm.
+
+<DocTab id="overview" label="Overview">
 <DocsLayout>
   <div>
-    # Spacing
-    Spacing is the invisible structure that gives your interface breathing room and order. A consistent spacing scale ensures predictable margins, paddings, and gaps across the system, helping designers and developers create balanced layouts, maintain hierarchy, and deliver intuitive user experiences.
+    ## **How spacing works**
 
-    <br />
-    <br />
+    Every padding and gap comes from one scale. Small steps sit inside components, larger steps separate groups and the largest ones shape the page.
 
-    ## **The Spacing Scale**
-
-    Our spacing scale follows a modular system, making it adaptable for anything from fine-grained component adjustments to large-scale layout design. Each value has a dedicated token, ensuring both internal component spacing and spacing between components follow the same design language.
-
-    <SpacingList />
-
-    <br />
-
-    ## **Best Practices for Applying Spacing**
-    **When working with spacing, keep these principles in mind:**
-      - Use consistent padding and gap values across similar patterns.
-      - Visually group related elements by keeping them close together.
-      - Space conveys meaning, since proximity implies relationship.
-      - Apply generous spacing around primary actions or focal content to draw attention.
-
-    ## **Spacing Code**
-    <CodeBlock language="css" code={`
-        --spacing-space-xs: calc(var(--spacing) * 1); 
-        --spacing-gap-xs: calc(var(--spacing) * 1); 
-        --spacing-space-sm: calc(var(--spacing) * 3); 
-        --spacing-gap-sm: calc(var(--spacing) * 3); 
-        --spacing-space-md: calc(var(--spacing) * 5); 
-        --spacing-gap-md: calc(var(--spacing) * 5);
-        ... 
-      `}
+    <Figure
+      src="/assets/foundations/spacing/spacing-overview.png"
+      alt="An Upgrade to Business card with its spacing marked in pink. 20px of padding around the card, 4px between the title and the description, 20px above the buttons and 12px between them."
+      caption="One card, four steps from the scale."
     />
 
-    ## **Implementation**
-    Spacing is a fundamental part of maintaining visual rhythm and hierarchy in our design system.  
-    We use a consistent spacing scale across all components and layouts to ensure predictable, harmonious spacing between elements.  
+    ## **The scale**
 
-    The examples below demonstrate two key approaches to applying spacing in the system:  
-      - **Flex-Based Spacing** – Ideal for evenly distributing space between items without extra wrappers or manual margins.  
-      - **Layout Spacing** – Defines the structural spacing between major layout sections or page elements.
+    Eight steps from 4px to 60px. [Spacing Scale](?path=/docs/foundations-spacing-spacing-scale--docs) shows each step and where it fits.
 
-    <br />
-    ---
-    <br />
+    <SpacingTable />
 
-    ### **Flex-Based Spacing**
-    Flex-based spacing automatically distributes consistent gaps between items in a row or column.  
-    Our `Flex` component uses the spacing scale to apply uniform separation, working both horizontally and vertically without the need for custom CSS.
+    ## **Inside components**
 
-    <FlexSpacing />
+    Components set their own padding and gaps from the scale, so you rarely need to. [Component Spacing](?path=/docs/foundations-spacing-component-spacing--docs) explains how.
 
-    ### **Spacing in Layouts**
-    <LayoutSpacing />
+    ## **On the page**
+
+    Larger steps separate the regions of a page and shrink on small screens. [Layout](?path=/docs/foundations-spacing-layout--docs) shows a full page.
   </div>
 
   <div>
     <TableOfContents
       items={[
-        {
-          id: "spacing",
-          label: "Spacing",
-          children: [
-            {
-              id: "the-spacing-scale",
-              label: "The Spacing Scale"
-            },
-            {
-              id: "best-practices-for-applying-spacing",
-              label: "Applying Spacing"
-            },
-            {
-              id: "spacing-code",
-              label: "Code"
-            },
-          ]
-        },
-        {
-          id: 'implementation',
-          label: "Implementation",
-          children: [
-            {
-              id: "flex-based-spacing",
-              label: "Flex Based Spacing"
-            },
-            {
-              id: "spacing-in-layouts",
-              label: "Spacing in Layouts"
-            }
-          ]
-        },
+        { id: "how-spacing-works", label: "How spacing works" },
+        { id: "the-scale", label: "The scale" },
+        { id: "inside-components", label: "Inside components" },
+        { id: "on-the-page", label: "On the page" }
       ]}
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **Closer means related**
+
+    People read things that sit close together as one group. Keep a label close to its field and put more room between one field and the next. The gap between groups is always larger than the gap inside a group.
+
+    ## **Do and Don't**
+
+    ### **Group with space**
+
+    <DoDont>
+      <Do previewClassName="p-0!" caption="Keep each label close to its field and leave more room between fields.">
+        <img className="block h-auto w-full" src="/assets/foundations/spacing/proximity-do.png" alt="A payment form with 4px between each label and its field and 20px between the two fields." />
+      </Do>
+      <Dont previewClassName="p-0!" caption="Use the same gap everywhere. You can't tell which label goes with which field.">
+        <img className="block h-auto w-full" src="/assets/foundations/spacing/proximity-dont.png" alt="The same form with an equal 10px gap between every label and field." />
+      </Dont>
+    </DoDont>
+
+    ### **Stay on the scale**
+
+    <DoDont>
+      <Do previewClassName="p-0!" caption="Use the same step on every side of a card and between its parts.">
+        <img className="block h-auto w-full" src="/assets/foundations/spacing/on-scale-do.png" alt="An Invite your team card with 20px padding all around and 12px between its parts." />
+      </Do>
+      <Dont previewClassName="p-0!" caption="Nudge values by eye. Uneven padding makes the card look off even when nobody can say why.">
+        <img className="block h-auto w-full" src="/assets/foundations/spacing/on-scale-dont.png" alt="The same card with 9, 22, 15 and 13px padding and a 7px gap." />
+      </Dont>
+    </DoDont>
+
+    ## **Prefer gap**
+
+    Put spacing on the parent with `gap-*` instead of margins on each child. Gaps don't add up at the edges, and they keep working when items are added, removed or wrapped.
+
+    <CodeBlock code={`
+    import { Button } from '@clera/ui'
+    import type { FC } from 'react'
+
+    interface UpgradeCardProps {
+      onUpgrade: () => void
+      onCompare: () => void
+    }
+
+    const UpgradeCard: FC<UpgradeCardProps> = ({ onUpgrade, onCompare }) => {
+      return (
+        <section className="flex flex-col gap-space-md rounded-ds-lg border border-ds-default p-space-md">
+          <div className="flex flex-col gap-space-xs">
+            <h3 className="text-heading-sm">Upgrade to Business</h3>
+            <p className="text-body-md text-ds-subtle">Unlimited reports and audit logs for every workspace.</p>
+          </div>
+          <div className="flex gap-space-sm">
+            <Button size="sm" onClick={onUpgrade}>Upgrade</Button>
+            <Button size="sm" variant="outlineLight" onClick={onCompare}>Compare plans</Button>
+          </div>
+        </section>
+      )
+    }
+
+    export default UpgradeCard
+    `} />
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "closer-means-related", label: "Closer means related" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "group-with-space", label: "Group with space" },
+            { id: "stay-on-the-scale", label: "Stay on the scale" }
+          ]
+        },
+        { id: "prefer-gap", label: "Prefer gap" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+</DocTabs>

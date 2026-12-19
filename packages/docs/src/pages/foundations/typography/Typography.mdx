@@ -1,196 +1,139 @@
 import { Meta } from "@storybook/addon-docs/blocks"
-import config from "@ui/config/site"
-import { TableOfContents } from "@clera/docs"
-import { DocsLayout } from "@clera/docs"
-import { TypographyPrinciples } from "./TypographyPrinciples"
-import { 
-  TypographyHeadingList, 
-  TypographyBodyList, 
-  TypographyCodeList, 
-  TypographyLabelList, 
-  TypographyCaptionList,
-  TypographyTextStylesList 
-} from "./TypographyList"
+import { CodeBlock, Do, DocsLayout, DocTab, DocTabs, DoDont, Dont, Figure, TableOfContents } from "@clera/docs"
 
 <Meta title="Foundations/Typography" />
 
+<DocTabs>
+# Typography
+
+Type carries most of what an interface says. A small set of text styles gives every screen the same clear order, from the page title down to the fine print.
+
+<DocTab id="overview" label="Overview">
 <DocsLayout>
   <div>
-    # Overview
-    We've introduced a modernized typography system for our app suite. By using our product typeface, **Nunito**, we ensure a cohesive, polished reading experience across all browsers and platforms.  
-    
-    As we transition to this system, guidance and resources are available to make adoption smooth and consistent.
+    ## **Hierarchy**
 
-    <br />
+    Size, weight and color tell people what to read first. A page title is large and bold, section titles step down, content reads at a comfortable size and supporting text is smaller and quieter.
 
-    ## **Typographic principles**
-    Apply these principles to create typography that is legible, balanced, and visually harmonious.  
-    Pair them with the {config.title} [color tokens](?path=/docs/foundations-color--docs) and [spacing tokens](?path=/docs/foundations-spacing--docs) to build consistent product experiences.
+    <Figure
+      src="/assets/foundations/typography/hierarchy.png"
+      alt="A Q3 revenue report labeled with its text styles. The title uses text-heading-2xl, the card title text-heading-md, the table header text-label-sm, the rows text-body-md and the footnote text-helper-text."
+      caption="Five text styles build the whole report."
+    />
 
-    <TypographyPrinciples />
-    
-    ## **Text styles and tokens**
-    Our text styles and typography tokens define values such as font family, size, weight, and line height.  
-    In design tools like Figma, these appear as text styles. In code, they are implemented as typography tokens.  
+    ## **Fonts**
 
-    Use the defined heading, body, and code text styles in your designs and builds.  
-    Each style includes optimized spacing and works seamlessly with other design foundations like spacing and color.  
-    These tokens are future-ready, enabling typography theming across products.
+    Clera uses Satoshi for the interface and JetBrains Mono for code. [Fonts](?path=/docs/foundations-typography-fonts--docs) covers loading them and choosing weights.
 
-    For easier implementation, use the heading and text components in code, since they apply typography tokens automatically.
+    ## **Type scale**
 
-    ## **Applying Typography**
-    Use text styles when designing in Figma, and typography tokens and components in code. Use the heading component for heading text, and the text component for body text. 
-    
-    To learn how to apply our typography styles in Figma, go to our Figma Typography Playground for step by step instructions and helpful tips.
-  
-    ## **Heading**
-    Use headings for page titles or subheadings to introduce content. Headings are sized to contrast with content, increase visual hierarchy, and help readers easily understand the structure of content.
+    Every font size is a ratio of one base size, 14px by default. Change the base and the whole scale follows. See [Type Scale](?path=/docs/foundations-typography-type-scale--docs).
 
-    Headings should be used to introduce a new section of content. Use heading styles, rather than bold or a change of font size, as they’re important for accessibility.
+    ## **Text styles**
 
-    Heading levels help users navigate a page, especially users of screen readers and other assistive technology. Using the right heading levels also helps to group content so it’s easier to scan.
-
-    Heading levels `(<h1> to <h6>)` should be used in a descending sequence. Only use one h1 per page (usually the page title) and don’t skip a level (for example, use an h2 then an h4).
-  
-    <TypographyHeadingList />
-
-    <br />
-
-    ## **Body**
-    Use body text for main content. They typically appear after headings or subheadings as detailed descriptions and messages, but also as standalone text in components. Body text includes additional paragraph spacing for readability and flow in blocks of text.
-    
-    Body text comes in three sizes, for use in different contexts:
-      - **Body LG** is the default size for long-form content. Use this size for a comfortable reading experience such as in blogs.
-      - **Body MD (Default)** is the default size in components or where space is limited, for detailed or descriptive content such as primary descriptions in flags.
-      - **Body SM** should be used sparingly and is for secondary level content such as fine print or semantic messaging.
-
-    <TypographyBodyList />
-
-    <br />
+    Text styles combine a size, line height and weight into one class, like `text-heading-md` or `text-body-md`. [Text Styles](?path=/docs/foundations-typography-text-styles--docs) lists every one.
 
     ## **Code**
-    Use code text styles for inline snippets or technical UI content like identifiers, variables, or commands.  
-    Code styles are monospaced and optimized for readability in both inline and block contexts.  
 
-    <TypographyCodeList />
-
-    <br />
-
-    ## **Label**
-    Labels are short, functional text styles used for UI elements such as buttons, form fields, or navigation.  
-    They are optimized for compact spaces where hierarchy is needed without overwhelming the layout.  
-
-    <TypographyLabelList />
-
-    <br />
-
-    ## **Caption**
-    Captions are the smallest text styles, used sparingly to provide supplementary or contextual information. They help annotate visuals or provide extra guidance but should not replace body text for main content.  
-
-    <TypographyCaptionList />
-
-    <br />
-
-    ## **Text**
-    In addition to heading and body styles, we provide utility text styles that bring semantic meaning and visual hierarchy:
-    - **Muted (`text-muted`)**  
-      Use muted text for secondary or de-emphasized content, such as supporting descriptions, captions, or less prominent labels.  
-      It reduces visual noise while keeping the text readable.
-
-    - **Strong (`text-strong`)**  
-      Use strong text to highlight important words or phrases within a sentence.  
-      This applies emphasis through increased weight while preserving the current font size and line height.  
-      Ideal for key terms, warnings, or calls to action inside body copy.
-
-    - **Emphasis (`text-em`)**  
-      Use emphasis to draw attention subtly, often rendering as italicized text.  
-      This is best for alternate tone, foreign words, or nuanced emphasis in running content.  
-      It inherits the surrounding size and spacing for consistency.
-
-    <TypographyTextStylesList />
-
-    <br />
-
-    ## **Code implementation**
-    Use the `Heading` and `Text` components to apply typography styles in your code.  
-    These components automatically apply the correct typography tokens based on the specified props.  
-    This ensures consistency and makes it easy to update typography across the app.
-    - **Heading Component**  
-      Use the `Heading` component for all heading levels. Specify the `level` prop to choose the appropriate heading size and semantic level.  
-      Example: `<Heading level="h2">Section Title</Heading>`
-    - **Text Component**  
-      Use the `Text` component for body text and utility styles. Specify the `size` prop for body text sizes, and use the `muted`, `strong`, or `em` props for utility styles.  
-      Example: `<Text size="md" strong>This is important text.</Text>`
-
-    ## **Customizing the base size**
-    Every font size and line height in the system is calculated from one CSS variable, `--font-size-base`. It defaults to `0.875rem` (14px), the size of `text-body-md` and `text-label-md`, which is the text most components use.
-
-    The rest of the scale is a ratio of that base. The smallest step (`text-2xs`) and the largest (`text-9xl`) move together with it, so the whole type ramp resizes in proportion and headings stay larger than body text at any base.
-
-    To change it for your whole app, set the variable after importing the styles:
-
-    ```css
-    @import '@clera/ui/styles/globals.css';
-
-    :root {
-      --font-size-base: 13px;
-    }
-    ```
-
-    You can also set it on any element to resize just that part of the page, like a dense data panel or a roomy marketing section:
-
-    ```css
-    .compact-panel {
-      --font-size-base: 12px;
-    }
-    ```
-
-    Components pick up the new size automatically, because they only use the typography tokens and never fixed pixel values.
+    Inline code and code blocks use the mono font. [Code](?path=/docs/foundations-typography-code--docs) shows when to use each.
   </div>
 
   <div>
     <TableOfContents
       items={[
-        {
-          id: "overview",
-          label: "Overview"
-        },
-        {
-          id: "text-styles-and-tokens",
-          label: "Text styles and tokens",
-          children: [
-            {
-              id: "heading",
-              label: "Heading"
-            },
-            {
-              id: "body",
-              label: "Body"
-            },
-            {
-              id: "code",
-              label: "Code & Links"
-            },
-            {
-              id: "label",
-              label: "Label"
-            },
-            {
-              id: "caption",
-              label: "Caption"
-            },
-            {
-              id: "text",
-              label: "Text"
-            },
-          ]
-        },
-        {
-          id: "customizing-the-base-size",
-          label: "Customizing the base size"
-        },
+        { id: "hierarchy", label: "Hierarchy" },
+        { id: "fonts", label: "Fonts" },
+        { id: "type-scale", label: "Type scale" },
+        { id: "text-styles", label: "Text styles" },
+        { id: "code", label: "Code" }
       ]}
     />
   </div>
 </DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **Use text styles, not sizes**
+
+    Reach for a text style like `text-body-md` before a raw size like `text-sm`. Styles set the line height and weight too, so text stays consistent and the type scale can change without touching your code.
+
+    ## **Headings are structure**
+
+    Use real heading elements, `h1` to `h6`, for titles and pick the text style for how it looks. Screen reader users jump between headings to find their way, so the levels need to make sense on their own. Use one `h1` per page and don't skip levels.
+
+    ## **Do and Don't**
+
+    ### **Keep headings in order**
+
+    <DoDont>
+      <Do previewClassName="p-0!" caption="Nest headings one level at a time.">
+        <img className="block h-auto w-full" src="/assets/foundations/typography/heading-order-do.png" alt="A billing page outline. Billing is h1, Payment method is h2 and Card on file is h3." />
+      </Do>
+      <Dont previewClassName="p-0!" caption="Pick a heading level for its size. Jumping from h1 to h4 breaks the outline.">
+        <img className="block h-auto w-full" src="/assets/foundations/typography/heading-order-dont.png" alt="The same outline with Billing as h1, Payment method as h4 and Invoices as h2." />
+      </Dont>
+    </DoDont>
+
+    ### **Keep lines readable**
+
+    <DoDont>
+      <Do previewClassName="p-0!" caption="Keep body text at 14px or larger and lines under about 75 characters.">
+        <img className="block h-auto w-full" src="/assets/foundations/typography/line-length-do.png" alt="A short paragraph about invoices in 14px text with short lines." />
+      </Do>
+      <Dont previewClassName="p-0!" caption="Shrink text to fit more on a line. Tiny, wide lines are tiring to read.">
+        <img className="block h-auto w-full" src="/assets/foundations/typography/line-length-dont.png" alt="The same text repeated in 10px type stretched across the whole width." />
+      </Dont>
+    </DoDont>
+
+    ## **Secondary text**
+
+    Use `text-ds-subtle` for supporting text and `text-helper-text` under fields. Don't lower opacity to make text quieter, because it drops contrast below WCAG AA. See [Accessibility](?path=/docs/foundations-accessibility--docs).
+
+    ## **In code**
+
+    <CodeBlock code={`
+    import type { FC } from 'react'
+
+    interface PlanSummaryProps {
+      plan: string
+      seats: number
+      renewsOn: string
+    }
+
+    const PlanSummary: FC<PlanSummaryProps> = ({ plan, seats, renewsOn }) => {
+      return (
+        <section className="flex flex-col gap-space-xs">
+          <h2 className="text-heading-lg">{plan} plan</h2>
+          <p className="text-body-md">{seats} seats in use</p>
+          <p className="text-body-sm text-ds-subtle">Renews on {renewsOn}</p>
+        </section>
+      )
+    }
+
+    export default PlanSummary
+    `} />
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "use-text-styles-not-sizes", label: "Use text styles, not sizes" },
+        { id: "headings-are-structure", label: "Headings are structure" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "keep-headings-in-order", label: "Keep headings in order" },
+            { id: "keep-lines-readable", label: "Keep lines readable" }
+          ]
+        },
+        { id: "secondary-text", label: "Secondary text" },
+        { id: "in-code", label: "In code" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+</DocTabs>

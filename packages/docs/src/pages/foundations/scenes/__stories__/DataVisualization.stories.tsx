@@ -11,7 +11,7 @@ import {
   OtherDontScene,
   StatusMisuseDoScene,
   StatusMisuseDontScene,
-} from './dataviz'
+} from '../dataviz'
 
 const meta: Meta = {
   title: 'Scenes/Data Visualization',

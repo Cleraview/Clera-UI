@@ -1,0 +1,156 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { CodeBlock, Do, DocsLayout, DocTab, DocTabs, DoDont, Dont, Figure, TableOfContents } from "@clera/docs"
+import { BorderWidthTable } from "../_components"
+
+<Meta title="Foundations/Border" />
+
+<DocTabs>
+# Border
+
+Borders draw edges. They outline fields people can type in, separate content that belongs apart and mark what is selected. A border is two tokens working together, one for its width and one for its color.
+
+<DocTab id="overview" label="Overview">
+<DocsLayout>
+  <div>
+    ## **Anatomy**
+
+    Every border in Clera takes its width from a border width token and its color from a border color token. Corners come from [Radius](?path=/docs/foundations-radius--docs).
+
+    <Figure
+      src="/assets/foundations/border/border-anatomy.png"
+      alt="A workspace name form labeled with its borders. The card uses border-ds-default, the input border-ds-input and the invalid input border-ds-destructive."
+      caption="One card, three borders. The color says what each edge means."
+    />
+
+    ## **Width**
+
+    Two widths cover almost everything. Thin is the default, and thick marks something that is chosen or active. [Border Width](?path=/docs/foundations-border-border-width--docs) explains when to use each.
+
+    <BorderWidthTable />
+
+    ## **Color**
+
+    Border colors are color tokens, so they follow the theme and meet contrast in light and dark. The full list is on [Color Swatches](?path=/docs/foundations-color-color-swatches--docs#border).
+
+    | Token | Use it for |
+    | --- | --- |
+    | `border-ds-default` | Cards, panels, tables and dividers |
+    | `border-ds-bold` | Edges that need to stand out more, like an outline button |
+    | `border-ds-input` | Inputs, selects, checkboxes and other fields |
+    | `border-ds-focused` | The focus ring |
+    | `border-ds-selected` | The chosen card, row or option |
+    | `border-ds-destructive`, `border-ds-warning`, `border-ds-success` | Fields and messages in that state |
+    | `border-ds-disabled` | Controls that can't be used |
+
+    A field border needs 3:1 against the surface so people can find it. Card and divider borders are decorative and have no minimum, which is why `border-ds-default` is softer than `border-ds-input`.
+
+    ## **Dividers**
+
+    A divider is a border on one side only. It separates rows in a list or sections in a panel. [Dividers](?path=/docs/foundations-border-dividers--docs) covers when a divider helps and when space works better.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "anatomy", label: "Anatomy" },
+        { id: "width", label: "Width" },
+        { id: "color", label: "Color" },
+        { id: "dividers", label: "Dividers" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **Use borders with care**
+
+    Every line adds noise. Before you add a border, ask whether space, a surface color or a shadow would separate the content better.
+
+    - **Borders** for things people interact with, like fields, and for edges that must hold in both themes.
+    - **Space** to group related content. It's quieter than a line.
+    - **Surfaces and shadows** for things that sit above the page, like cards and menus. See [Elevation](?path=/docs/foundations-elevation--docs).
+
+    ## **Do and Don't**
+
+    ### **One edge at a time**
+
+    <DoDont>
+      <Do previewClassName="p-0!" caption="Let the card draw the outer edge and divide the rows inside it.">
+        <img className="block h-auto w-full" src="/assets/foundations/border/double-border-do.png" alt="A seats card with a single outer border and thin row dividers." />
+      </Do>
+      <Dont previewClassName="p-0!" caption="Box the table inside a boxed card and outline every cell. The lines compete with the content.">
+        <img className="block h-auto w-full" src="/assets/foundations/border/double-border-dont.png" alt="The same card with a second border around the table and lines around every cell." />
+      </Dont>
+    </DoDont>
+
+    ### **Divide groups, not lines**
+
+    <DoDont>
+      <Do previewClassName="p-0!" caption="Use one divider between groups that belong apart.">
+        <img className="block h-auto w-full" src="/assets/foundations/border/divider-do.png" alt="A settings list with one divider between company details and plan details." />
+      </Do>
+      <Dont previewClassName="p-0!" caption="Put a strong divider under every line. Short lists read as a grid of boxes.">
+        <img className="block h-auto w-full" src="/assets/foundations/border/divider-dont.png" alt="The same list with a dark divider under every row." />
+      </Dont>
+    </DoDont>
+
+    ## **In code**
+
+    Combine a width class with a color class. The width tokens work with every side, like `border-t-ds-thick` or `border-x-ds-thin`.
+
+    <CodeBlock code={`
+    import type { FC } from 'react'
+
+    interface PlanOptionProps {
+      name: string
+      price: string
+      selected: boolean
+      onSelect: () => void
+    }
+
+    const PlanOption: FC<PlanOptionProps> = ({ name, price, selected, onSelect }) => {
+      return (
+        <button
+          type="button"
+          aria-pressed={selected}
+          onClick={onSelect}
+          className={
+            selected
+              ? 'rounded-ds-lg border-ds-thick border-ds-selected p-space-md text-left'
+              : 'rounded-ds-lg border-ds-thin border-ds-default p-space-md text-left'
+          }
+        >
+          <span className="text-label-md">{name}</span>
+          <span className="text-heading-md">{price}</span>
+        </button>
+      )
+    }
+
+    export default PlanOption
+    `} />
+
+    The values match Tailwind's own, so `border` and `border-ds-thin` both draw 1px. Use the `ds` tokens in new code, so a change to the system reaches every border.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "use-borders-with-care", label: "Use borders with care" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "one-edge-at-a-time", label: "One edge at a time" },
+            { id: "divide-groups-not-lines", label: "Divide groups, not lines" }
+          ]
+        },
+        { id: "in-code", label: "In code" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+</DocTabs>

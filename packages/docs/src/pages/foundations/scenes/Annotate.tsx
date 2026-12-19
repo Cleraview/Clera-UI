@@ -7,6 +7,7 @@ export interface SceneCanvasProps {
   children: React.ReactNode
   height: number
   width?: number
+  theme?: 'light' | 'dark'
   className?: string
 }
 
@@ -14,14 +15,16 @@ export const SceneCanvas: React.FC<SceneCanvasProps> = ({
   children,
   height,
   width = SCENE_WIDTH,
+  theme = 'light',
   className,
 }) => (
   <div
     data-scene=""
-    data-theme="light"
+    data-theme={theme}
     style={{ width, height }}
     className={cn(
       'relative overflow-hidden rounded-xl bg-ds-elevation-surface-sunken font-sans text-ds-default antialiased',
+      theme === 'dark' && 'dark',
       className
     )}
   >
@@ -161,3 +164,50 @@ export const StepBadge: React.FC<StepBadgeProps> = ({
 )
 
 StepBadge.displayName = 'StepBadge'
+
+export interface DoTileProps {
+  children: React.ReactNode
+  className?: string
+  theme?: 'light' | 'dark'
+}
+
+export const DoTile: React.FC<DoTileProps> = ({
+  children,
+  className,
+  theme,
+}) => (
+  <SceneCanvas width={380} height={220} theme={theme} className="rounded-none">
+    <div
+      className={cn(
+        'absolute inset-0 flex items-center justify-center p-space-lg',
+        className
+      )}
+    >
+      {children}
+    </div>
+  </SceneCanvas>
+)
+
+DoTile.displayName = 'DoTile'
+
+export const Anchor: React.FC<{
+  children: React.ReactNode
+  className?: string
+}> = ({ children, className }) => (
+  <span className={cn('relative inline-flex', className)}>{children}</span>
+)
+
+Anchor.displayName = 'Anchor'
+
+export const tokenVar = (name: string) => `var(--${name})`
+
+export const Num: React.FC<{ n: number; className?: string }> = ({
+  n,
+  className,
+}) => (
+  <span className={cn('absolute z-20', className)}>
+    <StepBadge className="size-6 text-xs">{n}</StepBadge>
+  </span>
+)
+
+Num.displayName = 'Num'

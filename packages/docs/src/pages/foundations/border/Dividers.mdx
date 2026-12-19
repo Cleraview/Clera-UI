@@ -1,0 +1,86 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { CodeBlock, DocsLayout, DocTab, DocTabs, Figure, TableOfContents } from "@clera/docs"
+
+<Meta title="Foundations/Border/Dividers" />
+
+<DocTabs>
+# Dividers
+
+A divider is a thin line that separates content. Use it when space alone doesn't make the split clear.
+
+<DocTab id="dividers" label="Dividers">
+<DocsLayout>
+  <div>
+    ## **Kinds of divider**
+
+    <Figure
+      src="/assets/foundations/border/dividers.png"
+      alt="An invoices card. A full width line separates the header from the list, and inset lines separate each invoice row."
+      caption="A full width divider splits sections. Inset dividers split rows and line up with the content."
+    />
+
+    | Kind | How | Use it for |
+    | --- | --- | --- |
+    | Section | Full width, edge to edge | Header, body and footer of a card or panel |
+    | Row | Inset to the content padding | Items in a list or table |
+    | Vertical | `border-l` between items | Groups in a toolbar or a stat row |
+
+    All dividers use `border-ds-thin` and `border-ds-default`. They are decorative, so they stay soft and need no contrast minimum.
+
+    ## **When to use one**
+
+    - Lists where rows hold several pieces of information, like invoices or members.
+    - The header and footer of a card, so actions read as separate from content.
+    - Toolbars, to split groups of actions.
+
+    ## **When to skip it**
+
+    - Short lists of three or four items. Space is enough.
+    - Between a heading and its own content. The heading already starts the group.
+    - Inside menus with few items. Use a divider only to split groups of actions.
+
+    ## **In code**
+
+    Put the border on the item and drop it from the last one, rather than adding extra elements.
+
+    <CodeBlock code={`
+    import type { FC } from 'react'
+
+    interface InvoiceListProps {
+      invoices: { id: string; status: string; amount: string }[]
+    }
+
+    const InvoiceList: FC<InvoiceListProps> = ({ invoices }) => {
+      return (
+        <ul className="rounded-ds-lg border-ds-thin border-ds-default">
+          {invoices.map(invoice => (
+            <li
+              key={invoice.id}
+              className="mx-space-md flex h-11 items-center border-b-ds-thin border-ds-default last:border-b-0"
+            >
+              <span className="w-24 text-label-md">{invoice.id}</span>
+              <span className="flex-1 text-body-md text-ds-subtle">{invoice.status}</span>
+              <span className="text-body-md">{invoice.amount}</span>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+
+    export default InvoiceList
+    `} />
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "kinds-of-divider", label: "Kinds of divider" },
+        { id: "when-to-use-one", label: "When to use one" },
+        { id: "when-to-skip-it", label: "When to skip it" },
+        { id: "in-code", label: "In code" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+</DocTabs>

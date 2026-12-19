@@ -1,0 +1,79 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { CodeBlock, DocsLayout, DocTab, DocTabs, Figure, TableOfContents } from "@clera/docs"
+
+<Meta title="Foundations/Spacing/Component Spacing" />
+
+<DocTabs>
+# Component Spacing
+
+How spacing works inside buttons, list items, cards and forms.
+
+<DocTab id="component" label="Component Spacing">
+<DocsLayout>
+  <div>
+    ## **Inside a control**
+
+    <Figure
+      src="/assets/foundations/spacing/component-spacing.png"
+      alt="A New report button shown large with 12px of side padding and an 8px gap between icon and label. Below it, a member row with 12px of padding and a 12px gap between the avatar and the name."
+      caption="Controls take their padding from the size scale. Rows and cards use the spacing scale."
+    />
+
+    Buttons, fields and other controls get their padding and icon gap from their size, so a `md` button always has 12px on the sides and 8px between icon and label. You never set these by hand. See [Control Sizes](?path=/docs/foundations-sizing-control-sizes--docs).
+
+    ## **Common patterns**
+
+    | Pattern | Padding | Gap |
+    | --- | --- | --- |
+    | Icon and label | none | `gap-1.5` or `gap-2` |
+    | Label and field | none | `gap-space-xs` |
+    | List or menu item | `px-space-sm` | `gap-space-sm` |
+    | Fields in a form | none | `gap-space-md` |
+    | Buttons in a row | none | `gap-space-sm` |
+    | Card | `p-space-md` | `gap-space-md` |
+    | Dialog | `p-space-lg` | `gap-space-md` |
+
+    ## **Padding grows with the container**
+
+    The bigger the container, the more room it gets. A tag has a few pixels, a card has 20px and a dialog has 28px. Keep the padding equal on all sides unless the content needs to line up with something outside it.
+
+    ## **In code**
+
+    <CodeBlock code={`
+    import { Avatar } from '@clera/ui'
+    import type { FC } from 'react'
+
+    interface MemberRowProps {
+      name: string
+      role: string
+    }
+
+    const MemberRow: FC<MemberRowProps> = ({ name, role }) => {
+      return (
+        <li className="flex items-center gap-space-sm p-space-sm">
+          <Avatar name={name} size="md" />
+          <div className="flex flex-col">
+            <span className="text-label-md">{name}</span>
+            <span className="text-body-sm text-ds-subtle">{role}</span>
+          </div>
+        </li>
+      )
+    }
+
+    export default MemberRow
+    `} />
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "inside-a-control", label: "Inside a control" },
+        { id: "common-patterns", label: "Common patterns" },
+        { id: "padding-grows-with-the-container", label: "Padding grows with the container" },
+        { id: "in-code", label: "In code" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+</DocTabs>

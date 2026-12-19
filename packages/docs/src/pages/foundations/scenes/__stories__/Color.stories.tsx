@@ -12,7 +12,7 @@ import {
   StatusMeaningDontScene,
   TonePairDoScene,
   TonePairDontScene,
-} from './color'
+} from '../color'
 
 const meta: Meta = {
   title: 'Scenes/Color',

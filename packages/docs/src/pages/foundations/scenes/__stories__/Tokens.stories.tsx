@@ -3,7 +3,7 @@ import {
   TokenAnatomyScene,
   TokensOverviewScene,
   TokenThemesScene,
-} from './tokens'
+} from '../tokens'
 
 const meta: Meta = {
   title: 'Scenes/Tokens',

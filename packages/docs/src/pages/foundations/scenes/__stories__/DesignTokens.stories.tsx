@@ -8,7 +8,7 @@ import {
   IconTokenScene,
   SpacingExampleScene,
   TypographyExampleScene,
-} from './designTokens'
+} from '../designTokens'
 
 const meta: Meta = {
   title: 'Scenes/Design Tokens',

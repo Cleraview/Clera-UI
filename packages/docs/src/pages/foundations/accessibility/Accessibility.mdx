@@ -1,0 +1,232 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { CodeBlock, Do, DocsLayout, DocTab, DocTabs, DoDont, Dont, Figure, TableOfContents } from "@clera/docs"
+
+<Meta title="Foundations/Accessibility" />
+
+<DocTabs>
+# Accessibility
+
+Clera components are built so people can use them with a keyboard, a screen reader, a magnifier or a phone, in light and dark. This page covers what we promise, how we keep it and what you need to do when you build with them.
+
+<DocTab id="overview" label="Overview">
+<DocsLayout>
+  <div>
+    ## **Our target**
+
+    Every component aims for WCAG 2.2 level AA in both themes. AA is the level most laws and procurement teams ask for, and it covers the problems people run into most often.
+
+    | Area | What AA asks for | Where it lives in Clera |
+    | --- | --- | --- |
+    | Contrast | 4.5:1 for text, 3:1 for icons, borders and focus rings | Color tokens, checked by tests |
+    | Keyboard | Everything works without a mouse, focus is always visible | Every interactive component |
+    | Names | Every control says what it does to assistive tech | Labels, `aria-label` and roles |
+    | Target size | Pointer targets are at least 24 by 24 pixels | The size scale |
+    | Motion | Nothing flashes, and motion can be turned down | Motion tokens and `prefers-reduced-motion` |
+
+    Components give you a head start, but they can't finish the job alone. A button with an icon still needs you to give it a name, and a form still needs you to write a helpful error.
+
+    ## **Color and contrast**
+
+    Text needs a contrast of at least 4.5:1 against the surface behind it. Icons, input borders, focus rings and chart marks need 3:1. Disabled controls and decorative lines have no minimum.
+
+    The `@clera/tokens` tests check every color pair in light and dark, so the token pairs on [Color](?path=/docs/foundations-color--docs) are safe to use. [Color Swatches](?path=/docs/foundations-color-color-swatches--docs) shows the ratio for each token. Color is never the only signal. Pair it with an icon, a word or a shape.
+
+    ## **Focus**
+
+    Anyone using a keyboard needs to see where they are. Every interactive component shows a 2px ring in `border-ds-focused`, with a 2px gap so it stands apart from the control's own border.
+
+    <Figure
+      src="/assets/foundations/accessibility/focus.png"
+      alt="An invite form where the email input has keyboard focus. A blue ring sits 2px outside the input, labeled border-ds-focused."
+      caption="The ring appears only for keyboard focus, through focus-visible, so a mouse click doesn't leave it behind."
+    />
+
+    The ring comes from `focusRing` in `components/_core/focus.ts`. Use it for anything custom you make clickable, and never remove an outline without putting something just as visible in its place.
+
+    ## **Keyboard**
+
+    Every component follows the patterns people already know from the WAI-ARIA Authoring Practices.
+
+    | Component | Keys |
+    | --- | --- |
+    | Button, Link | `Enter`, and `Space` for buttons |
+    | Checkbox, Switch | `Space` toggles |
+    | Radio group, Tabs | Arrow keys move, `Tab` leaves the group |
+    | Dropdown Menu, Combobox | Arrow keys move, `Enter` picks, `Esc` closes, typing jumps to a match |
+    | Dialog, Drawer | Focus moves in and stays inside, `Esc` closes, focus returns to the trigger |
+    | Tooltip | Opens on focus as well as hover, `Esc` closes |
+
+    Keep the tab order the same as the reading order. If something looks first on screen, it should get focus first.
+
+    ## **Names and labels**
+
+    Assistive tech reads a control by its name. Visible text is the best name, because everyone sees the same thing. When a control has only an icon, give it a name with `aria-label`.
+
+    <Figure
+      src="/assets/foundations/accessibility/names.png"
+      alt="Three icon buttons for download, share and more actions, each labeled with its aria-label."
+      caption="Name the action and the object. Download invoice says more than Download."
+    />
+
+    Form fields always need a label. The `Input` label stays visible as it floats, so it works as the name too. Placeholder text is not a label, because it disappears as soon as someone types.
+
+    ## **Target size**
+
+    Small targets are hard to hit with a finger, a shaky hand or a trackpad. Every target is at least 24 by 24 pixels, which is the `xs` size on the [Sizing](?path=/docs/foundations-sizing--docs) scale. Small icons get a bigger hit area around them.
+
+    <Figure
+      src="/assets/foundations/accessibility/target.png"
+      alt="An invoice row with four icon buttons. Each has a dashed 24 by 24 hit area, and they sit 8px apart."
+      caption="The icon is 16px, but the button around it is 24px. Spacing keeps neighbors from overlapping."
+    />
+
+    ## **Motion**
+
+    Animations in Clera use the motion tokens and stay short. Components that move, like Animate, Progress and Code Block, turn the movement off when someone asks for reduced motion in their system settings. Nothing flashes more than three times a second.
+
+    Do the same in your own code with the `motion-reduce:` variant, or the `useReducedMotion` hook when the animation runs in JavaScript.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "our-target", label: "Our target" },
+        { id: "color-and-contrast", label: "Color and contrast" },
+        { id: "focus", label: "Focus" },
+        { id: "keyboard", label: "Keyboard" },
+        { id: "names-and-labels", label: "Names and labels" },
+        { id: "target-size", label: "Target size" },
+        { id: "motion", label: "Motion" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **Checklist**
+
+    Run through this list for every new or changed component and page. `DESIGN.md` in the repository has the full version.
+
+    - **Contrast.** Text uses token pairs from Color. No hex values.
+    - **Not color alone.** States have an icon, a word or a shape as well.
+    - **Keyboard.** Every action works with `Tab`, `Enter`, `Space`, arrows and `Esc` where they apply.
+    - **Focus.** The ring is visible on everything you can reach, and focus never gets lost after a dialog closes.
+    - **Names.** Every control has a name, and icon-only ones have `aria-label`.
+    - **Forms.** Every field has a label. Errors say what went wrong and how to fix it, next to the field.
+    - **Targets.** Nothing clickable is smaller than 24 by 24 pixels.
+    - **Zoom.** The page works at 200% zoom and at 320px wide without scrolling sideways.
+    - **Motion.** Animations stop or simplify with reduced motion.
+
+    ## **Do and Don't**
+
+    ### **Name icon buttons**
+
+    <DoDont>
+      <Do previewClassName="p-0!" caption="Give every icon button an aria-label that names the action and the object.">
+        <img className="block h-auto w-full" src="/assets/foundations/accessibility/icon-name-do.png" alt="A toolbar of icon buttons with the annotation aria-label equals Download invoice." />
+      </Do>
+      <Dont previewClassName="p-0!" caption="Leave it unnamed. A screen reader only says button, so nobody knows what it does.">
+        <img className="block h-auto w-full" src="/assets/foundations/accessibility/icon-name-dont.png" alt="The same toolbar with the annotation no name, read as button." />
+      </Dont>
+    </DoDont>
+
+    ### **Explain errors in words**
+
+    <DoDont>
+      <Do previewClassName="p-0!" caption="Show the error as text with an icon, right under the field, and say how to fix it.">
+        <img className="block h-auto w-full" src="/assets/foundations/accessibility/error-text-do.png" alt="A card number field with a red border and the message Enter all 16 digits." />
+      </Do>
+      <Dont previewClassName="p-0!" caption="Turn the border red and stop there. Some people can't see the change and nobody learns what is wrong.">
+        <img className="block h-auto w-full" src="/assets/foundations/accessibility/error-text-dont.png" alt="The same field with only a red border and no message." />
+      </Dont>
+    </DoDont>
+
+    ### **Keep focus visible**
+
+    <DoDont>
+      <Do previewClassName="p-0!" caption="Keep the focus ring. Keyboard users can see which option they are on.">
+        <img className="block h-auto w-full" src="/assets/foundations/accessibility/focus-do.png" alt="Three plan buttons where Yearly has a visible focus ring." />
+      </Do>
+      <Dont previewClassName="p-0!" caption="Remove the outline to make it look cleaner. The focused button now looks like the others.">
+        <img className="block h-auto w-full" src="/assets/foundations/accessibility/focus-dont.png" alt="The same buttons with no visible focus." />
+      </Dont>
+    </DoDont>
+
+    ### **Give targets room**
+
+    <DoDont>
+      <Do previewClassName="p-0!" caption="Make each target at least 24 by 24 pixels with a little space between them.">
+        <img className="block h-auto w-full" src="/assets/foundations/accessibility/target-do.png" alt="A toolbar of four icon buttons, each 32px with space between." />
+      </Do>
+      <Dont previewClassName="p-0!" caption="Pack small icons together. It's easy to delete when you meant to edit.">
+        <img className="block h-auto w-full" src="/assets/foundations/accessibility/target-dont.png" alt="The same four icons at 16px with no space between them." />
+      </Dont>
+    </DoDont>
+
+    ## **In code**
+
+    An icon button with a name, a tooltip for sighted mouse users and the default focus ring.
+
+    <CodeBlock code={`
+    import type { FC } from 'react'
+    import { FiDownload } from 'react-icons/fi'
+    import { Button, Tooltip } from '@clera/ui'
+
+    interface DownloadInvoiceProps {
+      invoiceId: string
+      onDownload: (id: string) => void
+    }
+
+    const DownloadInvoice: FC<DownloadInvoiceProps> = ({ invoiceId, onDownload }) => {
+      return (
+        <Tooltip content="Download invoice">
+          <Button
+            size="sm"
+            variant="ghost"
+            icon={<FiDownload aria-hidden />}
+            aria-label={\`Download invoice \${invoiceId}\`}
+            onClick={() => onDownload(invoiceId)}
+          />
+        </Tooltip>
+      )
+    }
+
+    export default DownloadInvoice
+    `} />
+
+    ## **Test it yourself**
+
+    Automated checks find about a third of problems. Spend five minutes on these before you ship.
+
+    1. **Keyboard only.** Put the mouse away. Reach and use every control with `Tab`, `Shift+Tab`, `Enter`, `Space`, arrows and `Esc`.
+    2. **Screen reader.** Use VoiceOver on macOS (`Cmd+F5`) or NVDA on Windows. Listen for names, roles and states.
+    3. **Zoom.** Zoom the browser to 200% and narrow the window to 320px. Nothing should be cut off or overlap.
+    4. **Reduced motion.** Turn on reduced motion in your system settings and check that nothing slides or zooms.
+    5. **Contrast.** If you added a color, run `pnpm --filter @clera/tokens test`.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "checklist", label: "Checklist" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "name-icon-buttons", label: "Name icon buttons" },
+            { id: "explain-errors-in-words", label: "Explain errors in words" },
+            { id: "keep-focus-visible", label: "Keep focus visible" },
+            { id: "give-targets-room", label: "Give targets room" }
+          ]
+        },
+        { id: "in-code", label: "In code" },
+        { id: "test-it-yourself", label: "Test it yourself" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+</DocTabs>

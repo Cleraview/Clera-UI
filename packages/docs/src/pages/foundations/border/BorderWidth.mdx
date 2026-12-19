@@ -1,0 +1,55 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { DocsLayout, DocTab, DocTabs, Figure, TableOfContents } from "@clera/docs"
+import { BorderWidthTable } from "../_components"
+
+<Meta title="Foundations/Border/Border Width" />
+
+<DocTabs>
+# Border Width
+
+Two widths, thin and thick. Thin outlines things at rest. Thick says this one is chosen.
+
+<DocTab id="widths" label="Widths">
+<DocsLayout>
+  <div>
+    ## **The widths**
+
+    <BorderWidthTable />
+
+    ## **Thin**
+
+    `border-ds-thin` is 1px. Use it for every border at rest, like cards, inputs, tables and dividers. Pair it with `border-ds-default` for decorative edges and `border-ds-input` for fields.
+
+    ## **Thick**
+
+    `border-ds-thick` is 2px. Use it when an edge carries meaning that a color change alone can't, like the selected plan in a picker or the active tab. The extra width gives people a second cue besides color.
+
+    <Figure
+      src="/assets/foundations/border/border-width.png"
+      alt="Three plan cards. Starter and Business have a thin border. Team is selected with a thick violet border and a check mark."
+      caption="The selected plan gets a thick border, the selected color and a check mark. Any one of them alone would be easy to miss."
+    />
+
+    ## **Keep the size steady**
+
+    A border that changes from 1px to 2px pushes the content by a pixel. To keep things from jumping, either give the resting state a transparent 2px border, or draw the thick edge with an inset ring like `ring-2 ring-inset`. The focus ring sits outside the element with an offset, so it never moves content.
+
+    ## **Sides**
+
+    The width tokens work on every side. Use `border-b-ds-thick` for an active tab underline and `border-l-ds-thick` for a selected item in a side navigation.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "the-widths", label: "The widths" },
+        { id: "thin", label: "Thin" },
+        { id: "thick", label: "Thick" },
+        { id: "keep-the-size-steady", label: "Keep the size steady" },
+        { id: "sides", label: "Sides" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+</DocTabs>

@@ -1,0 +1,82 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { CodeBlock, DocsLayout, DocTab, DocTabs, Figure, TableOfContents } from "@clera/docs"
+
+<Meta title="Foundations/Radius/Nested Radius" />
+
+<DocTabs>
+# Nested Radius
+
+When one rounded shape sits inside another, the inner corners need to be smaller so the gap between them stays even.
+
+<DocTab id="nested" label="Nested Radius">
+<DocsLayout>
+  <div>
+    ## **The rule**
+
+    Inner radius equals outer radius minus the padding between them.
+
+    <Figure
+      src="/assets/foundations/radius/nested-radius.png"
+      alt="A segmented control shown large. The outer track has 12px corners, 4px padding and the selected item has 8px corners. Below it reads outer 12px equals inner 8px plus padding 4px."
+      caption="12px outside, 4px of padding, 8px inside. The gap stays 4px all the way around."
+    />
+
+    ## **Common pairs**
+
+    | Outer | Padding | Inner |
+    | --- | --- | --- |
+    | `rounded-ds-xl` 12px | `p-1` 4px | `rounded-ds-lg` 8px |
+    | `rounded-ds-lg` 8px | `p-0.5` 2px | `rounded-ds-md` 6px |
+    | `rounded-ds-lg` 8px | `p-1` 4px | `rounded-ds-sm` 4px |
+    | `rounded-ds-xl` 12px | `p-space-sm` 12px | `rounded-ds-none` or `rounded-ds-sm` |
+
+    When the padding is as large as the outer radius, the inner shape can be square, or use a small radius so it still feels soft.
+
+    ## **Where it shows up**
+
+    - Segmented controls and tab tracks.
+    - Images and charts inside cards.
+    - Selected items inside menus and lists.
+    - Inputs inside a search bar or a toolbar.
+
+    ## **In code**
+
+    <CodeBlock code={`
+    import type { FC } from 'react'
+
+    interface BillingToggleProps {
+      yearly: boolean
+      onChange: (yearly: boolean) => void
+    }
+
+    const BillingToggle: FC<BillingToggleProps> = ({ yearly, onChange }) => {
+      const item = 'h-8 rounded-ds-lg px-space-sm text-label-md'
+      return (
+        <div role="group" aria-label="Billing period" className="inline-flex gap-1 rounded-ds-xl bg-ds-neutral p-1">
+          <button type="button" aria-pressed={!yearly} className={!yearly ? \`\${item} bg-ds-elevation-surface\` : item} onClick={() => onChange(false)}>
+            Monthly
+          </button>
+          <button type="button" aria-pressed={yearly} className={yearly ? \`\${item} bg-ds-elevation-surface\` : item} onClick={() => onChange(true)}>
+            Yearly
+          </button>
+        </div>
+      )
+    }
+
+    export default BillingToggle
+    `} />
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "the-rule", label: "The rule" },
+        { id: "common-pairs", label: "Common pairs" },
+        { id: "where-it-shows-up", label: "Where it shows up" },
+        { id: "in-code", label: "In code" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+</DocTabs>

@@ -1,0 +1,69 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { CodeBlock, DocsLayout, DocTab, DocTabs, Figure, TableOfContents } from "@clera/docs"
+
+<Meta title="Foundations/Sizing/Target Size" />
+
+<DocTabs>
+# Target Size
+
+A target is the area that responds to a click or a tap. It can be bigger than what you see, and it needs to be big enough to hit.
+
+<DocTab id="target" label="Target Size">
+<DocsLayout>
+  <div>
+    ## **The minimum**
+
+    Every target is at least 24 by 24 pixels. This is WCAG 2.5.8, and it helps everyone using a trackpad, a touch screen or a shaky hand.
+
+    <Figure
+      src="/assets/foundations/sizing/target-size.png"
+      alt="A notifications card. The checkbox target covers its whole label. Two icon buttons each have a dashed 24 by 24 target around a 16px icon."
+      caption="The dashed areas are the targets. Each one is larger than the icon or box inside it."
+    />
+
+    ## **Small controls**
+
+    - **Checkboxes, radios and switches.** The label is part of the target when clicking it toggles the control. Always connect the label, which our form components do for you.
+    - **Icon buttons.** A 16px icon sits inside a button that is at least 24px. The `xs` button is exactly 24px, so it is the smallest you can use.
+    - **Close buttons.** Give them padding to reach 24px instead of drawing a bigger icon.
+    - **Links in text.** Inline links are exempt, but keep them on their own line in dense lists so they are easy to hit.
+
+    ## **Spacing counts too**
+
+    Two small targets can sit close together only if a 24px circle centered on each one doesn't touch the other. When in doubt, put `gap-1` or more between icon buttons.
+
+    ## **Touch screens**
+
+    On screens made for touch, use `lg` or `xl` controls so targets reach 40 to 48px.
+
+    ## **In code**
+
+    <CodeBlock code={`
+    import { FiX } from 'react-icons/fi'
+    import { Button } from '@clera/ui'
+    import type { FC } from 'react'
+
+    const DismissBanner: FC<{ onDismiss: () => void }> = ({ onDismiss }) => {
+      return (
+        <Button size="xs" variant="ghost" icon={<FiX aria-hidden />} aria-label="Dismiss" onClick={onDismiss} />
+      )
+    }
+
+    export default DismissBanner
+    `} />
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "the-minimum", label: "The minimum" },
+        { id: "small-controls", label: "Small controls" },
+        { id: "spacing-counts-too", label: "Spacing counts too" },
+        { id: "touch-screens", label: "Touch screens" },
+        { id: "in-code", label: "In code" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+</DocTabs>

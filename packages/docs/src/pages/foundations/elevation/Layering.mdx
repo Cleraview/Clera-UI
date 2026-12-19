@@ -1,0 +1,54 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { DocsLayout, DocTab, DocTabs, Figure, TableOfContents } from "@clera/docs"
+import { LayerTable } from "../_components"
+
+<Meta title="Foundations/Elevation/Layering" />
+
+<DocTabs>
+# Layering
+
+When things overlap, they need an order. Every Clera component follows the same stacking order, so a menu opened inside a dialog shows above it and a toast is never hidden.
+
+<DocTab id="layering" label="Layering">
+<DocsLayout>
+  <div>
+    ## **The stack**
+
+    <Figure
+      src="/assets/foundations/elevation/layering.png"
+      alt="A billing page with seven numbered layers: page content, sticky header, progress bar, dialog blanket, change plan dialog, a plan menu open inside the dialog and a Plan saved toast."
+      caption="From the page at the bottom to the toast at the top."
+    />
+
+    The numbers in the image match the rows below, from bottom to top.
+
+    <LayerTable />
+
+    ## **Why menus sit above dialogs**
+
+    Menus, popovers and tooltips are often opened from inside a dialog. They get a higher layer than dialogs, so they never open behind the dialog that holds them.
+
+    ## **Portals**
+
+    Overlays render in a portal at the end of the page, outside the component that opens them. That keeps them from being cut off by a parent with `overflow: hidden`, and it means their layer is set once, not per page.
+
+    ## **Your own layers**
+
+    - Use `z-10` for sticky content inside the page.
+    - Don't pick a number above the dialog layers to force something on top. Open it from a component that already sits at the right layer instead.
+    - If something must appear above a dialog, render it with Popover or Tooltip, which already sit there.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "the-stack", label: "The stack" },
+        { id: "why-menus-sit-above-dialogs", label: "Why menus sit above dialogs" },
+        { id: "portals", label: "Portals" },
+        { id: "your-own-layers", label: "Your own layers" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+</DocTabs>

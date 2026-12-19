@@ -1,0 +1,74 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { DocsLayout, DocTab, DocTabs, Figure, TableOfContents } from "@clera/docs"
+import { TextStyleTable } from "../_components"
+
+<Meta title="Foundations/Typography/Text Styles" />
+
+<DocTabs>
+# Text Styles
+
+Each text style is one class that sets a size, line height and weight. Use them instead of combining raw sizes yourself.
+
+<DocTab id="styles" label="Text Styles">
+<DocsLayout>
+  <div>
+    ## **Display**
+
+    Large, heavy text for landing pages and big numbers. Display styles grow on wider screens. Don't use them inside the product interface.
+
+    <TextStyleTable group="display" />
+
+    ## **Heading**
+
+    Titles for pages, sections, dialogs and cards. The larger headings also grow on wider screens.
+
+    <TextStyleTable group="heading" />
+
+    `text-heading-3xl` and `text-heading-4xl` exist for large page titles on marketing and onboarding screens.
+
+    ## **Body**
+
+    Content people read. `text-body-md` is the default inside components. Use `text-body-lg` for long reading, like help articles.
+
+    <TextStyleTable group="body" />
+
+    ## **Label**
+
+    Text inside controls, like buttons, inputs, tabs and menu items. Labels are tighter than body text because they sit on one line. The control sizes pick the label for you.
+
+    <TextStyleTable group="label" />
+
+    ## **Helper**
+
+    Short text under a field, either a hint or an error.
+
+    <TextStyleTable group="helper" />
+
+    ## **Links and emphasis**
+
+    | Class | What it does |
+    | --- | --- |
+    | `text-link-default` | A blue medium weight link that underlines on hover |
+    | `text-link-subtle` | A quiet link for footers and secondary actions |
+    | `text-strong` | Bold text inside a sentence |
+    | `text-italic` | Italic subtle text for quotes and notes |
+    | `text-muted` | The quietest text color, for placeholders and disabled text |
+
+    Links in a paragraph also need something besides color to stand out, like an underline. See [Accessibility](?path=/docs/foundations-accessibility--docs).
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "display", label: "Display" },
+        { id: "heading", label: "Heading" },
+        { id: "body", label: "Body" },
+        { id: "label", label: "Label" },
+        { id: "helper", label: "Helper" },
+        { id: "links-and-emphasis", label: "Links and emphasis" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+</DocTabs>

@@ -1,0 +1,55 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { DocsLayout, DocTab, DocTabs, Figure, TableOfContents } from "@clera/docs"
+import { ShadowTable } from "../_components"
+
+<Meta title="Foundations/Elevation/Shadows" />
+
+<DocTabs>
+# Shadows
+
+Shadows show that something sits above the page. Each one is two layers, a soft blur for depth and a thin edge that keeps the shape crisp.
+
+<DocTab id="shadows" label="Shadows">
+<DocsLayout>
+  <div>
+    ## **The shadows**
+
+    <ShadowTable />
+
+    <Figure
+      src="/assets/foundations/elevation/shadows.png"
+      alt="A Reports panel with a sticky header casting an overflow shadow, a raised revenue card and an export menu with an overlay shadow."
+      caption="Overflow marks a sticky edge, raised lifts a card and overlay floats a menu."
+    />
+
+    ## **Raised**
+
+    A short, tight shadow. It suggests the card can be picked up without pulling attention from the rest of the page.
+
+    ## **Overlay**
+
+    A longer, softer shadow that falls below the element. It tells people this is on top of everything and will go away when they are done.
+
+    ## **Overflow**
+
+    A shadow on all sides with no offset. Show it on a sticky header, footer or column only while content scrolls under it, so people know there is more.
+
+    ## **Dark mode**
+
+    Shadows use a darker, stronger color in dark mode so they still show. They still do less than in light mode, which is why the raised surface is also lighter in dark. See [Surfaces](?path=/docs/foundations-elevation-surfaces--docs).
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "the-shadows", label: "The shadows" },
+        { id: "raised", label: "Raised" },
+        { id: "overlay", label: "Overlay" },
+        { id: "overflow", label: "Overflow" },
+        { id: "dark-mode", label: "Dark mode" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+</DocTabs>

@@ -1,0 +1,70 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { CodeBlock, DocsLayout, DocTab, DocTabs, Figure, TableOfContents } from "@clera/docs"
+
+<Meta title="Foundations/Typography/Fonts" />
+
+<DocTabs>
+# Fonts
+
+Two typefaces, one for the interface and one for code.
+
+<DocTab id="fonts" label="Fonts">
+<DocsLayout>
+  <div>
+    ## **The fonts**
+
+    <Figure
+      src="/assets/foundations/typography/fonts.png"
+      alt="Two cards. Satoshi, used for interface, headings and body text, in regular, medium, semibold and bold. JetBrains Mono, used for code, tokens, IDs and keys."
+    />
+
+    | Font | Class | Use it for |
+    | --- | --- | --- |
+    | Satoshi | `font-sans` | Everything in the interface. Headings, body text, labels and numbers |
+    | JetBrains Mono | `font-mono` | Code, tokens, API keys, IDs and anything people copy character by character |
+
+    `font-sans` is the default, so you only add `font-mono` where you need it.
+
+    ## **Weights**
+
+    Both fonts are variable fonts, so every weight comes from one file.
+
+    | Weight | Class | Use it for |
+    | --- | --- | --- |
+    | Regular 400 | `font-normal` | Body text and typed text in fields |
+    | Medium 500 | `font-medium` | Links and quiet emphasis |
+    | Semibold 600 | `font-semibold` | Headings and table headers |
+    | Bold 700 | `font-bold` | Page titles, buttons and `text-strong` |
+
+    Display styles go heavier, up to black 900, for large marketing text only.
+
+    ## **Loading the fonts**
+
+    The fonts ship with `@clera/ui` and are self hosted, so nothing loads from a third party. Import them once at the root of your app.
+
+    <CodeBlock language="tsx" code={`
+    import '@clera/ui/styles/globals.css'
+    import '@clera/ui/styles/satoshi.css'
+    import '@clera/ui/styles/jetbrains-mono.css'
+    `} />
+
+    The font files are optional. Without them, text falls back to the system font of each platform, and code falls back to the system mono font. Layouts still work because sizes don't depend on the font.
+
+    ## **Numbers**
+
+    Use `tabular-nums` for numbers that line up in columns, like prices, totals and usage, so every digit takes the same width.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "the-fonts", label: "The fonts" },
+        { id: "weights", label: "Weights" },
+        { id: "loading-the-fonts", label: "Loading the fonts" },
+        { id: "numbers", label: "Numbers" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+</DocTabs>

@@ -1,0 +1,59 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { DocsLayout, DocTab, DocTabs, Figure, TableOfContents } from "@clera/docs"
+
+<Meta title="Foundations/Sizing/Density" />
+
+<DocTabs>
+# Density
+
+Density is how much fits on the screen. Some screens are for scanning lots of data, others are for doing one thing calmly.
+
+<DocTab id="density" label="Density">
+<DocsLayout>
+  <div>
+    ## **Two densities**
+
+    <Figure
+      src="/assets/foundations/sizing/density.png"
+      alt="Two member tables side by side. The compact one has 32px rows with small text and extra small role buttons. The default one has 48px rows with regular text and small role buttons."
+      caption="The same members table at compact and default density."
+    />
+
+    | | Default | Compact |
+    | --- | --- | --- |
+    | Controls | `md` | `sm` |
+    | Actions in rows | `sm` | `xs` |
+    | Table rows | 48px | 32px |
+    | Text | `text-body-md` | `text-body-sm` |
+    | Padding in cards | `p-space-md` | `p-space-sm` |
+
+    ## **When to go compact**
+
+    - Tables with many rows that people scan and compare, like invoices or audit logs.
+    - Admin panels and side panels with many settings.
+    - Toolbars that sit above dense content.
+
+    ## **When to stay default**
+
+    - Forms, sign up and checkout.
+    - Dialogs and anything people read once and act on.
+    - Screens used on touch devices.
+
+    ## **Stay consistent**
+
+    Pick a density for a whole region, not for one control. A compact table can sit on a default page, but a compact button shouldn't sit in a default form. Even when compact, every target stays at least 24px. See [Target Size](?path=/docs/foundations-sizing-target-size--docs).
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "two-densities", label: "Two densities" },
+        { id: "when-to-go-compact", label: "When to go compact" },
+        { id: "when-to-stay-default", label: "When to stay default" },
+        { id: "stay-consistent", label: "Stay consistent" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+</DocTabs>

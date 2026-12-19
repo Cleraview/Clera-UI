@@ -1,0 +1,56 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { DocsLayout, DocTab, DocTabs, Figure, TableOfContents } from "@clera/docs"
+import { RadiusTable } from "../_components"
+
+<Meta title="Foundations/Radius/Radius Scale" />
+
+<DocTabs>
+# Radius Scale
+
+Eight radius steps, from square corners to fully round.
+
+<DocTab id="scale" label="Scale">
+<DocsLayout>
+  <div>
+    ## **The steps**
+
+    <Figure
+      src="/assets/foundations/radius/radius-scale.png"
+      alt="Eight squares with corners that grow from none to full, labeled with their size in pixels."
+    />
+
+    <RadiusTable />
+
+    ## **Picking a step**
+
+    Start from the element's height. A rough guide is a radius near a quarter of the height for controls and smaller for large surfaces, so big cards don't look like pills.
+
+    | Height | Step | Examples |
+    | --- | --- | --- |
+    | Under 24px | `sm` | Tags, checkboxes, menu items |
+    | 24 to 48px | `md` | Buttons, tooltips, toasts |
+    | Cards and menus | `lg` | Cards, menus, section messages |
+    | Dialogs and panels | `xl` | Dialogs, popovers, command menus |
+
+    ## **Full**
+
+    `rounded-ds-full` turns a square into a circle and a rectangle into a pill. Use it on purpose, for avatars, badges, switches and round icon buttons. See [Shapes](?path=/docs/foundations-radius-shapes--docs).
+
+    ## **None**
+
+    Use `rounded-ds-none` where an element meets the edge of the screen or another surface, like a full width banner, a table inside a card or the side of a drawer.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "the-steps", label: "The steps" },
+        { id: "picking-a-step", label: "Picking a step" },
+        { id: "full", label: "Full" },
+        { id: "none", label: "None" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+</DocTabs>

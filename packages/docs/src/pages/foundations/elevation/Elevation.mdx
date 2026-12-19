@@ -1,0 +1,139 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { CodeBlock, Do, DocsLayout, DocTab, DocTabs, DoDont, Dont, Figure, TableOfContents } from "@clera/docs"
+
+<Meta title="Foundations/Elevation" />
+
+<DocTabs>
+# Elevation
+
+Elevation shows how close something is to the person looking at the screen. Things that float, like menus and dialogs, sit higher than the page, so people know they can act on them now and dismiss them after.
+
+<DocTab id="overview" label="Overview">
+<DocsLayout>
+  <div>
+    ## **Levels**
+
+    Clera has four levels. Each one pairs a surface color with a shadow.
+
+    <Figure
+      src="/assets/foundations/elevation/levels.png"
+      alt="Four tiles from left to right: a sunken well, a flat surface, a raised card with a soft shadow and a floating panel with a border and a larger shadow."
+      caption="Sunken sits below the page, surface is the page, raised lifts off it and overlay floats above everything."
+    />
+
+    | Level | Surface | Shadow | Use it for |
+    | --- | --- | --- | --- |
+    | Sunken | `bg-ds-elevation-surface-sunken` | None | Page backgrounds behind panels, wells and code blocks |
+    | Surface | `bg-ds-elevation-surface` | None | The page and flat panels |
+    | Raised | `bg-ds-elevation-surface-raised` | `shadow-ds-elevation-raised` | Cards people can drag, open or pick up |
+    | Overlay | `bg-ds-elevation-surface` with a border | `shadow-ds-elevation-overlay` | Menus, popovers, dialogs and toasts |
+
+    ## **Surfaces**
+
+    In light mode the page and raised surfaces are the same white and the shadow does the work. In dark mode shadows are hard to see, so the raised surface is lighter than the page. Overlays stay on the page surface and get a border, so their text keeps full contrast. Behind a dialog or drawer, `bg-ds-elevation-surface-overlay` with `backdrop-blur-ds-overlay` covers the page as a translucent blanket. [Surfaces](?path=/docs/foundations-elevation-surfaces--docs) shows both themes.
+
+    ## **Shadows**
+
+    Three shadows cover the levels plus one special case, the overflow shadow for content that scrolls under a sticky edge. [Shadows](?path=/docs/foundations-elevation-shadows--docs) lists them.
+
+    ## **Layering**
+
+    When overlays stack, like a menu inside a dialog, they need a fixed order. [Layering](?path=/docs/foundations-elevation-layering--docs) shows the stacking order every component follows.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "levels", label: "Levels" },
+        { id: "surfaces", label: "Surfaces" },
+        { id: "shadows", label: "Shadows" },
+        { id: "layering", label: "Layering" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **Pick the lowest level that works**
+
+    Most of a page should be flat. Lift something only when it behaves differently from what is around it.
+
+    - **Flat** for content people read, like lists, tables and settings.
+    - **Raised** for content people move or open, like a dashboard widget they can drag.
+    - **Overlay** for content that appears on top for a moment and goes away, like a menu or a dialog.
+
+    ## **Do and Don't**
+
+    ### **Pair the surface with its shadow**
+
+    <DoDont>
+      <Do previewClassName="p-0!" caption="Give a menu a border and the overlay shadow, so it clearly floats.">
+        <img className="block h-auto w-full" src="/assets/foundations/elevation/shadow-pair-do.png" alt="A menu floating over a Reports panel with a soft overlay shadow." />
+      </Do>
+      <Dont previewClassName="p-0!" caption="Drop the shadow. The menu blends into the panel and looks like part of the page.">
+        <img className="block h-auto w-full" src="/assets/foundations/elevation/shadow-pair-dont.png" alt="The same menu with no shadow, blending into the panel." />
+      </Dont>
+    </DoDont>
+
+    ### **Don't stack shadows**
+
+    <DoDont>
+      <Do previewClassName="p-0!" caption="Group content inside a dialog with a sunken surface. The dialog already floats.">
+        <img className="block h-auto w-full" src="/assets/foundations/elevation/nested-shadow-do.png" alt="An upgrade dialog with the price in a sunken box." />
+      </Do>
+      <Dont previewClassName="p-0!" caption="Add another shadow inside the dialog. Two shadows make it unclear what sits on what.">
+        <img className="block h-auto w-full" src="/assets/foundations/elevation/nested-shadow-dont.png" alt="The same dialog with the price box casting its own large shadow." />
+      </Dont>
+    </DoDont>
+
+    ## **In code**
+
+    Components set their own elevation. When you build something custom, use the surface and shadow of the same level together.
+
+    <CodeBlock code={`
+    import type { FC, ReactNode } from 'react'
+    import { FiMove } from 'react-icons/fi'
+
+    interface WidgetProps {
+      title: string
+      children: ReactNode
+    }
+
+    const Widget: FC<WidgetProps> = ({ title, children }) => {
+      return (
+        <section className="rounded-ds-lg bg-ds-elevation-surface-raised p-space-md shadow-ds-elevation-raised">
+          <header className="flex items-center justify-between text-label-sm text-ds-subtle">
+            {title}
+            <FiMove aria-hidden />
+          </header>
+          {children}
+        </section>
+      )
+    }
+
+    export default Widget
+    `} />
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "pick-the-lowest-level-that-works", label: "Pick the lowest level" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "pair-the-surface-with-its-shadow", label: "Pair surface and shadow" },
+            { id: "dont-stack-shadows", label: "Don't stack shadows" }
+          ]
+        },
+        { id: "in-code", label: "In code" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+</DocTabs>

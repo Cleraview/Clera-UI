@@ -1,0 +1,75 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { CodeBlock, DocsLayout, DocTab, DocTabs, Figure, TableOfContents } from "@clera/docs"
+
+<Meta title="Foundations/Spacing/Layout" />
+
+<DocTabs>
+# Layout
+
+How the larger spacing steps shape a full page.
+
+<DocTab id="layout" label="Layout">
+<DocsLayout>
+  <div>
+    ## **A page**
+
+    <Figure
+      src="/assets/foundations/spacing/layout.png"
+      alt="A Reports page with a side navigation. The content area has 28px of padding, 36px between the page header and the metric cards and 20px between the cards."
+      caption="The page uses lg for its padding, xl between sections and md between cards."
+    />
+
+    | Space | Step |
+    | --- | --- |
+    | Page padding | `space-lg` on wide screens, `space-md` on small screens |
+    | Page header to content | `space-xl` |
+    | Between sections | `space-xl` to `space-3xl` |
+    | Between cards in a grid | `space-md` |
+    | Inside navigation | `space-sm` and `gap-1` between items |
+
+    ## **Shrink on small screens**
+
+    Large gaps waste room on a phone. Step down one or two sizes below the `md` breakpoint, and keep the gaps inside components the same.
+
+    <CodeBlock code={`
+    import type { FC, ReactNode } from 'react'
+
+    interface ReportsPageProps {
+      header: ReactNode
+      children: ReactNode
+    }
+
+    const ReportsPage: FC<ReportsPageProps> = ({ header, children }) => {
+      return (
+        <main className="flex flex-col gap-space-lg p-space-md md:gap-space-xl md:p-space-lg">
+          {header}
+          <div className="grid gap-space-md md:grid-cols-3">{children}</div>
+        </main>
+      )
+    }
+
+    export default ReportsPage
+    `} />
+
+    ## **Line up edges**
+
+    Content inside a page shares one left edge. Headers, cards and tables start at the same padding, so the eye can run straight down the page.
+
+    ## **Leave room around what matters**
+
+    Extra space draws the eye. Give the main action or a key number more room than the things around it, instead of making it bigger or bolder.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "a-page", label: "A page" },
+        { id: "shrink-on-small-screens", label: "Shrink on small screens" },
+        { id: "line-up-edges", label: "Line up edges" },
+        { id: "leave-room-around-what-matters", label: "Leave room around what matters" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+</DocTabs>

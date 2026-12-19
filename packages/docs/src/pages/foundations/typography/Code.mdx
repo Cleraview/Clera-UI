@@ -1,0 +1,71 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { CodeBlock, DocsLayout, DocTab, DocTabs, Figure, TableOfContents } from "@clera/docs"
+import { TextStyleTable } from "../_components"
+
+<Meta title="Foundations/Typography/Code" />
+
+<DocTabs>
+# Code
+
+How to show code, tokens and IDs, inline in a sentence or as a block.
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Inline and block**
+
+    <Figure
+      src="/assets/foundations/typography/code.png"
+      alt="A help note. The field name billingEmail sits inline in the sentence with text-code-md. Below it, a Code Block shows an updateWorkspace call with syntax colors."
+      caption="Inline code for names in a sentence. A Code Block for anything longer than a line."
+    />
+
+    ## **Inline code**
+
+    Use the `text-code-*` styles for names, values and short commands in a sentence. They set the mono font, a tint and a little padding so the code stands apart from the text around it. Match the size to the text.
+
+    <TextStyleTable group="code" />
+
+    <CodeBlock code={`
+    import type { FC } from 'react'
+
+    const BillingEmailHint: FC = () => {
+      return (
+        <p className="text-body-md">
+          Set <code className="text-code-md">billingEmail</code> to send invoices somewhere other than the owner.
+        </p>
+      )
+    }
+
+    export default BillingEmailHint
+    `} />
+
+    ## **Code blocks**
+
+    For more than one line, use the Code Block component. It adds syntax colors from the `ds-code` tokens in both themes, a copy button, and optional line numbers and wrapping.
+
+    ## **IDs and keys**
+
+    Show values people copy or compare character by character, like invoice numbers, API keys and workspace IDs, in `font-mono`. JetBrains Mono tells apart characters that look alike, like 0 and O or 1, l and I.
+
+    ## **Keep code readable**
+
+    - Don't put long code inline. If it wraps onto a second line, move it to a block.
+    - Don't use inline code styles for emphasis. Use `text-strong`.
+    - Keep code in its real case, even in headings and buttons.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "inline-and-block", label: "Inline and block" },
+        { id: "inline-code", label: "Inline code" },
+        { id: "code-blocks", label: "Code blocks" },
+        { id: "ids-and-keys", label: "IDs and keys" },
+        { id: "keep-code-readable", label: "Keep code readable" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+</DocTabs>

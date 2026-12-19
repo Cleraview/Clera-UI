@@ -1,0 +1,132 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { CodeBlock, Do, DocsLayout, DocTab, DocTabs, DoDont, Dont, Figure, TableOfContents } from "@clera/docs"
+
+<Meta title="Foundations/Radius" />
+
+<DocTabs>
+# Radius
+
+Radius rounds the corners of a shape. Small things get small corners and big things get bigger ones, so every part of the interface feels like it belongs to the same family.
+
+<DocTab id="overview" label="Overview">
+<DocsLayout>
+  <div>
+    ## **How radius works**
+
+    Radius grows with the size of the element. A tag is small, so its corners are tight. A card is larger, so its corners are softer. People and avatars are round.
+
+    <Figure
+      src="/assets/foundations/radius/radius-overview.png"
+      alt="A workspace card labeled with its radius tokens. The card uses rounded-ds-lg, the avatar rounded-ds-full, the Active tag rounded-ds-sm and the Manage plan button rounded-ds-md."
+      caption="Each element on the card takes the radius that fits its size."
+    />
+
+    ## **The scale**
+
+    Eight steps from square to round. [Radius Scale](?path=/docs/foundations-radius-radius-scale--docs) lists each one with where to use it.
+
+    <Figure
+      src="/assets/foundations/radius/radius-scale.png"
+      alt="Eight squares with corners that grow from none to full."
+    />
+
+    ## **Nested shapes**
+
+    A shape inside another shape needs a smaller radius, or the gap between them looks uneven. [Nested Radius](?path=/docs/foundations-radius-nested-radius--docs) shows the rule.
+
+    ## **Shapes**
+
+    Pills, circles and rounded squares each say something different. [Shapes](?path=/docs/foundations-radius-shapes--docs) covers when to use each.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "how-radius-works", label: "How radius works" },
+        { id: "the-scale", label: "The scale" },
+        { id: "nested-shapes", label: "Nested shapes" },
+        { id: "shapes", label: "Shapes" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **Match neighbors**
+
+    Things that sit side by side at the same size share a radius. A search input, a select and a button in one row all use the same corners, so the row reads as one bar.
+
+    ## **Do and Don't**
+
+    ### **Keep one radius in a group**
+
+    <DoDont>
+      <Do previewClassName="p-0!" caption="Give controls in the same row the same radius.">
+        <img className="block h-auto w-full" src="/assets/foundations/radius/consistent-radius-do.png" alt="A search input, a This month select and an Export button, all with medium corners." />
+      </Do>
+      <Dont previewClassName="p-0!" caption="Mix square, soft and pill corners in one row. It looks like three different products.">
+        <img className="block h-auto w-full" src="/assets/foundations/radius/consistent-radius-dont.png" alt="The same row with a square input, a very round select and a pill button." />
+      </Dont>
+    </DoDont>
+
+    ### **Shrink the inner radius**
+
+    <DoDont>
+      <Do previewClassName="p-0!" caption="Make the inner radius the outer radius minus the padding.">
+        <img className="block h-auto w-full" src="/assets/foundations/radius/nested-radius-do.png" alt="A segmented control with 16px outer corners, 8px of padding and 8px inner corners. The gap around the selected item is even." />
+      </Do>
+      <Dont previewClassName="p-0!" caption="Use the same radius inside and out. The gap is thin on the sides and wide in the corners.">
+        <img className="block h-auto w-full" src="/assets/foundations/radius/nested-radius-dont.png" alt="The same control with 16px corners inside and out. The selected item turns into a pill and the gap is uneven." />
+      </Dont>
+    </DoDont>
+
+    ## **In code**
+
+    Use the `rounded-ds-*` classes. They work on single corners and sides too, like `rounded-t-ds-lg`.
+
+    <CodeBlock code={`
+    import type { FC } from 'react'
+
+    interface PlanCardProps {
+      name: string
+      status: string
+    }
+
+    const PlanCard: FC<PlanCardProps> = ({ name, status }) => {
+      return (
+        <div className="flex items-center gap-space-sm rounded-ds-lg bg-ds-elevation-surface-raised p-space-md shadow-ds-elevation-raised">
+          <span className="size-10 rounded-ds-full bg-ds-accent-violet-subtler" />
+          <span className="text-heading-sm">{name}</span>
+          <span className="ml-auto rounded-ds-sm bg-ds-success px-2 text-label-sm text-ds-success">{status}</span>
+        </div>
+      )
+    }
+
+    export default PlanCard
+    `} />
+
+    The values match Tailwind's, so `rounded-md` and `rounded-ds-md` look the same. Components still use the Tailwind classes today and are moving to the `ds` tokens. Use the tokens in new code.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "match-neighbors", label: "Match neighbors" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "keep-one-radius-in-a-group", label: "Keep one radius in a group" },
+            { id: "shrink-the-inner-radius", label: "Shrink the inner radius" }
+          ]
+        },
+        { id: "in-code", label: "In code" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+</DocTabs>

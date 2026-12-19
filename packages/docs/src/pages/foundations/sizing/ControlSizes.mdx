@@ -1,0 +1,59 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { DocsLayout, DocTab, DocTabs, Figure, TableOfContents } from "@clera/docs"
+import { SizeScaleTable, SizingShowcase } from "./SizingShowcase"
+
+<Meta title="Foundations/Sizing/Control Sizes" />
+
+<DocTabs>
+# Control Sizes
+
+The five sizes every button, field, avatar and pagination shares, and how each one is made.
+
+<DocTab id="sizes" label="Control Sizes">
+<DocsLayout>
+  <div>
+    ## **The scale**
+
+    <Figure
+      src="/assets/foundations/sizing/size-row.png"
+      alt="Five Export buttons from xs at 24px to xl at 48px."
+    />
+
+    Controls grow to the height in the table. Avatars use a square of the same size. Smaller inline pieces like badges and switch tracks use the compact height, so they sit comfortably inside or next to a control of the same size.
+
+    <SizeScaleTable />
+
+    ## **When to use each**
+
+    | Size | Height | Use it for |
+    | --- | --- | --- |
+    | `xs` | 24px | Actions inside table rows and tags |
+    | `sm` | 28px | Toolbars, compact tables and side panels |
+    | `md` | 32px | The default for forms, dialogs and page actions |
+    | `lg` | 40px | Sign in, checkout and other forms that stand alone |
+    | `xl` | 48px | Marketing pages and touch first screens |
+
+    ## **Side by side**
+
+    Each row puts components of the same size together. Fields come in `sm`, `md` and `lg`. Every other component follows the full scale.
+
+    <SizingShowcase />
+
+    ## **Font weight**
+
+    Actions such as buttons and pagination links use a bold weight with wide tracking. Fields keep a regular weight so typed text reads as content, not as a control.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "the-scale", label: "The scale" },
+        { id: "when-to-use-each", label: "When to use each" },
+        { id: "side-by-side", label: "Side by side" },
+        { id: "font-weight", label: "Font weight" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+</DocTabs>
