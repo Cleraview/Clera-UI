@@ -133,8 +133,7 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
             href={`#${item.id}`}
             target="_self"
             className={cn(
-              'block py-1 text-body-sm! leading-5!',
-              level === 0 && 'font-semibold',
+              'block py-1 text-body-sm! leading-5! font-semibold',
               item.id === activeId && 'text-ds-selected! font-semibold',
               level > 0 && item.id !== activeId && 'text-ds-subtlest!'
             )}
