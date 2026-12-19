@@ -462,8 +462,8 @@
   --chart-ds-warning-hovered: theme(colors.amber.700);
   --chart-ds-warning-bold: #BD5B00;
   --chart-ds-warning-bold-hovered: #9E4C00;
-  --chart-ds-success: theme(colors.green.700);
-  --chart-ds-success-hovered: theme(colors.green.800);
+  --chart-ds-success: #6A9A23;
+  --chart-ds-success-hovered: #5B7F24;
   --chart-ds-success-bold: #5B7F24;
   --chart-ds-success-bold-hovered: #4C6B1F;
   --chart-ds-discovery: #BF63F3;

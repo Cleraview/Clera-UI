@@ -4269,10 +4269,10 @@
         },
         "success": {
           "$type": "color",
-          "$value": "{color.green.700}",
+          "$value": "#6A9A23",
           "hovered": {
             "$type": "color",
-            "$value": "{color.green.800}",
+            "$value": "#5B7F24",
             "$extensions": {
               "mode": {
                 "dark": "#94C748"

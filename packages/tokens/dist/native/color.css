@@ -462,8 +462,8 @@
   --chart-ds-warning-hovered: oklch(55.5% 0.163 48.998);
   --chart-ds-warning-bold: #BD5B00;
   --chart-ds-warning-bold-hovered: #9E4C00;
-  --chart-ds-success: oklch(52.7% 0.154 150.069);
-  --chart-ds-success-hovered: oklch(44.8% 0.119 151.328);
+  --chart-ds-success: #6A9A23;
+  --chart-ds-success-hovered: #5B7F24;
   --chart-ds-success-bold: #5B7F24;
   --chart-ds-success-bold-hovered: #4C6B1F;
   --chart-ds-discovery: #BF63F3;
