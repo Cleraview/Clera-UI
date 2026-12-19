@@ -8,6 +8,7 @@ export const styles = {
       'group relative inline-flex shrink-0 cursor-pointer items-center rounded-full bg-ds-control text-ds-default transition-colors duration-200',
       'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--border-color-ds-focused)',
       'disabled:cursor-not-allowed disabled:opacity-50',
+      'data-[state=unchecked]:shadow-[inset_0_0_0_1px_var(--border-color-ds-input)]',
     ],
     {
       variants: {
@@ -30,14 +31,14 @@ export const styles = {
         },
         variant: {
           primary:
-            'data-[state=checked]:bg-ds-primary-bold data-[state=checked]:text-ds-inverse dark:data-[state=checked]:text-ds-default',
+            'data-[state=checked]:bg-ds-primary-bold data-[state=checked]:text-ds-inverse',
           secondary:
             'data-[state=checked]:bg-ds-neutral-bold data-[state=checked]:text-ds-inverse',
           success:
             'data-[state=checked]:bg-ds-success-bold data-[state=checked]:text-ds-inverse',
           info: 'data-[state=checked]:bg-ds-info-bold data-[state=checked]:text-ds-inverse',
           warning:
-            'data-[state=checked]:bg-ds-warning-bold data-[state=checked]:text-ds-warning-inverse',
+            'data-[state=checked]:bg-ds-warning-bold data-[state=checked]:text-ds-warning-inverse data-[state=checked]:shadow-[inset_0_0_0_1px_var(--border-color-ds-warning)]',
           destructive:
             'data-[state=checked]:bg-ds-destructive-bold data-[state=checked]:text-ds-inverse',
           light:

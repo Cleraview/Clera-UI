@@ -7,6 +7,7 @@ import {
   controlWeights,
 } from '@/components/_core/sizes'
 import type { FieldSize } from '@/components/_core/field-config'
+import { focusRing } from '@/components/_core/focus'
 import { cn } from '@/utils/tailwind'
 
 export type PaginationSize = ControlSize
@@ -42,15 +43,10 @@ export const PAGINATION_COLORS: PaginationColor[] = [
 
 const onBold = '[--pagination-accent-foreground:var(--text-color-ds-inverse)]'
 
-const onPrimary = cn(
-  onBold,
-  'dark:[--pagination-accent-foreground:var(--text-color-ds-default)]'
-)
-
 const colorVars: Record<PaginationColor, string> = {
   primary: cn(
     '[--pagination-accent:var(--background-color-ds-primary-bold)]',
-    onPrimary
+    onBold
   ),
   secondary:
     '[--pagination-accent:var(--background-color-ds-neutral-bold)] [--pagination-accent-foreground:var(--text-color-ds-inverse)]',
@@ -113,7 +109,7 @@ export const linkClass = ({
   return cn(
     'inline-flex shrink-0 items-center justify-center whitespace-nowrap no-underline transition-colors outline-none select-none',
     'border border-transparent',
-    'focus-visible:ring-2 focus-visible:ring-ds-brand/20',
+    focusRing,
     controlClass(size, 'text', 'py', page ? 'squarePx' : 'px'),
     controlWeights.action,
     underline ? 'bg-transparent' : !active && variants[variant].idle,

@@ -1,3 +1,4 @@
+import { focusRing } from '@/components/_core/focus'
 import { cn } from '@/utils/tailwind'
 import {
   elementMenuItemPaddings,
@@ -58,8 +59,7 @@ export const styles = {
   labelInset: 'pl-space-md',
   separator: 'my-1 h-px bg-ds-neutral-subtle-pressed',
 
-  navBackButton:
-    'p-1 rounded-sm hover:bg-ds-neutral-subtle-hovered text-ds-subtle hover:text-ds-default transition-colors cursor-pointer outline-none focus:ring-2 focus:ring-ds-brand/20',
+  navBackButton: `p-1 rounded-sm hover:bg-ds-neutral-subtle-hovered text-ds-subtle hover:text-ds-default transition-colors cursor-pointer outline-none ${focusRing}`,
   backTitle: 'font-semibold text-heading-sm text-ds-default',
   header:
     'flex-none relative flex items-center gap-space-xs px-1 py-1 mb-1 border-b border-ds-default/50',
