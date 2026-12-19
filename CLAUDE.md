@@ -28,6 +28,8 @@ pnpm type-check      # tsc --noEmit
 pnpm build
 pnpm test:e2e        # playwright against apps/playground-next, builds and starts the app itself
 pnpm test:e2e:packed # same tests against the packed @clera/ui tarball installed outside the workspace
+pnpm test:a11y      # builds Storybook, then axe on every story in light and dark against the baseline
+pnpm test:a11y:update # rewrites apps/storybook/e2e/a11y-baseline.json after fixing violations
 ```
 
 Scope to one package with `--filter`:
@@ -117,7 +119,7 @@ Page statuses and notices are data, never hand-written Alerts in MDX. A `status:
 
 ## Accessibility
 
-Everything targets WCAG 2.2 AA in light and dark. `DESIGN.md` holds the rules (contrast targets, token pairs, focus, target size, names, forms, motion) and the checklist for new or changed components.
+Everything targets WCAG 2.2 AA in light and dark. `DESIGN.md` holds the rules (contrast targets, token pairs, focus, target size, names, forms, motion) and the checklist for new or changed components. Components also have `*.a11y.test.tsx` jest-axe tests, and `pnpm test:a11y` runs axe on every story with a checked-in baseline of known violations that should only shrink.
 
 ## Writing conventions
 

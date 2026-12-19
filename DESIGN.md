@@ -111,6 +111,12 @@ The test reads `dist`, so build before testing or it checks the old values. Exem
 - Stories are examples people copy, so they follow these rules too: real labels, `alt` text, no hardcoded colors.
 - Check every new story in both themes before merging.
 
+## Automated checks
+
+- **Storybook panel.** The Accessibility panel runs axe on the open story. Use it while building and switch themes to check both.
+- **Unit tests.** Each component has a `*.a11y.test.tsx` that renders it and runs `jest-axe` through `@/test-utils/axe`. jsdom cannot measure contrast, so these catch names, roles and ARIA only.
+- **Every story in a browser.** `pnpm test:a11y` builds Storybook and runs axe on every story in light and dark with Playwright, including contrast. Known violations live in `apps/storybook/e2e/a11y-baseline.json`, and anything not in it fails. After fixing a violation, run `pnpm test:a11y:update` so the baseline shrinks. Never add to the baseline to get a check passing.
+
 ## Checklist for a new or changed component
 
 - [ ] Text and borders meet the contrast table in light and dark
