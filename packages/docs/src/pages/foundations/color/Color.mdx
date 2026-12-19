@@ -99,8 +99,8 @@ Color tells people what they can click, what needs their attention and how the s
 
     <Figure
       src="/assets/foundations/color/surfaces.png"
-      alt="A Reports panel on the sunken page background. A raised revenue card sits inside the panel and an export menu floats above both, each labeled with its surface token."
-      caption="Sunken sits below the page, the default surface is the page, raised cards lift off it and overlays float on top."
+      alt="A Reports panel on the sunken page background. A raised revenue card sits inside the panel and an export menu floats above both with the overlay shadow. Each layer is labeled with its token."
+      caption="Sunken sits below the page, the default surface is the page, raised cards lift off it and menus float on top."
     />
 
     | Token | Use it for | Shadow |
@@ -108,9 +108,10 @@ Color tells people what they can click, what needs their attention and how the s
     | `bg-ds-elevation-surface-sunken` | Wells and page backgrounds behind panels | None |
     | `bg-ds-elevation-surface` | The main page and panels on it | None |
     | `bg-ds-elevation-surface-raised` | Cards that can be dragged or opened | `shadow-ds-elevation-raised` |
-    | `bg-ds-elevation-surface-overlay` | Menus, popovers, dialogs and toasts | `shadow-ds-elevation-overlay` |
+    | `bg-ds-elevation-surface` with a border | Menus, popovers, dialogs and toasts | `shadow-ds-elevation-overlay` |
+    | `bg-ds-elevation-surface-overlay` | The translucent blanket behind a dialog or drawer | None, pair with `backdrop-blur-ds-overlay` |
 
-    Always pair a raised or overlay surface with its shadow. In dark mode the surfaces also get lighter as they rise, so layers stay apart where shadows are hard to see.
+    Always pair a raised surface or a floating element with its shadow. In dark mode the raised surface is also lighter than the page, so layers stay apart where shadows are hard to see. Floating elements keep the page surface and add a border, so they stay solid and readable. The overlay token is only for the blanket behind dialogs and drawers. It is translucent and blurs the page with `backdrop-blur-ds-overlay`. See [Elevation](?path=/docs/foundations-elevation--docs) for more.
 
     ## **Status**
 
@@ -217,7 +218,7 @@ Color tells people what they can click, what needs their attention and how the s
     <Figure
       src="/assets/foundations/tokens/themes.png"
       alt="The same card and Publish button in light and dark themes. Both buttons use bg-ds-primary-bold, which is deep violet in light and soft violet in dark."
-      caption="Dark values are tuned on their own, not inverted. Bold colors get lighter and surfaces get lighter as they rise."
+      caption="Dark values are tuned on their own, not inverted. Bold colors get lighter and raised surfaces get lighter than the page."
     />
 
     Dark mode turns on with `data-theme="dark"` on the `<html>` element, set by `ThemeProvider`. Never write `dark:` variants for token colors. The token already knows both values.

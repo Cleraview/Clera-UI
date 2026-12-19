@@ -158,7 +158,7 @@ export const HoverStateScene: React.FC = () => {
           swatchClassName="opacity-15"
         />
       </Region>
-      <div className="absolute top-[150px] left-[214px] flex w-[150px] flex-col gap-1 rounded-md bg-ds-elevation-surface-overlay p-space-sm shadow-ds-elevation-overlay">
+      <div className="absolute top-[150px] left-[214px] flex w-[150px] flex-col gap-1 rounded-md border border-ds-default bg-ds-elevation-surface p-space-sm shadow-ds-elevation-overlay">
         <span className="text-label-sm text-ds-subtle">Q4</span>
         <span className="flex items-center justify-between text-label-sm">
           <span className="flex items-center gap-1.5">

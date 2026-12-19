@@ -201,7 +201,7 @@ export const EnvironmentsScene: React.FC = () => (
 
 export const ColorExampleScene: React.FC = () => (
   <SceneCanvas height={280}>
-    <div className="absolute top-[-24px] left-[-24px] flex w-[620px] flex-col gap-space-lg rounded-lg bg-ds-elevation-surface-overlay p-space-lg pt-[64px] pl-[64px] shadow-ds-elevation-overlay">
+    <div className="absolute top-[-24px] left-[-24px] flex w-[620px] flex-col gap-space-lg rounded-lg bg-ds-elevation-surface p-space-lg pt-[64px] pl-[64px] shadow-ds-elevation-overlay">
       <p className="relative m-0 text-body-lg text-ds-default">
         Deleting this workspace removes its 3 dashboards and every saved report.
         Shared links will stop working.
@@ -228,15 +228,15 @@ export const ColorExampleScene: React.FC = () => (
 
 export const ElevationExampleScene: React.FC = () => (
   <SceneCanvas height={250}>
-    <div className="absolute top-[96px] left-[330px] flex w-[420px] gap-space-sm rounded-lg bg-ds-elevation-surface-overlay p-space-md shadow-ds-elevation-overlay">
+    <div className="absolute top-[96px] left-[330px] flex w-[420px] gap-space-sm rounded-lg border border-ds-default bg-ds-elevation-surface p-space-md shadow-ds-elevation-overlay">
       <Marker
         side="top"
         x="63%"
         y="28px"
         gap={0}
         length={48}
-        label="bg-ds-elevation-surface-overlay"
-        swatch={swatch('background-color-ds-elevation-surface-overlay')}
+        label="bg-ds-elevation-surface"
+        swatch={swatch('background-color-ds-elevation-surface')}
         swatchClassName="border border-(--border-color-ds-input)"
       />
       <Marker
@@ -244,7 +244,7 @@ export const ElevationExampleScene: React.FC = () => (
         y="50%"
         length={36}
         label="shadow-ds-elevation-overlay"
-        swatchClassName="border border-(--border-color-ds-input) bg-ds-elevation-surface-overlay shadow-ds-elevation-overlay"
+        swatchClassName="border border-(--border-color-ds-input) bg-ds-elevation-surface shadow-ds-elevation-overlay"
       />
       <MdCheckCircle
         aria-hidden
@@ -267,7 +267,7 @@ const band =
 
 export const SpacingExampleScene: React.FC = () => (
   <SceneCanvas height={300}>
-    <div className="absolute top-[86px] left-[240px] h-[260px] w-[600px] rounded-tl-lg bg-ds-elevation-surface-overlay shadow-ds-elevation-overlay">
+    <div className="absolute top-[86px] left-[240px] h-[260px] w-[600px] rounded-tl-lg bg-ds-elevation-surface shadow-ds-elevation-overlay">
       <span className={cn(band, 'top-0 right-0 left-0 h-[28px]')} />
       <span className={cn(band, 'top-0 bottom-0 left-0 w-[28px]')} />
       <span className={cn(band, 'top-[64px] right-0 left-[28px] h-[12px]')} />

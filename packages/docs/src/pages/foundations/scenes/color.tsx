@@ -126,7 +126,7 @@ export const ColorSurfacesScene: React.FC = () => (
       <span className="text-heading-md">$48,200</span>
       <span className="text-label-sm text-ds-success">Up 12% from May</span>
     </div>
-    <div className="absolute top-[40px] left-[236px] flex w-[196px] flex-col rounded-lg bg-ds-elevation-surface-overlay py-1 shadow-ds-elevation-overlay">
+    <div className="absolute top-[40px] left-[236px] flex w-[196px] flex-col rounded-lg border border-ds-default bg-ds-elevation-surface py-1 shadow-ds-elevation-overlay">
       {[
         { label: 'Export as CSV', icon: FiDownload },
         { label: 'Export as PDF', icon: FiFileText },
@@ -137,7 +137,7 @@ export const ColorSurfacesScene: React.FC = () => (
           key={label}
           className={cn(
             'flex h-9 items-center gap-space-sm px-space-md text-body-md',
-            index === 0 && 'bg-ds-elevation-surface-overlay-hovered'
+            index === 0 && 'bg-ds-neutral-subtle-hovered'
           )}
         >
           <Icon aria-hidden className="size-4 text-(--fill-ds-icon-subtle)" />
@@ -149,8 +149,8 @@ export const ColorSurfacesScene: React.FC = () => (
       x={420}
       y={120}
       length={42}
-      label="bg-ds-elevation-surface-overlay"
-      token="background-color-ds-elevation-surface-overlay"
+      label="shadow-ds-elevation-overlay"
+      token="background-color-ds-elevation-surface"
     />
     <Point
       x={236}
@@ -461,7 +461,7 @@ export const StatusMeaningDontScene: React.FC = () => (
 )
 
 const InviteDialog: React.FC<{ bold: boolean }> = ({ bold }) => (
-  <div className="flex flex-col gap-space-md rounded-lg bg-ds-elevation-surface-overlay p-space-md shadow-ds-elevation-overlay">
+  <div className="flex flex-col gap-space-md rounded-lg border border-ds-default bg-ds-elevation-surface p-space-md shadow-ds-elevation-overlay">
     <div className="flex flex-col gap-1">
       <span className="text-heading-xs">Invite to Finance</span>
       <span className="text-body-sm text-ds-subtle">
