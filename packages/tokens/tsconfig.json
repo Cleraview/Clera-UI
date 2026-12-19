@@ -3,7 +3,14 @@
   "compilerOptions": {
     "noEmit": true,
     "emitDeclarationOnly": false,
-    "declaration": false
+    "declaration": false,
+    "types": [
+      "node",
+      "jest"
+    ]
   },
-  "include": ["scripts/**/*.ts"]
+  "include": [
+    "scripts/**/*.ts",
+    "src/**/*.ts"
+  ]
 }

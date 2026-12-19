@@ -22,11 +22,17 @@
   "scripts": {
     "clean": "rm -rf dist",
     "generate": "ts-node --esm scripts/generate-tokens.ts --config config/token-gen.json",
-    "build": "pnpm clean && pnpm generate"
+    "build": "pnpm clean && pnpm generate",
+    "test": "jest",
+    "type-check": "tsc --noEmit"
   },
   "devDependencies": {
+    "@clera/config-jest": "workspace:*",
+    "@types/jest": "^29.5.14",
     "@types/node": "^20.19.27",
+    "jest": "^29.7.0",
     "tailwindcss": "^4.1.18",
+    "ts-jest": "^29.4.6",
     "ts-node": "^10.9.2",
     "typescript": "^5.9.3"
   }

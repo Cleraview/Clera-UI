@@ -44,7 +44,9 @@ Text and background tokens come in pairs. Use the pair, never mix freely.
 
 ### Changing tokens
 
-Tokens live in `packages/tokens/tokens/color.json`. After editing, run `pnpm --filter @clera/tokens build`, then re-check every pair in the table above in both themes. A token that passes in light can fail in dark.
+Tokens live in `packages/tokens/tokens/color.json`. After editing, run `pnpm --filter @clera/tokens build`, then `pnpm --filter @clera/tokens test`. The test reads the generated CSS and checks every text token at 4.5:1 and every icon, border and chart token at 3:1 on each surface, plus the pairs in the table above, in both themes. A token that passes in light can fail in dark. It runs in CI with the rest of the tests.
+
+The test reads `dist`, so build before testing or it checks the old values. Exemptions such as disabled colors live in `packages/tokens/src/contrast/audit.ts`, each with its reason. Add one only for a token that never sits on those surfaces.
 
 ## Focus
 
