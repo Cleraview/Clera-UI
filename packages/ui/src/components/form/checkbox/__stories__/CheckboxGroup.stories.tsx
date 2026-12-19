@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
-import CheckboxGroup, { CheckboxOption } from '../CheckboxGroup'
+import {
+  CheckboxGroup,
+  type CheckboxOption,
+} from '@/components/form/checkbox/CheckboxGroup'
 
 type PlaygroundRun = {
   value: unknown
