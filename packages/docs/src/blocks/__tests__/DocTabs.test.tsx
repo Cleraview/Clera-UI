@@ -44,6 +44,20 @@ describe('DocTabs', () => {
     expect(screen.getByRole('tabpanel')).toHaveTextContent('Default')
   })
 
+  it('leaves out the tab bar when there is only one tab', () => {
+    render(
+      <DocTabs>
+        <h1>Design Tokens</h1>
+        <DocTab id="overview" label="Overview">
+          <h2 id="what">What</h2>
+        </DocTab>
+      </DocTabs>
+    )
+    expect(screen.queryByRole('tablist')).not.toBeInTheDocument()
+    expect(screen.queryByRole('tabpanel')).not.toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'What' })).toBeVisible()
+  })
+
   it('switches tabs on click and writes the tab to the hash', async () => {
     renderTabs()
     await userEvent.click(screen.getByRole('tab', { name: 'Usage' }))

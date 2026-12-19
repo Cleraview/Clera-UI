@@ -92,13 +92,13 @@ export const DocTabs: React.FC<DocTabsProps> = ({
   className,
 }) => {
   const desktop = useDesktop()
-  const { tabs, header, entries } = useMemo(() => {
+  const { tabs, header, entries, single } = useMemo(() => {
     const parts = React.Children.toArray(children)
-    const tabs = parts
-      .filter(isTab)
-      .filter(tab => desktop || !tab.props.desktopOnly)
+    const declared = parts.filter(isTab)
+    const tabs = declared.filter(tab => desktop || !tab.props.desktopOnly)
     return {
       tabs,
+      single: declared.length < 2,
       header: parts.filter(child => !isTab(child)),
       entries: tabs.map(tab => ({
         id: tab.props.id,
@@ -199,40 +199,45 @@ export const DocTabs: React.FC<DocTabsProps> = ({
       data-wide={wide || undefined}
       className={className}
     >
-      <div data-doc-header="" className={headerBand}>
+      <div
+        data-doc-header=""
+        className={cn(headerBand, single && 'pb-space-3xl')}
+      >
         <div className={docsColumns.row}>
           <div className={wide ? docsColumns.wide : docsColumns.main}>
             <div className={headerText}>{header}</div>
             <NoticeSlot placement="subtitle" className="mt-space-lg" />
-            <div
-              ref={listRef}
-              role="tablist"
-              aria-orientation="horizontal"
-              className="relative z-10 mt-space-4xl! flex scroll-mt-space-md gap-space-lg border-b border-transparent"
-            >
-              {tabs.map((tab, index) => {
-                const selected = tab === current
-                return (
-                  <button
-                    key={tab.props.id}
-                    type="button"
-                    role="tab"
-                    id={`${baseId}-tab-${tab.props.id}`}
-                    aria-selected={selected}
-                    aria-controls={`${baseId}-panel-${tab.props.id}`}
-                    tabIndex={selected ? 0 : -1}
-                    onClick={() => select(tab.props.id)}
-                    onKeyDown={event => onKeyDown(event, index)}
-                    className={cn(
-                      '-mb-px cursor-pointer border-b-2 border-transparent px-0 pb-space-sm text-label-md font-semibold text-ds-subtle transition-colors hover:text-ds-default focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--border-color-ds-focused)',
-                      selected && 'border-ds-selected text-ds-default'
-                    )}
-                  >
-                    {tab.props.label}
-                  </button>
-                )
-              })}
-            </div>
+            {!single && (
+              <div
+                ref={listRef}
+                role="tablist"
+                aria-orientation="horizontal"
+                className="relative z-10 mt-space-4xl! flex scroll-mt-space-md gap-space-lg border-b border-transparent"
+              >
+                {tabs.map((tab, index) => {
+                  const selected = tab === current
+                  return (
+                    <button
+                      key={tab.props.id}
+                      type="button"
+                      role="tab"
+                      id={`${baseId}-tab-${tab.props.id}`}
+                      aria-selected={selected}
+                      aria-controls={`${baseId}-panel-${tab.props.id}`}
+                      tabIndex={selected ? 0 : -1}
+                      onClick={() => select(tab.props.id)}
+                      onKeyDown={event => onKeyDown(event, index)}
+                      className={cn(
+                        '-mb-px cursor-pointer border-b-2 border-transparent px-0 pb-space-sm text-label-md font-semibold text-ds-subtle transition-colors hover:text-ds-default focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--border-color-ds-focused)',
+                        selected && 'border-ds-selected text-ds-default'
+                      )}
+                    >
+                      {tab.props.label}
+                    </button>
+                  )
+                })}
+              </div>
+            )}
           </div>
           {!wide && <div aria-hidden className={docsColumns.side} />}
         </div>
@@ -246,9 +251,9 @@ export const DocTabs: React.FC<DocTabsProps> = ({
           return (
             <div
               key={id}
-              role="tabpanel"
+              role={single ? undefined : 'tabpanel'}
               id={`${baseId}-panel-${id}`}
-              aria-labelledby={`${baseId}-tab-${id}`}
+              aria-labelledby={single ? undefined : `${baseId}-tab-${id}`}
               hidden={!selected}
               className="[&_h2:first-child]:mt-space-md!"
             >
