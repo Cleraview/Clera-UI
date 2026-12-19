@@ -1,0 +1,49 @@
+name: a11y
+
+on:
+  push:
+    branches:
+      - main
+      - 'feat/**'
+      - 'fix/**'
+      - 'hotfix/**'
+
+  pull_request:
+    branches:
+      - main
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  a11y:
+    name: axe on every story
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup
+        uses: itsferdiardiansa/ci-toolbox/actions/setup-node@v1.1.2
+
+      - name: Install Playwright browser
+        run: pnpm --filter @clera/storybook exec playwright install --with-deps chromium
+
+      - name: Build Storybook
+        run: pnpm --filter @clera/storybook build:static --quiet
+
+      - name: Run axe
+        run: pnpm --filter @clera/storybook test:a11y
+
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: a11y-report
+          path: apps/storybook/playwright-report/
+          retention-days: 7
