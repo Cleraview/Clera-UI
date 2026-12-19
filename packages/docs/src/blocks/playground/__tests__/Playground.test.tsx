@@ -77,6 +77,12 @@ jest.mock('@storybook/addon-docs/blocks', () => {
   }
 })
 
+const mockAxeRun = jest.fn()
+jest.mock('axe-core', () => ({
+  __esModule: true,
+  default: { run: (...args: unknown[]) => mockAxeRun(...args) },
+}))
+
 const of = {} as React.ComponentProps<typeof Playground>['of']
 
 beforeEach(() => {
@@ -84,6 +90,8 @@ beforeEach(() => {
   listeners.clear()
   emit.mockClear()
   restoreRun.mockClear()
+  mockAxeRun.mockReset()
+  mockAxeRun.mockResolvedValue({ violations: [], passes: [], incomplete: [] })
 })
 
 const openPanel = async (label: RegExp) =>
@@ -254,6 +262,39 @@ describe('Playground', () => {
     )
     fireEvent.keyDown(actions, { key: 'End' })
     expect(screen.getByRole('tab', { name: 'Code' })).toHaveFocus()
+  })
+
+  it('checks the preview with axe and lists violations in the Accessibility tab', async () => {
+    mockAxeRun.mockResolvedValue({
+      violations: [
+        {
+          id: 'button-name',
+          impact: 'critical',
+          help: 'Buttons must have discernible text',
+          helpUrl: 'https://example.com/button-name',
+          nodes: [{ target: ['button'], html: '<button></button>' }],
+        },
+      ],
+      passes: [{}],
+      incomplete: [],
+    })
+    render(<Playground of={of} />)
+    const toolbar = screen.getByRole('toolbar', { name: 'Playground tools' })
+    expect(
+      await within(toolbar).findByLabelText('1 violation')
+    ).toBeInTheDocument()
+    expect(mockAxeRun).toHaveBeenCalledWith(
+      screen.getByTestId('playground-frame'),
+      expect.anything()
+    )
+    await openPanel(/Accessibility/)
+    expect(screen.getByRole('tab', { name: /Accessibility/ })).toHaveAttribute(
+      'aria-selected',
+      'true'
+    )
+    expect(
+      screen.getByText('Buttons must have discernible text')
+    ).toBeInTheDocument()
   })
 
   it('marks active tools with the shared active style', async () => {

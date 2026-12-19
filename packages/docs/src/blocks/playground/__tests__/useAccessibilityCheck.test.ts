@@ -1,0 +1,122 @@
+import { act, renderHook } from '@testing-library/react'
+import type { AxeResults } from 'axe-core'
+import {
+  ACCESSIBILITY_DELAY_MS,
+  toReport,
+  useAccessibilityCheck,
+} from '../useAccessibilityCheck'
+
+const mockRun = jest.fn()
+jest.mock('axe-core', () => ({
+  __esModule: true,
+  default: { run: (...args: unknown[]) => mockRun(...args) },
+}))
+
+const results = (violations: Partial<AxeResults['violations'][number]>[]) =>
+  ({
+    violations,
+    passes: [{}, {}, {}],
+    incomplete: [{}],
+  }) as unknown as AxeResults
+
+const violation = (id: string, impact: string) => ({
+  id,
+  impact,
+  help: `${id} help`,
+  helpUrl: `https://example.com/${id}`,
+  nodes: [
+    {
+      target: ['#root', 'button'],
+      html: '<button></button>',
+      failureSummary: 'Fix this',
+    },
+  ],
+})
+
+const flush = async () => {
+  await act(async () => {
+    jest.advanceTimersByTime(ACCESSIBILITY_DELAY_MS)
+  })
+  await act(async () => {
+    await Promise.resolve()
+  })
+}
+
+describe('toReport', () => {
+  it('sorts violations by impact and flattens node targets', () => {
+    const report = toReport(
+      results([
+        violation('minor-rule', 'minor'),
+        violation('critical-rule', 'critical'),
+        violation('serious-rule', 'serious'),
+      ] as never)
+    )
+    expect(report.violations.map(item => item.id)).toEqual([
+      'critical-rule',
+      'serious-rule',
+      'minor-rule',
+    ])
+    expect(report.violations[0].nodes[0]).toEqual({
+      target: '#root button',
+      html: '<button></button>',
+      summary: 'Fix this',
+    })
+    expect(report.passes).toBe(3)
+    expect(report.incomplete).toBe(1)
+  })
+})
+
+describe('useAccessibilityCheck', () => {
+  const element = document.createElement('div')
+  const target = { current: element }
+
+  beforeEach(() => {
+    jest.useFakeTimers()
+    mockRun.mockReset()
+    mockRun.mockResolvedValue(
+      results([violation('button-name', 'critical')] as never)
+    )
+  })
+
+  afterEach(() => jest.useRealTimers())
+
+  it('runs axe on the target after a short delay', async () => {
+    const { result } = renderHook(() => useAccessibilityCheck(target, true, 0))
+    expect(result.current.status).toBe('idle')
+    expect(mockRun).not.toHaveBeenCalled()
+    await flush()
+    expect(mockRun).toHaveBeenCalledWith(
+      element,
+      expect.objectContaining({ resultTypes: ['violations'] })
+    )
+    expect(result.current.status).toBe('done')
+    expect(result.current.report?.violations).toHaveLength(1)
+  })
+
+  it('does not run while disabled', async () => {
+    renderHook(() => useAccessibilityCheck(target, false, 0))
+    await flush()
+    expect(mockRun).not.toHaveBeenCalled()
+  })
+
+  it('runs again when the trigger changes or on rerun', async () => {
+    const { result, rerender } = renderHook(
+      ({ trigger }) => useAccessibilityCheck(target, true, trigger),
+      { initialProps: { trigger: 0 } }
+    )
+    await flush()
+    rerender({ trigger: 1 })
+    await flush()
+    act(() => result.current.rerun())
+    await flush()
+    expect(mockRun).toHaveBeenCalledTimes(3)
+  })
+
+  it('reports an error when axe fails', async () => {
+    mockRun.mockRejectedValue(new Error('boom'))
+    const { result } = renderHook(() => useAccessibilityCheck(target, true, 0))
+    await flush()
+    expect(result.current.status).toBe('error')
+    expect(result.current.error).toContain('boom')
+  })
+})

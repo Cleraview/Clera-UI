@@ -14,6 +14,7 @@ import {
   FiTablet,
   FiZap,
 } from 'react-icons/fi'
+import { MdOutlineAccessibilityNew } from 'react-icons/md'
 import { RiContrastLine } from 'react-icons/ri'
 import { Button } from '@ui/components/button'
 import { Drawer } from '@ui/components/drawer'
@@ -28,6 +29,7 @@ import {
 } from '../../utils/playground'
 import { useDocTabActive } from '../DocTabs'
 import { activeItemClass, focusRingClass } from '../layout'
+import { AccessibilityPanel } from './AccessibilityPanel'
 import { ActionsPanel } from './ActionsPanel'
 import { CodePanel } from './CodePanel'
 import { PropsPanel } from './PropsPanel'
@@ -38,6 +40,7 @@ import {
   STORY_EVENTS,
   usePlaygroundStory,
 } from './usePlaygroundStory'
+import { useAccessibilityCheck } from './useAccessibilityCheck'
 
 export interface PlaygroundViewport {
   id: string
@@ -64,7 +67,7 @@ const DRAWER_GUTTER = 16
 export const ACTION_MERGE_MS = 500
 
 type PreviewTheme = 'light' | 'dark' | 'system'
-type PanelTab = 'props' | 'actions' | 'code'
+type PanelTab = 'props' | 'actions' | 'accessibility' | 'code'
 
 const THEMES: { value: PreviewTheme; label: string }[] = [
   { value: 'light', label: 'Light' },
@@ -75,6 +78,7 @@ const THEMES: { value: PreviewTheme; label: string }[] = [
 const PANEL_TABS: { id: PanelTab; label: string }[] = [
   { id: 'props', label: 'Props' },
   { id: 'actions', label: 'Actions' },
+  { id: 'accessibility', label: 'Accessibility' },
   { id: 'code', label: 'Code' },
 ]
 
@@ -147,12 +151,25 @@ export const Playground: React.FC<PlaygroundProps> = ({ of, height = 360 }) => {
   const counter = useRef(0)
   const seen = useRef(new Map<string, number>())
 
+  const frameRef = useRef<HTMLDivElement>(null)
+
   const zoom = ZOOM_STEPS[zoomIndex]
   const width = PLAYGROUND_VIEWPORTS.find(item => item.id === viewport)?.width
   const activeTheme = previewTheme ?? theme
   const dark = activeTheme === 'system' ? prefersDark() : activeTheme === 'dark'
   const scopedTheme =
     previewTheme === null ? undefined : dark ? 'dark' : 'light'
+
+  const [previewChanges, setPreviewChanges] = useState(0)
+  useEffect(() => {
+    setPreviewChanges(value => value + 1)
+  }, [args, scopedTheme, dark, revision, width])
+  const accessibility = useAccessibilityCheck(
+    frameRef,
+    tabActive,
+    previewChanges
+  )
+  const violationCount = accessibility.report?.violations.length ?? 0
 
   const actionNames = useMemo(
     () =>
@@ -402,6 +419,26 @@ export const Playground: React.FC<PlaygroundProps> = ({ of, height = 360 }) => {
             </Button>
             <Button
               type="button"
+              variant="ghost"
+              size="sm"
+              innerClassName={LABEL_TEXT}
+              icon={<MdOutlineAccessibilityNew />}
+              aria-pressed={panel === 'accessibility'}
+              onClick={() => togglePanel('accessibility')}
+              className={cn(panel === 'accessibility' && activeItemClass)}
+            >
+              Accessibility
+              {violationCount > 0 && (
+                <span
+                  aria-label={`${violationCount} ${violationCount === 1 ? 'violation' : 'violations'}`}
+                  className="ml-1.5 rounded-full bg-ds-destructive-bold px-1.5 text-label-xs! text-ds-inverse tabular-nums"
+                >
+                  {violationCount}
+                </span>
+              )}
+            </Button>
+            <Button
+              type="button"
               variant="primary"
               size="sm"
               innerClassName={LABEL_TEXT}
@@ -420,6 +457,7 @@ export const Playground: React.FC<PlaygroundProps> = ({ of, height = 360 }) => {
           style={fill ? { minHeight: height } : { height }}
         >
           <div
+            ref={frameRef}
             data-theme={scopedTheme}
             data-testid="playground-frame"
             className={cn(
@@ -494,6 +532,11 @@ export const Playground: React.FC<PlaygroundProps> = ({ of, height = 360 }) => {
                     {entries.length}
                   </span>
                 )}
+                {tab.id === 'accessibility' && violationCount > 0 && (
+                  <span className="ml-1 text-ds-destructive tabular-nums">
+                    {violationCount}
+                  </span>
+                )}
               </button>
             )
           })}
@@ -520,6 +563,14 @@ export const Playground: React.FC<PlaygroundProps> = ({ of, height = 360 }) => {
               entries={entries}
               available={actionNames}
               onClear={() => setEntries([])}
+            />
+          )}
+          {panel === 'accessibility' && (
+            <AccessibilityPanel
+              status={accessibility.status}
+              report={accessibility.report}
+              error={accessibility.error}
+              onRerun={accessibility.rerun}
             />
           )}
           {panel === 'code' && <CodePanel code={code} />}
