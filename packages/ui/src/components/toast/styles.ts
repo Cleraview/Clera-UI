@@ -8,7 +8,7 @@ import { cn } from '@/utils/tailwind'
 export const toastStyles = {
   root: cva(
     cn(
-      'flex gap-2 p-2.5 min-w-[280px] max-w-sm rounded-md shadow-md bg-ds-surface elevation-md'
+      'flex gap-2 p-2.5 min-w-[280px] max-w-sm rounded-md shadow-ds-elevation-overlay'
     ),
     {
       variants: {

@@ -6,7 +6,7 @@ exports[`components/Toast renders title and description correctly 1`] = `
   "baseElement": <body>
     <div>
       <div
-        class="flex gap-2 p-2.5 min-w-[280px] max-w-sm shadow-md elevation-md bg-ds-primary-bold rounded-md text-ds-inverse items-start"
+        class="flex gap-2 p-2.5 min-w-[280px] max-w-sm shadow-ds-elevation-overlay bg-ds-primary-bold rounded-md text-ds-inverse items-start"
         role="status"
       >
         <div
@@ -28,7 +28,7 @@ exports[`components/Toast renders title and description correctly 1`] = `
   </body>,
   "container": <div>
     <div
-      class="flex gap-2 p-2.5 min-w-[280px] max-w-sm shadow-md elevation-md bg-ds-primary-bold rounded-md text-ds-inverse items-start"
+      class="flex gap-2 p-2.5 min-w-[280px] max-w-sm shadow-ds-elevation-overlay bg-ds-primary-bold rounded-md text-ds-inverse items-start"
       role="status"
     >
       <div
