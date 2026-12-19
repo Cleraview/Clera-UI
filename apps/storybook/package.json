@@ -8,7 +8,9 @@
     "build": "storybook build",
     "build:static": "storybook build -o storybook-static",
     "doc:build": "vercel build --target=production",
-    "doc:deploy": "pnpm doc:build && vercel deploy --target=production --prebuilt"
+    "doc:deploy": "pnpm doc:build && vercel deploy --target=production --prebuilt",
+    "test:a11y": "playwright test",
+    "test:a11y:update": "A11Y_UPDATE=1 playwright test"
   },
   "dependencies": {
     "@clera/charts": "workspace:*",
@@ -19,6 +21,8 @@
   "devDependencies": {
     "@mdx-js/loader": "^3.1.1",
     "@mdx-js/react": "^3.1.1",
+    "@playwright/test": "^1.65.2",
+    "@storybook/addon-a11y": "^10.1.8",
     "@storybook/addon-docs": "^10.1.8",
     "@storybook/addon-onboarding": "^10.1.8",
     "@storybook/addon-themes": "^10.1.8",
@@ -28,6 +32,7 @@
     "@storybook/nextjs": "^10.1.8",
     "@svgr/webpack": "^8.1.0",
     "@types/node": "^20.19.27",
+    "axe-core": "~4.14.1",
     "next": "^16.0.10",
     "react": "^19.2.3",
     "react-dom": "^19.2.3",

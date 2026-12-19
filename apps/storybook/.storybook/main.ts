@@ -34,6 +34,7 @@ const config: StorybookConfig = {
   ],
   addons: [
     "@storybook/addon-webpack5-compiler-swc",
+    "@storybook/addon-a11y",
     "storybook-addon-deep-controls",
     {
       name: "@storybook/addon-docs",

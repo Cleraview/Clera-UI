@@ -12,6 +12,8 @@
     "test": "turbo run test",
     "test:e2e": "turbo run test:e2e",
     "test:e2e:packed": "pnpm --filter @clera/playground-next test:e2e:packed",
+    "test:a11y": "pnpm --filter @clera/storybook build:static --quiet && pnpm --filter @clera/storybook test:a11y",
+    "test:a11y:update": "pnpm --filter @clera/storybook build:static --quiet && pnpm --filter @clera/storybook test:a11y:update",
     "test:coverage": "turbo run test:coverage",
     "type-check": "turbo run type-check",
     "format": "turbo run format",

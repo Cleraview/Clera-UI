@@ -1,0 +1,328 @@
+{
+  "components-bubble--reaction-details dark": [
+    "label-content-name-mismatch"
+  ],
+  "components-bubble--reaction-details light": [
+    "label-content-name-mismatch"
+  ],
+  "components-bubble--reactions dark": [
+    "label-content-name-mismatch"
+  ],
+  "components-bubble--reactions light": [
+    "label-content-name-mismatch"
+  ],
+  "components-button--loading dark": [
+    "button-name"
+  ],
+  "components-button--loading light": [
+    "button-name"
+  ],
+  "components-card--clickable-card dark": [
+    "image-alt",
+    "link-name"
+  ],
+  "components-card--clickable-card light": [
+    "image-alt",
+    "link-name"
+  ],
+  "components-card--custom-node dark": [
+    "image-alt"
+  ],
+  "components-card--custom-node light": [
+    "image-alt"
+  ],
+  "components-card--meta-only dark": [
+    "image-alt",
+    "link-name"
+  ],
+  "components-card--meta-only light": [
+    "image-alt",
+    "link-name"
+  ],
+  "components-card--playground dark": [
+    "image-alt",
+    "link-name"
+  ],
+  "components-card--playground light": [
+    "image-alt",
+    "link-name"
+  ],
+  "components-card--rounded-and-shadow dark": [
+    "image-alt",
+    "link-name"
+  ],
+  "components-card--rounded-and-shadow light": [
+    "image-alt",
+    "link-name"
+  ],
+  "components-card--with-badge dark": [
+    "image-alt",
+    "link-name"
+  ],
+  "components-card--with-badge light": [
+    "image-alt",
+    "link-name"
+  ],
+  "components-card--with-custom-content dark": [
+    "image-alt",
+    "link-name"
+  ],
+  "components-card--with-custom-content light": [
+    "image-alt",
+    "link-name"
+  ],
+  "components-card--with-footer-action-only dark": [
+    "image-alt",
+    "link-name"
+  ],
+  "components-card--with-footer-action-only light": [
+    "image-alt",
+    "link-name"
+  ],
+  "components-card--with-image dark": [
+    "image-alt",
+    "link-name"
+  ],
+  "components-card--with-image light": [
+    "image-alt",
+    "link-name"
+  ],
+  "components-command--controlled-selection dark": [
+    "aria-required-children"
+  ],
+  "components-command--controlled-selection light": [
+    "aria-required-children"
+  ],
+  "components-form-calendar--controlled-example dark": [
+    "aria-allowed-attr"
+  ],
+  "components-form-calendar--controlled-example light": [
+    "aria-allowed-attr"
+  ],
+  "components-form-calendar--custom-format dark": [
+    "aria-allowed-attr",
+    "label"
+  ],
+  "components-form-calendar--custom-format light": [
+    "aria-allowed-attr",
+    "label"
+  ],
+  "components-form-calendar--disabled dark": [
+    "aria-allowed-attr",
+    "label"
+  ],
+  "components-form-calendar--disabled light": [
+    "aria-allowed-attr",
+    "label"
+  ],
+  "components-form-calendar--min-today dark": [
+    "aria-allowed-attr",
+    "label"
+  ],
+  "components-form-calendar--min-today light": [
+    "aria-allowed-attr",
+    "label"
+  ],
+  "components-form-calendar--multiple dark": [
+    "aria-allowed-attr",
+    "label"
+  ],
+  "components-form-calendar--multiple light": [
+    "aria-allowed-attr",
+    "label"
+  ],
+  "components-form-calendar--playground dark": [
+    "aria-allowed-attr",
+    "label"
+  ],
+  "components-form-calendar--playground light": [
+    "aria-allowed-attr",
+    "label"
+  ],
+  "components-form-calendar--range dark": [
+    "aria-allowed-attr",
+    "label"
+  ],
+  "components-form-calendar--range light": [
+    "aria-allowed-attr",
+    "label"
+  ],
+  "components-form-calendar--single dark": [
+    "aria-allowed-attr",
+    "label"
+  ],
+  "components-form-calendar--single light": [
+    "aria-allowed-attr",
+    "label"
+  ],
+  "components-form-select--no-label dark": [
+    "button-name"
+  ],
+  "components-form-select--no-label light": [
+    "button-name"
+  ],
+  "components-form-switch--default dark": [
+    "button-name"
+  ],
+  "components-form-switch--default light": [
+    "button-name"
+  ],
+  "components-form-switch--playground dark": [
+    "button-name"
+  ],
+  "components-form-switch--playground light": [
+    "button-name"
+  ],
+  "components-form-switch--sizes dark": [
+    "button-name"
+  ],
+  "components-form-switch--sizes light": [
+    "button-name"
+  ],
+  "components-form-switch--variants dark": [
+    "button-name"
+  ],
+  "components-form-switch--variants light": [
+    "button-name"
+  ],
+  "components-pagination--custom-arrows-and-pages dark": [
+    "label-content-name-mismatch"
+  ],
+  "components-pagination--custom-arrows-and-pages light": [
+    "label-content-name-mismatch"
+  ],
+  "components-progress-progress-bar--default dark": [
+    "aria-progressbar-name"
+  ],
+  "components-progress-progress-bar--default light": [
+    "aria-progressbar-name"
+  ],
+  "components-progress-progress-bar--sizes dark": [
+    "aria-progressbar-name"
+  ],
+  "components-progress-progress-bar--sizes light": [
+    "aria-progressbar-name"
+  ],
+  "components-progress-progress-bar--variants dark": [
+    "aria-progressbar-name"
+  ],
+  "components-progress-progress-bar--variants light": [
+    "aria-progressbar-name"
+  ],
+  "components-progress-progress-border--indeterminate dark": [
+    "nested-interactive"
+  ],
+  "components-progress-progress-border--indeterminate light": [
+    "nested-interactive"
+  ],
+  "components-progress-progress-border--shapes dark": [
+    "nested-interactive"
+  ],
+  "components-progress-progress-border--shapes light": [
+    "nested-interactive"
+  ],
+  "components-progress-progress-circle--sizes dark": [
+    "aria-progressbar-name"
+  ],
+  "components-progress-progress-circle--sizes light": [
+    "aria-progressbar-name"
+  ],
+  "components-progress-progress-circle--variants dark": [
+    "aria-progressbar-name"
+  ],
+  "components-progress-progress-circle--variants light": [
+    "aria-progressbar-name"
+  ],
+  "components-upload--cards dark": [
+    "label-content-name-mismatch"
+  ],
+  "components-upload--cards light": [
+    "label-content-name-mismatch"
+  ],
+  "components-upload--customized dark": [
+    "label-content-name-mismatch"
+  ],
+  "components-upload--customized light": [
+    "label-content-name-mismatch"
+  ],
+  "components-upload--default dark": [
+    "label-content-name-mismatch"
+  ],
+  "components-upload--default light": [
+    "label-content-name-mismatch"
+  ],
+  "components-upload--disabled dark": [
+    "label-content-name-mismatch"
+  ],
+  "components-upload--disabled light": [
+    "label-content-name-mismatch"
+  ],
+  "components-upload--editing-saved-files dark": [
+    "label-content-name-mismatch"
+  ],
+  "components-upload--editing-saved-files light": [
+    "label-content-name-mismatch"
+  ],
+  "components-upload--horizontal-cards dark": [
+    "label-content-name-mismatch"
+  ],
+  "components-upload--horizontal-cards light": [
+    "label-content-name-mismatch"
+  ],
+  "components-upload--interactive dark": [
+    "label-content-name-mismatch"
+  ],
+  "components-upload--interactive light": [
+    "label-content-name-mismatch"
+  ],
+  "components-upload--items-placement dark": [
+    "label-content-name-mismatch"
+  ],
+  "components-upload--items-placement light": [
+    "label-content-name-mismatch"
+  ],
+  "components-upload--restricted dark": [
+    "label-content-name-mismatch"
+  ],
+  "components-upload--restricted light": [
+    "label-content-name-mismatch"
+  ],
+  "components-upload--shared-queue dark": [
+    "label-content-name-mismatch"
+  ],
+  "components-upload--shared-queue light": [
+    "label-content-name-mismatch"
+  ],
+  "components-upload--single-file dark": [
+    "label-content-name-mismatch"
+  ],
+  "components-upload--single-file light": [
+    "label-content-name-mismatch"
+  ],
+  "components-upload--variants dark": [
+    "label-content-name-mismatch"
+  ],
+  "components-upload--variants light": [
+    "label-content-name-mismatch"
+  ],
+  "components-upload--with-confirmation dark": [
+    "label-content-name-mismatch"
+  ],
+  "components-upload--with-confirmation light": [
+    "label-content-name-mismatch"
+  ],
+  "components-upload--with-files dark": [
+    "label-content-name-mismatch"
+  ],
+  "components-upload--with-files light": [
+    "label-content-name-mismatch"
+  ],
+  "components-upload--with-sources dark": [
+    "label-content-name-mismatch",
+    "svg-img-alt"
+  ],
+  "components-upload--with-sources light": [
+    "label-content-name-mismatch",
+    "svg-img-alt"
+  ]
+}

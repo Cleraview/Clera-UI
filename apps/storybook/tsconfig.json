@@ -6,5 +6,5 @@
     "declaration": false,
     "plugins": [{ "name": "next" }]
   },
-  "include": [".storybook/**/*.ts", ".storybook/**/*.tsx"]
+  "include": [".storybook/**/*.ts", ".storybook/**/*.tsx", "e2e/**/*.ts", "playwright.config.ts"]
 }
