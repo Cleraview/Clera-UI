@@ -103,7 +103,7 @@ const PasteDemo = (options: UseFilePickerOptions) => {
 }
 
 const meta: Meta<typeof PickerDemo> = {
-  title: 'Hooks/useFilePicker',
+  title: 'Hooks/Files/useFilePicker',
   component: PickerDemo,
   tags: ['dev'],
   parameters: {

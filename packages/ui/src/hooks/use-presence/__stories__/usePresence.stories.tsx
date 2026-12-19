@@ -30,7 +30,7 @@ const PresenceDemo = ({
 }
 
 const meta: Meta<typeof PresenceDemo> = {
-  title: 'Hooks/usePresence',
+  title: 'Hooks/Motion/usePresence',
   component: PresenceDemo,
   tags: ['dev'],
   parameters: {

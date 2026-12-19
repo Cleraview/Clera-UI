@@ -112,7 +112,7 @@ const QueueDemo = ({ concurrency, autoRetry, preview }: DemoProps) => {
 }
 
 const meta: Meta<typeof QueueDemo> = {
-  title: 'Hooks/useUploadQueue',
+  title: 'Hooks/Files/useUploadQueue',
   component: QueueDemo,
   parameters: {
     layout: 'centered',

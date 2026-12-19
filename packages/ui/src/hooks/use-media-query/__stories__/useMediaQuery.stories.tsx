@@ -22,7 +22,7 @@ const QueryDemo = ({ query, serverValue }: DemoProps) => {
 }
 
 const meta: Meta<typeof QueryDemo> = {
-  title: 'Hooks/useMediaQuery',
+  title: 'Hooks/Layout/useMediaQuery',
   component: QueryDemo,
   tags: ['dev'],
   parameters: {

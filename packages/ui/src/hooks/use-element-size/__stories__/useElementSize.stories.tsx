@@ -40,7 +40,7 @@ const ObserveDemo = () => {
 }
 
 const meta: Meta<typeof SizeDemo> = {
-  title: 'Hooks/useElementSize',
+  title: 'Hooks/Layout/useElementSize',
   component: SizeDemo,
   tags: ['dev'],
   parameters: {

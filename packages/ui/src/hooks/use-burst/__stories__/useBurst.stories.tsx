@@ -30,7 +30,7 @@ const BurstDemo = ({ duration = 700 }: { duration?: number }) => {
 }
 
 const meta: Meta<typeof BurstDemo> = {
-  title: 'Hooks/useBurst',
+  title: 'Hooks/Motion/useBurst',
   component: BurstDemo,
   tags: ['dev'],
   parameters: {

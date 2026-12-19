@@ -20,7 +20,7 @@ const MotionDemo = () => {
 }
 
 const meta: Meta<typeof MotionDemo> = {
-  title: 'Hooks/useReducedMotion',
+  title: 'Hooks/Motion/useReducedMotion',
   component: MotionDemo,
   tags: ['dev'],
   parameters: {
