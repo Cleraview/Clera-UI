@@ -113,7 +113,7 @@ The test reads `dist`, so build before testing or it checks the old values. Exem
 
 ## Automated checks
 
-- **Storybook panel.** The Accessibility panel runs axe on the open story. Use it while building and switch themes to check both.
+- **Playground.** The Accessibility tab in each component's playground drawer runs axe on the preview every time a prop or the preview theme changes. Hover a failing element in the list to outline it in the preview. Use it while building and check both themes.
 - **Unit tests.** Each component has a `*.a11y.test.tsx` that renders it and runs `jest-axe` through `@/test-utils/axe`. jsdom cannot measure contrast, so these catch names, roles and ARIA only.
 - **Every story in a browser.** `pnpm test:a11y` builds Storybook and runs axe on every story in light and dark with Playwright, including contrast. Known violations live in `apps/storybook/e2e/a11y-baseline.json`, and anything not in it fails. After fixing a violation, run `pnpm test:a11y:update` so the baseline shrinks. Never add to the baseline to get a check passing.
 
