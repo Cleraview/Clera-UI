@@ -78,6 +78,7 @@ const config: StorybookConfig = {
       config.resolve.alias = {
         ...config.resolve.alias,
         '@ui': fromRoot('packages/ui/src'),
+        '@tokens': fromRoot('packages/tokens/src'),
         '@clera/docs': fromRoot('packages/docs/src'),
       };
     }
