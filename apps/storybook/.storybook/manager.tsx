@@ -44,6 +44,6 @@ registerGroupDocs()
 addons.setConfig({
   theme: light,
   showNav: true,
-  showPanel: true,
+  showPanel: false,
   sidebar: customSidebar
 })

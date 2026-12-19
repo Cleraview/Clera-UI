@@ -4,7 +4,6 @@ import type { MouseEvent } from 'react'
 import { useStorybookApi, useStorybookState } from 'storybook/manager-api'
 import {
   FiSidebar,
-  FiSliders,
   FiSearch,
 } from 'react-icons/fi'
 import { FaGithub } from 'react-icons/fa'
@@ -86,12 +85,8 @@ export const ManagerHeader = () => {
       window.matchMedia('(max-width: 768px)').matches
     )
   })
-  const [panelOpen, setPanelOpen] = useState(false)
   const isMac =
     typeof navigator !== 'undefined' && /mac/i.test(navigator.platform)
-
-  const viewModeRef = useRef(state.viewMode)
-  viewModeRef.current = state.viewMode
 
   const applyTheme = (mode: ThemeMode) => {
     const isDark = resolveDark(mode)
@@ -129,11 +124,6 @@ export const ManagerHeader = () => {
       } catch {}
       return next
     })
-  }
-
-  const onTogglePanel = () => {
-    if (isMobile()) setPanelOpen(o => !o)
-    else api.togglePanel()
   }
 
   useLayoutEffect(() => {
@@ -205,9 +195,10 @@ export const ManagerHeader = () => {
     document.body.classList.toggle('clera-fullscreen', isFullscreen)
   }, [isFullscreen])
 
+  const panelShown = api.getIsPanelShown()
   useEffect(() => {
-    document.body.classList.toggle('clera-panel-open', panelOpen)
-  }, [panelOpen])
+    if (panelShown) api.togglePanel(false)
+  }, [api, panelShown])
 
   useEffect(() => {
     let stored: string | null = null
@@ -243,20 +234,6 @@ export const ManagerHeader = () => {
         e.stopPropagation()
         setSearchOpen(true)
         return
-      }
-      const isControls =
-        !inField &&
-        !e.metaKey &&
-        !e.ctrlKey &&
-        !e.altKey &&
-        e.key.toLowerCase() === 'a' &&
-        viewModeRef.current === 'story'
-      if (isControls) {
-        e.preventDefault()
-        e.stopPropagation()
-        // if (isMobile()) setPanelOpen(o => !o)
-        // else 
-        api.togglePanel()
       }
     }
     window.addEventListener('keydown', onKeyDown, true)
@@ -344,26 +321,6 @@ export const ManagerHeader = () => {
             {FaGithub && <FaGithub className="icon-github" />}
           </a>
 
-          {state.viewMode === 'story' && (
-            <div className="header-tooltip-anchor">
-              <button
-                type="button"
-                className="header-icon-button"
-                onClick={onTogglePanel}
-                aria-label="Toggle controls panel"
-                aria-describedby="controls-toggle-tooltip"
-              >
-                <FiSliders className="header-icon-button-icon" aria-hidden="true" />
-              </button>
-              <span
-                id="controls-toggle-tooltip"
-                role="tooltip"
-                className="header-tooltip"
-              >
-                Controls <kbd>A</kbd>
-              </span>
-            </div>
-          )}
           
           <div className="divider" aria-hidden="true" />
 

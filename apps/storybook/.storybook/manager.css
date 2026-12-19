@@ -565,7 +565,9 @@ section.sb-bar div[role="toolbar"] > div > button svg {
   fill: currentColor;
 }
 section.sb-bar div[role="toolbar"] > div > button[aria-label="Share"],
-section.sb-bar div[role="toolbar"] > div > [aria-label="Open in editor"] {
+section.sb-bar div[role="toolbar"] > div > [aria-label="Open in editor"],
+button[aria-label="Show addon panel"],
+button[aria-label="Hide addon panel"] {
   display: none;
 }
 section.sb-bar div[role="toolbar"] > div > span:not([id]) {
@@ -849,31 +851,7 @@ div:has(> div > button[aria-label="Dismiss notification"]) > div {
     margin-left: 0 !important;
   }
 
-  /* The addons panel is hidden by default and docks below the preview only
-     while open (toggled via the header Controls button). */
   div:has(> div[orientation]) {
-    display: none !important;
-  }
-  body.clera-panel-open div:has(> div[orientation]) {
-    display: block !important;
-    width: 100% !important;
-    height: 45vh !important;
-    min-height: 0 !important;
-    flex: 0 0 auto !important;
-    border-top: 1px solid var(--border-color-ds-default);
-  }
-  div:has(> div[orientation]) > div[orientation] {
-    display: none !important;
-  }
-  body.clera-panel-open div:has(> div[orientation]) [data-radix-scroll-area-viewport] {
-    overflow-x: auto !important;
-  }
-  body.clera-panel-open div:has(> div[orientation]) .docblock-argstable {
-    min-width: 34rem !important;
-    width: 100% !important;
-  }
-  /* The native "hide panel" (X) is replaced by the header Controls toggle. */
-  button[aria-label="Hide addon panel"] {
     display: none !important;
   }
 
