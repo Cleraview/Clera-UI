@@ -70,6 +70,7 @@ div:has(> #preview-loader) {
   width: 100%;
   height: var(--header-height);
   background-color: var(--background-color-ds-elevation-surface);
+  border-bottom: 1px solid var(--border-color-ds-default);
   z-index: 9999;
 }
 .manager-header .manager-header-wrapper .icon-button {
@@ -497,6 +498,15 @@ div:has(> nav[aria-label="Global"]) > div:first-child {
 }
 .sidebar-item a[href="#storybook-preview-wrapper"] {
   display: none;
+}
+.sidebar-item:not([data-selected="true"]) :is(a, button) {
+  color: var(--text-color-ds-subtle);
+}
+.sidebar-item:not([data-selected="true"]):hover :is(a, button) {
+  color: var(--text-color-ds-default);
+}
+.sidebar-container [data-orientation] > div {
+  background-color: var(--background-color-ds-scrollbar) !important;
 }
 .sidebar-subheading-action:hover,
 .sidebar-subheading-action:focus {
