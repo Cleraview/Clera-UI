@@ -1,5 +1,5 @@
 import { composite, contrastRatio, parseColor, toHex, type Rgb } from './color'
-import { readThemeTokens, type Theme } from './css'
+import { readThemeTokens, type Theme, type ThemeTokens } from './css'
 
 export const TEXT_MIN = 4.5
 export const NON_TEXT_MIN = 3
@@ -136,8 +136,10 @@ const resolveBackground = (
   page: Rgb
 ): Rgb => composite(parseColor(value), page)
 
-export const auditContrast = (css: string): ContrastResult[] => {
-  const themes = readThemeTokens(css)
+export const auditContrast = (css: string): ContrastResult[] =>
+  auditThemes(readThemeTokens(css))
+
+export const auditThemes = (themes: ThemeTokens): ContrastResult[] => {
   const results: ContrastResult[] = []
   for (const theme of ['light', 'dark'] as const) {
     const tokens = themes[theme]

@@ -105,11 +105,24 @@ const parseColorMix = (inner: string): Rgba => {
   return [channel(0), channel(1), channel(2), clamp(alpha / (p1 + p2))]
 }
 
+const parseSrgb = (inner: string): Rgba => {
+  const args = inner.trim().split(/\s+/)
+  const slash = args.indexOf('/')
+  const channels = (slash === -1 ? args : args.slice(0, slash)).slice(1)
+  if (args[0] !== 'srgb' || channels.length !== 3)
+    throw new Error(`Unsupported color(): ${inner}`)
+  const [r, g, b] = channels.map(channel =>
+    Math.round(clamp(parseFloat(channel)) * 255)
+  )
+  return [r, g, b, parseAlpha(slash === -1 ? undefined : args[slash + 1])]
+}
+
 export const parseColor = (value: string): Rgba => {
   const input = value.trim().toLowerCase()
   if (input === 'transparent') return [0, 0, 0, 0]
   if (input.startsWith('#')) return parseHex(input)
   if (input.startsWith('color-mix(')) return parseColorMix(input.slice(10, -1))
+  if (input.startsWith('color(')) return parseSrgb(input.slice(6, -1))
   const match = /^(rgba?|oklch)\((.*)\)$/.exec(input)
   if (!match) throw new Error(`Unsupported color: ${value}`)
   return match[1] === 'oklch' ? parseOklch(match[2]) : parseRgb(match[2])

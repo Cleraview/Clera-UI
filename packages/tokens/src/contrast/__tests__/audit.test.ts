@@ -2,10 +2,12 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import {
   auditContrast,
+  auditThemes,
   buildPairs,
   exemptionFor,
   type ContrastResult,
 } from '../audit'
+import { readThemeTokens } from '../css'
 
 const css = readFileSync(join(process.cwd(), 'dist/native/color.css'), 'utf8')
 const results = auditContrast(css)
@@ -42,6 +44,12 @@ describe('token contrast', () => {
         background: '--background-color-ds-warning-bold',
       })
     )
+  })
+})
+
+describe('auditThemes', () => {
+  it('gives the same results for token maps as for CSS text', () => {
+    expect(auditThemes(readThemeTokens(css))).toEqual(results)
   })
 })
 

@@ -1,5 +1,6 @@
 export {
   auditContrast,
+  auditThemes,
   buildPairs,
   exemptionFor,
   CODE_SURFACE,

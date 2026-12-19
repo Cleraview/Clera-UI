@@ -26,6 +26,14 @@ describe('parseColor', () => {
     ).toEqual([10, 10, 10, 0.6])
   })
 
+  it('reads srgb color() values the browser reports for mixes', () => {
+    expect(parseColor('color(srgb 0.04 0.04 0.04 / 0.6)')).toEqual([
+      10, 10, 10, 0.6,
+    ])
+    expect(parseColor('color(srgb 1 0.5 0)')).toEqual([255, 128, 0, 1])
+    expect(() => parseColor('color(display-p3 1 0 0)')).toThrow()
+  })
+
   it('rejects colors it cannot measure', () => {
     expect(() => parseColor('hsl(0 0% 0%)')).toThrow('Unsupported color')
   })
