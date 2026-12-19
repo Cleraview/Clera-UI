@@ -2,7 +2,7 @@ const foundationGuidelines = [
   {
     thumb: '/assets/color-illustration.jpg',
     title: 'Color',
-    link: '/?path=/docs/foundations-colors--docs',
+    link: '/?path=/docs/foundations-color--docs',
     description:
       'Define and apply a consistent color system to convey meaning, ensure accessibility, and maintain visual harmony across the product.',
   },

@@ -1,0 +1,384 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import {
+  CodeBlock,
+  Do,
+  DocsLayout,
+  DocTab,
+  DocTabs,
+  DoDont,
+  Dont,
+  Figure,
+  TableOfContents,
+} from '@clera/docs'
+import { StepBadge } from '../scenes/Annotate'
+import {
+  ChartLegend,
+  ChartPanel,
+  ColorStrip,
+  ColumnChart,
+  StackedColumnChart,
+  SwatchTable,
+  VisionPreview,
+} from './_components'
+
+<Meta title="Foundations/Color/Data Visualization" />
+
+<DocTabs>
+# Data Visualization
+
+Charts use their own color tokens. They are tuned to stay apart from each other on a chart surface, to keep their meaning across charts and to work in light and dark.
+
+<DocTab id="overview" label="Overview">
+<DocsLayout>
+  <div>
+    ## **Anatomy of a chart**
+
+    Color is only one part of a chart, and most parts should stay quiet so the data can stand out.
+
+    <Figure
+      src="/assets/foundations/data-visualization/anatomy.png"
+      alt="A monthly recurring revenue line chart with six numbered parts: title, legend, axis labels, a data series, a dashed average line and a grid line."
+    />
+
+    <div className="flex flex-col gap-space-sm">
+      <div className="flex items-start gap-space-sm">
+        <StepBadge className="mt-0.5 size-6 shrink-0 text-xs">1</StepBadge>
+        <div className="[&>p]:m-0!">
+
+          **Title and description.** Say what the chart shows and for which period, in `text-ds-default` and `text-ds-subtle`. A good title is often enough to skip a legend.
+
+        </div>
+      </div>
+      <div className="flex items-start gap-space-sm">
+        <StepBadge className="mt-0.5 size-6 shrink-0 text-xs">2</StepBadge>
+        <div className="[&>p]:m-0!">
+
+          **Legend.** Names each color. Place it above the plot, in the same order as the series, with the marker shape matching the mark.
+
+        </div>
+      </div>
+      <div className="flex items-start gap-space-sm">
+        <StepBadge className="mt-0.5 size-6 shrink-0 text-xs">3</StepBadge>
+        <div className="[&>p]:m-0!">
+
+          **Axis labels.** Values and categories in `text-ds-subtle`. Round them and add units like `k` so they stay short.
+
+        </div>
+      </div>
+      <div className="flex items-start gap-space-sm">
+        <StepBadge className="mt-0.5 size-6 shrink-0 text-xs">4</StepBadge>
+        <div className="[&>p]:m-0!">
+
+          **Series.** The data, in chart colors. This is the only part that should be colorful.
+
+        </div>
+      </div>
+      <div className="flex items-start gap-space-sm">
+        <StepBadge className="mt-0.5 size-6 shrink-0 text-xs">5</StepBadge>
+        <div className="[&>p]:m-0!">
+
+          **Reference line.** An average, goal or limit. Draw it dashed in `chart-ds-neutral`, so it reads as a guide and not as more data.
+
+        </div>
+      </div>
+      <div className="flex items-start gap-space-sm">
+        <StepBadge className="mt-0.5 size-6 shrink-0 text-xs">6</StepBadge>
+        <div className="[&>p]:m-0!">
+
+          **Grid lines.** Help people read values across the plot. Keep them thin and light in `border-ds-default`, and the zero line a little stronger in `border-ds-bold`.
+
+        </div>
+      </div>
+    </div>
+
+    ## **Palettes**
+
+    Pick the palette by what the colors need to say.
+
+    ### **Categorical**
+
+    For things that are different but equal, like plans, regions or traffic sources. Eight colors, used in order.
+
+    <ColorStrip
+      className="my-space-md"
+      colors={Array.from({ length: 8 }, (_, i) => ({ token: `categorical-${i + 1}`, label: `${i + 1}` }))}
+    />
+
+    The order is on purpose. Each color differs from the one before it in hue and in lightness, so neighbors in a stacked bar or a pie never blend. The first four are the most distinct, so charts with four series or fewer are the easiest to read. Colors five to eight bring back blue, violet and orange in deeper shades and add teal.
+
+    <ChartPanel className="my-space-md" title="Seats by plan" description="Categorical, in order">
+      <ChartLegend items={[
+        { label: "Starter", color: "categorical-1" },
+        { label: "Team", color: "categorical-2" },
+        { label: "Pro", color: "categorical-3" },
+        { label: "Business", color: "categorical-4" }
+      ]} />
+      <StackedColumnChart
+        label="Seats by plan per quarter, stacked"
+        categories={["Q1", "Q2", "Q3", "Q4"]}
+        height={180}
+        series={[
+          { label: "Starter", color: "categorical-1", values: [30, 34, 38, 41] },
+          { label: "Team", color: "categorical-2", values: [20, 24, 26, 30] },
+          { label: "Pro", color: "categorical-3", values: [12, 14, 18, 20] },
+          { label: "Business", color: "categorical-4", values: [6, 8, 9, 12] }
+        ]}
+      />
+    </ChartPanel>
+
+    ### **Brand**
+
+    For a single series, or for one series that is the focus. It uses the primary violet, `chart-ds-violet-bold`, so the chart feels part of the product.
+
+    <ChartPanel className="my-space-md" title="Sign-ups per month" description="One series in the brand color">
+      <ColumnChart
+        label="Sign-ups per month"
+        height={160}
+        data={[
+          { label: "Mar", value: 42, color: "violet-bold" },
+          { label: "Apr", value: 48, color: "violet-bold" },
+          { label: "May", value: 45, color: "violet-bold" },
+          { label: "Jun", value: 52, color: "violet-bold" },
+          { label: "Jul", value: 50, color: "violet-bold" },
+          { label: "Aug", value: 74, color: "violet-bold" }
+        ]}
+      />
+    </ChartPanel>
+
+    ### **Status**
+
+    For data whose values already mean something good or bad, like paid and overdue invoices or passing and failing checks. Each status has a regular and a `bold` shade, for two series of the same status or for a hover.
+
+    Status chart colors share their hue with the status icon colors, so a chart and a message about the same thing look related. They are a little lighter than the bold backgrounds, because a mark needs 3:1 against the chart and a bold background needs room for white text.
+
+    <ColorStrip
+      className="my-space-md"
+      colors={[
+        { token: "success" }, { token: "success-bold", label: "bold" },
+        { token: "warning" }, { token: "warning-bold", label: "bold" },
+        { token: "destructive" }, { token: "destructive-bold", label: "bold" },
+        { token: "info" }, { token: "info-bold", label: "bold" },
+        { token: "discovery" }, { token: "discovery-bold", label: "bold" }
+      ]}
+    />
+
+    ### **Hue ramps**
+
+    Ten hues with three shades each, from `bold` to `boldest`. Use a ramp when series belong to one group, like three plans of one product, and you want them to read as related. The shades differ in lightness, so the ramp keeps working in grayscale.
+
+    <ColorStrip
+      className="my-space-md"
+      colors={["lime", "red", "orange", "yellow", "green", "teal", "blue", "violet", "magenta", "gray"].map(hue => ({ token: `${hue}-bolder`, label: hue }))}
+    />
+
+    ### **Neutral**
+
+    `chart-ds-neutral` is for data that should step back, like "Other", last year next to this year or a reference line. It works next to every other palette.
+
+    ## **Interaction states**
+
+    On hover, the item under the pointer stays in full color and everything else fades back. This keeps the focus on one value without hiding the rest.
+
+    <Figure
+      src="/assets/foundations/data-visualization/hover-state.png"
+      alt="A stacked column chart of revenue by plan. The Pro segment in Q4 is hovered in chart-ds-categorical-1-hovered and shows a tooltip, while every other segment is faded to 15% opacity."
+      caption="The hovered segment uses its hovered shade. The other segments drop to 15% opacity."
+    />
+
+    Every chart color has a `-hovered` shade, like `chart-ds-categorical-1-hovered`, for charts you draw yourself. `@clera/charts` works the same way out of the box. It lightens the hovered item and fades the others to 15% when `highlightOnHover` is on.
+
+    ## **Colors with meaning**
+
+    When the data already has a meaning, let the color say it. Paid invoices are success, overdue ones are destructive and drafts are neutral. Pair each color with an icon or a label, so the meaning doesn't depend on color.
+
+    <Figure
+      src="/assets/foundations/data-visualization/meaningful.png"
+      alt="An invoices by status column chart. Paid is green, pending is amber, overdue is red and draft is gray, each with a matching icon under its bar."
+      caption="Status colors with icons under each bar. The same meaning works for someone who can't tell green from red."
+    />
+
+    Keep the mapping the same everywhere. If overdue is red on the billing page, it is red in every report, export and email.
+
+    ## **All chart tokens**
+
+    Every chart token with its light and dark value. Each one is checked for 3:1 against the chart surface in both themes.
+
+    <SwatchTable group="Chart" />
+
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "anatomy-of-a-chart", label: "Anatomy of a chart" },
+        {
+          id: "palettes",
+          label: "Palettes",
+          children: [
+            { id: "categorical", label: "Categorical" },
+            { id: "brand", label: "Brand" },
+            { id: "status", label: "Status" },
+            { id: "hue-ramps", label: "Hue ramps" },
+            { id: "neutral", label: "Neutral" }
+          ]
+        },
+        { id: "interaction-states", label: "Interaction states" },
+        { id: "colors-with-meaning", label: "Colors with meaning" },
+        { id: "all-chart-tokens", label: "All chart tokens" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **Choose a palette**
+
+    | The data is | Use | Example |
+    | --- | --- | --- |
+    | One series | Brand | Sign-ups per month |
+    | Different things of equal weight | Categorical | Seats by plan, traffic by source |
+    | Good, bad or in between | Status | Invoices by status, uptime checks |
+    | Related groups of one thing | One hue ramp | Starter, Team and Pro of one product |
+    | Background or comparison data | Neutral | Last year, "Other", an average |
+    | One value that matters most | Neutral with one brand color | This month against the past year |
+
+    Two kinds of data aren't covered yet. **Sequential** data runs from low to high, like usage per day on a heatmap. **Diverging** data runs away from a middle point, like change from last month. Until there are tokens for these, use one hue ramp from `bold` to `boldest` for sequential data, and two status colors with neutral in the middle for diverging data.
+
+    ## **Apply color**
+
+    - **Eight at most.** People can't tell more than about eight colors apart. Group the smallest values into "Other" in `chart-ds-neutral`.
+    - **Same thing, same color.** If Pro is violet in one chart, keep it violet on the whole page. Don't reorder colors when a filter changes.
+    - **Order matters.** Give the largest or most important series the first color, and keep series in the same order as the legend.
+    - **Highlight one.** When one value is the story, color it and keep the rest neutral.
+    - **Save status colors for status.** Red and green next to plan names make people think one plan is failing.
+
+    ## **Accessibility**
+
+    Charts follow the same WCAG 2.2 AA targets as the rest of Clera.
+
+    - **3:1 for marks.** Bars, lines, points and slices need 3:1 against the chart surface. All chart tokens pass in both themes.
+    - **Not color alone.** Add a second cue. Label lines directly, show values on bars, use icons for status and dash a reference line.
+    - **Say the takeaway in words.** Charts in `@clera/charts` render as one image with a short name like "Bar chart". Put what the chart shows and its main point in the title or description next to it, so screen reader users get it too.
+    - **A table nearby.** For charts people need to read exact values from, offer the same data as a table or a download.
+
+    ### **Color vision preview**
+
+    About one in twelve men and one in two hundred women see color differently. Switch the view to see how the chart palettes hold up. Each mode simulates a type of color blindness.
+
+    <VisionPreview className="my-space-md" />
+
+    The categorical palette changes lightness as well as hue from one step to the next, so neighbors stay apart better than hue alone would allow. Status colors get closer together, which is why they always come with icons, labels or a dash.
+
+    ## **Do and Don't**
+
+    ### **Highlight what matters**
+
+    <DoDont>
+      <Do previewClassName="p-0!" caption="Color the value that tells the story and keep the rest neutral.">
+        <img className="block h-auto w-full" src="/assets/foundations/data-visualization/highlight-do.png" alt="A sign-ups column chart where August is violet and the other months are gray." />
+      </Do>
+      <Dont previewClassName="p-0!" caption="Give every bar its own color when they are the same kind of thing. The colors suggest a difference that isn't there.">
+        <img className="block h-auto w-full" src="/assets/foundations/data-visualization/highlight-dont.png" alt="The same chart with each month in a different categorical color." />
+      </Dont>
+    </DoDont>
+
+    ### **Group small values**
+
+    <DoDont>
+      <Do previewClassName="p-0!" caption="Show the top few and group the rest into Other in neutral.">
+        <img className="block h-auto w-full" src="/assets/foundations/data-visualization/other-do.png" alt="A traffic by source donut with four sources and a gray Other slice." />
+      </Do>
+      <Dont previewClassName="p-0!" caption="Show twelve slices. Colors repeat and the small slices are too thin to tell apart.">
+        <img className="block h-auto w-full" src="/assets/foundations/data-visualization/other-dont.png" alt="A donut with twelve slices where the categorical colors repeat." />
+      </Dont>
+    </DoDont>
+
+    ### **Keep status colors for status**
+
+    <DoDont>
+      <Do previewClassName="p-0!" caption="Use categorical colors for things that are equal, like plans.">
+        <img className="block h-auto w-full" src="/assets/foundations/data-visualization/status-misuse-do.png" alt="A line chart of active workspaces with Starter, Team and Pro in the first three categorical colors." />
+      </Do>
+      <Dont previewClassName="p-0!" caption="Color plans red, amber and green. People read Starter as a problem.">
+        <img className="block h-auto w-full" src="/assets/foundations/data-visualization/status-misuse-dont.png" alt="The same chart with Starter in red, Team in amber and Pro in green." />
+      </Dont>
+    </DoDont>
+
+    ### **Label lines directly**
+
+    <DoDont>
+      <Do previewClassName="p-0!" caption="Put the name at the end of each line and use colors that differ in lightness.">
+        <img className="block h-auto w-full" src="/assets/foundations/data-visualization/direct-labels-do.png" alt="A line chart where each line is named at its right end." />
+      </Do>
+      <Dont previewClassName="p-0!" caption="Rely on a legend with three close shades. People have to match colors back and forth.">
+        <img className="block h-auto w-full" src="/assets/foundations/data-visualization/direct-labels-dont.png" alt="A line chart in three similar blues with the legend below." />
+      </Dont>
+    </DoDont>
+
+    ## **In code**
+
+    Charts in `@clera/charts` read the chart tokens for you and switch with the theme. Pick colors with three props, from the broadest to the most specific.
+
+    | Prop | On | Does |
+    | --- | --- | --- |
+    | `palette` | The chart | `categorical` by default. `brand` draws every series in the primary violet. |
+    | `variant` | A datum or series | `primary`, `success`, `info`, `warning`, `destructive` or `neutral`. |
+    | `color` | A datum or series | Any CSS color. Use a variable like `var(--chart-ds-teal-bolder)` so it follows the theme. |
+
+    <CodeBlock code={`
+    import type { FC } from 'react'
+    import { Bar } from '@clera/charts'
+
+    const InvoicesByStatus: FC = () => {
+      return (
+        <Bar
+          showValues
+          data={[
+            { label: 'Paid', value: 128, variant: 'success' },
+            { label: 'Pending', value: 46, variant: 'warning' },
+            { label: 'Overdue', value: 18, variant: 'destructive' },
+            { label: 'Draft', value: 30, variant: 'neutral' },
+          ]}
+        />
+      )
+    }
+
+    export default InvoicesByStatus
+    `} />
+
+    See each chart's page for its full API, starting with [Bar](?path=/docs/charts-bar--docs), [Line](?path=/docs/charts-line--docs) and [Pie](?path=/docs/charts-pie--docs).
+
+    When you draw a chart yourself, read the same tokens as CSS variables, like `fill="var(--chart-ds-categorical-1)"`, so it matches the rest.
+
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "choose-a-palette", label: "Choose a palette" },
+        { id: "apply-color", label: "Apply color" },
+        {
+          id: "accessibility",
+          label: "Accessibility",
+          children: [{ id: "color-vision-preview", label: "Color vision preview" }]
+        },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "highlight-what-matters", label: "Highlight what matters" },
+            { id: "group-small-values", label: "Group small values" },
+            { id: "keep-status-colors-for-status", label: "Keep status colors for status" },
+            { id: "label-lines-directly", label: "Label lines directly" }
+          ]
+        },
+        { id: "in-code", label: "In code" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+</DocTabs>

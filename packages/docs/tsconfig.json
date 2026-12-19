@@ -4,7 +4,8 @@
     "target": "ES2018",
     "paths": {
       "@/*": ["./src/*", "../ui/src/*"],
-      "@ui/*": ["../ui/src/*"]
+      "@ui/*": ["../ui/src/*"],
+      "@tokens/*": ["../tokens/src/*"]
     }
   },
   "include": ["src"],

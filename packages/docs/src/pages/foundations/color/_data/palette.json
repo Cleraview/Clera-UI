@@ -1,0 +1,2483 @@
+{
+  "families": [
+    {
+      "name": "neutral",
+      "steps": [
+        {
+          "step": "50",
+          "value": "oklch(98.5% 0 0)",
+          "light": [
+            "--text-color-ds-inverse",
+            "--text-color-ds-on-scrim",
+            "--background-color-ds-elevation-surface-hovered",
+            "--background-color-ds-elevation-surface-raised-hovered"
+          ],
+          "dark": [
+            "--text-color-ds-on-scrim",
+            "--fill-ds-icon"
+          ]
+        },
+        {
+          "step": "100",
+          "value": "oklch(97% 0 0)",
+          "light": [
+            "--fill-ds-icon-inverse",
+            "--background-color-ds-neutral",
+            "--background-color-ds-neutral-subtle-hovered",
+            "--background-color-ds-input-hovered",
+            "--background-color-ds-skeleton-subtle",
+            "--background-color-ds-elevation-surface-pressed",
+            "--background-color-ds-elevation-surface-raised-pressed"
+          ],
+          "dark": [
+            "--text-color-ds-accent-neutral-bolder",
+            "--fill-ds-icon-subtle",
+            "--border-color-ds-inverse"
+          ]
+        },
+        {
+          "step": "200",
+          "value": "oklch(92.2% 0 0)",
+          "light": [
+            "--border-color-ds-default",
+            "--background-color-ds-accent-gray-subtlest",
+            "--background-color-ds-neutral-hovered",
+            "--background-color-ds-neutral-subtle-pressed",
+            "--background-color-ds-skeleton"
+          ],
+          "dark": [
+            "--text-color-ds-default",
+            "--text-color-ds-accent-neutral",
+            "--text-color-ds-code",
+            "--text-color-ds-code-punctuation",
+            "--fill-ds-icon-subtlest",
+            "--chart-ds-gray-boldest-hovered"
+          ]
+        },
+        {
+          "step": "300",
+          "value": "oklch(87% 0 0)",
+          "light": [
+            "--text-color-ds-disabled",
+            "--fill-ds-icon-disabled",
+            "--border-color-ds-disabled",
+            "--background-color-ds-accent-gray-subtlest-hovered",
+            "--background-color-ds-accent-gray-subtler",
+            "--background-color-ds-accent-gray-subtle-pressed",
+            "--background-color-ds-neutral-pressed",
+            "--background-color-ds-disabled"
+          ],
+          "dark": [
+            "--text-color-ds-link-visited-pressed",
+            "--chart-ds-gray-bolder-hovered",
+            "--chart-ds-gray-boldest"
+          ]
+        },
+        {
+          "step": "400",
+          "value": "oklch(70.8% 0 0)",
+          "light": [
+            "--background-color-ds-accent-gray-subtlest-pressed",
+            "--background-color-ds-accent-gray-subtler-hovered",
+            "--background-color-ds-accent-gray-subtle-hovered",
+            "--background-color-ds-control"
+          ],
+          "dark": [
+            "--text-color-ds-subtle",
+            "--text-color-ds-link-visited",
+            "--text-color-ds-code-comment",
+            "--border-color-ds-bold",
+            "--chart-ds-gray-bold-hovered",
+            "--chart-ds-gray-bolder"
+          ]
+        },
+        {
+          "step": "500",
+          "value": "oklch(55.6% 0 0)",
+          "light": [
+            "--background-color-ds-accent-gray-subtler-pressed",
+            "--background-color-ds-accent-gray-subtle",
+            "--background-color-ds-gray-bold",
+            "--chart-ds-gray-bold"
+          ],
+          "dark": [
+            "--fill-ds-icon-accent-gray",
+            "--border-color-ds-accent-gray",
+            "--border-color-ds-input",
+            "--chart-ds-gray-bold"
+          ]
+        },
+        {
+          "step": "600",
+          "value": "oklch(43.9% 0 0)",
+          "light": [
+            "--fill-ds-icon-accent-gray",
+            "--border-color-ds-accent-gray",
+            "--border-color-ds-bold",
+            "--background-color-ds-gray-bold-hovered",
+            "--background-color-ds-gray-bolder",
+            "--chart-ds-gray-bold-hovered",
+            "--chart-ds-gray-bolder"
+          ],
+          "dark": [
+            "--background-color-ds-accent-gray-subtle",
+            "--background-color-ds-neutral-pressed",
+            "--background-color-ds-control"
+          ]
+        },
+        {
+          "step": "700",
+          "value": "oklch(37.1% 0 0)",
+          "light": [
+            "--text-color-ds-subtle",
+            "--text-color-ds-link-visited",
+            "--fill-ds-icon-subtlest",
+            "--background-color-ds-accent-gray-bolder",
+            "--background-color-ds-gray-bolder-hovered",
+            "--chart-ds-gray-bolder-hovered"
+          ],
+          "dark": [
+            "--text-color-ds-disabled",
+            "--fill-ds-icon-disabled",
+            "--border-color-ds-default",
+            "--border-color-ds-disabled",
+            "--background-color-ds-accent-gray-subtler",
+            "--background-color-ds-accent-gray-subtle-hovered",
+            "--background-color-ds-neutral-hovered",
+            "--background-color-ds-gray-bold",
+            "--background-color-ds-gray-bolder",
+            "--background-color-ds-disabled"
+          ]
+        },
+        {
+          "step": "800",
+          "value": "oklch(26.9% 0 0)",
+          "light": [
+            "--text-color-ds-accent-neutral",
+            "--text-color-ds-link-visited-pressed",
+            "--text-color-ds-code-punctuation",
+            "--fill-ds-icon-subtle",
+            "--background-color-ds-accent-gray-bolder-hovered",
+            "--background-color-ds-gray-boldest",
+            "--chart-ds-gray-boldest"
+          ],
+          "dark": [
+            "--text-color-ds-inverse",
+            "--fill-ds-icon-inverse",
+            "--background-color-ds-accent-gray-subtlest",
+            "--background-color-ds-accent-gray-subtler-hovered",
+            "--background-color-ds-accent-gray-subtle-pressed",
+            "--background-color-ds-accent-gray-bolder",
+            "--background-color-ds-neutral",
+            "--background-color-ds-gray-bold-hovered",
+            "--background-color-ds-gray-bolder-hovered",
+            "--background-color-ds-input",
+            "--background-color-ds-input-pressed",
+            "--background-color-ds-elevation-surface-raised"
+          ]
+        },
+        {
+          "step": "900",
+          "value": "oklch(20.5% 0 0)",
+          "light": [
+            "--text-color-ds-default",
+            "--text-color-ds-accent-neutral-bolder",
+            "--text-color-ds-code",
+            "--border-color-ds-inverse",
+            "--background-color-ds-accent-gray-bolder-pressed",
+            "--background-color-ds-gray-boldest-hovered",
+            "--chart-ds-gray-boldest-hovered"
+          ],
+          "dark": [
+            "--background-color-ds-accent-gray-subtlest-hovered",
+            "--background-color-ds-accent-gray-subtler-pressed",
+            "--background-color-ds-accent-gray-bolder-hovered",
+            "--background-color-ds-gray-boldest",
+            "--background-color-ds-input-hovered"
+          ]
+        },
+        {
+          "step": "950",
+          "value": "oklch(14.5% 0 0)",
+          "light": [
+            "--fill-ds-icon"
+          ],
+          "dark": [
+            "--background-color-ds-accent-gray-subtlest-pressed",
+            "--background-color-ds-accent-gray-bolder-pressed",
+            "--background-color-ds-gray-boldest-hovered"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "gray",
+      "steps": [
+        {
+          "step": "50",
+          "value": "oklch(98.5% 0.002 247.839)",
+          "light": [],
+          "dark": []
+        },
+        {
+          "step": "100",
+          "value": "oklch(96.7% 0.003 264.542)",
+          "light": [],
+          "dark": [
+            "--text-color-ds-accent-gray-bolder"
+          ]
+        },
+        {
+          "step": "200",
+          "value": "oklch(92.8% 0.006 264.531)",
+          "light": [],
+          "dark": [
+            "--text-color-ds-accent-gray"
+          ]
+        },
+        {
+          "step": "300",
+          "value": "oklch(87.2% 0.01 258.338)",
+          "light": [],
+          "dark": []
+        },
+        {
+          "step": "400",
+          "value": "oklch(70.7% 0.022 261.325)",
+          "light": [],
+          "dark": []
+        },
+        {
+          "step": "500",
+          "value": "oklch(55.1% 0.027 264.364)",
+          "light": [],
+          "dark": []
+        },
+        {
+          "step": "600",
+          "value": "oklch(44.6% 0.03 256.802)",
+          "light": [],
+          "dark": []
+        },
+        {
+          "step": "700",
+          "value": "oklch(37.3% 0.034 259.733)",
+          "light": [],
+          "dark": []
+        },
+        {
+          "step": "800",
+          "value": "oklch(27.8% 0.033 256.848)",
+          "light": [
+            "--text-color-ds-accent-gray"
+          ],
+          "dark": []
+        },
+        {
+          "step": "900",
+          "value": "oklch(21% 0.034 264.665)",
+          "light": [
+            "--text-color-ds-accent-gray-bolder"
+          ],
+          "dark": []
+        },
+        {
+          "step": "950",
+          "value": "oklch(13% 0.028 261.692)",
+          "light": [],
+          "dark": []
+        }
+      ]
+    },
+    {
+      "name": "red",
+      "steps": [
+        {
+          "step": "50",
+          "value": "oklch(97.1% 0.013 17.38)",
+          "light": [],
+          "dark": []
+        },
+        {
+          "step": "100",
+          "value": "oklch(93.6% 0.032 17.717)",
+          "light": [
+            "--background-color-ds-accent-red-subtlest"
+          ],
+          "dark": []
+        },
+        {
+          "step": "200",
+          "value": "oklch(88.5% 0.062 18.334)",
+          "light": [
+            "--background-color-ds-accent-red-subtlest-hovered",
+            "--background-color-ds-accent-red-subtler"
+          ],
+          "dark": [
+            "--text-color-ds-accent-red-bolder",
+            "--chart-ds-red-boldest-hovered"
+          ]
+        },
+        {
+          "step": "300",
+          "value": "oklch(80.8% 0.114 19.571)",
+          "light": [
+            "--background-color-ds-accent-red-subtlest-pressed",
+            "--background-color-ds-accent-red-subtler-hovered",
+            "--background-color-ds-accent-red-subtler-pressed",
+            "--background-color-ds-accent-red-subtle-hovered",
+            "--background-color-ds-accent-red-subtle-pressed"
+          ],
+          "dark": [
+            "--text-color-ds-accent-red",
+            "--text-color-ds-code-tag",
+            "--background-color-ds-accent-red-bolder-pressed",
+            "--background-color-ds-red-boldest-hovered",
+            "--chart-ds-red-boldest"
+          ]
+        },
+        {
+          "step": "400",
+          "value": "oklch(70.4% 0.191 22.216)",
+          "light": [
+            "--background-color-ds-accent-red-subtle"
+          ],
+          "dark": [
+            "--background-color-ds-accent-red-bolder-hovered",
+            "--background-color-ds-red-boldest",
+            "--chart-ds-red-bolder-hovered"
+          ]
+        },
+        {
+          "step": "500",
+          "value": "oklch(63.7% 0.237 25.331)",
+          "light": [
+            "--background-color-ds-red-bold",
+            "--chart-ds-red-bold"
+          ],
+          "dark": [
+            "--border-color-ds-accent-red",
+            "--background-color-ds-accent-red-bolder",
+            "--background-color-ds-red-bolder-hovered",
+            "--chart-ds-red-bold-hovered",
+            "--chart-ds-red-bolder"
+          ]
+        },
+        {
+          "step": "600",
+          "value": "oklch(57.7% 0.245 27.325)",
+          "light": [
+            "--border-color-ds-accent-red",
+            "--background-color-ds-red-bold-hovered",
+            "--background-color-ds-red-bolder",
+            "--chart-ds-red-bold-hovered",
+            "--chart-ds-red-bolder"
+          ],
+          "dark": [
+            "--fill-ds-icon-accent-red",
+            "--background-color-ds-red-bold-hovered",
+            "--background-color-ds-red-bolder",
+            "--chart-ds-red-bold"
+          ]
+        },
+        {
+          "step": "700",
+          "value": "oklch(50.5% 0.213 27.518)",
+          "light": [
+            "--fill-ds-icon-accent-red",
+            "--background-color-ds-accent-red-bolder",
+            "--background-color-ds-red-bolder-hovered",
+            "--chart-ds-red-bolder-hovered"
+          ],
+          "dark": [
+            "--background-color-ds-red-bold"
+          ]
+        },
+        {
+          "step": "800",
+          "value": "oklch(44.4% 0.177 26.899)",
+          "light": [
+            "--text-color-ds-accent-red",
+            "--text-color-ds-code-tag",
+            "--background-color-ds-accent-red-bolder-hovered",
+            "--background-color-ds-red-boldest",
+            "--chart-ds-red-boldest"
+          ],
+          "dark": []
+        },
+        {
+          "step": "900",
+          "value": "oklch(39.6% 0.141 25.723)",
+          "light": [
+            "--text-color-ds-accent-red-bolder",
+            "--background-color-ds-accent-red-bolder-pressed",
+            "--background-color-ds-red-boldest-hovered",
+            "--chart-ds-red-boldest-hovered"
+          ],
+          "dark": [
+            "--background-color-ds-accent-red-subtlest-pressed",
+            "--background-color-ds-accent-red-subtler-hovered",
+            "--background-color-ds-accent-red-subtler-pressed",
+            "--background-color-ds-accent-red-subtle",
+            "--background-color-ds-accent-red-subtle-hovered"
+          ]
+        },
+        {
+          "step": "950",
+          "value": "oklch(25.8% 0.092 26.042)",
+          "light": [],
+          "dark": [
+            "--background-color-ds-accent-red-subtlest",
+            "--background-color-ds-accent-red-subtlest-hovered",
+            "--background-color-ds-accent-red-subtler",
+            "--background-color-ds-accent-red-subtle-pressed"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "orange",
+      "steps": [
+        {
+          "step": "50",
+          "value": "oklch(98% 0.016 73.684)",
+          "light": [],
+          "dark": []
+        },
+        {
+          "step": "100",
+          "value": "oklch(95.4% 0.038 75.164)",
+          "light": [
+            "--background-color-ds-accent-orange-subtlest"
+          ],
+          "dark": [
+            "--chart-ds-orange-boldest-hovered"
+          ]
+        },
+        {
+          "step": "200",
+          "value": "oklch(90.1% 0.076 70.697)",
+          "light": [
+            "--background-color-ds-accent-orange-subtlest-hovered",
+            "--background-color-ds-accent-orange-subtler"
+          ],
+          "dark": [
+            "--text-color-ds-accent-orange-bolder",
+            "--background-color-ds-orange-boldest-hovered",
+            "--chart-ds-orange-boldest"
+          ]
+        },
+        {
+          "step": "300",
+          "value": "oklch(83.7% 0.128 66.29)",
+          "light": [
+            "--background-color-ds-accent-orange-subtlest-pressed",
+            "--background-color-ds-accent-orange-subtler-hovered",
+            "--background-color-ds-accent-orange-subtler-pressed",
+            "--background-color-ds-accent-orange-subtle-hovered",
+            "--background-color-ds-accent-orange-subtle-pressed"
+          ],
+          "dark": [
+            "--text-color-ds-accent-orange",
+            "--text-color-ds-code-property",
+            "--background-color-ds-accent-orange-bolder-pressed",
+            "--background-color-ds-orange-boldest",
+            "--chart-ds-categorical-4-hovered",
+            "--chart-ds-orange-bolder-hovered"
+          ]
+        },
+        {
+          "step": "400",
+          "value": "oklch(75% 0.183 55.934)",
+          "light": [
+            "--background-color-ds-accent-orange-subtle"
+          ],
+          "dark": [
+            "--background-color-ds-accent-orange-bolder-hovered",
+            "--background-color-ds-orange-bolder-hovered",
+            "--chart-ds-categorical-4",
+            "--chart-ds-orange-bold-hovered",
+            "--chart-ds-orange-bolder"
+          ]
+        },
+        {
+          "step": "500",
+          "value": "oklch(70.5% 0.213 47.604)",
+          "light": [],
+          "dark": [
+            "--fill-ds-icon-accent-orange",
+            "--border-color-ds-accent-orange",
+            "--background-color-ds-accent-orange-bolder",
+            "--background-color-ds-orange-bold-hovered",
+            "--background-color-ds-orange-bolder",
+            "--chart-ds-categorical-8-hovered",
+            "--chart-ds-orange-bold"
+          ]
+        },
+        {
+          "step": "600",
+          "value": "oklch(64.6% 0.222 41.116)",
+          "light": [
+            "--fill-ds-icon-accent-orange",
+            "--border-color-ds-accent-orange",
+            "--background-color-ds-orange-bold",
+            "--chart-ds-categorical-4",
+            "--chart-ds-orange-bold"
+          ],
+          "dark": [
+            "--background-color-ds-orange-bold",
+            "--chart-ds-categorical-8"
+          ]
+        },
+        {
+          "step": "700",
+          "value": "oklch(55.3% 0.195 38.402)",
+          "light": [
+            "--background-color-ds-accent-orange-bolder",
+            "--background-color-ds-orange-bold-hovered",
+            "--background-color-ds-orange-bolder",
+            "--chart-ds-categorical-4-hovered",
+            "--chart-ds-categorical-8",
+            "--chart-ds-orange-bold-hovered",
+            "--chart-ds-orange-bolder"
+          ],
+          "dark": []
+        },
+        {
+          "step": "800",
+          "value": "oklch(47% 0.157 37.304)",
+          "light": [
+            "--text-color-ds-accent-orange",
+            "--text-color-ds-code-property",
+            "--background-color-ds-accent-orange-bolder-hovered",
+            "--background-color-ds-orange-bolder-hovered",
+            "--chart-ds-orange-bolder-hovered"
+          ],
+          "dark": []
+        },
+        {
+          "step": "900",
+          "value": "oklch(40.8% 0.123 38.172)",
+          "light": [
+            "--text-color-ds-accent-orange-bolder",
+            "--background-color-ds-accent-orange-bolder-pressed",
+            "--background-color-ds-orange-boldest",
+            "--chart-ds-categorical-8-hovered",
+            "--chart-ds-orange-boldest"
+          ],
+          "dark": [
+            "--background-color-ds-accent-orange-subtlest-hovered",
+            "--background-color-ds-accent-orange-subtlest-pressed",
+            "--background-color-ds-accent-orange-subtler-hovered",
+            "--background-color-ds-accent-orange-subtler-pressed",
+            "--background-color-ds-accent-orange-subtle",
+            "--background-color-ds-accent-orange-subtle-hovered"
+          ]
+        },
+        {
+          "step": "950",
+          "value": "oklch(26.6% 0.079 36.259)",
+          "light": [
+            "--background-color-ds-orange-boldest-hovered",
+            "--chart-ds-orange-boldest-hovered"
+          ],
+          "dark": [
+            "--background-color-ds-accent-orange-subtlest",
+            "--background-color-ds-accent-orange-subtler",
+            "--background-color-ds-accent-orange-subtle-pressed"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "amber",
+      "steps": [
+        {
+          "step": "50",
+          "value": "oklch(98.7% 0.022 95.277)",
+          "light": [],
+          "dark": []
+        },
+        {
+          "step": "100",
+          "value": "oklch(96.2% 0.059 95.617)",
+          "light": [],
+          "dark": []
+        },
+        {
+          "step": "200",
+          "value": "oklch(92.4% 0.12 95.746)",
+          "light": [],
+          "dark": []
+        },
+        {
+          "step": "300",
+          "value": "oklch(87.9% 0.169 91.605)",
+          "light": [],
+          "dark": []
+        },
+        {
+          "step": "400",
+          "value": "oklch(82.8% 0.189 84.429)",
+          "light": [],
+          "dark": []
+        },
+        {
+          "step": "500",
+          "value": "oklch(76.9% 0.188 70.08)",
+          "light": [],
+          "dark": []
+        },
+        {
+          "step": "600",
+          "value": "oklch(66.6% 0.179 58.318)",
+          "light": [
+            "--chart-ds-warning"
+          ],
+          "dark": []
+        },
+        {
+          "step": "700",
+          "value": "oklch(55.5% 0.163 48.998)",
+          "light": [
+            "--chart-ds-warning-hovered"
+          ],
+          "dark": []
+        },
+        {
+          "step": "800",
+          "value": "oklch(47.3% 0.137 46.201)",
+          "light": [],
+          "dark": []
+        },
+        {
+          "step": "900",
+          "value": "oklch(41.4% 0.112 45.904)",
+          "light": [],
+          "dark": []
+        },
+        {
+          "step": "950",
+          "value": "oklch(27.9% 0.077 45.635)",
+          "light": [],
+          "dark": []
+        }
+      ]
+    },
+    {
+      "name": "yellow",
+      "steps": [
+        {
+          "step": "50",
+          "value": "oklch(98.7% 0.026 102.212)",
+          "light": [],
+          "dark": []
+        },
+        {
+          "step": "100",
+          "value": "oklch(97.3% 0.071 103.193)",
+          "light": [
+            "--background-color-ds-accent-yellow-subtlest"
+          ],
+          "dark": []
+        },
+        {
+          "step": "200",
+          "value": "oklch(94.5% 0.129 101.54)",
+          "light": [
+            "--background-color-ds-accent-yellow-subtlest-hovered",
+            "--background-color-ds-accent-yellow-subtler"
+          ],
+          "dark": [
+            "--text-color-ds-accent-yellow-bolder",
+            "--chart-ds-yellow-boldest-hovered"
+          ]
+        },
+        {
+          "step": "300",
+          "value": "oklch(90.5% 0.182 98.111)",
+          "light": [
+            "--background-color-ds-accent-yellow-subtlest-pressed",
+            "--background-color-ds-accent-yellow-subtler-hovered",
+            "--background-color-ds-accent-yellow-subtler-pressed",
+            "--background-color-ds-accent-yellow-subtle",
+            "--background-color-ds-accent-yellow-subtle-pressed"
+          ],
+          "dark": [
+            "--text-color-ds-accent-yellow",
+            "--fill-ds-icon-accent-yellow",
+            "--background-color-ds-accent-yellow-bolder-pressed",
+            "--background-color-ds-yellow-boldest-hovered",
+            "--chart-ds-yellow-bolder-hovered",
+            "--chart-ds-yellow-boldest"
+          ]
+        },
+        {
+          "step": "400",
+          "value": "oklch(85.2% 0.199 91.936)",
+          "light": [
+            "--background-color-ds-accent-yellow-subtle-hovered"
+          ],
+          "dark": [
+            "--background-color-ds-accent-yellow-bolder-hovered",
+            "--background-color-ds-yellow-bolder-hovered",
+            "--background-color-ds-yellow-boldest",
+            "--chart-ds-yellow-bold-hovered",
+            "--chart-ds-yellow-bolder"
+          ]
+        },
+        {
+          "step": "500",
+          "value": "oklch(79.5% 0.184 86.047)",
+          "light": [],
+          "dark": [
+            "--border-color-ds-accent-yellow",
+            "--background-color-ds-accent-yellow-bolder",
+            "--background-color-ds-yellow-bold-hovered",
+            "--background-color-ds-yellow-bolder",
+            "--chart-ds-yellow-bold"
+          ]
+        },
+        {
+          "step": "600",
+          "value": "oklch(68.1% 0.162 75.834)",
+          "light": [
+            "--background-color-ds-yellow-bold"
+          ],
+          "dark": [
+            "--background-color-ds-yellow-bold"
+          ]
+        },
+        {
+          "step": "700",
+          "value": "oklch(55.4% 0.135 66.442)",
+          "light": [
+            "--fill-ds-icon-accent-yellow",
+            "--border-color-ds-accent-yellow",
+            "--background-color-ds-accent-yellow-bolder",
+            "--background-color-ds-yellow-bold-hovered",
+            "--background-color-ds-yellow-bolder",
+            "--chart-ds-yellow-bold"
+          ],
+          "dark": []
+        },
+        {
+          "step": "800",
+          "value": "oklch(47.6% 0.114 61.907)",
+          "light": [
+            "--text-color-ds-accent-yellow",
+            "--background-color-ds-accent-yellow-bolder-hovered",
+            "--background-color-ds-yellow-bolder-hovered",
+            "--background-color-ds-yellow-boldest",
+            "--chart-ds-yellow-bold-hovered",
+            "--chart-ds-yellow-bolder"
+          ],
+          "dark": []
+        },
+        {
+          "step": "900",
+          "value": "oklch(42.1% 0.095 57.708)",
+          "light": [
+            "--text-color-ds-accent-yellow-bolder",
+            "--background-color-ds-accent-yellow-bolder-pressed",
+            "--background-color-ds-yellow-boldest-hovered",
+            "--chart-ds-yellow-bolder-hovered",
+            "--chart-ds-yellow-boldest"
+          ],
+          "dark": [
+            "--background-color-ds-accent-yellow-subtlest-hovered",
+            "--background-color-ds-accent-yellow-subtlest-pressed",
+            "--background-color-ds-accent-yellow-subtler-hovered",
+            "--background-color-ds-accent-yellow-subtler-pressed",
+            "--background-color-ds-accent-yellow-subtle",
+            "--background-color-ds-accent-yellow-subtle-hovered"
+          ]
+        },
+        {
+          "step": "950",
+          "value": "oklch(28.6% 0.066 53.813)",
+          "light": [
+            "--chart-ds-yellow-boldest-hovered"
+          ],
+          "dark": [
+            "--background-color-ds-accent-yellow-subtlest",
+            "--background-color-ds-accent-yellow-subtler",
+            "--background-color-ds-accent-yellow-subtle-pressed"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "lime",
+      "steps": [
+        {
+          "step": "50",
+          "value": "oklch(98.6% 0.031 120.757)",
+          "light": [],
+          "dark": []
+        },
+        {
+          "step": "100",
+          "value": "oklch(96.7% 0.067 122.328)",
+          "light": [
+            "--background-color-ds-accent-lime-subtlest"
+          ],
+          "dark": []
+        },
+        {
+          "step": "200",
+          "value": "oklch(93.8% 0.127 124.321)",
+          "light": [
+            "--background-color-ds-accent-lime-subtlest-hovered",
+            "--background-color-ds-accent-lime-subtler",
+            "--background-color-ds-accent-lime-subtle-pressed"
+          ],
+          "dark": [
+            "--text-color-ds-accent-lime-bolder",
+            "--chart-ds-lime-boldest-hovered"
+          ]
+        },
+        {
+          "step": "300",
+          "value": "oklch(89.7% 0.196 126.665)",
+          "light": [
+            "--background-color-ds-accent-lime-subtlest-pressed",
+            "--background-color-ds-accent-lime-subtler-hovered",
+            "--background-color-ds-accent-lime-subtler-pressed",
+            "--background-color-ds-accent-lime-subtle-hovered"
+          ],
+          "dark": [
+            "--text-color-ds-accent-lime",
+            "--background-color-ds-accent-lime-bolder-pressed",
+            "--background-color-ds-lime-boldest-hovered",
+            "--chart-ds-categorical-2-hovered",
+            "--chart-ds-lime-bolder-hovered",
+            "--chart-ds-lime-boldest"
+          ]
+        },
+        {
+          "step": "400",
+          "value": "oklch(84.1% 0.238 128.85)",
+          "light": [
+            "--background-color-ds-accent-lime-subtle"
+          ],
+          "dark": [
+            "--background-color-ds-accent-lime-bolder-hovered",
+            "--background-color-ds-lime-bolder-hovered",
+            "--background-color-ds-lime-boldest",
+            "--chart-ds-categorical-2",
+            "--chart-ds-lime-bold-hovered",
+            "--chart-ds-lime-bolder"
+          ]
+        },
+        {
+          "step": "500",
+          "value": "oklch(76.8% 0.233 130.85)",
+          "light": [],
+          "dark": [
+            "--fill-ds-icon-accent-lime",
+            "--border-color-ds-accent-lime",
+            "--background-color-ds-accent-lime-bolder",
+            "--background-color-ds-lime-bold-hovered",
+            "--background-color-ds-lime-bolder",
+            "--chart-ds-lime-bold"
+          ]
+        },
+        {
+          "step": "600",
+          "value": "oklch(64.8% 0.2 131.684)",
+          "light": [
+            "--background-color-ds-lime-bold"
+          ],
+          "dark": [
+            "--background-color-ds-lime-bold"
+          ]
+        },
+        {
+          "step": "700",
+          "value": "oklch(53.2% 0.157 131.589)",
+          "light": [
+            "--fill-ds-icon-accent-lime",
+            "--border-color-ds-accent-lime",
+            "--background-color-ds-accent-lime-bolder",
+            "--background-color-ds-lime-bold-hovered",
+            "--background-color-ds-lime-bolder",
+            "--chart-ds-categorical-2",
+            "--chart-ds-lime-bold"
+          ],
+          "dark": []
+        },
+        {
+          "step": "800",
+          "value": "oklch(45.3% 0.124 130.933)",
+          "light": [
+            "--text-color-ds-accent-lime",
+            "--background-color-ds-accent-lime-bolder-hovered",
+            "--background-color-ds-lime-bolder-hovered",
+            "--background-color-ds-lime-boldest",
+            "--chart-ds-categorical-2-hovered",
+            "--chart-ds-lime-bold-hovered",
+            "--chart-ds-lime-bolder"
+          ],
+          "dark": [
+            "--background-color-ds-accent-lime-subtler-pressed",
+            "--background-color-ds-accent-lime-subtle"
+          ]
+        },
+        {
+          "step": "900",
+          "value": "oklch(40.5% 0.101 131.063)",
+          "light": [
+            "--text-color-ds-accent-lime-bolder",
+            "--background-color-ds-accent-lime-bolder-pressed",
+            "--background-color-ds-lime-boldest-hovered",
+            "--chart-ds-lime-bolder-hovered",
+            "--chart-ds-lime-boldest"
+          ],
+          "dark": [
+            "--background-color-ds-accent-lime-subtlest-hovered",
+            "--background-color-ds-accent-lime-subtlest-pressed",
+            "--background-color-ds-accent-lime-subtler-hovered",
+            "--background-color-ds-accent-lime-subtle-hovered"
+          ]
+        },
+        {
+          "step": "950",
+          "value": "oklch(27.4% 0.072 132.109)",
+          "light": [
+            "--chart-ds-lime-boldest-hovered"
+          ],
+          "dark": [
+            "--background-color-ds-accent-lime-subtlest",
+            "--background-color-ds-accent-lime-subtler",
+            "--background-color-ds-accent-lime-subtle-pressed"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "green",
+      "steps": [
+        {
+          "step": "50",
+          "value": "oklch(98.2% 0.018 155.826)",
+          "light": [],
+          "dark": []
+        },
+        {
+          "step": "100",
+          "value": "oklch(96.2% 0.044 156.743)",
+          "light": [
+            "--background-color-ds-accent-green-subtlest"
+          ],
+          "dark": []
+        },
+        {
+          "step": "200",
+          "value": "oklch(92.5% 0.084 155.995)",
+          "light": [
+            "--background-color-ds-accent-green-subtlest-hovered",
+            "--background-color-ds-accent-green-subtler"
+          ],
+          "dark": [
+            "--text-color-ds-accent-green-bolder",
+            "--chart-ds-green-boldest-hovered"
+          ]
+        },
+        {
+          "step": "300",
+          "value": "oklch(87.1% 0.15 154.449)",
+          "light": [
+            "--background-color-ds-accent-green-subtlest-pressed",
+            "--background-color-ds-accent-green-subtler-hovered",
+            "--background-color-ds-accent-green-subtler-pressed",
+            "--background-color-ds-accent-green-subtle-hovered",
+            "--background-color-ds-accent-green-subtle-pressed"
+          ],
+          "dark": [
+            "--text-color-ds-accent-green",
+            "--text-color-ds-code-string",
+            "--background-color-ds-accent-green-bolder-pressed",
+            "--background-color-ds-green-boldest-hovered",
+            "--chart-ds-green-bolder-hovered",
+            "--chart-ds-green-boldest"
+          ]
+        },
+        {
+          "step": "400",
+          "value": "oklch(79.2% 0.209 151.711)",
+          "light": [
+            "--background-color-ds-accent-green-subtle"
+          ],
+          "dark": [
+            "--background-color-ds-accent-green-bolder-hovered",
+            "--background-color-ds-green-bolder-hovered",
+            "--background-color-ds-green-boldest",
+            "--chart-ds-green-bold-hovered",
+            "--chart-ds-green-bolder"
+          ]
+        },
+        {
+          "step": "500",
+          "value": "oklch(72.3% 0.219 149.579)",
+          "light": [],
+          "dark": [
+            "--fill-ds-icon-accent-green",
+            "--border-color-ds-accent-green",
+            "--background-color-ds-accent-green-bolder",
+            "--background-color-ds-green-bold-hovered",
+            "--background-color-ds-green-bolder",
+            "--chart-ds-green-bold"
+          ]
+        },
+        {
+          "step": "600",
+          "value": "oklch(62.7% 0.194 149.214)",
+          "light": [
+            "--fill-ds-icon-accent-green",
+            "--border-color-ds-accent-green",
+            "--background-color-ds-green-bold",
+            "--chart-ds-green-bold"
+          ],
+          "dark": [
+            "--background-color-ds-green-bold"
+          ]
+        },
+        {
+          "step": "700",
+          "value": "oklch(52.7% 0.154 150.069)",
+          "light": [
+            "--background-color-ds-accent-green-bolder",
+            "--background-color-ds-green-bold-hovered",
+            "--background-color-ds-green-bolder",
+            "--chart-ds-green-bold-hovered",
+            "--chart-ds-green-bolder"
+          ],
+          "dark": []
+        },
+        {
+          "step": "800",
+          "value": "oklch(44.8% 0.119 151.328)",
+          "light": [
+            "--text-color-ds-accent-green",
+            "--text-color-ds-code-string",
+            "--background-color-ds-accent-green-bolder-hovered",
+            "--background-color-ds-green-bolder-hovered",
+            "--background-color-ds-green-boldest",
+            "--chart-ds-green-bolder-hovered",
+            "--chart-ds-green-boldest"
+          ],
+          "dark": []
+        },
+        {
+          "step": "900",
+          "value": "oklch(39.3% 0.095 152.535)",
+          "light": [
+            "--text-color-ds-accent-green-bolder",
+            "--background-color-ds-accent-green-bolder-pressed",
+            "--background-color-ds-green-boldest-hovered",
+            "--chart-ds-green-boldest-hovered"
+          ],
+          "dark": [
+            "--background-color-ds-accent-green-subtlest-hovered",
+            "--background-color-ds-accent-green-subtlest-pressed",
+            "--background-color-ds-accent-green-subtler-hovered",
+            "--background-color-ds-accent-green-subtler-pressed",
+            "--background-color-ds-accent-green-subtle",
+            "--background-color-ds-accent-green-subtle-hovered"
+          ]
+        },
+        {
+          "step": "950",
+          "value": "oklch(26.6% 0.065 152.934)",
+          "light": [],
+          "dark": [
+            "--background-color-ds-accent-green-subtlest",
+            "--background-color-ds-accent-green-subtler",
+            "--background-color-ds-accent-green-subtle-pressed"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "teal",
+      "steps": [
+        {
+          "step": "50",
+          "value": "oklch(98.4% 0.014 180.72)",
+          "light": [],
+          "dark": []
+        },
+        {
+          "step": "100",
+          "value": "oklch(95.3% 0.051 180.801)",
+          "light": [
+            "--background-color-ds-accent-teal-subtlest"
+          ],
+          "dark": []
+        },
+        {
+          "step": "200",
+          "value": "oklch(91% 0.096 180.426)",
+          "light": [
+            "--background-color-ds-accent-teal-subtlest-hovered",
+            "--background-color-ds-accent-teal-subtler"
+          ],
+          "dark": [
+            "--text-color-ds-accent-teal-bolder",
+            "--chart-ds-teal-boldest-hovered"
+          ]
+        },
+        {
+          "step": "300",
+          "value": "oklch(85.5% 0.138 181.071)",
+          "light": [
+            "--background-color-ds-accent-teal-subtlest-pressed",
+            "--background-color-ds-accent-teal-subtler-hovered",
+            "--background-color-ds-accent-teal-subtler-pressed",
+            "--background-color-ds-accent-teal-subtle-hovered",
+            "--background-color-ds-accent-teal-subtle-pressed"
+          ],
+          "dark": [
+            "--text-color-ds-accent-teal",
+            "--text-color-ds-link-pressed",
+            "--text-color-ds-code-component",
+            "--background-color-ds-accent-teal-bolder-pressed",
+            "--background-color-ds-teal-boldest-hovered",
+            "--chart-ds-teal-bolder-hovered",
+            "--chart-ds-teal-boldest"
+          ]
+        },
+        {
+          "step": "400",
+          "value": "oklch(77.7% 0.152 181.912)",
+          "light": [
+            "--background-color-ds-accent-teal-subtle"
+          ],
+          "dark": [
+            "--text-color-ds-link",
+            "--background-color-ds-accent-teal-bolder-hovered",
+            "--background-color-ds-teal-bolder-hovered",
+            "--background-color-ds-teal-boldest",
+            "--chart-ds-categorical-7-hovered",
+            "--chart-ds-teal-bold-hovered",
+            "--chart-ds-teal-bolder"
+          ]
+        },
+        {
+          "step": "500",
+          "value": "oklch(70.4% 0.14 182.503)",
+          "light": [],
+          "dark": [
+            "--fill-ds-icon-accent-teal",
+            "--border-color-ds-accent-teal",
+            "--background-color-ds-accent-teal-bolder",
+            "--background-color-ds-teal-bold-hovered",
+            "--background-color-ds-teal-bolder",
+            "--chart-ds-categorical-7",
+            "--chart-ds-teal-bold"
+          ]
+        },
+        {
+          "step": "600",
+          "value": "oklch(60% 0.118 184.704)",
+          "light": [
+            "--fill-ds-icon-accent-teal",
+            "--border-color-ds-accent-teal",
+            "--background-color-ds-teal-bold",
+            "--chart-ds-categorical-7",
+            "--chart-ds-teal-bold"
+          ],
+          "dark": [
+            "--background-color-ds-teal-bold"
+          ]
+        },
+        {
+          "step": "700",
+          "value": "oklch(51.1% 0.096 186.391)",
+          "light": [
+            "--text-color-ds-link",
+            "--background-color-ds-accent-teal-bolder",
+            "--background-color-ds-teal-bold-hovered",
+            "--background-color-ds-teal-bolder",
+            "--chart-ds-categorical-7-hovered",
+            "--chart-ds-teal-bold-hovered",
+            "--chart-ds-teal-bolder"
+          ],
+          "dark": []
+        },
+        {
+          "step": "800",
+          "value": "oklch(43.7% 0.078 188.216)",
+          "light": [
+            "--text-color-ds-accent-teal",
+            "--text-color-ds-link-pressed",
+            "--text-color-ds-code-component",
+            "--background-color-ds-accent-teal-bolder-hovered",
+            "--background-color-ds-teal-bolder-hovered",
+            "--background-color-ds-teal-boldest",
+            "--chart-ds-teal-bolder-hovered",
+            "--chart-ds-teal-boldest"
+          ],
+          "dark": []
+        },
+        {
+          "step": "900",
+          "value": "oklch(38.6% 0.063 188.416)",
+          "light": [
+            "--text-color-ds-accent-teal-bolder",
+            "--background-color-ds-accent-teal-bolder-pressed",
+            "--background-color-ds-teal-boldest-hovered",
+            "--chart-ds-teal-boldest-hovered"
+          ],
+          "dark": [
+            "--background-color-ds-accent-teal-subtlest-hovered",
+            "--background-color-ds-accent-teal-subtlest-pressed",
+            "--background-color-ds-accent-teal-subtler-hovered",
+            "--background-color-ds-accent-teal-subtler-pressed",
+            "--background-color-ds-accent-teal-subtle",
+            "--background-color-ds-accent-teal-subtle-hovered"
+          ]
+        },
+        {
+          "step": "950",
+          "value": "oklch(27.7% 0.046 192.524)",
+          "light": [],
+          "dark": [
+            "--background-color-ds-accent-teal-subtlest",
+            "--background-color-ds-accent-teal-subtler",
+            "--background-color-ds-accent-teal-subtle-pressed"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "blue",
+      "steps": [
+        {
+          "step": "50",
+          "value": "oklch(97% 0.014 254.604)",
+          "light": [],
+          "dark": []
+        },
+        {
+          "step": "100",
+          "value": "oklch(93.2% 0.032 255.585)",
+          "light": [
+            "--background-color-ds-accent-blue-subtlest"
+          ],
+          "dark": []
+        },
+        {
+          "step": "200",
+          "value": "oklch(88.2% 0.059 254.128)",
+          "light": [
+            "--background-color-ds-accent-blue-subtlest-hovered",
+            "--background-color-ds-accent-blue-subtler"
+          ],
+          "dark": [
+            "--text-color-ds-accent-blue-bolder",
+            "--chart-ds-categorical-5-hovered",
+            "--chart-ds-blue-boldest-hovered"
+          ]
+        },
+        {
+          "step": "300",
+          "value": "oklch(80.9% 0.105 251.813)",
+          "light": [
+            "--background-color-ds-accent-blue-subtlest-pressed",
+            "--background-color-ds-accent-blue-subtler-hovered",
+            "--background-color-ds-accent-blue-subtler-pressed",
+            "--background-color-ds-accent-blue-subtle-hovered",
+            "--background-color-ds-accent-blue-subtle-pressed"
+          ],
+          "dark": [
+            "--text-color-ds-accent-blue",
+            "--text-color-ds-code-function",
+            "--background-color-ds-accent-blue-bolder-pressed",
+            "--background-color-ds-blue-boldest-hovered",
+            "--chart-ds-categorical-5",
+            "--chart-ds-blue-bolder-hovered",
+            "--chart-ds-blue-boldest"
+          ]
+        },
+        {
+          "step": "400",
+          "value": "oklch(70.7% 0.165 254.624)",
+          "light": [
+            "--background-color-ds-accent-blue-subtle"
+          ],
+          "dark": [
+            "--background-color-ds-accent-blue-bolder-hovered",
+            "--background-color-ds-blue-boldest",
+            "--chart-ds-categorical-1-hovered",
+            "--chart-ds-blue-bold-hovered",
+            "--chart-ds-blue-bolder"
+          ]
+        },
+        {
+          "step": "500",
+          "value": "oklch(62.3% 0.214 259.815)",
+          "light": [
+            "--background-color-ds-blue-bold",
+            "--chart-ds-blue-bold"
+          ],
+          "dark": [
+            "--fill-ds-icon-accent-blue",
+            "--border-color-ds-accent-blue",
+            "--background-color-ds-accent-blue-bolder",
+            "--background-color-ds-blue-bolder-hovered",
+            "--chart-ds-categorical-1",
+            "--chart-ds-blue-bold"
+          ]
+        },
+        {
+          "step": "600",
+          "value": "oklch(54.6% 0.245 262.881)",
+          "light": [
+            "--fill-ds-icon-accent-blue",
+            "--border-color-ds-accent-blue",
+            "--background-color-ds-blue-bold-hovered",
+            "--background-color-ds-blue-bolder",
+            "--chart-ds-categorical-1",
+            "--chart-ds-blue-bold-hovered",
+            "--chart-ds-blue-bolder"
+          ],
+          "dark": [
+            "--background-color-ds-blue-bold-hovered",
+            "--background-color-ds-blue-bolder"
+          ]
+        },
+        {
+          "step": "700",
+          "value": "oklch(48.8% 0.243 264.376)",
+          "light": [
+            "--background-color-ds-accent-blue-bolder",
+            "--background-color-ds-blue-bolder-hovered",
+            "--chart-ds-categorical-1-hovered",
+            "--chart-ds-blue-bolder-hovered"
+          ],
+          "dark": [
+            "--background-color-ds-blue-bold"
+          ]
+        },
+        {
+          "step": "800",
+          "value": "oklch(42.4% 0.199 265.638)",
+          "light": [
+            "--text-color-ds-accent-blue",
+            "--text-color-ds-code-function",
+            "--background-color-ds-accent-blue-bolder-hovered",
+            "--background-color-ds-blue-boldest",
+            "--chart-ds-categorical-5",
+            "--chart-ds-blue-boldest"
+          ],
+          "dark": []
+        },
+        {
+          "step": "900",
+          "value": "oklch(37.9% 0.146 265.522)",
+          "light": [
+            "--text-color-ds-accent-blue-bolder",
+            "--background-color-ds-accent-blue-bolder-pressed",
+            "--background-color-ds-blue-boldest-hovered",
+            "--chart-ds-categorical-5-hovered",
+            "--chart-ds-blue-boldest-hovered"
+          ],
+          "dark": [
+            "--background-color-ds-accent-blue-subtlest-pressed",
+            "--background-color-ds-accent-blue-subtler-hovered",
+            "--background-color-ds-accent-blue-subtler-pressed",
+            "--background-color-ds-accent-blue-subtle",
+            "--background-color-ds-accent-blue-subtle-hovered"
+          ]
+        },
+        {
+          "step": "950",
+          "value": "oklch(28.2% 0.091 267.935)",
+          "light": [],
+          "dark": [
+            "--background-color-ds-accent-blue-subtlest",
+            "--background-color-ds-accent-blue-subtlest-hovered",
+            "--background-color-ds-accent-blue-subtler",
+            "--background-color-ds-accent-blue-subtle-pressed"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "violet",
+      "steps": [
+        {
+          "step": "50",
+          "value": "oklch(96.9% 0.016 293.756)",
+          "light": [],
+          "dark": []
+        },
+        {
+          "step": "100",
+          "value": "oklch(94.3% 0.029 294.588)",
+          "light": [
+            "--background-color-ds-accent-violet-subtlest",
+            "--background-color-ds-brand-subtlest",
+            "--background-color-ds-primary"
+          ],
+          "dark": []
+        },
+        {
+          "step": "200",
+          "value": "oklch(89.4% 0.057 293.283)",
+          "light": [
+            "--background-color-ds-accent-violet-subtlest-hovered",
+            "--background-color-ds-accent-violet-subtler",
+            "--background-color-ds-brand-subtlest-hovered",
+            "--background-color-ds-primary-hovered",
+            "--background-color-ds-selected",
+            "--background-color-ds-selected-pressed"
+          ],
+          "dark": [
+            "--text-color-ds-accent-violet-bolder",
+            "--background-color-ds-brand-bold-pressed",
+            "--background-color-ds-brand-boldest",
+            "--background-color-ds-primary-bold-pressed",
+            "--background-color-ds-primary-boldest",
+            "--background-color-ds-selected-bold-pressed",
+            "--chart-ds-categorical-6-hovered",
+            "--chart-ds-violet-boldest-hovered"
+          ]
+        },
+        {
+          "step": "300",
+          "value": "oklch(81.1% 0.111 293.571)",
+          "light": [
+            "--background-color-ds-accent-violet-subtlest-pressed",
+            "--background-color-ds-accent-violet-subtler-hovered",
+            "--background-color-ds-accent-violet-subtler-pressed",
+            "--background-color-ds-accent-violet-subtle-hovered",
+            "--background-color-ds-accent-violet-subtle-pressed",
+            "--background-color-ds-brand-subtlest-pressed",
+            "--background-color-ds-primary-pressed",
+            "--background-color-ds-selected-hovered"
+          ],
+          "dark": [
+            "--text-color-ds-accent-violet",
+            "--text-color-ds-primary",
+            "--text-color-ds-code-keyword",
+            "--border-color-ds-focused",
+            "--background-color-ds-accent-violet-bolder-pressed",
+            "--background-color-ds-violet-boldest-hovered",
+            "--background-color-ds-brand-bold-hovered",
+            "--background-color-ds-brand-boldest-hovered",
+            "--background-color-ds-brand-boldest-pressed",
+            "--background-color-ds-primary-bold-hovered",
+            "--background-color-ds-primary-boldest-hovered",
+            "--background-color-ds-primary-boldest-pressed",
+            "--background-color-ds-selected-bold-hovered",
+            "--chart-ds-categorical-3-hovered",
+            "--chart-ds-categorical-6",
+            "--chart-ds-violet-bolder-hovered",
+            "--chart-ds-violet-boldest"
+          ]
+        },
+        {
+          "step": "400",
+          "value": "oklch(70.2% 0.183 293.541)",
+          "light": [
+            "--background-color-ds-accent-violet-subtle"
+          ],
+          "dark": [
+            "--text-color-ds-selected",
+            "--text-color-ds-brand",
+            "--fill-ds-icon-brand",
+            "--border-color-ds-brand",
+            "--background-color-ds-accent-violet-bolder-hovered",
+            "--background-color-ds-violet-boldest",
+            "--background-color-ds-brand-bold",
+            "--background-color-ds-primary-bold",
+            "--background-color-ds-selected-bold",
+            "--chart-ds-categorical-3",
+            "--chart-ds-violet-bold-hovered",
+            "--chart-ds-violet-bolder",
+            "--chart-ds-brand-hovered"
+          ]
+        },
+        {
+          "step": "500",
+          "value": "oklch(60.6% 0.25 292.717)",
+          "light": [
+            "--border-color-ds-focused",
+            "--background-color-ds-violet-bold",
+            "--chart-ds-categorical-3",
+            "--chart-ds-violet-bold"
+          ],
+          "dark": [
+            "--fill-ds-icon-accent-violet",
+            "--fill-ds-icon-selected",
+            "--border-color-ds-accent-violet",
+            "--border-color-ds-selected",
+            "--background-color-ds-accent-violet-subtle-pressed",
+            "--background-color-ds-accent-violet-bolder",
+            "--background-color-ds-violet-bolder-hovered",
+            "--background-color-ds-brand-hovered",
+            "--chart-ds-violet-bold",
+            "--chart-ds-brand"
+          ]
+        },
+        {
+          "step": "600",
+          "value": "oklch(54.1% 0.281 293.009)",
+          "light": [
+            "--fill-ds-icon-accent-violet",
+            "--border-color-ds-accent-violet",
+            "--background-color-ds-violet-bold-hovered",
+            "--background-color-ds-violet-bolder",
+            "--background-color-ds-brand",
+            "--chart-ds-categorical-3-hovered",
+            "--chart-ds-violet-bold-hovered",
+            "--chart-ds-violet-bolder",
+            "--chart-ds-brand"
+          ],
+          "dark": [
+            "--background-color-ds-accent-violet-subtle-hovered",
+            "--background-color-ds-violet-bold-hovered",
+            "--background-color-ds-violet-bolder",
+            "--background-color-ds-brand"
+          ]
+        },
+        {
+          "step": "700",
+          "value": "oklch(49.1% 0.27 292.581)",
+          "light": [
+            "--text-color-ds-primary",
+            "--text-color-ds-selected",
+            "--text-color-ds-brand",
+            "--fill-ds-icon-selected",
+            "--fill-ds-icon-brand",
+            "--border-color-ds-selected",
+            "--border-color-ds-brand",
+            "--background-color-ds-accent-violet-bolder",
+            "--background-color-ds-violet-bolder-hovered",
+            "--background-color-ds-brand-hovered",
+            "--background-color-ds-brand-bold",
+            "--background-color-ds-primary-bold",
+            "--background-color-ds-selected-bold",
+            "--background-color-ds-selected-bold-pressed",
+            "--chart-ds-categorical-6",
+            "--chart-ds-violet-bolder-hovered",
+            "--chart-ds-brand-hovered"
+          ],
+          "dark": [
+            "--background-color-ds-accent-violet-subtler-pressed",
+            "--background-color-ds-accent-violet-subtle",
+            "--background-color-ds-violet-bold"
+          ]
+        },
+        {
+          "step": "800",
+          "value": "oklch(43.2% 0.232 292.759)",
+          "light": [
+            "--text-color-ds-accent-violet",
+            "--text-color-ds-code-keyword",
+            "--background-color-ds-accent-violet-bolder-hovered",
+            "--background-color-ds-violet-boldest",
+            "--background-color-ds-brand-bold-hovered",
+            "--background-color-ds-brand-boldest-pressed",
+            "--background-color-ds-primary-bold-hovered",
+            "--background-color-ds-primary-boldest-pressed",
+            "--background-color-ds-selected-bold-hovered",
+            "--chart-ds-categorical-6-hovered",
+            "--chart-ds-violet-boldest"
+          ],
+          "dark": [
+            "--background-color-ds-accent-violet-subtlest-pressed",
+            "--background-color-ds-accent-violet-subtler-hovered",
+            "--background-color-ds-selected-pressed"
+          ]
+        },
+        {
+          "step": "900",
+          "value": "oklch(38% 0.189 293.745)",
+          "light": [
+            "--text-color-ds-accent-violet-bolder",
+            "--background-color-ds-accent-violet-bolder-pressed",
+            "--background-color-ds-violet-boldest-hovered",
+            "--background-color-ds-brand-bold-pressed",
+            "--background-color-ds-brand-boldest-hovered",
+            "--background-color-ds-primary-bold-pressed",
+            "--background-color-ds-primary-boldest-hovered",
+            "--chart-ds-violet-boldest-hovered"
+          ],
+          "dark": [
+            "--background-color-ds-accent-violet-subtlest-hovered",
+            "--background-color-ds-accent-violet-subtler",
+            "--background-color-ds-brand-subtlest-pressed",
+            "--background-color-ds-primary-pressed",
+            "--background-color-ds-selected-hovered"
+          ]
+        },
+        {
+          "step": "950",
+          "value": "oklch(28.3% 0.141 291.089)",
+          "light": [
+            "--background-color-ds-brand-boldest",
+            "--background-color-ds-primary-boldest"
+          ],
+          "dark": [
+            "--background-color-ds-accent-violet-subtlest",
+            "--background-color-ds-brand-subtlest",
+            "--background-color-ds-brand-subtlest-hovered",
+            "--background-color-ds-primary",
+            "--background-color-ds-primary-hovered",
+            "--background-color-ds-selected"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "purple",
+      "steps": [
+        {
+          "step": "50",
+          "value": "oklch(97.7% 0.014 308.299)",
+          "light": [],
+          "dark": []
+        },
+        {
+          "step": "100",
+          "value": "oklch(94.6% 0.033 307.174)",
+          "light": [
+            "--background-color-ds-discovery"
+          ],
+          "dark": []
+        },
+        {
+          "step": "200",
+          "value": "oklch(90.2% 0.063 306.703)",
+          "light": [
+            "--background-color-ds-discovery-hovered"
+          ],
+          "dark": [
+            "--background-color-ds-discovery-bold-pressed"
+          ]
+        },
+        {
+          "step": "300",
+          "value": "oklch(82.7% 0.119 306.383)",
+          "light": [
+            "--background-color-ds-discovery-pressed"
+          ],
+          "dark": [
+            "--text-color-ds-discovery",
+            "--background-color-ds-discovery-bold-hovered"
+          ]
+        },
+        {
+          "step": "400",
+          "value": "oklch(71.4% 0.203 305.504)",
+          "light": [],
+          "dark": [
+            "--background-color-ds-discovery-bold"
+          ]
+        },
+        {
+          "step": "500",
+          "value": "oklch(62.7% 0.265 303.9)",
+          "light": [],
+          "dark": [
+            "--fill-ds-icon-discovery",
+            "--border-color-ds-discovery"
+          ]
+        },
+        {
+          "step": "600",
+          "value": "oklch(55.8% 0.288 302.321)",
+          "light": [
+            "--fill-ds-icon-discovery",
+            "--border-color-ds-discovery"
+          ],
+          "dark": []
+        },
+        {
+          "step": "700",
+          "value": "oklch(49.6% 0.265 301.924)",
+          "light": [
+            "--background-color-ds-discovery-bold"
+          ],
+          "dark": []
+        },
+        {
+          "step": "800",
+          "value": "oklch(43.8% 0.218 303.724)",
+          "light": [
+            "--text-color-ds-discovery",
+            "--background-color-ds-discovery-bold-hovered"
+          ],
+          "dark": []
+        },
+        {
+          "step": "900",
+          "value": "oklch(38.1% 0.176 304.987)",
+          "light": [
+            "--background-color-ds-discovery-bold-pressed"
+          ],
+          "dark": [
+            "--background-color-ds-discovery-pressed"
+          ]
+        },
+        {
+          "step": "950",
+          "value": "oklch(29.1% 0.149 302.717)",
+          "light": [],
+          "dark": [
+            "--background-color-ds-discovery",
+            "--background-color-ds-discovery-hovered"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "fuchsia",
+      "steps": [
+        {
+          "step": "50",
+          "value": "oklch(97.7% 0.017 320.058)",
+          "light": [],
+          "dark": []
+        },
+        {
+          "step": "100",
+          "value": "oklch(95.2% 0.037 318.852)",
+          "light": [
+            "--background-color-ds-accent-magenta-subtlest"
+          ],
+          "dark": []
+        },
+        {
+          "step": "200",
+          "value": "oklch(90.3% 0.076 319.62)",
+          "light": [
+            "--background-color-ds-accent-magenta-subtlest-hovered",
+            "--background-color-ds-accent-magenta-subtler"
+          ],
+          "dark": [
+            "--text-color-ds-accent-magenta-bolder",
+            "--chart-ds-magenta-boldest-hovered"
+          ]
+        },
+        {
+          "step": "300",
+          "value": "oklch(83.3% 0.145 321.434)",
+          "light": [
+            "--background-color-ds-accent-magenta-subtlest-pressed",
+            "--background-color-ds-accent-magenta-subtler-hovered",
+            "--background-color-ds-accent-magenta-subtler-pressed",
+            "--background-color-ds-accent-magenta-subtle-hovered",
+            "--background-color-ds-accent-magenta-subtle-pressed"
+          ],
+          "dark": [
+            "--text-color-ds-accent-magenta",
+            "--text-color-ds-code-boolean",
+            "--text-color-ds-code-number",
+            "--background-color-ds-accent-magenta-bolder-pressed",
+            "--background-color-ds-magenta-boldest-hovered",
+            "--chart-ds-magenta-boldest"
+          ]
+        },
+        {
+          "step": "400",
+          "value": "oklch(74% 0.238 322.16)",
+          "light": [
+            "--background-color-ds-accent-magenta-subtle"
+          ],
+          "dark": [
+            "--background-color-ds-accent-magenta-bolder-hovered",
+            "--background-color-ds-magenta-boldest",
+            "--chart-ds-magenta-bolder-hovered"
+          ]
+        },
+        {
+          "step": "500",
+          "value": "oklch(66.7% 0.295 322.15)",
+          "light": [
+            "--background-color-ds-magenta-bold",
+            "--chart-ds-magenta-bold"
+          ],
+          "dark": [
+            "--fill-ds-icon-accent-fuchsia",
+            "--border-color-ds-accent-fuchsia",
+            "--background-color-ds-accent-magenta-bolder",
+            "--background-color-ds-magenta-bolder-hovered",
+            "--chart-ds-magenta-bold-hovered",
+            "--chart-ds-magenta-bolder"
+          ]
+        },
+        {
+          "step": "600",
+          "value": "oklch(59.1% 0.293 322.896)",
+          "light": [
+            "--fill-ds-icon-accent-fuchsia",
+            "--border-color-ds-accent-fuchsia",
+            "--background-color-ds-magenta-bold-hovered",
+            "--background-color-ds-magenta-bolder",
+            "--chart-ds-magenta-bold-hovered",
+            "--chart-ds-magenta-bolder"
+          ],
+          "dark": [
+            "--background-color-ds-magenta-bold-hovered",
+            "--background-color-ds-magenta-bolder",
+            "--chart-ds-magenta-bold"
+          ]
+        },
+        {
+          "step": "700",
+          "value": "oklch(51.8% 0.253 323.949)",
+          "light": [
+            "--background-color-ds-accent-magenta-bolder",
+            "--background-color-ds-magenta-bolder-hovered",
+            "--chart-ds-magenta-bolder-hovered"
+          ],
+          "dark": [
+            "--background-color-ds-magenta-bold"
+          ]
+        },
+        {
+          "step": "800",
+          "value": "oklch(45.2% 0.211 324.591)",
+          "light": [
+            "--text-color-ds-accent-magenta",
+            "--text-color-ds-code-boolean",
+            "--text-color-ds-code-number",
+            "--background-color-ds-accent-magenta-bolder-hovered",
+            "--background-color-ds-magenta-boldest",
+            "--chart-ds-magenta-boldest"
+          ],
+          "dark": []
+        },
+        {
+          "step": "900",
+          "value": "oklch(40.1% 0.17 325.612)",
+          "light": [
+            "--text-color-ds-accent-magenta-bolder",
+            "--background-color-ds-accent-magenta-bolder-pressed",
+            "--background-color-ds-magenta-boldest-hovered",
+            "--chart-ds-magenta-boldest-hovered"
+          ],
+          "dark": [
+            "--background-color-ds-accent-magenta-subtlest-hovered",
+            "--background-color-ds-accent-magenta-subtlest-pressed",
+            "--background-color-ds-accent-magenta-subtler-hovered",
+            "--background-color-ds-accent-magenta-subtler-pressed",
+            "--background-color-ds-accent-magenta-subtle",
+            "--background-color-ds-accent-magenta-subtle-hovered"
+          ]
+        },
+        {
+          "step": "950",
+          "value": "oklch(29.3% 0.136 325.661)",
+          "light": [],
+          "dark": [
+            "--background-color-ds-accent-magenta-subtlest",
+            "--background-color-ds-accent-magenta-subtler",
+            "--background-color-ds-accent-magenta-subtle-pressed"
+          ]
+        }
+      ]
+    }
+  ],
+  "tones": [
+    {
+      "value": "#123263",
+      "light": [
+        "--chart-ds-info-bold-hovered"
+      ],
+      "dark": [
+        "--background-color-ds-info-hovered"
+      ]
+    },
+    {
+      "value": "#144794",
+      "light": [
+        "--background-color-ds-info-bold-pressed"
+      ],
+      "dark": [
+        "--background-color-ds-info-pressed"
+      ]
+    },
+    {
+      "value": "#1558BC",
+      "light": [
+        "--text-color-ds-info",
+        "--background-color-ds-info-bold-hovered",
+        "--chart-ds-info-bold"
+      ],
+      "dark": []
+    },
+    {
+      "value": "#18191A",
+      "light": [],
+      "dark": [
+        "--background-color-ds-elevation-surface-sunken"
+      ]
+    },
+    {
+      "value": "#1868DB",
+      "light": [
+        "--background-color-ds-info-bold",
+        "--chart-ds-info-hovered"
+      ],
+      "dark": []
+    },
+    {
+      "value": "#1C2B42",
+      "light": [],
+      "dark": [
+        "--background-color-ds-info"
+      ]
+    },
+    {
+      "value": "#1F1F21",
+      "light": [],
+      "dark": [
+        "--text-color-ds-warning-inverse",
+        "--fill-ds-icon-warning-inverse",
+        "--background-color-ds-elevation-surface"
+      ]
+    },
+    {
+      "value": "#28311B",
+      "light": [],
+      "dark": [
+        "--background-color-ds-success"
+      ]
+    },
+    {
+      "value": "#292A2E",
+      "light": [
+        "--text-color-ds-warning-inverse",
+        "--fill-ds-icon-warning-inverse",
+        "--background-color-ds-neutral-bold"
+      ],
+      "dark": []
+    },
+    {
+      "value": "#344A14",
+      "light": [
+        "--background-color-ds-success-bold-pressed"
+      ],
+      "dark": []
+    },
+    {
+      "value": "#357DE8",
+      "light": [
+        "--fill-ds-icon-info",
+        "--border-color-ds-info",
+        "--chart-ds-info"
+      ],
+      "dark": []
+    },
+    {
+      "value": "#37471F",
+      "light": [],
+      "dark": [
+        "--background-color-ds-success-hovered"
+      ]
+    },
+    {
+      "value": "#3A2C1F",
+      "light": [],
+      "dark": [
+        "--background-color-ds-warning"
+      ]
+    },
+    {
+      "value": "#3B3D42",
+      "light": [
+        "--background-color-ds-neutral-bold-hovered"
+      ],
+      "dark": []
+    },
+    {
+      "value": "#3F5224",
+      "light": [],
+      "dark": [
+        "--background-color-ds-success-pressed"
+      ]
+    },
+    {
+      "value": "#3F5A19",
+      "light": [
+        "--background-color-ds-success-bold-hovered"
+      ],
+      "dark": []
+    },
+    {
+      "value": "#42221F",
+      "light": [],
+      "dark": [
+        "--background-color-ds-destructive"
+      ]
+    },
+    {
+      "value": "#4688EC",
+      "light": [],
+      "dark": [
+        "--fill-ds-icon-info",
+        "--border-color-ds-info",
+        "--chart-ds-info"
+      ]
+    },
+    {
+      "value": "#4C6B1F",
+      "light": [
+        "--text-color-ds-success",
+        "--background-color-ds-success-bold",
+        "--chart-ds-success-bold-hovered"
+      ],
+      "dark": []
+    },
+    {
+      "value": "#505258",
+      "light": [
+        "--background-color-ds-neutral-bold-pressed"
+      ],
+      "dark": []
+    },
+    {
+      "value": "#5B7F24",
+      "light": [
+        "--chart-ds-success-hovered",
+        "--chart-ds-success-bold"
+      ],
+      "dark": []
+    },
+    {
+      "value": "#5D1F1A",
+      "light": [
+        "--chart-ds-destructive-bold-hovered"
+      ],
+      "dark": [
+        "--background-color-ds-destructive-hovered"
+      ]
+    },
+    {
+      "value": "#669DF1",
+      "light": [],
+      "dark": [
+        "--background-color-ds-info-bold",
+        "--chart-ds-info-hovered"
+      ]
+    },
+    {
+      "value": "#693200",
+      "light": [],
+      "dark": [
+        "--background-color-ds-warning-hovered"
+      ]
+    },
+    {
+      "value": "#6A9A23",
+      "light": [
+        "--fill-ds-icon-success",
+        "--border-color-ds-success",
+        "--chart-ds-success"
+      ],
+      "dark": []
+    },
+    {
+      "value": "#6B6B6B",
+      "light": [
+        "--text-color-ds-subtlest",
+        "--text-color-ds-code-comment",
+        "--text-color-ds-code-line-number"
+      ],
+      "dark": []
+    },
+    {
+      "value": "#7A3B00",
+      "light": [],
+      "dark": [
+        "--background-color-ds-warning-pressed"
+      ]
+    },
+    {
+      "value": "#7D818A",
+      "light": [
+        "--chart-ds-neutral-hovered"
+      ],
+      "dark": []
+    },
+    {
+      "value": "#7E8188",
+      "light": [],
+      "dark": [
+        "--chart-ds-neutral"
+      ]
+    },
+    {
+      "value": "#803FA5",
+      "light": [
+        "--chart-ds-discovery-bold"
+      ],
+      "dark": []
+    },
+    {
+      "value": "#82B536",
+      "light": [],
+      "dark": [
+        "--fill-ds-icon-success",
+        "--border-color-ds-success",
+        "--chart-ds-success"
+      ]
+    },
+    {
+      "value": "#872821",
+      "light": [
+        "--background-color-ds-destructive-bold-pressed",
+        "--chart-ds-destructive-bold"
+      ],
+      "dark": [
+        "--background-color-ds-destructive-pressed"
+      ]
+    },
+    {
+      "value": "#8A8A8A",
+      "light": [
+        "--border-color-ds-input"
+      ],
+      "dark": [
+        "--text-color-ds-code-line-number"
+      ]
+    },
+    {
+      "value": "#8C8F97",
+      "light": [
+        "--chart-ds-neutral"
+      ],
+      "dark": []
+    },
+    {
+      "value": "#8F8F8F",
+      "light": [],
+      "dark": [
+        "--text-color-ds-subtlest"
+      ]
+    },
+    {
+      "value": "#8FB8F6",
+      "light": [],
+      "dark": [
+        "--text-color-ds-info",
+        "--background-color-ds-info-bold-hovered",
+        "--chart-ds-info-bold"
+      ]
+    },
+    {
+      "value": "#94C748",
+      "light": [],
+      "dark": [
+        "--background-color-ds-success-bold",
+        "--chart-ds-success-hovered"
+      ]
+    },
+    {
+      "value": "#964AC0",
+      "light": [
+        "--chart-ds-discovery-bold-hovered"
+      ],
+      "dark": []
+    },
+    {
+      "value": "#96999E",
+      "light": [],
+      "dark": [
+        "--chart-ds-neutral-hovered"
+      ]
+    },
+    {
+      "value": "#9E4C00",
+      "light": [
+        "--text-color-ds-warning",
+        "--chart-ds-warning-bold-hovered"
+      ],
+      "dark": []
+    },
+    {
+      "value": "#A9ABAF",
+      "light": [],
+      "dark": [
+        "--background-color-ds-neutral-bold-pressed"
+      ]
+    },
+    {
+      "value": "#ADCBFB",
+      "light": [
+        "--background-color-ds-info-pressed"
+      ],
+      "dark": [
+        "--background-color-ds-info-bold-pressed"
+      ]
+    },
+    {
+      "value": "#AE2E24",
+      "light": [
+        "--text-color-ds-destructive",
+        "--background-color-ds-destructive-bold-hovered"
+      ],
+      "dark": []
+    },
+    {
+      "value": "#AF59E1",
+      "light": [
+        "--chart-ds-discovery-hovered"
+      ],
+      "dark": []
+    },
+    {
+      "value": "#B3DF72",
+      "light": [],
+      "dark": [
+        "--text-color-ds-success",
+        "--background-color-ds-success-bold-hovered",
+        "--chart-ds-success-bold"
+      ]
+    },
+    {
+      "value": "#BD5B00",
+      "light": [
+        "--chart-ds-warning-bold"
+      ],
+      "dark": []
+    },
+    {
+      "value": "#BDE97C",
+      "light": [
+        "--background-color-ds-success-pressed"
+      ],
+      "dark": [
+        "--background-color-ds-success-bold-pressed"
+      ]
+    },
+    {
+      "value": "#BF63F3",
+      "light": [
+        "--chart-ds-discovery"
+      ],
+      "dark": [
+        "--chart-ds-discovery"
+      ]
+    },
+    {
+      "value": "#BFC1C4",
+      "light": [],
+      "dark": [
+        "--background-color-ds-neutral-bold-hovered"
+      ]
+    },
+    {
+      "value": "#C9372C",
+      "light": [
+        "--fill-ds-icon-destructive",
+        "--background-color-ds-destructive-bold",
+        "--chart-ds-destructive-hovered"
+      ],
+      "dark": []
+    },
+    {
+      "value": "#C97CF4",
+      "light": [],
+      "dark": [
+        "--chart-ds-discovery-hovered"
+      ]
+    },
+    {
+      "value": "#CECFD2",
+      "light": [],
+      "dark": [
+        "--background-color-ds-neutral-bold"
+      ]
+    },
+    {
+      "value": "#CFE1FD",
+      "light": [
+        "--background-color-ds-info-hovered"
+      ],
+      "dark": [
+        "--chart-ds-info-bold-hovered"
+      ]
+    },
+    {
+      "value": "#D3F1A7",
+      "light": [
+        "--background-color-ds-success-hovered"
+      ],
+      "dark": [
+        "--chart-ds-success-bold-hovered"
+      ]
+    },
+    {
+      "value": "#D8A0F7",
+      "light": [],
+      "dark": [
+        "--chart-ds-discovery-bold"
+      ]
+    },
+    {
+      "value": "#E06C00",
+      "light": [
+        "--fill-ds-icon-warning",
+        "--border-color-ds-warning"
+      ],
+      "dark": []
+    },
+    {
+      "value": "#E2483D",
+      "light": [
+        "--border-color-ds-destructive",
+        "--chart-ds-destructive"
+      ],
+      "dark": [
+        "--chart-ds-destructive"
+      ]
+    },
+    {
+      "value": "#E9F2FE",
+      "light": [
+        "--background-color-ds-info"
+      ],
+      "dark": []
+    },
+    {
+      "value": "#EED7FC",
+      "light": [],
+      "dark": [
+        "--chart-ds-discovery-bold-hovered"
+      ]
+    },
+    {
+      "value": "#EFFFD6",
+      "light": [
+        "--background-color-ds-success"
+      ],
+      "dark": []
+    },
+    {
+      "value": "#F15B50",
+      "light": [],
+      "dark": [
+        "--fill-ds-icon-destructive",
+        "--border-color-ds-destructive",
+        "--chart-ds-destructive-hovered"
+      ]
+    },
+    {
+      "value": "#F68909",
+      "light": [
+        "--background-color-ds-warning-bold-pressed"
+      ],
+      "dark": [
+        "--border-color-ds-warning",
+        "--background-color-ds-warning-bold-pressed",
+        "--chart-ds-warning"
+      ]
+    },
+    {
+      "value": "#F87168",
+      "light": [],
+      "dark": [
+        "--background-color-ds-destructive-bold"
+      ]
+    },
+    {
+      "value": "#F8F8F8",
+      "light": [
+        "--background-color-ds-elevation-surface-sunken"
+      ],
+      "dark": []
+    },
+    {
+      "value": "#FBC828",
+      "light": [
+        "--background-color-ds-warning-bold"
+      ],
+      "dark": [
+        "--text-color-ds-warning",
+        "--fill-ds-icon-warning",
+        "--background-color-ds-warning-bold",
+        "--chart-ds-warning-bold"
+      ]
+    },
+    {
+      "value": "#FBD779",
+      "light": [
+        "--background-color-ds-warning-pressed"
+      ],
+      "dark": []
+    },
+    {
+      "value": "#FCA700",
+      "light": [
+        "--background-color-ds-warning-bold-hovered"
+      ],
+      "dark": [
+        "--background-color-ds-warning-bold-hovered",
+        "--chart-ds-warning-hovered"
+      ]
+    },
+    {
+      "value": "#FCE4A6",
+      "light": [
+        "--background-color-ds-warning-hovered"
+      ],
+      "dark": [
+        "--chart-ds-warning-bold-hovered"
+      ]
+    },
+    {
+      "value": "#FD9891",
+      "light": [],
+      "dark": [
+        "--text-color-ds-destructive",
+        "--background-color-ds-destructive-bold-hovered",
+        "--chart-ds-destructive-bold-hovered"
+      ]
+    },
+    {
+      "value": "#FFB8B2",
+      "light": [
+        "--background-color-ds-destructive-pressed"
+      ],
+      "dark": [
+        "--background-color-ds-destructive-bold-pressed",
+        "--chart-ds-destructive-bold"
+      ]
+    },
+    {
+      "value": "#FFD5D2",
+      "light": [
+        "--background-color-ds-destructive-hovered"
+      ],
+      "dark": []
+    },
+    {
+      "value": "#FFECEB",
+      "light": [
+        "--background-color-ds-destructive"
+      ],
+      "dark": []
+    },
+    {
+      "value": "#FFF5DB",
+      "light": [
+        "--background-color-ds-warning"
+      ],
+      "dark": []
+    },
+    {
+      "value": "#FFFFFF",
+      "light": [
+        "--background-color-ds-elevation-surface"
+      ],
+      "dark": []
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { DocsLayout, DocTab, DocTabs, TableOfContents } from '@clera/docs'
+import { PaletteRamp, StatusTones } from './_components'
+
+<Meta title="Foundations/Color/Color Palette" />
+
+<DocTabs>
+# Color Palette
+
+The palette is the raw material behind every color token. It is here for reference and for token authors. Build product UI with the semantic tokens on [Color Swatches](?path=/docs/foundations-color-color-swatches--docs) instead.
+
+<DocTab id="palette" label="Palette">
+<DocsLayout>
+  <div>
+    ## **How the palette works**
+
+    Clera uses the Tailwind CSS palette. It has 13 families with 11 steps each, from `50` for the lightest to `950` for the darkest. The values are written in OKLCH, so each step looks evenly brighter or darker than the next across every hue.
+
+    Semantic tokens point at a step. `bg-ds-primary-bold` is `violet.700` in light and a lighter violet in dark. When a token needs a value between two steps, it gets its own tone, listed under [Status tones](#status-tones).
+
+    Don't use palette classes like `bg-violet-700` in product code. They skip the dark theme, they don't carry meaning and they won't follow later token changes.
+
+    ## **Reading a swatch**
+
+    - **Aa and the number.** The text color that reads best on the swatch and its contrast ratio. 4.5 or more is fine for text, 3 or more for icons and large text.
+    - **Hex.** Click to copy. The source value is OKLCH, the hex is the nearest sRGB color.
+    - **Tokens.** How many semantic tokens use this step. Hover or focus it to see which ones in light and dark. A step marked unused is free for new tokens.
+
+    ## **Neutrals**
+
+    Neutrals do most of the work. Text, borders, surfaces and disabled states all come from here.
+
+    ### **Neutral**
+
+    A pure gray with no tint. It backs most text, icons and dark surfaces.
+
+    <PaletteRamp family="neutral" />
+
+    ### **Gray**
+
+    A cool gray with a hint of blue, used for the gray accent.
+
+    <PaletteRamp family="gray" />
+
+    ## **Hues**
+
+    Each hue backs an accent, a chart ramp or a role. The middle steps carry most bold colors and the light steps carry subtle backgrounds.
+
+    ### **Red**
+
+    The red accent, the red chart ramp and HTML tags in code.
+
+    <PaletteRamp family="red" />
+
+    ### **Orange**
+
+    The orange accent, the orange chart ramp, code properties and the fourth and eighth categorical chart colors.
+
+    <PaletteRamp family="orange" />
+
+    ### **Amber**
+
+    The warning chart color. Warning backgrounds and text use their own tones, listed under status tones.
+
+    <PaletteRamp family="amber" />
+
+    ### **Yellow**
+
+    The yellow accent and the yellow chart ramp.
+
+    <PaletteRamp family="yellow" />
+
+    ### **Lime**
+
+    The lime accent, the lime chart ramp and the second categorical chart color.
+
+    <PaletteRamp family="lime" />
+
+    ### **Green**
+
+    The green accent, the green chart ramp and strings in code.
+
+    <PaletteRamp family="green" />
+
+    ### **Teal**
+
+    Links, the teal accent, components in code and the seventh categorical chart color.
+
+    <PaletteRamp family="teal" />
+
+    ### **Blue**
+
+    The blue accent, functions in code and the first and fifth categorical chart colors.
+
+    <PaletteRamp family="blue" />
+
+    ### **Violet**
+
+    The brand. Primary actions, selection, the focus ring, keywords in code and the third and sixth categorical chart colors.
+
+    <PaletteRamp family="violet" />
+
+    ### **Purple**
+
+    Discovery, for new features and trials.
+
+    <PaletteRamp family="purple" />
+
+    ### **Fuchsia**
+
+    The magenta accent.
+
+    <PaletteRamp family="fuchsia" />
+
+    ## **Status tones**
+
+    Some tokens need a value the ramps don't have. Most status roles use them, so info, success, warning and destructive can be tuned for contrast on their own. A few dark mode and chart colors use them too. They are defined directly as hex in the token source.
+
+    <StatusTones className="my-space-md" />
+
+    ## **Adding a color**
+
+    Start from a semantic token, not a palette step. If no token fits, propose one with a name that describes its job, pick its values from the ramps above for both themes and run the contrast tests. Add a custom tone only when no step passes.
+
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "how-the-palette-works", label: "How the palette works" },
+        { id: "reading-a-swatch", label: "Reading a swatch" },
+        {
+          id: "neutrals",
+          label: "Neutrals",
+          children: [
+            { id: "neutral", label: "Neutral" },
+            { id: "gray", label: "Gray" }
+          ]
+        },
+        {
+          id: "hues",
+          label: "Hues",
+          children: [
+            { id: "red", label: "Red" },
+            { id: "orange", label: "Orange" },
+            { id: "amber", label: "Amber" },
+            { id: "yellow", label: "Yellow" },
+            { id: "lime", label: "Lime" },
+            { id: "green", label: "Green" },
+            { id: "teal", label: "Teal" },
+            { id: "blue", label: "Blue" },
+            { id: "violet", label: "Violet" },
+            { id: "purple", label: "Purple" },
+            { id: "fuchsia", label: "Fuchsia" }
+          ]
+        },
+        { id: "status-tones", label: "Status tones" },
+        { id: "adding-a-color", label: "Adding a color" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+</DocTabs>

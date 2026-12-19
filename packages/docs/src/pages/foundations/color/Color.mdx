@@ -1,0 +1,413 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import {
+  CodeBlock,
+  Do,
+  DocsLayout,
+  DocTab,
+  DocTabs,
+  DoDont,
+  Dont,
+  Figure,
+  TableOfContents,
+} from '@clera/docs'
+import { AccentGrid } from './_components'
+
+<Meta title="Foundations/Color" />
+
+<DocTabs>
+# Color
+
+Color tells people what they can click, what needs their attention and how the screen is organized. Clera gives every color a name that describes its job, so the same meaning looks the same everywhere and works in light and dark.
+
+<DocTab id="overview" label="Overview">
+<DocsLayout>
+  <div>
+    ## **How color works**
+
+    Clera color comes in three layers. Each layer has one job.
+
+    | Layer | What it is | Example | Who uses it |
+    | --- | --- | --- | --- |
+    | Palette | Raw color ramps, 13 hues with 11 steps each | `violet.700` | Token authors only |
+    | Semantic tokens | Names for a job, with one value per theme | `bg-ds-primary-bold` | Everyone building UI |
+    | Components | Buttons, inputs and messages built from tokens | `<Button>` | Everyone building UI |
+
+    Product code reads only the semantic layer. When the brand color changes or the dark theme is tuned, the tokens move and your code stays the same. Browse the raw ramps on [Color Palette](?path=/docs/foundations-color-color-palette--docs) and every semantic token with its light and dark values on [Color Swatches](?path=/docs/foundations-color-color-swatches--docs).
+
+    ## **Roles**
+
+    Every color token starts with the property it colors. Pick the property first, then the meaning.
+
+    <Figure
+      src="/assets/foundations/color/roles.png"
+      alt="A billing email form labeled with its color tokens. The heading uses text-ds-default, the description text-ds-subtle, the input border-ds-input, the link text-ds-link and the Save button bg-ds-primary-bold."
+      caption="One small form uses text, link, border and background tokens. Each part asks for the property it colors."
+    />
+
+    ### **Text**
+
+    `text-ds-default` is for headings and body copy. Step down to `text-ds-subtle` for descriptions and helper text, and `text-ds-subtlest` for placeholders and timestamps. Use `text-ds-inverse` on bold backgrounds and `text-ds-disabled` for controls that can't be used. Status text like `text-ds-destructive` is for short messages that explain a state, such as a field error.
+
+    ### **Links**
+
+    `text-ds-link` marks text that takes people somewhere. It has its own `pressed` and `visited` states. Keep the underline in running text, so the link is clear even without color.
+
+    ### **Icons**
+
+    Icon tokens live under `--fill-ds-icon-*` and set the icon color with `text-(--fill-ds-icon-info)`. Use them for icons that carry meaning. Icons that sit next to a text label can follow the text color instead.
+
+    ### **Borders**
+
+    `border-ds-default` separates cards, tables and panels. `border-ds-input` outlines form fields, `border-ds-focused` draws the focus ring and `border-ds-selected` marks the chosen item. Status borders like `border-ds-destructive` flag a field in error.
+
+    ### **Backgrounds**
+
+    Backgrounds group content and show state. The resting, `hovered` and `pressed` values move together, so a button gets all three from one role.
+
+    ## **Emphasis**
+
+    Most roles come in more than one strength. Subtle backgrounds hold content like messages and tags. Bold backgrounds draw the eye to one thing, like the main action.
+
+    <div className="not-prose my-space-md grid grid-cols-2 gap-space-sm sm:grid-cols-4">
+      <div className="flex flex-col gap-1">
+        <span className="h-12 rounded-md bg-ds-info" />
+        <code className="text-[12px]">bg-ds-info</code>
+        <span className="text-body-sm text-ds-subtle">Message backgrounds</span>
+      </div>
+      <div className="flex flex-col gap-1">
+        <span className="h-12 rounded-md bg-ds-info-hovered" />
+        <code className="text-[12px]">bg-ds-info-hovered</code>
+        <span className="text-body-sm text-ds-subtle">Its hover state</span>
+      </div>
+      <div className="flex flex-col gap-1">
+        <span className="h-12 rounded-md bg-ds-info-bold" />
+        <code className="text-[12px]">bg-ds-info-bold</code>
+        <span className="text-body-sm text-ds-subtle">Buttons and badges</span>
+      </div>
+      <div className="flex flex-col gap-1">
+        <span className="h-12 rounded-md bg-ds-info-bold-pressed" />
+        <code className="text-[12px]">bg-ds-info-bold-pressed</code>
+        <span className="text-body-sm text-ds-subtle">Bold, while pressed</span>
+      </div>
+    </div>
+
+    Text on a subtle background stays `text-ds-default`. Text on a bold background switches to `text-ds-inverse`. Warning is the one exception, because its bold amber is light, so it uses `text-ds-warning-inverse`.
+
+    ## **Surfaces**
+
+    Surfaces are the layers the interface is built on. Each one sits a little closer to the person looking at it.
+
+    <Figure
+      src="/assets/foundations/color/surfaces.png"
+      alt="A Reports panel on the sunken page background. A raised revenue card sits inside the panel and an export menu floats above both, each labeled with its surface token."
+      caption="Sunken sits below the page, the default surface is the page, raised cards lift off it and overlays float on top."
+    />
+
+    | Token | Use it for | Shadow |
+    | --- | --- | --- |
+    | `bg-ds-elevation-surface-sunken` | Wells and page backgrounds behind panels | None |
+    | `bg-ds-elevation-surface` | The main page and panels on it | None |
+    | `bg-ds-elevation-surface-raised` | Cards that can be dragged or opened | `shadow-ds-elevation-raised` |
+    | `bg-ds-elevation-surface-overlay` | Menus, popovers, dialogs and toasts | `shadow-ds-elevation-overlay` |
+
+    Always pair a raised or overlay surface with its shadow. In dark mode the surfaces also get lighter as they rise, so layers stay apart where shadows are hard to see.
+
+    ## **Status**
+
+    Five roles carry a fixed meaning across the product. Keep them for that meaning, so people learn to trust them.
+
+    <Figure
+      src="/assets/foundations/color/status.png"
+      alt="Five messages stacked: usage resets in info, payment received in success, card expires in warning, payment failed in destructive and scheduled reports in discovery. Each is labeled with its background and icon tokens."
+      caption="Each status gets a background, an icon color, a text color and a border, all from the same role."
+    />
+
+    | Role | Means | Examples |
+    | --- | --- | --- |
+    | `info` | Something to know, no action needed | Usage limits, plan changes, tips |
+    | `success` | Something finished as expected | Payment received, invite sent |
+    | `warning` | Something needs attention soon | Card expiring, seats almost full |
+    | `destructive` | Something failed or can't be undone | Payment failed, delete workspace |
+    | `discovery` | Something new to try | New features, trials, onboarding |
+
+    Status color always comes with an icon or words. A red dot on its own says nothing to someone who can't see red.
+
+    ## **Accent colors**
+
+    Accent colors have no meaning of their own. Use them to tell things apart, like teams, labels, avatars or calendar entries, where any hue would do as long as each item keeps its own.
+
+    <Figure
+      src="/assets/foundations/color/accents.png"
+      alt="A member table with team tags in blue, green, violet, orange, magenta and teal. The Design tag is labeled with bg-ds-accent-violet-subtler and text-ds-accent-violet-bolder."
+      caption="Team tags use accent pairs. Pair the subtler background with the bolder text of the same hue."
+    />
+
+    Ten hues come in four background strengths. The tag in the last column shows the pair that passes contrast for text.
+
+    <AccentGrid className="my-space-md" />
+
+    Don't use an accent where a status role fits. Accent red is not an error and accent green is not a success. Accents can also shift between releases to stay balanced, while status roles keep their meaning.
+
+    ## **Scrim**
+
+    Scrim tokens darken whatever sits behind them, like text over a photo, a video play button or a full screen photo viewer. Unlike other backgrounds they stay the same in light and dark themes, because photos need a dark frame in both. Pair them with `text-ds-on-scrim` for anything on top.
+
+    | Token | Class | Use it for |
+    | --- | --- | --- |
+    | `--background-color-ds-scrim` | `bg-ds-scrim` | Badges and buttons over photos, like "+3" or a play button |
+    | `--background-color-ds-scrim-hovered` | `bg-ds-scrim-hovered` | The hover state of those buttons |
+    | `--background-color-ds-scrim-bold` | `bg-ds-scrim-bold` | Backdrops behind full screen media, like `Lightbox` |
+    | `--text-color-ds-on-scrim` | `text-ds-on-scrim` | Text and icons on any scrim |
+
+    <CodeBlock code={`
+    import type { FC } from 'react'
+    import { FiPlay } from 'react-icons/fi'
+
+    interface VideoThumbnailProps {
+      poster: string
+      duration: string
+      onPlay: () => void
+    }
+
+    const VideoThumbnail: FC<VideoThumbnailProps> = ({ poster, duration, onPlay }) => {
+      return (
+        <button type="button" aria-label="Play video" className="relative overflow-hidden rounded-md" onClick={onPlay}>
+          <img src={poster} alt="" className="size-full object-cover" />
+          <span className="absolute inset-0 m-auto flex size-12 items-center justify-center rounded-full bg-ds-scrim text-ds-on-scrim hover:bg-ds-scrim-hovered">
+            <FiPlay aria-hidden="true" />
+          </span>
+          <span className="absolute end-2 bottom-2 rounded-sm bg-ds-scrim px-1.5 text-label-xs text-ds-on-scrim">
+            {duration}
+          </span>
+        </button>
+      )
+    }
+
+    export default VideoThumbnail
+    `} />
+
+    ## **Code**
+
+    Code tokens color the syntax in every code block, from the `CodeBlock` component to the code under each story in these docs. Each kind of code has its own token, so changing one updates every code block at once.
+
+    | Token | Colors |
+    | --- | --- |
+    | `text-ds-code` | Plain code |
+    | `text-ds-code-keyword` | `import`, `const`, `return` |
+    | `text-ds-code-string` | Strings and attribute values |
+    | `text-ds-code-component` | Components like `Bubble` |
+    | `text-ds-code-function` | Functions like `useState` |
+    | `text-ds-code-property` | Props and object keys |
+    | `text-ds-code-tag` | HTML tags like `div` |
+    | `text-ds-code-boolean` | `true` and `false` |
+    | `text-ds-code-number` | Numbers |
+    | `text-ds-code-punctuation` | Brackets, commas and operators |
+    | `text-ds-code-comment` | Comments |
+    | `text-ds-code-line-number` | Line numbers |
+    | `bg-ds-code-line-highlight` | Highlighted lines |
+
+    ## **Charts**
+
+    Charts have their own set of tokens under `--chart-ds-*`, tuned to stay apart from each other on a chart surface. [Data Visualization](?path=/docs/foundations-color-data-visualization--docs) covers the palettes, when to use each and how to keep charts readable for everyone.
+
+    ## **Light and dark**
+
+    Every color token holds two values. Write one class and the theme picks the value.
+
+    <Figure
+      src="/assets/foundations/tokens/themes.png"
+      alt="The same card and Publish button in light and dark themes. Both buttons use bg-ds-primary-bold, which is deep violet in light and soft violet in dark."
+      caption="Dark values are tuned on their own, not inverted. Bold colors get lighter and surfaces get lighter as they rise."
+    />
+
+    Dark mode turns on with `data-theme="dark"` on the `<html>` element, set by `ThemeProvider`. Never write `dark:` variants for token colors. The token already knows both values.
+
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "how-color-works", label: "How color works" },
+        {
+          id: "roles",
+          label: "Roles",
+          children: [
+            { id: "text", label: "Text" },
+            { id: "links", label: "Links" },
+            { id: "icons", label: "Icons" },
+            { id: "borders", label: "Borders" },
+            { id: "backgrounds", label: "Backgrounds" }
+          ]
+        },
+        { id: "emphasis", label: "Emphasis" },
+        { id: "surfaces", label: "Surfaces" },
+        { id: "status", label: "Status" },
+        { id: "accent-colors", label: "Accent colors" },
+        { id: "scrim", label: "Scrim" },
+        { id: "code", label: "Code" },
+        { id: "charts", label: "Charts" },
+        { id: "light-and-dark", label: "Light and dark" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **Choose a token**
+
+    Read the name you need from left to right, the same way the tokens are built.
+
+    1. **Property.** Is it text, an icon, a border or a background?
+    2. **Role.** What does it mean? Default, primary, a status, selected, or an accent to tell things apart.
+    3. **Emphasis.** Should it sit back or stand out? Subtle for containers, bold for the one thing that matters.
+    4. **State.** Add `hovered`, `pressed` or `disabled` for interactive parts.
+
+    A failed payment message is a background, destructive, subtle and at rest. That gives `bg-ds-destructive`, with `text-(--fill-ds-icon-destructive)` for its icon.
+
+    ## **Common pairs**
+
+    These pairs are what Clera components use, and they read well in both themes. Start from them before mixing your own.
+
+    | Background | Text | Icon | Use it for |
+    | --- | --- | --- | --- |
+    | `bg-ds-elevation-surface` | `text-ds-default` | `fill-ds-icon` | Pages and panels |
+    | `bg-ds-neutral` | `text-ds-default` | `fill-ds-icon-subtle` | Secondary buttons and chips |
+    | `bg-ds-primary-bold` | `text-ds-inverse` | `fill-ds-icon-inverse` | The main action |
+    | `bg-ds-selected` | `text-ds-selected` | `fill-ds-icon-selected` | The chosen item in a list or menu |
+    | `bg-ds-info` | `text-ds-default` | `fill-ds-icon-info` | Info messages |
+    | `bg-ds-success-bold` | `text-ds-inverse` | `fill-ds-icon-inverse` | Success badges |
+    | `bg-ds-warning-bold` | `text-ds-warning-inverse` | `fill-ds-icon-warning-inverse` | Warning badges |
+    | `bg-ds-accent-blue-subtler` | `text-ds-accent-blue-bolder` | `fill-ds-icon-accent-blue` | Tags and labels |
+
+    ## **Do and Don't**
+
+    ### **Don't rely on color alone**
+
+    <DoDont>
+      <Do previewClassName="p-0!" caption="Show status with an icon and a word. Everyone can read it, including people with color blindness and screen reader users.">
+        <img className="block h-auto w-full" src="/assets/foundations/color/color-alone-do.png" alt="An invoice list where each status is a tag with an icon and a word: Paid, Due soon and Overdue." />
+      </Do>
+      <Dont previewClassName="p-0!" caption="Use a colored dot as the only signal. Green, amber and red dots look almost the same to many people.">
+        <img className="block h-auto w-full" src="/assets/foundations/color/color-alone-dont.png" alt="The same invoice list where each status is only a small colored dot." />
+      </Dont>
+    </DoDont>
+
+    ### **Keep status colors for status**
+
+    <DoDont>
+      <Do previewClassName="p-0!" caption="Use discovery for something new to try, like a feature trial.">
+        <img className="block h-auto w-full" src="/assets/foundations/color/status-meaning-do.png" alt="A promo for scheduled reports in the discovery colors." />
+      </Do>
+      <Dont previewClassName="p-0!" caption="Borrow success to make a promo look friendly. People read green as something already done.">
+        <img className="block h-auto w-full" src="/assets/foundations/color/status-meaning-dont.png" alt="The same promo in the success colors with a check icon." />
+      </Dont>
+    </DoDont>
+
+    ### **Use one bold color per view**
+
+    <DoDont>
+      <Do previewClassName="p-0!" caption="Give the main action the bold color and keep the rest quiet.">
+        <img className="block h-auto w-full" src="/assets/foundations/color/one-bold-do.png" alt="An invite dialog with two outline buttons and one bold Send invite button." />
+      </Do>
+      <Dont previewClassName="p-0!" caption="Make every button bold. Nothing stands out and status colors start to mean nothing.">
+        <img className="block h-auto w-full" src="/assets/foundations/color/one-bold-dont.png" alt="The same dialog with blue, green and violet bold buttons side by side." />
+      </Dont>
+    </DoDont>
+
+    ### **Keep text and background in one role**
+
+    <DoDont>
+      <Do previewClassName="p-0!" caption="Put default and subtle text on a status background. The pair is checked and reads well in both themes.">
+        <img className="block h-auto w-full" src="/assets/foundations/color/tone-pair-do.png" alt="A seat limit warning with default and subtle text on the warning background." />
+      </Do>
+      <Dont previewClassName="p-0!" caption="Put another role's text on top. Discovery and info text on a warning background clash and can fail contrast.">
+        <img className="block h-auto w-full" src="/assets/foundations/color/tone-pair-dont.png" alt="The same warning with violet and blue text on the warning background." />
+      </Dont>
+    </DoDont>
+
+    ## **Contrast**
+
+    Clera targets WCAG 2.2 AA in light and dark.
+
+    | What | Minimum | Against |
+    | --- | --- | --- |
+    | Text and links | 4.5:1 | The surfaces they sit on |
+    | Icons, borders of controls, focus rings and chart marks | 3:1 | The surfaces they sit on |
+    | Disabled controls and decorative borders | No minimum | Exempt in WCAG |
+
+    The `@clera/tokens` tests check every text, icon, border and chart token against the surfaces it can sit on, in both themes. [Color Swatches](?path=/docs/foundations-color-color-swatches--docs) shows the result for each token, so you can see how much room a color has before you use it somewhere new.
+
+    ## **Use tokens in code**
+
+    Use the class in markup. Reach for the CSS variable in inline styles, SVG and third party libraries.
+
+    <CodeBlock code={`
+    import type { FC } from 'react'
+    import { MdError } from 'react-icons/md'
+
+    interface PaymentFailedProps {
+      last4: string
+    }
+
+    const PaymentFailed: FC<PaymentFailedProps> = ({ last4 }) => {
+      return (
+        <div role="alert" className="flex gap-space-sm rounded-lg bg-ds-destructive p-space-md text-ds-default">
+          <MdError aria-hidden className="size-5 text-(--fill-ds-icon-destructive)" />
+          <div>
+            <p className="text-label-md">Payment failed</p>
+            <p className="text-body-sm text-ds-subtle">We could not charge the card ending {last4}.</p>
+          </div>
+        </div>
+      )
+    }
+
+    export default PaymentFailed
+    `} />
+
+    ## **Change a token**
+
+    To tune a color for your product, set the variable in your global styles and set it again for the dark theme. Keep the contrast targets above in mind, since the tests only cover the values shipped with Clera.
+
+    <CodeBlock language="css" title="globals.css" code={`
+    :root {
+      --background-color-ds-primary-bold: oklch(49% 0.24 264);
+      --text-color-ds-code-keyword: oklch(50% 0.2 300);
+    }
+
+    [data-theme='dark'] {
+      --background-color-ds-primary-bold: oklch(71% 0.14 255);
+      --text-color-ds-code-keyword: oklch(80% 0.12 300);
+    }
+    `} />
+
+    To change a token for everyone, edit `packages/tokens/tokens/color.json`, then run `pnpm --filter @clera/tokens build` and `pnpm --filter @clera/tokens test`.
+
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "choose-a-token", label: "Choose a token" },
+        { id: "common-pairs", label: "Common pairs" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "dont-rely-on-color-alone", label: "Don't rely on color alone" },
+            { id: "keep-status-colors-for-status", label: "Keep status colors for status" },
+            { id: "use-one-bold-color-per-view", label: "Use one bold color per view" },
+            { id: "keep-text-and-background-in-one-role", label: "Keep text and background in one role" }
+          ]
+        },
+        { id: "contrast", label: "Contrast" },
+        { id: "use-tokens-in-code", label: "Use tokens in code" },
+        { id: "change-a-token", label: "Change a token" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+</DocTabs>

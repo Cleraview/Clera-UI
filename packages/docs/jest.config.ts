@@ -7,6 +7,7 @@ const config: Config = {
     ...baseConfig.moduleNameMapper,
     '^@/(.*)$': ['<rootDir>/src/$1', '<rootDir>/../ui/src/$1'],
     '^@ui/(.*)$': '<rootDir>/../ui/src/$1',
+    '^@tokens/(.*)$': '<rootDir>/../tokens/src/$1',
   },
 }
 

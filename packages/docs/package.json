@@ -21,7 +21,8 @@
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage",
     "type-check": "tsc --noEmit",
-    "scenes": "node scripts/render-scenes.mjs"
+    "scenes": "node scripts/render-scenes.mjs",
+    "color-data": "node scripts/generate-color-data.mjs"
   },
   "dependencies": {
     "@clera/tokens": "workspace:*",

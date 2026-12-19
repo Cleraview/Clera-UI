@@ -1,0 +1,78 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { DocsLayout, DocTab, DocTabs, TableOfContents } from '@clera/docs'
+import { SwatchProvider, SwatchSearch, SwatchTable } from './_components'
+
+<Meta title="Foundations/Color/Color Swatches" />
+
+<DocTabs>
+# Color Swatches
+
+Every semantic color token with its value in light and dark and how it does on contrast. The values are read from the live theme, so this page always matches what ships.
+
+<DocTab id="swatches" label="Swatches">
+<DocsLayout>
+  <div>
+    <SwatchProvider>
+      ## **Reading the table**
+
+      - **Token.** The class to use in markup, with the CSS variable under it. Click either one to copy it. Icon and chart tokens show the `text-(--var)` form, since they have no class of their own.
+      - **Light and dark.** The token drawn on the default surface of each theme, with its hex value. Text, link and icon tokens show as **Aa**, borders as an outline and backgrounds as a filled chip.
+      - **Contrast.** The ratio of the tightest pair the token is checked in. Green passes WCAG AA, red does not. Hover or focus the badge to see the pair and the minimum it needs. Tokens with no badge are not checked on their own, usually because they are a surface that others sit on. Exempt tokens, like disabled states, say why.
+
+      Search filters every group at once. Try `primary bold`, `border focused` or `chart categorical`.
+
+      <SwatchSearch />
+
+      ## **Text**
+
+      <SwatchTable group="Text" />
+
+      ## **Link**
+
+      <SwatchTable group="Link" />
+
+      ## **Icon**
+
+      <SwatchTable group="Icon" />
+
+      ## **Border**
+
+      <SwatchTable group="Border" />
+
+      ## **Background**
+
+      <SwatchTable group="Background" />
+
+      ## **Accent**
+
+      <SwatchTable group="Accent" />
+
+      ## **Elevation**
+
+      <SwatchTable group="Elevation" />
+
+      ## **Chart**
+
+      <SwatchTable group="Chart" />
+    </SwatchProvider>
+
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "reading-the-table", label: "Reading the table" },
+        { id: "text", label: "Text" },
+        { id: "link", label: "Link" },
+        { id: "icon", label: "Icon" },
+        { id: "border", label: "Border" },
+        { id: "background", label: "Background" },
+        { id: "accent", label: "Accent" },
+        { id: "elevation", label: "Elevation" },
+        { id: "chart", label: "Chart" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+</DocTabs>
