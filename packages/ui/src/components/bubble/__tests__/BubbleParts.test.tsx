@@ -237,19 +237,26 @@ describe('components/Bubble parts', () => {
     expect(screen.getByTestId('favicon')).toBeInTheDocument()
   })
 
-  it('gives bold bubbles light text and warning dark text', () => {
+  it('keeps primary bold and gives status bubbles a soft tint with default text', () => {
     render(
       <>
+        <Bubble variant="primary">Mine</Bubble>
         <Bubble variant="success">Paid</Bubble>
         <Bubble variant="warning">Low storage</Bubble>
       </>
     )
-    expect(screen.getByText('Paid')).toHaveClass(
-      '[--bubble-bg:var(--background-color-ds-success-bold)]',
+    expect(screen.getByText('Mine')).toHaveClass(
+      '[--bubble-bg:var(--background-color-ds-primary-bold)]',
       '[--bubble-fg:var(--text-color-ds-inverse)]'
     )
+    expect(screen.getByText('Paid')).toHaveClass(
+      '[--bubble-bg:var(--background-color-ds-success)]',
+      '[--bubble-fg:var(--text-color-ds-default)]',
+      '[--bubble-edge:var(--border-color-ds-success)]'
+    )
     expect(screen.getByText('Low storage')).toHaveClass(
-      '[--bubble-fg:var(--text-color-ds-warning-inverse)]'
+      '[--bubble-bg:var(--background-color-ds-warning)]',
+      '[--bubble-fg:var(--text-color-ds-default)]'
     )
   })
 

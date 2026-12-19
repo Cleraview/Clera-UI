@@ -82,7 +82,7 @@ export const partStyles = {
   }),
   audioMeta: 'flex flex-col items-end gap-0.5',
   time: 'text-label-xs tabular-nums',
-  rate: `cursor-pointer rounded-full bg-(--bubble-inset) px-1.5 text-label-xs font-semibold hover:bg-(--bubble-inset-hover) ${focus}`,
+  rate: `cursor-pointer rounded-full bg-(--bubble-inset) px-1.5 text-(--bubble-fg) text-label-xs font-semibold hover:bg-(--bubble-inset-hover) ${focus}`,
   video: 'relative block aspect-video w-64 max-w-full bg-(--bubble-inset)',
   videoPlay: `absolute inset-0 flex cursor-pointer items-center justify-center ${focus}`,
   videoPlayIcon:

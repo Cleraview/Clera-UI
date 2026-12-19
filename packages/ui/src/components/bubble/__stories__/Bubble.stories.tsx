@@ -175,7 +175,7 @@ export const Variants: Story = {
       </Bubble>
       <Bubble {...args} variant="warning">
         <BubbleQuote author="Storage">92% used</BubbleQuote>
-        Warning keeps dark text so it stays readable on yellow.
+        Warning, for things that need a look soon.
       </Bubble>
       <Bubble {...args} variant="destructive">
         <BubbleQuote author="Deploy">Build #318 failed</BubbleQuote>

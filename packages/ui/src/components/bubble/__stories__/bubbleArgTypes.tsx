@@ -145,7 +145,7 @@ export const bubbleArgTypes: Partial<ArgTypes<BubbleProps>> = {
       'destructive',
     ],
     description:
-      'Color of the bubble. Defaults to `primary` on the `end` side and `light` on the `start` side. Bold colors use light text with a slightly dimmer subtitle, and `warning` uses dark text so it stays readable. `ghost` drops the background and border so the message reads as plain text, and it never shows a tail.',
+      'Color of the bubble. Defaults to `primary` on the `end` side and `light` on the `start` side. `success`, `info`, `warning` and `destructive` are soft tints with the default text color, like a section message. `ghost` drops the background and border so the message reads as plain text, and it never shows a tail.',
     table: {
       type: {
         summary:

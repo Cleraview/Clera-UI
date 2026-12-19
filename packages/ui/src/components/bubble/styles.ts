@@ -1,13 +1,10 @@
 import { cva } from 'class-variance-authority'
 
 const boldRoles =
-  'bg-(--bubble-bg) text-(--bubble-fg) [--bubble-fg-subtle:color-mix(in_oklab,var(--bubble-fg)_72%,var(--bubble-bg))] [--bubble-accent:var(--bubble-fg)] [--bubble-edge:color-mix(in_oklab,var(--bubble-bg)_60%,black)] [--bubble-surface:var(--bubble-fg)] [--bubble-on-surface:var(--bubble-bg)] [--bubble-track:color-mix(in_oklab,var(--bubble-fg)_35%,var(--bubble-bg))]'
+  'bg-(--bubble-bg) text-(--bubble-fg) [--bubble-fg-subtle:var(--bubble-fg)] [--bubble-accent:var(--bubble-fg)] [--bubble-edge:color-mix(in_oklab,var(--bubble-bg)_60%,black)] [--bubble-surface:var(--bubble-fg)] [--bubble-on-surface:var(--bubble-bg)] [--bubble-track:color-mix(in_oklab,var(--bubble-fg)_35%,var(--bubble-bg))]'
 const darkInset =
   '[--bubble-inset:color-mix(in_oklab,var(--bubble-bg)_84%,black)] [--bubble-inset-hover:color-mix(in_oklab,var(--bubble-bg)_76%,black)]'
-const lightInset =
-  '[--bubble-inset:color-mix(in_oklab,var(--bubble-bg)_70%,white)] [--bubble-inset-hover:color-mix(in_oklab,var(--bubble-bg)_60%,white)]'
 const inverseText = `[--bubble-fg:var(--text-color-ds-inverse)] ${darkInset} dark:[--bubble-inset:color-mix(in_oklab,var(--bubble-bg)_70%,white)] dark:[--bubble-inset-hover:color-mix(in_oklab,var(--bubble-bg)_60%,white)]`
-const lightText = `[--bubble-fg:var(--text-color-ds-inverse)] dark:[--bubble-fg:var(--text-color-ds-default)] ${darkInset}`
 const softRoles =
   'text-(--bubble-fg) [--bubble-fg:var(--text-color-ds-default)] [--bubble-fg-subtle:var(--text-color-ds-subtle)] [--bubble-accent:var(--text-color-ds-selected)] [--bubble-edge:var(--border-color-ds-selected)] [--bubble-inset:var(--background-color-ds-inverse-subtle)] [--bubble-inset-hover:var(--background-color-ds-inverse-subtle-hovered)] [--bubble-surface:var(--background-color-ds-primary-bold)] [--bubble-on-surface:var(--text-color-ds-inverse)] [--bubble-track:var(--background-color-ds-inverse-subtle-pressed)]'
 
@@ -237,11 +234,14 @@ export const styles = {
     {
       variants: {
         variant: {
-          primary: `[--bubble-bg:var(--background-color-ds-primary-bold)] ${lightText} ${boldRoles}`,
-          success: `[--bubble-bg:var(--background-color-ds-success-bold)] ${inverseText} ${boldRoles}`,
-          info: `[--bubble-bg:var(--background-color-ds-info-bold)] ${inverseText} ${boldRoles}`,
-          destructive: `[--bubble-bg:var(--background-color-ds-destructive-bold)] ${inverseText} ${boldRoles}`,
-          warning: `[--bubble-bg:var(--background-color-ds-warning-bold)] [--bubble-fg:var(--text-color-ds-warning-inverse)] ${boldRoles} ${lightInset}`,
+          primary: `[--bubble-bg:var(--background-color-ds-primary-bold)] ${inverseText} ${boldRoles}`,
+          success:
+            'bg-(--bubble-bg) text-(--bubble-fg) [--bubble-bg:var(--background-color-ds-success)] [--bubble-fg:var(--text-color-ds-default)] [--bubble-fg-subtle:color-mix(in_oklab,var(--text-color-ds-default)_80%,var(--bubble-bg))] [--bubble-accent:var(--text-color-ds-success)] [--bubble-edge:var(--border-color-ds-success)] [--bubble-inset:color-mix(in_oklab,var(--border-color-ds-success)_10%,var(--bubble-bg))] [--bubble-inset-hover:color-mix(in_oklab,var(--border-color-ds-success)_18%,var(--bubble-bg))] [--bubble-surface:var(--background-color-ds-success-bold)] [--bubble-on-surface:var(--text-color-ds-inverse)] [--bubble-track:var(--background-color-ds-success-pressed)]',
+          info: 'bg-(--bubble-bg) text-(--bubble-fg) [--bubble-bg:var(--background-color-ds-info)] [--bubble-fg:var(--text-color-ds-default)] [--bubble-fg-subtle:color-mix(in_oklab,var(--text-color-ds-default)_80%,var(--bubble-bg))] [--bubble-accent:var(--text-color-ds-info)] [--bubble-edge:var(--border-color-ds-info)] [--bubble-inset:color-mix(in_oklab,var(--border-color-ds-info)_10%,var(--bubble-bg))] [--bubble-inset-hover:color-mix(in_oklab,var(--border-color-ds-info)_18%,var(--bubble-bg))] [--bubble-surface:var(--background-color-ds-info-bold)] [--bubble-on-surface:var(--text-color-ds-inverse)] [--bubble-track:var(--background-color-ds-info-pressed)]',
+          destructive:
+            'bg-(--bubble-bg) text-(--bubble-fg) [--bubble-bg:var(--background-color-ds-destructive)] [--bubble-fg:var(--text-color-ds-default)] [--bubble-fg-subtle:color-mix(in_oklab,var(--text-color-ds-default)_80%,var(--bubble-bg))] [--bubble-accent:var(--text-color-ds-destructive)] [--bubble-edge:var(--border-color-ds-destructive)] [--bubble-inset:color-mix(in_oklab,var(--border-color-ds-destructive)_10%,var(--bubble-bg))] [--bubble-inset-hover:color-mix(in_oklab,var(--border-color-ds-destructive)_18%,var(--bubble-bg))] [--bubble-surface:var(--background-color-ds-destructive-bold)] [--bubble-on-surface:var(--text-color-ds-inverse)] [--bubble-track:var(--background-color-ds-destructive-pressed)]',
+          warning:
+            'bg-(--bubble-bg) text-(--bubble-fg) [--bubble-bg:var(--background-color-ds-warning)] [--bubble-fg:var(--text-color-ds-default)] [--bubble-fg-subtle:color-mix(in_oklab,var(--text-color-ds-default)_80%,var(--bubble-bg))] [--bubble-accent:var(--text-color-ds-warning)] [--bubble-edge:var(--border-color-ds-warning)] [--bubble-inset:color-mix(in_oklab,var(--border-color-ds-warning)_10%,var(--bubble-bg))] [--bubble-inset-hover:color-mix(in_oklab,var(--border-color-ds-warning)_18%,var(--bubble-bg))] [--bubble-surface:var(--background-color-ds-warning-bold)] [--bubble-on-surface:var(--text-color-ds-warning-inverse)] [--bubble-track:var(--background-color-ds-warning-pressed)]',
           light: `bg-(--bubble-bg) [--bubble-bg:var(--background-color-ds-neutral)] ${softRoles}`,
           outline: `border border-ds-default bg-transparent [--bubble-bg:var(--background-color-ds-elevation-surface)] ${softRoles}`,
           ghost: `bg-transparent py-0.5 [&>[data-bubble-media]]:mx-0 [--bubble-bg:var(--background-color-ds-elevation-surface)] ${softRoles}`,
