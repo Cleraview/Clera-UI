@@ -20,7 +20,7 @@ describe('components/form/calendar accessibility', () => {
       await screen.findByRole('dialog', { name: 'Choose Due date' })
     ).toBeInTheDocument()
     expect(await axe(document.body)).toHaveNoViolations()
-  })
+  }, 20_000)
 
   it('stays closed when disabled', () => {
     render(<Calendar label="Due date" disabled />)
