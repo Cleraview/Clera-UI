@@ -184,9 +184,8 @@ export const LeftPosition: Story = {
             }
             checkedChildren="Left"
             unCheckedChildren="Right"
+            label="Open from the left"
           />
-
-          <p className="text-ds-default text-body-md">Change Position</p>
         </div>
 
         <Button onClick={() => setOpen(true)}>Open Drawer</Button>

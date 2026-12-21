@@ -200,8 +200,8 @@ export const PositionVariants: Story = {
             }
             checkedChildren="Top"
             unCheckedChildren="Bottom"
+            label="Show at the top"
           />
-          <p>Toggle Position</p>
         </div>
 
         <Button onClick={() => setOpen(true)}>Open Dialog</Button>

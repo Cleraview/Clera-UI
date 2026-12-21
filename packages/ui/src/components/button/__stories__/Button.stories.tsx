@@ -228,12 +228,10 @@ export const Loading: Story = {
       <div className="flex flex-col gap-space-sm">
         <div className="flex items-center gap-space-sm">
           <Switch
-            defaultChecked
+            label="Enable loading state"
             onChange={(checked: boolean) => setIsLoading(checked)}
             checked={isLoading}
           />
-
-          <p className="text-ds-default">Enable loading state</p>
         </div>
 
         <div className="self-start">

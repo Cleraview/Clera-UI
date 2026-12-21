@@ -54,9 +54,7 @@ export function CheckboxForFormPreview() {
 export function SwitchForFormPreview() {
   return (
     <div className="flex flex-col gap-space-sm">
-      <span className="flex items-center gap-space-sm text-body-md text-ds-default">
-        <Switch checked /> Remember me
-      </span>
+      <Switch checked label="Remember me" />
       <Button size="sm">Sign in</Button>
     </div>
   )
