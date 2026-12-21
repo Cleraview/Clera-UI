@@ -199,6 +199,14 @@ A component for selecting dates and date ranges, built upon `react-day-picker`.
 
     <br />
 
+    ## **Accessibility**
+
+    -   **Label**: the field is a date picker combobox named by its `label`. The button that opens the calendar is named `Choose` plus the label.
+    -   **Keyboard**: in the calendar, the arrow keys move by day and week, Page Up and Page Down move by month, Enter picks a date and Escape closes.
+    -   **Required and errors**: `required` and the error state are exposed on the field. Pass `aria-describedby` or use `FormItem` to link the message.
+
+    <br />
+
     ## **FAQ**
 
     #### **How do I change the date format?**
@@ -254,6 +262,7 @@ A component for selecting dates and date ranges, built upon `react-day-picker`.
         { id: "installation", label: "Installation" },
         { id: "import", label: "Import" },
         { id: "api", label: "API" },
+        { id: "accessibility", label: "Accessibility" },
         { id: "faq", label: "FAQ" }
       ]}
     />

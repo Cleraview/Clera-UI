@@ -221,6 +221,15 @@ A modal component for displaying structured content, forms, or confirmation flow
 
     <br />
 
+    ## **Accessibility**
+
+    -   **Name**: the `title` names the dialog and the `description` describes it. Always set a title, even when it repeats the button that opened the dialog.
+    -   **Focus**: focus moves into the dialog when it opens, stays inside while it is open and returns to the trigger when it closes.
+    -   **Closing**: Escape and the close button close the dialog. The close button is named `Close dialog`.
+    -   **Motion**: the slide in is turned off when people prefer reduced motion.
+
+    <br />
+
     ## **FAQ**
 
     #### **How do I control the dialog visibility?**
@@ -269,6 +278,7 @@ A modal component for displaying structured content, forms, or confirmation flow
         { id: "installation", label: "Installation" },
         { id: "import", label: "Import" },
         { id: "api", label: "API" },
+        { id: "accessibility", label: "Accessibility" },
         { id: "faq", label: "FAQ" }
       ]}
     />

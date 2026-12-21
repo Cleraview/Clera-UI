@@ -144,6 +144,16 @@ A popup that displays information related to an element when the element receive
 
     <br />
 
+    ## **Accessibility**
+
+    -   **Trigger**: wrap a focusable element, like a button or a link, so the tooltip opens on keyboard focus as well as on hover.
+    -   **Content**: the tooltip describes its trigger. Keep it short and never put links, buttons or the only copy of important information inside it, because people cannot move into it.
+    -   **Icon buttons**: a tooltip does not replace a name. Give icon-only triggers an `aria-label` too.
+    -   **Closing**: press Escape to close it.
+    -   **Motion**: the zoom and fade are turned off when people prefer reduced motion.
+
+    <br />
+
     ## **FAQ**
 
     #### **How do I change the position of the tooltip?**
@@ -203,6 +213,7 @@ A popup that displays information related to an element when the element receive
         { id: "installation", label: "Installation" },
         { id: "import", label: "Import" },
         { id: "api", label: "API" },
+        { id: "accessibility", label: "Accessibility" },
         { id: "faq", label: "FAQ" }
       ]}
     />

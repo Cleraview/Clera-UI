@@ -285,6 +285,15 @@ The `Select` component is a versatile dropdown menu that allows users to choose 
 
     <br />
 
+    ## **Accessibility**
+
+    -   **Label**: the visible `label` names the trigger. Pass `aria-label` only when there is no visible label.
+    -   **Required and errors**: `required` and the error state are exposed on the trigger. Inside `FormItem`, the message is linked with `aria-describedby`.
+    -   **Keyboard**: open with Enter, Space or the arrow keys, move with the arrows, type to jump to an option and press Escape to close.
+    -   **Disabled options**: disabled options stay in the list but cannot be picked, and screen readers say they are disabled.
+
+    <br />
+
     ## **FAQ**
 
     #### **How do I set a default selected option?**
@@ -343,6 +352,7 @@ The `Select` component is a versatile dropdown menu that allows users to choose 
         { id: "installation", label: "Installation" },
         { id: "import", label: "Import" },
         { id: "api", label: "API" },
+        { id: "accessibility", label: "Accessibility" },
         { id: "faq", label: "FAQ" }
       ]}
     />

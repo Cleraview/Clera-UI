@@ -127,6 +127,16 @@ To trigger an operation.
 
     <br />
 
+    ## **Accessibility**
+
+    -   **Name**: the text inside the button is its name. Icons are hidden from screen readers, so an icon-only button needs an `aria-label`.
+    -   **Loading**: the spinner is hidden from screen readers and the label stays in place, so the name does not change. Tell people the result with a toast or a status message.
+    -   **Focus**: every variant shows the shared focus ring in light and dark.
+    -   **Links**: use `asChild` with a link when the button goes to another page, so screen readers announce it as a link.
+    -   **Motion**: the loading spinner turns slower when people prefer reduced motion.
+
+    <br />
+
     ## **FAQ**
 
     #### **How to choose variant type?**
@@ -231,6 +241,7 @@ To trigger an operation.
         { id: "installation", label: "Installation" },
         { id: "import", label: "Import" },
         { id: "api", label: "API" },
+        { id: "accessibility", label: "Accessibility" },
         { id: "faq", label: "FAQ" }
       ]}
     />

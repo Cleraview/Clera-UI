@@ -160,6 +160,14 @@ A component for toggling between two states, typically "on" and "off". It is com
 
     <br />
 
+    ## **Accessibility**
+
+    -   **Name**: `label` names the switch. Without a visible label, pass `aria-label`.
+    -   **Track text**: text inside the track, like On and Off, is hidden from screen readers because the switch already says whether it is on.
+    -   **Effect**: a switch acts right away. Use a checkbox when the change is saved with a submit button.
+
+    <br />
+
     ## **FAQ**
 
     ### **What are the different states of a switch?**
@@ -208,6 +216,7 @@ A component for toggling between two states, typically "on" and "off". It is com
         { id: "installation", label: "Installation" },
         { id: "import", label: "Import" },
         { id: "api", label: "API" },
+        { id: "accessibility", label: "Accessibility" },
         { id: "faq", label: "FAQ" }
       ]}
     />

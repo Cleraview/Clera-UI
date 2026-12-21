@@ -139,6 +139,16 @@ To compare series that don't share an x-axis.
 
     <br />
 
+    ## **Accessibility**
+
+    -   **Name**: the chart renders as one image with a name. The default name only says the chart type, so pass `aria-label` that says what the chart shows and the main takeaway, like `Revenue grew 40% from January to June`.
+    -   **Data**: screen readers cannot read the canvas. Put the numbers people need next to the chart as text or a table, or link to them.
+    -   **Color**: colors come from tokens that meet contrast in light and dark. Do not rely on color alone to tell series apart, keep the legend and labels on.
+    -   **Tooltips**: tooltips follow the pointer, so keep anything essential out of them and in the text around the chart.
+    -   **Motion**: set `animate={false}` when people prefer reduced motion.
+
+    <br />
+
     ## **FAQ**
 
     #### **How do I add a second x-axis?**
@@ -183,6 +193,7 @@ To compare series that don't share an x-axis.
         { id: "installation", label: "Installation" },
         { id: "import", label: "Import" },
         { id: "api", label: "API" },
+        { id: "accessibility", label: "Accessibility" },
         { id: "faq", label: "FAQ" }
       ]}
     />

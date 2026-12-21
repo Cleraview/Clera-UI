@@ -210,6 +210,15 @@ A `ComboBox` combines a text input with a dropdown list, allowing users to selec
 
     <br />
 
+    ## **Accessibility**
+
+    -   **Label**: the visible `label` names the input.
+    -   **Keyboard**: type to filter, use the arrow keys to move through options, Enter to pick and Escape to close.
+    -   **Required and errors**: `required` and the error state are exposed on the input. Inside `FormItem`, the message is linked to it.
+    -   **Motion**: the list does not zoom or fade when people prefer reduced motion.
+
+    <br />
+
     ## **FAQ**
 
     #### **1. How do I use the ComboBox with `react-hook-form`?**
@@ -321,6 +330,7 @@ A `ComboBox` combines a text input with a dropdown list, allowing users to selec
         { id: "installation", label: "Installation" },
         { id: "import", label: "Import" },
         { id: "api", label: "API" },
+        { id: "accessibility", label: "Accessibility" },
         { id: "faq", label: "FAQ" }
       ]}
     />

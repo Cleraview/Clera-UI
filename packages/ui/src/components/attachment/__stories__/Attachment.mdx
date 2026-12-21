@@ -564,6 +564,15 @@ A row that shows one file with its icon, size and upload state.
     ## **API**
 
     <PropsTable />
+
+    <br />
+
+    ## **Accessibility**
+
+    -   **Actions**: retry, remove and confirm buttons have names that include the action. When an action asks for confirmation, the button tells screen readers it opens a dialog.
+    -   **States**: an uploading attachment is marked busy, its progress bar is named `Uploading` plus the file name and errors are announced right away.
+    -   **Groups**: `AttachmentGroup` is a group named `Attachments` by default. Pass `aria-label` when there is more than one group on a page. Its scroll buttons are named by `scrollPrevLabel` and `scrollNextLabel`.
+    -   **Icons**: file type and status icons are hidden from screen readers, so the file name and status text carry the meaning.
   </div>
 
   <div>
@@ -571,7 +580,8 @@ A row that shows one file with its icon, size and upload state.
       items={[
         { id: "installation", label: "Installation" },
         { id: "import", label: "Import" },
-        { id: "api", label: "API" }
+        { id: "api", label: "API" },
+        { id: "accessibility", label: "Accessibility" }
       ]}
     />
   </div>

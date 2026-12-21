@@ -284,6 +284,15 @@ It supports nested submenus, selection states (checkbox/radio), and keyboard sho
 
     <br />
 
+    ## **Accessibility**
+
+    -   **Trigger**: a context menu opens on right click or long press, and on the Context Menu key or Shift F10 when the trigger area has focus. Many people never find it, so offer the same actions in a visible menu or toolbar too.
+    -   **Keyboard**: the arrow keys move between items, the right arrow opens a submenu, the left arrow and Escape close it and typing a letter jumps to the item that starts with it.
+    -   **Items**: checkbox and radio items announce whether they are checked. Icons are hidden from screen readers, so the label carries the meaning.
+    -   **Motion**: the open animation is turned off when people prefer reduced motion.
+
+    <br />
+
     ## **FAQ**
 
     #### **1. Why isn't my trigger working?**
@@ -343,6 +352,7 @@ It supports nested submenus, selection states (checkbox/radio), and keyboard sho
             { id: "contextmenuitemdef-type", label: "ContextMenuItemDef Type" }
           ]
         },
+        { id: "accessibility", label: "Accessibility" },
         { id: "faq", label: "FAQ" }
       ]}
     />

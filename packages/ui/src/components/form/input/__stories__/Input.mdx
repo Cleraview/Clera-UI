@@ -623,6 +623,15 @@ A component for accepting user input.
 
     <br />
 
+    ## **Accessibility**
+
+    -   **Label**: `label` is required. It stays visible above the value and names the input, so never rely on the placeholder alone.
+    -   **Required**: `required` marks the input as required for screen readers and shows a visual mark.
+    -   **Errors**: inside `FormItem`, the error and description are linked to the input and the input is marked invalid, so screen readers read the message with the field.
+    -   **Passwords**: the show and hide button is named `Show password` or `Hide password` by its state.
+
+    <br />
+
     ## **FAQ**
 
     #### **What are the different input types available?**
@@ -681,6 +690,7 @@ A component for accepting user input.
         { id: "import", label: "Import" },
         { id: "implementation-notes", label: "Implementation Notes" },
         { id: "api", label: "API" },
+        { id: "accessibility", label: "Accessibility" },
         { id: "faq", label: "FAQ" }
       ]}
     />

@@ -664,6 +664,15 @@ Use the `Pagination` shortcut for the common case, or compose the parts for tabl
 
     <br />
 
+    ## **Accessibility**
+
+    -   **Landmark**: the root is a navigation region named `Pagination`. Pass `aria-label` when there are two on a page, like `Results pages` and `Comments pages`.
+    -   **Current page**: the current page is marked with `aria-current`, so screen readers say which page is open.
+    -   **Arrows**: arrow buttons are named, like `Go to next page`. When an arrow shows text, like `Back`, that text names it.
+    -   **Status**: the range text, like `1–10 of 120`, is a polite live region, so screen readers hear the new range after a change.
+
+    <br />
+
     ## **FAQ**
 
     #### **1. How do I keep the page in the url?**
@@ -718,6 +727,7 @@ Use the `Pagination` shortcut for the common case, or compose the parts for tabl
             { id: "parts-props", label: "Parts Props" }
           ]
         },
+        { id: "accessibility", label: "Accessibility" },
         { id: "faq", label: "FAQ" }
       ]}
     />

@@ -146,6 +146,13 @@ A component used to display a placeholder preview of content while it is loading
     Below is a comprehensive list of all the props available for the `Skeleton` component.
 
     <PropsTable />
+
+    <br />
+
+    ## **Accessibility**
+
+    -   **Hidden content**: skeletons have no text, so screen readers skip them. Set `aria-busy` on the region that loads and announce when it is ready if the wait is long.
+    -   **Motion**: the pulse stops when people prefer reduced motion.
   </div>
 
   <div>
@@ -153,7 +160,8 @@ A component used to display a placeholder preview of content while it is loading
       items={[
         { id: "installation", label: "Installation" },
         { id: "import", label: "Import" },
-        { id: "api", label: "API" }
+        { id: "api", label: "API" },
+        { id: "accessibility", label: "Accessibility" }
       ]}
     />
   </div>

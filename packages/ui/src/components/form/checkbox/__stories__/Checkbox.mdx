@@ -224,6 +224,14 @@ A control that allows the user to toggle between checked and unchecked states.
 
     <br />
 
+    ## **Accessibility**
+
+    -   **Label**: `label` names the checkbox and clicking it toggles the box.
+    -   **Indeterminate**: the mixed state is announced, so use it for a parent box when only some children are checked.
+    -   **Disabled**: disabled boxes are announced and skipped by Tab.
+
+    <br />
+
     ## **FAQ**
 
     ### **How do I use this in a `Form`?**
@@ -260,6 +268,7 @@ A control that allows the user to toggle between checked and unchecked states.
         { id: "installation", label: "Installation" },
         { id: "import", label: "Import" },
         { id: "api", label: "API" },
+        { id: "accessibility", label: "Accessibility" },
         { id: "faq", label: "FAQ" }
       ]}
     />

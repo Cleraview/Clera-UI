@@ -206,6 +206,16 @@ A component for critical user confirmations and irreversible actions.
 
     <br />
 
+    ## **Accessibility**
+
+    -   **Name**: the `title` names the dialog and the `description` describes it. Say what happens in the title, like `Delete this project?`.
+    -   **Focus**: focus moves into the dialog when it opens, stays inside while it is open and returns to the trigger when it closes.
+    -   **Actions**: name buttons by what they do, like `Delete project` and `Cancel`, never `Yes` and `No`.
+    -   **Closing**: Escape cancels. The close button is named `Close alert`.
+    -   **Motion**: the slide in is turned off when people prefer reduced motion.
+
+    <br />
+
     ## **FAQ**
 
     #### **When should I use AlertDialog instead of Dialog?**
@@ -278,6 +288,7 @@ A component for critical user confirmations and irreversible actions.
         { id: "installation", label: "Installation" },
         { id: "import", label: "Import" },
         { id: "api", label: "API" },
+        { id: "accessibility", label: "Accessibility" },
         { id: "faq", label: "FAQ" }
       ]}
     />

@@ -206,6 +206,14 @@ A component for accepting user input with predefined formatting. it is useful fo
 
     <br />
 
+    ## **Accessibility**
+
+    -   **Label**: `label` is required. It stays visible above the value and names the input.
+    -   **Format**: say the expected format in the description, like `MM/DD/YYYY`, because the mask alone is not announced.
+    -   **Errors**: inside `FormItem`, the error and description are linked to the input and the input is marked invalid.
+
+    <br />
+
     ## **FAQ**
 
     ### **What are the different preset types available?**
@@ -229,6 +237,7 @@ A component for accepting user input with predefined formatting. it is useful fo
         { id: "installation", label: "Installation" },
         { id: "import", label: "Import" },
         { id: "api", label: "API" },
+        { id: "accessibility", label: "Accessibility" },
         { id: "faq", label: "FAQ" }
       ]}
     />

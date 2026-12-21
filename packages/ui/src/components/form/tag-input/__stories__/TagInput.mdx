@@ -372,6 +372,16 @@ A `TagInput` collects several short values in one field. People type a value and
 
     <br />
 
+    ## **Accessibility**
+
+    -   **Label**: the visible `label` names the input. The list of tags is named after it, like `Skills tags`.
+    -   **Removing**: each remove button is named after its tag, like `Remove React`. Backspace in an empty input removes the last tag.
+    -   **Suggestions**: the input is a combobox. Use the arrow keys to move through suggestions and Enter to add one.
+    -   **Errors**: the message is linked to the input and the input is marked invalid.
+    -   **Motion**: the suggestion list does not zoom or fade when people prefer reduced motion.
+
+    <br />
+
     ## **FAQ**
 
     #### **1. How do I store numbers as tags?**
@@ -420,6 +430,7 @@ A `TagInput` collects several short values in one field. People type a value and
         { id: "installation", label: "Installation" },
         { id: "import", label: "Import" },
         { id: "api", label: "API" },
+        { id: "accessibility", label: "Accessibility" },
         { id: "faq", label: "FAQ" }
       ]}
     />

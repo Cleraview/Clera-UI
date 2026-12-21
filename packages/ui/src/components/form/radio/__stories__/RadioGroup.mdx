@@ -164,6 +164,14 @@ A component for selecting a single option from a set of choices. It is typically
 
     <br />
 
+    ## **Accessibility**
+
+    -   **Group name**: pass `aria-labelledby` with the id of a visible label that asks the question, like `Delivery speed`, or `aria-label` when there is none.
+    -   **Keyboard**: Tab moves into the group, the arrow keys move and pick between options.
+    -   **Errors**: show the error next to the group label and in text, not only as a red border.
+
+    <br />
+
     ## **FAQ**
 
     ### **What are the different states of radio buttons?**
@@ -235,6 +243,7 @@ A component for selecting a single option from a set of choices. It is typically
         { id: "installation", label: "Installation" },
         { id: "import", label: "Import" },
         { id: "api", label: "API" },
+        { id: "accessibility", label: "Accessibility" },
         { id: "options-api", label: "Options API" },
         { id: "faq", label: "FAQ" }
       ]}

@@ -393,6 +393,16 @@ It supports nested drill-down navigation, selection states (checkbox/radio), and
 
     <br />
 
+    ## **Accessibility**
+
+    -   **Trigger**: pass a real button with a visible label, or an `aria-label` for an icon-only one. It tells screen readers that it opens a menu and whether the menu is open.
+    -   **Keyboard**: the arrow keys move between items, Enter and Space pick an item, Escape closes the menu and returns focus to the trigger.
+    -   **Drill-down**: an item with children opens its list in place. The back item at the top is named `Back` and can be reached with the arrow keys like any other item.
+    -   **Items**: checkbox and radio items announce whether they are checked. Icons are hidden from screen readers, so the label carries the meaning.
+    -   **Motion**: the slide between levels is turned off when people prefer reduced motion.
+
+    <br />
+
     ## **FAQ**
 
     #### **1. How does the drill-down animation work?**
@@ -480,6 +490,7 @@ It supports nested drill-down navigation, selection states (checkbox/radio), and
             { id: "dropdownitemdef-type", label: "DropdownItemDef Type" }
           ]
         },
+        { id: "accessibility", label: "Accessibility" },
         { id: "faq", label: "FAQ" }
       ]}
     />

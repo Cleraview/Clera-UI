@@ -706,6 +706,15 @@ A `Command` is a powerful and flexible component for building command palettes, 
 
     <br />
 
+    ## **Accessibility**
+
+    -   **Name**: give `CommandDialog` a `title`, so the dialog has a name. Give the input a `placeholder` that says what people can search for.
+    -   **Keyboard**: typing filters the list, the arrow keys move between items and Enter picks one. In a dialog, Escape closes it and returns focus to where it was.
+    -   **List**: items are options in a list box, so screen readers announce the highlighted one while focus stays in the input. Separators and icons are hidden from screen readers.
+    -   **Shortcuts**: shortcuts shown next to items are hints. Make sure each one also works when focus is anywhere on the page, and never require one.
+
+    <br />
+
     ## **FAQ**
 
     #### **1. What's the difference between `Command` and `ComboBox`?**
@@ -1049,6 +1058,7 @@ A `Command` is a powerful and flexible component for building command palettes, 
             { id: "commandmenuitem-type", label: "CommandMenuItem Type" }
           ]
         },
+        { id: "accessibility", label: "Accessibility" },
         { id: "faq", label: "FAQ" }
       ]}
     />
