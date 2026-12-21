@@ -275,7 +275,7 @@ describe('Playground', () => {
           nodes: [{ target: ['button'], html: '<button></button>' }],
         },
       ],
-      passes: [{}],
+      passes: [],
       incomplete: [],
     })
     render(<Playground of={of} />)

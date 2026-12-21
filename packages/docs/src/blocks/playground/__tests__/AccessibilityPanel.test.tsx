@@ -1,35 +1,72 @@
 import React from 'react'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { AccessibilityPanel, HIGHLIGHT_OUTLINE } from '../AccessibilityPanel'
-import type { AccessibilityReport } from '../useAccessibilityCheck'
+import type {
+  AccessibilityReport,
+  AccessibilityRule,
+} from '../useAccessibilityCheck'
+
+const rule = (
+  id: string,
+  help: string,
+  impact?: AccessibilityRule['impact']
+): AccessibilityRule => ({
+  id,
+  help,
+  impact,
+  helpUrl: `https://example.com/${id}`,
+  nodes: [
+    {
+      target: `#${id}-target`,
+      html: `<button id="${id}-target"></button>`,
+      summary: impact ? `Fix ${id}` : '',
+    },
+  ],
+})
 
 const report: AccessibilityReport = {
-  passes: 12,
-  incomplete: 1,
   violations: [
-    {
-      id: 'button-name',
-      help: 'Buttons must have discernible text',
-      helpUrl: 'https://example.com/button-name',
-      impact: 'critical',
-      nodes: [
-        {
-          target: '#unnamed',
-          html: '<button id="unnamed"></button>',
-          summary: 'Element does not have inner text',
-        },
-      ],
-    },
+    rule('button-name', 'Buttons must have discernible text', 'critical'),
+  ],
+  passes: [
+    rule('aria-roles', 'ARIA roles used must conform to valid values'),
+    rule('image-alt', 'Images must have alternative text'),
+  ],
+  incomplete: [
+    rule('color-contrast', 'Elements must meet color contrast', 'serious'),
   ],
 }
 
+const renderPanel = (
+  props: Partial<React.ComponentProps<typeof AccessibilityPanel>> = {}
+) =>
+  render(
+    <AccessibilityPanel
+      status="done"
+      report={report}
+      onRerun={jest.fn()}
+      {...props}
+    />
+  )
+
 describe('AccessibilityPanel', () => {
-  it('summarizes the results and lists each violation', () => {
-    render(
-      <AccessibilityPanel status="done" report={report} onRerun={jest.fn()} />
-    )
+  it('announces a summary and opens on the violations tab', () => {
+    renderPanel()
     expect(screen.getByRole('status')).toHaveTextContent(
-      '1 violation, 12 passes, 1 to review'
+      '1 violation, 2 passes, 1 to review'
+    )
+    expect(screen.getByRole('tab', { name: /Violations/ })).toHaveAttribute(
+      'aria-selected',
+      'true'
+    )
+    expect(screen.getByRole('tab', { name: /Violations/ })).toHaveTextContent(
+      'Violations1'
+    )
+    expect(screen.getByRole('tab', { name: /Passes/ })).toHaveTextContent(
+      'Passes2'
+    )
+    expect(screen.getByRole('tab', { name: /Inconclusive/ })).toHaveTextContent(
+      'Inconclusive1'
     )
     expect(
       screen.getByText('Buttons must have discernible text')
@@ -41,16 +78,42 @@ describe('AccessibilityPanel', () => {
     ).toHaveAttribute('href', 'https://example.com/button-name')
   })
 
-  it('outlines the failing element while its target is hovered or focused', () => {
+  it('switches between violations, passes and inconclusive results', () => {
+    renderPanel()
+    fireEvent.click(screen.getByRole('tab', { name: /Passes/ }))
+    expect(screen.getByRole('tabpanel')).toHaveAttribute(
+      'aria-labelledby',
+      screen.getByRole('tab', { name: /Passes/ }).id
+    )
+    expect(
+      screen.getByText('Images must have alternative text')
+    ).toBeInTheDocument()
+    expect(
+      screen.queryByText('Buttons must have discernible text')
+    ).not.toBeInTheDocument()
+
+    const passes = screen.getByRole('tab', { name: /Passes/ })
+    passes.focus()
+    fireEvent.keyDown(passes, { key: 'ArrowRight' })
+    const inconclusive = screen.getByRole('tab', { name: /Inconclusive/ })
+    expect(inconclusive).toHaveAttribute('aria-selected', 'true')
+    expect(inconclusive).toHaveFocus()
+    expect(
+      screen.getByText('Elements must meet color contrast')
+    ).toBeInTheDocument()
+
+    fireEvent.keyDown(inconclusive, { key: 'Home' })
+    expect(screen.getByRole('tab', { name: /Violations/ })).toHaveFocus()
+  })
+
+  it('outlines the element while its row is hovered or focused', () => {
     const target = document.createElement('button')
-    target.id = 'unnamed'
+    target.id = 'button-name-target'
     target.style.outline = 'none'
     document.body.append(target)
-    render(
-      <AccessibilityPanel status="done" report={report} onRerun={jest.fn()} />
-    )
+    renderPanel()
     const item = screen.getByRole('button', {
-      name: '<button id="unnamed"></button>',
+      name: '<button id="button-name-target"></button>',
     })
     fireEvent.mouseEnter(item)
     expect(target.style.outline).toBe(HIGHLIGHT_OUTLINE)
@@ -63,23 +126,20 @@ describe('AccessibilityPanel', () => {
     target.remove()
   })
 
-  it('shows an empty state when nothing fails', () => {
-    render(
-      <AccessibilityPanel
-        status="done"
-        report={{ ...report, violations: [] }}
-        onRerun={jest.fn()}
-      />
-    )
+  it('shows an empty state for a tab without results', () => {
+    renderPanel({ report: { ...report, violations: [], incomplete: [] } })
     expect(screen.getByText('No violations found')).toBeInTheDocument()
-    expect(screen.getByRole('status')).toHaveTextContent('0 violations')
+    fireEvent.click(screen.getByRole('tab', { name: /Inconclusive/ }))
+    expect(screen.getByText('Nothing to review')).toBeInTheDocument()
   })
 
   it('shows progress and errors and runs again on request', () => {
     const onRerun = jest.fn()
-    const { rerender } = render(
-      <AccessibilityPanel status="running" onRerun={onRerun} />
-    )
+    const { rerender } = renderPanel({
+      status: 'running',
+      report: undefined,
+      onRerun,
+    })
     expect(screen.getByRole('status')).toHaveTextContent('Checking the preview')
     expect(screen.getByRole('button', { name: 'Run again' })).toBeDisabled()
     rerender(

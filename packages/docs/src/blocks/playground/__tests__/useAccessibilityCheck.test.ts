@@ -15,11 +15,15 @@ jest.mock('axe-core', () => ({
 const results = (violations: Partial<AxeResults['violations'][number]>[]) =>
   ({
     violations,
-    passes: [{}, {}, {}],
-    incomplete: [{}],
+    passes: [
+      violation('pass-a', null),
+      violation('pass-b', null),
+      violation('pass-c', null),
+    ],
+    incomplete: [violation('color-contrast', 'serious')],
   }) as unknown as AxeResults
 
-const violation = (id: string, impact: string) => ({
+const violation = (id: string, impact: string | null) => ({
   id,
   impact,
   help: `${id} help`,
@@ -61,8 +65,13 @@ describe('toReport', () => {
       html: '<button></button>',
       summary: 'Fix this',
     })
-    expect(report.passes).toBe(3)
-    expect(report.incomplete).toBe(1)
+    expect(report.passes.map(item => item.id)).toEqual([
+      'pass-a',
+      'pass-b',
+      'pass-c',
+    ])
+    expect(report.passes[0].impact).toBeUndefined()
+    expect(report.incomplete[0].id).toBe('color-contrast')
   })
 })
 
@@ -87,7 +96,9 @@ describe('useAccessibilityCheck', () => {
     await flush()
     expect(mockRun).toHaveBeenCalledWith(
       element,
-      expect.objectContaining({ resultTypes: ['violations'] })
+      expect.objectContaining({
+        runOnly: expect.objectContaining({ type: 'tag' }),
+      })
     )
     expect(result.current.status).toBe('done')
     expect(result.current.report?.violations).toHaveLength(1)

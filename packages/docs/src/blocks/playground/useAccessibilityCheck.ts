@@ -19,18 +19,18 @@ export interface AccessibilityNode {
   summary: string
 }
 
-export interface AccessibilityViolation {
+export interface AccessibilityRule {
   id: string
   help: string
   helpUrl: string
-  impact: AccessibilityImpact
+  impact?: AccessibilityImpact
   nodes: AccessibilityNode[]
 }
 
 export interface AccessibilityReport {
-  violations: AccessibilityViolation[]
-  passes: number
-  incomplete: number
+  violations: AccessibilityRule[]
+  passes: AccessibilityRule[]
+  incomplete: AccessibilityRule[]
 }
 
 export type AccessibilityStatus = 'idle' | 'running' | 'done' | 'error'
@@ -49,24 +49,28 @@ const IMPACT_ORDER: AccessibilityImpact[] = [
   'minor',
 ]
 
-export const toReport = (results: AxeResults): AccessibilityReport => ({
-  violations: results.violations
-    .map(violation => ({
-      id: violation.id,
-      help: violation.help,
-      helpUrl: violation.helpUrl,
-      impact: violation.impact ?? 'minor',
-      nodes: violation.nodes.map(node => ({
+const impactRank = (impact?: AccessibilityImpact) =>
+  impact ? IMPACT_ORDER.indexOf(impact) : IMPACT_ORDER.length
+
+const toRules = (results: AxeResults['violations']): AccessibilityRule[] =>
+  results
+    .map(result => ({
+      id: result.id,
+      help: result.help,
+      helpUrl: result.helpUrl,
+      impact: result.impact ?? undefined,
+      nodes: result.nodes.map(node => ({
         target: node.target.map(String).join(' '),
         html: node.html,
         summary: node.failureSummary ?? '',
       })),
     }))
-    .sort(
-      (a, b) => IMPACT_ORDER.indexOf(a.impact) - IMPACT_ORDER.indexOf(b.impact)
-    ),
-  passes: results.passes.length,
-  incomplete: results.incomplete.length,
+    .sort((a, b) => impactRank(a.impact) - impactRank(b.impact))
+
+export const toReport = (results: AxeResults): AccessibilityReport => ({
+  violations: toRules(results.violations),
+  passes: toRules(results.passes),
+  incomplete: toRules(results.incomplete),
 })
 
 let queue: Promise<unknown> = Promise.resolve()
@@ -75,7 +79,6 @@ const runAxe = (element: HTMLElement) => {
   const next = queue.then(() =>
     axe.run(element, {
       runOnly: { type: 'tag', values: ACCESSIBILITY_TAGS },
-      resultTypes: ['violations'],
     })
   )
   queue = next.catch(() => undefined)
