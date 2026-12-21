@@ -9,4 +9,5 @@ export interface BaseChartProps extends ChartLoadingProps {
   onReady?: (chart: ECharts) => void
   className?: string
   style?: CSSProperties
+  'aria-label'?: string
 }

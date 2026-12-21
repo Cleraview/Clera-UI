@@ -76,6 +76,7 @@ export const Pie: React.FC<PieProps> = ({
   onSliceClick,
   onReady,
   className,
+  'aria-label': ariaLabel,
   style,
 }) => {
   const instanceRef = useRef<ECharts | null>(null)
@@ -276,7 +277,7 @@ export const Pie: React.FC<PieProps> = ({
   return (
     <div className={cn(styles.root, className)} style={style}>
       <ChartShell
-        label="Pie chart"
+        label={ariaLabel ?? 'Pie chart'}
         testId="pie-chart"
         containerRef={containerRef}
         height={height}

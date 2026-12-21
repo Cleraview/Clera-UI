@@ -51,6 +51,7 @@ export const MultiXLine: React.FC<MultiXLineProps> = ({
   emptyMessage = 'No data',
   onReady,
   className,
+  'aria-label': ariaLabel,
   style,
 }) => {
   const buildOption = useCallback(
@@ -98,7 +99,7 @@ export const MultiXLine: React.FC<MultiXLineProps> = ({
 
   return (
     <ChartShell
-      label="Multiple x-axis line chart"
+      label={ariaLabel ?? 'Multiple x-axis line chart'}
       testId="multi-x-line-chart"
       containerRef={containerRef}
       height={height}

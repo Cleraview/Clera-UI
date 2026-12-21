@@ -179,6 +179,15 @@ const meta: Meta<typeof Radar> = {
       description: 'Fine-grained legend styling.',
       table: { type: { summary: 'LegendStyleOverrides' } },
     },
+    'aria-label': {
+      control: 'text',
+      description:
+        'Accessible name of the chart. Describe what it shows and the key takeaway, because screen readers cannot read the canvas.',
+      table: {
+        type: { summary: 'string' },
+        defaultValue: { summary: "'Radar chart'" },
+      },
+    },
     height: {
       control: 'number',
       description: 'Chart height in px or any CSS length.',

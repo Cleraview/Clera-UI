@@ -98,6 +98,7 @@ export const Bar: React.FC<BarProps> = ({
   onBrushSelect,
   onReady,
   className,
+  'aria-label': ariaLabel,
   style,
 }) => {
   const isHorizontal = direction === 'horizontal'
@@ -348,7 +349,7 @@ export const Bar: React.FC<BarProps> = ({
 
   return (
     <ChartShell
-      label="Bar chart"
+      label={ariaLabel ?? 'Bar chart'}
       testId="bar-chart"
       containerRef={containerRef}
       height={height}

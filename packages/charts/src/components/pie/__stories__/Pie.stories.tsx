@@ -293,6 +293,15 @@ const meta: Meta<typeof Pie> = {
         defaultValue: { summary: 'true' },
       },
     },
+    'aria-label': {
+      control: 'text',
+      description:
+        'Accessible name of the chart. Describe what it shows and the key takeaway, because screen readers cannot read the canvas.',
+      table: {
+        type: { summary: 'string' },
+        defaultValue: { summary: "'Pie chart'" },
+      },
+    },
     height: {
       control: 'number',
       description: 'Chart height in px or any CSS length.',

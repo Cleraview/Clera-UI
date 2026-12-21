@@ -84,6 +84,7 @@ export const Scatter: React.FC<ScatterProps> = ({
   onPointClick,
   onReady,
   className,
+  'aria-label': ariaLabel,
   style,
 }) => {
   const panelCount = useMemo(() => panelCountOf(series), [series])
@@ -188,7 +189,7 @@ export const Scatter: React.FC<ScatterProps> = ({
 
   return (
     <ChartShell
-      label="Scatter chart"
+      label={ariaLabel ?? 'Scatter chart'}
       testId="scatter-chart"
       containerRef={containerRef}
       height={resolvedHeight}

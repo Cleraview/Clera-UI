@@ -58,6 +58,7 @@ export const Radar: React.FC<RadarProps> = ({
   onSeriesClick,
   onReady,
   className,
+  'aria-label': ariaLabel,
   style,
 }) => {
   const buildOption = useCallback(
@@ -130,7 +131,7 @@ export const Radar: React.FC<RadarProps> = ({
 
   return (
     <ChartShell
-      label="Radar chart"
+      label={ariaLabel ?? 'Radar chart'}
       testId="radar-chart"
       containerRef={containerRef}
       height={height}

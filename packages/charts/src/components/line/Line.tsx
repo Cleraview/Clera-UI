@@ -89,6 +89,7 @@ export const Line: React.FC<LineProps> = ({
   onPointClick,
   onReady,
   className,
+  'aria-label': ariaLabel,
   style,
 }) => {
   const buildOption = useCallback(
@@ -195,7 +196,7 @@ export const Line: React.FC<LineProps> = ({
 
   return (
     <ChartShell
-      label="Line chart"
+      label={ariaLabel ?? 'Line chart'}
       testId="line-chart"
       containerRef={containerRef}
       height={height}

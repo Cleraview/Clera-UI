@@ -190,6 +190,15 @@ const meta: Meta<typeof PolarBar> = {
         'Fine-grained legend styling: `itemWidth`/`itemHeight`/`itemGap`, `fontSize`/`fontWeight`/`textColor`, `inactiveColor`, `backgroundColor`/`borderColor`/`borderWidth`/`borderRadius`/`padding`.',
       table: { type: { summary: 'LegendStyleOverrides' } },
     },
+    'aria-label': {
+      control: 'text',
+      description:
+        'Accessible name of the chart. Describe what it shows and the key takeaway, because screen readers cannot read the canvas.',
+      table: {
+        type: { summary: 'string' },
+        defaultValue: { summary: "'Polar bar chart'" },
+      },
+    },
     height: {
       control: 'number',
       description: 'Chart height in px or any CSS length.',

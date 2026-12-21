@@ -60,6 +60,7 @@ export const PolarBar: React.FC<PolarBarProps> = ({
   onBarClick,
   onReady,
   className,
+  'aria-label': ariaLabel,
   style,
 }) => {
   const buildOption = useCallback(
@@ -136,7 +137,7 @@ export const PolarBar: React.FC<PolarBarProps> = ({
 
   return (
     <ChartShell
-      label="Polar bar chart"
+      label={ariaLabel ?? 'Polar bar chart'}
       testId="polar-bar-chart"
       containerRef={containerRef}
       height={height}

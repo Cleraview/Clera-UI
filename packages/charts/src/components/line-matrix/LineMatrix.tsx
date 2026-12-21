@@ -50,6 +50,7 @@ export const LineMatrix: React.FC<LineMatrixProps> = ({
   emptyMessage = 'No data',
   onReady,
   className,
+  'aria-label': ariaLabel,
   style,
 }) => {
   const buildOption = useCallback(
@@ -95,7 +96,7 @@ export const LineMatrix: React.FC<LineMatrixProps> = ({
 
   return (
     <ChartShell
-      label="Line matrix chart"
+      label={ariaLabel ?? 'Line matrix chart'}
       testId="line-matrix-chart"
       containerRef={containerRef}
       height={height}

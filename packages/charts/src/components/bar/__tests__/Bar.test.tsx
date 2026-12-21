@@ -75,6 +75,13 @@ describe('components/charts/Bar', () => {
     expect(container).toHaveAttribute('data-testid', 'bar-chart')
   })
 
+  it('uses the aria-label prop as the chart name', () => {
+    render(<Bar data={sample} aria-label="Monthly revenue by region" />)
+    expect(
+      screen.getByRole('img', { name: 'Monthly revenue by region' })
+    ).toBeInTheDocument()
+  })
+
   it('initialises echarts on mount with the container element', () => {
     render(<Bar data={sample} />)
     expect(echarts.init).toHaveBeenCalledTimes(1)

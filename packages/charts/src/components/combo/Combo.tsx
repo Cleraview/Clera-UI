@@ -67,6 +67,7 @@ export const Combo: React.FC<ComboProps> = ({
   emptyMessage = 'No data',
   onReady,
   className,
+  'aria-label': ariaLabel,
   style,
 }) => {
   const pie = useMemo<ComboSummaryPie | undefined>(
@@ -241,7 +242,7 @@ export const Combo: React.FC<ComboProps> = ({
 
   return (
     <ChartShell
-      label="Combo chart"
+      label={ariaLabel ?? 'Combo chart'}
       testId="combo-chart"
       containerRef={containerRef}
       height={height}

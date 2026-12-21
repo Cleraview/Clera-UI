@@ -50,6 +50,7 @@ export const LinePanels: React.FC<LinePanelsProps> = ({
   emptyMessage = 'No data',
   onReady,
   className,
+  'aria-label': ariaLabel,
   style,
 }) => {
   const buildOption = useCallback(
@@ -95,7 +96,7 @@ export const LinePanels: React.FC<LinePanelsProps> = ({
 
   return (
     <ChartShell
-      label="Stacked line panels chart"
+      label={ariaLabel ?? 'Stacked line panels chart'}
       testId="line-panels-chart"
       containerRef={containerRef}
       height={height}
