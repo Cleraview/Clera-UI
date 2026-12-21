@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { useState } from 'react'
 import { action } from 'storybook/actions'
 import { FiHeart } from 'react-icons/fi'
+import { MdRefresh } from 'react-icons/md'
 import { Button } from '@/components/button'
 import { useBurst } from '@/hooks/use-burst'
 import { cn } from '@/utils/tailwind/tailwind'
@@ -79,11 +80,11 @@ const meta: Meta<typeof Animate> = {
       control: { type: 'select' },
       options: ANIMATE_PRESETS,
       description:
-        'The enter and exit animation. `fade` changes opacity, `scale` grows from slightly smaller, `pop` springs in from half size, and the `slide` presets move in from the named direction.',
+        'The animation. `fade` changes opacity, `scale` grows from slightly smaller, `pop` springs in from half size, and the `slide` presets move in from the named direction. `spin` rotates the content for as long as it is shown, for a running task, and fades out on exit.',
       table: {
         type: {
           summary:
-            "'fade' | 'scale' | 'pop' | 'slide-up' | 'slide-down' | 'slide-left' | 'slide-right'",
+            "'fade' | 'scale' | 'pop' | 'slide-up' | 'slide-down' | 'slide-left' | 'slide-right' | 'spin'",
         },
         defaultValue: { summary: "'fade'" },
       },
@@ -208,7 +209,7 @@ const PresetsDemo = ({
         {show ? 'Hide all' : 'Show all'}
       </Button>
       <div className="grid min-h-48 grid-cols-4 gap-space-sm">
-        {ANIMATE_PRESETS.map(preset => (
+        {ANIMATE_PRESETS.filter(preset => preset !== 'spin').map(preset => (
           <Animate
             key={preset}
             preset={preset}
@@ -234,6 +235,47 @@ export const Presets: Story = {
       description: {
         story:
           'Every preset side by side. Exits are shorter than entrances and use an accelerating curve, so leaving content gets out of the way quickly.',
+      },
+    },
+  },
+}
+
+const SpinDemo = () => {
+  const [running, setRunning] = useState(false)
+  const run = () => {
+    setRunning(true)
+    setTimeout(() => setRunning(false), 1500)
+  }
+  return (
+    <Button
+      size="sm"
+      variant="outlineLight"
+      disabled={running}
+      onClick={run}
+      icon={
+        running ? (
+          <Animate asChild preset="spin">
+            <MdRefresh aria-hidden className="size-4" />
+          </Animate>
+        ) : (
+          <MdRefresh aria-hidden className="size-4" />
+        )
+      }
+    >
+      {running ? 'Checking' : 'Run again'}
+    </Button>
+  )
+}
+
+export const Spin: Story = {
+  render: () => <SpinDemo />,
+  parameters: {
+    controls: { disable: true },
+    chromatic: { disableSnapshot: true },
+    docs: {
+      description: {
+        story:
+          'The `spin` preset rotates its content for as long as it is shown. Use it on an icon while a task runs and change the label too, because reduced motion turns the rotation off.',
       },
     },
   },

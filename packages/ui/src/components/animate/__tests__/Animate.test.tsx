@@ -19,6 +19,24 @@ describe('components/Animate', () => {
     expect(node.className).toContain('[--ds-motion-y:8px]')
   })
 
+  it('spins for as long as it is shown and fades out on exit', () => {
+    const { rerender } = render(
+      <Animate preset="spin" data-testid="animate">
+        Hello
+      </Animate>
+    )
+    const node = screen.getByTestId('animate')
+    expect(node.className).toContain('animate-spin')
+    expect(node.className).toContain('motion-reduce:animate-none!')
+    rerender(
+      <Animate preset="spin" show={false} data-testid="animate">
+        Hello
+      </Animate>
+    )
+    expect(node).toHaveAttribute('data-state', 'exiting')
+    expect(node.className).toContain('data-[state=exiting]:animate-ds-fade-out')
+  })
+
   it('keeps the element until the exit animation ends, then calls onExited', () => {
     const onExited = jest.fn()
     const { rerender } = render(

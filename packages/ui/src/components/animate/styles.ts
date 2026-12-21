@@ -8,6 +8,7 @@ export const ANIMATE_PRESETS = [
   'slide-down',
   'slide-left',
   'slide-right',
+  'spin',
 ] as const
 
 const slide =
@@ -25,6 +26,7 @@ export const styles = {
         'slide-down': `${slide} [--ds-motion-y:-8px]`,
         'slide-left': `${slide} [--ds-motion-x:8px]`,
         'slide-right': `${slide} [--ds-motion-x:-8px]`,
+        spin: 'animate-spin data-[state=exiting]:animate-ds-fade-out',
       },
     },
     defaultVariants: { preset: 'fade' },

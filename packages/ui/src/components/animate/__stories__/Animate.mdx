@@ -1,9 +1,33 @@
-import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
-import { MdTerminal } from "react-icons/md"
-import * as AnimateStories from "./Animate.stories"
-import { animatedNumberArgTypes, burstArgTypes } from "@/components/animate/__stories__/animateArgTypes"
-import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
-import { CustomTimingPreview, DecorativeMotionPreview, LiveCountScene, PurposefulMotionPreview, SavedNoticeScene, SharedTimingPreview } from "@/components/animate/__stories__/animateUsage"
+import { Meta, Story, Source } from '@storybook/addon-docs/blocks'
+import { MdTerminal } from 'react-icons/md'
+import * as AnimateStories from './Animate.stories'
+import {
+  animatedNumberArgTypes,
+  burstArgTypes,
+} from '@/components/animate/__stories__/animateArgTypes'
+import {
+  Canvas,
+  CodeBlock,
+  Do,
+  DocInfo,
+  DocsLayout,
+  DocTab,
+  DocTabs,
+  DoDont,
+  Dont,
+  Playground,
+  PropsTable,
+  TableOfContents,
+  UsageScene,
+} from '@clera/docs'
+import {
+  CustomTimingPreview,
+  DecorativeMotionPreview,
+  LiveCountScene,
+  PurposefulMotionPreview,
+  SavedNoticeScene,
+  SharedTimingPreview,
+} from '@/components/animate/__stories__/animateUsage'
 
 <Meta title="Components/Animate" of={AnimateStories} />
 
@@ -42,7 +66,7 @@ Enter and exit animations, rolling numbers and a burst effect, built on CSS and 
 
     ## **Presets**
 
-    `fade`, `scale`, `pop`, `slide-up`, `slide-down`, `slide-left` and `slide-right`.
+    `fade`, `scale`, `pop`, `slide-up`, `slide-down`, `slide-left` and `slide-right` animate content in and out. `spin` loops instead, see below.
 
     <Canvas>
       <Canvas.Story>
@@ -54,6 +78,35 @@ Enter and exit animations, rolling numbers and a burst effect, built on CSS and 
           <Animate show={show} preset="slide-up">
             Saved
           </Animate>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **Spin**
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AnimateStories.Spin} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Button
+            disabled={running}
+            icon={
+              running ? (
+                <Animate asChild preset="spin">
+                  <MdRefresh aria-hidden className="size-4" />
+                </Animate>
+              ) : (
+                <MdRefresh aria-hidden className="size-4" />
+              )
+            }
+          >
+            {running ? 'Checking' : 'Run again'}
+          </Button>
         `} />
       </Canvas.Source>
     </Canvas>
@@ -144,6 +197,7 @@ Enter and exit animations, rolling numbers and a burst effect, built on CSS and 
         `} />
       </Canvas.Source>
     </Canvas>
+
   </div>
 
   <div>
@@ -151,6 +205,7 @@ Enter and exit animations, rolling numbers and a burst effect, built on CSS and 
       items={[
         { id: "default", label: "Default" },
         { id: "presets", label: "Presets" },
+        { id: "spin", label: "Spin" },
         { id: "staggered", label: "Staggered" },
         { id: "rolling-number", label: "Rolling Number" },
         { id: "like-button", label: "Like Button" }
@@ -232,6 +287,7 @@ Enter and exit animations, rolling numbers and a burst effect, built on CSS and 
     -   Content that is leaving gets `aria-hidden`, so screen readers skip it.
     -   `Burst` is decoration and is always hidden from screen readers. Give the control that fires it a proper name and state, like `aria-pressed`.
     -   Keep motion short and tied to something the user did or needs to notice.
+
   </div>
 
   <div>
@@ -323,6 +379,7 @@ Enter and exit animations, rolling numbers and a burst effect, built on CSS and 
     -   Keep motion short. Use the default `duration` unless there is a reason to change it.
     -   Pick presets that match the direction of the change, like `slide-down` for something that drops in from the top.
     -   Never turn off the reduced motion handling. People who ask for less motion get none.
+
   </div>
 
   <div>
