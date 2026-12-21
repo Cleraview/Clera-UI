@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { act, render, screen } from '@testing-library/react'
 import userEventLib from '@testing-library/user-event'
 import { Dropdown } from '..'
 
@@ -35,7 +35,7 @@ describe('components/Dropdown', () => {
     const item = await screen.findByRole('menuitemcheckbox', {
       name: 'Show grid',
     })
-    item.focus()
+    act(() => item.focus())
     await userEvent.keyboard('{Enter}')
     expect(onCheckedChange).toHaveBeenCalledTimes(1)
     expect(onCheckedChange).toHaveBeenCalledWith(false)

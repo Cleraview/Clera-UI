@@ -63,7 +63,6 @@ describe('utils/tailwind (cn)', () => {
   it('should remove duplication classes', () => {
     const classes = cn('text-ds-default text-label-md text-ds-destructive')
 
-    console.log(classes)
     expect(classes).toMatch(/text-label-md/)
     expect(classes).toMatch(/text-ds-destructive/)
     expect(classes).not.toMatch(/text-ds-default/)

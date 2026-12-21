@@ -1,8 +1,11 @@
-import { render } from '@testing-library/react'
+import { act, render } from '@testing-library/react'
 import { Card } from '@/components/card'
 import { axe } from '@/test-utils/axe'
 
 const image = { src: '/report.jpg', width: 400, height: 240 }
+
+const settleLinks = () =>
+  act(() => new Promise(resolve => setTimeout(resolve, 10)))
 
 describe('components/card accessibility', () => {
   it('has no violations for a clickable card with a thumbnail', async () => {
@@ -17,6 +20,7 @@ describe('components/card accessibility', () => {
         badge={{ label: 'Agile' }}
       />
     )
+    await settleLinks()
     expect(await axe(container)).toHaveNoViolations()
   })
 
@@ -29,6 +33,7 @@ describe('components/card accessibility', () => {
         </Card.Content>
       </Card>
     )
+    await settleLinks()
     expect(await axe(container)).toHaveNoViolations()
   })
 })

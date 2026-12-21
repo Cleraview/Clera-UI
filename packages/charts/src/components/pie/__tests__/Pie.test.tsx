@@ -325,7 +325,7 @@ describe('components/charts/Pie', () => {
       />
     )
     const handler = mockChart.on.mock.calls.find(c => c[0] === 'click')?.[1]
-    handler?.({ seriesIndex: 0, name: 'A', dataIndex: 0 })
+    act(() => handler?.({ seriesIndex: 0, name: 'A', dataIndex: 0 }))
     const actions = mockChart.dispatchAction.mock.calls.map(c => c[0])
     expect(actions).toContainEqual(
       expect.objectContaining({ type: 'unselect', seriesIndex: 1 })

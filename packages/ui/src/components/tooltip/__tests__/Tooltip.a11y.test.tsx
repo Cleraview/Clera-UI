@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react'
+import { act, render } from '@testing-library/react'
 import { Tooltip } from '@/components/tooltip/Tooltip'
 import { axe } from '@/test-utils/axe'
 
@@ -21,6 +21,7 @@ describe('components/tooltip accessibility', () => {
         <button type="button">Download</button>
       </Tooltip>
     )
+    await act(async () => {})
     expect(await axe(document.body)).toHaveNoViolations()
   })
 })
