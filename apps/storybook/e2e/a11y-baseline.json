@@ -22,47 +22,5 @@
   ],
   "components-pagination--custom-arrows-and-pages light": [
     "label-content-name-mismatch"
-  ],
-  "components-progress-progress-bar--default dark": [
-    "aria-progressbar-name"
-  ],
-  "components-progress-progress-bar--default light": [
-    "aria-progressbar-name"
-  ],
-  "components-progress-progress-bar--sizes dark": [
-    "aria-progressbar-name"
-  ],
-  "components-progress-progress-bar--sizes light": [
-    "aria-progressbar-name"
-  ],
-  "components-progress-progress-bar--variants dark": [
-    "aria-progressbar-name"
-  ],
-  "components-progress-progress-bar--variants light": [
-    "aria-progressbar-name"
-  ],
-  "components-progress-progress-border--indeterminate dark": [
-    "nested-interactive"
-  ],
-  "components-progress-progress-border--indeterminate light": [
-    "nested-interactive"
-  ],
-  "components-progress-progress-border--shapes dark": [
-    "nested-interactive"
-  ],
-  "components-progress-progress-border--shapes light": [
-    "nested-interactive"
-  ],
-  "components-progress-progress-circle--sizes dark": [
-    "aria-progressbar-name"
-  ],
-  "components-progress-progress-circle--sizes light": [
-    "aria-progressbar-name"
-  ],
-  "components-progress-progress-circle--variants dark": [
-    "aria-progressbar-name"
-  ],
-  "components-progress-progress-circle--variants light": [
-    "aria-progressbar-name"
   ]
 }
