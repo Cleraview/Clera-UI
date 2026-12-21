@@ -89,7 +89,9 @@ export const CommandMenu: React.FC<CommandMenuProps> = ({
                         disabled={disabled}
                         isSelected={Boolean(id === selectedValue) && selectable}
                       >
-                        {Icon && <Icon className={styles.menu.itemIcon} />}
+                        {Icon && (
+                          <Icon aria-hidden className={styles.menu.itemIcon} />
+                        )}
                         <span>{label}</span>
                         <div className={styles.menu.itemContent}>
                           {shortcut && (
@@ -98,7 +100,10 @@ export const CommandMenu: React.FC<CommandMenuProps> = ({
                             </kbd>
                           )}
                           {id === selectedValue && selectable && FiCheck && (
-                            <FiCheck className={styles.menu.checkIcon} />
+                            <FiCheck
+                              aria-hidden
+                              className={styles.menu.checkIcon}
+                            />
                           )}
                         </div>
                       </CommandItem>

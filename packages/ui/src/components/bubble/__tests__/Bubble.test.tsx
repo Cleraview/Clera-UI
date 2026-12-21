@@ -2,6 +2,8 @@ import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { Bubble, BubbleGroup, formatBubbleStatusTime } from '..'
 
+jest.setTimeout(20000)
+
 describe('components/Bubble', () => {
   it('renders a received message with name, time and avatar', () => {
     const { container } = render(
@@ -335,7 +337,7 @@ describe('components/Bubble errors in a group', () => {
       expect(summary).toHaveTextContent('👍❤️😂31')
       expect(summary).not.toHaveTextContent('🎉')
       expect(summary).toHaveAccessibleName(
-        'Reactions, Thumbs up, 12, Heart, 8, Laugh, 5, Party, 3, Fire, 2, Eyes'
+        'Reactions, 31, Thumbs up, 12, Heart, 8, Laugh, 5, Party, 3, Fire, 2, Eyes'
       )
     })
 

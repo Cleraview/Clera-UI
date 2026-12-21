@@ -234,7 +234,11 @@ export const BubbleReactions = ({
       (sum, reaction) => sum + countOf(reaction),
       0
     )
-    const accessibleName = [label, ...reactions.map(describeReaction)]
+    const accessibleName = [
+      label,
+      total > 1 ? formatReactionCount(total) : null,
+      ...reactions.map(describeReaction),
+    ]
       .filter(Boolean)
       .join(', ')
 

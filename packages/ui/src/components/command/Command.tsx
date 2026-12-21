@@ -58,7 +58,7 @@ export const CommandInput = forwardRef<
   CommandInputProps
 >(({ className, ...props }, ref) => (
   <div className={styles.input.wrapper}>
-    {FiSearch && <FiSearch className={styles.input.icon} />}
+    {FiSearch && <FiSearch aria-hidden className={styles.input.icon} />}
     <CommandPrimitive.Input
       ref={ref}
       className={cn(styles.input.field, className)}
@@ -114,6 +114,7 @@ export const CommandSeparator = forwardRef<
 >(({ className, ...props }, ref) => (
   <CommandPrimitive.Separator
     ref={ref}
+    aria-hidden
     className={cn(styles.separator, className)}
     {...props}
   />

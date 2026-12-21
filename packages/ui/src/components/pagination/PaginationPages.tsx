@@ -148,6 +148,15 @@ export const PaginationPages = ({
           : []),
       ]
 
+  const stepName = (step: Step) => {
+    if (navigation === 'icon' || typeof step.label !== 'string')
+      return step.ariaLabel
+    const shown = step.label.trim().toLowerCase()
+    return step.ariaLabel.toLowerCase().includes(shown)
+      ? step.ariaLabel
+      : undefined
+  }
+
   const renderStep = (step: Step) => (
     <PaginationItem key={step.key}>
       <PageControl
@@ -155,7 +164,7 @@ export const PaginationPages = ({
         look={look}
         disabled={step.disabled}
         page={navigation === 'icon'}
-        label={step.ariaLabel}
+        label={stepName(step)}
       >
         {navigation === 'icon' ? (
           step.icon
