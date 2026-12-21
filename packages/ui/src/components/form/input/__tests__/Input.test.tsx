@@ -47,21 +47,43 @@ describe('components/form/Input', () => {
     expect(input).toHaveValue('')
   })
 
-  it('applies disabled state', () => {
+  it('keeps its label as the name when disabled', () => {
     render(<Input id="disabled" label="Username" disabled />)
-    const input = screen.getByLabelText('Disabled')
+    const input = screen.getByRole('textbox', { name: 'Username' })
     expect(input).toBeDisabled()
+    expect(screen.queryByText('Disabled')).not.toBeInTheDocument()
   })
 
-  it('applies readOnly state', () => {
+  it('keeps its label as the name when read only', () => {
     render(<Input id="readonly" label="Username" readOnly />)
-    const input = screen.getByLabelText('Read Only')
+    const input = screen.getByRole('textbox', { name: 'Username' })
     expect(input).toHaveAttribute('readOnly')
+    expect(screen.queryByText('Read Only')).not.toBeInTheDocument()
   })
 
-  it('renders required asterisk when required', () => {
+  it('marks a required field without reading the asterisk', () => {
     render(<Input id="email" label="Email" required />)
-    expect(screen.getAllByText('*')).toHaveLength(2)
+    const input = screen.getByRole('textbox', { name: 'Email' })
+    expect(input).toBeRequired()
+    const stars = screen.getAllByText('*')
+    expect(stars).toHaveLength(2)
+    stars.forEach(star => expect(star).toHaveAttribute('aria-hidden', 'true'))
+  })
+
+  it('marks the field invalid when it has an error', () => {
+    render(<Input id="email" label="Email" hasError />)
+    expect(screen.getByRole('textbox', { name: 'Email' })).toHaveAttribute(
+      'aria-invalid',
+      'true'
+    )
+  })
+
+  it('hides the outline notch from screen readers', () => {
+    const { container } = render(<Input id="email" label="Email" />)
+    expect(container.querySelector('fieldset')).toHaveAttribute(
+      'aria-hidden',
+      'true'
+    )
   })
 
   it('handles value change and calls onChange', () => {

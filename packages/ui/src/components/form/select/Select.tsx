@@ -29,6 +29,8 @@ export type SelectProps = {
   className?: string
   onChange?: (value: string) => void
   onBlur?: () => void
+  'aria-label'?: string
+  'aria-describedby'?: string
 }
 
 export const Select: FC<SelectProps> = ({
@@ -46,10 +48,12 @@ export const Select: FC<SelectProps> = ({
   defaultValue,
   onChange,
   onBlur,
+  'aria-label': ariaLabel,
+  'aria-describedby': ariaDescribedBy,
 }) => {
   const autoId = useId()
   const inputId = idProp ?? autoId
-  const placeholder = disabled ? 'Disabled' : readOnly ? 'Read Only' : label
+  const placeholder = label
   const [focused, setFocused] = useState(false)
   const [hasFocus, setHasFocus] = useState(false)
   const [uncontrolledFilled, setUncontrolledFilled] = useState(
@@ -93,6 +97,10 @@ export const Select: FC<SelectProps> = ({
       >
         <SelectPrimitive.Trigger
           id={inputId}
+          aria-label={ariaLabel}
+          aria-describedby={ariaDescribedBy}
+          aria-invalid={hasError || undefined}
+          aria-required={required || undefined}
           className={triggerClass({ inputSize, hasError, disabled, className })}
           onFocus={() => setHasFocus(true)}
           onBlur={() => {

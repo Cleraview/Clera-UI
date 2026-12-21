@@ -53,6 +53,7 @@ export type BaseComboBoxProps = {
   disabled?: boolean
   required?: boolean
   hasError?: boolean
+  'aria-describedby'?: string
 
   children: ReactNode
   className?: string
@@ -85,6 +86,7 @@ export const BaseComboBox = forwardRef<HTMLButtonElement, BaseComboBoxProps>(
       disabled,
       required,
       hasError,
+      'aria-describedby': ariaDescribedBy,
       children,
       empty,
       emptyMessage,
@@ -182,6 +184,9 @@ export const BaseComboBox = forwardRef<HTMLButtonElement, BaseComboBoxProps>(
             role="combobox"
             aria-expanded={open}
             aria-label={label}
+            aria-invalid={hasError || undefined}
+            aria-describedby={ariaDescribedBy}
+            aria-required={required || undefined}
             disabled={disabled || readOnly}
             className={cn(
               styles.triggerBase,

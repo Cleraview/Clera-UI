@@ -25,6 +25,7 @@ export type ComboBoxProps = {
   value?: string
   defaultValue?: string
   hasError?: boolean
+  'aria-describedby'?: string
   className?: string
   placeholder?: string
   emptyMessage?: ReactNode | string
@@ -47,6 +48,7 @@ export const ComboBox = forwardRef<HTMLButtonElement, ComboBoxProps>(
       inputSize = 'md',
       value,
       hasError,
+      'aria-describedby': ariaDescribedBy,
       defaultValue,
       placeholder,
       emptyMessage,
@@ -139,6 +141,7 @@ export const ComboBox = forwardRef<HTMLButtonElement, ComboBoxProps>(
         disabled={disabled}
         required={required}
         hasError={hasError}
+        aria-describedby={ariaDescribedBy}
         className={className}
         shouldFilter={true}
         emptyMessage={emptyMessage}

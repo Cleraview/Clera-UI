@@ -97,13 +97,13 @@ describe('components/form/MaskedInput', () => {
 
   it('applies disabled state', () => {
     render(<MaskedInput label="Phone" maskPreset="phoneUS" disabled />)
-    const input = screen.getByLabelText('Disabled') as HTMLInputElement
+    const input = screen.getByLabelText('Phone') as HTMLInputElement
     expect(input).toBeDisabled()
   })
 
   it('applies readOnly state', () => {
     render(<MaskedInput label="Phone" maskPreset="phoneUS" readOnly />)
-    const input = screen.getByLabelText('Read Only') as HTMLInputElement
+    const input = screen.getByLabelText('Phone') as HTMLInputElement
     expect(input).toHaveAttribute('readOnly')
   })
 

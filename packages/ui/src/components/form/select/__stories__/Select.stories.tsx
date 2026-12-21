@@ -131,6 +131,24 @@ const meta: Meta<typeof Select> = {
         defaultValue: { summary: '' },
       },
     },
+    'aria-label': {
+      control: 'text',
+      description:
+        'Names the select for screen readers when there is no visible `label`.',
+      table: {
+        type: { summary: 'string' },
+        defaultValue: { summary: '' },
+      },
+    },
+    'aria-describedby': {
+      control: false,
+      description:
+        'The id of help or error text that describes the select. `FormItem` sets it for its error message.',
+      table: {
+        type: { summary: 'string' },
+        defaultValue: { summary: '' },
+      },
+    },
   },
   args: {
     label: 'Label',
@@ -209,6 +227,15 @@ export const WithoutLabel: Story = {
 export const NoLabel: Story = {
   args: {
     label: '',
+    'aria-label': 'Plan',
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Without a visible label, pass `aria-label` so screen readers can still name the select.',
+      },
+    },
   },
 }
 export const Playground: Story = {

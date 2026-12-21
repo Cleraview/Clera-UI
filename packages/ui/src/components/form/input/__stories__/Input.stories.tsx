@@ -214,14 +214,15 @@ export const Large: Story = {
 export const ReadOnly: Story = {
   args: {
     readOnly: true,
-    label: 'Read Only',
+    label: 'Account ID',
+    value: 'ACC-20931',
   },
 }
 
 export const Disabled: Story = {
   args: {
     disabled: true,
-    label: 'Disabled',
+    label: 'Username',
   },
 }
 

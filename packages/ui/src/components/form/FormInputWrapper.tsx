@@ -63,8 +63,8 @@ export const FormInputWrapper = ({
 
   const displayLabel = (
     <Fragment>
-      {readOnly ? 'Read Only' : disabled ? 'Disabled' : label}
-      {required && !readOnly && !disabled && <span>*</span>}
+      {label}
+      {required && !readOnly && !disabled && <span aria-hidden>*</span>}
     </Fragment>
   )
 
@@ -115,7 +115,10 @@ export const FormInputWrapper = ({
             </span>
           )}
 
-          <fieldset className={fieldsetClass(state, isActive, inputSize)}>
+          <fieldset
+            aria-hidden
+            className={fieldsetClass(state, isActive, inputSize)}
+          >
             <legend className={legendClass(inputSize, isActive)}>
               {displayLabel}
             </legend>

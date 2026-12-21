@@ -295,8 +295,8 @@ export const TagInput = forwardRef<HTMLInputElement, TagInputProps>(
     const active = focused || filled || Boolean(readOnly) || Boolean(disabled)
     const displayLabel = (
       <>
-        {readOnly ? 'Read Only' : disabled ? 'Disabled' : label}
-        {required && !readOnly && !disabled && <span>*</span>}
+        {label}
+        {required && !readOnly && !disabled && <span aria-hidden>*</span>}
       </>
     )
 
@@ -356,7 +356,7 @@ export const TagInput = forwardRef<HTMLInputElement, TagInputProps>(
     )
 
     const outline = (
-      <fieldset className={fieldsetClass(state, active, inputSize)}>
+      <fieldset aria-hidden className={fieldsetClass(state, active, inputSize)}>
         <legend className={legendClass(inputSize, active)}>
           {displayLabel}
         </legend>

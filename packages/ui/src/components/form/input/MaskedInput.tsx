@@ -237,6 +237,7 @@ export const MaskedInput = forwardRef<HTMLInputElement, MaskedInputProps>(
           disabled={disabled}
           readOnly={readOnly}
           required={required}
+          aria-invalid={hasError || undefined}
           maxLength={inputMaxLength}
           onChange={handleChange}
           onKeyDown={handleKeyDown}

@@ -6,7 +6,7 @@ import {
   FieldValues,
   Path,
 } from 'react-hook-form'
-import { isValidElement, cloneElement, ReactElement } from 'react'
+import { isValidElement, cloneElement, ReactElement, useId } from 'react'
 import { cn } from '@/utils/tailwind'
 import { itemRoot, errorText } from './styles'
 
@@ -29,6 +29,8 @@ export function FormItem<T extends FieldValues>({
   } = useController({ name, control })
 
   const hasError = !!fieldState.error
+  const messageId = useId()
+  const describedBy = hasError ? messageId : undefined
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const isMaskedInput = (children.type as any)?.displayName === 'MaskedInput'
@@ -38,6 +40,7 @@ export function FormItem<T extends FieldValues>({
         rawValue: value ?? '',
         onRawChange: onChange,
         hasError,
+        'aria-describedby': describedBy,
         name: fieldName,
         onBlur,
       }
@@ -45,6 +48,7 @@ export function FormItem<T extends FieldValues>({
         value: value ?? '',
         onChange,
         hasError,
+        'aria-describedby': describedBy,
         name: fieldName,
         onBlur,
       }
@@ -56,7 +60,7 @@ export function FormItem<T extends FieldValues>({
         : children}
 
       {hasError && (
-        <p className={cn(errorText)}>
+        <p id={messageId} className={cn(errorText)}>
           {fieldState.error?.message || 'This field is required'}
         </p>
       )}

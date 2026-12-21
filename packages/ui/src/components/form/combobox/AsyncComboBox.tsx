@@ -42,6 +42,7 @@ export type AsyncComboBoxProps = {
   inputSize?: FieldSize
   value?: string
   hasError?: boolean
+  'aria-describedby'?: string
   className?: string
   placeholder?: string
   onChange?: (value: string) => void
@@ -70,6 +71,7 @@ export const AsyncComboBox = forwardRef<HTMLButtonElement, AsyncComboBoxProps>(
       inputSize = 'md',
       value,
       hasError,
+      'aria-describedby': ariaDescribedBy,
       placeholder,
       onChange,
       onBlur,
@@ -188,6 +190,7 @@ export const AsyncComboBox = forwardRef<HTMLButtonElement, AsyncComboBoxProps>(
         disabled={disabled}
         required={required}
         hasError={hasError}
+        aria-describedby={ariaDescribedBy}
         className={className}
         empty={notFoundContent}
         shouldFilter={false}
