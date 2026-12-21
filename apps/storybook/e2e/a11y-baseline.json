@@ -11,12 +11,6 @@
   "components-bubble--reactions light": [
     "label-content-name-mismatch"
   ],
-  "components-button--loading dark": [
-    "button-name"
-  ],
-  "components-button--loading light": [
-    "button-name"
-  ],
   "components-card--clickable-card dark": [
     "image-alt",
     "link-name"
@@ -92,98 +86,6 @@
   ],
   "components-command--controlled-selection light": [
     "aria-required-children"
-  ],
-  "components-form-calendar--controlled-example dark": [
-    "aria-allowed-attr"
-  ],
-  "components-form-calendar--controlled-example light": [
-    "aria-allowed-attr"
-  ],
-  "components-form-calendar--custom-format dark": [
-    "aria-allowed-attr",
-    "label"
-  ],
-  "components-form-calendar--custom-format light": [
-    "aria-allowed-attr",
-    "label"
-  ],
-  "components-form-calendar--disabled dark": [
-    "aria-allowed-attr",
-    "label"
-  ],
-  "components-form-calendar--disabled light": [
-    "aria-allowed-attr",
-    "label"
-  ],
-  "components-form-calendar--min-today dark": [
-    "aria-allowed-attr",
-    "label"
-  ],
-  "components-form-calendar--min-today light": [
-    "aria-allowed-attr",
-    "label"
-  ],
-  "components-form-calendar--multiple dark": [
-    "aria-allowed-attr",
-    "label"
-  ],
-  "components-form-calendar--multiple light": [
-    "aria-allowed-attr",
-    "label"
-  ],
-  "components-form-calendar--playground dark": [
-    "aria-allowed-attr",
-    "label"
-  ],
-  "components-form-calendar--playground light": [
-    "aria-allowed-attr",
-    "label"
-  ],
-  "components-form-calendar--range dark": [
-    "aria-allowed-attr",
-    "label"
-  ],
-  "components-form-calendar--range light": [
-    "aria-allowed-attr",
-    "label"
-  ],
-  "components-form-calendar--single dark": [
-    "aria-allowed-attr",
-    "label"
-  ],
-  "components-form-calendar--single light": [
-    "aria-allowed-attr",
-    "label"
-  ],
-  "components-form-select--no-label dark": [
-    "button-name"
-  ],
-  "components-form-select--no-label light": [
-    "button-name"
-  ],
-  "components-form-switch--default dark": [
-    "button-name"
-  ],
-  "components-form-switch--default light": [
-    "button-name"
-  ],
-  "components-form-switch--playground dark": [
-    "button-name"
-  ],
-  "components-form-switch--playground light": [
-    "button-name"
-  ],
-  "components-form-switch--sizes dark": [
-    "button-name"
-  ],
-  "components-form-switch--sizes light": [
-    "button-name"
-  ],
-  "components-form-switch--variants dark": [
-    "button-name"
-  ],
-  "components-form-switch--variants light": [
-    "button-name"
   ],
   "components-pagination--custom-arrows-and-pages dark": [
     "label-content-name-mismatch"
