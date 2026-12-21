@@ -42,3 +42,18 @@ export function withFontFamily<T extends object>(option: T): T {
     .textStyle
   return { ...option, textStyle: { fontFamily, ...textStyle } }
 }
+
+export function pendingChartFont(
+  host: HTMLElement | null
+): Promise<unknown> | null {
+  if (typeof document === 'undefined' || !document.fonts) return null
+  const family = getComputedStyle(host ?? document.body).fontFamily
+  if (!family) return null
+  const font = `12px ${family}`
+  try {
+    if (document.fonts.check(font)) return null
+    return document.fonts.load(font).catch(() => [])
+  } catch {
+    return null
+  }
+}

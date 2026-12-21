@@ -5,6 +5,7 @@ import * as echarts from 'echarts/core'
 import type { ECharts, EChartsCoreOption } from 'echarts/core'
 import { observeResize } from '@clera/ui/hooks'
 import {
+  pendingChartFont,
   setColorScope,
   syncCustomLegendIconOpacity,
   withFontFamily,
@@ -112,12 +113,26 @@ export function useEChart({
     onReadyRef.current = onReady
   }, [onReady])
 
+  const fontReadyRef = useRef(true)
+  const [fontLoads, setFontLoads] = useState(0)
+
   useEffect(() => {
     const el = containerRef.current
     if (!el) return
 
     const chart = echarts.init(el, undefined, { renderer: 'canvas' })
     chartRef.current = chart
+
+    let disposed = false
+    const pendingFont = pendingChartFont(el)
+    if (pendingFont) {
+      fontReadyRef.current = false
+      pendingFont.then(() => {
+        if (disposed) return
+        fontReadyRef.current = true
+        setFontLoads(count => count + 1)
+      })
+    }
 
     Object.keys(eventsRef.current ?? {}).forEach(name => {
       chart.on(name, (params: unknown) =>
@@ -166,6 +181,7 @@ export function useEChart({
     }
 
     return () => {
+      disposed = true
       stopObserving()
       chart.dispose()
       chartRef.current = null
@@ -175,6 +191,7 @@ export function useEChart({
   useEffect(() => {
     if (typeof window === 'undefined') return
     const apply = () => {
+      if (!fontReadyRef.current) return
       setColorScope(containerRef.current)
       chartRef.current?.setOption(
         withFontFamily(
@@ -214,7 +231,7 @@ export function useEChart({
   useEffect(() => {
     setColorScope(containerRef.current)
     const chart = chartRef.current
-    if (!chart) return
+    if (!chart || !fontReadyRef.current) return
 
     const option = buildOption({
       compact,
@@ -242,7 +259,7 @@ export function useEChart({
     }
 
     chart.setOption(withFontFamily(option), true)
-  }, [buildOption, compact, stacked, size])
+  }, [buildOption, compact, stacked, size, fontLoads])
 
   return { containerRef, chartRef, compact, stacked, width: size.width }
 }
