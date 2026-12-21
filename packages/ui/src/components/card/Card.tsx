@@ -1,9 +1,10 @@
-import { forwardRef, Fragment, type PropsWithChildren } from 'react'
+import { forwardRef, Fragment, useId, type PropsWithChildren } from 'react'
 import Link from 'next/link'
 import Image, { StaticImageData } from 'next/image'
 import { type VariantProps } from 'class-variance-authority'
 import { Badge, BadgeProps } from '../badge'
 import { cn } from '@/utils/tailwind'
+import { focusRing } from '@/components/_core/focus'
 import { extractSlots } from '@/utils/slots'
 import { styles, textHeadingSizeMap, textSizeMap } from './styles'
 
@@ -15,17 +16,20 @@ type TextHeadingSizeKeys = keyof TextHeadingSizeMap
 type TextSizeKeys = keyof TextSizeMap
 
 type TextSizes = 'description' | 'footerAction'
+export type CardTitleTag = 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p'
 type ExcludeVariants = 'titleSize' | 'descriptionSize' | 'footerActionSize'
 export interface CardProps
   extends
     Omit<React.HTMLAttributes<HTMLDivElement>, 'title'>,
     Omit<VariantProps<typeof styles.card>, ExcludeVariants> {
   title?: React.ReactNode
+  titleAs?: CardTitleTag
   description?: string
   thumbnail?: StaticImageData
   thumbnailMeta?: string
   thumbnailSize?: Pick<StaticImageData, 'width' | 'height'>
   link?: string | null
+  linkLabel?: string
   metaItems?: string[]
   badge?: Pick<BadgeProps, 'size' | 'variant'> & {
     label: string
@@ -55,6 +59,7 @@ export const CardComponent = forwardRef<HTMLDivElement, CardProps>(
       paddingAxis = 'y',
       contentSpacing = 'sm',
       title,
+      titleAs: TitleTag = 'h3',
       textSize,
       description,
       extended,
@@ -64,6 +69,7 @@ export const CardComponent = forwardRef<HTMLDivElement, CardProps>(
       thunmbnailRoundedSize,
       badge,
       link,
+      linkLabel,
       metaItems,
       footer,
       metaLinkLabel,
@@ -77,6 +83,8 @@ export const CardComponent = forwardRef<HTMLDivElement, CardProps>(
       Thumbnail: CardThumbnailSlot as React.FC,
     })
 
+    const titleId = useId()
+    const titleIsText = typeof title === 'string'
     const hasMetaItems = Boolean(metaItems?.length)
     const hasThumbnail = Boolean(slots.Thumbnail || thumbnail)
 
@@ -99,14 +107,21 @@ export const CardComponent = forwardRef<HTMLDivElement, CardProps>(
         )}
         {...props}
       >
-        {link && <Link href={link} className={styles.link} />}
+        {link && (
+          <Link
+            href={link}
+            aria-label={linkLabel}
+            aria-labelledby={!linkLabel && titleIsText ? titleId : undefined}
+            className={cn(styles.link, focusRing, styles.linkFocus)}
+          />
+        )}
 
         {slots.Thumbnail
           ? slots.Thumbnail.children
           : thumbnail && (
               <CardThumbnailSlot
                 src={thumbnail}
-                alt={thumbnailMeta as string}
+                alt={thumbnailMeta ?? ''}
                 roundedSize={
                   shadow !== 'none' ? thunmbnailRoundedSize : roundedSize
                 }
@@ -160,12 +175,13 @@ export const CardComponent = forwardRef<HTMLDivElement, CardProps>(
                   )}
                 >
                   {title &&
-                    (typeof title === 'string' ? (
-                      <h1
+                    (titleIsText ? (
+                      <TitleTag
+                        id={titleId}
                         className={cn(styles.card({ titleSize }), styles.title)}
                       >
                         {title}
-                      </h1>
+                      </TitleTag>
                     ) : (
                       title
                     ))}
@@ -202,7 +218,9 @@ export const CardComponent = forwardRef<HTMLDivElement, CardProps>(
                       {metaItems?.map((item, index) => (
                         <Fragment key={index}>
                           <p>{item}</p>
-                          {index !== metaItems.length - 1 && <span>|</span>}
+                          {index !== metaItems.length - 1 && (
+                            <span aria-hidden>|</span>
+                          )}
                         </Fragment>
                       ))}
                     </div>
@@ -245,7 +263,6 @@ export const CardThumbnailSlot: React.FC<CardThumbnailSlotProps> = ({
   ...imageProps
 }) => (
   <div className={cn(styles.thumbnailWrapper, styles.card({ roundedSize }))}>
-    {}
     <Image className={styles.thumbnailImage} {...imageProps} />
   </div>
 )

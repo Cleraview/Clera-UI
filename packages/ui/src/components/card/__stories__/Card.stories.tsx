@@ -162,10 +162,39 @@ const meta: Meta<typeof Card> = {
     },
     link: {
       control: 'text',
-      description: 'Link URL for the card',
+      description:
+        'URL the whole card links to. The link takes its name from a text `title`, or from `linkLabel`.',
       table: {
         type: { summary: 'string' },
         defaultValue: { summary: '' },
+      },
+    },
+    linkLabel: {
+      control: 'text',
+      description:
+        'Accessible name for the card link. Leave it empty when `title` is text, because the link takes its name from the title. Set it when the title is a custom node or missing.',
+      table: {
+        type: { summary: 'string' },
+        defaultValue: { summary: 'the title text' },
+      },
+    },
+    titleAs: {
+      control: 'select',
+      options: ['h2', 'h3', 'h4', 'h5', 'h6', 'p'],
+      description:
+        'Element for a text title. Pick the heading level that fits the page outline, or `p` when the card title is not a section heading.',
+      table: {
+        type: { summary: "'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p'" },
+        defaultValue: { summary: 'h3' },
+      },
+    },
+    thumbnailMeta: {
+      control: 'text',
+      description:
+        'Alt text for `thumbnail`. Describe the image when it adds information. Leave it empty for a decorative image, which is then hidden from screen readers.',
+      table: {
+        type: { summary: 'string' },
+        defaultValue: { summary: "''" },
       },
     },
     metaItems: {
@@ -290,6 +319,7 @@ export const WithCustomContent: Story = {
   args: {
     title: undefined,
     description: undefined,
+    linkLabel: 'Custom Title',
     roundedSize: 'lg',
     padding: 'md',
     paddingAxis: 'all',

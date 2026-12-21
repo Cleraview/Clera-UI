@@ -1,6 +1,8 @@
 import { CardComponent, CardContentSlot, CardThumbnailSlot } from './Card'
 import type { CardProps } from './Card'
 
+export type { CardProps, CardTitleTag } from './Card'
+
 export const Card = CardComponent as React.ForwardRefExoticComponent<
   CardProps & React.RefAttributes<HTMLDivElement>
 > & {

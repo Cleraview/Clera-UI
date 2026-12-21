@@ -274,6 +274,16 @@ A flexible container for grouping and displaying related content.
 
     <br />
 
+    ## **Accessibility**
+
+    -   **Linked cards**: with `link`, the whole card is one link with a focus ring around the card. It takes its name from a text `title`. When the title is a custom node or there is no title, set `linkLabel` so the link still has a name.
+    -   **Headings**: a text `title` renders as an `h3`. Use `titleAs` to match the page outline, like `h2` for cards right under the page title, or `p` when the title is not a section heading.
+    -   **Thumbnails**: `thumbnailMeta` is the alt text. Leave it empty for a decorative picture, and it is hidden from screen readers.
+    -   **Meta items**: the separators between meta items are hidden, so screen readers only read the items.
+    -   **Extra actions**: avoid buttons or links inside a linked card, because the card link covers them and people cannot reach them reliably.
+
+    <br />
+
     ## **FAQ**
 
     #### **How do I add a title and description to a card?**
@@ -299,10 +309,10 @@ A flexible container for grouping and displaying related content.
     <br />
     #### **How do I add a thumbnail image to a card?**
 
-    Use the `thumbnail` prop to specify the URL of the image to display as a thumbnail.
+    Use the `thumbnail` prop to specify the URL of the image to display as a thumbnail. Add `thumbnailMeta` as alt text when the image carries information.
 
     <CodeBlock language="tsx" code={`
-        <Card thumbnail="/path/to/image.jpg" />
+        <Card thumbnail="/path/to/image.jpg" thumbnailMeta="Team planning on a whiteboard" />
       `} />
 
     <br />
@@ -330,6 +340,7 @@ A flexible container for grouping and displaying related content.
         { id: "installation", label: "Installation" },
         { id: "import", label: "Import" },
         { id: "api", label: "API" },
+        { id: "accessibility", label: "Accessibility" },
         { id: "faq", label: "FAQ" }
       ]}
     />
