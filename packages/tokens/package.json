@@ -24,7 +24,7 @@
     "generate": "ts-node --esm scripts/generate-tokens.ts --config config/token-gen.json",
     "build": "pnpm clean && pnpm generate",
     "test": "jest",
-    "type-check": "tsc --noEmit"
+    "type-check": "tsc --noEmit --incremental --tsBuildInfoFile node_modules/.cache/tsc/tsbuildinfo"
   },
   "devDependencies": {
     "@clera/config-jest": "workspace:*",

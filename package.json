@@ -15,6 +15,8 @@
     "test:a11y": "pnpm --filter @clera/storybook build:static --quiet && pnpm --filter @clera/storybook test:a11y",
     "test:a11y:update": "pnpm --filter @clera/storybook build:static --quiet && pnpm --filter @clera/storybook test:a11y:update",
     "test:coverage": "turbo run test:coverage",
+    "test:all": "pnpm lint && pnpm type-check && pnpm test && pnpm test:a11y",
+    "test:visual": "pnpm --filter @clera/storybook test:visual",
     "type-check": "turbo run type-check",
     "format": "turbo run format",
     "storybook": "turbo run storybook",

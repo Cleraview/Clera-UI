@@ -19,8 +19,9 @@
     "lint:fix": "eslint --cache \"src/**/*.{js,jsx,ts,tsx}\" --fix",
     "test": "jest",
     "test:watch": "jest --watch",
+    "test:changed": "jest --onlyChanged",
     "test:coverage": "jest --coverage",
-    "type-check": "tsc --noEmit",
+    "type-check": "tsc --noEmit --incremental --tsBuildInfoFile node_modules/.cache/tsc/tsbuildinfo",
     "scenes": "node scripts/render-scenes.mjs",
     "color-data": "node scripts/generate-color-data.mjs"
   },
