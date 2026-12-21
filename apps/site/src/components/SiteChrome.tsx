@@ -2,6 +2,7 @@
 
 import type React from 'react'
 import { ThemeProvider } from '@clera/ui/theme'
+import { AnnouncementBar } from './AnnouncementBar'
 import { SiteNav } from './SiteNav'
 
 export const SiteChrome: React.FC<{ children: React.ReactNode }> = ({
@@ -10,10 +11,11 @@ export const SiteChrome: React.FC<{ children: React.ReactNode }> = ({
   <ThemeProvider>
     <a
       href="#main"
-      className="sr-only focus:not-sr-only focus:fixed focus:left-space-md focus:top-space-md focus:z-50 focus:rounded-md focus:bg-ds-elevation-surface focus:px-space-md focus:py-space-sm focus:outline-2 focus:outline-ds-focused"
+      className="sr-only focus:not-sr-only focus:fixed focus:left-space-md focus:top-space-md focus:z-50 focus:rounded-md focus:bg-ds-elevation-surface focus:px-space-md focus:py-space-sm focus:outline-2 focus:outline-(--border-color-ds-focused)"
     >
       Skip to content
     </a>
+    <AnnouncementBar />
     <SiteNav />
     {children}
   </ThemeProvider>

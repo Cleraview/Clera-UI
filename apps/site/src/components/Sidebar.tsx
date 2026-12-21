@@ -44,7 +44,7 @@ export const Sidebar: React.FC = () => {
                     href={item.href}
                     aria-current={active ? 'page' : undefined}
                     className={cn(
-                      'block rounded-md px-space-sm py-space-xs text-body-md text-ds-default hover:bg-ds-neutral-subtle-hovered focus-visible:outline-2 focus-visible:outline-ds-focused',
+                      'block rounded-md px-space-sm py-space-xs text-body-md text-ds-default hover:bg-ds-neutral-subtle-hovered focus-visible:outline-2 focus-visible:outline-(--border-color-ds-focused)',
                       active && 'bg-ds-selected text-ds-selected font-semibold'
                     )}
                   >

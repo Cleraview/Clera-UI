@@ -4,7 +4,7 @@ import { Sidebar } from './Sidebar'
 export const DocsShell: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => (
-  <div className="mx-auto flex w-full max-w-[1440px] pt-space-md">
+  <div className="mx-auto flex w-full max-w-[1440px]">
     <Sidebar />
     <main
       id="main"

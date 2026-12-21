@@ -6,6 +6,6 @@ export const SiteLogo: React.FC<{ className?: string }> = ({ className }) => (
   <LogoMark
     aria-hidden
     focusable="false"
-    className={cn('h-8 w-auto text-ds-default', className)}
+    className={cn('h-7 w-auto text-ds-default', className)}
   />
 )

@@ -20,3 +20,6 @@ export const startHref =
   pages.find(page => page.title.startsWith('Getting Started'))?.slug ??
   pages[0]?.slug ??
   ''
+
+export const isDocsPath = (pathname: string) =>
+  pages.some(page => pathname.startsWith(`/${page.slug}`))
