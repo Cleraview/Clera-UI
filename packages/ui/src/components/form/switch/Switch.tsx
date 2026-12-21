@@ -1,4 +1,4 @@
-import { forwardRef } from 'react'
+import { forwardRef, useId } from 'react'
 import * as SwitchPrimitives from '@radix-ui/react-switch'
 import { cn } from '@/utils/tailwind'
 import { styles } from './styles'
@@ -22,6 +22,7 @@ export type SwitchProps = Omit<
   variant?: SwitchVariant
   checkedChildren?: React.ReactNode
   unCheckedChildren?: React.ReactNode
+  label?: React.ReactNode
   onChange?: (checked: boolean) => void
 }
 
@@ -39,29 +40,56 @@ export const Switch = forwardRef<
       variant = 'primary',
       checkedChildren,
       unCheckedChildren,
+      label,
       onChange,
+      id: idProp,
       ...props
     },
     ref
   ) => {
+    const autoId = useId()
+    const id = idProp ?? autoId
+    const labelId = `${id}-label`
+    const hasLabel = hasContent(label)
     const showLabels =
       hasContent(checkedChildren) || hasContent(unCheckedChildren)
 
-    return (
+    const control = (
       <SwitchPrimitives.Root
         ref={ref}
+        id={id}
+        aria-labelledby={hasLabel ? labelId : undefined}
         className={cn(styles.root({ size, variant }), className)}
         onCheckedChange={state => onChange?.(state)}
         {...props}
       >
         {showLabels && (
-          <span className={styles.labels}>
+          <span aria-hidden className={styles.labels}>
             <span className={styles.checkedLabel}>{checkedChildren}</span>
             <span className={styles.uncheckedLabel}>{unCheckedChildren}</span>
           </span>
         )}
         <SwitchPrimitives.Thumb className={styles.thumb({ variant })} />
       </SwitchPrimitives.Root>
+    )
+
+    if (!hasLabel) return control
+
+    return (
+      <span className={styles.field}>
+        {control}
+        <label
+          id={labelId}
+          htmlFor={id}
+          className={cn(
+            styles.label,
+            styles.labelSize[size],
+            props.disabled ? styles.labelDisabled : styles.labelEnabled
+          )}
+        >
+          {label}
+        </label>
+      </span>
     )
   }
 )

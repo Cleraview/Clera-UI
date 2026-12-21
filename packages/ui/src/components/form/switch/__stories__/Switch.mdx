@@ -30,7 +30,13 @@ A component for toggling between two states, typically "on" and "off". It is com
 
           const SwitchExample: FC = () => {
             const [checked, setChecked] = useState(false)
-            return <Switch checked={checked} onChange={setChecked} />
+            return (
+              <Switch
+                label="Email me when an invoice is paid"
+                checked={checked}
+                onChange={setChecked}
+              />
+            )
           }
 
           export default SwitchExample
@@ -51,9 +57,9 @@ A component for toggling between two states, typically "on" and "off". It is com
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          <Switch size="sm" />
-          <Switch size="md" />
-          <Switch size="lg" />
+          <Switch size="sm" label="Small" />
+          <Switch size="md" label="Medium" />
+          <Switch size="lg" label="Large" />
         `} />
       </Canvas.Source>
     </Canvas>
@@ -71,13 +77,13 @@ A component for toggling between two states, typically "on" and "off". It is com
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          <Switch variant="primary" defaultChecked />
-          <Switch variant="secondary" defaultChecked />
-          <Switch variant="success" defaultChecked />
-          <Switch variant="info" defaultChecked />
-          <Switch variant="warning" defaultChecked />
-          <Switch variant="destructive" defaultChecked />
-          <Switch variant="light" defaultChecked />
+          <Switch variant="primary" label="Primary" defaultChecked />
+          <Switch variant="secondary" label="Secondary" defaultChecked />
+          <Switch variant="success" label="Success" defaultChecked />
+          <Switch variant="info" label="Info" defaultChecked />
+          <Switch variant="warning" label="Warning" defaultChecked />
+          <Switch variant="destructive" label="Destructive" defaultChecked />
+          <Switch variant="light" label="Light" defaultChecked />
         `} />
       </Canvas.Source>
     </Canvas>
@@ -86,7 +92,7 @@ A component for toggling between two states, typically "on" and "off". It is com
 
     ## **With Labels**
 
-    `checkedChildren` and `unCheckedChildren` put text or icons inside the track. Both share one space, so the switch keeps its width when it toggles.
+    `checkedChildren` and `unCheckedChildren` put text or icons inside the track. Both share one space, so the switch keeps its width when it toggles. They are hidden from screen readers, which announce on and off by themselves, so keep a `label` that says what the switch controls.
 
     <Canvas>
       <Canvas.Story>
@@ -95,8 +101,8 @@ A component for toggling between two states, typically "on" and "off". It is com
 
       <Canvas.Source>
         <Source className="my-0!" dark code={`
-          <Switch checkedChildren="On" unCheckedChildren="Off" />
-          <Switch checkedChildren={<FaCheck />} unCheckedChildren={<HiXMark />} />
+          <Switch label="Sync" checkedChildren="On" unCheckedChildren="Off" />
+          <Switch label="Sync" checkedChildren={<FaCheck />} unCheckedChildren={<HiXMark />} />
         `} />
       </Canvas.Source>
     </Canvas>
@@ -170,21 +176,18 @@ A component for toggling between two states, typically "on" and "off". It is com
       `} />
 
     ### **How do I group multiple switches?**
-    Use the same `name` attribute for all switches in a group to ensure only one can be selected at a time.
+    Every switch is on or off by itself, so give each one its own `name` and `label`. Put related switches in a `fieldset` with a `legend` so screen readers announce the group. When only one option can be on at a time, use a Radio Group instead.
 
     <CodeBlock language="tsx" code={`
-        <Switch 
-          label="Option 1"
-          name="options"
-          value="option1"
-        />
-        
-        <Switch 
-          label="Option 2"
-          name="options"
-          value="option2"
-        />
+        <fieldset>
+          <legend>Notifications</legend>
+          <Switch label="Email" name="notifyEmail" />
+          <Switch label="Push" name="notifyPush" />
+        </fieldset>
       `} />
+
+    ### **What if the switch has no visible label?**
+    Pass `aria-label` with what the switch controls, like `aria-label="Dark mode"`. Without a name, screen readers only announce "switch, off".
 
     ### **How do I make a switch required?**
     Add the `required` attribute to the switch input to make it mandatory for form submission.

@@ -51,6 +51,15 @@ export const styles = {
       },
     }
   ),
+  field: 'inline-flex items-center gap-space-sm',
+  label: 'select-none',
+  labelSize: {
+    sm: 'text-label-sm',
+    md: 'text-label-md',
+    lg: 'text-label-lg',
+  },
+  labelEnabled: 'cursor-pointer text-ds-default',
+  labelDisabled: 'cursor-not-allowed text-ds-disabled',
   labels: [
     'pointer-events-none grid select-none font-semibold leading-none',
     'ps-[calc(var(--switch-thumb)+6px)] pe-(--switch-edge)',

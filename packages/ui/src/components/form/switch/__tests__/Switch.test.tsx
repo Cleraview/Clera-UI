@@ -65,4 +65,37 @@ describe('components/Switch', () => {
     fireEvent.click(screen.getByRole('switch', { name: 'Locked' }))
     expect(onChange).not.toHaveBeenCalled()
   })
+
+  it('names itself from a visible label and toggles when the label is clicked', () => {
+    const onChange = jest.fn()
+    render(<Switch label="Email me" onChange={onChange} />)
+    const control = screen.getByRole('switch', { name: 'Email me' })
+    fireEvent.click(screen.getByText('Email me'))
+    expect(control).toHaveAttribute('aria-checked', 'true')
+    expect(onChange).toHaveBeenCalledWith(true)
+  })
+
+  it('keeps an id passed in and links the label to it', () => {
+    render(<Switch id="sync" label="Sync" />)
+    expect(screen.getByRole('switch', { name: 'Sync' })).toHaveAttribute(
+      'id',
+      'sync'
+    )
+    expect(screen.getByText('Sync')).toHaveAttribute('for', 'sync')
+  })
+
+  it('hides the track text from screen readers', () => {
+    render(<Switch label="Sync" checkedChildren="On" unCheckedChildren="Off" />)
+    const control = screen.getByRole('switch', { name: 'Sync' })
+    expect(screen.getByText('On').parentElement).toHaveAttribute(
+      'aria-hidden',
+      'true'
+    )
+    expect(control).toHaveAccessibleName('Sync')
+  })
+
+  it('dims the label when disabled', () => {
+    render(<Switch label="Sync" disabled />)
+    expect(screen.getByText('Sync')).toHaveClass('text-ds-disabled')
+  })
 })

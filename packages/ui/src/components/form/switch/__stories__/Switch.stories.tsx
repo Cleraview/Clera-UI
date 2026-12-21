@@ -99,13 +99,21 @@ const meta: Meta<typeof Switch> = {
         defaultValue: { summary: 'primary' },
       },
     },
+    label: {
+      control: 'text',
+      description:
+        'Visible text next to the switch that names it. Clicking it toggles the switch. Without a label, pass `aria-label` so screen readers can name the switch.',
+      table: { type: { summary: 'ReactNode' } },
+    },
     checkedChildren: {
       control: 'text',
-      description: 'The content to be shown when the state is checked',
+      description:
+        'The content shown inside the track when the switch is on. It is decorative, screen readers announce the state on their own.',
     },
     unCheckedChildren: {
       control: 'text',
-      description: 'The content to be shown when the state is unchecked',
+      description:
+        'The content shown inside the track when the switch is off. It is decorative, screen readers announce the state on their own.',
     },
     onChange: {
       action: 'changed',
@@ -121,6 +129,7 @@ const meta: Meta<typeof Switch> = {
     },
   },
   args: {
+    label: 'Email me when an invoice is paid',
     size: 'md',
     variant: 'primary',
     disabled: false,
@@ -138,7 +147,13 @@ export const Default: Story = {
     const handleChange = (nextChecked: boolean) => {
       setChecked(nextChecked)
     }
-    return <Switch checked={checked} onChange={handleChange} />
+    return (
+      <Switch
+        label="Email me when an invoice is paid"
+        checked={checked}
+        onChange={handleChange}
+      />
+    )
   },
 }
 
@@ -165,9 +180,9 @@ export const Playground: Story = {
 export const Sizes: Story = {
   render: args => (
     <div className="flex items-center gap-space-md">
-      <Switch {...args} size="sm" defaultChecked />
-      <Switch {...args} size="md" defaultChecked />
-      <Switch {...args} size="lg" defaultChecked />
+      <Switch {...args} size="sm" label="Small" defaultChecked />
+      <Switch {...args} size="md" label="Medium" defaultChecked />
+      <Switch {...args} size="lg" label="Large" defaultChecked />
     </div>
   ),
   args: {
@@ -186,7 +201,7 @@ export const Sizes: Story = {
 
 export const Variants: Story = {
   render: args => (
-    <div className="flex items-center gap-space-md">
+    <div className="flex flex-wrap items-center gap-space-md">
       {(
         [
           'primary',
@@ -198,7 +213,13 @@ export const Variants: Story = {
           'light',
         ] as const
       ).map(variant => (
-        <Switch key={variant} {...args} variant={variant} defaultChecked />
+        <Switch
+          key={variant}
+          {...args}
+          variant={variant}
+          label={variant.charAt(0).toUpperCase() + variant.slice(1)}
+          defaultChecked
+        />
       ))}
     </div>
   ),
@@ -218,9 +239,9 @@ export const Variants: Story = {
 export const WithLabels: Story = {
   render: args => (
     <div className="flex items-center gap-space-md">
-      <Switch {...args} size="sm" defaultChecked />
-      <Switch {...args} size="md" defaultChecked />
-      <Switch {...args} size="lg" defaultChecked />
+      <Switch {...args} size="sm" label="Small" defaultChecked />
+      <Switch {...args} size="md" label="Medium" defaultChecked />
+      <Switch {...args} size="lg" label="Large" defaultChecked />
     </div>
   ),
   args: {
@@ -231,7 +252,7 @@ export const WithLabels: Story = {
     docs: {
       description: {
         story:
-          'Text or icons inside the track. Both labels share one space, so the width stays the same when it toggles.',
+          'Text or icons inside the track. Both share one space, so the width stays the same when it toggles. They are hidden from screen readers, so the switch still needs a `label` that says what it controls.',
       },
     },
   },

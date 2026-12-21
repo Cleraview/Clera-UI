@@ -33,19 +33,13 @@ export function SettingsScene() {
 }
 
 export function InstantPreview() {
-  return (
-    <span className="flex items-center gap-space-sm text-body-md text-ds-default">
-      <Switch checked aria-label="Dark mode" /> Dark mode
-    </span>
-  )
+  return <Switch checked label="Dark mode" />
 }
 
 export function NeedsSavePreview() {
   return (
     <div className="flex flex-col items-start gap-space-sm">
-      <span className="flex items-center gap-space-sm text-body-md text-ds-default">
-        <Switch checked aria-label="Dark mode" /> Dark mode
-      </span>
+      <Switch checked label="Dark mode" />
       <Button size="sm">Save to apply</Button>
     </div>
   )
