@@ -102,28 +102,32 @@ export const ProgressBorder = forwardRef<
     }, [radius, children])
 
     return (
-      <ProgressPrimitive.Root
-        ref={ref}
-        value={indeterminate ? null : current}
-        max={safeMax}
+      <div
         className={cn(styles.border, className)}
         data-testid="progress-border"
-        {...props}
       >
         <div ref={wrapperRef} className={styles.borderContent}>
           {children}
         </div>
-        <BorderTrace
-          percent={indeterminate ? null : percent}
-          thickness={thickness}
-          variant={variant}
-          track={showTrack}
-          radius={radius ?? corners}
-          placement={placement}
-          className={styles.borderSvg}
-          testId="progress-border-trace"
-        />
-      </ProgressPrimitive.Root>
+        <ProgressPrimitive.Root
+          ref={ref}
+          value={indeterminate ? null : current}
+          max={safeMax}
+          className={styles.borderMeter}
+          {...props}
+        >
+          <BorderTrace
+            percent={indeterminate ? null : percent}
+            thickness={thickness}
+            variant={variant}
+            track={showTrack}
+            radius={radius ?? corners}
+            placement={placement}
+            className={styles.borderSvg}
+            testId="progress-border-trace"
+          />
+        </ProgressPrimitive.Root>
+      </div>
     )
   }
 )

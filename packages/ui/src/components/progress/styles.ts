@@ -29,6 +29,7 @@ export const styles = {
   }),
   border: 'relative w-fit',
   borderContent: 'contents',
+  borderMeter: 'pointer-events-none absolute inset-0',
   borderSvg: 'absolute inset-0 size-full',
   header: cva('flex items-center justify-between gap-space-sm', {
     variants: { size: progressText },

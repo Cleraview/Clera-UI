@@ -185,6 +185,15 @@ A bar that shows how far along a task is, or that something is still working whe
     ## **API**
 
     <PropsTable />
+
+    <br />
+
+    ## **Accessibility**
+
+    -   **Name**: every bar needs a name. Pass `label` to show one, or `aria-label` when the purpose is clear from the page around it.
+    -   **Value**: screen readers hear the same text as `formatValue` shows, like "3 of 8", not only a percentage.
+    -   **Indeterminate**: with `value={null}` the bar has no value, so screen readers say it is busy without a number.
+    -   **Updates**: a progress bar is not announced on every change. When the end matters, like a finished upload, announce it with a status message or a toast.
   </div>
 
   <div>
@@ -192,7 +201,8 @@ A bar that shows how far along a task is, or that something is still working whe
       items={[
         { id: "installation", label: "Installation" },
         { id: "import", label: "Import" },
-        { id: "api", label: "API" }
+        { id: "api", label: "API" },
+        { id: "accessibility", label: "Accessibility" }
       ]}
     />
   </div>

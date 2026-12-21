@@ -80,6 +80,7 @@ export const ProgressCircle = forwardRef<
           value={indeterminate ? null : current}
           max={safeMax}
           aria-labelledby={label ? labelId : undefined}
+          getValueLabel={formatValue}
           className={styles.circle}
           style={{ width: px, height: px }}
           {...props}

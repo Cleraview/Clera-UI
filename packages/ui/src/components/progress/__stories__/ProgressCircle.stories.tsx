@@ -182,7 +182,12 @@ export const Variants: Story = {
   render: args => (
     <div className="flex flex-wrap items-center gap-4">
       {VARIANTS.map(variant => (
-        <ProgressCircle key={variant} {...args} variant={variant} />
+        <ProgressCircle
+          key={variant}
+          {...args}
+          variant={variant}
+          aria-label={`${variant} progress`}
+        />
       ))}
     </div>
   ),
@@ -195,7 +200,12 @@ export const Sizes: Story = {
   render: args => (
     <div className="flex items-center gap-4">
       {(['xs', 'sm', 'md', 'lg'] as const).map(size => (
-        <ProgressCircle key={size} {...args} size={size} />
+        <ProgressCircle
+          key={size}
+          {...args}
+          size={size}
+          aria-label={`${size} progress`}
+        />
       ))}
     </div>
   ),

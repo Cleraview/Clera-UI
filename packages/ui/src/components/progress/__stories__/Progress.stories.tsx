@@ -133,7 +133,11 @@ const meta: Meta<typeof Progress> = {
 export default meta
 type Story = StoryObj<typeof Progress>
 
-export const Default: Story = {}
+export const Default: Story = {
+  args: {
+    'aria-label': 'Upload progress',
+  },
+}
 
 export const WithLabel: Story = {
   args: {
@@ -169,7 +173,12 @@ export const Variants: Story = {
           'neutral',
         ] as const
       ).map(variant => (
-        <Progress key={variant} {...args} variant={variant} />
+        <Progress
+          key={variant}
+          {...args}
+          variant={variant}
+          aria-label={`${variant} progress`}
+        />
       ))}
     </div>
   ),
@@ -185,7 +194,12 @@ export const Sizes: Story = {
   render: args => (
     <div className="flex flex-col gap-4">
       {(['xs', 'sm', 'md', 'lg'] as const).map(size => (
-        <Progress key={size} {...args} size={size} />
+        <Progress
+          key={size}
+          {...args}
+          size={size}
+          aria-label={`${size} progress`}
+        />
       ))}
     </div>
   ),

@@ -179,6 +179,15 @@ A ring that fills as a task moves along, with room for the value or an icon in t
     ## **API**
 
     <PropsTable />
+
+    <br />
+
+    ## **Accessibility**
+
+    -   **Name**: every ring needs a name. Pass `label` to show one next to the ring, or `aria-label` when there is no room for text.
+    -   **Value**: screen readers hear the same text as `formatValue` shows in the middle of the ring.
+    -   **Custom content**: content you put in the middle is decoration for the ring. Keep the name and value in `aria-label` and `formatValue`.
+    -   **Updates**: a ring is not announced on every change. Announce the end of a task with a status message or a toast.
   </div>
 
   <div>
@@ -186,7 +195,8 @@ A ring that fills as a task moves along, with room for the value or an icon in t
       items={[
         { id: "installation", label: "Installation" },
         { id: "import", label: "Import" },
-        { id: "api", label: "API" }
+        { id: "api", label: "API" },
+        { id: "accessibility", label: "Accessibility" }
       ]}
     />
   </div>
@@ -240,7 +250,7 @@ A ring that fills as a task moves along, with room for the value or an icon in t
 
     ## **Guidelines**
 
-    -   Give every ring a `label`, even when it is not shown, so screen readers name it.
+    -   Give every ring a name with `label`, or with `aria-label` when there is no room for text.
     -   Swap the content in the middle for an icon when the task is done.
     -   Hide the value at small sizes, which `xs` does for you.
   </div>

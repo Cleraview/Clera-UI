@@ -146,6 +146,14 @@ Wraps an element and fills its outline as a task moves along, following the elem
     ## **API**
 
     <PropsTable />
+
+    <br />
+
+    ## **Accessibility**
+
+    -   **Name**: pass `aria-label` so screen readers know what is in progress, like "Export progress".
+    -   **Wrapped content**: the progress bar sits next to the wrapped element, not around it. A button or link inside keeps its own name and stays reachable by keyboard.
+    -   **Value**: screen readers hear the value as a percentage. Leave `value` empty while the length of the task is unknown.
   </div>
 
   <div>
@@ -153,7 +161,8 @@ Wraps an element and fills its outline as a task moves along, following the elem
       items={[
         { id: "installation", label: "Installation" },
         { id: "import", label: "Import" },
-        { id: "api", label: "API" }
+        { id: "api", label: "API" },
+        { id: "accessibility", label: "Accessibility" }
       ]}
     />
   </div>

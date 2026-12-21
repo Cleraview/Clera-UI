@@ -80,6 +80,7 @@ export const Progress = forwardRef<
           value={indeterminate ? null : current}
           max={safeMax}
           aria-labelledby={label ? labelId : undefined}
+          getValueLabel={formatValue}
           className={cn(styles.track({ size }), classNames?.track)}
           {...props}
         >
