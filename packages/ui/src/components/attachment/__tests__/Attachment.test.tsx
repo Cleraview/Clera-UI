@@ -557,6 +557,66 @@ describe('components/AttachmentGroup', () => {
     expect(viewportOf(list).style.maskImage).toContain('black 120px')
   })
 
+  it('measures the fade again once web fonts load', async () => {
+    let loaded: () => void = () => {}
+    const ready = new Promise<void>(done => {
+      loaded = done
+    })
+    Object.defineProperty(document, 'fonts', {
+      configurable: true,
+      value: { ready },
+    })
+    try {
+      renderGroup()
+      const list = screen.getByRole('list')
+      setItemSize(screen.getAllByRole('listitem'), 160)
+      setScroll(list, { total: 600, visible: 300, position: 0 })
+      expect(viewportOf(list).style.maskImage).toBe('')
+
+      await act(async () => {
+        loaded()
+        await ready
+      })
+      act(() => {
+        jest.advanceTimersByTime(20)
+      })
+
+      expect(viewportOf(list).style.maskImage).toBe(
+        'linear-gradient(to right, black, black calc(100% - 80px), transparent)'
+      )
+    } finally {
+      Reflect.deleteProperty(document, 'fonts')
+    }
+  })
+
+  it('measures the fade again when a card changes size', () => {
+    const observed = new Map<Element, () => void>()
+    const original = global.ResizeObserver
+    global.ResizeObserver = jest.fn().mockImplementation(callback => ({
+      observe: (target: Element) => observed.set(target, callback),
+      disconnect: jest.fn(),
+    })) as unknown as typeof ResizeObserver
+    try {
+      renderGroup()
+      const list = screen.getByRole('list')
+      const items = screen.getAllByRole('listitem')
+      setScroll(list, { total: 600, visible: 300, position: 0 })
+      expect(observed.has(items[0])).toBe(true)
+
+      setItemSize(items, 160)
+      act(() => {
+        observed.get(items[0])?.()
+        jest.advanceTimersByTime(20)
+      })
+
+      expect(viewportOf(list).style.maskImage).toBe(
+        'linear-gradient(to right, black, black calc(100% - 80px), transparent)'
+      )
+    } finally {
+      global.ResizeObserver = original
+    }
+  })
+
   it('only writes the mask when it changes', () => {
     renderGroup()
     const list = screen.getByRole('list')

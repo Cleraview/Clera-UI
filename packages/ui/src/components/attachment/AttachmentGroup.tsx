@@ -238,11 +238,21 @@ export const AttachmentGroup = forwardRef<HTMLDivElement, AttachmentGroupProps>(
       const el = scrollerRef.current
       if (!el) return
       measure()
+      let active = true
       el.addEventListener('scroll', scheduleMeasure, { passive: true })
       const stopObserving = observeResize(el, scheduleMeasure)
+      const item = el.querySelector('[data-attachment-item]')
+      const stopObservingItem = item
+        ? observeResize(item, scheduleMeasure)
+        : () => {}
+      document.fonts?.ready.then(() => {
+        if (active) scheduleMeasure()
+      })
       return () => {
+        active = false
         el.removeEventListener('scroll', scheduleMeasure)
         stopObserving()
+        stopObservingItem()
         if (frame.current !== null) cancelAnimationFrame(frame.current)
         frame.current = null
       }
