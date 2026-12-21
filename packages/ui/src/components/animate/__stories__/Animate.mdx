@@ -1,33 +1,9 @@
-import { Meta, Story, Source } from '@storybook/addon-docs/blocks'
-import { MdTerminal } from 'react-icons/md'
-import * as AnimateStories from './Animate.stories'
-import {
-  animatedNumberArgTypes,
-  burstArgTypes,
-} from '@/components/animate/__stories__/animateArgTypes'
-import {
-  Canvas,
-  CodeBlock,
-  Do,
-  DocInfo,
-  DocsLayout,
-  DocTab,
-  DocTabs,
-  DoDont,
-  Dont,
-  Playground,
-  PropsTable,
-  TableOfContents,
-  UsageScene,
-} from '@clera/docs'
-import {
-  CustomTimingPreview,
-  DecorativeMotionPreview,
-  LiveCountScene,
-  PurposefulMotionPreview,
-  SavedNoticeScene,
-  SharedTimingPreview,
-} from '@/components/animate/__stories__/animateUsage'
+import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
+import * as AnimateStories from "./Animate.stories"
+import { animatedNumberArgTypes, burstArgTypes } from "@/components/animate/__stories__/animateArgTypes"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { CustomTimingPreview, DecorativeMotionPreview, LiveCountScene, PurposefulMotionPreview, SavedNoticeScene, SharedTimingPreview } from "@/components/animate/__stories__/animateUsage"
 
 <Meta title="Components/Animate" of={AnimateStories} />
 
@@ -197,7 +173,6 @@ Enter and exit animations, rolling numbers and a burst effect, built on CSS and 
         `} />
       </Canvas.Source>
     </Canvas>
-
   </div>
 
   <div>
@@ -287,7 +262,6 @@ Enter and exit animations, rolling numbers and a burst effect, built on CSS and 
     -   Content that is leaving gets `aria-hidden`, so screen readers skip it.
     -   `Burst` is decoration and is always hidden from screen readers. Give the control that fires it a proper name and state, like `aria-pressed`.
     -   Keep motion short and tied to something the user did or needs to notice.
-
   </div>
 
   <div>
@@ -379,7 +353,6 @@ Enter and exit animations, rolling numbers and a burst effect, built on CSS and 
     -   Keep motion short. Use the default `duration` unless there is a reason to change it.
     -   Pick presets that match the direction of the change, like `slide-down` for something that drops in from the top.
     -   Never turn off the reduced motion handling. People who ask for less motion get none.
-
   </div>
 
   <div>
