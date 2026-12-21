@@ -1,0 +1,177 @@
+name: merge checks
+
+on:
+  pull_request:
+    branches:
+      - main
+
+concurrency:
+  group: merge-checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  actions: read
+  contents: read
+  pull-requests: write
+
+jobs:
+  changes:
+    name: changes
+    runs-on: ubuntu-latest
+    outputs:
+      storybook: ${{ steps.paths.outputs.storybook }}
+      e2e: ${{ steps.paths.outputs.e2e }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Pick the jobs this PR needs
+        id: paths
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          files=$(git diff --name-only "$BASE"...HEAD)
+          echo "Changed files:"
+          echo "$files"
+
+          workflows=$(echo "$files" | grep -E '^\.github/workflows/' || true)
+          code=$(echo "$files" | grep -vE '\.md$|^\.changeset/|^\.github/' || true)
+
+          storybook=false
+          if [ -n "$code" ] || [ -n "$workflows" ]; then
+            storybook=true
+          fi
+
+          e2e=false
+          if echo "$files" | grep -vE '__tests__/|__stories__/|\.mdx$|\.stories\.|\.test\.' | grep -qE '^packages/(ui|tokens|configs)/|^apps/playground-next/|^(package\.json|pnpm-lock\.yaml|pnpm-workspace\.yaml|turbo\.json)$|^\.github/workflows/'; then
+            e2e=true
+          fi
+
+          if [ "$HEAD_REF" = "changeset-release/main" ]; then
+            storybook=false
+            e2e=false
+          fi
+
+          echo "storybook=$storybook" >> "$GITHUB_OUTPUT"
+          echo "e2e=$e2e" >> "$GITHUB_OUTPUT"
+          echo "Storybook jobs: $storybook"
+          echo "e2e: $e2e"
+
+  test:
+    name: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup
+        uses: itsferdiardiansa/ci-toolbox/actions/setup-node@v1.1.2
+
+      - name: Type check
+        run: pnpm type-check
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Test
+        run: pnpm test
+
+  storybook:
+    name: storybook build
+    runs-on: ubuntu-latest
+    needs: changes
+    if: needs.changes.outputs.storybook == 'true'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup
+        uses: itsferdiardiansa/ci-toolbox/actions/setup-node@v1.1.2
+
+      - name: Build Storybook
+        run: pnpm --filter @clera/storybook build:static --quiet
+
+      - name: Upload Storybook
+        uses: actions/upload-artifact@v4
+        with:
+          name: storybook-static
+          path: apps/storybook/storybook-static
+          retention-days: 3
+
+  a11y:
+    name: a11y
+    needs: storybook
+    uses: ./.github/workflows/a11y.yaml
+    with:
+      storybook-artifact: storybook-static
+
+  chromatic:
+    name: chromatic
+    needs: [changes, storybook]
+    if: always() && needs.changes.result == 'success' && (needs.storybook.result == 'success' || needs.storybook.result == 'skipped')
+    uses: ./.github/workflows/visual-regression.yaml
+    secrets: inherit
+    with:
+      storybook-artifact: storybook-static
+      skip: ${{ needs.changes.outputs.storybook != 'true' }}
+
+  e2e:
+    name: e2e
+    needs: changes
+    if: needs.changes.outputs.e2e == 'true'
+    uses: ./.github/workflows/e2e.yaml
+
+  changeset:
+    name: changeset
+    runs-on: ubuntu-latest
+    if: github.head_ref != 'changeset-release/main'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Require a changeset for published code
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          published=$(git diff --name-only "$BASE"...HEAD \
+            | grep -E '^packages/(ui|charts)/src/|^packages/tokens/(src|tokens|dist)/' \
+            | grep -vE '(__tests__|__stories__|__mocks__|/stories/|\.test\.|\.stories\.|\.mdx$)' || true)
+
+          if [ -z "$published" ]; then
+            echo "No published code changed, no changeset needed."
+            exit 0
+          fi
+
+          added=$(git diff --name-only --diff-filter=A "$BASE"...HEAD -- '.changeset/*.md' || true)
+          if [ -n "$added" ]; then
+            echo "Changesets in this PR:"
+            echo "$added"
+            exit 0
+          fi
+
+          echo "Published code changed:"
+          echo "$published"
+          echo "::error::This PR changes published code in @clera/ui, @clera/charts or @clera/tokens but adds no changeset. Run 'pnpm changeset', or 'pnpm changeset --empty' when the change needs no release."
+          exit 1
+
+  ready-to-merge:
+    name: ready to merge
+    runs-on: ubuntu-latest
+    if: always()
+    needs: [changes, test, storybook, a11y, chromatic, e2e, changeset]
+    steps:
+      - name: Check every required job
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          echo "$RESULTS" | jq -r 'to_entries[] | "\(.key): \(.value.result)"'
+          failed=$(echo "$RESULTS" | jq -r '[to_entries[] | select(.value.result != "success" and .value.result != "skipped") | .key] | join(", ")')
+          if [ -n "$failed" ]; then
+            echo "::error::Not passing: $failed"
+            exit 1
+          fi

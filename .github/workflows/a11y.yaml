@@ -4,16 +4,16 @@ on:
   push:
     branches:
       - main
-      - 'feat/**'
-      - 'fix/**'
-      - 'hotfix/**'
 
-  pull_request:
-    branches:
-      - main
+  workflow_call:
+    inputs:
+      storybook-artifact:
+        description: Name of an uploaded Storybook build to test instead of building one
+        type: string
+        default: ''
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  group: a11y-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: true
 
 permissions:
@@ -35,7 +35,15 @@ jobs:
         run: pnpm --filter @clera/storybook exec playwright install --with-deps chromium
 
       - name: Build Storybook
+        if: inputs.storybook-artifact == ''
         run: pnpm --filter @clera/storybook build:static --quiet
+
+      - name: Download Storybook
+        if: inputs.storybook-artifact != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.storybook-artifact }}
+          path: apps/storybook/storybook-static
 
       - name: Run axe
         run: pnpm --filter @clera/storybook test:a11y
