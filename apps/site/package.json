@@ -1,0 +1,37 @@
+{
+  "name": "@clera/site",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Public Clera documentation site. Renders the MDX docs and stories from every package with Next.js.",
+  "scripts": {
+    "content": "node scripts/build-content.mjs",
+    "dev": "pnpm content && next dev --webpack -p 3000",
+    "build": "pnpm content && next build --webpack",
+    "start": "node scripts/serve.mjs out 3000",
+    "type-check": "pnpm content && tsc --noEmit --incremental --tsBuildInfoFile node_modules/.cache/tsc/tsbuildinfo"
+  },
+  "dependencies": {
+    "@clera/charts": "workspace:*",
+    "@clera/docs": "workspace:*",
+    "@clera/tokens": "workspace:*",
+    "@clera/ui": "workspace:*",
+    "@mdx-js/react": "^3.1.1",
+    "next": "^16.0.10",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "react-icons": "^5.5.0"
+  },
+  "devDependencies": {
+    "@mdx-js/loader": "^3.1.1",
+    "@tailwindcss/postcss": "^4.1.18",
+    "@types/mdx": "^2.0.13",
+    "@types/node": "^20.19.27",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "postcss": "^8.5.6",
+    "rehype-slug": "^6.0.0",
+    "remark-gfm": "^4.0.1",
+    "tailwindcss": "^4.1.18",
+    "typescript": "^5.9.3"
+  }
+}

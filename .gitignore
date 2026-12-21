@@ -55,3 +55,8 @@ apps/storybook/.visual
 # playwright
 test-results
 playwright-report
+
+# site (apps/site)
+apps/site/out
+apps/site/public
+apps/site/src/content/*.generated.*
