@@ -215,6 +215,15 @@ A panel that slides in from the side of the screen to display additional content
 
     <br />
 
+    ## **Accessibility**
+
+    -   **Name**: `title` shows a heading and names the drawer. Without a title, pass `aria-label`, or `aria-labelledby` with the id of your own heading.
+    -   **Focus**: a modal drawer moves focus to its first control when it opens, keeps Tab and Shift+Tab inside, and returns focus to the element that opened it when it closes. A drawer with `modal={false}` leaves focus where it is, because the page stays usable.
+    -   **Closing**: Escape closes the drawer, and so does the close button, which is named "Close drawer". Keep `showCloseButton` on, or give people another visible way to close it.
+    -   **Motion**: when someone asks for reduced motion, the drawer opens and closes without sliding.
+
+    <br />
+
     ## **FAQ**
 
     #### **How do I control whether the drawer is open or closed?**
@@ -252,6 +261,7 @@ A panel that slides in from the side of the screen to display additional content
         { id: "installation", label: "Installation" },
         { id: "import", label: "Import" },
         { id: "api", label: "API" },
+        { id: "accessibility", label: "Accessibility" },
         { id: "faq", label: "FAQ" }
       ]}
     />

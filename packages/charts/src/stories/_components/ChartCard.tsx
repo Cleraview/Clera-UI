@@ -99,6 +99,7 @@ export const ChartCard = ({
         position="right"
         size="min(760px, 94vw)"
         showCloseButton={false}
+        aria-label={`${title} code`}
       >
         <Drawer.Content className="flex h-full min-h-0 flex-col overflow-hidden p-space-md!">
           <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-lg border border-ds-default bg-ds-elevation-surface-sunken">

@@ -102,7 +102,26 @@ const meta: Meta<typeof Drawer> = {
     },
     title: {
       control: 'text',
-      description: 'The title of the drawer',
+      description:
+        'Heading at the top of the drawer. It also names the drawer for screen readers.',
+      table: {
+        type: { summary: 'string' },
+        defaultValue: { summary: '' },
+      },
+    },
+    'aria-label': {
+      control: 'text',
+      description:
+        'Name for a drawer without a `title`, so screen readers can announce it.',
+      table: {
+        type: { summary: 'string' },
+        defaultValue: { summary: '' },
+      },
+    },
+    'aria-labelledby': {
+      control: false,
+      description:
+        'Id of an element that names the drawer, like a heading you render yourself inside it. Wins over `title`.',
       table: {
         type: { summary: 'string' },
         defaultValue: { summary: '' },

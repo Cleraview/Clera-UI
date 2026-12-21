@@ -1,10 +1,11 @@
 'use client'
 
-import { ReactNode, useEffect, useRef, useState } from 'react'
+import { ReactNode, useEffect, useId, useRef, useState } from 'react'
 import * as Portal from '@radix-ui/react-portal'
 import { FiX } from 'react-icons/fi'
 import { getPositionStyles, getTransformStyles } from './_utils/transform'
 import { cn } from '@/utils/tailwind'
+import { useReducedMotion } from '@/hooks/use-reduced-motion'
 import { styles } from './styles'
 
 export type DrawerProps = {
@@ -21,7 +22,24 @@ export type DrawerProps = {
   closeIcon?: ReactNode
   fullScreen?: boolean
   modal?: boolean
+  'aria-label'?: string
+  'aria-labelledby'?: string
 }
+
+const FOCUSABLE = [
+  'a[href]',
+  'button:not([disabled])',
+  'input:not([disabled]):not([type="hidden"])',
+  'select:not([disabled])',
+  'textarea:not([disabled])',
+  '[tabindex]:not([tabindex="-1"])',
+  '[contenteditable="true"]',
+].join(',')
+
+const focusableIn = (root: HTMLElement) =>
+  Array.from(root.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
+    el => !el.closest('[inert],[aria-hidden="true"]')
+  )
 
 type DrawerSubcomponents = {
   Head: React.FC<{ children: React.ReactNode }>
@@ -46,7 +64,13 @@ const Drawer: React.FC<DrawerProps> & DrawerSubcomponents = ({
   closeIcon,
   fullScreen = false,
   modal = true,
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledby,
 }) => {
+  const titleId = useId()
+  const reduced = useReducedMotion()
+  const instant = reduced || duration <= 0
+  const returnFocusRef = useRef<HTMLElement | null>(null)
   const [isMounted, setIsMounted] = useState(false)
   const [isVisible, setIsVisible] = useState(false)
   const drawerRef = useRef<HTMLDivElement>(null)
@@ -68,6 +92,7 @@ const Drawer: React.FC<DrawerProps> & DrawerSubcomponents = ({
       })
     } else {
       setIsVisible(false)
+      if (instant) setIsMounted(false)
     }
 
     return () => {
@@ -76,7 +101,27 @@ const Drawer: React.FC<DrawerProps> & DrawerSubcomponents = ({
         rafRef.current = null
       }
     }
-  }, [open])
+  }, [open, instant])
+
+  useEffect(() => {
+    if (!open || !isVisible || !modal) return
+    const drawer = drawerRef.current
+    if (!drawer) return
+    const active = document.activeElement
+    returnFocusRef.current =
+      active instanceof HTMLElement && !drawer.contains(active) ? active : null
+    if (!drawer.contains(document.activeElement)) {
+      const [first] = focusableIn(drawer)
+      ;(first ?? drawer).focus({ preventScroll: true })
+    }
+  }, [open, isVisible, modal])
+
+  useEffect(() => {
+    if (open || !modal) return
+    const target = returnFocusRef.current
+    returnFocusRef.current = null
+    if (target?.isConnected) target.focus({ preventScroll: true })
+  }, [open, modal])
 
   const handleTransitionEnd = () => {
     if (!open && isMounted) {
@@ -85,13 +130,37 @@ const Drawer: React.FC<DrawerProps> & DrawerSubcomponents = ({
   }
 
   useEffect(() => {
+    if (!open) return
     const handleEscape = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose()
     }
 
     document.addEventListener('keydown', handleEscape)
     return () => document.removeEventListener('keydown', handleEscape)
-  }, [onClose])
+  }, [open, onClose])
+
+  const trapTab = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (!modal || event.key !== 'Tab') return
+    const drawer = drawerRef.current
+    if (!drawer) return
+    const items = focusableIn(drawer)
+    if (items.length === 0) {
+      event.preventDefault()
+      return
+    }
+    const first = items[0]
+    const last = items[items.length - 1]
+    const active = document.activeElement
+    if (event.shiftKey && (active === first || active === drawer)) {
+      event.preventDefault()
+      last.focus()
+    } else if (!event.shiftKey && active === last) {
+      event.preventDefault()
+      first.focus()
+    }
+  }
+
+  const transitionMs = instant ? 0 : duration
 
   useEffect(() => {
     if (!modal) return
@@ -111,7 +180,7 @@ const Drawer: React.FC<DrawerProps> & DrawerSubcomponents = ({
           className={cn(styles.overlay, blur && styles.overlayBlur)}
           style={{
             opacity: isVisible ? 1 : 0,
-            transition: `opacity ${duration}ms ease-out`,
+            transition: `opacity ${transitionMs}ms ease-out`,
             pointerEvents: isVisible ? 'auto' : 'none',
           }}
           onClick={onClose}
@@ -127,30 +196,38 @@ const Drawer: React.FC<DrawerProps> & DrawerSubcomponents = ({
         ref={drawerRef}
         role="dialog"
         aria-modal={modal}
-        aria-label={title}
+        tabIndex={-1}
+        aria-labelledby={ariaLabelledby ?? (title ? titleId : undefined)}
+        aria-label={ariaLabelledby || title ? undefined : ariaLabel}
         className={cn(styles.drawer, !modal && styles.drawerModeless)}
         style={{
           ...getPositionStyles(position, fullScreen, size),
           ...getTransformStyles(position, isVisible),
-          transition: `transform ${duration}ms cubic-bezier(0.32, 0.72, 0, 1)`,
+          transition: `transform ${transitionMs}ms cubic-bezier(0.32, 0.72, 0, 1)`,
           overflow: 'hidden',
         }}
+        onKeyDown={trapTab}
         onTransitionEnd={handleTransitionEnd}
       >
         {(title || showCloseButton) && (
           <div className={styles.header}>
             {showCloseButton && (
               <button
+                type="button"
                 onClick={onClose}
                 className={styles.closeButton}
                 aria-label="Close drawer"
               >
                 {closeIcon
                   ? closeIcon
-                  : FiX && <FiX className={styles.closeIcon} />}
+                  : FiX && <FiX aria-hidden className={styles.closeIcon} />}
               </button>
             )}
-            {title && <h1 className={styles.title}>{title}</h1>}
+            {title && (
+              <h2 id={titleId} className={styles.title}>
+                {title}
+              </h2>
+            )}
           </div>
         )}
 
