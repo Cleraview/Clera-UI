@@ -121,6 +121,13 @@ Page statuses and notices are data, never hand-written Alerts in MDX. A `status:
 
 Everything targets WCAG 2.2 AA in light and dark. `DESIGN.md` holds the rules (contrast targets, token pairs, focus, target size, names, forms, motion) and the checklist for new or changed components. Components also have `*.a11y.test.tsx` jest-axe tests, and `pnpm test:a11y` runs axe on every story with a checked-in baseline of known violations that should only shrink.
 
+Accessibility is a requirement, not a follow-up. Every new component or feature, and every change to an existing one (new props, refactors, restyles), is only done when:
+
+- it passes the `DESIGN.md` checklist in light and dark,
+- its `*.a11y.test.tsx` covers the new parts and states (names, roles, error and disabled states),
+- its stories add nothing to `a11y-baseline.json`, and violations already listed for a component you touch get fixed in the same change,
+- its stories and MDX show accessible usage (real labels, named icon-only buttons) and the docs say what the consumer must provide.
+
 ## Writing conventions
 
 - No inline code comments in TS/TSX source, tests or stories.

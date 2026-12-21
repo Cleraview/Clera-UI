@@ -119,6 +119,8 @@ The test reads `dist`, so build before testing or it checks the old values. Exem
 
 ## Checklist for a new or changed component
 
+This checklist is required, not optional. A new component, a new prop or a change to an existing component is not done until every item holds. When you touch a component that already has entries in the baseline, fix them in the same change.
+
 - [ ] Text and borders meet the contrast table in light and dark
 - [ ] Only paired tokens, no opacity on text, no hardcoded colors
 - [ ] Visible `focus-visible` indicator on every interactive part
