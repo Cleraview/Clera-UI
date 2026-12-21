@@ -56,8 +56,21 @@ const meta: Meta<typeof CheckboxGroup> = {
     },
     name: {
       control: 'text',
-      description: 'Accessible name for the group',
-      table: { type: { summary: 'string' } },
+      description:
+        'Form field name of every checkbox. It also names the group when there is no aria-label or aria-labelledby.',
+      table: { type: { summary: 'string' }, defaultValue: { summary: '-' } },
+    },
+    'aria-label': {
+      control: 'text',
+      description:
+        'Accessible name of the group, read before each option. Use it when there is no visible group label.',
+      table: { type: { summary: 'string' }, defaultValue: { summary: '-' } },
+    },
+    'aria-labelledby': {
+      control: 'text',
+      description:
+        'Id of a visible element that names the group, like a heading or a legend. It wins over aria-label.',
+      table: { type: { summary: 'string' }, defaultValue: { summary: '-' } },
     },
     options: {
       control: 'object',
@@ -97,6 +110,7 @@ const meta: Meta<typeof CheckboxGroup> = {
     layout: 'vertical',
     gap: 'md',
     name: 'example',
+    'aria-label': 'Example options',
     options: [
       { value: 'one', label: 'Option One' },
       { value: 'two', label: 'Option Two' },
@@ -119,6 +133,7 @@ const options: CheckboxOption[] = [
 export const Playground: Story = {
   args: {
     name: 'example',
+    'aria-label': 'Example options',
     options,
     value: ['one'],
   },
@@ -129,5 +144,5 @@ export const Controlled: Story = {
     const [vals, setVals] = useState<string[]>(['one'])
     return <CheckboxGroup {...args} value={vals} onChange={setVals} />
   },
-  args: { options },
+  args: { options, 'aria-label': 'Example options' },
 }

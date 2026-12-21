@@ -9,8 +9,19 @@ const meta: Meta<typeof BrandLogo> = {
     variant: {
       control: { type: 'select' },
       options: ['default', 'console'],
+      description: 'Which logo to show.',
       table: {
+        type: { summary: "'default' | 'console'" },
         defaultValue: { summary: 'default' },
+      },
+    },
+    'aria-label': {
+      control: 'text',
+      description:
+        'Accessible name of the home link. Name the place it goes, not the picture.',
+      table: {
+        type: { summary: 'string' },
+        defaultValue: { summary: "'Clera home' or 'Clera Console home'" },
       },
     },
   },

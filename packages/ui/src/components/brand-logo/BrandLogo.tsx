@@ -5,15 +5,28 @@ import { styles } from './styles'
 
 export type BrandLogoProps = {
   variant?: 'default' | 'console'
+  'aria-label'?: string
 }
 
-export const BrandLogo = ({ variant = 'default' }: BrandLogoProps) => {
+const defaultLabels = {
+  default: 'Clera home',
+  console: 'Clera Console home',
+} as const
+
+export const BrandLogo = ({
+  variant = 'default',
+  'aria-label': ariaLabel,
+}: BrandLogoProps) => {
   return (
-    <Link href={'/'} aria-label="brand logo" className={styles.wrapper}>
+    <Link
+      href={'/'}
+      aria-label={ariaLabel ?? defaultLabels[variant]}
+      className={styles.wrapper}
+    >
       {variant === 'default' ? (
-        <DefaultBrandLogo className={styles.svg} />
+        <DefaultBrandLogo aria-hidden className={styles.svg} />
       ) : (
-        <ConsoleBrandLogo className={styles.svg} />
+        <ConsoleBrandLogo aria-hidden className={styles.svg} />
       )}
     </Link>
   )

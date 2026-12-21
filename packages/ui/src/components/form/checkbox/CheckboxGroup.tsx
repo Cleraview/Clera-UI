@@ -23,6 +23,8 @@ export interface CheckboxGroupProps extends CheckboxGroupVariantProps {
   disabled?: boolean
   className?: string
   inputSize?: ChoiceSize
+  'aria-label'?: string
+  'aria-labelledby'?: string
 }
 
 export const CheckboxGroup: FC<CheckboxGroupProps> = ({
@@ -36,6 +38,8 @@ export const CheckboxGroup: FC<CheckboxGroupProps> = ({
   layout = 'vertical',
   gap = 'md',
   inputSize,
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledby,
 }) => {
   const [selected, setSelected] = useControllableState({
     value,
@@ -57,7 +61,12 @@ export const CheckboxGroup: FC<CheckboxGroupProps> = ({
     : checkboxGroupVariants({ layout, gap })
 
   return (
-    <div className={containerClass} role="group" aria-label={name}>
+    <div
+      className={containerClass}
+      role="group"
+      aria-labelledby={ariaLabelledby}
+      aria-label={ariaLabelledby ? undefined : (ariaLabel ?? name)}
+    >
       {options.map(opt => (
         <Checkbox
           key={opt.value}

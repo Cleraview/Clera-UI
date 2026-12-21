@@ -6,11 +6,12 @@ exports[`components/BrandLogo it should render the component and match snapshot 
   "baseElement": <body>
     <div>
       <a
-        aria-label="brand logo"
+        aria-label="Clera home"
         class="inline-block"
         href="/"
       >
         <svg
+          aria-hidden="true"
           class="w-24 md:w-32"
         />
       </a>
@@ -18,11 +19,12 @@ exports[`components/BrandLogo it should render the component and match snapshot 
   </body>,
   "container": <div>
     <a
-      aria-label="brand logo"
+      aria-label="Clera home"
       class="inline-block"
       href="/"
     >
       <svg
+        aria-hidden="true"
         class="w-24 md:w-32"
       />
     </a>

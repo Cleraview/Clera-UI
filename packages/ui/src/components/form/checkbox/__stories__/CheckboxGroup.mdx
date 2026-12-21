@@ -33,7 +33,7 @@ A component that renders a related set of checkboxes and manages their collectiv
             { value: 'c', label: 'Charlie', disabled: true },
           ]
 
-          <CheckboxGroup name="basic" options={options} layout="horizontal" />
+          <CheckboxGroup name="basic" aria-label="Call signs" options={options} layout="horizontal" />
         `} />
       </Canvas.Source>
     </Canvas>
@@ -61,7 +61,7 @@ A component that renders a related set of checkboxes and manages their collectiv
 
           const ControlledExample: FC = () => {
             const [vals, setVals] = useState<string[]>(['y'])
-            return <CheckboxGroup options={options} value={vals} onChange={setVals} />
+            return <CheckboxGroup aria-label="Axes" options={options} value={vals} onChange={setVals} />
           }
 
           export default ControlledExample
@@ -118,6 +118,14 @@ A component that renders a related set of checkboxes and manages their collectiv
 
     <br />
 
+    ## **Accessibility**
+
+    -   **Group name**: pass `aria-label`, or `aria-labelledby` with the id of a visible heading, so screen readers read the question before each option. Without them the group falls back to `name`, which is rarely a good label.
+    -   **Options**: every option has its own label. Keep labels short and parallel.
+    -   **Errors**: show the error next to the group label and in text, not only as a red border.
+
+    <br />
+
     ## **FAQ**
 
     ### **How do I use this in a `Form`?**
@@ -148,7 +156,7 @@ A component that renders a related set of checkboxes and manages their collectiv
               control={control}
               name="selectedOptions"
               render={({ field }) => (
-                <CheckboxGroup options={OPTIONS} value={field.value} onChange={field.onChange} />
+                <CheckboxGroup aria-label="Notify me by" options={OPTIONS} value={field.value} onChange={field.onChange} />
               )}
             />
           )
@@ -164,6 +172,7 @@ A component that renders a related set of checkboxes and manages their collectiv
         { id: "installation", label: "Installation" },
         { id: "import", label: "Import" },
         { id: "api", label: "API" },
+        { id: "accessibility", label: "Accessibility" },
         { id: "faq", label: "FAQ" }
       ]}
     />
