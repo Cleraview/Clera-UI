@@ -10,6 +10,7 @@ type IndexEntry = {
   name: string
   parent?: string
   children?: string[]
+  tags?: string[]
 }
 type Item = { id: string; name: string; description: string; section: string }
 type Group = { heading: string; items: Item[] }
@@ -48,6 +49,7 @@ export const SearchPalette: React.FC<SearchPaletteProps> = ({
 
     const out: Item[] = []
     Object.values(index).forEach(entry => {
+      if (entry.tags?.includes('hidden')) return
       if (entry.type === 'component') {
         const parts = path(entry)
         out.push({
