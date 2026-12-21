@@ -99,7 +99,9 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
               )}
             >
               {!loading && icon && (
-                <span className={styles.iconSpan}>{icon}</span>
+                <span aria-hidden className={styles.iconSpan}>
+                  {icon}
+                </span>
               )}
               {!iconOnly && <span>{children}</span>}
             </div>
