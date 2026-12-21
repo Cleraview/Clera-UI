@@ -7,7 +7,8 @@
 :root {
   --font-sans: 'Satoshi', ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', sans-serif;
   --font-code: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
-  --site-header-height: 56px;
+  --site-header-height: 72px;
+  --color-logo-knockout: var(--background-color-ds-elevation-surface);
 }
 
 html {

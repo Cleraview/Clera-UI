@@ -2,10 +2,9 @@
 
 import type React from 'react'
 import { ThemeProvider } from '@clera/ui/theme'
-import { SiteHeader } from './SiteHeader'
-import { Sidebar } from './Sidebar'
+import { SiteNav } from './SiteNav'
 
-export const SiteShell: React.FC<{ children: React.ReactNode }> = ({
+export const SiteChrome: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => (
   <ThemeProvider>
@@ -15,15 +14,7 @@ export const SiteShell: React.FC<{ children: React.ReactNode }> = ({
     >
       Skip to content
     </a>
-    <SiteHeader />
-    <div className="mx-auto flex w-full max-w-[1440px]">
-      <Sidebar />
-      <main
-        id="main"
-        className="min-w-0 flex-1 px-space-xl pb-space-3xl lg:px-space-3xl"
-      >
-        {children}
-      </main>
-    </div>
+    <SiteNav />
+    {children}
   </ThemeProvider>
 )

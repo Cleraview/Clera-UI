@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import type React from 'react'
-import { SiteShell } from '~/components/SiteShell'
+import { SiteChrome } from '~/components/SiteChrome'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -29,7 +29,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
-        <SiteShell>{children}</SiteShell>
+        <SiteChrome>{children}</SiteChrome>
       </body>
     </html>
   )

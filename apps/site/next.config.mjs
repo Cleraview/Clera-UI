@@ -51,6 +51,12 @@ export default {
       'storybook/preview-api$': shim('previewApi.ts'),
     }
 
+    const imageRule = config.module.rules.find(
+      rule => rule?.test instanceof RegExp && rule.test.test('.svg')
+    )
+    if (imageRule) imageRule.exclude = /\.svg$/
+    config.module.rules.push({ test: /\.svg$/, use: ['@svgr/webpack'] })
+
     config.module.rules.push({
       test: /\.mdx$/,
       use: [

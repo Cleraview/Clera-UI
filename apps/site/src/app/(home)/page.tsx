@@ -3,7 +3,10 @@ import { pages } from '~/content/index.generated'
 
 export default function Home() {
   return (
-    <div className="doc-content max-w-3xl">
+    <main
+      id="main"
+      className="doc-content mx-auto max-w-3xl px-space-xl py-space-3xl"
+    >
       <h1>Clera UI</h1>
       <p>
         A React design system with accessible components, charts and design
@@ -19,6 +22,6 @@ export default function Home() {
           </li>
         ))}
       </ul>
-    </div>
+    </main>
   )
 }
