@@ -10,7 +10,8 @@
     "doc:build": "vercel build --target=production",
     "doc:deploy": "pnpm doc:build && vercel deploy --target=production --prebuilt",
     "test:a11y": "playwright test",
-    "test:a11y:update": "A11Y_UPDATE=1 playwright test"
+    "test:a11y:update": "A11Y_UPDATE=1 playwright test",
+    "test:visual": "node visual/run.mjs"
   },
   "dependencies": {
     "@clera/charts": "workspace:*",
@@ -33,6 +34,8 @@
     "@types/node": "^20.19.27",
     "axe-core": "~4.14.1",
     "next": "^16.0.10",
+    "pixelmatch": "^7.2.0",
+    "pngjs": "^7.0.0",
     "react": "^19.2.3",
     "react-dom": "^19.2.3",
     "react-icons": "^5.5.0",
