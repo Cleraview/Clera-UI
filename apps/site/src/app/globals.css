@@ -7,7 +7,7 @@
 :root {
   --font-sans: 'Satoshi', ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', sans-serif;
   --font-code: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
-  --site-header-height: 72px;
+  --site-header-height: 64px;
   --color-logo-knockout: var(--background-color-ds-elevation-surface);
 }
 
@@ -90,4 +90,14 @@ body {
   @apply my-space-md border-l-4 px-space-md py-space-xs;
   border-color: var(--border-color-ds-accent-yellow);
   background-color: var(--background-color-ds-accent-yellow-subtlest);
+}
+
+.home-dots {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    color-mix(in oklab, var(--border-color-ds-bold) 60%, transparent) 1px,
+    transparent 0
+  );
+  background-size: 22px 22px;
+  mask-image: linear-gradient(to bottom, black 55%, transparent);
 }
