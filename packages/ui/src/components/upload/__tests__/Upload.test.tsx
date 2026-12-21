@@ -1,6 +1,8 @@
-import { act, fireEvent, render, screen } from '@testing-library/react'
+import { useState } from 'react'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { useUploadQueue } from '@/hooks/use-upload-queue'
 import { Upload, matchesAccept, validateFiles, type UploadItem } from '..'
+import { describeItemChanges } from '@/components/upload/Upload'
 
 const makeFile = (name: string, type = '', size = 100) => {
   const file = new File(['x'], name, { type })
@@ -24,9 +26,9 @@ describe('components/Upload', () => {
     expect(screen.getByText(/Drag and drop files here/)).toBeInTheDocument()
     expect(
       screen.getByRole('button', {
-        name: 'Drag and drop files here, or browse',
+        name: 'Drag and drop files here, or browse Up to 5 MB · 3 files max',
       })
-    ).toHaveAccessibleDescription('Up to 5 MB · 3 files max')
+    ).not.toHaveAttribute('aria-describedby')
     expect(screen.getByText('Up to 5 MB · 3 files max')).toBeInTheDocument()
     expect(screen.getByTestId('upload-input')).toHaveAttribute('multiple')
   })
@@ -426,7 +428,7 @@ describe('components/Upload with a queue', () => {
       return (
         <>
           <Upload queue={queue} onRemove={onRemove} />
-          <output>{queue.items.length}</output>
+          <output data-testid="queue-count">{queue.items.length}</output>
         </>
       )
     }
@@ -443,7 +445,7 @@ describe('components/Upload with a queue', () => {
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'Remove saved.pdf' }))
     })
-    expect(screen.getByRole('status')).toHaveTextContent('0')
+    expect(screen.getByTestId('queue-count')).toHaveTextContent('0')
   })
 
   it('hides its own list with hideItems', () => {
@@ -454,5 +456,93 @@ describe('components/Upload with a queue', () => {
       />
     )
     expect(screen.queryByTestId('attachment')).not.toBeInTheDocument()
+  })
+})
+
+describe('components/Upload announcements and focus', () => {
+  const file = (id: string, status?: UploadItem['status']): UploadItem => ({
+    id,
+    name: `${id}.png`,
+    status,
+  })
+
+  it('describes added, uploaded, failed and removed files', () => {
+    expect(describeItemChanges([], [file('a'), file('b')])).toBe(
+      '2 files added'
+    )
+    expect(
+      describeItemChanges(
+        [file('a', 'uploading'), file('b', 'uploading')],
+        [file('a', 'success'), file('b', 'error')]
+      )
+    ).toBe('a.png uploaded. b.png failed to upload')
+    expect(
+      describeItemChanges(
+        [file('a', 'uploading')],
+        [{ ...file('a', 'error'), error: 'Network error' }]
+      )
+    ).toBe('')
+    expect(describeItemChanges([file('a'), file('b')], [file('b')])).toBe(
+      'a.png removed'
+    )
+  })
+
+  it('announces file changes in a polite status region', () => {
+    const { rerender } = render(<Upload items={[]} />)
+    const status = screen.getByRole('status')
+    expect(status).toBeEmptyDOMElement()
+    rerender(<Upload items={[file('a', 'uploading')]} />)
+    expect(status).toHaveTextContent('a.png added')
+    rerender(<Upload items={[file('a', 'success')]} />)
+    expect(status).toHaveTextContent('a.png uploaded')
+    rerender(<Upload items={[]} />)
+    expect(status).toHaveTextContent('a.png removed')
+  })
+
+  it('does not announce the files it starts with', () => {
+    render(<Upload items={[file('a', 'success')]} />)
+    expect(screen.getByRole('status')).toBeEmptyDOMElement()
+  })
+
+  const Removable = () => {
+    const [items, setItems] = useState([file('a'), file('b')])
+    return (
+      <Upload
+        items={items}
+        onRemove={item =>
+          setItems(list => list.filter(entry => entry.id !== item.id))
+        }
+      />
+    )
+  }
+
+  it('moves focus to the next file, then to the drop area, after removing', async () => {
+    render(<Removable />)
+    const removeA = screen.getByRole('button', { name: 'Remove a.png' })
+    removeA.focus()
+    fireEvent.click(removeA)
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: 'Remove b.png' })).toHaveFocus()
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Remove b.png' }))
+    await waitFor(() =>
+      expect(screen.getByTestId('upload-dropzone')).toHaveFocus()
+    )
+  })
+
+  it('leaves focus alone when it is still on the page', async () => {
+    render(
+      <>
+        <button type="button">Elsewhere</button>
+        <Removable />
+      </>
+    )
+    const elsewhere = screen.getByRole('button', { name: 'Elsewhere' })
+    elsewhere.focus()
+    fireEvent.click(screen.getByRole('button', { name: 'Remove a.png' }))
+    await act(
+      () => new Promise(resolve => requestAnimationFrame(() => resolve(null)))
+    )
+    expect(elsewhere).toHaveFocus()
   })
 })

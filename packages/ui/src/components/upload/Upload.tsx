@@ -1,6 +1,13 @@
 'use client'
 
-import { forwardRef, useId, useRef, useState } from 'react'
+import {
+  forwardRef,
+  useEffect,
+  useId,
+  useImperativeHandle,
+  useRef,
+  useState,
+} from 'react'
 import { FiUploadCloud } from 'react-icons/fi'
 import { cn } from '@/utils/tailwind/tailwind'
 import {
@@ -130,6 +137,36 @@ export interface UploadProps extends Omit<
 const noUpload: UploadQueueUploadFn<unknown> = () =>
   Promise.reject(new Error('Upload has no upload function'))
 
+const countLabel = (list: UploadItem[], verb: string) =>
+  list.length === 1 ? `${list[0].name} ${verb}` : `${list.length} files ${verb}`
+
+export const describeItemChanges = (
+  previous: UploadItem[],
+  next: UploadItem[]
+) => {
+  const before = new Map(previous.map(item => [item.id, item]))
+  const remaining = new Set(next.map(item => item.id))
+  const added = next.filter(item => !before.has(item.id))
+  const removed = previous.filter(item => !remaining.has(item.id))
+  const changed = (status: AttachmentStatus) =>
+    next.filter(item => {
+      const old = before.get(item.id)
+      return old && old.status !== status && item.status === status
+    })
+  const failed = changed('error').filter(item => !item.error)
+  return [
+    added.length > 0 ? countLabel(added, 'added') : null,
+    ...changed('success').map(item => `${item.name} uploaded`),
+    ...failed.map(item => `${item.name} failed to upload`),
+    removed.length > 0 ? countLabel(removed, 'removed') : null,
+  ]
+    .filter(Boolean)
+    .join('. ')
+}
+
+const itemsSignature = (list: UploadItem[]) =>
+  list.map(item => `${item.id}:${item.status ?? ''}`).join('|')
+
 const fromQueue = (item: UploadQueueItem<unknown>): UploadItem => ({
   id: item.id,
   name: item.name,
@@ -197,7 +234,7 @@ export const Upload = forwardRef<HTMLDivElement, UploadProps>(
     const items =
       itemsProp ?? (activeQueue ? activeQueue.items.map(fromQueue) : [])
     const addFiles = onFilesAdded ?? activeQueue?.add
-    const removeItem =
+    const removeSource =
       onRemove ??
       (activeQueue
         ? (item: UploadItem) => activeQueue.remove(item.id)
@@ -207,6 +244,51 @@ export const Upload = forwardRef<HTMLDivElement, UploadProps>(
       (activeQueue
         ? (item: UploadItem) => activeQueue.retry(item.id)
         : undefined)
+    const rootRef = useRef<HTMLDivElement>(null)
+    const dropzoneRef = useRef<HTMLDivElement>(null)
+    useImperativeHandle(ref, () => rootRef.current as HTMLDivElement)
+    const signature = itemsSignature(items)
+    const [tracked, setTracked] = useState({ signature, items })
+    const [announcement, setAnnouncement] = useState('')
+    const [pendingRemoval, setPendingRemoval] = useState<number | null>(null)
+    const [focusRequest, setFocusRequest] = useState<{ index: number } | null>(
+      null
+    )
+    if (tracked.signature !== signature) {
+      const message = describeItemChanges(tracked.items, items)
+      setTracked({ signature, items })
+      if (message) setAnnouncement(message)
+      if (pendingRemoval !== null && items.length < tracked.items.length) {
+        setFocusRequest({ index: pendingRemoval })
+        setPendingRemoval(null)
+      }
+    }
+
+    useEffect(() => {
+      if (!focusRequest) return
+      const frame = requestAnimationFrame(() => {
+        const active = document.activeElement
+        if (active && active !== document.body && active.isConnected) return
+        const rows =
+          rootRef.current?.querySelectorAll<HTMLElement>(
+            '[data-attachment-item]'
+          ) ?? []
+        const row = rows[Math.min(focusRequest.index, rows.length - 1)]
+        const target =
+          row?.querySelector<HTMLElement>('button:not(:disabled), a[href]') ??
+          (disabled ? null : dropzoneRef.current)
+        target?.focus()
+      })
+      return () => cancelAnimationFrame(frame)
+    }, [focusRequest, disabled])
+
+    const removeItem = removeSource
+      ? (item: UploadItem) => {
+          setPendingRemoval(items.findIndex(entry => entry.id === item.id))
+          return removeSource(item)
+        }
+      : undefined
+
     const dragDepth = useRef(0)
     const [dragging, setDragging] = useState(false)
     const picker = useFilePicker({
@@ -338,7 +420,7 @@ export const Upload = forwardRef<HTMLDivElement, UploadProps>(
 
     return (
       <div
-        ref={ref}
+        ref={rootRef}
         data-items-placement={itemsPlacement}
         className={cn(styles.root({ sideBySide }), className)}
         {...props}
@@ -346,21 +428,17 @@ export const Upload = forwardRef<HTMLDivElement, UploadProps>(
         {filesFirst && files}
         <div className={styles.main({ sideBySide })}>
           <div
+            ref={dropzoneRef}
             data-testid="upload-dropzone"
             role="button"
             tabIndex={disabled ? -1 : 0}
             data-dragging={dragging || undefined}
             data-disabled={disabled || undefined}
             aria-disabled={disabled || undefined}
-            aria-labelledby={titleId}
-            aria-describedby={
-              [
-                descriptionContent ? descriptionId : null,
-                rejections.length > 0 ? errorsId : null,
-              ]
-                .filter(Boolean)
-                .join(' ') || undefined
+            aria-labelledby={
+              descriptionContent ? `${titleId} ${descriptionId}` : titleId
             }
+            aria-describedby={rejections.length > 0 ? errorsId : undefined}
             className={cn(
               styles.dropzone({ size, variant }),
               classNames?.dropzone
@@ -384,6 +462,7 @@ export const Upload = forwardRef<HTMLDivElement, UploadProps>(
             >
               {titleContent}
             </span>
+            {descriptionContent && ' '}
             {descriptionContent && (
               <span
                 id={descriptionId}
@@ -439,6 +518,10 @@ export const Upload = forwardRef<HTMLDivElement, UploadProps>(
           )}
         </div>
         {!filesFirst && files}
+
+        <span role="status" className="sr-only">
+          {announcement}
+        </span>
 
         {children}
       </div>

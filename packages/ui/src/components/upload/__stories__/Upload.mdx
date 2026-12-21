@@ -501,6 +501,20 @@ A drop area for picking files, with type, size and count checks and a list of th
         `} />
       </Canvas.Source>
     </Canvas>
+
+    <br />
+
+    ## **Accessibility**
+
+    Upload handles names, keyboard use and announcements for you. What you pass in still shapes what people hear, so keep the title and labels clear.
+
+    -   **Drop area**: it is a button you reach with Tab and open with Enter or Space. Its name is the visible title followed by the hint line, so speech input users can say what they see. A custom `title` becomes the name, so keep it readable as a sentence.
+    -   **Rejected files**: the reasons appear in an alert that is linked to the drop area, so they are read out right away and again when the drop area gets focus.
+    -   **File changes**: a polite status message says when files are added, finish uploading, fail without an error message or are removed. Failures with an `error` are read out from the file itself.
+    -   **Remove and retry**: each button names its file, like "Remove report.pdf". After a file is removed, focus moves to the next file, or back to the drop area when the list is empty.
+    -   **Progress**: each upload has a progress bar named after its file, even when only the border shows it.
+    -   **Import sources**: source buttons are named by their `label`. Their icons are hidden from screen readers.
+    -   **Disabled**: the drop area leaves the tab order and every action is disabled.
   </div>
 
   <div>
@@ -534,7 +548,8 @@ A drop area for picking files, with type, size and count checks and a list of th
             { id: "in-a-dialog", label: "In a Dialog" },
             { id: "chat-composer", label: "Chat Composer" }
           ]
-        }
+        },
+        { id: "accessibility", label: "Accessibility" }
       ]}
     />
   </div>
