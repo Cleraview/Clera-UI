@@ -35,7 +35,7 @@ export const ActionsPanel: React.FC<ActionsPanelProps> = ({
         type="button"
         size="sm"
         variant="ghost"
-        icon={<FiTrash2 />}
+        icon={<FiTrash2 className="size-4" />}
         disabled={entries.length === 0}
         onClick={onClear}
       >

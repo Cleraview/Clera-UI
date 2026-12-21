@@ -38,7 +38,7 @@ export const CodePanel: React.FC<CodePanelProps> = ({ code }) => (
   >
     <Step index={1} title="Install the package">
       <CodeBlock
-        icon={<MdTerminal />}
+        icon={<MdTerminal className="size-4" />}
         lineNumbers={false}
         items={[
           { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },

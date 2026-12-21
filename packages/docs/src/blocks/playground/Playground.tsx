@@ -50,10 +50,25 @@ export interface PlaygroundViewport {
 }
 
 export const PLAYGROUND_VIEWPORTS: PlaygroundViewport[] = [
-  { id: 'fill', label: 'Fill', icon: <FiMaximize /> },
-  { id: 'desktop', label: 'Desktop 1280px', width: 1280, icon: <FiMonitor /> },
-  { id: 'tablet', label: 'Tablet 768px', width: 768, icon: <FiTablet /> },
-  { id: 'mobile', label: 'Mobile 375px', width: 375, icon: <FiSmartphone /> },
+  { id: 'fill', label: 'Fill', icon: <FiMaximize className="size-4" /> },
+  {
+    id: 'desktop',
+    label: 'Desktop 1280px',
+    width: 1280,
+    icon: <FiMonitor className="size-4" />,
+  },
+  {
+    id: 'tablet',
+    label: 'Tablet 768px',
+    width: 768,
+    icon: <FiTablet className="size-4" />,
+  },
+  {
+    id: 'mobile',
+    label: 'Mobile 375px',
+    width: 375,
+    icon: <FiSmartphone className="size-4" />,
+  },
 ]
 
 const LABEL_TEXT = '[&>*]:text-label-sm!'
@@ -332,7 +347,7 @@ export const Playground: React.FC<PlaygroundProps> = ({ of, height = 360 }) => {
               disabled={zoomIndex === 0}
               onClick={() => setZoomIndex(index => Math.max(0, index - 1))}
             >
-              <FiMinus />
+              <FiMinus className="size-4" />
             </ToolButton>
             <button
               type="button"
@@ -354,7 +369,7 @@ export const Playground: React.FC<PlaygroundProps> = ({ of, height = 360 }) => {
                 )
               }
             >
-              <FiPlus />
+              <FiPlus className="size-4" />
             </ToolButton>
             <Divider />
             <Dropdown
@@ -369,18 +384,18 @@ export const Playground: React.FC<PlaygroundProps> = ({ of, height = 360 }) => {
                   aria-label="Preview theme"
                   icon={
                     activeTheme === 'system' ? (
-                      <RiContrastLine />
+                      <RiContrastLine className="size-4" />
                     ) : dark ? (
-                      <FiMoon />
+                      <FiMoon className="size-4" />
                     ) : (
-                      <FiSun />
+                      <FiSun className="size-4" />
                     )
                   }
                 />
               }
             />
             <ToolButton label="Reload" onClick={reload}>
-              <FiRefreshCw />
+              <FiRefreshCw className="size-4" />
             </ToolButton>
           </div>
 
@@ -390,7 +405,7 @@ export const Playground: React.FC<PlaygroundProps> = ({ of, height = 360 }) => {
               variant="ghost"
               size="sm"
               innerClassName={LABEL_TEXT}
-              icon={<FiSliders />}
+              icon={<FiSliders className="size-4" />}
               aria-pressed={panel === 'props'}
               onClick={() => togglePanel('props')}
               className={cn(panel === 'props' && activeItemClass)}
@@ -402,7 +417,7 @@ export const Playground: React.FC<PlaygroundProps> = ({ of, height = 360 }) => {
               variant="ghost"
               size="sm"
               innerClassName={LABEL_TEXT}
-              icon={<FiZap />}
+              icon={<FiZap className="size-4" />}
               aria-pressed={panel === 'actions'}
               onClick={() => togglePanel('actions')}
               className={cn(panel === 'actions' && activeItemClass)}
@@ -422,7 +437,7 @@ export const Playground: React.FC<PlaygroundProps> = ({ of, height = 360 }) => {
               variant="ghost"
               size="sm"
               innerClassName={LABEL_TEXT}
-              icon={<MdOutlineAccessibilityNew />}
+              icon={<MdOutlineAccessibilityNew className="size-4" />}
               aria-pressed={panel === 'accessibility'}
               onClick={() => togglePanel('accessibility')}
               className={cn(panel === 'accessibility' && activeItemClass)}
@@ -442,7 +457,7 @@ export const Playground: React.FC<PlaygroundProps> = ({ of, height = 360 }) => {
               variant="primary"
               size="sm"
               innerClassName={LABEL_TEXT}
-              icon={<FiCode />}
+              icon={<FiCode className="size-4" />}
               aria-pressed={panel === 'code'}
               onClick={() => togglePanel('code')}
             >

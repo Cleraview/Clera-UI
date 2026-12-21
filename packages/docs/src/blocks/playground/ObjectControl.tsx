@@ -64,7 +64,7 @@ export const ObjectControl: React.FC<ObjectControlProps> = ({
           type="button"
           size="sm"
           variant="outlinePrimary"
-          icon={<FiEdit2 />}
+          icon={<FiEdit2 className="size-4" />}
           aria-haspopup="dialog"
           aria-label={`Edit ${name}`}
           onClick={openEditor}

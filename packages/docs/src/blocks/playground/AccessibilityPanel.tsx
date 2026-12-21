@@ -207,7 +207,7 @@ const RuleList = ({
               )}
             >
               Learn more about {rule.id}
-              <FiExternalLink aria-hidden />
+              <FiExternalLink aria-hidden className="size-3.5" />
             </a>
           </div>
         </details>

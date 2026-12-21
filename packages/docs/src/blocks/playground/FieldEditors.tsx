@@ -198,7 +198,7 @@ const FieldRow = ({ path, fieldKey }: { path: Path; fieldKey: string }) => {
           type="button"
           size="xs"
           variant="ghost"
-          icon={<FiX />}
+          icon={<FiX className="size-4" />}
           aria-label={`Remove field ${fieldKey}`}
           onClick={() => setDraft(next => setIn(next, fieldPath, undefined))}
         />
@@ -338,7 +338,7 @@ const ItemCard = ({
           type="button"
           size="xs"
           variant="ghost"
-          icon={<FiArrowUp />}
+          icon={<FiArrowUp className="size-4" />}
           aria-label={`Move ${title} up`}
           disabled={index === 0}
           onClick={() => onMove(index - 1)}
@@ -347,7 +347,7 @@ const ItemCard = ({
           type="button"
           size="xs"
           variant="ghost"
-          icon={<FiArrowDown />}
+          icon={<FiArrowDown className="size-4" />}
           aria-label={`Move ${title} down`}
           disabled={index === total - 1}
           onClick={() => onMove(index + 1)}
@@ -356,7 +356,7 @@ const ItemCard = ({
           type="button"
           size="xs"
           variant="ghost"
-          icon={<FiTrash2 />}
+          icon={<FiTrash2 className="size-4" />}
           aria-label={`Remove ${title}`}
           onClick={onRemove}
         />
@@ -428,7 +428,7 @@ export const ListEditor = ({ path }: { path: Path }) => {
           type="button"
           size="sm"
           variant="outlinePrimary"
-          icon={<FiPlus />}
+          icon={<FiPlus className="size-4" />}
           disabled={!canAdd}
           onClick={() => {
             setDraft(next =>

@@ -95,7 +95,7 @@ export const PropsPanel: React.FC<PropsPanelProps> = ({
           type="button"
           size="sm"
           variant="ghost"
-          icon={<FiRotateCcw />}
+          icon={<FiRotateCcw className="size-4" />}
           disabled={!changed}
           onClick={() => onReset()}
         >
@@ -136,7 +136,7 @@ export const PropsPanel: React.FC<PropsPanelProps> = ({
                           focusRingClass
                         )}
                       >
-                        <FiRotateCcw className="size-3" />
+                        <FiRotateCcw className="size-4" />
                       </button>
                     </Tooltip>
                   )}
@@ -162,7 +162,7 @@ export const PropsPanel: React.FC<PropsPanelProps> = ({
                           focusRingClass
                         )}
                       >
-                        <FiInfo className="size-3.5" />
+                        <FiInfo className="size-4" />
                       </button>
                     </Tooltip>
                   )}
