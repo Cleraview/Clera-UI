@@ -30,6 +30,9 @@ pnpm test:e2e        # playwright against apps/playground-next, builds and start
 pnpm test:e2e:packed # same tests against the packed @clera/ui tarball installed outside the workspace
 pnpm test:a11y      # builds Storybook, then axe on every story in light and dark against the baseline
 pnpm test:a11y:update # rewrites apps/storybook/e2e/a11y-baseline.json after fixing violations
+pnpm test:coverage   # jest with coverage
+pnpm test:all        # lint, type-check, test and test:a11y in one go
+pnpm test:visual     # local visual regression: screenshots every story vs main, see docs/ci.md
 ```
 
 Scope to one package with `--filter`:
@@ -41,17 +44,23 @@ pnpm --filter @clera/charts exec jest -t "renders legend"          # by test nam
 pnpm --filter @clera/storybook dev                                  # Storybook on :6006
 pnpm --filter @clera/tokens build                                   # regenerate token CSS after editing tokens/*.json
 pnpm --filter @clera/ui bundle                                      # full UI library build (es, cjs, types, css, umd)
+pnpm --filter @clera/ui test:unit                                   # ui tests without the *.a11y.test files
+pnpm --filter @clera/ui test:changed                                # only tests related to uncommitted changes
+pnpm test:visual --story Components/Card --skip-build              # visual check for some stories only
 ```
 
-Jest base config has `collectCoverage: true`, so single runs print coverage too.
+Coverage is off by default (`collectCoverage: false` in `@clera/config-jest`). Use `test:coverage` when you need it.
 
-Releases use Changesets (`pnpm changeset`, `pnpm changeset:version`). Publishing happens in CI after the version PR merges to `main`.
+Releases use Changesets (`pnpm changeset`, `pnpm changeset:version`). `versioning.yaml` opens the Version Packages PR on `main`, and `publish.yaml` is started by hand after it merges.
 
 ## Git hooks and CI
 
 - Commits must follow Conventional Commits (commitlint). PR titles are checked too.
-- Pre-commit lint-staged: any touched `packages/*/src/**/*.{ts,tsx}` runs the full `pnpm type-check` and `pnpm test`, and any touched JS/TS file runs `pnpm lint`. Commits can be slow and fail on unrelated breakage.
-- CI runs tests on Node 22 and 23, Chromatic visual regression on stories, bundle-size and CodeQL.
+- Pre-commit lint-staged works on staged files only: staged `packages/*/src/**/*.{ts,tsx}` runs incremental `type-check` for that package and its dependents plus `jest --findRelatedTests`, and staged files under `src/` run `eslint --cache`.
+- `docs/ci.md` documents every workflow with diagrams. Keep it in sync when workflows change.
+- PRs to `main` run `merge-checks.yaml`: a `changes` job picks the needed jobs by path, Storybook is built once and shared with a11y and Chromatic, and `ready to merge` is the single gate result. a11y, e2e and visual regression are reusable workflows (`workflow_call`) that also run on push to `main`.
+- PRs that change published code in `packages/ui/src`, `packages/charts/src` or `packages/tokens` must add a changeset.
+- `test.yaml` (Node 22 and 23, Ubuntu and Windows) runs on push to `main`, `feat/**`, `fix/**` and `hotfix/**`, not on PRs.
 
 ## Architecture
 

@@ -1,0 +1,174 @@
+# CI and checks
+
+How Clera checks a change, from your machine to a published release. Each layer has one job, so nothing slow runs twice for the same commit.
+
+| When | What runs | Goal |
+| --- | --- | --- |
+| Commit | pre-commit hook on staged files | Catch mistakes in seconds |
+| Before you push | `pnpm test:all`, `pnpm test:visual` (optional) | Full check on your machine, free |
+| Push to `feat/**`, `fix/**`, `hotfix/**` | `test.yaml` | Fast feedback while you work |
+| Pull request to `main` | `merge checks` plus a few side checks | The gate. One required result |
+| Push to `main` | test, a11y, e2e, Chromatic, CodeQL, versioning | Confirm `main` and set new baselines |
+| Manual | `publish.yaml` | Publish to npm and tag a release |
+
+## Overview
+
+```mermaid
+flowchart LR
+  commit[git commit] --> hook[pre-commit hook]
+  hook --> push{push}
+  push -->|feat/ fix/ hotfix/| test[test.yaml]
+  push -->|other branches| none[nothing runs]
+  push --> pr[PR to main]
+  pr --> merge[merge checks]
+  merge --> ready{ready to merge}
+  ready -->|merged| main[push to main]
+  main --> version[versioning opens Version Packages PR]
+  version -->|merged| publish[publish, started by hand]
+```
+
+## Local checks
+
+The pre-commit hook (`.lintstagedrc.cjs`) only looks at staged files.
+
+- Staged `packages/*/src/**/*.{ts,tsx}` runs `type-check` for that package and every package that depends on it (through Turbo, with incremental `tsc`), then `jest --findRelatedTests` for the staged files.
+- Staged JS and TS files under a `src/` folder run `eslint --cache` in their own workspace.
+
+Before you push, these cover what CI will check:
+
+```sh
+pnpm test:all       # lint, type-check, unit tests, axe on every story
+pnpm test:visual    # screenshots of every story, compared with main
+```
+
+`pnpm test:visual` builds `main` in a temporary worktree, screenshots every story in light and dark on both builds, and opens an HTML report of what changed. Results live in `apps/storybook/.visual`, which git ignores. Useful flags:
+
+| Flag | Use |
+| --- | --- |
+| `--story <text>` | Only stories whose title, name or id contains the text. Repeatable |
+| `--base <ref>` | Compare with another branch, tag or commit |
+| `--skip-build` | Reuse the last Storybook build of your working tree |
+| `--no-open` | Do not open the report |
+
+## Push to a work branch
+
+`test.yaml` runs on every push to `main`, `feat/**`, `fix/**` and `hotfix/**`. It calls the shared ci-toolbox test workflow.
+
+```mermaid
+flowchart TD
+  push[push to feat/ fix/ hotfix/] --> pre[pre-test: type-check and lint]
+  pre --> matrix[unit tests]
+  matrix --> u22[ubuntu, node 22]
+  matrix --> u23[ubuntu, node 23]
+  matrix --> w22[windows, node 22]
+  matrix --> w23[windows, node 23]
+  u22 & u23 & w22 & w23 --> done[done]
+```
+
+Each push runs to the end, because the concurrency group includes the commit SHA. Other branch prefixes (`chore/`, `docs/` and so on) run nothing on push. Their checks start when the PR opens.
+
+## Pull request to main
+
+Every PR to `main` runs `merge checks` (`merge-checks.yaml`). It decides which jobs the PR needs, builds Storybook once and shares that build, then reports one result: `ready to merge`.
+
+```mermaid
+flowchart TD
+  pr[open or update PR] --> changes[changes: which jobs are needed]
+  pr --> test[test: type-check, lint, jest]
+  pr --> changeset[changeset: required for published code]
+
+  changes -->|Storybook needed| storybook[storybook build, uploaded once]
+  changes -->|e2e needed| e2e[e2e: playground-next, source and packed]
+
+  storybook --> a11y[a11y: axe on every story, light and dark]
+  storybook --> chromatic[chromatic: snapshots and PR comment]
+  changes -->|Storybook not needed| skip[chromatic: marked as passing, no snapshots]
+
+  test & changeset & storybook & a11y & chromatic & skip & e2e --> ready{ready to merge}
+```
+
+`ready to merge` passes when every job above either passed or was skipped on purpose. A newer push to the PR cancels the older run.
+
+These run next to `merge checks` as separate workflows:
+
+| Workflow | Role |
+| --- | --- |
+| `check-pr-title.yaml` | PR title must follow Conventional Commits |
+| `codeql.yaml` | Security analysis |
+| `bundle-size.yaml` | Comments the bundle size change. Informational |
+| `pr-labeler.yaml` | Adds labels from the changed paths. Informational |
+
+### Which jobs a PR needs
+
+The `changes` job reads the files the PR changes compared with its base.
+
+| The PR changes | test | Storybook, a11y, Chromatic | e2e | changeset |
+| --- | --- | --- | --- | --- |
+| `packages/ui/src` source | runs | runs | runs | required |
+| `packages/ui` stories, MDX or tests only | runs | runs | skipped | not required |
+| `packages/charts` | runs | runs | skipped | required for `src` |
+| `packages/docs` | runs | runs | skipped | not required |
+| `packages/tokens` | runs | runs | runs | required |
+| `apps/playground-next` | runs | runs | runs | not required |
+| Root `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `turbo.json` | runs | runs | runs | not required |
+| `.github/workflows` | runs | runs | runs | not required |
+| Only `.md` files, `.changeset` or other `.github` files | runs | skipped | skipped | not required |
+| The Version Packages PR (`changeset-release/main`) | runs | skipped | skipped | skipped |
+
+When Storybook is skipped, the Chromatic job still runs with `skip: true`. Chromatic then marks the commit as passing, so its required status never blocks a PR that cannot change any story.
+
+### The changeset rule
+
+A PR that changes published code in `packages/ui/src`, `packages/charts/src` or `packages/tokens` must add a file under `.changeset/`. Tests, stories and MDX do not count as published code. Run `pnpm changeset` to add one, or `pnpm changeset --empty` when the change needs no release.
+
+## Push to main
+
+```mermaid
+flowchart TD
+  merge[PR merged] --> main[push to main]
+  main --> test[test.yaml: full matrix]
+  main --> a11y[a11y.yaml]
+  main --> e2e[e2e.yaml]
+  main --> chromatic[visual-regression.yaml: accepts new baseline]
+  main --> codeql[codeql.yaml]
+  main --> versioning[versioning.yaml]
+  versioning -->|changesets found| vpr[opens or updates the Version Packages PR]
+  vpr -->|merged, then started by hand| publish[publish.yaml: npm and GitHub release]
+```
+
+Runs on `main` are never cancelled. Their concurrency groups include the commit SHA, so two quick merges each get a full result and Chromatic gets a baseline for every commit.
+
+## Required checks
+
+Set these as required in the `main` ruleset:
+
+- `merge checks / ready to merge`
+- `UI Tests` (Chromatic)
+- `CodeQL`
+- `check-pr-title`
+
+Leave bundle size and the labeler informational. `test.yaml` does not need to be required, because `merge checks` runs the tests on every PR.
+
+## Workflow files
+
+| File | Triggers | Called by |
+| --- | --- | --- |
+| `merge-checks.yaml` | PR to `main` | |
+| `test.yaml` | push to `main`, `feat/**`, `fix/**`, `hotfix/**` | |
+| `a11y.yaml` | push to `main` | `merge checks`, with the shared Storybook build |
+| `e2e.yaml` | push to `main` | `merge checks` |
+| `visual-regression.yaml` | push to `main` | `merge checks`, with the shared Storybook build or `skip` |
+| `codeql.yaml` | push and PR to `main`, weekly | |
+| `check-pr-title.yaml` | PR | |
+| `bundle-size.yaml` | PR to `main` | |
+| `pr-labeler.yaml` | PR to `main` | |
+| `versioning.yaml` | push to `main` | |
+| `publish.yaml` | manual | |
+
+`a11y.yaml` and `visual-regression.yaml` take a `storybook-artifact` input. With it they download the build from `merge checks`. Without it, as on a push to `main`, they build Storybook themselves.
+
+## Changing the rules
+
+- To make a path skip or run a job, edit the `Pick the jobs this PR needs` step in `merge-checks.yaml` and update the table above.
+- To add a job to the gate, add it to the `needs` list of `ready to merge`. It passes when the job passes or is skipped.
+- Inside a called workflow, `github.workflow` is the caller's name. Give every concurrency group its own prefix (`a11y-`, `e2e-`, `visual-regression-`) so they do not collide.
