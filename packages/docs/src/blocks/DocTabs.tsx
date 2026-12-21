@@ -6,6 +6,7 @@ import React, {
   useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
 } from 'react'
 import { cn } from '@ui/utils/tailwind'
 import { useIsomorphicLayoutEffect } from '@ui/hooks/use-isomorphic-layout-effect'
@@ -56,20 +57,17 @@ export interface DocTabsProps {
 
 export const DESKTOP_QUERY = '(min-width: 1024px)'
 
-const useDesktop = () => {
-  const [desktop, setDesktop] = useState(
-    () => hostWindow().matchMedia?.(DESKTOP_QUERY).matches ?? true
-  )
-  useEffect(() => {
-    const query = hostWindow().matchMedia?.(DESKTOP_QUERY)
-    if (!query) return
-    const update = () => setDesktop(query.matches)
-    update()
-    query.addEventListener('change', update)
-    return () => query.removeEventListener('change', update)
-  }, [])
-  return desktop
+const subscribeDesktop = (onChange: () => void) => {
+  const query = hostWindow().matchMedia?.(DESKTOP_QUERY)
+  query?.addEventListener('change', onChange)
+  return () => query?.removeEventListener('change', onChange)
 }
+
+const readDesktop = () =>
+  hostWindow().matchMedia?.(DESKTOP_QUERY).matches ?? true
+
+const useDesktop = () =>
+  useSyncExternalStore(subscribeDesktop, readDesktop, () => true)
 
 const TabNotices: React.FC<{ id: string; wide: boolean }> = ({ id, wide }) => (
   <div className={docsColumns.row}>
