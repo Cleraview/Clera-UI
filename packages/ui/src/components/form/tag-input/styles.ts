@@ -68,7 +68,7 @@ export const styles = {
     ),
 
   popoverContent:
-    'w-(--radix-popover-trigger-width) z-[10000] rounded-md border border-ds-default bg-ds-elevation-surface shadow-md animate-in fade-in-0 zoom-in-95',
+    'w-(--radix-popover-trigger-width) z-[10000] rounded-md border border-ds-default bg-ds-elevation-surface shadow-md animate-in fade-in-0 zoom-in-95 motion-reduce:animate-none',
 
   list: 'max-h-60 overflow-y-auto scrollbar p-space-xs',
 

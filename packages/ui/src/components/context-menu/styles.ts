@@ -13,10 +13,10 @@ export const styles = {
     elementTextSizes.md
   ),
   subContent: cn(
-    'z-[10000] min-w-[8rem] overflow-hidden rounded-md border border-ds-default bg-ds-elevation-surface shadow-ds-elevation-overlay animate-in slide-in-from-left-1 p-space-xs'
+    'z-[10000] min-w-[8rem] overflow-hidden rounded-md border border-ds-default bg-ds-elevation-surface shadow-ds-elevation-overlay animate-in slide-in-from-left-1 motion-reduce:animate-none p-space-xs'
   ),
   content: cn(
-    'z-[10000] min-w-[8rem] overflow-hidden rounded-md border border-ds-default bg-ds-elevation-surface shadow-ds-elevation-overlay animate-in fade-in-80'
+    'z-[10000] min-w-[8rem] overflow-hidden rounded-md border border-ds-default bg-ds-elevation-surface shadow-ds-elevation-overlay animate-in fade-in-80 motion-reduce:animate-none'
   ),
   item: cn(
     'relative flex select-none items-center rounded-sm outline-none transition-colors',

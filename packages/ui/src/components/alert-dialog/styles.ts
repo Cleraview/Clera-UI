@@ -24,7 +24,7 @@ export const alertDialogStyles = {
   ),
   content: cva(
     cn(
-      'fixed z-[9999] bg-ds-elevation-surface text-body-md text-ds-default rounded-xl shadow-ds-elevation-overlay overflow-hidden transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]',
+      'fixed z-[9999] bg-ds-elevation-surface text-body-md text-ds-default rounded-xl shadow-ds-elevation-overlay overflow-hidden transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none',
       elementPaddings.xl
     ),
     {

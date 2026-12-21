@@ -16,10 +16,10 @@ export const styles = {
   placeholderSpan: 'invisible',
   valueAbsolute: 'absolute left-2.5 truncate',
   chevIcon:
-    'w-4 h-4 ml-space-sm text-ds-subtlest shrink-0 transition-transform duration-200',
+    'w-4 h-4 ml-space-sm text-ds-subtlest shrink-0 transition-transform duration-200 motion-reduce:transition-none',
 
   popoverContent:
-    'w-(--radix-popover-trigger-width) z-[10000] rounded-md bg-ds-elevation-surface shadow-md border border-ds-default animate-in fade-in-0 zoom-in-95',
+    'w-(--radix-popover-trigger-width) z-[10000] rounded-md bg-ds-elevation-surface shadow-md border border-ds-default animate-in fade-in-0 zoom-in-95 motion-reduce:animate-none',
 
   command: 'flex flex-col overflow-hidden rounded-md',
   commandInputBase:

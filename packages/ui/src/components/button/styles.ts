@@ -148,7 +148,7 @@ export const styles = {
   loadingWrapper:
     'absolute flex gap-space-sm items-center justify-center cursor-not-allowed',
   loadingSpinner:
-    'w-4 h-4 rounded-full inline-block border-t-[2px] border-r-[2px] border-ds-default dark:border-ds-inverse border-r-transparent box-border animate-spin',
+    'w-4 h-4 rounded-full inline-block border-t-[2px] border-r-[2px] border-ds-default dark:border-ds-inverse border-r-transparent box-border animate-spin motion-reduce:animate-[spin_1.5s_linear_infinite]',
   contentWrapper: 'flex items-center justify-center',
   contentHidden: 'invisible',
   iconOnlyContent: 'px-0 min-w-[1lh]',

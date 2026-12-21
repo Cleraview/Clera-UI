@@ -145,7 +145,7 @@ export function customToast(
             description={loading.description}
             icon={
               <AiOutlineLoading3Quarters
-                className="animate-spin"
+                className="animate-spin motion-reduce:animate-[spin_1.5s_linear_infinite]"
                 aria-label="Loading"
               />
             }

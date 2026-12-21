@@ -73,30 +73,33 @@ export const styles = {
     ],
   }),
 
-  footerActionWrapper: cva('transition-translate duration-300 ease-in-out', {
-    variants: {
-      hasFooterAction: {
-        true: '',
+  footerActionWrapper: cva(
+    'transition-translate duration-300 ease-in-out motion-reduce:transition-none',
+    {
+      variants: {
+        hasFooterAction: {
+          true: '',
+        },
+        footerActionSize: {
+          sm: 'h-[1.4rem]',
+          md: 'h-[1.7rem]',
+          lg: 'h-[1.7rem]',
+        },
       },
-      footerActionSize: {
-        sm: 'h-[1.4rem]',
-        md: 'h-[1.7rem]',
-        lg: 'h-[1.7rem]',
-      },
-    },
-    compoundVariants: [
-      {
-        hasFooterAction: true,
-        footerActionSize: ['sm', 'md'],
-        class: 'group-hover:-translate-y-6',
-      },
-      {
-        hasFooterAction: true,
-        footerActionSize: ['lg'],
-        class: 'group-hover:-translate-y-7',
-      },
-    ],
-  }),
+      compoundVariants: [
+        {
+          hasFooterAction: true,
+          footerActionSize: ['sm', 'md'],
+          class: 'group-hover:-translate-y-6',
+        },
+        {
+          hasFooterAction: true,
+          footerActionSize: ['lg'],
+          class: 'group-hover:-translate-y-7',
+        },
+      ],
+    }
+  ),
   root: 'group w-full relative overflow-hidden',
   link: 'absolute inset-0 rounded-[inherit]',
   linkFocus: 'focus-visible:outline-offset-[-2px]',
