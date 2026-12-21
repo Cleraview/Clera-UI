@@ -2,6 +2,7 @@ import { act, renderHook } from '@testing-library/react'
 import type { AxeResults } from 'axe-core'
 import {
   ACCESSIBILITY_DELAY_MS,
+  ACCESSIBILITY_MIN_RUN_MS,
   toReport,
   useAccessibilityCheck,
 } from '../useAccessibilityCheck'
@@ -43,6 +44,9 @@ const flush = async () => {
   })
   await act(async () => {
     await Promise.resolve()
+  })
+  await act(async () => {
+    jest.advanceTimersByTime(ACCESSIBILITY_MIN_RUN_MS)
   })
 }
 
@@ -92,6 +96,10 @@ describe('useAccessibilityCheck', () => {
   it('runs axe on the target after a short delay', async () => {
     const { result } = renderHook(() => useAccessibilityCheck(target, true, 0))
     expect(result.current.status).toBe('idle')
+    act(() => {
+      jest.advanceTimersByTime(0)
+    })
+    expect(result.current.status).toBe('running')
     expect(mockRun).not.toHaveBeenCalled()
     await flush()
     expect(mockRun).toHaveBeenCalledWith(
@@ -102,6 +110,31 @@ describe('useAccessibilityCheck', () => {
     )
     expect(result.current.status).toBe('done')
     expect(result.current.report?.violations).toHaveLength(1)
+  })
+
+  it('stays running long enough to be noticed', async () => {
+    const { result } = renderHook(() => useAccessibilityCheck(target, true, 0))
+    await act(async () => {
+      jest.advanceTimersByTime(ACCESSIBILITY_DELAY_MS)
+    })
+    await act(async () => {
+      await Promise.resolve()
+    })
+    expect(mockRun).toHaveBeenCalled()
+    expect(result.current.status).toBe('running')
+    await act(async () => {
+      jest.advanceTimersByTime(ACCESSIBILITY_MIN_RUN_MS)
+    })
+    expect(result.current.status).toBe('done')
+  })
+
+  it('goes back to idle when there is nothing to check', async () => {
+    const { result } = renderHook(() =>
+      useAccessibilityCheck({ current: null }, true, 0)
+    )
+    await flush()
+    expect(mockRun).not.toHaveBeenCalled()
+    expect(result.current.status).toBe('idle')
   })
 
   it('does not run while disabled', async () => {

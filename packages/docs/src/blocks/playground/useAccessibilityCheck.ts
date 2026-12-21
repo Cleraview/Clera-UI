@@ -11,6 +11,8 @@ export const ACCESSIBILITY_TAGS = [
 
 export const ACCESSIBILITY_DELAY_MS = 300
 
+export const ACCESSIBILITY_MIN_RUN_MS = 600
+
 export type AccessibilityImpact = NonNullable<ImpactValue>
 
 export interface AccessibilityNode {
@@ -98,23 +100,35 @@ export const useAccessibilityCheck = (
   useEffect(() => {
     if (!enabled) return
     let cancelled = false
+    let settle: ReturnType<typeof setTimeout> | undefined
+    const startedAt = Date.now()
+    const finish = (next: Omit<AccessibilityCheck, 'rerun'>) => {
+      if (cancelled) return
+      const wait = ACCESSIBILITY_MIN_RUN_MS - (Date.now() - startedAt)
+      settle = setTimeout(() => setState(next), Math.max(0, wait))
+    }
+    const mark = setTimeout(() =>
+      setState(current => ({ ...current, status: 'running' }))
+    )
     const timer = setTimeout(() => {
       const element = target.current
-      if (!element) return
-      setState(current => ({ ...current, status: 'running' }))
+      if (!element) {
+        setState(current => ({
+          ...current,
+          status: current.report ? 'done' : 'idle',
+        }))
+        return
+      }
       runAxe(element).then(
-        results => {
-          if (!cancelled)
-            setState({ status: 'done', report: toReport(results) })
-        },
-        error => {
-          if (!cancelled) setState({ status: 'error', error: String(error) })
-        }
+        results => finish({ status: 'done', report: toReport(results) }),
+        error => finish({ status: 'error', error: String(error) })
       )
     }, ACCESSIBILITY_DELAY_MS)
     return () => {
       cancelled = true
+      clearTimeout(mark)
       clearTimeout(timer)
+      clearTimeout(settle)
     }
   }, [enabled, target, trigger, attempt])
 

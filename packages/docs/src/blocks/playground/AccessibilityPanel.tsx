@@ -1,10 +1,7 @@
 import React, { useCallback, useEffect, useId, useRef, useState } from 'react'
-import {
-  FiCheckCircle,
-  FiExternalLink,
-  FiHelpCircle,
-  FiRefreshCw,
-} from 'react-icons/fi'
+import { FiCheckCircle, FiExternalLink, FiHelpCircle } from 'react-icons/fi'
+import { MdRefresh } from 'react-icons/md'
+import { Animate } from '@ui/components/animate'
 import { Badge, type BadgeProps } from '@ui/components/badge'
 import { Button } from '@ui/components/button'
 import { cn } from '@ui/utils/tailwind'
@@ -72,7 +69,7 @@ const summarize = (
   report?: AccessibilityReport
 ) => {
   if (status === 'error') return 'The check could not run'
-  if (!report) return 'Checking the preview'
+  if (status === 'running' || !report) return 'Checking the preview'
   const parts = [
     plural(report.violations.length, 'violation'),
     plural(report.passes.length, 'pass', 'passes'),
@@ -226,6 +223,7 @@ export const AccessibilityPanel: React.FC<AccessibilityPanelProps> = ({
   onRerun,
 }) => {
   const highlight = useHighlight()
+  const running = status === 'running'
   const [tab, setTab] = useState<ResultTab>('violations')
   const baseId = useId()
   const tabListRef = useRef<HTMLDivElement>(null)
@@ -303,11 +301,23 @@ export const AccessibilityPanel: React.FC<AccessibilityPanelProps> = ({
           type="button"
           size="sm"
           variant="ghost"
-          icon={<FiRefreshCw />}
-          disabled={status === 'running'}
-          onClick={onRerun}
+          icon={
+            running ? (
+              <Animate
+                asChild
+                preset="spin"
+                data-testid="accessibility-spinner"
+              >
+                <MdRefresh aria-hidden className="size-4" />
+              </Animate>
+            ) : (
+              <MdRefresh aria-hidden className="size-4" />
+            )
+          }
+          aria-disabled={running}
+          onClick={running ? undefined : onRerun}
         >
-          Run again
+          {running ? 'Checking' : 'Run again'}
         </Button>
       </div>
 
@@ -315,7 +325,11 @@ export const AccessibilityPanel: React.FC<AccessibilityPanelProps> = ({
         id={`${baseId}-panel`}
         role="tabpanel"
         aria-labelledby={`${baseId}-tab-${tab}`}
-        className="flex flex-col"
+        aria-busy={running}
+        className={cn(
+          'flex flex-col transition-opacity',
+          running && report && 'opacity-60'
+        )}
       >
         {status === 'error' && (
           <p className="m-0! text-label-sm! text-ds-destructive">{error}</p>

@@ -133,6 +133,15 @@ describe('AccessibilityPanel', () => {
     expect(screen.getByText('Nothing to review')).toBeInTheDocument()
   })
 
+  it('keeps the last results dimmed while a new check runs', () => {
+    renderPanel({ status: 'running' })
+    expect(screen.getByRole('status')).toHaveTextContent('Checking the preview')
+    expect(screen.getByRole('tabpanel')).toHaveClass('opacity-60')
+    expect(
+      screen.getByText('Buttons must have discernible text')
+    ).toBeInTheDocument()
+  })
+
   it('shows progress and errors and runs again on request', () => {
     const onRerun = jest.fn()
     const { rerender } = renderPanel({
@@ -141,7 +150,14 @@ describe('AccessibilityPanel', () => {
       onRerun,
     })
     expect(screen.getByRole('status')).toHaveTextContent('Checking the preview')
-    expect(screen.getByRole('button', { name: 'Run again' })).toBeDisabled()
+    const checking = screen.getByRole('button', { name: 'Checking' })
+    expect(checking).toHaveAttribute('aria-disabled', 'true')
+    fireEvent.click(checking)
+    expect(onRerun).not.toHaveBeenCalled()
+    expect(
+      screen.getByTestId('accessibility-spinner').getAttribute('class')
+    ).toContain('animate-spin')
+    expect(screen.getByRole('tabpanel')).toHaveAttribute('aria-busy', 'true')
     rerender(
       <AccessibilityPanel
         status="error"
