@@ -17,6 +17,7 @@ export const ADDON_ID = 'custom-header'
 export const TOOL_ID = `${ADDON_ID}/tool`
 
 const LANDING_STORY_ID = 'charts-overview--docs'
+const NOT_FOUND_ID = 'not-found--docs'
 const PLAYGROUND_EVENT = 'clera/playground'
 
 type ThemeMode = 'light' | 'dark' | 'system'
@@ -51,6 +52,8 @@ export const ManagerHeader = () => {
   const state = useStorybookState() as unknown as {
     viewMode?: string
     storyId?: string
+    index?: Record<string, unknown>
+    previewInitialized?: boolean
   }
   const [ currentStoryId, setCurrentStoryId ] = useState<string | null>(null)
   const [themeMode, setThemeMode] = useState<ThemeMode>(
@@ -63,7 +66,8 @@ export const ManagerHeader = () => {
     {
       label: 'Documentation',
       url: 'overview--docs',
-      isActive: (id: string) => !isComponentsStory(id) && !isChartsStory(id),
+      isActive: (id: string) =>
+        id !== NOT_FOUND_ID && !isComponentsStory(id) && !isChartsStory(id),
     },
     {
       label: 'Components',
@@ -148,6 +152,14 @@ export const ManagerHeader = () => {
   useEffect(() => {
     if (state.storyId) setCurrentStoryId(state.storyId)
   }, [state.storyId])
+
+  useEffect(() => {
+    const { storyId, viewMode, index, previewInitialized } = state
+    if (!previewInitialized || !storyId || storyId === NOT_FOUND_ID) return
+    const unknown = !!index && !index[storyId]
+    if (viewMode === 'story' || unknown)
+      api.navigate(`/docs/${NOT_FOUND_ID}`, { replace: true })
+  }, [api, state.storyId, state.viewMode, state.index, state.previewInitialized])
 
   // The charts landing is its own full-width page, so it hides the sidebar
   // without touching the user's collapse preference.
