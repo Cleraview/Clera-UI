@@ -51,7 +51,9 @@ const DropdownMenuSubTrigger = forwardRef<
     {...props}
   >
     {children}
-    {GoChevronRight && <GoChevronRight className={styles.chevronLarge} />}
+    {GoChevronRight && (
+      <GoChevronRight aria-hidden className={styles.chevronLarge} />
+    )}
   </DropdownMenuPrimitive.SubTrigger>
 ))
 DropdownMenuSubTrigger.displayName =
@@ -120,6 +122,7 @@ const DropdownMenuCheckboxItem = forwardRef<
     <span className={styles.iconWrapper}>
       {FaCircleCheck && (
         <FaCircleCheck
+          aria-hidden
           className={cn(
             styles.checkboxIcon,
             checked ? styles.checkboxIconChecked : styles.checkboxIconDefault
@@ -147,7 +150,7 @@ const DropdownMenuRadioItem = forwardRef<
     {...props}
   >
     <span className={styles.iconWrapperRadio}>
-      {FaCircle && <FaCircle className={styles.radioIcon} />}
+      {FaCircle && <FaCircle aria-hidden className={styles.radioIcon} />}
     </span>
     <div className={styles.labelGroup}>
       <span>{children}</span>
@@ -317,13 +320,6 @@ const Dropdown = ({
     setHistory(prev => [...prev, { title, items: subItems }])
   }
 
-  const navigateBack = (e: MouseEvent) => {
-    e.preventDefault()
-    e.stopPropagation()
-    setDirection('backward')
-    setHistory(prev => prev.slice(0, -1))
-  }
-
   type ItemProps = {
     onClick?: (e: MouseEvent<HTMLDivElement> | Event) => void
     onCheckedChange?: (checked: boolean) => void
@@ -340,8 +336,8 @@ const Dropdown = ({
       return ''
     }
     return direction === 'forward'
-      ? 'animate-in slide-in-from-right-8 fade-in-0 duration-200'
-      : 'animate-in slide-in-from-left-8 fade-in-0 duration-200'
+      ? 'animate-in slide-in-from-right-8 fade-in-0 duration-200 motion-reduce:animate-none'
+      : 'animate-in slide-in-from-left-8 fade-in-0 duration-200 motion-reduce:animate-none'
   }, [history.length, direction])
 
   const makeCheckboxClickHandler = (
@@ -431,10 +427,12 @@ const Dropdown = ({
           onClick={e => navigateToSubmenu(e, children, label as string)}
         >
           <div className={styles.itemContent}>
-            {Icon && <Icon className={styles.itemIcon} />}
+            {Icon && <Icon aria-hidden className={styles.itemIcon} />}
             <span className={cn(elementTextSizes['md'])}>{label}</span>
           </div>
-          {GoChevronRight && <GoChevronRight className={styles.chevronSmall} />}
+          {GoChevronRight && (
+            <GoChevronRight aria-hidden className={styles.chevronSmall} />
+          )}
         </DropdownMenuItem>
       )
     }
@@ -504,7 +502,7 @@ const Dropdown = ({
             )}
             disabled={itemProps.disabled}
           >
-            {Icon && <Icon className={styles.itemIcon} />}
+            {Icon && <Icon aria-hidden className={styles.itemIcon} />}
             <span className={cn(elementTextSizes['md'])}>{label}</span>
             {shortcut && <span className={styles.shortcut}>{shortcut}</span>}
           </DropdownMenuItem>
@@ -530,11 +528,19 @@ const Dropdown = ({
         >
           {!isRoot && (
             <div className={styles.header}>
-              <button onClick={navigateBack} className={styles.navBackButton}>
+              <DropdownMenuPrimitive.Item
+                aria-label="Back"
+                className={styles.navBackButton}
+                onSelect={e => {
+                  e.preventDefault()
+                  setDirection('backward')
+                  setHistory(prev => prev.slice(0, -1))
+                }}
+              >
                 {GoChevronLeft && (
-                  <GoChevronLeft className={styles.chevronSmall} />
+                  <GoChevronLeft aria-hidden className={styles.chevronSmall} />
                 )}
-              </button>
+              </DropdownMenuPrimitive.Item>
               <span className={styles.backTitle}>{currentLayer.title}</span>
             </div>
           )}

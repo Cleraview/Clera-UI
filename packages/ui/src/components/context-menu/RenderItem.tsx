@@ -98,7 +98,7 @@ export default function createRenderItem(helpers: RenderItemHelpers) {
         Icon
           ? createElement(
               'span',
-              { className: styles.iconWrapper },
+              { className: styles.iconWrapper, 'aria-hidden': true },
               createElement(Icon as ElementType, { className: styles.itemIcon })
             )
           : null,
@@ -113,6 +113,7 @@ export default function createRenderItem(helpers: RenderItemHelpers) {
           createElement('span', null, label),
           GoChevronRight
             ? createElement(GoChevronRight as ElementType, {
+                'aria-hidden': true,
                 className: styles.chevronSmall,
               })
             : null
@@ -189,7 +190,7 @@ export default function createRenderItem(helpers: RenderItemHelpers) {
         const iconNode = Icon
           ? createElement(
               'span',
-              { className: styles.iconWrapper },
+              { className: styles.iconWrapper, 'aria-hidden': true },
               createElement(Icon as ElementType, { className: styles.itemIcon })
             )
           : null

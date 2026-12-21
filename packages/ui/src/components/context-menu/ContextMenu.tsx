@@ -102,6 +102,7 @@ const ContextMenuCheckboxItem = forwardRef<
     <span className={styles.iconWrapper}>
       {FaCircleCheck && (
         <FaCircleCheck
+          aria-hidden
           className={cn(
             styles.checkboxIcon,
             checked ? styles.checkboxIconChecked : styles.checkboxIconDefault
@@ -129,7 +130,7 @@ const ContextMenuRadioItem = forwardRef<
     {...props}
   >
     <span className={styles.iconWrapperRadio}>
-      {FaCircle && <FaCircle className={styles.radioIcon} />}
+      {FaCircle && <FaCircle aria-hidden className={styles.radioIcon} />}
     </span>
     <div className={styles.labelGroupCheckbox}>
       <span>{children}</span>

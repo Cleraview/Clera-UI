@@ -82,4 +82,28 @@ describe('components/Dropdown', () => {
     expect(onCheckedChange).toHaveBeenCalledWith(true)
     expect(screen.getByRole('menu')).toBeInTheDocument()
   })
+
+  it('goes back from a submenu with a named back menu item', async () => {
+    render(
+      <Dropdown
+        trigger={<button type="button">Open</button>}
+        items={[
+          { label: 'Settings', children: [{ label: 'Profile' }] },
+          { label: 'Help' },
+        ]}
+      />
+    )
+    await userEvent.click(screen.getByRole('button', { name: 'Open' }))
+    await userEvent.click(
+      await screen.findByRole('menuitem', { name: 'Settings' })
+    )
+    expect(
+      await screen.findByRole('menuitem', { name: 'Profile' })
+    ).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('menuitem', { name: 'Back' }))
+    expect(
+      await screen.findByRole('menuitem', { name: 'Help' })
+    ).toBeInTheDocument()
+    expect(screen.getByRole('menu')).toBeInTheDocument()
+  })
 })
