@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useEffect, useId, useMemo, useState } from 'react'
 import {
   DayPicker,
   DayPickerProps,
@@ -42,6 +42,8 @@ import { inputClasses } from '../styles'
 type CalendarMode = 'single' | 'range' | 'multiple'
 
 export type CalendarProps = {
+  id?: string
+  'aria-describedby'?: string
   label: string
   mode?: CalendarMode
   selected?: Date | Date[] | DateRange | string | string[] | undefined
@@ -148,6 +150,8 @@ const classNamesCommon = (mode: string, isSameDayInRange?: boolean) =>
   getClassNamesCommon(mode, isSameDayInRange)
 
 const Calendar: React.FC<CalendarProps> = ({
+  id: idProp,
+  'aria-describedby': ariaDescribedBy,
   label,
   mode = 'single',
   selected,
@@ -162,6 +166,8 @@ const Calendar: React.FC<CalendarProps> = ({
   options,
   formatDate = 'MM/dd/yyyy',
 }) => {
+  const autoId = useId()
+  const inputId = idProp ?? autoId
   const [focused, setFocused] = useState(false)
   const [hasFocus, setHasFocus] = useState(false)
   const [isSameDayInRange, setSameDayInRange] = useState(false)
@@ -292,6 +298,7 @@ const Calendar: React.FC<CalendarProps> = ({
 
   return (
     <FormInputWrapper
+      id={inputId}
       label={label}
       inputSize={inputSize}
       hasError={hasError}
@@ -309,9 +316,11 @@ const Calendar: React.FC<CalendarProps> = ({
         open={focused && !disabled && !readOnly}
         onOpenChange={handleOpenChange}
       >
-        <Popover.Trigger disabled={disabled || readOnly} asChild>
-          <div className={triggerWrapper}>
+        <div className={triggerWrapper}>
+          <Popover.Trigger disabled={disabled || readOnly} asChild>
             <input
+              id={inputId}
+              role="combobox"
               className={cn(
                 inputClasses(inputSize, disabled, hasError, 'right'),
                 inputText
@@ -321,14 +330,24 @@ const Calendar: React.FC<CalendarProps> = ({
               title={displayValue || undefined}
               disabled={disabled}
               readOnly
+              required={required}
+              aria-invalid={hasError || undefined}
+              aria-describedby={ariaDescribedBy}
               onFocus={() => setHasFocus(true)}
               onBlur={() => setHasFocus(false)}
+              onKeyDown={event => {
+                if (['Enter', ' ', 'ArrowDown'].includes(event.key)) {
+                  event.preventDefault()
+                  handleOpenChange(true)
+                }
+              }}
             />
-          </div>
-        </Popover.Trigger>
+          </Popover.Trigger>
+        </div>
 
         <Popover.Portal>
           <Popover.Content
+            aria-label={label ? `Choose ${label}` : 'Choose a date'}
             className={contentClass(className)}
             side="bottom"
             align="center"
