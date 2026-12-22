@@ -12,8 +12,8 @@ import {
   AxisPointerComponent,
 } from 'echarts/components'
 import { CanvasRenderer } from 'echarts/renderers'
-import { useEChart } from '@/hooks'
-import { ChartShell } from '@/components/shell'
+import { useEChart } from '@charts/hooks'
+import { ChartShell } from '@charts/components/shell'
 import { buildMultiXLineOption } from './buildOption'
 import type { MultiXLineProps } from './types'
 

@@ -9,7 +9,7 @@ import {
   resolveSeriesColor,
   curveProps,
   valueOf,
-} from '@/utils'
+} from '@charts/utils'
 import type { LineMatrixCell, LineMatrixRow, LineCurve } from './types'
 
 export interface BuildLineMatrixOptionParams {

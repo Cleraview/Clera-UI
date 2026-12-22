@@ -3,7 +3,7 @@ import {
   buildAxisPointerLabel,
   buildTooltipChrome,
   formatAxisTooltip,
-} from '@/utils'
+} from '@charts/utils'
 import type { BarContext } from './context'
 
 type ZoomDim = 'xAxisIndex' | 'yAxisIndex'

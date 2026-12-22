@@ -4,7 +4,7 @@ import {
   placeValueAxisNames,
   createMultiAxisReserve,
   buildAxisPointerLabel,
-} from '@/utils'
+} from '@charts/utils'
 import type { LineContext } from './context'
 
 export function buildLineAxes(ctx: LineContext, willShowSlider: boolean) {

@@ -4,7 +4,7 @@ import {
   buildItemHighlight,
   paletteColorAt,
   resolveSeriesColor,
-} from '@/utils'
+} from '@charts/utils'
 import { orderBarData } from './order'
 import { createBarMarks } from './marks'
 import type { BarContext } from './context'

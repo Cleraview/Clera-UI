@@ -4,7 +4,7 @@ import {
   withAlpha,
   toArray,
   valueOf,
-} from '@/utils'
+} from '@charts/utils'
 import type { LineContext } from './context'
 
 export function buildLineAnnotations(ctx: LineContext) {

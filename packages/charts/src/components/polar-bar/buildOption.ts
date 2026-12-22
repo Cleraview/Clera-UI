@@ -9,13 +9,13 @@ import {
   buildTooltipChrome,
   paletteColorAt,
   resolveSeriesColor,
-} from '@/utils'
+} from '@charts/utils'
 import type {
   LegendPosition,
   LegendIcon,
   LegendAlign,
   LegendStyleOverrides,
-} from '@/utils'
+} from '@charts/utils'
 import type {
   PolarBarDatum,
   PolarBarSeries,

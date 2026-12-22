@@ -3,7 +3,7 @@ import {
   buildLegendOption,
   readThemeColors,
   buildEmptyOption,
-} from '@/utils'
+} from '@charts/utils'
 import { createBarContext } from './context'
 import { buildBarSeries } from './series'
 import { buildBarAxes } from './axes'

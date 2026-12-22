@@ -1,4 +1,4 @@
-import { lighten, resolveSeriesColor } from '@/utils'
+import { lighten, resolveSeriesColor } from '@charts/utils'
 import {
   contrastText,
   buildSliceLabel,

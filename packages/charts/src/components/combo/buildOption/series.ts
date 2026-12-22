@@ -1,4 +1,4 @@
-import { lighten, buildItemHighlight, buildLineHighlight } from '@/utils'
+import { lighten, buildItemHighlight, buildLineHighlight } from '@charts/utils'
 import type { ComboContext } from './context'
 
 export function buildComboSeries(ctx: ComboContext) {

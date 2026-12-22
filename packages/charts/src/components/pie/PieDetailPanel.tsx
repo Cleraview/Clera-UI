@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { readThemeColors } from '@/utils'
+import { readThemeColors } from '@charts/utils'
 import type { PieDatum } from './types'
 
 export const PieDetailPanel: React.FC<{

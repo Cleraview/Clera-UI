@@ -3,7 +3,7 @@ import type {
   BaseLegendProps,
   BaseChartProps,
   ChartPalette,
-} from '@/utils'
+} from '@charts/utils'
 
 export type RadarVariant = ChartVariant
 

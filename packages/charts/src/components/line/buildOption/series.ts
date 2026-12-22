@@ -1,4 +1,9 @@
-import { lighten, buildLineHighlight, gradientFill, curveProps } from '@/utils'
+import {
+  lighten,
+  buildLineHighlight,
+  gradientFill,
+  curveProps,
+} from '@charts/utils'
 import { buildLineAnnotations } from './annotations'
 import type { LineContext } from './context'
 

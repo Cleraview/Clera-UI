@@ -9,7 +9,7 @@ import type {
   LegendIcon,
   BaseChartProps,
   ChartPalette,
-} from '@/utils'
+} from '@charts/utils'
 
 export type {
   ValueAxisPosition,

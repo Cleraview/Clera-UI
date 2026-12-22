@@ -2,8 +2,8 @@ import {
   normalizeValueAxes,
   computeAxisOffsets,
   createSeriesAxisResolver,
-} from '@/utils'
-import type { ThemeColors } from '@/utils'
+} from '@charts/utils'
+import type { ThemeColors } from '@charts/utils'
 import { resolveSeriesColors } from './summaryPie'
 import type { ComboSeries } from '../types'
 import type { BuildComboOptionParams } from './params'

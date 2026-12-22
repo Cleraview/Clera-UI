@@ -1,7 +1,7 @@
 import { render, act } from '@testing-library/react'
 import * as echarts from 'echarts/core'
-import { useEChart } from '@/hooks/useEChart'
-import { pendingChartFont } from '@/utils'
+import { useEChart } from '@charts/hooks/useEChart'
+import { pendingChartFont } from '@charts/utils'
 
 jest.mock('echarts/core', () => ({
   use: jest.fn(),

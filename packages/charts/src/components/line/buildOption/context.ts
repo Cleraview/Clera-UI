@@ -5,8 +5,8 @@ import {
   normalizeValueAxes,
   computeAxisOffsets,
   createSeriesAxisResolver,
-} from '@/utils'
-import type { ThemeColors } from '@/utils'
+} from '@charts/utils'
+import type { ThemeColors } from '@charts/utils'
 import type { BuildLineOptionParams } from './params'
 
 export function createLineContext(

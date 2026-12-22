@@ -4,8 +4,8 @@ import {
   readThemeColors,
   buildEmptyOption,
   buildTooltipChrome,
-} from '@/utils'
-import type { ThemeColors } from '@/utils'
+} from '@charts/utils'
+import type { ThemeColors } from '@charts/utils'
 import { createPieContext, resolvePieSeries } from './context'
 import { buildCalendarComponent, buildDayNumberSeries } from './calendar'
 import { buildPieSeries } from './series'

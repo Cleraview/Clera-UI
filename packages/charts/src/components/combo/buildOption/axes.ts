@@ -4,7 +4,7 @@ import {
   placeValueAxisNames,
   createMultiAxisReserve,
   buildAxisPointerLabel,
-} from '@/utils'
+} from '@charts/utils'
 import type { ComboContext } from './context'
 
 export function buildComboAxes(ctx: ComboContext) {

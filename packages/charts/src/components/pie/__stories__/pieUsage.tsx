@@ -1,5 +1,5 @@
-import { Pie } from '@/components/pie'
-import { ChartCard } from '@/components/_core/__stories__/ChartCard'
+import { Pie } from '@charts/components/pie'
+import { ChartCard } from '@charts/components/_core/__stories__/ChartCard'
 
 const plans = [
   { label: 'Team', value: 540 },

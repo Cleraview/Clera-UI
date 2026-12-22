@@ -10,10 +10,10 @@ import {
   LegendComponent,
 } from 'echarts/components'
 import { CanvasRenderer } from 'echarts/renderers'
-import { useEChart } from '@/hooks'
-import { resolveLabeledDatum } from '@/utils'
-import type { EChartEvents } from '@/hooks'
-import { ChartShell } from '@/components/shell'
+import { useEChart } from '@charts/hooks'
+import { resolveLabeledDatum } from '@charts/utils'
+import type { EChartEvents } from '@charts/hooks'
+import { ChartShell } from '@charts/components/shell'
 import { buildPolarBarOption } from './buildOption'
 import type { PolarBarProps } from './types'
 

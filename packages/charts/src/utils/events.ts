@@ -1,4 +1,4 @@
-import type { EChartEventParams } from '@/hooks'
+import type { EChartEventParams } from '@charts/hooks'
 
 export interface LabeledDatum {
   label: string

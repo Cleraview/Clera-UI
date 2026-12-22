@@ -2,8 +2,8 @@ import {
   resolveCategoricalPalette,
   paletteColorAt,
   resolveSeriesColor,
-} from '@/utils'
-import type { ThemeColors } from '@/utils'
+} from '@charts/utils'
+import type { ThemeColors } from '@charts/utils'
 import { panelCountOf, computePanelLayout } from './layout'
 import type { ScatterSeries } from '../types'
 import type { BuildScatterOptionParams } from './params'

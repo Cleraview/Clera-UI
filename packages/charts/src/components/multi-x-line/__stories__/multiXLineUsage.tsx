@@ -1,9 +1,9 @@
-import { MultiXLine } from '@/components/multi-x-line'
+import { MultiXLine } from '@charts/components/multi-x-line'
 import {
   ChartCard,
   months,
   wave,
-} from '@/components/_core/__stories__/ChartCard'
+} from '@charts/components/_core/__stories__/ChartCard'
 
 const label = (year: number) => months.map(month => `${month} ${year}`)
 

@@ -1,4 +1,4 @@
-import type { EChartEventParams } from '@/hooks'
+import type { EChartEventParams } from '@charts/hooks'
 import type { ScatterPointClick } from './types'
 
 export function resolvePoint(params: EChartEventParams): ScatterPointClick {

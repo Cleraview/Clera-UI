@@ -1,5 +1,5 @@
-import { Scatter } from '@/components/scatter'
-import { ChartCard } from '@/components/_core/__stories__/ChartCard'
+import { Scatter } from '@charts/components/scatter'
+import { ChartCard } from '@charts/components/_core/__stories__/ChartCard'
 
 const deals = (seed: number, count: number, size: number) =>
   Array.from({ length: count }, (_, i): [number, number] => [

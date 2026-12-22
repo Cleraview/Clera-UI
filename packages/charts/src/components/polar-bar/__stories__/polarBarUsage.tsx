@@ -1,5 +1,5 @@
-import { PolarBar } from '@/components/polar-bar'
-import { ChartCard } from '@/components/_core/__stories__/ChartCard'
+import { PolarBar } from '@charts/components/polar-bar'
+import { ChartCard } from '@charts/components/_core/__stories__/ChartCard'
 
 const goals = [
   { label: 'Calls', value: 82, variant: 'primary' as const },

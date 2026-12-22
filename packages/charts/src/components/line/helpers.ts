@@ -1,5 +1,5 @@
-import { valueOf } from '@/utils'
-import type { EChartEventParams } from '@/hooks'
+import { valueOf } from '@charts/utils'
+import type { EChartEventParams } from '@charts/hooks'
 import type { LinePointClick } from './types'
 
 export function resolvePoint(params: EChartEventParams): LinePointClick {

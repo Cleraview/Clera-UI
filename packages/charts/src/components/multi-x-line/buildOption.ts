@@ -13,8 +13,12 @@ import {
   resolveSeriesColor,
   curveProps,
   gradientFill,
-} from '@/utils'
-import type { LegendIcon, LegendAlign, LegendStyleOverrides } from '@/utils'
+} from '@charts/utils'
+import type {
+  LegendIcon,
+  LegendAlign,
+  LegendStyleOverrides,
+} from '@charts/utils'
 import type { MultiXLineXAxis, MultiXLineYAxis, LineCurve } from './types'
 
 export interface BuildMultiXLineOptionParams {

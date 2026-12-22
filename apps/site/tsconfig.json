@@ -9,6 +9,7 @@
       "~/*": ["./src/*"],
       "@/*": ["../../packages/docs/src/*", "../../packages/ui/src/*"],
       "@ui/*": ["../../packages/ui/src/*"],
+      "@charts/*": ["../../packages/charts/src/*"],
       "@clera/docs/blocks/*": ["../../packages/docs/src/blocks/*"],
       "@clera/docs/config/*": ["../../packages/docs/src/config/*"],
       "@clera/docs/utils/*": ["../../packages/docs/src/utils/*"],

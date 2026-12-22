@@ -1,9 +1,9 @@
-import { Line } from '@/components/line'
+import { Line } from '@charts/components/line'
 import {
   ChartCard,
   months,
   wave,
-} from '@/components/_core/__stories__/ChartCard'
+} from '@charts/components/_core/__stories__/ChartCard'
 
 const days = Array.from({ length: 14 }, (_, i) => `Jun ${i + 1}`)
 

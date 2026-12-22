@@ -1,5 +1,5 @@
-import { Radar } from '@/components/radar'
-import { ChartCard } from '@/components/_core/__stories__/ChartCard'
+import { Radar } from '@charts/components/radar'
+import { ChartCard } from '@charts/components/_core/__stories__/ChartCard'
 
 const indicators = [
   { name: 'Speed', max: 100 },

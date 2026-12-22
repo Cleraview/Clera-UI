@@ -1,5 +1,8 @@
-import { Combo } from '@/components/combo'
-import { ChartCard, months } from '@/components/_core/__stories__/ChartCard'
+import { Combo } from '@charts/components/combo'
+import {
+  ChartCard,
+  months,
+} from '@charts/components/_core/__stories__/ChartCard'
 
 const revenue = [42, 48, 51, 47, 55, 62, 66, 64, 70, 74]
 const margin = [18, 20, 22, 19, 24, 26, 27, 25, 29, 31]
