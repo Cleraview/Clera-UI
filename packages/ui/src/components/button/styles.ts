@@ -26,10 +26,19 @@ export const buttonIconOnlySizes = sizeVariants(size =>
   controlClass(size, 'squarePx')
 )
 
+export type ButtonIconTone =
+  | 'default'
+  | 'subtle'
+  | 'primary'
+  | 'info'
+  | 'success'
+  | 'warning'
+  | 'destructive'
+
 export const styles = {
   button: cva(
     cn(
-      'inline-flex items-center justify-center gap-1.5 border whitespace-nowrap cursor-pointer transition-all duration-300 ease-in-out outline-none',
+      'group/btn inline-flex items-center justify-center gap-1.5 border whitespace-nowrap cursor-pointer transition-all duration-300 ease-in-out outline-none motion-reduce:transition-none',
       focusRing,
       controlWeights.action
     ),
@@ -70,7 +79,18 @@ export const styles = {
           outlineLight:
             'bg-transparent hover:bg-ds-neutral active:bg-ds-neutral/40 border-ds-default text-ds-subtle',
 
+          outlineNeutral:
+            'bg-transparent hover:bg-ds-neutral active:bg-ds-neutral/40 border-ds-default text-ds-default',
+
           ghost: 'text-ds-default bg-transparent',
+        },
+        hoverFill: {
+          primary: '',
+          info: '',
+          success: '',
+          warning: '',
+          destructive: '',
+          neutral: '',
         },
         size: heights,
         rounded: {
@@ -88,6 +108,42 @@ export const styles = {
         },
       },
       compoundVariants: [
+        {
+          disabled: false,
+          hoverFill: 'primary',
+          className:
+            'hover:bg-ds-primary-bold hover:text-ds-inverse hover:border-transparent active:bg-ds-primary-bold focus-visible:bg-ds-primary-bold focus-visible:text-ds-inverse focus-visible:border-transparent',
+        },
+        {
+          disabled: false,
+          hoverFill: 'info',
+          className:
+            'hover:bg-ds-info-bold hover:text-ds-inverse hover:border-transparent active:bg-ds-info-bold focus-visible:bg-ds-info-bold focus-visible:text-ds-inverse focus-visible:border-transparent',
+        },
+        {
+          disabled: false,
+          hoverFill: 'success',
+          className:
+            'hover:bg-ds-success-bold hover:text-ds-inverse hover:border-transparent active:bg-ds-success-bold focus-visible:bg-ds-success-bold focus-visible:text-ds-inverse focus-visible:border-transparent',
+        },
+        {
+          disabled: false,
+          hoverFill: 'warning',
+          className:
+            'hover:bg-ds-warning-bold hover:text-ds-warning-inverse hover:border-transparent active:bg-ds-warning-bold focus-visible:bg-ds-warning-bold focus-visible:text-ds-warning-inverse focus-visible:border-transparent',
+        },
+        {
+          disabled: false,
+          hoverFill: 'destructive',
+          className:
+            'hover:bg-ds-destructive-bold hover:text-ds-inverse hover:border-transparent active:bg-ds-destructive-bold focus-visible:bg-ds-destructive-bold focus-visible:text-ds-inverse focus-visible:border-transparent',
+        },
+        {
+          disabled: false,
+          hoverFill: 'neutral',
+          className:
+            'hover:bg-ds-neutral-bold hover:text-ds-inverse hover:border-transparent active:bg-ds-neutral-bold focus-visible:bg-ds-neutral-bold focus-visible:text-ds-inverse focus-visible:border-transparent',
+        },
         { disabled: false, rounded: 'none', className: 'hover:rounded-md' },
         { disabled: false, rounded: 'sm', className: 'hover:rounded-lg' },
         { disabled: false, rounded: 'md', className: 'hover:rounded-xl' },
@@ -102,6 +158,7 @@ export const styles = {
             'outlineSuccess',
             'outlineInfo',
             'outlineWarning',
+            'outlineNeutral',
           ],
           className: 'bg-transparent! border-ds-disabled text-ds-disabled',
         },
@@ -145,6 +202,61 @@ export const styles = {
       },
     }
   ),
+  icon: cva('transition-colors duration-300 motion-reduce:transition-none', {
+    variants: {
+      tone: {
+        default: 'text-ds-default',
+        subtle: 'text-ds-subtle',
+        primary: 'text-ds-primary',
+        info: 'text-ds-info',
+        success: 'text-ds-success',
+        warning: 'text-ds-warning',
+        destructive: 'text-ds-destructive',
+      },
+      hoverFill: {
+        primary: '',
+        info: '',
+        success: '',
+        warning: '',
+        destructive: '',
+        neutral: '',
+      },
+    },
+    compoundVariants: [
+      {
+        hoverFill: 'primary',
+        className:
+          'group-hover/btn:text-ds-inverse group-focus-visible/btn:text-ds-inverse',
+      },
+      {
+        hoverFill: 'info',
+        className:
+          'group-hover/btn:text-ds-inverse group-focus-visible/btn:text-ds-inverse',
+      },
+      {
+        hoverFill: 'success',
+        className:
+          'group-hover/btn:text-ds-inverse group-focus-visible/btn:text-ds-inverse',
+      },
+      {
+        hoverFill: 'warning',
+        className:
+          'group-hover/btn:text-ds-warning-inverse group-focus-visible/btn:text-ds-warning-inverse',
+      },
+      {
+        hoverFill: 'destructive',
+        className:
+          'group-hover/btn:text-ds-inverse group-focus-visible/btn:text-ds-inverse',
+      },
+      {
+        hoverFill: 'neutral',
+        className:
+          'group-hover/btn:text-ds-inverse group-focus-visible/btn:text-ds-inverse',
+      },
+    ],
+  }),
+  hoverFillLabel:
+    'underline-offset-4 decoration-from-font group-hover/btn:underline group-focus-visible/btn:underline',
   loadingWrapper:
     'absolute flex gap-space-sm items-center justify-center cursor-not-allowed',
   loadingSpinner:
