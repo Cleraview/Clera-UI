@@ -1,6 +1,6 @@
-import { LinePanels } from '@/components/line-panels'
-import { Line } from '@/components/line'
-import { ChartCard, wave } from '@/components/_core/__stories__/ChartCard'
+import { LinePanels } from '@charts/components/line-panels'
+import { Line } from '@charts/components/line'
+import { ChartCard, wave } from '@charts/components/_core/__stories__/ChartCard'
 
 const hours = Array.from(
   { length: 24 },

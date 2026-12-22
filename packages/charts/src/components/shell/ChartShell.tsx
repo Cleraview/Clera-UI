@@ -3,8 +3,8 @@
 import React from 'react'
 import type { CSSProperties, RefObject } from 'react'
 import { cn } from '@clera/ui/utils'
-import { ChartLoading, CHART_SURFACE } from '@/components/loading'
-import type { ChartLoadingProps } from '@/utils'
+import { ChartLoading, CHART_SURFACE } from '@charts/components/loading'
+import type { ChartLoadingProps } from '@charts/utils'
 
 export interface ChartShellProps extends ChartLoadingProps {
   label: string

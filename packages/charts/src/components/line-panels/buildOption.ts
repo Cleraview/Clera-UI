@@ -13,7 +13,7 @@ import {
   curveProps,
   gradientFill,
   valueOf,
-} from '@/utils'
+} from '@charts/utils'
 import type { LinePanel, LineCurve, LineXAxisType } from './types'
 
 export interface BuildLinePanelsOptionParams {

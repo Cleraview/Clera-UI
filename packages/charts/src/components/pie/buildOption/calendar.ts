@@ -1,4 +1,4 @@
-import type { ThemeColors } from '@/utils'
+import type { ThemeColors } from '@charts/utils'
 import type { PieCalendar } from '../types'
 import type { BuildPieOptionParams } from './params'
 

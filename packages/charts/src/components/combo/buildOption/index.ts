@@ -7,7 +7,7 @@ import {
   buildAxisPointerLabel,
   buildCrossAxisPointer,
   formatAxisTooltip,
-} from '@/utils'
+} from '@charts/utils'
 import { createComboContext } from './context'
 import type { ComboContext } from './context'
 import { buildComboSeries } from './series'

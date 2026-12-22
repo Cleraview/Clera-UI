@@ -1,4 +1,4 @@
-import { resolveCategoricalPalette, resolveSeriesColor } from '@/utils'
+import { resolveCategoricalPalette, resolveSeriesColor } from '@charts/utils'
 import { buildPieOption } from '../../pie/buildOption'
 import type { ComboSeries } from '../types'
 

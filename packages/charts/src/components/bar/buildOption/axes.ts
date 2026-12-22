@@ -1,5 +1,5 @@
-import { resolveAxisName, largestReserveOnSide } from '@/utils'
-import type { AxisNamePlacement } from '@/utils'
+import { resolveAxisName, largestReserveOnSide } from '@charts/utils'
+import type { AxisNamePlacement } from '@charts/utils'
 import type { BarContext } from './context'
 
 function applyName<T extends { nameTextStyle?: Record<string, unknown> }>(

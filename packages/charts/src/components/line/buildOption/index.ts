@@ -3,7 +3,7 @@ import {
   buildLegendOption,
   readThemeColors,
   buildEmptyOption,
-} from '@/utils'
+} from '@charts/utils'
 import { createLineContext } from './context'
 import { buildLineSeries } from './series'
 import { buildThresholdVisualMap } from './annotations'

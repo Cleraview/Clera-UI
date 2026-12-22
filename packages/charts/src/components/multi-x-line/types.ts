@@ -3,7 +3,7 @@ import type {
   AxisNameOrientation,
   BaseLegendProps,
   BaseChartProps,
-} from '@/utils'
+} from '@charts/utils'
 import type { LineVariant, LineCurve } from '../line/types'
 
 export type {

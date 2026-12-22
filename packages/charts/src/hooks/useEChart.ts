@@ -9,7 +9,7 @@ import {
   setColorScope,
   syncCustomLegendIconOpacity,
   withFontFamily,
-} from '@/utils'
+} from '@charts/utils'
 
 export interface EChartBuildContext {
   compact: boolean

@@ -7,8 +7,8 @@ import {
   buildItemHighlight,
   withAlpha,
   buildTooltipChrome,
-} from '@/utils'
-import type { ThemeColors } from '@/utils'
+} from '@charts/utils'
+import type { ThemeColors } from '@charts/utils'
 import type { ScatterXAxis, ScatterYAxis, ScatterStep } from '../types'
 import type { BuildScatterOptionParams } from './params'
 

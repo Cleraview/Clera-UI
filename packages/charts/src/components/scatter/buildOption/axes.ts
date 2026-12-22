@@ -1,5 +1,5 @@
-import { resolveAxisName, axisNameProps } from '@/utils'
-import type { GridSide } from '@/utils'
+import { resolveAxisName, axisNameProps } from '@charts/utils'
+import type { GridSide } from '@charts/utils'
 import type { ScatterXAxis, ScatterYAxis } from '../types'
 import type { ScatterContext } from './context'
 

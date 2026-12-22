@@ -42,6 +42,7 @@ export default {
     config.resolve.alias = {
       ...config.resolve.alias,
       '@ui': fromRoot('packages/ui/src'),
+      '@charts': fromRoot('packages/charts/src'),
       '@tokens': fromRoot('packages/tokens/src'),
       '@clera/docs': fromRoot('packages/docs/src'),
       '@mdx-js/react$': require.resolve('@mdx-js/react'),

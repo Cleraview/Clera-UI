@@ -4,7 +4,7 @@ import type {
   LegendIcon,
   LegendAlign,
   LegendStyleOverrides,
-} from '@/utils'
+} from '@charts/utils'
 import type {
   BarDatum,
   BarSeries,
