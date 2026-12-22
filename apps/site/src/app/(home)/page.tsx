@@ -2,6 +2,7 @@ import { HeroCanvas } from '~/components/home/canvas/HeroCanvas'
 import { HomeHero } from '~/components/home/hero/HomeHero'
 import { DesignForAiSection } from '~/components/home/design-for-ai/DesignForAiSection'
 import { BentoSection } from '~/components/home/bento/BentoSection'
+import { StepsSection } from '~/components/home/steps/StepsSection'
 
 export default function Home() {
   return (
@@ -11,6 +12,7 @@ export default function Home() {
       </HomeHero>
       <DesignForAiSection />
       <BentoSection />
+      <StepsSection />
     </main>
   )
 }
