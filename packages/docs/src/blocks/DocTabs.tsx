@@ -9,7 +9,7 @@ import React, {
   useSyncExternalStore,
 } from 'react'
 import { cn } from '@ui/utils/tailwind'
-import { useIsomorphicLayoutEffect } from '@ui/hooks/use-isomorphic-layout-effect'
+import { useIsomorphicLayoutEffect } from '@ui/hooks/utilities/use-isomorphic-layout-effect'
 import {
   collectHeadingIds,
   hostWindow,

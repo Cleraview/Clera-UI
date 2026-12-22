@@ -6,11 +6,11 @@ import { AttachmentGroup } from '@/components/attachment'
 import { Button } from '@/components/button'
 import Dialog from '@/components/dialog'
 import { Dropdown } from '@/components/dropdown-menu'
-import { useFilePicker } from '@/hooks/use-file-picker'
+import { useFilePicker } from '@/hooks/files/use-file-picker'
 import {
   useUploadQueue,
   type UploadQueueUploadFn,
-} from '@/hooks/use-upload-queue'
+} from '@/hooks/files/use-upload-queue'
 import type { UploadSource, UploadSourceContext, UploadTitleContext } from '..'
 import {
   Upload,

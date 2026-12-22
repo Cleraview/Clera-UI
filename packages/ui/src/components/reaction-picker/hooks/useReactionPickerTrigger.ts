@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { useControllableState } from '@/hooks/use-controllable-state'
+import { useControllableState } from '@/hooks/utilities/use-controllable-state'
 
 export type ReactionPickerOpenOn = 'hover' | 'click' | 'longpress' | 'manual'
 

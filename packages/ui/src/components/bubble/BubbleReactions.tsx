@@ -3,9 +3,12 @@
 import { useEffect, useRef } from 'react'
 import { AnimatedNumber, Burst } from '@/components/animate'
 import { Tooltip } from '@/components/tooltip'
-import { useBurst } from '@/hooks/use-burst'
+import { useBurst } from '@/hooks/motion/use-burst'
 import { cn } from '@/utils/tailwind/tailwind'
-import { usePresenceList, type PresenceProps } from '@/hooks/use-presence'
+import {
+  usePresenceList,
+  type PresenceProps,
+} from '@/hooks/motion/use-presence'
 import { reactionAppearance, styles } from './styles'
 import { BubbleReactionDetails } from './BubbleReactionDetails'
 import {

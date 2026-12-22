@@ -1,0 +1,112 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera/docs"
+import { CodeBlock } from "@clera/docs"
+
+<Meta title="Hooks/Utilities/useControllableState" />
+
+<DocsLayout>
+  <div>
+    # useControllableState
+
+    State that a parent can control with a prop, or that the component keeps itself.
+    <DocInfo
+      importStatement={`import { useControllableState } from '@clera/ui/hooks'`}
+      sourcePath={`hooks/utilities/use-controllable-state`}
+    />
+
+    <br />
+
+    ## **Purpose and Context**
+
+    Many components work two ways. Pass `value` and the parent owns the state. Pass only `defaultValue` and the component keeps it, like a native input. Both ways call `onChange` when the value changes.
+
+    This hook holds that logic in one place. It returns the current value and a setter. The setter updates the inner state when nothing controls it, then calls `onChange` either way. Bubble uses it for `reactions`, `defaultReactions` and `onReactionsChange`, so a bubble can keep its own reactions or follow yours.
+
+    <br />
+
+    ## **Usage**
+
+    <CodeBlock code={`
+      import type { FC } from 'react'
+      import { useControllableState } from '@clera/ui/hooks'
+
+      interface RatingProps {
+        value?: number
+        defaultValue?: number
+        onChange?: (value: number) => void
+      }
+
+      const Rating: FC<RatingProps> = ({ value, defaultValue = 0, onChange }) => {
+        const [rating, setRating] = useControllableState({
+          value,
+          defaultValue,
+          onChange,
+        })
+
+        return [1, 2, 3, 4, 5].map(star => (
+          <button
+            key={star}
+            aria-pressed={star <= rating}
+            onClick={() => setRating(star)}
+          >
+            ★
+          </button>
+        ))
+      }
+
+      export default Rating
+    `} />
+
+    The setter also takes an updater function, and any extra arguments are passed on to `onChange`. Use them to say what caused the change.
+
+    <CodeBlock code={`
+      const [count, setCount] = useControllableState<number, [string]>({
+        value,
+        defaultValue: 0,
+        onChange: (next, source) => track(source, next),
+      })
+
+      setCount(current => current + 1, 'button')
+    `} />
+
+    <br />
+
+    ## **Behavior**
+
+    -   **Controlled** when `value` is not `undefined`. The value always comes from the prop, and the setter only calls `onChange`. Nothing changes until the parent passes the new value.
+    -   **Uncontrolled** otherwise. The hook starts from `defaultValue` and keeps its own state.
+    -   **Same value**: when the next value is the same as the current one, `onChange` is not called.
+    -   **Updaters** always see the latest value, even when several run in one event.
+
+    <br />
+
+    ## **API**
+
+    <CodeBlock code={`
+      useControllableState<T, A extends unknown[] = []>({
+        value?: T,
+        defaultValue: T,
+        onChange?: (value: T, ...details: A) => void,
+      }): [value: T, setValue: (update: T | ((previous: T) => T), ...details: A) => void, controlled: boolean]
+    `} />
+
+    <PropsTable
+      argTypes={{
+        "value": {"description": "The controlled value. Leave it `undefined` to let the hook keep the state.", "table": {"type": {"summary": "T"}}},
+        "defaultValue": {"description": "The starting value when uncontrolled.", "table": {"type": {"summary": "T"}}},
+        "onChange": {"description": "Called with the new value and any extra arguments given to the setter.", "table": {"type": {"summary": "(value: T, ...details: A) => void"}}},
+      }}
+    />
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "purpose-and-context", label: "Purpose and Context" },
+        { id: "usage", label: "Usage" },
+        { id: "behavior", label: "Behavior" },
+        { id: "api", label: "API" }
+      ]}
+    />
+  </div>
+</DocsLayout>

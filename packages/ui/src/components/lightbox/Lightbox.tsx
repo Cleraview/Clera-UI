@@ -5,7 +5,7 @@ import { FiChevronLeft, FiChevronRight, FiX } from 'react-icons/fi'
 import { cn } from '@/utils/tailwind/tailwind'
 import Dialog from '@/components/dialog'
 import { Button } from '@/components/button'
-import { useControllableState } from '@/hooks/use-controllable-state'
+import { useControllableState } from '@/hooks/utilities/use-controllable-state'
 import { styles } from './styles'
 
 export interface LightboxImage {

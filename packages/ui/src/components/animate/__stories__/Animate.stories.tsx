@@ -4,7 +4,7 @@ import { action } from 'storybook/actions'
 import { FiHeart } from 'react-icons/fi'
 import { MdRefresh } from 'react-icons/md'
 import { Button } from '@/components/button'
-import { useBurst } from '@/hooks/use-burst'
+import { useBurst } from '@/hooks/motion/use-burst'
 import { cn } from '@/utils/tailwind/tailwind'
 import {
   ANIMATE_PRESETS,

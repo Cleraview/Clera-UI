@@ -24,14 +24,17 @@ import {
   type AttachmentGroupOrientation,
 } from '@/components/attachment'
 import { Button } from '@/components/button'
-import { useFilePicker, type FileRejection } from '@/hooks/use-file-picker'
+import {
+  useFilePicker,
+  type FileRejection,
+} from '@/hooks/files/use-file-picker'
 import {
   useUploadQueue,
   type UploadQueue,
   type UploadQueueItem,
   type UploadQueueUploadFn,
   type UseUploadQueueOptions,
-} from '@/hooks/use-upload-queue'
+} from '@/hooks/files/use-upload-queue'
 import { styles } from './styles'
 
 export type UploadRejection = FileRejection

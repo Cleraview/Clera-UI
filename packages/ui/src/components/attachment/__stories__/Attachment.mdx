@@ -1,8 +1,8 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
 import * as AttachmentStories from "./Attachment.stories"
-import * as QueueStories from "../../../hooks/use-upload-queue/__stories__/useUploadQueue.stories"
-import QueueDoc, { toc as queueToc } from "@/hooks/use-upload-queue/__stories__/_useUploadQueue.mdx"
+import * as QueueStories from "../../../hooks/files/use-upload-queue/__stories__/useUploadQueue.stories"
+import QueueDoc, { toc as queueToc } from "@/hooks/files/use-upload-queue/__stories__/_useUploadQueue.mdx"
 import { Canvas, CodeBlock, Do, DocInfo, DocSeparator, DocsLayout, DocTab, DocTabs, DoDont, Dont, NestedDoc, Playground, prefixToc, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { ClearErrorPreview, FullNamePreview, RenamedPreview, TicketScene, VagueErrorPreview } from "@/components/attachment/__stories__/attachmentUsage"
 
@@ -686,7 +686,7 @@ A row that shows one file with its icon, size and upload state.
     `useUploadQueue` keeps a list of uploads and gives it back as `attachments`, ready for `AttachmentGroup items`. It also has its own <a href="./?path=/docs/hooks-useuploadqueue--docs" target="_top">page in Hooks</a>.
     <DocInfo
       importStatement={`import { useUploadQueue, createXhrUploader } from '@clera/ui/hooks'`}
-      sourcePath={`hooks/use-upload-queue`}
+      sourcePath={`hooks/files/use-upload-queue`}
     />
 
     <NestedDoc doc={QueueDoc} idPrefix="useuploadqueue" headingShift={1} />
