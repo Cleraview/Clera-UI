@@ -1,16 +1,30 @@
 'use client'
 
 import {
+  type ElementType,
   type ReactNode,
+  type Ref,
   ButtonHTMLAttributes,
   forwardRef,
   useMemo,
 } from 'react'
 import { type VariantProps } from 'class-variance-authority'
+import Link from 'next/link'
 import { Slot, Slottable } from '@radix-ui/react-slot'
 import { cn } from '@/utils/tailwind/tailwind'
 import { type ElementSize } from '@/components/_core/element-config'
-import { buttonContentSizes, buttonIconOnlySizes, styles } from './styles'
+import {
+  type ButtonIconTone,
+  buttonContentSizes,
+  buttonIconOnlySizes,
+  styles,
+} from './styles'
+
+export type ButtonLinkComponent = ElementType<{
+  href: string
+  className?: string
+  children?: ReactNode
+}>
 
 export interface ButtonProps
   extends
@@ -23,6 +37,12 @@ export interface ButtonProps
   disabled?: boolean
   loading?: boolean
   asChild?: boolean
+  href?: string
+  linkAs?: ButtonLinkComponent
+  target?: string
+  rel?: string
+  iconTone?: ButtonIconTone
+  iconClassName?: string
 }
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
@@ -40,11 +60,31 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       loading = false,
       asChild = false,
       disabled,
+      href,
+      linkAs = Link,
+      iconTone,
+      iconClassName,
+      hoverFill,
       ...props
     },
     ref
   ) => {
-    const Comp = asChild ? Slot : 'button'
+    const isLink = !asChild && href !== undefined
+    const isDisabled = Boolean(disabled || loading)
+    const Comp: ElementType = asChild
+      ? Slot
+      : isLink
+        ? isDisabled
+          ? 'a'
+          : linkAs
+        : 'button'
+    const elementProps = isLink
+      ? {
+          href: isDisabled ? undefined : href,
+          'aria-disabled': isDisabled || undefined,
+          role: isDisabled ? 'link' : undefined,
+        }
+      : { disabled: isDisabled }
     const iconOnly =
       !asChild &&
       Boolean(icon) &&
@@ -58,11 +98,18 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     return (
       <Comp
         {...props}
-        ref={ref}
+        {...elementProps}
+        ref={ref as Ref<HTMLButtonElement>}
         data-testid="btn"
-        disabled={disabled || loading}
         className={cn(
-          styles.button({ variant, size, fullWidth, rounded, disabled }),
+          styles.button({
+            variant,
+            size,
+            fullWidth,
+            rounded,
+            disabled,
+            hoverFill,
+          }),
           iconOnly && buttonIconOnlySizes[size as ElementSize],
           asChild && childContentStyles,
           className
@@ -99,11 +146,29 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
               )}
             >
               {!loading && icon && (
-                <span aria-hidden className={styles.iconSpan}>
+                <span
+                  aria-hidden
+                  className={cn(
+                    styles.iconSpan,
+                    styles.icon({
+                      tone: iconTone,
+                      hoverFill: isDisabled ? null : hoverFill,
+                    }),
+                    iconClassName
+                  )}
+                >
                   {icon}
                 </span>
               )}
-              {!iconOnly && <span>{children}</span>}
+              {!iconOnly && (
+                <span
+                  className={
+                    hoverFill && !isDisabled ? styles.hoverFillLabel : undefined
+                  }
+                >
+                  {children}
+                </span>
+              )}
             </div>
           )}
         </Slottable>

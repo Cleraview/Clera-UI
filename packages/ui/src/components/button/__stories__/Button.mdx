@@ -58,6 +58,74 @@ To trigger an operation.
       </Canvas.Source>
     </Canvas>
 
+    ## **Hover Fill**
+    A transparent `outlineNeutral` button with a gray border that fills with a solid color only on hover and keyboard focus. The label underlines at the same time. Use `iconTone` to color the icon at rest, it turns inverse once the fill shows.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ButtonStories.HoverFill} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
+          import { FiArrowRight } from 'react-icons/fi'
+          import { Button } from '@clera/ui'
+
+          const GetStartedButton: FC = () => {
+            return (
+              <Button
+                variant="outlineNeutral"
+                hoverFill="info"
+                size="xl"
+                rounded="full"
+                icon={<FiArrowRight />}
+                iconPosition="right"
+                iconTone="info"
+              >
+                Get started
+              </Button>
+            )
+          }
+
+          export default GetStartedButton
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **As Link**
+    Pass `href` when the button goes to another page. It renders `next/link` with the same layout, icon and sizes. Pass another router link to `linkAs` outside Next.js.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ButtonStories.AsLink} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
+          import { FiArrowRight } from 'react-icons/fi'
+          import { Button } from '@clera/ui'
+
+          const ReadGuideLink: FC = () => {
+            return (
+              <Button
+                href="/getting-started"
+                variant="outlineNeutral"
+                hoverFill="info"
+                rounded="full"
+                icon={<FiArrowRight />}
+                iconPosition="right"
+                iconTone="info"
+              >
+                Read the guide
+              </Button>
+            )
+          }
+
+          export default ReadGuideLink
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
     ## **Loading**
     Loading buttons indicate that an action is in progress. They display a loading spinner and are disabled to prevent further interaction until the action is complete.
     <Canvas>
@@ -85,6 +153,8 @@ To trigger an operation.
       items={[
         { id: "solid", label: "Solid" },
         { id: "outline", label: "Outline" },
+        { id: "hover-fill", label: "Hover Fill" },
+        { id: "as-link", label: "As Link" },
         { id: "loading", label: "Loading" }
       ]}
     />
@@ -132,8 +202,10 @@ To trigger an operation.
     -   **Name**: the text inside the button is its name. Icons are hidden from screen readers, so an icon-only button needs an `aria-label`.
     -   **Loading**: the spinner is hidden from screen readers and the label stays in place, so the name does not change. Tell people the result with a toast or a status message.
     -   **Focus**: every variant shows the shared focus ring in light and dark.
-    -   **Links**: use `asChild` with a link when the button goes to another page, so screen readers announce it as a link.
-    -   **Motion**: the loading spinner turns slower when people prefer reduced motion.
+    -   **Links**: pass `href` when the button goes to another page, so screen readers announce it as a link. A disabled link drops its `href`, leaves the tab order and is announced as disabled.
+    -   **Hover fill**: the fill and the label underline also show on keyboard focus, and the text and icon switch to the matching inverse color, so the contrast holds in light and dark.
+    -   **Icon color**: `iconTone` only changes the icon. Icons stay hidden from screen readers, so the label still has to say what the button does.
+    -   **Motion**: the loading spinner turns slower and the color changes skip their transition when people prefer reduced motion.
 
     <br />
 
@@ -216,6 +288,41 @@ To trigger an operation.
 
     <br />
 
+    #### **How do I make a button that goes to another page?**
+
+    Pass `href`. It renders `next/link` by default, and `linkAs` takes any other link component that accepts `href`, or `"a"` for a plain anchor. The button keeps its icon, size and variant.
+    <CodeBlock language="tsx" code={`
+        <Button href="/components" linkAs="a">
+          Browse components
+        </Button>
+      `} />
+
+    <br />
+
+    #### **How do I fill a button only on hover?**
+
+    Combine `variant="outlineNeutral"` with `hoverFill`. Pick the fill from `primary`, `info`, `success`, `warning`, `destructive` or `neutral`.
+    <CodeBlock language="tsx" code={`
+        <Button variant="outlineNeutral" hoverFill="info" rounded="full">
+          See what is new
+        </Button>
+      `} />
+
+    <br />
+
+    #### **How do I change the icon color?**
+
+    Set `iconTone` to a color token, or pass `iconClassName` for anything else.
+    <CodeBlock language="tsx" code={`
+        import { FiArrowRight } from 'react-icons/fi'
+
+        <Button icon={<FiArrowRight />} iconPosition="right" iconTone="info">
+          Next step
+        </Button>
+      `} />
+
+    <br />
+
     #### **Can I render the Button component as a child of another component?**
 
     Yes, you can use the `asChild` prop (via `Slot`) to render the Button as a child element, allowing you to integrate it with other UI primitives or custom wrappers.
@@ -280,7 +387,7 @@ To trigger an operation.
 
     ## **When not to use**
 
-    -   To go to another page. Use a link, or `asChild` with your router link when it must look like a button.
+    -   To go to another page with a plain button. Pass `href` so it renders as a link, or use a text link.
     -   For a choice between options. Use a radio group, a select or a `Dropdown`.
 
     <br />
