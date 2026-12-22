@@ -93,11 +93,188 @@ body {
 }
 
 .home-dots {
+  --home-dot-color: color-mix(in oklab, var(--border-color-ds-bold) 50%, var(--border-color-ds-default));
   background-image: radial-gradient(
     circle at 1px 1px,
-    color-mix(in oklab, var(--border-color-ds-bold) 60%, transparent) 1px,
+    var(--home-dot-color) 1px,
     transparent 0
   );
   background-size: 22px 22px;
   mask-image: linear-gradient(to bottom, black 55%, transparent);
+}
+
+.home-connector {
+  animation: home-connector-flow 1.2s linear infinite;
+}
+
+@keyframes home-connector-flow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-connector {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mp-anim {
+    animation-duration: 700ms;
+    animation-delay: var(--mp-delay, 0ms);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    animation-fill-mode: both;
+  }
+
+  .mp-rise {
+    animation-name: mp-rise;
+  }
+
+  .mp-grow {
+    animation-name: mp-grow;
+  }
+
+  .mp-stream {
+    animation-name: mp-stream;
+    animation-duration: 900ms;
+  }
+
+  .mp-fade {
+    animation-name: mp-fade;
+  }
+
+  .mp-draw {
+    stroke-dasharray: 1;
+    animation-name: mp-draw;
+    animation-duration: 1400ms;
+  }
+
+  .mp-type {
+    animation-name: mp-type;
+    animation-duration: 1500ms;
+    animation-timing-function: steps(19);
+  }
+
+  .mp-press {
+    animation-name: mp-press;
+    animation-duration: 450ms;
+  }
+
+  .mp-ring {
+    animation-name: mp-ring;
+    animation-duration: 650ms;
+  }
+
+  .mp-track {
+    animation-name: mp-track;
+  }
+
+  .mp-knob {
+    animation-name: mp-knob;
+  }
+
+  .mp-knob-lg {
+    animation-name: mp-knob-lg;
+  }
+
+  .mp-dot {
+    animation: mp-dot 900ms ease-in-out var(--mp-delay, 0ms) 3;
+  }
+
+  .mp-caret {
+    animation: mp-caret 1s steps(1) 4;
+  }
+}
+
+@keyframes mp-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes mp-grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes mp-stream {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes mp-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes mp-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes mp-type {
+  from {
+    max-width: 0;
+  }
+  to {
+    max-width: 100%;
+  }
+}
+
+@keyframes mp-press {
+  50% {
+    transform: scale(0.9);
+  }
+}
+
+@keyframes mp-ring {
+  from {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
+@keyframes mp-track {
+  from {
+    background-color: var(--background-color-ds-neutral-subtle-pressed);
+  }
+}
+
+@keyframes mp-knob {
+  from {
+    transform: translateX(-10px);
+  }
+}
+
+@keyframes mp-knob-lg {
+  from {
+    transform: translateX(-20px);
+  }
+}
+
+@keyframes mp-dot {
+  50% {
+    opacity: 0.3;
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes mp-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+:is([data-theme='dark'], .dark) .home-dots {
+  --home-dot-color: var(--border-color-ds-default);
 }

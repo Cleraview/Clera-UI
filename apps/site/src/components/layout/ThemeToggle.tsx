@@ -3,8 +3,8 @@
 import { useSyncExternalStore } from 'react'
 import type React from 'react'
 import { FiMoon, FiSun } from 'react-icons/fi'
-import { Button } from '@clera/ui'
 import { useTheme } from '@clera/ui/theme'
+import { iconButton } from '~/components/layout/styles'
 
 const subscribe = () => () => {}
 
@@ -18,14 +18,18 @@ export const ThemeToggle: React.FC = () => {
   const dark = mounted && theme === 'dark'
 
   return (
-    <Button
+    <button
       type="button"
-      variant="ghost"
-      size="sm"
       aria-label="Dark theme"
       aria-pressed={dark}
-      icon={dark ? <FiMoon aria-hidden /> : <FiSun aria-hidden />}
       onClick={() => handleSetTheme(dark ? 'light' : 'dark')}
-    />
+      className={iconButton}
+    >
+      {dark ? (
+        <FiMoon aria-hidden className="size-4" />
+      ) : (
+        <FiSun aria-hidden className="size-4" />
+      )}
+    </button>
   )
 }

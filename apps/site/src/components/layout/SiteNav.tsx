@@ -5,51 +5,14 @@ import { usePathname } from 'next/navigation'
 import { useState } from 'react'
 import type React from 'react'
 import { FiArrowRight, FiGithub, FiMenu } from 'react-icons/fi'
-import { Button, Drawer } from '@clera/ui'
+import { Button, NavigationMenu, NavigationMenuDrawer } from '@clera/ui'
 import { cn } from '@clera/ui/utils'
 import site from '@ui/config/site'
-import { SiteLogo } from './SiteLogo'
-import { ThemeToggle } from './ThemeToggle'
-import { isDocsPath, sections, startHref } from './sections'
-
-const focusRing =
-  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--border-color-ds-focused)'
-
-const navLink = cn(
-  'inline-flex h-9 items-center rounded-md px-space-sm text-body-sm text-ds-subtle transition-colors hover:bg-ds-neutral-subtle-hovered hover:text-ds-default aria-[current=page]:bg-ds-neutral-subtle aria-[current=page]:text-ds-default',
-  focusRing
-)
-
-const iconLink = cn(
-  'inline-flex size-9 items-center justify-center rounded-full text-ds-subtle transition-colors hover:bg-ds-neutral-subtle-hovered hover:text-ds-default',
-  focusRing
-)
-
-const isActive = (pathname: string, href: string) =>
-  pathname.split('/')[1] === href.split('/')[1]
-
-const SectionLinks: React.FC<{
-  pathname: string
-  vertical?: boolean
-  onNavigate?: () => void
-}> = ({ pathname, vertical, onNavigate }) => (
-  <ul
-    className={cn('flex', vertical ? 'flex-col gap-1' : 'items-center gap-0.5')}
-  >
-    {sections.map(section => (
-      <li key={section.name}>
-        <Link
-          href={section.href}
-          aria-current={isActive(pathname, section.href) ? 'page' : undefined}
-          onClick={onNavigate}
-          className={cn(navLink, vertical && 'w-full text-body-md')}
-        >
-          {section.name}
-        </Link>
-      </li>
-    ))}
-  </ul>
-)
+import { SiteLogo } from '~/components/layout/SiteLogo'
+import { MENU, isSectionActive } from '~/components/layout/menu/menu'
+import { focusRing, iconButton } from '~/components/layout/styles'
+import { ThemeToggle } from '~/components/layout/ThemeToggle'
+import { isDocsPath, startHref } from '~/content/sections'
 
 export const SiteNav: React.FC = () => {
   const pathname = usePathname()
@@ -77,7 +40,7 @@ export const SiteNav: React.FC = () => {
             aria-label="Open menu"
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen(true)}
-            className={iconLink}
+            className={iconButton}
           >
             <FiMenu aria-hidden className="size-5" />
           </button>
@@ -91,16 +54,28 @@ export const SiteNav: React.FC = () => {
           <SiteLogo />
         </Link>
 
-        <nav aria-label="Main" className="hidden md:block">
-          <SectionLinks pathname={pathname} />
-        </nav>
+        <NavigationMenu
+          aria-label="Main"
+          items={MENU}
+          linkAs={Link}
+          activeHref={pathname}
+          isActive={section => isSectionActive(pathname, section)}
+          layout="mega"
+          variant="elevated"
+          classNames={{
+            container: docs
+              ? 'max-w-[1440px] pr-space-xl pl-space-md lg:pr-space-3xl'
+              : 'max-w-6xl px-space-md',
+          }}
+          className="hidden md:block"
+        />
 
         <div className="ml-auto flex items-center gap-1">
           <a
             href={site.repoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={iconLink}
+            className={iconButton}
           >
             <FiGithub aria-hidden className="size-4" />
             <span className="sr-only">
@@ -125,23 +100,14 @@ export const SiteNav: React.FC = () => {
         </div>
       </div>
 
-      <Drawer
+      <NavigationMenuDrawer
         open={menuOpen}
         onClose={() => setMenuOpen(false)}
-        position="left"
-        size={300}
-        title="Menu"
-      >
-        <Drawer.Content>
-          <nav aria-label="Main mobile">
-            <SectionLinks
-              pathname={pathname}
-              vertical
-              onNavigate={() => setMenuOpen(false)}
-            />
-          </nav>
-        </Drawer.Content>
-      </Drawer>
+        items={MENU}
+        linkAs={Link}
+        activeHref={pathname}
+        isActive={section => isSectionActive(pathname, section)}
+      />
     </header>
   )
 }

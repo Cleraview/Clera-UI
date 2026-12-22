@@ -1,5 +1,5 @@
 import type React from 'react'
-import { DocsShell } from '~/components/DocsShell'
+import { DocsShell } from '~/components/docs/DocsShell'
 
 export default function DocsLayout({
   children,

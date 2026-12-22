@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { DocContent } from '~/components/DocContent'
+import { DocContent } from '~/components/docs/DocContent'
 import { pages } from '~/content/index.generated'
 
 type Params = { slug: string[] }

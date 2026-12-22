@@ -159,7 +159,7 @@ const main = () => {
     `'use client'
 
 import dynamic from 'next/dynamic'
-import { docPage } from '~/components/DocPage'
+import { docPage } from '~/components/docs/DocPage'
 
 export const pageComponents = {
 ${loaders}

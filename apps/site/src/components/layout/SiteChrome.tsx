@@ -2,8 +2,8 @@
 
 import type React from 'react'
 import { ThemeProvider } from '@clera/ui/theme'
-import { AnnouncementBar } from './AnnouncementBar'
-import { SiteNav } from './SiteNav'
+import { AnnouncementBar } from '~/components/layout/AnnouncementBar'
+import { SiteNav } from '~/components/layout/SiteNav'
 
 export const SiteChrome: React.FC<{ children: React.ReactNode }> = ({
   children,

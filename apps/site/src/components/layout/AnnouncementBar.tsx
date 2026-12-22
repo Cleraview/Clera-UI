@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import React from 'react'
 import { FiArrowRight } from 'react-icons/fi'
+import { Alert } from '@clera/ui'
 import { SITE_NOTICES } from '@clera/docs/config/siteNotices'
 import {
   noticesForSlot,
@@ -62,26 +63,35 @@ export const AnnouncementBar: React.FC = () => {
   const [notice] = noticesForSlot(resolveNotices(SITE_NOTICES), 'header')
   if (!notice) return null
 
+  const description =
+    notice.message || notice.link ? (
+      <span className="hidden md:inline">
+        {notice.message ? renderText(notice.message) : null}
+        {notice.link ? (
+          <>
+            {' '}
+            <NoticeLink target={notice.link.target}>
+              {notice.link.label}
+            </NoticeLink>
+          </>
+        ) : null}
+      </span>
+    ) : undefined
+
   return (
-    <div
+    <Alert
+      banner
+      variant="secondary"
+      rounded="none"
+      align="center"
+      layout="inline"
       role="region"
       aria-label="Announcement"
-      className="bg-ds-neutral-bold text-ds-inverse"
-    >
-      <p className="mx-auto flex min-h-9 max-w-6xl items-center justify-center gap-space-xs px-space-md py-space-xs text-center text-body-sm">
-        {renderNoticeIcon(notice.icon, 'size-4 shrink-0')}
-        {notice.title ? (
-          <strong className="font-semibold">{renderText(notice.title)}</strong>
-        ) : null}
-        {notice.message ? (
-          <span className="hidden md:inline">{renderText(notice.message)}</span>
-        ) : null}
-        {notice.link ? (
-          <NoticeLink target={notice.link.target}>
-            {notice.link.label}
-          </NoticeLink>
-        ) : null}
-      </p>
-    </div>
+      truncate={false}
+      icon={renderNoticeIcon(notice.icon, 'size-4')}
+      title={notice.title ? renderText(notice.title) : undefined}
+      description={description}
+      className="min-h-9 px-space-md py-space-xs text-body-sm"
+    />
   )
 }

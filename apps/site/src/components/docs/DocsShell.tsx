@@ -1,5 +1,5 @@
 import type React from 'react'
-import { Sidebar } from './Sidebar'
+import { Sidebar } from '~/components/docs/Sidebar'
 
 export const DocsShell: React.FC<{ children: React.ReactNode }> = ({
   children,

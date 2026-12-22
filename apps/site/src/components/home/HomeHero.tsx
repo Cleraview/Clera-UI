@@ -1,8 +1,8 @@
 import Link from 'next/link'
 import type React from 'react'
 import { Button } from '@clera/ui'
-import { sections, startHref } from '../sections'
-import { InstallCommand } from './InstallCommand'
+import { sections, startHref } from '~/content/sections'
+import { InstallCommand } from '~/components/home/InstallCommand'
 
 export const HomeHero: React.FC<{ children?: React.ReactNode }> = ({
   children,
