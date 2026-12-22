@@ -1,0 +1,67 @@
+@reference '../../styles/globals.css';
+
+.doc-content:not(:has([data-doc-header])) {
+  @apply pt-space-2xl;
+}
+
+.doc-content :where(h1:not(.sb-unstyled *)) {
+  @apply text-heading-2xl mb-space-md;
+}
+
+.doc-content :where(h2:not(.sb-unstyled *)) {
+  @apply text-heading-xl mt-space-3xl mb-space-md;
+}
+
+.doc-content :where(h3:not(.sb-unstyled *)) {
+  @apply text-heading-lg mt-space-2xl mb-space-sm;
+}
+
+.doc-content :where(h4:not(.sb-unstyled *)) {
+  @apply text-heading-md mt-space-xl mb-space-sm;
+}
+
+.doc-content :where(p:not(.sb-unstyled *)) {
+  @apply text-body-lg my-space-md;
+}
+
+.doc-content :where(ul:not(.sb-unstyled *)) {
+  @apply list-disc pl-space-xl my-space-md;
+}
+
+.doc-content :where(ol:not(.sb-unstyled *)) {
+  @apply list-decimal pl-space-xl my-space-md;
+}
+
+.doc-content :where(li:not(.sb-unstyled *)) {
+  @apply text-body-lg my-space-xs;
+}
+
+.doc-content :where(a:not(.sb-unstyled *, [class])) {
+  color: var(--text-color-ds-info);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.doc-content :where(a:not(.sb-unstyled *, [class])):hover {
+  text-decoration-thickness: 2px;
+}
+
+.doc-content :where(:not(pre) > code:not(.sb-unstyled *, [class])) {
+  @apply text-body-md rounded-sm px-space-xs py-px bg-ds-elevation-surface-sunken;
+  font-family: var(--font-code);
+}
+
+.doc-content :where(table:not(.sb-unstyled *)) {
+  @apply w-full my-space-md text-body-md border-collapse;
+}
+
+.doc-content :where(th:not(.sb-unstyled *), td:not(.sb-unstyled *)) {
+  @apply border border-ds-default px-space-md py-space-sm text-left align-top;
+}
+
+.doc-content :where(blockquote:not(.sb-unstyled *)) {
+  @apply my-space-md border-l-4 px-space-md py-space-xs;
+  border-color: var(--border-color-ds-accent-yellow);
+  background-color: var(--background-color-ds-accent-yellow-subtlest);
+}

@@ -1,0 +1,15 @@
+.home-connector {
+  animation: home-connector-flow 1.2s linear infinite;
+}
+
+@keyframes home-connector-flow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-connector {
+    animation: none;
+  }
+}
