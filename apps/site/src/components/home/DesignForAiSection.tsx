@@ -1,11 +1,10 @@
-import Link from 'next/link'
 import type React from 'react'
 import { FiArrowRight } from 'react-icons/fi'
 import { Button } from '@clera/ui'
 
 const RIBBONS = [
   'M380 -90 C 600 110, 800 320, 790 440 C 780 535, 660 530, 560 470 C 460 410, 330 450, 240 690',
-  'M40 -10 C 260 170, 660 190, 980 20',
+  'M180 -120 C 300 100, 660 190, 980 20',
 ]
 
 const COLORS = [
@@ -60,15 +59,17 @@ export const DesignForAiSection: React.FC = () => (
             help people understand and trust AI features.
           </p>
           <Button
-            asChild
-            size="lg"
-            variant="outlineSecondary"
+            href="/ai/"
+            variant="outlineNeutral"
+            hoverFill="warning"
+            size="xl"
             rounded="full"
-            icon={<FiArrowRight aria-hidden />}
+            icon={<FiArrowRight />}
             iconPosition="right"
-            className="mt-space-lg border-ds-default bg-ds-elevation-surface"
+            iconTone="warning"
+            className="mt-space-lg"
           >
-            <Link href="/ai/">Explore Clera AI</Link>
+            Explore Clera AI
           </Button>
         </div>
       </div>
