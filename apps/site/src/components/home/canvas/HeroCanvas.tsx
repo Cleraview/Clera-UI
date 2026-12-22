@@ -10,21 +10,8 @@ import type { DemoState } from './frames'
 import { createPlayback, PlaybackCancelled } from './playback'
 import type { Playback } from './playback'
 import { useConnectorPaths } from './useConnectorPaths'
+import { useInView } from '~/hooks/useInView'
 import { useDemoCursor } from './useDemoCursor'
-
-const useInView = (ref: React.RefObject<HTMLElement | null>) => {
-  const [inView, setInView] = useState(false)
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const observer = new IntersectionObserver(([entry]) =>
-      setInView(entry.isIntersecting)
-    )
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [ref])
-  return inView
-}
 
 export const HeroCanvas: React.FC = () => {
   const stage = useRef<HTMLDivElement>(null)
