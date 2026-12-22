@@ -18,17 +18,26 @@ type TextSizeKeys = keyof TextSizeMap
 type TextSizes = 'description' | 'footerAction'
 export type CardTitleTag = 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p'
 type ExcludeVariants = 'titleSize' | 'descriptionSize' | 'footerActionSize'
+export type CardLinkComponent = React.ElementType<{
+  href: string
+  className?: string
+  'aria-label'?: string
+  'aria-labelledby'?: string
+  'aria-describedby'?: string
+}>
+
 export interface CardProps
   extends
     Omit<React.HTMLAttributes<HTMLDivElement>, 'title'>,
     Omit<VariantProps<typeof styles.card>, ExcludeVariants> {
   title?: React.ReactNode
   titleAs?: CardTitleTag
-  description?: string
+  description?: React.ReactNode
   thumbnail?: StaticImageData
   thumbnailMeta?: string
   thumbnailSize?: Pick<StaticImageData, 'width' | 'height'>
   link?: string | null
+  linkAs?: CardLinkComponent
   linkLabel?: string
   metaItems?: string[]
   badge?: Pick<BadgeProps, 'size' | 'variant'> & {
@@ -69,6 +78,7 @@ export const CardComponent = forwardRef<HTMLDivElement, CardProps>(
       thunmbnailRoundedSize,
       badge,
       link,
+      linkAs: LinkAs = Link,
       linkLabel,
       metaItems,
       footer,
@@ -81,12 +91,15 @@ export const CardComponent = forwardRef<HTMLDivElement, CardProps>(
     const { slots } = extractSlots(children, {
       Content: CardContentSlot as React.FC,
       Thumbnail: CardThumbnailSlot as React.FC,
+      Media: CardMediaSlot as React.FC,
     })
 
     const titleId = useId()
+    const descriptionId = useId()
     const titleIsText = typeof title === 'string'
+    const mediaRounded = shadow !== 'none' ? thunmbnailRoundedSize : roundedSize
     const hasMetaItems = Boolean(metaItems?.length)
-    const hasThumbnail = Boolean(slots.Thumbnail || thumbnail)
+    const hasThumbnail = Boolean(slots.Thumbnail || slots.Media || thumbnail)
 
     const {
       title: titleSize = 'md',
@@ -100,6 +113,7 @@ export const CardComponent = forwardRef<HTMLDivElement, CardProps>(
         className={cn(
           styles.root,
           styles.card({ roundedSize, shadow, bordered }),
+          link && styles.linked,
           !hasThumbnail &&
             padding &&
             styles.card({ padding, paddingAxis: 'all' }),
@@ -108,26 +122,41 @@ export const CardComponent = forwardRef<HTMLDivElement, CardProps>(
         {...props}
       >
         {link && (
-          <Link
+          <LinkAs
             href={link}
             aria-label={linkLabel}
             aria-labelledby={!linkLabel && titleIsText ? titleId : undefined}
+            aria-describedby={description ? descriptionId : undefined}
             className={cn(styles.link, focusRing, styles.linkFocus)}
           />
         )}
 
-        {slots.Thumbnail
-          ? slots.Thumbnail.children
-          : thumbnail && (
-              <CardThumbnailSlot
-                src={thumbnail}
-                alt={thumbnailMeta ?? ''}
-                roundedSize={
-                  shadow !== 'none' ? thunmbnailRoundedSize : roundedSize
-                }
-                {...thumbnailSize}
-              />
+        {slots.Media ? (
+          <div
+            aria-hidden={slots.Media.props.decorative ? true : undefined}
+            inert={slots.Media.props.decorative ? true : undefined}
+            className={cn(
+              styles.media({
+                decorative: Boolean(slots.Media.props.decorative),
+              }),
+              styles.card({ roundedSize: mediaRounded }),
+              slots.Media.props.className as string | undefined
             )}
+          >
+            {slots.Media.children}
+          </div>
+        ) : slots.Thumbnail ? (
+          slots.Thumbnail.children
+        ) : (
+          thumbnail && (
+            <CardThumbnailSlot
+              src={thumbnail}
+              alt={thumbnailMeta ?? ''}
+              roundedSize={mediaRounded}
+              {...thumbnailSize}
+            />
+          )
+        )}
 
         {slots.Content ? (
           <div
@@ -186,16 +215,28 @@ export const CardComponent = forwardRef<HTMLDivElement, CardProps>(
                       title
                     ))}
 
-                  {description && (
-                    <p
-                      className={cn(
-                        styles.card({ descriptionSize }),
-                        styles.description
-                      )}
-                    >
-                      {description}
-                    </p>
-                  )}
+                  {description &&
+                    (typeof description === 'string' ? (
+                      <p
+                        id={descriptionId}
+                        className={cn(
+                          styles.card({ descriptionSize }),
+                          styles.description
+                        )}
+                      >
+                        {description}
+                      </p>
+                    ) : (
+                      <div
+                        id={descriptionId}
+                        className={cn(
+                          styles.card({ descriptionSize }),
+                          styles.description
+                        )}
+                      >
+                        {description}
+                      </div>
+                    ))}
                 </div>
               )}
 
@@ -250,6 +291,16 @@ export const CardContentSlot: React.FC<
 > = ({ children }) => {
   return <>{children}</>
 }
+
+export interface CardMediaSlotProps {
+  decorative?: boolean
+  className?: string
+  children?: React.ReactNode
+}
+
+export const CardMediaSlot: React.FC<CardMediaSlotProps> = ({ children }) => (
+  <>{children}</>
+)
 
 type CardThumbnailSlotProps = Pick<CardProps, 'roundedSize'> & {
   src: StaticImageData
