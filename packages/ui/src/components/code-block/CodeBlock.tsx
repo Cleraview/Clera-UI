@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import { useId, useMemo, useRef, useState } from 'react'
 import type { KeyboardEvent, ReactNode } from 'react'
 import {
   RiArrowDownSLine,
@@ -11,6 +11,7 @@ import {
 import { cn } from '@/utils/tailwind/tailwind'
 import { dedent } from '@/utils/dedent'
 import { useControllableState } from '@/hooks/utilities/use-controllable-state'
+import { useCopyToClipboard } from '@/hooks/clipboard/use-copy-to-clipboard'
 import { useIsomorphicLayoutEffect } from '@/hooks/utilities/use-isomorphic-layout-effect'
 import { languageLabel, prismLanguage } from './languages'
 import { styles, tokenTones, toneOf } from './styles'
@@ -96,36 +97,6 @@ const resolveItems = (
   })
 }
 
-const copyWithSelection = (text: string) => {
-  if (typeof document === 'undefined' || !document.execCommand) return false
-  const area = document.createElement('textarea')
-  area.value = text
-  area.setAttribute('readonly', '')
-  area.style.position = 'fixed'
-  area.style.opacity = '0'
-  document.body.appendChild(area)
-  area.select()
-  try {
-    return document.execCommand('copy')
-  } catch {
-    return false
-  } finally {
-    area.remove()
-  }
-}
-
-const writeClipboard = async (text: string) => {
-  if (typeof navigator !== 'undefined' && navigator.clipboard) {
-    try {
-      await navigator.clipboard.writeText(text)
-      return true
-    } catch {
-      return copyWithSelection(text)
-    }
-  }
-  return copyWithSelection(text)
-}
-
 export const CodeBlock = ({
   code,
   language = 'tsx',
@@ -169,9 +140,10 @@ export const CodeBlock = ({
   const active = resolved[activeIndex]
   const hasTabs = resolved.length > 1
 
-  const [copied, setCopied] = useState(false)
-  const copyTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
-  useEffect(() => () => clearTimeout(copyTimer.current), [])
+  const { copy, copied } = useCopyToClipboard({
+    timeout: COPY_RESET_MS,
+    copiedLabel,
+  })
 
   const [expanded, setExpanded] = useState(false)
   const [overflowing, setOverflowing] = useState(false)
@@ -206,12 +178,8 @@ export const CodeBlock = ({
   const collapsed = collapsible && overflowing && !expanded
 
   const handleCopy = async () => {
-    const ok = await writeClipboard(active.source)
-    if (!ok) return
-    onCopy?.(active.source, active.value)
-    setCopied(true)
-    clearTimeout(copyTimer.current)
-    copyTimer.current = setTimeout(() => setCopied(false), COPY_RESET_MS)
+    const ok = await copy(active.source)
+    if (ok) onCopy?.(active.source, active.value)
   }
 
   const selectTab = (index: number) => {
@@ -326,9 +294,6 @@ export const CodeBlock = ({
             )}
           </button>
         )}
-        <span role="status" className="sr-only">
-          {copied ? copiedLabel : ''}
-        </span>
       </div>
 
       <div

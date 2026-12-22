@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import {
   ChartLegend,
   chartVar,
@@ -126,8 +126,13 @@ describe('CopyCode', () => {
     render(<CopyCode value="bg-ds-info" />)
     fireEvent.click(screen.getByRole('button', { name: 'Copy bg-ds-info' }))
     expect(writeText).toHaveBeenCalledWith('bg-ds-info')
+    await waitFor(() =>
+      expect(
+        document.querySelector('[data-clera-announcer]')
+      ).toHaveTextContent('Copied bg-ds-info')
+    )
     expect(
-      await screen.findByRole('button', { name: 'Copied bg-ds-info' })
+      screen.getByRole('button', { name: 'Copy bg-ds-info' })
     ).toBeInTheDocument()
   })
 })
@@ -176,13 +181,17 @@ describe('swatches', () => {
     )
     expect(await screen.findByText('text-ds-default')).toBeInTheDocument()
     expect(screen.getByText('bg-ds-info')).toBeInTheDocument()
-    expect(screen.getByRole('status')).toHaveTextContent('2 tokens')
+    expect(
+      screen.getByText('2 tokens', { selector: '[role="status"]' })
+    ).toBeInTheDocument()
     fireEvent.change(screen.getByRole('searchbox'), {
       target: { value: 'info' },
     })
     expect(screen.queryByText('text-ds-default')).not.toBeInTheDocument()
     expect(screen.getByText('No tokens match your search.')).toBeInTheDocument()
-    expect(screen.getByRole('status')).toHaveTextContent('1 token')
+    expect(
+      screen.getByText('1 token', { selector: '[role="status"]' })
+    ).toBeInTheDocument()
   })
 
   it('works on its own without a provider', async () => {
@@ -200,6 +209,8 @@ describe('VisionPreview', () => {
     fireEvent.click(deutan)
     expect(deutan).toHaveAttribute('aria-pressed', 'true')
     expect(typical).toHaveAttribute('aria-pressed', 'false')
-    expect(screen.getByRole('status')).toHaveTextContent('Green cones missing')
+    expect(document.querySelector('p[role="status"]')).toHaveTextContent(
+      'Green cones missing'
+    )
   })
 })

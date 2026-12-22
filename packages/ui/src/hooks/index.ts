@@ -1,3 +1,4 @@
+export * from './clipboard'
 export * from './files'
 export * from './layout'
 export * from './motion'

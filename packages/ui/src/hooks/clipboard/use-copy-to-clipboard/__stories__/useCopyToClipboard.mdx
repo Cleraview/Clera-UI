@@ -1,0 +1,180 @@
+import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import * as CopyStories from "./useCopyToClipboard.stories"
+import { Canvas, CodeBlock, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera/docs"
+
+<Meta title="Hooks/Clipboard/useCopyToClipboard" of={CopyStories} />
+
+<DocsLayout>
+  <div>
+    # useCopyToClipboard
+
+    Copies text to the clipboard and tracks whether it worked.
+    <DocInfo
+      importStatement={`import { useCopyToClipboard } from '@clera/ui'`}
+      sourcePath={`hooks/clipboard/use-copy-to-clipboard`}
+    />
+
+    <br />
+
+    ## **Purpose and Context**
+
+    Use it to turn any `Button` into a copy button, or to add copying to a control of your own, like a color swatch. It writes with the clipboard API, falls back to the selection copy method when that is blocked, and resets its status after `timeout`.
+
+    After every copy it announces `copiedLabel` or `errorLabel` through one shared status region on the page. Your control needs no live region of its own, and its name should stay the same after a copy.
+
+    <br />
+
+    ## **Icon Button**
+
+    Spread `getButtonProps` onto `Button`. It sets `type`, the click handler and an icon that turns into a check after a copy and a warning sign after a failure. Give the button an `aria-label` that says what it copies.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={CopyStories.IconButton} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
+          import { Button, useCopyToClipboard } from '@clera/ui'
+
+          const COMMAND = 'pnpm add @clera/ui'
+
+          export const InstallCommand: FC = () => {
+            const copy = useCopyToClipboard()
+
+            return (
+              <div className="inline-flex items-center gap-2 rounded-full border py-1 pr-1 pl-4">
+                <span aria-hidden="true">$</span>
+                <code>{COMMAND}</code>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  rounded="full"
+                  aria-label="Copy install command"
+                  {...copy.getButtonProps({ value: COMMAND })}
+                />
+              </div>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **Label Button**
+
+    With visible text, read `copied` to show a short confirmation in the label.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={CopyStories.LabelButton} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
+          import { Button, useCopyToClipboard } from '@clera/ui'
+
+          export const CopyLink: FC<{ href: string }> = ({ href }) => {
+            const copy = useCopyToClipboard({ copiedLabel: 'Link copied' })
+
+            return (
+              <Button variant="outlineSecondary" size="sm" {...copy.getButtonProps({ value: href })}>
+                {copy.copied ? 'Link copied' : 'Copy link'}
+              </Button>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **Custom Control**
+
+    For a control that is not a `Button`, call `copy` with the text. Pass a function to `getButtonProps` as `value` when the text changes, so it is read at the moment of the click.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={CopyStories.CustomControl} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
+          import { useCopyToClipboard } from '@clera/ui'
+
+          export const TokenChip: FC<{ token: string }> = ({ token }) => {
+            const { copy, copied } = useCopyToClipboard({ copiedLabel: \`Copied \${token}\` })
+
+            return (
+              <button type="button" aria-label={\`Copy \${token}\`} onClick={() => copy(token)}>
+                {copied ? 'Copied' : token}
+              </button>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **Accessibility**
+
+    -   Name every copy control by what it copies, like "Copy install command". On an icon-only button the `aria-label` is the only name.
+    -   Keep that name the same after a copy. The shared status region announces `copiedLabel` or `errorLabel`.
+    -   The icon from `getButtonProps` changes shape on success and failure, so the result does not rely on color alone.
+    -   Keep at least the `sm` button size so the target stays 24 by 24 pixels or larger.
+
+    <br />
+
+    ## **API**
+
+    <CodeBlock code={`
+      useCopyToClipboard(options?: {
+        timeout?: number
+        copiedLabel?: string
+        errorLabel?: string
+        onCopy?: (text: string) => void
+        onError?: (text: string) => void
+      }): {
+        copy: (text: string) => Promise<boolean>
+        getButtonProps: (options: { value: string | (() => string); onClick?: MouseEventHandler; icon?: boolean }) => ButtonProps
+        status: 'idle' | 'copied' | 'error'
+        copied: boolean
+        failed: boolean
+        reset: () => void
+      }
+    `} />
+
+    <PropsTable
+      argTypes={{
+        "timeout": {"description": "How long `copied` or `failed` stays before the status goes back to `idle`, in milliseconds. `0` keeps it until `reset` or the next copy.", "table": {"type": {"summary": "number"}, "defaultValue": {"summary": "2000"}}},
+        "copiedLabel": {"description": "Announced after a successful copy.", "table": {"type": {"summary": "string"}, "defaultValue": {"summary": "'Copied'"}}},
+        "errorLabel": {"description": "Announced when every copy method failed.", "table": {"type": {"summary": "string"}, "defaultValue": {"summary": "'Copy failed'"}}},
+        "onCopy": {"description": "Called with the text after it was copied.", "table": {"type": {"summary": "(text: string) => void"}}},
+        "onError": {"description": "Called with the text when every copy method failed.", "table": {"type": {"summary": "(text: string) => void"}}},
+        "copy(text)": {"description": "Copies the text. Resolves to `true` when it worked.", "table": {"type": {"summary": "(text: string) => Promise<boolean>"}}},
+        "getButtonProps(options)": {"description": "Props to spread onto `Button`: `type`, `onClick`, `icon` and `data-status`. `value` is the text or a function that returns it. Your `onClick` runs first, and calling `event.preventDefault()` in it skips the copy. Pass `icon: false` to keep your own icon.", "table": {"type": {"summary": "(options) => ButtonProps"}}},
+        "status": {"description": "The result of the last copy until the timeout ends.", "table": {"type": {"summary": "'idle' | 'copied' | 'error'"}}},
+        "copied / failed": {"description": "Shortcuts for `status === 'copied'` and `status === 'error'`.", "table": {"type": {"summary": "boolean"}}},
+        "reset()": {"description": "Goes back to `idle` and clears the timer.", "table": {"type": {"summary": "() => void"}}},
+      }}
+    />
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "purpose-and-context", label: "Purpose and Context" },
+        { id: "icon-button", label: "Icon Button" },
+        { id: "label-button", label: "Label Button" },
+        { id: "custom-control", label: "Custom Control" },
+        { id: "accessibility", label: "Accessibility" },
+        { id: "api", label: "API" }
+      ]}
+    />
+  </div>
+</DocsLayout>
