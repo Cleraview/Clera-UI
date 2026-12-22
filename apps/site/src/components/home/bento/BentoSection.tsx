@@ -1,6 +1,5 @@
 'use client'
 
-import Link from 'next/link'
 import { useRef } from 'react'
 import type React from 'react'
 import { FiDroplet, FiEye, FiGrid, FiHash, FiType } from 'react-icons/fi'
@@ -99,16 +98,28 @@ export const BentoSection: React.FC = () => {
 
       <div className="mt-space-2xl flex flex-wrap justify-center gap-space-sm">
         <Button
-          asChild
-          size="lg"
+          href={startHref}
+          variant="outlineNeutral"
+          hoverFill="info"
+          size="xl"
           rounded="full"
-          icon={<FiArrowRight aria-hidden />}
+          icon={<FiArrowRight />}
           iconPosition="right"
+          iconTone="info"
         >
-          <Link href={startHref}>Get started</Link>
+          Get started
         </Button>
-        <Button asChild size="lg" variant="outlineSecondary" rounded="full">
-          <Link href="/components/">Browse components</Link>
+        <Button
+          href="/components/"
+          variant="outlineNeutral"
+          hoverFill="info"
+          size="xl"
+          rounded="full"
+          icon={<FiArrowRight />}
+          iconPosition="right"
+          iconTone="info"
+        >
+          Browse components
         </Button>
       </div>
     </section>
