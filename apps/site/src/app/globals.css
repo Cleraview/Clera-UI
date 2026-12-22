@@ -120,6 +120,10 @@ body {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .ai-ribbon path {
+    animation: ai-ribbon 16s linear infinite;
+  }
+
   .mp-anim {
     animation-duration: 700ms;
     animation-delay: var(--mp-delay, 0ms);
@@ -277,4 +281,17 @@ body {
 
 :is([data-theme='dark'], .dark) .home-dots {
   --home-dot-color: var(--border-color-ds-default);
+}
+
+.bento:not([data-inview]) .mp-anim {
+  animation-play-state: paused;
+}
+
+@keyframes ai-ribbon {
+  from {
+    stroke-dashoffset: var(--ribbon-offset);
+  }
+  to {
+    stroke-dashoffset: calc(var(--ribbon-offset) - 100px);
+  }
 }
