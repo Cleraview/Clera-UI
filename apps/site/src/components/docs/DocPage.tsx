@@ -17,6 +17,7 @@ import {
   useDocsPage,
   type StoriesModule,
 } from '~/storybook/docsPage'
+import './doc-content.style.css'
 
 const mdxComponents = {
   h1: NoticeTitle,

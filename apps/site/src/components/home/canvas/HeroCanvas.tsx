@@ -12,6 +12,7 @@ import type { Playback } from './playback'
 import { useConnectorPaths } from './useConnectorPaths'
 import { useInView } from '~/hooks/useInView'
 import { useDemoCursor } from './useDemoCursor'
+import './canvas.style.css'
 
 export const HeroCanvas: React.FC = () => {
   const stage = useRef<HTMLDivElement>(null)

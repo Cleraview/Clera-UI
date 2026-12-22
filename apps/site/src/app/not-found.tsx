@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import '~/components/docs/doc-content.style.css'
 
 export default function NotFound() {
   return (

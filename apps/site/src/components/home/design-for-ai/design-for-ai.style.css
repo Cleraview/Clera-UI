@@ -1,0 +1,14 @@
+@media (prefers-reduced-motion: no-preference) {
+  .ai-ribbon path {
+    animation: ai-ribbon 16s linear infinite;
+  }
+}
+
+@keyframes ai-ribbon {
+  from {
+    stroke-dashoffset: var(--ribbon-offset);
+  }
+  to {
+    stroke-dashoffset: calc(var(--ribbon-offset) - 100px);
+  }
+}

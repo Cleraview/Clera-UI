@@ -1,6 +1,7 @@
 import type React from 'react'
 import { FiArrowRight } from 'react-icons/fi'
 import { Button } from '@clera/ui'
+import './design-for-ai.style.css'
 
 const RIBBONS = [
   'M380 -90 C 600 110, 800 320, 790 440 C 780 535, 660 530, 560 470 C 460 410, 330 450, 240 690',
