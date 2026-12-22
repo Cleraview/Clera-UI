@@ -100,7 +100,15 @@ export const styles = {
       ],
     }
   ),
-  root: 'group w-full relative overflow-hidden',
+  root: 'group group/card w-full relative overflow-hidden',
+  linked:
+    'transition-transform duration-200 ease-out motion-safe:hover:scale-[1.02] motion-safe:has-[>a:focus-visible]:scale-[1.02] motion-reduce:transition-none',
+  media: cva('relative w-full overflow-hidden', {
+    variants: {
+      decorative: { true: 'pointer-events-none select-none', false: '' },
+    },
+    defaultVariants: { decorative: false },
+  }),
   link: 'absolute inset-0 rounded-[inherit]',
   linkFocus: 'focus-visible:outline-offset-[-2px]',
   contentWrapper: 'transition-all space-y-gap-md',

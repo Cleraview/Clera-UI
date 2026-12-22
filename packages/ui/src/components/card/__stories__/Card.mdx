@@ -131,6 +131,49 @@ A flexible container for grouping and displaying related content.
       </Canvas.Source>
     </Canvas>
 
+    ## **With Media**
+
+    Put any content above the text with `Card.Media`, like live components, an SVG or a chart. Add `decorative` when the preview only illustrates the card, so screen readers skip it and nothing inside takes focus. Pass your router link as `linkAs`.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={CardStories.WithMedia} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
+          import { Link } from 'react-router'
+          import { FiArrowRight } from 'react-icons/fi'
+          import { Badge, Button, Card, Switch } from '@clera/ui'
+
+          export const ComponentsCard: FC = () => {
+            return (
+              <Card
+                bordered
+                roundedSize="lg"
+                padding="md"
+                paddingAxis="all"
+                title="Components"
+                description="Buttons, inputs and overlays that share one design language."
+                link="/components"
+                linkAs={Link}
+                footer={<FiArrowRight aria-hidden="true" className="group-hover/card:translate-x-0.5" />}
+              >
+                <Card.Media decorative className="flex aspect-[4/3] items-center justify-center gap-3">
+                  <Button size="sm">Save</Button>
+                  <Switch aria-label="Notifications" checked onChange={() => {}} />
+                  <Badge variant="success">Live</Badge>
+                </Card.Media>
+              </Card>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
     ## **Variants**
 
     A few common variants demonstrating badges, footer actions, padding and rounded/shadow combinations.
@@ -231,6 +274,7 @@ A flexible container for grouping and displaying related content.
         { id: "with-image", label: "With Image" },
         { id: "with-custom-content", label: "With Custom Content" },
         { id: "with-custom-node", label: "With Custom Node" },
+        { id: "with-media", label: "With Media" },
         { id: "variants", label: "Variants" }
       ]}
     />
@@ -278,6 +322,9 @@ A flexible container for grouping and displaying related content.
 
     -   **Linked cards**: with `link`, the whole card is one link with a focus ring around the card. It takes its name from a text `title`. When the title is a custom node or there is no title, set `linkLabel` so the link still has a name.
     -   **Headings**: a text `title` renders as an `h3`. Use `titleAs` to match the page outline, like `h2` for cards right under the page title, or `p` when the title is not a section heading.
+    -   **Hover and focus**: a linked card scales up slightly on hover and when its link has keyboard focus, so both get the same cue. The scale is off when people prefer reduced motion, and the focus ring still shows.
+    -   **Linked card description**: the `description` is added to the link as its description, so screen readers hear the title first and the description after it.
+    -   **Media**: `Card.Media` with `decorative` is hidden from screen readers and made inert, so live components inside it cannot take focus. Leave `decorative` off only when the media carries information, and give it a text alternative then.
     -   **Thumbnails**: `thumbnailMeta` is the alt text. Leave it empty for a decorative picture, and it is hidden from screen readers.
     -   **Meta items**: the separators between meta items are hidden, so screen readers only read the items.
     -   **Extra actions**: avoid buttons or links inside a linked card, because the card link covers them and people cannot reach them reliably.
