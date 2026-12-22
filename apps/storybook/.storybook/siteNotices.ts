@@ -1,1 +1,1 @@
-export { SITE_NOTICES } from '@clera/docs'
+export { SITE_NOTICES } from '@clera/docs/config/siteNotices'
