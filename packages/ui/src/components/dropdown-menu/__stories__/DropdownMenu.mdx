@@ -57,8 +57,6 @@ It supports nested drill-down navigation, selection states (checkbox/radio), and
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Drill-Down Navigation**
 
     The `Dropdown` component automatically detects nested `children` in your items array and creates a drill-down navigation flow.
@@ -153,9 +151,6 @@ It supports nested drill-down navigation, selection states (checkbox/radio), and
       </Canvas.Source>
     </Canvas>
 
-    <br />
-    <br />
-
     ## **Controls (Controlled example)**
 
     Example showing centralized handling via `onGroupSelect` and `onSelect`. Each checkbox has a `value` and `groupId` so the parent `Dropdown` can toggle state for a whole group.
@@ -233,8 +228,6 @@ It supports nested drill-down navigation, selection states (checkbox/radio), and
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **Advanced & Custom Content**
 
@@ -319,16 +312,12 @@ It supports nested drill-down navigation, selection states (checkbox/radio), and
 
     <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
 
-    <br />
-
     ## **Import**
 
     <DocInfo 
       importStatement={`import { Dropdown, DropdownMenu, DropdownMenuItem } from '@clera/ui'`} 
       sourcePath={`components/dropdown-menu`} 
     />
-
-    <br />
 
     ## **Component Structure**
 
@@ -347,8 +336,6 @@ It supports nested drill-down navigation, selection states (checkbox/radio), and
     -   **`DropdownMenuItem`**: Individual items.
     -   **`DropdownMenuCheckboxItem`**: Items with selection state.
 
-    <br />
-
     ## **API**
 
     ### **Dropdown Props**
@@ -363,8 +350,6 @@ It supports nested drill-down navigation, selection states (checkbox/radio), and
     | `width` | `string \| number` | `240` | Width of the menu content. |
     | `className` | `string` | - | Optional classes for the content container. |
     | `onOpenChange` | `(open: boolean) => void` | - | Callback when the open state changes. |
-
-    <br />
 
     ### **DropdownItemDef Type**
 
@@ -391,8 +376,6 @@ It supports nested drill-down navigation, selection states (checkbox/radio), and
       `} />
     </Canvas.Source>
 
-    <br />
-
     ## **Accessibility**
 
     -   **Trigger**: pass a real button with a visible label, or an `aria-label` for an icon-only one. It tells screen readers that it opens a menu and whether the menu is open.
@@ -401,8 +384,6 @@ It supports nested drill-down navigation, selection states (checkbox/radio), and
     -   **Items**: checkbox and radio items announce whether they are checked. Icons are hidden from screen readers, so the label carries the meaning.
     -   **Motion**: the slide between levels is turned off when people prefer reduced motion.
 
-    <br />
-
     ## **FAQ**
 
     #### **1. How does the drill-down animation work?**
@@ -410,8 +391,6 @@ It supports nested drill-down navigation, selection states (checkbox/radio), and
     - When you click an item with `children`, it pushes that children array to the stack and animates **from right to left**.
     - When you click the "Back" header, it pops the stack and animates **from left to right**.
     - The `Dropdown` component handles the height and width constraints automatically.
-
-    <br />
 
     #### **2. Can I use the primitives directly?**
     Yes! If the data-driven `Dropdown` doesn't fit your exact needs (e.g., you need very specific layout control), you can import `DropdownMenu`, `DropdownMenuTrigger`, etc., and compose them manually just like in standard Radix UI.
@@ -427,8 +406,6 @@ It supports nested drill-down navigation, selection states (checkbox/radio), and
         </DropdownMenu>
       `} />
 
-    <br />
-
     #### **3. How do I disable items?**
     Simply add the `disabled: true` property to your item object.
     
@@ -438,8 +415,6 @@ It supports nested drill-down navigation, selection states (checkbox/radio), and
           { label: 'Disabled Item', disabled: true }
         ]}
       `} />
-
-    <br />
 
     #### **4. How do I control the menu state programmatically?**
     You can use the `open` and `onOpenChange` props on the `Dropdown` component, which are passed down to the underlying Radix Root.
@@ -454,8 +429,6 @@ It supports nested drill-down navigation, selection states (checkbox/radio), and
           items={...}
         />
       `} />
-
-    <br />
 
     #### **5. How do I change the menu width or alignment?**
     Use the `width` prop (accepts string or number) and the `align` prop (`start`, `center`, `end`).
@@ -509,8 +482,6 @@ It supports nested drill-down navigation, selection states (checkbox/radio), and
     -   An account menu.
     -   Options that change a view, like sort order or visible columns.
 
-    <br />
-
     ## **Where it fits**
 
     ### **Row actions**
@@ -525,15 +496,11 @@ It supports nested drill-down navigation, selection states (checkbox/radio), and
       <AccountMenuScene />
     </UsageScene>
 
-    <br />
-
     ## **When not to use**
 
     -   For one or two actions. Show them as buttons.
     -   To pick a value in a form. Use a select.
     -   For searching across many items. Use `Command`.
-
-    <br />
 
     ## **Do and Don't**
 
@@ -558,8 +525,6 @@ It supports nested drill-down navigation, selection states (checkbox/radio), and
         <MixedIconsPreview />
       </Dont>
     </DoDont>
-
-    <br />
 
     ## **Guidelines**
 

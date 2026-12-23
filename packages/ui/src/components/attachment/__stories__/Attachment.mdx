@@ -46,8 +46,6 @@ A row that shows one file with its icon, size and upload state.
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Uploading**
 
     Pass `progress` from 0 to 100 and the border fills up around the icon. Leave it out when the progress is unknown and only the spinner shows.
@@ -64,8 +62,6 @@ A row that shows one file with its icon, size and upload state.
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Success**
 
     <Canvas>
@@ -79,8 +75,6 @@ A row that shows one file with its icon, size and upload state.
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **Error**
 
@@ -105,8 +99,6 @@ A row that shows one file with its icon, size and upload state.
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **With Confirmation**
 
@@ -137,8 +129,6 @@ A row that shows one file with its icon, size and upload state.
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **File Types**
 
     <Canvas>
@@ -158,8 +148,6 @@ A row that shows one file with its icon, size and upload state.
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **With Preview and Link**
 
@@ -183,8 +171,6 @@ A row that shows one file with its icon, size and upload state.
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Shapes**
 
     <Canvas>
@@ -201,8 +187,6 @@ A row that shows one file with its icon, size and upload state.
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Bar Progress**
 
     Set `progressDisplay="bar"` to show a bar under the name instead of the border.
@@ -218,8 +202,6 @@ A row that shows one file with its icon, size and upload state.
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **Card**
 
@@ -239,8 +221,6 @@ A row that shows one file with its icon, size and upload state.
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Sizes**
 
     Set `size` to `sm`, `md` or `lg`. Rows scale their padding, icon area, name and spinner. Cards change width, the thumbnail keeps a 4:3 ratio, and the icon and spinner scale with it. The file size in bytes goes in `fileSize`. Inside an `AttachmentGroup` with `itemsPerView`, the group sets the card size and `size` only sets the text. See Items Per View below.
@@ -259,8 +239,6 @@ A row that shows one file with its icon, size and upload state.
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **Horizontal Card**
 
@@ -285,8 +263,6 @@ A row that shows one file with its icon, size and upload state.
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Rounded**
 
     <Canvas>
@@ -303,8 +279,6 @@ A row that shows one file with its icon, size and upload state.
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **Group**
 
@@ -357,8 +331,6 @@ A row that shows one file with its icon, size and upload state.
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Group With Buttons**
 
     <Canvas>
@@ -376,8 +348,6 @@ A row that shows one file with its icon, size and upload state.
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **Vertical Group**
 
@@ -404,8 +374,6 @@ A row that shows one file with its icon, size and upload state.
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Items Per View**
 
     Set `itemsPerView` on a horizontal group to size cards from the group width instead of `size`. The whole number is how many cards show in full and the fraction is how much of the next one peeks in, so `2.5` shows two cards and half of the third, and `1.5` shows one and a half. The edge fade covers the half card, and the arrows still move one card at a time. Card width, height, thumbnail, icon and spinner all scale with the group. Vertical cards keep a 4:3 thumbnail, horizontal cards get a square thumbnail at 32% of the card width, and `size` only sets the text. Rows keep their padding and icon area from `size`. Leave `itemsPerView` off when you want `size` to set the card width.
@@ -425,8 +393,6 @@ A row that shows one file with its icon, size and upload state.
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **Fill Height**
 
@@ -450,8 +416,6 @@ A row that shows one file with its icon, size and upload state.
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Group From Items**
 
     Pass `items` instead of children and the group renders each file for you. Item settings like `layout`, `size`, `rounded` and `confirmRemove` go on the group once and apply to every file. A value on one item wins over the group.
@@ -472,8 +436,6 @@ A row that shows one file with its icon, size and upload state.
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **Custom Items**
 
@@ -550,8 +512,6 @@ A row that shows one file with its icon, size and upload state.
 
     <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
 
-    <br />
-
     ## **Import**
 
     <DocInfo
@@ -559,13 +519,9 @@ A row that shows one file with its icon, size and upload state.
       sourcePath={`components/attachment`}
     />
 
-    <br />
-
     ## **API**
 
     <PropsTable />
-
-    <br />
 
     ## **Accessibility**
 
@@ -599,8 +555,6 @@ A row that shows one file with its icon, size and upload state.
     -   The list under an upload area.
     -   Files on a record, like a contract on a customer.
 
-    <br />
-
     ## **Where it fits**
 
     ### **Ticket reply**
@@ -609,14 +563,10 @@ A row that shows one file with its icon, size and upload state.
       <TicketScene />
     </UsageScene>
 
-    <br />
-
     ## **When not to use**
 
     -   To pick files. Use `Upload`, which shows attachments for you.
     -   For a gallery of photos people browse. Use a grid with `Lightbox`.
-
-    <br />
 
     ## **Do and Don't**
 
@@ -641,8 +591,6 @@ A row that shows one file with its icon, size and upload state.
         <RenamedPreview />
       </Dont>
     </DoDont>
-
-    <br />
 
     ## **Guidelines**
 

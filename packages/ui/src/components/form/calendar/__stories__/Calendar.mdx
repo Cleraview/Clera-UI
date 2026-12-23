@@ -43,8 +43,6 @@ A component for selecting dates and date ranges, built upon `react-day-picker`.
         `} />
       </Canvas.Source>
     </Canvas>
-    <br />
-
     ## **Date Range**
 
     Set `mode="range"` to allow users to select a start and end date. The `onSelect` callback will return a `DateRange` object.
@@ -76,8 +74,6 @@ A component for selecting dates and date ranges, built upon `react-day-picker`.
         `} />
       </Canvas.Source>
     </Canvas>
-    <br />
-
     ## **Multiple Dates**
 
     Set `mode="multiple"` to allow users to select multiple, non-consecutive dates.
@@ -107,8 +103,6 @@ A component for selecting dates and date ranges, built upon `react-day-picker`.
         `} />
       </Canvas.Source>
     </Canvas>
-    <br />
-
     ## **Controlled Example**
 
     Manage the calendar's state externally, allowing you to set or clear the value programmatically.
@@ -180,8 +174,6 @@ A component for selecting dates and date ranges, built upon `react-day-picker`.
 
     <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
 
-    <br />
-
     ## **Import**
 
     <DocInfo 
@@ -189,23 +181,17 @@ A component for selecting dates and date ranges, built upon `react-day-picker`.
       sourcePath={`components/form/calendar`} 
     />
 
-    <br />
-
     ## **API**
 
     The component wraps `react-day-picker` and includes props from the `FormInputWrapper`. See the Storybook "Controls" tab for a full prop list.
     
     <PropsTable />
 
-    <br />
-
     ## **Accessibility**
 
     -   **Label**: the field is a date picker combobox named by its `label`. The button that opens the calendar is named `Choose` plus the label.
     -   **Keyboard**: in the calendar, the arrow keys move by day and week, Page Up and Page Down move by month, Enter picks a date and Escape closes.
     -   **Required and errors**: `required` and the error state are exposed on the field. Pass `aria-describedby` or use `FormItem` to link the message.
-
-    <br />
 
     ## **FAQ**
 
@@ -219,8 +205,6 @@ A component for selecting dates and date ranges, built upon `react-day-picker`.
           formatDate="d, MMM yy" 
         />
       `} />
-    <br />
-
     #### **How do I disable dates?**
 
     Pass `react-day-picker` options through the `options` prop. For example, to disable all past dates:
@@ -235,8 +219,6 @@ A component for selecting dates and date ranges, built upon `react-day-picker`.
           }}
         />
       `} />
-    <br />
-
     #### **How do I use this component in a form?**
 
     Wrap the `Calendar` component in a `Form.Item` from `@/components/form`. The `name` prop on `Form.Item` will link it to your `react-hook-form` state.
@@ -281,8 +263,6 @@ A component for selecting dates and date ranges, built upon `react-day-picker`.
     -   Setting a due date.
     -   Picking a date range for a report.
 
-    <br />
-
     ## **Where it fits**
 
     ### **Booking form**
@@ -291,14 +271,10 @@ A component for selecting dates and date ranges, built upon `react-day-picker`.
       <BookingScene />
     </UsageScene>
 
-    <br />
-
     ## **When not to use**
 
     -   For dates people know by heart, like a birthday. Let them type it.
     -   For times. Use a time field.
-
-    <br />
 
     ## **Do and Don't**
 
@@ -312,8 +288,6 @@ A component for selecting dates and date ranges, built upon `react-day-picker`.
         <PickerForFarPreview />
       </Dont>
     </DoDont>
-
-    <br />
 
     ## **Guidelines**
 

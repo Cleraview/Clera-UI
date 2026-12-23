@@ -15,8 +15,6 @@ import { CodeBlock } from "@clera/docs"
       sourcePath={`hooks/layout/use-element-size`}
     />
 
-    <br />
-
     ## **Purpose and Context**
 
     Use it when a layout depends on the size of its own container instead of the window, like fitting a number of cards to the width of a panel. The size comes from a `ResizeObserver`, so it follows changes from any cause: a window resize, a sidebar opening or content growing.
@@ -26,8 +24,6 @@ import { CodeBlock } from "@clera/docs"
     -   **Safe everywhere**: On the server, and in browsers without `ResizeObserver`, the size stays `{ width: 0, height: 0 }`.
 
     The same folder exports `observeResize`, the plain function the hook is built on, for code outside React components.
-
-    <br />
 
     ## **Usage**
 
@@ -57,8 +53,6 @@ import { CodeBlock } from "@clera/docs"
       }
     `} />
 
-    <br />
-
     ## **Examples**
 
     ### **Default**
@@ -81,8 +75,6 @@ import { CodeBlock } from "@clera/docs"
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ### **Watching Without State**
 
     `observeResize` calls a function every time an element changes size and returns a function that stops watching. Use it when you need the callback but not React state, like resizing a chart instance. The charts package uses it this way.
@@ -104,8 +96,6 @@ import { CodeBlock } from "@clera/docs"
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **API**
 

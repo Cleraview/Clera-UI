@@ -15,8 +15,6 @@ import { CodeBlock } from "@clera/docs"
       sourcePath={`hooks/motion/use-reduced-motion`}
     />
 
-    <br />
-
     ## **Purpose and Context**
 
     Some people get dizzy or distracted by movement on screen and turn on "Reduce motion" in their system settings. Respect that setting for any motion driven from JavaScript, like scroll animations, auto playing carousels or an animated progress value. Navigation Progress already uses it to show a still bar instead of an animated one.
@@ -24,8 +22,6 @@ import { CodeBlock } from "@clera/docs"
     For CSS transitions and animations, Tailwind's `motion-safe:` and `motion-reduce:` variants do the same job without JavaScript.
 
     The hook is `useMediaQuery` with the `(prefers-reduced-motion: reduce)` query, exported as `REDUCED_MOTION_QUERY`. It returns `false` on the server and during hydration.
-
-    <br />
 
     ## **Usage**
 
@@ -45,8 +41,6 @@ import { CodeBlock } from "@clera/docs"
         )
       }
     `} />
-
-    <br />
 
     ## **Example**
 
@@ -69,8 +63,6 @@ import { CodeBlock } from "@clera/docs"
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **API**
 

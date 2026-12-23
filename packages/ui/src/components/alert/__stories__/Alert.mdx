@@ -41,8 +41,6 @@ Displays an important, time-sensitive message to the user.
       </Canvas.Source>
     </Canvas>
 
-    <br />
-    
     ## **Success**
     **Positive Feedback:** Visualizes a confirmation message to reassure the user that a process went as planned.
     <Canvas>
@@ -68,8 +66,6 @@ Displays an important, time-sensitive message to the user.
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **Warning**
     **Positive Feedback:** Visualizes a confirmation message to reassure the user that a process went as planned.
@@ -102,8 +98,6 @@ Displays an important, time-sensitive message to the user.
         `} />
       </Canvas.Source>
     </Canvas>
-    <br />
-
     ## **Info**
     **General Notice:** Displays informative content or announcements that do not require immediate interaction.
     <Canvas>
@@ -136,8 +130,6 @@ Displays an important, time-sensitive message to the user.
       </Canvas.Source>
     </Canvas>
 
-    <br />
-    
     ## **Destructive**
     **Error State:** Indicates a critical issue, such as a disabled account or failed transaction, that often requires user intervention.
     <Canvas>
@@ -163,8 +155,6 @@ Displays an important, time-sensitive message to the user.
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **With Icon**
     Alert with an icon to visually represent the type of message.
@@ -196,8 +186,6 @@ Displays an important, time-sensitive message to the user.
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **Alignment**
     With only a title or only a description, the icon, text, action and close button are centered. With both, they line up with the first line of text. Use `leadingAlign` and `actionAlign` to set `start`, `center` or `end` yourself.
@@ -232,8 +220,6 @@ Displays an important, time-sensitive message to the user.
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Custom Leading**
     The left side is not limited to icons. Pass an avatar, an image or any element to `leading`. It keeps its own size and replaces `icon` when both are set.
     <Canvas>
@@ -264,8 +250,6 @@ Displays an important, time-sensitive message to the user.
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Truncation**
     The title stays on one line and ends with an ellipsis at the width of its container. A string title shows the full text on hover. The description always wraps. Set `truncate` to false to let the title wrap too.
     <Canvas>
@@ -294,8 +278,6 @@ Displays an important, time-sensitive message to the user.
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **Action Bottom**
     Set `actionPlacement` to `bottom` to put actions under the description. This leaves more room for the text and fits several buttons.
@@ -332,8 +314,6 @@ Displays an important, time-sensitive message to the user.
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Action Vertical**
     Set `actionDirection` to `vertical` to stack actions in a column. It works on the side and with `actionPlacement` set to `bottom`.
     <Canvas>
@@ -368,8 +348,6 @@ Displays an important, time-sensitive message to the user.
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Min Width**
     A short alert keeps a minimum width of 256px so it does not shrink into a pill. Banners skip it and fill their container. Override it with `className`, for example `min-w-0`.
     <Canvas>
@@ -399,8 +377,6 @@ Displays an important, time-sensitive message to the user.
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Banner**
     Banner style alert that spans the full width of its container.
     <Canvas>
@@ -426,8 +402,6 @@ Displays an important, time-sensitive message to the user.
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **Announcement**
     A notice that stays on every page, like a site wide announcement. `align="center"` and `layout="inline"` keep it to one centered row. `role="region"` with `aria-label` lets people find it without screen readers reading it out on every page load.
@@ -506,20 +480,15 @@ Displays an important, time-sensitive message to the user.
 
     <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
 
-    <br />
-
     ## **Import**
 
     <DocInfo importStatement={`import { Alert } from '@clera/ui'`} sourcePath={`components/alert`} />
-
-    <br />
 
     ## **API**
 
     Below is a comprehensive list of all the props available for the Alert component, along with their types, default values, and descriptions.
     <PropsTable />
 
-    <br />
     #### **PresetVariants**
     <CodeBlock language="ts" lineNumbers={false} code={`
       type PresetVariants =
@@ -540,8 +509,6 @@ Displays an important, time-sensitive message to the user.
         | 'ghost'
     `} />
 
-    <br />
-
     ## **Accessibility**
 
     The Alert component is designed with accessibility in mind. It uses appropriate ARIA roles and properties to ensure that screen readers can properly announce the alert message. When an alert is rendered, it automatically receives focus, allowing users relying on assistive technologies to be immediately informed of the message.
@@ -554,8 +521,6 @@ Displays an important, time-sensitive message to the user.
       -  **Icons**: If the alert includes an icon, it should have appropriate `aria-hidden="true"` attributes to prevent screen readers from announcing it redundantly.
       -  **Descriptive Text**: Ensure that the alert message is clear and concise, providing enough context for users to understand the significance of the alert.
       -  **Testing**: Regularly test the alert component with various assistive technologies to ensure it behaves as expected and provides a good user experience for all users.
-
-    <br />
 
     ## **FAQ**
 
@@ -672,8 +637,6 @@ Displays an important, time-sensitive message to the user.
     -   The result of a form that failed and needs fixing.
     -   A notice for the whole app, like planned maintenance, shown as a `banner`.
 
-    <br />
-
     ## **Where it fits**
 
     ### **Page notice**
@@ -688,15 +651,11 @@ Displays an important, time-sensitive message to the user.
       <BannerScene />
     </UsageScene>
 
-    <br />
-
     ## **When not to use**
 
     -   Quick feedback that goes away on its own, like "Saved". Use `Toast`.
     -   A choice people must make before going on. Use `AlertDialog`.
     -   A hint for one field. Show it under the field.
-
-    <br />
 
     ## **Do and Don't**
 
@@ -732,8 +691,6 @@ Displays an important, time-sensitive message to the user.
         <WordyAlertPreview />
       </Dont>
     </DoDont>
-
-    <br />
 
     ## **Guidelines**
 

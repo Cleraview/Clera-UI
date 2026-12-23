@@ -15,8 +15,6 @@ import { CodeBlock } from "@clera/docs"
       sourcePath={`hooks/motion/use-presence`}
     />
 
-    <br />
-
     ## **Purpose and Context**
 
     React removes an element the moment you stop rendering it, so there is no time for an exit animation. `usePresence` holds the element back until the animation ends. Spread its `props` on the element and style the phases with `data-state`.
@@ -26,8 +24,6 @@ import { CodeBlock } from "@clera/docs"
     -   **`exiting`**: `present` turned `false`. Play the exit animation, and the element unmounts when it ends.
 
     A timeout settles the phase if no animation runs, and with reduced motion exits finish at once. `usePresenceList` does the same for each item of a list. The `Animate` component wraps `usePresence` if you would rather not wire it up yourself.
-
-    <br />
 
     ## **Usage**
 
@@ -53,8 +49,6 @@ import { CodeBlock } from "@clera/docs"
       }
     `} />
 
-    <br />
-
     ## **Examples**
 
     ### **Single element**
@@ -77,8 +71,6 @@ import { CodeBlock } from "@clera/docs"
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ### **List**
 
@@ -107,8 +99,6 @@ import { CodeBlock } from "@clera/docs"
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **API**
 

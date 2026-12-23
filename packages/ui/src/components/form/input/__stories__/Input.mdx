@@ -38,8 +38,6 @@ A component for accepting user input.
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Password**
 
     A password input for secure text entry.
@@ -62,8 +60,6 @@ A component for accepting user input.
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **Number**
 
@@ -88,8 +84,6 @@ A component for accepting user input.
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Search**
 
     A search input for search queries.
@@ -112,8 +106,6 @@ A component for accepting user input.
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **Full Width**
 
@@ -138,8 +130,6 @@ A component for accepting user input.
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Required**
 
     A required input that must be filled out.
@@ -162,8 +152,6 @@ A component for accepting user input.
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **Small**
 
@@ -188,8 +176,6 @@ A component for accepting user input.
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Medium**
 
     A medium-sized input.
@@ -212,8 +198,6 @@ A component for accepting user input.
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **Large**
 
@@ -238,8 +222,6 @@ A component for accepting user input.
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Read Only**
 
     A read-only input that cannot be edited.
@@ -262,8 +244,6 @@ A component for accepting user input.
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **Disabled**
 
@@ -288,8 +268,6 @@ A component for accepting user input.
       </Canvas.Source>
     </Canvas>
     
-    <br />
-
     ## **With Icon**
     An input with an icon inside. This example shows an input with a user icon on the left.
     <Canvas>
@@ -315,8 +293,6 @@ A component for accepting user input.
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **Validation**
 
@@ -369,8 +345,6 @@ A component for accepting user input.
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ### **Numeric Validation with Range**
 
     Validates numeric input with min/max constraints and prevents invalid characters.
@@ -407,8 +381,6 @@ A component for accepting user input.
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ### **Username Validation**
 
     Complex validation using a preset that includes pattern, length, and transformation rules.
@@ -438,8 +410,6 @@ A component for accepting user input.
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ### **Custom Pattern Validation**
 
@@ -481,8 +451,6 @@ A component for accepting user input.
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ### **Phone Number with Transform**
 
     Demonstrates input transformation and pattern validation for phone numbers.
@@ -517,8 +485,6 @@ A component for accepting user input.
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ### **Available Validation Presets**
 
@@ -596,8 +562,6 @@ A component for accepting user input.
 
     <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
 
-    <br />
-
     ## **Import**
 
     <DocInfo 
@@ -605,15 +569,11 @@ A component for accepting user input.
       sourcePath={`components/form/input`} 
     />
 
-    <br />
-
     ## **Implementation Notes**
 
     - Icon rendering: the visual icon inside inputs is owned by `FormInputWrapper`. Pass `icon` and `iconPosition` to `Input` and `MaskedInput`, and the wrapper handles spacing and label adjustments.
     - Accessibility: labels are linked to inputs via `id` and floating labels are announced appropriately when focused.
     - Controlled vs uncontrolled: components support both controlled (`value`) and uncontrolled modes. Prefer controlled mode when validating or managing values externally.
-
-    <br />
 
     ## **API**
 
@@ -621,16 +581,12 @@ A component for accepting user input.
 
     <PropsTable />
 
-    <br />
-
     ## **Accessibility**
 
     -   **Label**: `label` is required. It stays visible above the value and names the input, so never rely on the placeholder alone.
     -   **Required**: `required` marks the input as required for screen readers and shows a visual mark.
     -   **Errors**: inside `FormItem`, the error and description are linked to the input and the input is marked invalid, so screen readers read the message with the field.
     -   **Passwords**: the show and hide button is named `Show password` or `Hide password` by its state.
-
-    <br />
 
     ## **FAQ**
 
@@ -705,8 +661,6 @@ A component for accepting user input.
 
     Use an input for short free text that people type, like a name, an email or a search term.
 
-    <br />
-
     ## **Where it fits**
 
     ### **Sign up form**
@@ -715,15 +669,11 @@ A component for accepting user input.
       <SignUpScene />
     </UsageScene>
 
-    <br />
-
     ## **When not to use**
 
     -   For a choice from a fixed list. Use `Select`, `RadioGroup` or `ComboBox`.
     -   For values with a fixed format, like a card number. Use `MaskedInput`.
     -   For dates. Use `Calendar`.
-
-    <br />
 
     ## **Do and Don't**
 
@@ -748,8 +698,6 @@ A component for accepting user input.
         <GenericErrorPreview />
       </Dont>
     </DoDont>
-
-    <br />
 
     ## **Guidelines**
 

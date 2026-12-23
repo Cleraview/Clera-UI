@@ -46,8 +46,6 @@ A flexible container for grouping and displaying related content.
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **With Custom Content**
 
     A card with custom content in the body.
@@ -79,8 +77,6 @@ A flexible container for grouping and displaying related content.
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **With Custom Node**
     A card using ReactNodes for the `title`, `extended`, and `footer` props so you can pass custom components or markup.
@@ -172,8 +168,6 @@ A flexible container for grouping and displaying related content.
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Variants**
 
     A few common variants demonstrating badges, footer actions, padding and rounded/shadow combinations.
@@ -202,8 +196,6 @@ A flexible container for grouping and displaying related content.
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     <Canvas>
       <Canvas.Story>
         <Story of={CardStories.WithFooterActionOnly} />
@@ -214,8 +206,6 @@ A flexible container for grouping and displaying related content.
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     <Canvas>
       <Canvas.Story>
@@ -238,8 +228,6 @@ A flexible container for grouping and displaying related content.
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     <Canvas>
       <Canvas.Story>
@@ -302,21 +290,15 @@ A flexible container for grouping and displaying related content.
 
     <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
 
-    <br />
-
     ## **Import**
 
     <DocInfo importStatement={`import { Card } from '@clera/ui'`} sourcePath={`components/card`} />
-
-    <br />
 
     ## **API**
 
     Below is a comprehensive list of all the props available for the Card component, along with their types, default values, and descriptions.
 
     <PropsTable />
-
-    <br />
 
     ## **Accessibility**
 
@@ -328,8 +310,6 @@ A flexible container for grouping and displaying related content.
     -   **Thumbnails**: `thumbnailMeta` is the alt text. Leave it empty for a decorative picture, and it is hidden from screen readers.
     -   **Meta items**: the separators between meta items are hidden, so screen readers only read the items.
     -   **Extra actions**: avoid buttons or links inside a linked card, because the card link covers them and people cannot reach them reliably.
-
-    <br />
 
     ## **FAQ**
 
@@ -353,7 +333,6 @@ A flexible container for grouping and displaying related content.
         export default CardExample
       `} />
 
-    <br />
     #### **How do I add a thumbnail image to a card?**
 
     Use the `thumbnail` prop to specify the URL of the image to display as a thumbnail. Add `thumbnailMeta` as alt text when the image carries information.
@@ -362,7 +341,6 @@ A flexible container for grouping and displaying related content.
         <Card thumbnail="/path/to/image.jpg" thumbnailMeta="Team planning on a whiteboard" />
       `} />
 
-    <br />
     #### **How do I add meta items to a card?**
 
     Use the `metaItems` prop to pass an array of strings to display as meta information.
@@ -371,7 +349,6 @@ A flexible container for grouping and displaying related content.
         <Card metaItems={["Category", "Date"]} />
       `} />
 
-    <br />
     #### **How do I add a footer action to a card?**
 
     Use the `metaLinkLabel` prop to specify the text for the footer action button.  You'll also need to use the `link` prop to specify the URL to navigate to when the button is clicked.
@@ -406,8 +383,6 @@ A flexible container for grouping and displaying related content.
     -   A summary of a project, a person or a plan.
     -   Choices that people compare side by side.
 
-    <br />
-
     ## **Where it fits**
 
     ### **Article grid**
@@ -416,15 +391,11 @@ A flexible container for grouping and displaying related content.
       <ArticleGridScene />
     </UsageScene>
 
-    <br />
-
     ## **When not to use**
 
     -   For a long list of similar rows, like tasks or files. A list or a table scans faster.
     -   For one block of content on a page. A plain section is enough.
     -   To hold a whole form. Use a page section or a `Dialog`.
-
-    <br />
 
     ## **Do and Don't**
 
@@ -449,8 +420,6 @@ A flexible container for grouping and displaying related content.
         <LongCopyPreview />
       </Dont>
     </DoDont>
-
-    <br />
 
     ## **Guidelines**
 
