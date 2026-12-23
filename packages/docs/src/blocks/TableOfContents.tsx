@@ -133,9 +133,12 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
             href={`#${item.id}`}
             target="_self"
             className={cn(
-              'block py-1 text-body-sm! leading-5! font-semibold',
+              'block py-1 text-body-sm! leading-5! font-semibold transition-[opacity,color] duration-150 motion-reduce:transition-none',
               item.id === activeId && 'text-ds-selected! font-semibold',
-              level > 0 && item.id !== activeId && 'text-ds-subtlest!'
+              level === 0 && item.id !== activeId && 'hover:opacity-70',
+              level > 0 &&
+                item.id !== activeId &&
+                'text-ds-subtlest! hover:text-ds-subtle!'
             )}
             onClick={e => {
               e.preventDefault()
@@ -159,7 +162,7 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
       role="navigation"
       aria-label="Table of contents"
       className={cn(
-        'relative w-full max-h-[calc(100vh-5rem)] overflow-y-auto overscroll-contain ps-space-md pe-0 py-space-xs border-l border-ds-default bg-ds-surface rounded-none',
+        'sb-unstyled relative w-full max-h-[calc(100vh-5rem)] overflow-y-auto overscroll-contain ps-space-md pe-0 py-space-xs border-l border-ds-default bg-ds-surface rounded-none',
         'scrollbar-thin',
         className
       )}
