@@ -27,9 +27,9 @@ export const styles = {
   toggle: `inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-sm text-ds-subtle transition-colors hover:bg-ds-neutral-subtle-hovered hover:text-ds-default ${focus}`,
   toggleIcon: 'size-3.5 transition-transform duration-200',
   spacer: 'size-6 shrink-0',
-  link: `flex min-h-8 min-w-0 flex-1 items-center gap-space-xs rounded-sm py-1.5 pr-1 font-medium no-underline text-inherit ${focus}`,
+  link: `flex min-h-8 min-w-0 flex-1 items-center gap-space-xs rounded-sm py-1.5 pr-1 font-semibold no-underline text-inherit ${focus}`,
   branchButton: cva(
-    `flex min-h-8 min-w-0 flex-1 cursor-pointer items-center gap-1 rounded-md py-1.5 pr-1 text-left font-medium ${focus}`,
+    `flex min-h-8 min-w-0 flex-1 cursor-pointer items-center gap-1 rounded-md py-1.5 pr-1 text-left font-semibold ${focus}`,
     {
       variants: {
         disabled: { true: 'text-ds-subtlest', false: 'text-inherit' },
@@ -40,7 +40,7 @@ export const styles = {
   toggleSlot:
     'inline-flex size-6 shrink-0 items-center justify-center text-ds-subtle',
   disabled:
-    'flex min-h-8 min-w-0 flex-1 cursor-pointer items-center gap-space-xs py-1.5 pr-1 font-medium text-ds-subtlest',
+    'flex min-h-8 min-w-0 flex-1 cursor-pointer items-center gap-space-xs py-1.5 pr-1 font-semibold text-ds-subtlest',
   label: 'min-w-0 flex-1 truncate',
   badge: 'ml-auto inline-flex shrink-0',
 }
