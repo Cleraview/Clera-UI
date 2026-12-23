@@ -16,7 +16,7 @@ export const DemoFrame: React.FC<DemoFrameProps> = ({
   className,
   children,
 }) => (
-  <div data-demo-frame={id} className={cn('absolute w-64', className)}>
+  <div data-demo-frame={id} data-pop className={cn('absolute w-64', className)}>
     <p
       className={cn(
         'mb-1.5 text-label-sm transition-colors',

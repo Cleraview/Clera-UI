@@ -1,6 +1,7 @@
 import { useCallback, useRef } from 'react'
 import type React from 'react'
 import type { DemoCursorRefs } from './DemoCursor'
+import { PlaybackCancelled } from './playback'
 import type { Playback } from './playback'
 
 const EASE = 'cubic-bezier(0.65, 0, 0.35, 1)'
@@ -10,6 +11,8 @@ interface Point {
   y: number
 }
 
+const START: Point = { x: -80, y: 360 }
+
 export const useDemoCursor = (
   stage: React.RefObject<HTMLDivElement | null>,
   playback: React.RefObject<Playback | null>,
@@ -18,13 +21,23 @@ export const useDemoCursor = (
   const cursor = useRef<HTMLDivElement>(null)
   const arrow = useRef<SVGSVGElement>(null)
   const ripple = useRef<HTMLSpanElement>(null)
-  const position = useRef<Point>({ x: -80, y: 360 })
+  const position = useRef<Point>(START)
   const refs: DemoCursorRefs = { cursor, arrow, ripple }
+
+  const gate = useCallback(() => {
+    const current = playback.current
+    if (!current) return Promise.reject(new PlaybackCancelled())
+    return current.gate()
+  }, [playback])
 
   const run = useCallback(
     async (animation: Animation | undefined) => {
       const current = playback.current
-      if (!animation || !current) return
+      if (!current) {
+        animation?.cancel()
+        throw new PlaybackCancelled()
+      }
+      if (!animation) return
       await current.track(animation)
     },
     [playback]
@@ -32,27 +45,18 @@ export const useDemoCursor = (
 
   const dwell = useCallback(
     async (ms: number) => {
-      await playback.current?.gate()
+      await gate()
       await run(
         cursor.current?.animate([], { duration: reduced ? ms * 1.5 : ms })
       )
     },
-    [playback, reduced, run]
+    [gate, reduced, run]
   )
 
-  const moveTo = useCallback(
-    async (target: string) => {
-      await playback.current?.gate()
-      const stageEl = stage.current
+  const glide = useCallback(
+    async (next: Point) => {
       const cursorEl = cursor.current
-      const targetEl = stageEl?.querySelector(`[data-demo-target="${target}"]`)
-      if (!stageEl || !cursorEl || !targetEl) return
-      const box = stageEl.getBoundingClientRect()
-      const rect = targetEl.getBoundingClientRect()
-      const next = {
-        x: rect.left - box.left + rect.width * 0.55,
-        y: rect.top - box.top + rect.height * 0.6,
-      }
+      if (!cursorEl) return
       const from = position.current
       const to = `translate(${next.x}px, ${next.y}px)`
       position.current = next
@@ -76,11 +80,32 @@ export const useDemoCursor = (
       cursorEl.style.transform = to
       animation.cancel()
     },
-    [playback, reduced, run, stage]
+    [reduced, run]
   )
 
+  const moveTo = useCallback(
+    async (target: string) => {
+      await gate()
+      const stageEl = stage.current
+      const targetEl = stageEl?.querySelector(`[data-demo-target="${target}"]`)
+      if (!stageEl || !targetEl) return
+      const box = stageEl.getBoundingClientRect()
+      const rect = targetEl.getBoundingClientRect()
+      await glide({
+        x: rect.left - box.left + rect.width * 0.55,
+        y: rect.top - box.top + rect.height * 0.6,
+      })
+    },
+    [gate, glide, stage]
+  )
+
+  const home = useCallback(async () => {
+    await gate()
+    await glide(START)
+  }, [gate, glide])
+
   const click = useCallback(async () => {
-    await playback.current?.gate()
+    await gate()
     if (reduced) return
     void run(
       ripple.current?.animate(
@@ -101,7 +126,7 @@ export const useDemoCursor = (
         { duration: 260, easing: 'ease-in-out' }
       )
     )
-  }, [playback, reduced, run])
+  }, [gate, reduced, run])
 
-  return { refs, moveTo, click, dwell }
+  return { refs, moveTo, click, dwell, home }
 }

@@ -1,12 +1,11 @@
 'use client'
 
-import { useRef } from 'react'
 import type React from 'react'
 import { FiDroplet, FiEye, FiGrid, FiHash, FiType } from 'react-icons/fi'
 import { FiArrowRight } from 'react-icons/fi'
 import { RiSparkling2Line } from 'react-icons/ri'
 import { Button } from '@clera/ui'
-import { useInView } from '~/hooks/useInView'
+import { Reveal } from '~/components/home/reveal/Reveal'
 import { startHref } from '~/content/sections'
 import { BentoTile } from './BentoTile'
 import { BrandTile } from './BrandTile'
@@ -20,25 +19,22 @@ import {
 } from './tiles/previews'
 
 export const BentoSection: React.FC = () => {
-  const ref = useRef<HTMLElement>(null)
-  const inView = useInView(ref, { once: true })
-
   return (
-    <section
-      ref={ref}
+    <Reveal
+      as="section"
       aria-labelledby="bento-title"
-      data-inview={inView || undefined}
-      className="bento mx-auto max-w-6xl px-space-md py-space-4xl"
+      offset={80}
+      className="mx-auto max-w-6xl px-space-md py-space-4xl"
     >
       <h2
         id="bento-title"
-        className="mx-auto max-w-3xl text-center text-heading-4xl text-balance text-ds-default"
+        className="mp-anim mp-rise mx-auto max-w-3xl text-center text-heading-4xl text-balance text-ds-default"
       >
         Discover the system behind every screen
       </h2>
 
       <ul className="mt-space-2xl grid list-none grid-cols-1 gap-space-md md:grid-cols-2 lg:auto-rows-[minmax(14rem,auto)] lg:grid-cols-4">
-        <li className="lg:row-span-2">
+        <li className="mp-anim mp-rise [--mp-delay:100ms] lg:row-span-2">
           <BentoTile
             title="Color"
             icon={<FiDroplet />}
@@ -48,7 +44,7 @@ export const BentoSection: React.FC = () => {
             <ColorPreview />
           </BentoTile>
         </li>
-        <li className="lg:col-span-2">
+        <li className="mp-anim mp-rise [--mp-delay:170ms] lg:col-span-2">
           <BentoTile
             title="Typography"
             icon={<FiType />}
@@ -57,7 +53,7 @@ export const BentoSection: React.FC = () => {
             <TypographyPreview />
           </BentoTile>
         </li>
-        <li>
+        <li className="mp-anim mp-rise [--mp-delay:240ms]">
           <BentoTile
             title="Clera AI"
             icon={<RiSparkling2Line />}
@@ -67,15 +63,15 @@ export const BentoSection: React.FC = () => {
             <AiPreview />
           </BentoTile>
         </li>
-        <li className="md:col-span-2">
+        <li className="mp-anim mp-rise [--mp-delay:310ms] md:col-span-2">
           <BrandTile href={startHref} />
         </li>
-        <li className="lg:row-span-2">
+        <li className="mp-anim mp-rise [--mp-delay:380ms] lg:row-span-2">
           <BentoTile title="Components" icon={<FiGrid />} href="/components/">
             <ComponentsPreview />
           </BentoTile>
         </li>
-        <li className="md:col-span-2">
+        <li className="mp-anim mp-rise [--mp-delay:450ms] md:col-span-2">
           <BentoTile
             title="Accessibility"
             icon={<FiEye />}
@@ -84,7 +80,7 @@ export const BentoSection: React.FC = () => {
             <AccessibilityPreview />
           </BentoTile>
         </li>
-        <li>
+        <li className="mp-anim mp-rise [--mp-delay:520ms]">
           <BentoTile
             title="Tokens"
             icon={<FiHash />}
@@ -96,7 +92,7 @@ export const BentoSection: React.FC = () => {
         </li>
       </ul>
 
-      <div className="mt-space-2xl flex flex-wrap justify-center gap-space-sm">
+      <div className="mp-anim mp-rise mt-space-2xl flex flex-wrap justify-center gap-space-sm [--mp-delay:300ms]">
         <Button
           href={startHref}
           variant="outlineNeutral"
@@ -122,6 +118,6 @@ export const BentoSection: React.FC = () => {
           Browse components
         </Button>
       </div>
-    </section>
+    </Reveal>
   )
 }

@@ -44,9 +44,10 @@ export const createPlayback = (): Playback => {
     },
     gate: () => {
       if (disposed) return Promise.reject(new PlaybackCancelled())
-      return running
-        ? Promise.resolve()
-        : new Promise(resolve => waiters.push(resolve))
+      if (running) return Promise.resolve()
+      return new Promise<void>(resolve => waiters.push(resolve)).then(() => {
+        if (disposed) throw new PlaybackCancelled()
+      })
     },
     dispose: () => {
       disposed = true

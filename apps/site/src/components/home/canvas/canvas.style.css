@@ -13,3 +13,9 @@
     animation: none;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-intro-pending] [data-demo-frame] {
+    opacity: 0;
+  }
+}

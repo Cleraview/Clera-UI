@@ -3,6 +3,7 @@ import { HomeHero } from '~/components/home/hero/HomeHero'
 import { DesignForAiSection } from '~/components/home/design-for-ai/DesignForAiSection'
 import { BentoSection } from '~/components/home/bento/BentoSection'
 import { StepsSection } from '~/components/home/steps/StepsSection'
+import { ChartsBand } from '~/components/home/charts-band/ChartsBand'
 
 export default function Home() {
   return (
@@ -13,6 +14,7 @@ export default function Home() {
       <DesignForAiSection />
       <BentoSection />
       <StepsSection />
+      <ChartsBand />
     </main>
   )
 }

@@ -3,8 +3,7 @@
 import dynamic from 'next/dynamic'
 import { useRef } from 'react'
 import type React from 'react'
-import { Skeleton, useReducedMotion } from '@clera/ui'
-import { useInView } from '~/hooks/useInView'
+import { Skeleton, useInView, useReducedMotion } from '@clera/ui'
 
 const Bar = dynamic(() => import('@clera/charts').then(mod => mod.Bar), {
   ssr: false,
@@ -12,10 +11,34 @@ const Bar = dynamic(() => import('@clera/charts').then(mod => mod.Bar), {
 })
 
 const STATUSES = [
-  { name: 'Blocked', variant: 'destructive', swatch: 'bg-ds-destructive-bold', total: 7, data: [2, 3, 1, 1, 0] },
-  { name: 'At risk', variant: 'warning', swatch: 'bg-ds-warning-bold', total: 29, data: [10, 8, 6, 3, 2] },
-  { name: 'On track', variant: 'success', swatch: 'bg-ds-success-bold', total: 40, data: [4, 6, 8, 10, 12] },
-  { name: 'Paused', variant: 'neutral', swatch: 'bg-ds-neutral-bold', total: 32, data: [6, 5, 7, 6, 8] },
+  {
+    name: 'Blocked',
+    variant: 'destructive',
+    swatch: 'bg-ds-destructive-bold',
+    total: 7,
+    data: [2, 3, 1, 1, 0],
+  },
+  {
+    name: 'At risk',
+    variant: 'warning',
+    swatch: 'bg-ds-warning-bold',
+    total: 29,
+    data: [10, 8, 6, 3, 2],
+  },
+  {
+    name: 'On track',
+    variant: 'success',
+    swatch: 'bg-ds-success-bold',
+    total: 40,
+    data: [4, 6, 8, 10, 12],
+  },
+  {
+    name: 'Paused',
+    variant: 'neutral',
+    swatch: 'bg-ds-neutral-bold',
+    total: 32,
+    data: [6, 5, 7, 6, 8],
+  },
 ] as const
 
 const SUM = STATUSES.reduce((sum, status) => sum + status.total, 0)
@@ -26,7 +49,10 @@ export const ColorPreview: React.FC = () => {
   const reduced = useReducedMotion()
 
   return (
-    <div ref={ref} className="absolute inset-0 flex flex-col gap-space-md pr-space-lg pb-space-md">
+    <div
+      ref={ref}
+      className="absolute inset-0 flex flex-col gap-space-md pr-space-lg pb-space-md"
+    >
       <div className="flex h-1.5 overflow-hidden rounded-full">
         {STATUSES.map(status => (
           <span
@@ -38,7 +64,10 @@ export const ColorPreview: React.FC = () => {
       </div>
       <ul className="flex list-none flex-col gap-1">
         {STATUSES.map(status => (
-          <li key={status.name} className="flex items-center gap-space-xs text-body-sm text-ds-default">
+          <li
+            key={status.name}
+            className="flex items-center gap-space-xs text-body-sm text-ds-default"
+          >
             <span className={`size-3 rounded-xs ${status.swatch}`} />
             <span className="flex-1">{status.name}</span>
             <span className="tabular-nums">{status.total}</span>

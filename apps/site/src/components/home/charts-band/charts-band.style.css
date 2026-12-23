@@ -1,0 +1,50 @@
+@media (prefers-reduced-motion: no-preference) {
+  .chart-sweep {
+    animation: chart-sweep 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .chart-draw {
+    animation: chart-draw 1300ms cubic-bezier(0.65, 0, 0.35, 1) both;
+  }
+
+  .chart-grow {
+    animation: chart-grow 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes chart-sweep {
+  from {
+    stroke-dasharray: 0 100;
+  }
+}
+
+@keyframes chart-draw {
+  from {
+    clip-path: inset(-10% 100% -10% -10%);
+  }
+  to {
+    clip-path: inset(-10% -10% -10% -10%);
+  }
+}
+
+@keyframes chart-grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+.charts-grid {
+  background-image:
+    linear-gradient(
+      to right,
+      var(--border-color-ds-default) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      var(--border-color-ds-default) 1px,
+      transparent 1px
+    );
+  background-size: 48px 48px;
+  mask-image: radial-gradient(70% 70% at 50% 50%, black, transparent);
+}
