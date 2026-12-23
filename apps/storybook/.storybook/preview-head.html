@@ -82,6 +82,19 @@
     font-size: var(--sb-text-2xs);
   }
 
+  .sbdocs.sbdocs-content h2:not(.sb-anchor, .sb-unstyled *, :first-child) {
+    margin-top: var(--spacing-space-3xl);
+  }
+  .sbdocs.sbdocs-content h3:not(.sb-anchor, .sb-unstyled *, :first-child) {
+    margin-top: var(--spacing-space-xl);
+  }
+  .sbdocs.sbdocs-content h4:not(.sb-anchor, .sb-unstyled *, :first-child) {
+    margin-top: var(--spacing-space-lg);
+  }
+  .sbdocs.sbdocs-content :is(h2, h3) + :is(h3, h4):not(.sb-anchor, .sb-unstyled *) {
+    margin-top: 0;
+  }
+
   .sbdocs.sbdocs-content :where(p:not(.sb-unstyled, .sb-unstyled p)) :is(kbd, samp, pre) {
     font-size: var(--sb-text-xs);
     font-family: var(--font-code);
