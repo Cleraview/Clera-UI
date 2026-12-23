@@ -516,20 +516,14 @@ To show how values move over time.
 
     <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
 
-    <br />
-
     ## **Import**
 
     <DocInfo importStatement={`import { Line } from '@clera/charts'`} sourcePath={`components/line`} extPath="charts" />
-
-    <br />
 
     ## **API**
 
     Below is a comprehensive list of all the props available for the Line component, along with their types, default values, and descriptions.
     <PropsTable />
-
-    <br />
 
     ## **Accessibility**
 
@@ -538,8 +532,6 @@ To show how values move over time.
     -   **Color**: colors come from tokens that meet contrast in light and dark. Do not rely on color alone to tell series apart, keep the legend and labels on.
     -   **Tooltips**: tooltips follow the pointer, so keep anything essential out of them and in the text around the chart.
     -   **Motion**: set `animate={false}` when people prefer reduced motion.
-
-    <br />
 
     ## **FAQ**
 
@@ -554,8 +546,6 @@ To show how values move over time.
         />
       `} />
 
-    <br />
-
     #### **How do I color a line above/below a baseline?**
 
     Pass `threshold={{ value, above?, below? }}`. Segments at or above `value` use the `above` color, below use `below`. Each accepts a token variant (`success`, `destructive`, and so on) or a raw color. Applies to the first series, which is drawn with straight segments (per-segment color mapping does not support smoothing).
@@ -566,16 +556,12 @@ To show how values move over time.
         />
       `} />
 
-    <br />
-
     #### **How do I add an area fill?**
 
     Set `area` for a flat tint or `area="gradient"` to fade to transparent. Set it on the whole chart, or per series with `series[].area`. Give two or more series a shared `stack` name to stack their areas.
     <CodeBlock language="tsx" code={`
         <Line area="gradient" series={[{ name: 'Visits', data }]} />
       `} />
-
-    <br />
 
     #### **How do I mark a target, SLA, or previous close?**
 
@@ -587,8 +573,6 @@ To show how values move over time.
         />
       `} />
 
-    <br />
-
     #### **How do I shade a region?**
 
     Pass `markArea={{ from, to, label?, color?, axis? }}` (or an array). It defaults to a vertical band over the x-axis, handy for an incident window or an after-hours range.
@@ -599,16 +583,12 @@ To show how values move over time.
         />
       `} />
 
-    <br />
-
     #### **How do I render a sparkline?**
 
     Set `sparkline` to strip the axes, grid, legend, and tooltip down to a pure trend line. Pair it with a short, fixed `height` and an `area` fill.
     <CodeBlock language="tsx" code={`
         <Line sparkline height={48} area series={[{ name: 'MRR', data }]} />
       `} />
-
-    <br />
 
     #### **How do I handle long series?**
 
@@ -617,16 +597,12 @@ To show how values move over time.
         <Line xAxisType="time" zoom series={[{ name: 'DAU', data: yearOfDays }]} />
       `} />
 
-    <br />
-
     #### **How do I move the y-axis to the right?**
 
     Give the axis `side: 'right'`, as in `yAxes={[{ side: 'right' }]}`, and it (with its label space) flips to the right. The same array holds a left-and-right pair, or several axes, each with its own `side`.
     <CodeBlock language="tsx" code={`
         <Line yAxes={[{ side: 'right' }]} series={[{ name: 'Views', data }]} />
       `} />
-
-    <br />
 
     #### **How do I put icons on the x-axis labels (like YouTube analytics)?**
 
@@ -645,8 +621,6 @@ To show how values move over time.
         />
       `} />
 
-    <br />
-
     #### **How do I access the ECharts instance directly?**
 
     Pass `onReady` and it's called once on mount with the underlying ECharts instance. Use it for streaming updates or anything the props don't cover.
@@ -656,8 +630,6 @@ To show how values move over time.
           onReady={(chart) => chart.setOption({ series: [{ data: next }] })}
         />
       `} />
-
-    <br />
 
     #### **Does the chart adapt to light and dark themes?**
 
@@ -692,8 +664,6 @@ To show how values move over time.
     -   Comparing this period with the last one.
     -   A small trend next to a number, as a `sparkline`.
 
-    <br />
-
     ## **Where it fits**
 
     ### **Trend card**
@@ -708,15 +678,11 @@ To show how values move over time.
       <KpiSparklineScene />
     </UsageScene>
 
-    <br />
-
     ## **When not to use**
 
     -   For categories with no order, like browsers or teams. Use `Bar`.
     -   For only two or three data points. Show the numbers or use `Bar`.
     -   For parts of a whole. Use `Pie` or a stacked `Bar`.
-
-    <br />
 
     ## **Do and Don't**
 
@@ -741,8 +707,6 @@ To show how values move over time.
         <UnorderedAxisPreview />
       </Dont>
     </DoDont>
-
-    <br />
 
     ## **Guidelines**
 
