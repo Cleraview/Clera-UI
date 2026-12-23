@@ -91,9 +91,10 @@ export const useDemoCursor = (
       if (!stageEl || !targetEl) return
       const box = stageEl.getBoundingClientRect()
       const rect = targetEl.getBoundingClientRect()
+      const scale = stageEl.offsetWidth ? box.width / stageEl.offsetWidth : 1
       await glide({
-        x: rect.left - box.left + rect.width * 0.55,
-        y: rect.top - box.top + rect.height * 0.6,
+        x: (rect.left - box.left + rect.width * 0.55) / scale,
+        y: (rect.top - box.top + rect.height * 0.6) / scale,
       })
     },
     [gate, glide, stage]

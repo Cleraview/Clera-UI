@@ -5,6 +5,7 @@ import { BentoSection } from '~/components/home/bento/BentoSection'
 import { StepsSection } from '~/components/home/steps/StepsSection'
 import { ChartsBand } from '~/components/home/charts-band/ChartsBand'
 import { AccessibilitySection } from '~/components/home/accessibility/AccessibilitySection'
+import { ShowcasesSection } from '~/components/home/showcases/ShowcasesSection'
 
 export default function Home() {
   return (
@@ -17,6 +18,7 @@ export default function Home() {
       <StepsSection />
       <ChartsBand />
       <AccessibilitySection />
+      <ShowcasesSection />
     </main>
   )
 }

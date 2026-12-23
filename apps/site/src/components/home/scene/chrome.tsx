@@ -60,8 +60,31 @@ export const AppSidebar: React.FC<{ active: number }> = ({ active }) => (
 export const Caret: React.FC<{ className?: string }> = ({ className }) => (
   <span
     className={cn(
-      'ml-0.5 inline-block h-[1.1em] w-[0.55em] translate-y-[0.15em] bg-current motion-safe:animate-[mp-caret_1s_steps(1)_500ms_infinite]',
+      'ml-px inline-block h-[1.15em] w-[1.5px] translate-y-[0.2em] bg-current motion-safe:animate-[mp-caret_1s_steps(1)_500ms_infinite]',
       className
     )}
   />
+)
+
+export const FieldText: React.FC<{
+  value: string
+  placeholder: string
+  focused: boolean
+  className?: string
+}> = ({ value, placeholder, focused, className }) => (
+  <span className={cn('relative', className)}>
+    {value ? (
+      <span className="text-ds-default">
+        {value}
+        {focused && <Caret key={value.length} />}
+      </span>
+    ) : (
+      <>
+        {focused && (
+          <Caret className="absolute top-1/2 left-0 ml-0 -translate-y-1/2 text-ds-default" />
+        )}
+        <span className="text-ds-subtle">{placeholder}</span>
+      </>
+    )}
+  </span>
 )

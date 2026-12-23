@@ -13,7 +13,7 @@ import { cn } from '@clera/ui/utils'
 import { DemoCursor } from '~/components/home/canvas/DemoCursor'
 import {
   AppSidebar,
-  Caret,
+  FieldText,
   WINDOW,
   WindowBar,
 } from '~/components/home/scene/chrome'
@@ -235,8 +235,11 @@ const ProjectDialog: React.FC<{ state: BuildState }> = ({ state }) => (
               : 'border-ds-input'
           )}
         >
-          {state.name || <span className="text-ds-subtle">Project name</span>}
-          {state.focus === 'name' && <Caret key={state.name.length} />}
+          <FieldText
+            value={state.name}
+            placeholder="Project name"
+            focused={state.focus === 'name'}
+          />
         </span>
       </Field>
       <Field label="Owner">

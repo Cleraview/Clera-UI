@@ -177,7 +177,9 @@ export const InstallScene: React.FC<SceneProps> = ({ running }) => {
             <span className="text-ds-success">~/app</span>
             <span className="text-ds-subtle"> $ </span>
             {state.command}
-            {typing && <Caret key={state.command.length} />}
+            {typing && (
+              <Caret key={state.command.length} className="w-[0.55em]" />
+            )}
           </p>
           {OUTPUT.slice(0, state.output).map(line => (
             <OutputLine key={line.text} line={line} />
@@ -187,7 +189,9 @@ export const InstallScene: React.FC<SceneProps> = ({ running }) => {
               <span className="text-ds-success">~/app</span>
               <span className="text-ds-subtle"> $ </span>
               {state.charts}
-              {typingCharts && <Caret key={state.charts.length} />}
+              {typingCharts && (
+                <Caret key={state.charts.length} className="w-[0.55em]" />
+              )}
             </p>
           )}
           {CHARTS_OUTPUT.slice(0, state.chartsOutput).map(line => (
@@ -240,7 +244,10 @@ export const InstallScene: React.FC<SceneProps> = ({ running }) => {
               </p>
             ))}
             {!reduced && state.lines < CODE.length && (
-              <Caret key={state.lines} className="ml-8 text-ds-default" />
+              <Caret
+                key={state.lines}
+                className="ml-8 w-[0.55em] text-ds-default"
+              />
             )}
           </div>
         </div>

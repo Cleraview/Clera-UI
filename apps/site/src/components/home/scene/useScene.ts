@@ -17,6 +17,8 @@ export interface SceneControls<S> {
   type: (key: keyof S, text: string, speed?: number) => Promise<void>
   count: (key: keyof S, total: number, speed?: number) => Promise<void>
   shows: (target: string) => boolean
+  zoom: (target: string, scale?: number, duration?: number) => Promise<void>
+  unzoom: (duration?: number) => Promise<void>
 }
 
 export type SceneScript<S> = (controls: SceneControls<S>) => Promise<void>
@@ -34,6 +36,7 @@ export const useScene = <S extends object>(
 ) => {
   const stage = useRef<HTMLDivElement>(null)
   const playback = useRef<Playback | null>(null)
+  const camera = useRef('translate(0px, 0px) scale(1)')
   const reduced = useReducedMotion()
   const [state, setState] = useState(initial)
   const { refs, moveTo, click, dwell, home } = useDemoCursor(
@@ -100,13 +103,61 @@ export const useScene = <S extends object>(
         ?.querySelector(`[data-demo-target="${target}"]`)
         ?.getBoundingClientRect().width ?? 0) > 0
 
+    const frame = async (to: string, duration: number) => {
+      await current.gate()
+      const stageEl = stage.current
+      if (!stageEl) throw new PlaybackCancelled()
+      const from = camera.current
+      camera.current = to
+      if (from === to) return
+      const animation = stageEl.animate(
+        [{ transform: from }, { transform: to }],
+        { duration, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', fill: 'forwards' }
+      )
+      await current.track(animation)
+      stageEl.style.transform = to
+      animation.cancel()
+    }
+
+    const zoom = async (target: string, scale = 1.6, duration = 1100) => {
+      const stageEl = stage.current
+      const targetEl = stageEl?.querySelector(`[data-demo-target="${target}"]`)
+      if (!stageEl || !targetEl) return
+      const width = stageEl.offsetWidth
+      const height = stageEl.offsetHeight
+      const box = stageEl.getBoundingClientRect()
+      const rect = targetEl.getBoundingClientRect()
+      const ratio = width ? box.width / width : 1
+      const centerX = (rect.left - box.left + rect.width / 2) / ratio
+      const centerY = (rect.top - box.top + rect.height / 2) / ratio
+      const clamp = (value: number, size: number) =>
+        Math.min(0, Math.max(size - size * scale, value))
+      const x = clamp(width / 2 - centerX * scale, width)
+      const y = clamp(height / 2 - centerY * scale, height)
+      await frame(`translate(${x}px, ${y}px) scale(${scale})`, duration)
+    }
+
+    const unzoom = (duration = 1000) =>
+      frame('translate(0px, 0px) scale(1)', duration)
+
     const loop = async () => {
       for (;;) {
-        const controls = { update, moveTo, click, dwell, type, count, shows }
+        const controls = {
+          update,
+          moveTo,
+          click,
+          dwell,
+          type,
+          count,
+          shows,
+          zoom,
+          unzoom,
+        }
         await script(controls)
         await dwell(600)
         if (rewind) await rewind(controls)
         setState(initial)
+        await unzoom()
         await home()
         await dwell(500)
       }
