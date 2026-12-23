@@ -27,7 +27,7 @@ const findPackageSrc = dir => {
 }
 
 export default {
-  output: 'export',
+  output: process.env.NODE_ENV === 'production' ? 'export' : undefined,
   trailingSlash: true,
   images: { unoptimized: true },
   pageExtensions: ['ts', 'tsx'],

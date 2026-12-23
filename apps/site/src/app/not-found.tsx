@@ -1,17 +1,16 @@
-import Link from 'next/link'
-import '~/components/docs/doc-content.style.css'
+import type { Metadata } from 'next'
+import { ErrorScreen } from '~/components/errors/ErrorScreen'
+import { HomeNode } from '~/components/errors/HomeNode'
+import { pixelDrawMs } from '~/components/errors/PixelCode'
+
+export const metadata: Metadata = { title: 'Page not found' }
 
 export default function NotFound() {
   return (
-    <main
-      id="main"
-      className="doc-content mx-auto max-w-3xl px-space-xl py-space-3xl"
-    >
-      <h1>Page not found</h1>
-      <p>This page does not exist or has moved.</p>
-      <p>
-        <Link href="/">Go to the home page</Link>
-      </p>
-    </main>
+    <ErrorScreen
+      code="404"
+      lead="Bruh..."
+      scene={<HomeNode start={pixelDrawMs('404') + 400} />}
+    />
   )
 }

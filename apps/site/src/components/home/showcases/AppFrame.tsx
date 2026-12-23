@@ -4,13 +4,13 @@ import {
   FiBell,
   FiCreditCard,
   FiHelpCircle,
-  FiHome,
   FiInbox,
   FiPieChart,
   FiSearch,
   FiSettings,
   FiUsers,
 } from 'react-icons/fi'
+import { LuHouse } from 'react-icons/lu'
 import { cn } from '@clera/ui/utils'
 import anthony from '~/assets/people/anthony-white.jpg'
 import daniela from '~/assets/people/daniela-moore.jpg'
@@ -42,7 +42,7 @@ export const Photo: React.FC<{
 export const DESIGN = { width: 1040, height: 620 }
 
 const NAV: [string, IconType][] = [
-  ['Home', FiHome],
+  ['Home', LuHouse],
   ['Analytics', FiPieChart],
   ['Customers', FiUsers],
   ['Inbox', FiInbox],

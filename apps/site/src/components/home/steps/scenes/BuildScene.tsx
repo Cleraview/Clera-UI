@@ -1,13 +1,8 @@
 'use client'
 
 import type React from 'react'
-import {
-  FiCheck,
-  FiCheckCircle,
-  FiChevronDown,
-  FiGrid,
-  FiPlus,
-} from 'react-icons/fi'
+import { FiCheck, FiCheckCircle, FiChevronDown, FiPlus } from 'react-icons/fi'
+import { LuHouse } from 'react-icons/lu'
 import { AnimatedNumber, Avatar, Badge } from '@clera/ui'
 import { cn } from '@clera/ui/utils'
 import { DemoCursor } from '~/components/home/canvas/DemoCursor'
@@ -328,7 +323,7 @@ export const BuildScene: React.FC<SceneProps> = ({ running }) => {
           'top-14 -right-10 -bottom-10 left-[5%] sm:left-[8%]'
         )}
       >
-        <WindowBar title="Projects" icon={FiGrid} />
+        <WindowBar title="Projects" icon={LuHouse} />
         <div className="flex min-h-0 flex-1">
           <AppSidebar active={0} />
           <div className="flex min-w-0 flex-1 flex-col gap-space-md p-space-md pr-12 sm:p-space-lg sm:pr-14">
