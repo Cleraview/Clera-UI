@@ -1,11 +1,13 @@
 'use client'
 
+import { useCallback, useRef, useState } from 'react'
 import type React from 'react'
 import { FiArrowRight } from 'react-icons/fi'
-import { Button, useMediaQuery } from '@clera/ui'
+import { Button, useMediaQuery, useReducedMotion } from '@clera/ui'
 import { cn } from '@clera/ui/utils'
 import { Reveal } from '~/components/home/reveal/Reveal'
 import { usePinnedSteps } from '~/components/home/pinned/usePinnedSteps'
+import { gsap, ScrollTrigger, useGSAP } from '~/utils/gsap'
 import { startHref } from '~/content/sections'
 import { ScenePanel } from '~/components/home/scene/ScenePanel'
 import { BuildScene } from './scenes/BuildScene'
@@ -108,32 +110,148 @@ const StepDetails: React.FC<{ step: Step }> = ({ step }) => (
   </>
 )
 
-const StackedSteps: React.FC = () => (
-  <ol className="mt-16 flex list-none flex-col gap-20">
-    {STEPS.map((step, index) => (
-      <Reveal
-        key={step.title}
-        as="li"
-        offset={80}
-        className="grid items-center gap-space-xl"
-      >
-        <div className="mp-anim mp-rise">
-          <StepNumber index={index} />
-          <h3 className="mt-space-xl text-heading-xl text-ds-default">
-            {step.title}
-          </h3>
-          <StepDetails step={step} />
+const STAGE_TOP = 80
+
+const SlidingSteps: React.FC = () => {
+  const track = useRef<HTMLDivElement>(null)
+  const row = useRef<HTMLOListElement>(null)
+  const bar = useRef<HTMLSpanElement>(null)
+  const trigger = useRef<ScrollTrigger | null>(null)
+  const current = useRef(0)
+  const reduced = useReducedMotion()
+  const [active, setActive] = useState(0)
+  const last = STEPS.length - 1
+
+  useGSAP(
+    () => {
+      const list = row.current
+      if (!list) return
+      const distance = () => list.scrollWidth - list.clientWidth
+      const timeline = gsap.timeline({
+        scrollTrigger: {
+          trigger: track.current,
+          start: `top top+=${STAGE_TOP}`,
+          end: 'bottom bottom',
+          scrub: reduced ? true : 0.6,
+          invalidateOnRefresh: true,
+          snap: {
+            snapTo: (value, self) => {
+              const raw = value * last
+              const index =
+                (self?.direction ?? 1) > 0
+                  ? Math.ceil(raw - 0.2)
+                  : Math.floor(raw + 0.2)
+              return Math.min(last, Math.max(0, index)) / last
+            },
+            duration: reduced ? 0 : { min: 0.2, max: 0.5 },
+            delay: 0.1,
+            inertia: false,
+            ease: 'power2.inOut',
+          },
+          onUpdate: self => {
+            const index = Math.round(self.progress * last)
+            if (index === current.current) return
+            current.current = index
+            setActive(index)
+          },
+        },
+      })
+      timeline
+        .to(list, { x: () => -distance(), ease: 'none' }, 0)
+        .fromTo(bar.current, { scaleX: 0 }, { scaleX: 1, ease: 'none' }, 0)
+      trigger.current = timeline.scrollTrigger ?? null
+      ScrollTrigger.refresh()
+    },
+    { scope: track, dependencies: [reduced, last], revertOnUpdate: true }
+  )
+
+  const show = useCallback(
+    (index: number) => {
+      const st = trigger.current
+      if (!st || index === current.current) return
+      gsap.to(window, {
+        scrollTo: {
+          y: st.start + ((st.end - st.start) * index) / last,
+          autoKill: false,
+        },
+        duration: reduced ? 0 : 0.6,
+        ease: 'power2.inOut',
+        overwrite: true,
+      })
+    },
+    [last, reduced]
+  )
+
+  return (
+    <div ref={track} className="relative mt-space-2xl h-[260svh]">
+      <div className="sticky top-20 flex h-[calc(100svh-6rem)] flex-col gap-space-lg pb-space-md">
+        <div className="flex items-center gap-space-md">
+          <ol className="flex list-none gap-space-sm">
+            {STEPS.map((step, index) => (
+              <li key={step.title}>
+                <button
+                  type="button"
+                  aria-current={index === active ? 'step' : undefined}
+                  aria-label={step.title}
+                  onClick={() => show(index)}
+                  className={cn(
+                    'flex cursor-pointer items-center gap-space-sm rounded-full text-label-md transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--border-color-ds-focused) motion-reduce:transition-none',
+                    index === active
+                      ? 'text-ds-default'
+                      : 'text-ds-subtle hover:text-ds-default'
+                  )}
+                >
+                  <StepNumber index={index} active={index <= active} />
+                </button>
+              </li>
+            ))}
+          </ol>
+          <span
+            aria-hidden
+            className="relative h-px flex-1 overflow-hidden bg-(--border-color-ds-default)"
+          >
+            <span
+              ref={bar}
+              className="absolute inset-0 origin-left bg-ds-primary-bold"
+            />
+          </span>
         </div>
-        <ScenePanel
-          restart
-          scene={step.scene}
-          label={step.title}
-          className="mp-anim mp-rise h-[26rem] [--mp-delay:120ms] sm:h-[28rem]"
-        />
-      </Reveal>
-    ))}
-  </ol>
-)
+        <ol
+          ref={row}
+          className="flex min-h-0 flex-1 list-none gap-space-lg will-change-transform"
+        >
+          {STEPS.map((step, index) => {
+            const current = index === active
+            return (
+              <li
+                key={step.title}
+                onFocus={() => show(index)}
+                className={cn(
+                  'flex w-full shrink-0 flex-col gap-space-lg transition-opacity duration-500 motion-reduce:transition-none',
+                  !current && 'opacity-40'
+                )}
+              >
+                <div>
+                  <h3 className="text-heading-xl text-ds-default">
+                    {step.title}
+                  </h3>
+                  <StepDetails step={step} />
+                </div>
+                <ScenePanel
+                  restart
+                  scene={step.scene}
+                  label={step.title}
+                  active={current}
+                  className="min-h-48 flex-1"
+                />
+              </li>
+            )
+          })}
+        </ol>
+      </div>
+    </div>
+  )
+}
 
 const PinnedSteps: React.FC = () => {
   const { track, fill, active, show: showStep } = usePinnedSteps(STEPS.length)
@@ -225,24 +343,26 @@ export const StepsSection: React.FC = () => {
     <Reveal
       as="section"
       aria-labelledby="steps-title"
-      className="mx-auto max-w-6xl px-space-md py-24 lg:pt-40 lg:pb-16"
+      className="overflow-x-clip"
     >
-      <p className="mp-anim mp-rise flex items-center gap-space-xs text-label-sm tracking-[0.12em] text-ds-subtle uppercase">
-        <span aria-hidden className="size-1.5 bg-ds-primary-bold" />
-        Getting started
-      </p>
-      <h2
-        id="steps-title"
-        className="mp-anim mp-rise mt-space-md text-heading-4xl leading-[1.05] text-ds-default [--mp-delay:80ms]"
-      >
-        From install to first screen
-        <span className="block text-ds-primary">in three steps</span>
-      </h2>
-      <p className="mp-anim mp-rise mt-space-md max-w-[34rem] text-body-lg text-ds-default [--mp-delay:160ms]">
-        Add the package, wrap your app in the theme and start building with
-        components, charts and AI patterns.
-      </p>
-      {pinned ? <PinnedSteps /> : <StackedSteps />}
+      <div className="mx-auto max-w-6xl px-space-md py-24 lg:pt-40 lg:pb-16">
+        <p className="mp-anim mp-rise flex items-center gap-space-xs text-label-sm tracking-[0.12em] text-ds-subtle uppercase">
+          <span aria-hidden className="size-1.5 bg-ds-primary-bold" />
+          Getting started
+        </p>
+        <h2
+          id="steps-title"
+          className="mp-anim mp-rise mt-space-md text-heading-4xl leading-[1.05] text-ds-default [--mp-delay:80ms]"
+        >
+          From install to first screen
+          <span className="block text-ds-primary">in three steps</span>
+        </h2>
+        <p className="mp-anim mp-rise mt-space-md max-w-[34rem] text-body-lg text-ds-default [--mp-delay:160ms]">
+          Add the package, wrap your app in the theme and start building with
+          components, charts and AI patterns.
+        </p>
+        {pinned ? <PinnedSteps /> : <SlidingSteps />}
+      </div>
     </Reveal>
   )
 }

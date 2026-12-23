@@ -46,11 +46,11 @@ export const Connectors: React.FC<ConnectorsProps> = ({
           strokeDasharray="1 1"
           strokeDashoffset={lit ? 0 : 1}
         />
-        {[connector.start, connector.end].map(point => (
+        {(['start', 'end'] as const).map(side => (
           <circle
-            key={`${point.x}-${point.y}`}
-            cx={point.x}
-            cy={point.y}
+            key={side}
+            cx={connector[side].x}
+            cy={connector[side].y}
             r="4"
             fill={SURFACE}
             stroke={BORDER}

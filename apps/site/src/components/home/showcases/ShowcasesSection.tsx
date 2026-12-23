@@ -176,7 +176,7 @@ export const ShowcasesSection: React.FC = () => {
               tabIndex={selected ? 0 : -1}
               onClick={() => select(index)}
               className={cn(
-                'group/tab flex flex-col gap-space-sm rounded-sm pb-space-xs text-left text-body-lg transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--border-color-ds-focused)',
+                'group/tab flex cursor-pointer flex-col gap-space-sm rounded-sm pb-space-xs text-left text-body-lg transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--border-color-ds-focused) motion-reduce:transition-none',
                 selected
                   ? 'font-semibold text-ds-default'
                   : 'text-ds-subtle hover:text-ds-default'
@@ -186,6 +186,9 @@ export const ShowcasesSection: React.FC = () => {
                 aria-hidden
                 className="relative block h-0.5 overflow-hidden bg-(--border-color-ds-default)"
               >
+                {!selected && (
+                  <span className="absolute inset-y-0 left-0 w-1/3 origin-left scale-x-0 bg-(--border-color-ds-bold) transition-[scale] duration-300 ease-out group-hover/tab:scale-x-100 motion-reduce:transition-none" />
+                )}
                 {selected && (
                   <span
                     key={visits[index]}

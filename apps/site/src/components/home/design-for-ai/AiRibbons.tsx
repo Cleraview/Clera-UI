@@ -28,7 +28,7 @@ export const AiRibbons: React.FC = () => {
       focusable="false"
       viewBox="0 0 900 600"
       preserveAspectRatio="xMaxYMid slice"
-      className="ai-ribbon pointer-events-none absolute inset-x-0 bottom-0 h-56 w-full lg:inset-y-0 lg:right-0 lg:left-1/2 lg:h-full lg:w-1/2 lg:[mask-image:linear-gradient(to_right,transparent,black_25%)]"
+      className="ai-ribbon pointer-events-none absolute max-md:hidden inset-x-0 bottom-0 h-56 w-full lg:inset-y-0 lg:right-0 lg:left-1/2 lg:h-full lg:w-1/2 lg:[mask-image:linear-gradient(to_right,transparent,black_25%)]"
     >
       {RIBBONS.map((d, ribbon) =>
         COLORS.map((color, index) => (
