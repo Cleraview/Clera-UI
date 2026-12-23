@@ -1,0 +1,309 @@
+import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
+import * as TreeNavStories from "./TreeNav.stories"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { DeepTreePreview, DocsSiteScene, SettingsScene, ShallowTreePreview } from "@/components/navigation/tree-nav/__stories__/treeNavUsage"
+
+<Meta title="Components/Navigation/Tree Nav" of={TreeNavStories} />
+
+<DocTabs>
+# Tree Nav
+
+A side navigation that lists pages in sections and folds nested pages into branches.
+
+<DocTab id="examples" label="Examples">
+<DocsLayout>
+  <div>
+    ## **Default**
+
+    Sections with a `label` get a heading, and `collapsible` lets people fold them. Items with `children` become branches. The branch that holds the current page opens on its own.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={TreeNavStories.Default} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { TreeNav } from '@clera/ui'
+
+          <TreeNav
+            aria-label="Documentation"
+            currentHref="/components/form/switch/"
+            sections={[
+              {
+                id: 'start',
+                items: [
+                  { id: 'overview', label: 'Overview', href: '/overview/' },
+                  { id: 'changelog', label: 'Changelog', href: '/changelog/' },
+                ],
+              },
+              {
+                id: 'components',
+                label: 'Components',
+                collapsible: true,
+                items: [
+                  { id: 'button', label: 'Button', href: '/components/button/' },
+                  {
+                    id: 'form',
+                    label: 'Form',
+                    children: [
+                      { id: 'switch', label: 'Switch', href: '/components/form/switch/' },
+                    ],
+                  },
+                ],
+              },
+            ]}
+          />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **Disabled Pages**
+
+    Set `disabled` on a page that is planned but not ready. It shows as text in the tree and screen readers hear the `disabledHint` after it.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={TreeNavStories.DisabledPages} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          { id: 'tag-input', label: 'Tag input', disabled: true }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **Controlled**
+
+    Pass `expanded` and `onExpandedChange` to own the open sections and branches, for example to remember them between visits.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={TreeNavStories.Controlled} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { useState } from 'react'
+          import { TreeNav } from '@clera/ui'
+
+          export function DocsNav() {
+            const [expanded, setExpanded] = useState(['components'])
+
+            return (
+              <TreeNav
+                aria-label="Documentation"
+                sections={sections}
+                expanded={expanded}
+                onExpandedChange={setExpanded}
+              />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **Flat**
+
+    A section without a `label` lists its pages with no heading, which suits the top of a side navigation.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={TreeNavStories.Flat} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <TreeNav
+            aria-label="Documentation"
+            currentHref="/getting-started/"
+            sections={[
+              {
+                id: 'start',
+                items: [
+                  { id: 'overview', label: 'Overview', href: '/overview/' },
+                  { id: 'getting-started', label: 'Getting started', href: '/getting-started/' },
+                  { id: 'changelog', label: 'Changelog', href: '/changelog/' },
+                ],
+              },
+            ]}
+          />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "default", label: "Default" },
+        { id: "disabled-pages", label: "Disabled Pages" },
+        { id: "controlled", label: "Controlled" },
+        { id: "flat", label: "Flat" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    <br />
+
+    ## **Import**
+
+    <DocInfo
+      importStatement={`import { TreeNav } from '@clera/ui'`}
+      sourcePath={`components/navigation/tree-nav`}
+    />
+
+    <br />
+
+    ## **API**
+
+    <PropsTable />
+
+    <br />
+
+    ## **Accessibility**
+
+    -   The tree is a `nav` element. Give it a name with `aria-label`, like "Documentation", when the page has more than one navigation.
+    -   Pages are lists of links. The current page has `aria-current="page"`.
+    -   Section labels are `h2` elements. Collapsible ones hold a button with `aria-expanded` and `aria-controls`, the rest stay plain headings that never hide their pages.
+    -   A branch with its own page keeps the label as a link and adds a chevron button named "Show" or "Hide" plus the label and "pages". Following the link also opens the branch.
+    -   A branch without a page is a single button that opens and closes it.
+    -   Disabled pages are plain text followed by the `disabledHint` for screen readers.
+    -   Badges are part of the link name, so use short words like "New" or "Beta".
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
+        { id: "api", label: "API" },
+        { id: "accessibility", label: "Accessibility" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use a tree nav for the side navigation of an app or a site with many pages in a few levels.
+
+    -   Documentation sites.
+    -   Settings with groups of pages.
+    -   Admin tools with nested sections.
+
+    <br />
+
+    ## **Where it fits**
+
+    ### **Documentation site**
+
+    <UsageScene label="Docs" title="Documentation site" description="Sections for foundations and components, with the current page open and marked.">
+      <DocsSiteScene />
+    </UsageScene>
+
+    ### **Settings**
+
+    <UsageScene label="Settings" title="Settings" description="One flat section where a workspace branch holds its own pages.">
+      <SettingsScene />
+    </UsageScene>
+
+    <br />
+
+    ## **When not to use**
+
+    -   For the main navigation across a site. Use the navigation menu in the header.
+    -   For a handful of pages with no levels. A plain list of links is enough.
+    -   For files and folders that people select, move or rename. That needs a tree view with selection.
+
+    <br />
+
+    ## **Do and Don't**
+
+    ### **Keep the tree shallow**
+
+    <DoDont>
+      <Do caption="Keep pages within two levels under a section so the tree stays easy to scan.">
+        <ShallowTreePreview />
+      </Do>
+      <Dont caption="Nest pages four levels deep. Labels drift right and people lose their place.">
+        <DeepTreePreview />
+      </Dont>
+    </DoDont>
+
+    <br />
+
+    ## **Guidelines**
+
+    -   Pass `currentHref` from your router so the current page is always marked and its branch is open.
+    -   Use `renderLink` with your router link, so moving between pages does not reload the app.
+    -   Keep labels short. Long labels are cut with an ellipsis.
+    -   Put the tree in a scrolling container with a fixed height, like a sticky sidebar.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "documentation-site", label: "Documentation site" },
+            { id: "settings", label: "Settings" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "keep-the-tree-shallow", label: "Keep the tree shallow" }
+          ]
+        },
+        { id: "guidelines", label: "Guidelines" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={TreeNavStories.Default} />
+</DocTab>
+
+</DocTabs>

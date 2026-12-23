@@ -1,22 +1,26 @@
 'use client'
 
-import React, { createContext, useContext, useState, useEffect } from 'react'
+import React, { createContext, useContext, useEffect, useState } from 'react'
+import { useIsomorphicLayoutEffect } from '../hooks/utilities/use-isomorphic-layout-effect'
 
 export const THEME_STORAGE_KEY = 'theme'
 
 export type Theme = 'light' | 'dark' | 'system'
 
-export const getInitialTheme = (): Theme => {
-  if (typeof window !== 'undefined') {
-    try {
-      const stored = localStorage.getItem(THEME_STORAGE_KEY)
-      return stored as Theme
-    } catch {
-      return 'light'
-    }
+const isTheme = (value: unknown): value is Theme =>
+  value === 'light' || value === 'dark' || value === 'system'
+
+const readStoredTheme = (): Theme | null => {
+  try {
+    const stored = localStorage.getItem(THEME_STORAGE_KEY)
+    return isTheme(stored) ? stored : null
+  } catch {
+    return null
   }
-  return 'light'
 }
+
+export const getInitialTheme = (): Theme =>
+  typeof window === 'undefined' ? 'light' : (readStoredTheme() ?? 'light')
 
 type ThemeContextType = {
   theme: Theme
@@ -31,9 +35,18 @@ const ThemeContext = createContext<ThemeContextType>({
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
-  const [theme, setTheme] = useState<Theme>(getInitialTheme())
+  const [state, setState] = useState<{ theme: Theme; ready: boolean }>({
+    theme: 'light',
+    ready: false,
+  })
+  const { theme, ready } = state
+
+  useIsomorphicLayoutEffect(() => {
+    setState({ theme: getInitialTheme(), ready: true })
+  }, [])
 
   useEffect(() => {
+    if (!ready) return
     const htmlElement = document.documentElement
 
     try {
@@ -45,10 +58,10 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
     } else {
       htmlElement.removeAttribute('data-theme')
     }
-  }, [theme])
+  }, [theme, ready])
 
   const handleSetTheme = (value: Theme) => {
-    setTheme(value)
+    setState({ theme: value, ready: true })
   }
 
   return (
