@@ -102,7 +102,7 @@ const PinnedPoints: React.FC = () => {
   const id = useId()
 
   return (
-    <div ref={track} className="relative h-[300vh]">
+    <div ref={track} className="relative h-[220vh]">
       <div className="sticky top-24 grid h-[calc(100vh-8rem)] max-h-[44rem] grid-cols-[22rem_1fr] gap-16">
         <div className="flex flex-col justify-between">
           <Header />

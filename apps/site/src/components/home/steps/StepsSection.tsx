@@ -139,7 +139,7 @@ const PinnedSteps: React.FC = () => {
   const { track, fill, active, show: showStep } = usePinnedSteps(STEPS.length)
 
   return (
-    <div ref={track} className="relative mt-16 h-[360vh]">
+    <div ref={track} className="relative mt-16 h-[250vh]">
       <div className="sticky top-24 grid h-[calc(100vh-8rem)] max-h-[46rem] grid-cols-[21rem_1fr] items-center gap-20">
         <ol className="relative flex list-none flex-col gap-space-xl">
           <span
