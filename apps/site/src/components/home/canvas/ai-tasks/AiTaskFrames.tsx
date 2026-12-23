@@ -2,7 +2,7 @@ import type React from 'react'
 import { FiCheck, FiZap } from 'react-icons/fi'
 import { Button, Progress } from '@clera/ui'
 import { cn } from '@clera/ui/utils'
-import { Caret } from '~/components/home/scene/chrome'
+import { FieldText } from '~/components/home/scene/chrome'
 
 export type TaskStatus = 'queued' | 'working' | 'done'
 
@@ -155,14 +155,11 @@ export const AiTaskFrames: React.FC<{ state: AiState }> = ({ state }) => (
               : 'border-ds-default'
           )}
         >
-          {state.prompt ? (
-            <span className="text-ds-default">{state.prompt}</span>
-          ) : (
-            <span className="text-ds-subtle">
-              Describe what you want to ship
-            </span>
-          )}
-          {state.focused ? <Caret key={state.prompt.length} /> : null}
+          <FieldText
+            value={state.prompt}
+            placeholder="Describe what you want to ship"
+            focused={state.focused}
+          />
         </div>
         <div className="mt-space-md flex items-center justify-between">
           <span data-intro className="text-label-sm text-ds-subtle">
