@@ -1,0 +1,97 @@
+name: site
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - apps/site/**
+      - packages/ui/src/**
+      - packages/ui/public/**
+      - packages/charts/src/**
+      - packages/docs/src/**
+      - packages/tokens/dist/**
+      - pnpm-lock.yaml
+      - .github/workflows/site.yaml
+  push:
+    branches:
+      - main
+    paths:
+      - apps/site/**
+      - packages/ui/src/**
+      - packages/ui/public/**
+      - packages/charts/src/**
+      - packages/docs/src/**
+      - packages/tokens/dist/**
+      - pnpm-lock.yaml
+      - .github/workflows/site.yaml
+  workflow_dispatch:
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    name: lighthouse
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup
+        uses: itsferdiardiansa/ci-toolbox/actions/setup-node@v1.1.2
+
+      - name: Build site
+        run: pnpm --filter @clera/site build
+        env:
+          NEXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL }}
+          NEXT_PUBLIC_GA_ID: ${{ vars.GA_ID }}
+
+      - name: Lighthouse mobile
+        run: pnpm --filter @clera/site lighthouse:mobile
+
+      - name: Lighthouse desktop
+        run: pnpm --filter @clera/site lighthouse:desktop
+
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports
+          path: apps/site/.lighthouseci
+          retention-days: 14
+          if-no-files-found: ignore
+
+  deploy:
+    name: deploy
+    needs: lighthouse
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: ${{ steps.deploy.outputs.url }}
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup
+        uses: itsferdiardiansa/ci-toolbox/actions/setup-node@v1.1.2
+
+      - name: Pull Vercel settings
+        run: pnpm dlx vercel@latest pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+
+      - name: Build
+        run: pnpm dlx vercel@latest build --prod --token=${{ secrets.VERCEL_TOKEN }}
+
+      - name: Deploy
+        id: deploy
+        run: |
+          url=$(pnpm dlx vercel@latest deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }})
+          echo "url=$url" >> "$GITHUB_OUTPUT"
