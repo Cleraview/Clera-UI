@@ -38,13 +38,17 @@ const violation = (id: string, impact: string | null) => ({
   ],
 })
 
+const settleMicrotasks = () =>
+  act(async () => {
+    for (let i = 0; i < 10; i += 1) await Promise.resolve()
+  })
+
 const flush = async () => {
+  await settleMicrotasks()
   await act(async () => {
     jest.advanceTimersByTime(ACCESSIBILITY_DELAY_MS)
   })
-  await act(async () => {
-    await Promise.resolve()
-  })
+  await settleMicrotasks()
   await act(async () => {
     jest.advanceTimersByTime(ACCESSIBILITY_MIN_RUN_MS)
   })
@@ -93,9 +97,23 @@ describe('useAccessibilityCheck', () => {
 
   afterEach(() => jest.useRealTimers())
 
+  it('waits for the first page interaction before the first run', async () => {
+    const { result } = renderHook(() => useAccessibilityCheck(target, true, 0))
+    await flush()
+    expect(mockRun).not.toHaveBeenCalled()
+    expect(result.current.status).toBe('idle')
+    act(() => {
+      window.dispatchEvent(new Event('pointerdown'))
+    })
+    await flush()
+    expect(mockRun).toHaveBeenCalledTimes(1)
+    expect(result.current.status).toBe('done')
+  })
+
   it('runs axe on the target after a short delay', async () => {
     const { result } = renderHook(() => useAccessibilityCheck(target, true, 0))
     expect(result.current.status).toBe('idle')
+    await settleMicrotasks()
     act(() => {
       jest.advanceTimersByTime(0)
     })
@@ -114,12 +132,11 @@ describe('useAccessibilityCheck', () => {
 
   it('stays running long enough to be noticed', async () => {
     const { result } = renderHook(() => useAccessibilityCheck(target, true, 0))
+    await settleMicrotasks()
     await act(async () => {
       jest.advanceTimersByTime(ACCESSIBILITY_DELAY_MS)
     })
-    await act(async () => {
-      await Promise.resolve()
-    })
+    await settleMicrotasks()
     expect(mockRun).toHaveBeenCalled()
     expect(result.current.status).toBe('running')
     await act(async () => {

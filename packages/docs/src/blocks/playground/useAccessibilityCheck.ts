@@ -1,5 +1,5 @@
 import { useEffect, useState, type RefObject } from 'react'
-import axe, { type AxeResults, type ImpactValue } from 'axe-core'
+import type { AxeResults, ImpactValue } from 'axe-core'
 
 export const ACCESSIBILITY_TAGS = [
   'wcag2a',
@@ -75,14 +75,40 @@ export const toReport = (results: AxeResults): AccessibilityReport => ({
   incomplete: toRules(results.incomplete),
 })
 
+const INTERACTION_EVENTS = [
+  'pointerdown',
+  'keydown',
+  'wheel',
+  'touchstart',
+  'scroll',
+] as const
+
+const interaction: Promise<void> =
+  typeof window === 'undefined'
+    ? Promise.resolve()
+    : new Promise(resolve => {
+        const done = () => {
+          INTERACTION_EVENTS.forEach(type =>
+            window.removeEventListener(type, done, true)
+          )
+          resolve()
+        }
+        INTERACTION_EVENTS.forEach(type =>
+          window.addEventListener(type, done, { capture: true, passive: true })
+        )
+      })
+
+export const whenInteracted = () => interaction
+
 let queue: Promise<unknown> = Promise.resolve()
 
 const runAxe = (element: HTMLElement) => {
-  const next = queue.then(() =>
-    axe.run(element, {
+  const next = queue.then(async () => {
+    const { default: axe } = await import('axe-core')
+    return axe.run(element, {
       runOnly: { type: 'tag', values: ACCESSIBILITY_TAGS },
     })
-  )
+  })
   queue = next.catch(() => undefined)
   return next
 }
@@ -100,30 +126,39 @@ export const useAccessibilityCheck = (
   useEffect(() => {
     if (!enabled) return
     let cancelled = false
+    let mark: ReturnType<typeof setTimeout> | undefined
+    let timer: ReturnType<typeof setTimeout> | undefined
     let settle: ReturnType<typeof setTimeout> | undefined
-    const startedAt = Date.now()
-    const finish = (next: Omit<AccessibilityCheck, 'rerun'>) => {
-      if (cancelled) return
-      const wait = ACCESSIBILITY_MIN_RUN_MS - (Date.now() - startedAt)
-      settle = setTimeout(() => setState(next), Math.max(0, wait))
-    }
-    const mark = setTimeout(() =>
-      setState(current => ({ ...current, status: 'running' }))
-    )
-    const timer = setTimeout(() => {
-      const element = target.current
-      if (!element) {
-        setState(current => ({
-          ...current,
-          status: current.report ? 'done' : 'idle',
-        }))
-        return
+    const start = () => {
+      const startedAt = Date.now()
+      const finish = (next: Omit<AccessibilityCheck, 'rerun'>) => {
+        if (cancelled) return
+        const wait = ACCESSIBILITY_MIN_RUN_MS - (Date.now() - startedAt)
+        settle = setTimeout(() => setState(next), Math.max(0, wait))
       }
-      runAxe(element).then(
-        results => finish({ status: 'done', report: toReport(results) }),
-        error => finish({ status: 'error', error: String(error) })
+      mark = setTimeout(() =>
+        setState(current => ({ ...current, status: 'running' }))
       )
-    }, ACCESSIBILITY_DELAY_MS)
+      timer = setTimeout(() => {
+        const element = target.current
+        if (!element) {
+          setState(current => ({
+            ...current,
+            status: current.report ? 'done' : 'idle',
+          }))
+          return
+        }
+        runAxe(element).then(
+          results => finish({ status: 'done', report: toReport(results) }),
+          error => finish({ status: 'error', error: String(error) })
+        )
+      }, ACCESSIBILITY_DELAY_MS)
+    }
+    if (attempt > 0) start()
+    else
+      whenInteracted().then(() => {
+        if (!cancelled) start()
+      })
     return () => {
       cancelled = true
       clearTimeout(mark)
