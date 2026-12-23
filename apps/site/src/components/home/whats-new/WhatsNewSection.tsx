@@ -6,6 +6,7 @@ import { cn } from '@clera/ui/utils'
 import { Reveal } from '~/components/home/reveal/Reveal'
 import { CursorArea } from './CursorArea'
 import { RotatingDemo } from './RotatingDemo'
+import { DOT_GRID } from '~/utils/patterns'
 
 type Status = 'New' | 'Improved'
 
@@ -66,8 +67,7 @@ const BADGE: Record<Status, 'outlineSuccess' | 'outlineInfo'> = {
   Improved: 'outlineInfo',
 }
 
-const DOTS =
-  'bg-[radial-gradient(var(--border-color-ds-default)_1px,transparent_1px)] bg-size-[16px_16px]'
+const DOTS = cn(DOT_GRID, 'bg-size-[16px_16px]')
 
 const LINK =
   'rounded-sm decoration-2 underline-offset-4 hover:underline focus-visible:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--border-color-ds-focused)'

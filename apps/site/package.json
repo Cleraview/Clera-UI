@@ -8,7 +8,10 @@
     "dev": "pnpm content && next dev --webpack -p 3000",
     "build": "pnpm content && next build --webpack",
     "start": "node scripts/serve.mjs out 3000",
-    "type-check": "pnpm content && tsc --noEmit --incremental --tsBuildInfoFile node_modules/.cache/tsc/tsbuildinfo"
+    "type-check": "pnpm content && tsc --noEmit --incremental --tsBuildInfoFile node_modules/.cache/tsc/tsbuildinfo",
+    "lighthouse": "pnpm lighthouse:mobile && pnpm lighthouse:desktop",
+    "lighthouse:mobile": "lhci autorun --config=lighthouserc.cjs",
+    "lighthouse:desktop": "SITE_LH_PRESET=desktop lhci autorun --config=lighthouserc.cjs"
   },
   "dependencies": {
     "@clera/charts": "workspace:*",
@@ -24,6 +27,7 @@
     "react-icons": "^5.5.0"
   },
   "devDependencies": {
+    "@lhci/cli": "^0.18.0",
     "@mdx-js/loader": "^3.1.1",
     "@svgr/webpack": "^8.1.0",
     "@tailwindcss/postcss": "^4.1.18",

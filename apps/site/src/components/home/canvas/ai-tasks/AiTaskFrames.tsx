@@ -3,6 +3,7 @@ import { FiCheck, FiZap } from 'react-icons/fi'
 import { Button, Progress } from '@clera/ui'
 import { cn } from '@clera/ui/utils'
 import { FieldText } from '~/components/home/scene/chrome'
+import { byTask } from './_utils/byTask'
 
 export type TaskStatus = 'queued' | 'working' | 'done'
 
@@ -27,22 +28,13 @@ export interface AiState {
   shipped: boolean
 }
 
-const each = <T,>(value: T) =>
-  ({
-    copy: value,
-    hero: value,
-    variants: value,
-    analytics: value,
-    a11y: value,
-  }) as Record<TaskId, T>
-
 export const INITIAL_AI_STATE: AiState = {
   focused: false,
   prompt: '',
   generating: false,
   phase: 'thinking',
-  status: each<TaskStatus>('queued'),
-  progress: each(0),
+  status: byTask<TaskStatus>('queued'),
+  progress: byTask(0),
   shipped: false,
 }
 

@@ -38,6 +38,9 @@ export default {
     '@clera/tokens',
   ],
   outputFileTracingRoot: WORKSPACE_ROOT,
+  experimental: {
+    optimizePackageImports: ['@clera/ui', '@clera/charts', '@clera/docs'],
+  },
   webpack: (config, { webpack }) => {
     config.resolve.alias = {
       ...config.resolve.alias,

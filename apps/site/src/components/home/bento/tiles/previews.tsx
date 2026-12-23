@@ -12,9 +12,7 @@ import {
   FiVolume2,
 } from 'react-icons/fi'
 import { Avatar } from '@clera/ui'
-
-const delay = (ms: number) =>
-  ({ '--mp-delay': `${ms}ms` }) as React.CSSProperties
+import { revealDelay } from '~/utils/motion'
 
 export const TypographyPreview: React.FC = () => (
   <div className="mp-anim mp-rise absolute top-0 left-0 w-[115%] rounded-tl-xl border border-ds-default bg-ds-elevation-surface p-space-lg shadow-sm">
@@ -58,7 +56,7 @@ export const AiPreview: React.FC = () => (
     <span className="relative">
       <FiNavigation2
         className="mp-anim mp-rise absolute -top-space-xl left-space-xs size-9 -rotate-45 overflow-visible fill-ds-neutral-bold stroke-ds-inverse text-ds-default"
-        style={delay(300)}
+        style={revealDelay(300)}
       />
       <span className="mp-anim mp-rise block rounded-full bg-[conic-gradient(from_120deg,var(--chart-ds-categorical-1),var(--chart-ds-categorical-2),var(--chart-ds-categorical-3),var(--chart-ds-categorical-1))] p-[3px]">
         <span className="block rounded-full bg-ds-neutral-bold px-space-lg py-space-sm text-heading-2xl whitespace-nowrap text-ds-inverse lg:px-space-md lg:text-heading-xl xl:px-space-lg xl:text-heading-2xl">
@@ -84,7 +82,7 @@ export const ComponentsPreview: React.FC = () => (
         <li
           key={row.name}
           className="mp-anim mp-rise flex items-center gap-space-md px-space-lg py-space-sm text-heading-lg text-ds-default"
-          style={delay(index * 80)}
+          style={revealDelay(index * 80)}
         >
           <row.icon className="size-6 shrink-0 text-ds-subtle" />
           {row.name}
@@ -130,7 +128,7 @@ export const AccessibilityPreview: React.FC = () => (
     </div>
     <div
       className="mp-anim mp-rise absolute top-space-xl right-space-lg w-72 rounded-2xl bg-ds-neutral-bold p-space-md text-ds-inverse shadow-ds-elevation-overlay"
-      style={delay(400)}
+      style={revealDelay(400)}
     >
       <span className="inline-flex items-center gap-space-xs rounded-full bg-ds-elevation-surface/15 px-space-sm py-1 text-label-md">
         <FiVolume2 className="size-4" />
@@ -166,7 +164,7 @@ export const TokensPreview: React.FC = () => (
       <div
         key={rowIndex}
         className={`mp-anim mp-rise flex gap-space-xs whitespace-nowrap ${rowIndex % 2 ? '-ml-space-2xl' : '-ml-space-sm'}`}
-        style={delay(rowIndex * 80)}
+        style={revealDelay(rowIndex * 80)}
       >
         {row.map((token, index) => (
           <span

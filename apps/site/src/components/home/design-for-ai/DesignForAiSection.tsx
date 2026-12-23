@@ -2,7 +2,7 @@ import type React from 'react'
 import { FiArrowRight } from 'react-icons/fi'
 import { Button } from '@clera/ui'
 import { Reveal } from '~/components/home/reveal/Reveal'
-import { WASH } from '~/components/home/wash'
+import { WASH } from '~/components/home/_utils/wash'
 import { AiRibbons } from './AiRibbons'
 import './design-for-ai.style.css'
 

@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from 'react'
 import type React from 'react'
+import { useMediaQuery, useReducedMotion } from '@clera/ui'
+import { gridLine } from './_utils/grid'
 
 const PITCH = 18
 const CELL = 12
@@ -17,39 +19,16 @@ const COLORS = [
   'yellow',
 ]
 
-const line = (from: [number, number], to: [number, number]) => {
-  const cells: [number, number][] = []
-  let [x, y] = from
-  const [tx, ty] = to
-  const dx = Math.abs(tx - x)
-  const dy = -Math.abs(ty - y)
-  const sx = x < tx ? 1 : -1
-  const sy = y < ty ? 1 : -1
-  let error = dx + dy
-  while (x !== tx || y !== ty) {
-    const double = 2 * error
-    if (double >= dy) {
-      error += dy
-      x += sx
-    }
-    if (double <= dx) {
-      error += dx
-      y += sy
-    }
-    cells.push([x, y])
-  }
-  return cells
-}
-
 export const PixelTrail: React.FC = () => {
   const layer = useRef<HTMLDivElement>(null)
+  const fine = useMediaQuery('(hover: hover) and (pointer: fine)')
+  const reduced = useReducedMotion()
 
   useEffect(() => {
     const root = layer.current
     const area = root?.parentElement
     if (!root || !area) return
-    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (!fine || reduced) return
 
     let last: [number, number] | null = null
     let tone = 0
@@ -76,7 +55,7 @@ export const PixelTrail: React.FC = () => {
         Math.floor((event.clientY - box.top) / PITCH),
       ]
       if (last && last[0] === next[0] && last[1] === next[1]) return
-      const path = last ? line(last, next) : [next]
+      const path = last ? gridLine(last, next) : [next]
       path.forEach(drop)
       last = next
     }
@@ -91,7 +70,7 @@ export const PixelTrail: React.FC = () => {
       area.removeEventListener('pointerleave', leave)
       root.replaceChildren()
     }
-  }, [])
+  }, [fine, reduced])
 
   return (
     <div
