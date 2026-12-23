@@ -4,6 +4,7 @@ import { DesignForAiSection } from '~/components/home/design-for-ai/DesignForAiS
 import { BentoSection } from '~/components/home/bento/BentoSection'
 import { StepsSection } from '~/components/home/steps/StepsSection'
 import { ChartsBand } from '~/components/home/charts-band/ChartsBand'
+import { AccessibilitySection } from '~/components/home/accessibility/AccessibilitySection'
 
 export default function Home() {
   return (
@@ -15,6 +16,7 @@ export default function Home() {
       <BentoSection />
       <StepsSection />
       <ChartsBand />
+      <AccessibilitySection />
     </main>
   )
 }
