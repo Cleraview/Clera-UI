@@ -2,6 +2,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import {
   NavigationMenu,
   NavigationMenuDrawer,
+  NavigationMenuToggle,
 } from '@/components/navigation/menu'
 import { axe } from '@/test-utils/axe'
 import {
@@ -91,5 +92,32 @@ describe('components/navigation-menu accessibility', () => {
       />
     )
     expect(await axe(document.body)).toHaveNoViolations()
+  })
+
+  it('has no violations for the top level drawer with a footer', async () => {
+    render(
+      <NavigationMenuDrawer
+        open
+        onClose={jest.fn()}
+        items={megaItems}
+        depth="top"
+        duration={0}
+        footer={<a href="/start/">Get started</a>}
+      />
+    )
+    expect(await axe(document.body)).toHaveNoViolations()
+  })
+
+  it('has no violations for the toggle open and closed', async () => {
+    const view = (open: boolean) => (
+      <>
+        <NavigationMenuToggle open={open} aria-controls="menu" />
+        <nav id="menu" aria-label="Mobile" hidden={!open} />
+      </>
+    )
+    const { container, rerender } = render(view(false))
+    expect(await axe(container)).toHaveNoViolations()
+    rerender(view(true))
+    expect(await axe(container)).toHaveNoViolations()
   })
 })

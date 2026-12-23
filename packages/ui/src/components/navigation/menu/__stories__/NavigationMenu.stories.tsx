@@ -11,6 +11,7 @@ import {
   NavigationMenuGrid,
   NavigationMenuItem,
   NavigationMenuLink,
+  NavigationMenuToggle,
   NavigationMenuTrigger,
 } from '..'
 import { navigationMenuArgTypes } from './navigationMenuArgTypes'
@@ -215,6 +216,45 @@ export const MobileDrawer: Story = {
       description: {
         story:
           '`NavigationMenuDrawer` takes the same `items` and lists them in a `Drawer` with larger text and no previews, for small screens.',
+      },
+    },
+  },
+}
+
+export const MobileHeader: Story = {
+  render: function Render(args) {
+    const [open, setOpen] = useState(false)
+    return (
+      <>
+        <div className="flex h-16 items-center justify-between border-b border-ds-default px-space-md">
+          <span className="text-heading-md text-ds-default">Clera</span>
+          <NavigationMenuToggle
+            open={open}
+            aria-controls="mobile-header-menu"
+            onClick={() => setOpen(value => !value)}
+          />
+        </div>
+        <NavigationMenuDrawer
+          open={open}
+          onClose={() => setOpen(false)}
+          items={args.items ?? megaStoryItems}
+          activeHref={args.activeHref}
+          depth="top"
+          position="top"
+          offset={64}
+          showCloseButton={false}
+          aria-label="Menu"
+          footer={<Button href="/getting-started/">Get started</Button>}
+        />
+      </>
+    )
+  },
+  parameters: {
+    chromatic: { disableSnapshot: true },
+    docs: {
+      description: {
+        story:
+          '`depth="top"` lists only the top level sections in large text. `NavigationMenuToggle` morphs from a menu icon to a close icon, and `offset` opens the drawer below the header so the toggle stays in place.',
       },
     },
   },

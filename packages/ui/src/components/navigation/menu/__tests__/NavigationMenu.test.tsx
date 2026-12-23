@@ -8,6 +8,7 @@ import {
   NavigationMenuGrid,
   NavigationMenuItem,
   NavigationMenuLink,
+  NavigationMenuToggle,
   NavigationMenuTrigger,
   type NavigationMenuLinkProps,
 } from '@/components/navigation/menu'
@@ -244,6 +245,87 @@ describe('NavigationMenuDrawer', () => {
     fireEvent.click(screen.getByRole('link', { name: 'Button' }))
     expect(onNavigate).toHaveBeenCalledWith('/components/button/')
     expect(onClose).toHaveBeenCalled()
+  })
+})
+
+describe('NavigationMenuDrawer top depth', () => {
+  it('lists only the top level sections as links', () => {
+    render(
+      <NavigationMenuDrawer
+        open
+        onClose={jest.fn()}
+        items={megaItems}
+        depth="top"
+        duration={0}
+      />
+    )
+    const nav = screen.getByRole('navigation', { name: 'Mobile' })
+    expect(within(nav).queryByRole('list', { name: 'Form' })).toBeNull()
+    expect(within(nav).queryByRole('link', { name: 'Dialog' })).toBeNull()
+    expect(
+      within(nav).getByRole('link', { name: 'Components' })
+    ).toHaveAttribute('href', '/components/')
+  })
+
+  it('renders the footer after the links', () => {
+    render(
+      <NavigationMenuDrawer
+        open
+        onClose={jest.fn()}
+        items={items}
+        depth="top"
+        id="mobile-menu"
+        duration={0}
+        footer={<a href="/start/">Get started</a>}
+      />
+    )
+    expect(screen.getByRole('navigation', { name: 'Mobile' })).toHaveAttribute(
+      'id',
+      'mobile-menu'
+    )
+    expect(screen.getByRole('link', { name: 'Get started' })).toHaveAttribute(
+      'href',
+      '/start/'
+    )
+  })
+
+  it('names the dialog with aria-label and skips the title row', () => {
+    render(
+      <NavigationMenuDrawer
+        open
+        onClose={jest.fn()}
+        items={items}
+        depth="top"
+        aria-label="Site menu"
+        showCloseButton={false}
+        duration={0}
+      />
+    )
+    expect(
+      screen.getByRole('dialog', { name: 'Site menu' })
+    ).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Menu' })).toBeNull()
+  })
+})
+
+describe('NavigationMenuToggle', () => {
+  it('reports the expanded state and keeps its name', () => {
+    const { rerender } = render(<NavigationMenuToggle open={false} />)
+    const toggle = screen.getByRole('button', { name: 'Menu' })
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    expect(toggle).toHaveAttribute('data-state', 'closed')
+    rerender(<NavigationMenuToggle open />)
+    expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    expect(toggle).toHaveAttribute('data-state', 'open')
+  })
+
+  it('accepts a custom label and click handler', () => {
+    const onClick = jest.fn()
+    render(
+      <NavigationMenuToggle open={false} label="Site menu" onClick={onClick} />
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Site menu' }))
+    expect(onClick).toHaveBeenCalled()
   })
 })
 

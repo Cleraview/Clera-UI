@@ -20,7 +20,10 @@ export interface NavigationMenuDrawerProps extends Omit<
   activeHref?: string
   isActive?: (item: NavigationMenuItemDef) => boolean
   navLabel?: string
+  id?: string
   onNavigate?: (href: string) => void
+  depth?: 'full' | 'top'
+  footer?: React.ReactNode
   className?: string
 }
 
@@ -30,9 +33,12 @@ export const NavigationMenuDrawer: React.FC<NavigationMenuDrawerProps> = ({
   activeHref,
   isActive,
   navLabel = 'Mobile',
+  id,
   onNavigate,
+  depth = 'full',
+  footer,
   onClose,
-  title = 'Menu',
+  title,
   position = 'left',
   size = 320,
   className,
@@ -47,20 +53,46 @@ export const NavigationMenuDrawer: React.FC<NavigationMenuDrawerProps> = ({
 
   return (
     <Drawer
-      title={title}
+      title={title ?? (drawerProps['aria-label'] ? undefined : 'Menu')}
       position={position}
       size={size}
       onClose={onClose}
       {...drawerProps}
     >
       <Drawer.Content>
-        <nav aria-label={navLabel} className={cn(styles.drawerNav, className)}>
-          <ul className={styles.drawerList}>
+        <nav
+          id={id}
+          aria-label={navLabel}
+          className={cn(styles.drawerNav, className)}
+        >
+          <ul
+            className={
+              depth === 'top' ? styles.drawerTopList : styles.drawerList
+            }
+          >
             {items.map((item, index) => {
               const key = itemValue(item, index)
               const active = isActive
                 ? isActive(item)
                 : isItemActive(item, activeHref)
+
+              if (depth === 'top') {
+                const href = item.href ?? item.footer?.href
+                if (!href) return null
+                return (
+                  <li key={key}>
+                    <LinkAs
+                      href={href}
+                      onClick={follow(href)}
+                      aria-current={active ? 'page' : undefined}
+                      className={styles.drawerTopLink}
+                    >
+                      {item.icon}
+                      {item.label}
+                    </LinkAs>
+                  </li>
+                )
+              }
 
               if (item.drawerContent)
                 return <li key={key}>{item.drawerContent}</li>
@@ -156,6 +188,7 @@ export const NavigationMenuDrawer: React.FC<NavigationMenuDrawerProps> = ({
             })}
           </ul>
         </nav>
+        {footer ? <div className={styles.drawerFooter}>{footer}</div> : null}
       </Drawer.Content>
     </Drawer>
   )

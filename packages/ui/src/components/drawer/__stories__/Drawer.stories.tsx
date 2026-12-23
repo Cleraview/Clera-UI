@@ -71,7 +71,16 @@ const meta: Meta<typeof Drawer> = {
       description: 'The duration of the drawer animation in milliseconds',
       table: {
         type: { summary: 'number' },
-        defaultValue: { summary: '600' },
+        defaultValue: { summary: '300' },
+      },
+    },
+    easing: {
+      control: 'text',
+      description:
+        'CSS timing function for the slide, such as a cubic-bezier curve.',
+      table: {
+        type: { summary: 'string' },
+        defaultValue: { summary: 'cubic-bezier(0.32, 0.72, 0, 1)' },
       },
     },
     overlayOpacity: {
@@ -98,6 +107,15 @@ const meta: Meta<typeof Drawer> = {
       table: {
         type: { summary: 'boolean' },
         defaultValue: { summary: 'true' },
+      },
+    },
+    offset: {
+      control: 'number',
+      description:
+        'Distance from the top of the viewport where the drawer and its overlay start. Set it to your header height to keep a sticky header visible and usable while the drawer is open.',
+      table: {
+        type: { summary: 'number | string' },
+        defaultValue: { summary: '0' },
       },
     },
     title: {
