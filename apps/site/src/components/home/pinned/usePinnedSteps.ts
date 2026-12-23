@@ -19,7 +19,26 @@ export const usePinnedSteps = (count: number) => {
     () => {
       let moving = false
       let settled = true
+      let armed = false
+      let arming = 0
+      let lastDelta = 0
       let observer: Observer | null = null
+
+      const armAfter = (ms: number) => {
+        armed = false
+        window.clearTimeout(arming)
+        arming = window.setTimeout(() => {
+          armed = true
+        }, ms)
+      }
+
+      const onWheel = (event: WheelEvent) => {
+        const delta = Math.abs(event.deltaY)
+        if (armed && !moving && delta > Math.max(lastDelta * 1.6, 6)) {
+          settled = true
+        }
+        lastDelta = delta
+      }
 
       const positionOf = (index: number) => {
         const st = trigger.current
@@ -38,6 +57,7 @@ export const usePinnedSteps = (count: number) => {
           overwrite: true,
           onComplete: () => {
             moving = false
+            armAfter(200)
           },
         })
       }
@@ -57,6 +77,7 @@ export const usePinnedSteps = (count: number) => {
           if (!observer || !trigger.current?.isActive) return
           settled = false
           observer.enable()
+          armAfter(200)
         })
       }
 
@@ -106,11 +127,14 @@ export const usePinnedSteps = (count: number) => {
         })
         observer.disable()
         if (trigger.current?.isActive) observer.enable()
+        window.addEventListener('wheel', onWheel, { passive: true })
       }
 
       ScrollTrigger.refresh()
 
       return () => {
+        window.clearTimeout(arming)
+        window.removeEventListener('wheel', onWheel)
         observer?.kill()
         go.current = () => {}
       }
