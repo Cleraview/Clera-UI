@@ -43,8 +43,6 @@ A control that allows the user to toggle between checked and unchecked states.
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Disabled**
 
     The checkbox can be disabled in both checked and unchecked states.
@@ -78,8 +76,6 @@ A control that allows the user to toggle between checked and unchecked states.
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Sizes**
 
     Use `inputSize` to match the fields around the checkbox. The box, check mark and label grow together, and `md` is the default.
@@ -100,8 +96,6 @@ A control that allows the user to toggle between checked and unchecked states.
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **Custom Label**
 
@@ -205,8 +199,6 @@ A control that allows the user to toggle between checked and unchecked states.
 
     <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
 
-    <br />
-
     ## **Import**
 
     <DocInfo 
@@ -214,23 +206,17 @@ A control that allows the user to toggle between checked and unchecked states.
       sourcePath={`components/form/checkbox`} 
     />
 
-    <br />
-
     ## **API**
 
     Below are the props for the `Checkbox` component:
 
     <PropsTable />
 
-    <br />
-
     ## **Accessibility**
 
     -   **Label**: `label` names the checkbox and clicking it toggles the box.
     -   **Indeterminate**: the mixed state is announced, so use it for a parent box when only some children are checked.
     -   **Disabled**: disabled boxes are announced and skipped by Tab.
-
-    <br />
 
     ## **FAQ**
 
@@ -244,8 +230,6 @@ A control that allows the user to toggle between checked and unchecked states.
       </i>
     </strong>
     
-    <br />
-
     <CodeBlock language="tsx" code={`
         import { useFormContext } from "react-hook-form"
         import { Form, Checkbox } from '@clera/ui'
@@ -287,8 +271,6 @@ A control that allows the user to toggle between checked and unchecked states.
     -   Opting in to emails.
     -   Picking several items from a list.
 
-    <br />
-
     ## **Where it fits**
 
     ### **Sign up form**
@@ -297,14 +279,10 @@ A control that allows the user to toggle between checked and unchecked states.
       <TermsScene />
     </UsageScene>
 
-    <br />
-
     ## **When not to use**
 
     -   For a setting that applies right away. Use `Switch`.
     -   For one choice out of several. Use `RadioGroup`.
-
-    <br />
 
     ## **Do and Don't**
 
@@ -329,8 +307,6 @@ A control that allows the user to toggle between checked and unchecked states.
         <SwitchForFormPreview />
       </Dont>
     </DoDont>
-
-    <br />
 
     ## **Guidelines**
 

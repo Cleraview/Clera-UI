@@ -162,26 +162,18 @@ The `Radio` component represents a single choice input. It is intended for use b
 
     <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
 
-    <br />
-
     ## **Import**
 
     <DocInfo importStatement={`import { Radio } from '@clera/ui'`} sourcePath={`components/form/radio`} />
-
-    <br />
 
     ## API
 
     <PropsTable />
 
-    <br />
-
     ## **Accessibility**
 
     -   **Label**: every radio needs a label that names its choice.
     -   **Groups**: use radios inside `RadioGroup` so arrow keys move between them and only the chosen one is in the Tab order.
-
-    <br />
 
     ## **FAQ**
 
@@ -216,8 +208,6 @@ The `Radio` component represents a single choice input. It is intended for use b
 
     Use a radio when people pick exactly one option and should see every option at once. Most of the time you want `RadioGroup`, which renders the radios for you.
 
-    <br />
-
     ## **Where it fits**
 
     ### **Plan picker**
@@ -226,14 +216,10 @@ The `Radio` component represents a single choice input. It is intended for use b
       <PlanScene />
     </UsageScene>
 
-    <br />
-
     ## **When not to use**
 
     -   When people can pick more than one option. Use `Checkbox`.
     -   For more than about seven options. Use `Select`.
-
-    <br />
 
     ## **Do and Don't**
 
@@ -247,8 +233,6 @@ The `Radio` component represents a single choice input. It is intended for use b
         <CheckboxesForOnePreview />
       </Dont>
     </DoDont>
-
-    <br />
 
     ## **Guidelines**
 

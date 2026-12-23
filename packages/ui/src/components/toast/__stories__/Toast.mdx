@@ -50,8 +50,6 @@ A transient, non-blocking notification used to surface short status or feedback 
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Success**
     **Positive Feedback:** Confirms that an action completed successfully.
     <Canvas>
@@ -70,8 +68,6 @@ A transient, non-blocking notification used to surface short status or feedback 
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **Destructive**
     **Error State:** Reports that an action failed and likely needs the user's attention.
@@ -92,8 +88,6 @@ A transient, non-blocking notification used to surface short status or feedback 
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **With Icon**
     Reinforce the intent of the message with a leading icon.
     <Canvas>
@@ -113,8 +107,6 @@ A transient, non-blocking notification used to surface short status or feedback 
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **With Action**
     Add a follow-up affordance the user can take directly from the toast (e.g., *Undo*, *Restart*).
@@ -137,8 +129,6 @@ A transient, non-blocking notification used to surface short status or feedback 
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **With Async Action**
     Wire the action button to an async task and let the toast swap itself through `loading` → `success`/`error` states without any extra plumbing. Provide a `Promise`-returning `onClick` plus state-specific content, and the toast updates in place and auto-dismisses after the result.
@@ -204,8 +194,6 @@ A transient, non-blocking notification used to surface short status or feedback 
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Stacked**
     Multiple toasts triggered in sequence are stacked automatically by the underlying toaster.
     <Canvas>
@@ -267,20 +255,15 @@ A transient, non-blocking notification used to surface short status or feedback 
 
     <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
 
-    <br />
-
     ## **Import**
 
     <DocInfo importStatement={`import { customToast, SonnerToaster } from '@clera/ui'`} sourcePath={`components/toast`} />
-
-    <br />
 
     ## **API**
 
     Below is a comprehensive list of all the props available for the Toast component, along with their types, default values, and descriptions.
     <PropsTable />
 
-    <br />
     #### **PresetVariants**
     <CodeBlock language="ts" lineNumbers={false} code={`
       type PresetVariants =
@@ -301,7 +284,6 @@ A transient, non-blocking notification used to surface short status or feedback 
         | 'ghost'
     `} />
 
-    <br />
     #### **ToastPosition**
     <CodeBlock language="ts" lineNumbers={false} code={`
       type ToastPosition =
@@ -312,8 +294,6 @@ A transient, non-blocking notification used to surface short status or feedback 
         | 'bottom-center'
         | 'bottom-right'
     `} />
-
-    <br />
 
     ## **Accessibility**
 
@@ -326,8 +306,6 @@ A transient, non-blocking notification used to surface short status or feedback 
       -  **Color Contrast**: Text on each variant background meets WCAG AA contrast guidance.
       -  **Icons**: Decorative icons should pass `aria-hidden="true"`, and meaningful icons should expose an accessible label.
       -  **Timing**: Provide a `duration` long enough for the message length, or let the user dismiss manually via the close button.
-
-    <br />
 
     ## **FAQ**
 
@@ -487,8 +465,6 @@ A transient, non-blocking notification used to surface short status or feedback 
     -   Offering undo after an action that is easy to reverse.
     -   Reporting a background task that finished.
 
-    <br />
-
     ## **Where it fits**
 
     ### **Undo after archive**
@@ -497,15 +473,11 @@ A transient, non-blocking notification used to surface short status or feedback 
       <ArchivedScene />
     </UsageScene>
 
-    <br />
-
     ## **When not to use**
 
     -   For information people must read or act on. Use `Alert`.
     -   For errors in a form. Show them next to the fields.
     -   To confirm an action before it happens. Use `AlertDialog`.
-
-    <br />
 
     ## **Do and Don't**
 
@@ -530,8 +502,6 @@ A transient, non-blocking notification used to surface short status or feedback 
         <CriticalPreview />
       </Dont>
     </DoDont>
-
-    <br />
 
     ## **Guidelines**
 

@@ -14,8 +14,6 @@ import { Canvas, CodeBlock, DocInfo, DocsLayout, PropsTable, TableOfContents } f
       sourcePath={`hooks/layout/use-in-view`}
     />
 
-    <br />
-
     ## **Purpose and Context**
 
     Use it to start work only when something can be seen, like playing a reveal when a section scrolls in, pausing an animation that has left the screen or loading a heavy chart late. It is built on `IntersectionObserver`, so it costs nothing while the page scrolls.
@@ -23,8 +21,6 @@ import { Canvas, CodeBlock, DocInfo, DocsLayout, PropsTable, TableOfContents } f
     -   **Both directions**: The value turns back to `false` when the element leaves, so a reveal can play again every time it comes back.
     -   **Once when you want it**: Set `once` to stop watching after the first time it shows.
     -   **Safe everywhere**: On the server, and in browsers without `IntersectionObserver`, it stays `false`.
-
-    <br />
 
     ## **Usage**
 
@@ -47,8 +43,6 @@ import { Canvas, CodeBlock, DocInfo, DocsLayout, PropsTable, TableOfContents } f
         )
       }
     `} />
-
-    <br />
 
     ## **Examples**
 
@@ -73,8 +67,6 @@ import { Canvas, CodeBlock, DocInfo, DocsLayout, PropsTable, TableOfContents } f
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ### **Once**
 
     With `once`, the value stays `true` after the first time the element shows and the observer is released.
@@ -90,8 +82,6 @@ import { Canvas, CodeBlock, DocInfo, DocsLayout, PropsTable, TableOfContents } f
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **API**
 

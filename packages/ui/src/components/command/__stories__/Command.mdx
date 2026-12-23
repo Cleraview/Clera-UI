@@ -124,8 +124,6 @@ A `Command` is a powerful and flexible component for building command palettes, 
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Static Command Menu**
 
     A `Command` rendered as a static component (not in a dialog). Perfect for sidebars, static menus, or always-visible command palettes. This demonstrates how to use `Command` outside of a dialog context.
@@ -195,8 +193,6 @@ A `Command` is a powerful and flexible component for building command palettes, 
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Sized Items**
 
     Demonstrates all available sizes for items: `xs`, `sm`, and `md`. Use the `size` prop on `CommandMenu` to control text size of the input, group headings, and items. This is useful for adapting the command menu to different contexts and screen sizes.
@@ -250,8 +246,6 @@ A `Command` is a powerful and flexible component for building command palettes, 
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **Controlled Selection**
 
@@ -328,8 +322,6 @@ A `Command` is a powerful and flexible component for building command palettes, 
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **Keyboard Shortcuts**
 
@@ -522,16 +514,12 @@ A `Command` is a powerful and flexible component for building command palettes, 
 
     <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
 
-    <br />
-
     ## **Import**
 
     <DocInfo 
       importStatement={`import { Command, CommandDialog, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem, CommandSeparator, CommandMenu } from '@clera/ui'`} 
       sourcePath={`components/command`} 
     />
-
-    <br />
 
     ## **Component Structure**
 
@@ -547,8 +535,6 @@ A `Command` is a powerful and flexible component for building command palettes, 
     - **`CommandSeparator`**: Visual divider between groups
     - **`CommandMenu`**: Higher-level component that combines all the above with structured data
 
-    <br />
-
     ## **API**
 
     ### **Command Props**
@@ -561,8 +547,6 @@ A `Command` is a powerful and flexible component for building command palettes, 
     | `...props` | `ComponentPropsWithoutRef<typeof CommandPrimitive>` | - | All standard HTML div props |
     | `ref` | `ForwardedRef` | - | Forwards ref to the underlying CommandPrimitive component |
     | `withBorder` | `boolean` | `true` | Whether to display a border around the command component |
-
-    <br />
 
     ### **CommandDialog Props**
 
@@ -577,8 +561,6 @@ A `Command` is a powerful and flexible component for building command palettes, 
     | `size` | `'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Dialog size |
     | `autoFocusInput` | `boolean` | `true` | Whether to auto-focus the input when dialog opens |
 
-    <br />
-
     ### **CommandInput Props**
 
     The search/filter input component. Includes a search icon by default.
@@ -590,8 +572,6 @@ A `Command` is a powerful and flexible component for building command palettes, 
     | `className` | `string` | - | Optional CSS classes |
     | `...props` | `ComponentPropsWithoutRef<typeof CommandPrimitive.Input>` | - | All standard input props |
 
-    <br />
-
     ### **CommandList Props**
 
     The scrollable container for items. Handles overflow and scrolling.
@@ -600,8 +580,6 @@ A `Command` is a powerful and flexible component for building command palettes, 
     |------|------|---------|-------------|
     | `className` | `string` | - | Optional CSS classes |
     | `...props` | `ComponentPropsWithoutRef<typeof CommandPrimitive.List>` | - | All standard HTML div props |
-
-    <br />
 
     ### **CommandEmpty Props**
 
@@ -613,8 +591,6 @@ A `Command` is a powerful and flexible component for building command palettes, 
     | `className` | `string` | - | Optional CSS classes |
     | `...props` | `ComponentPropsWithoutRef<typeof CommandPrimitive.Empty>` | - | All standard HTML div props |
 
-    <br />
-
     ### **CommandGroup Props**
 
     Groups related items with an optional heading.
@@ -625,8 +601,6 @@ A `Command` is a powerful and flexible component for building command palettes, 
     | `size` | `'xs' \| 'sm' \| 'md'` | `'md'` | Text size of the heading |
     | `className` | `string` | - | Optional CSS classes |
     | `...props` | `ComponentPropsWithoutRef<typeof CommandPrimitive.Group>` | - | All standard HTML div props |
-
-    <br />
 
     ### **CommandItem Props**
 
@@ -642,8 +616,6 @@ A `Command` is a powerful and flexible component for building command palettes, 
     | `className` | `string` | - | Optional CSS classes |
     | `...props` | `ComponentPropsWithoutRef<typeof CommandPrimitive.Item>` | - | All standard HTML div props |
 
-    <br />
-
     ### **CommandSeparator Props**
 
     Visual divider between groups.
@@ -652,8 +624,6 @@ A `Command` is a powerful and flexible component for building command palettes, 
     |------|------|---------|-------------|
     | `className` | `string` | - | Optional CSS classes |
     | `...props` | `ComponentPropsWithoutRef<typeof CommandPrimitive.Separator>` | - | All standard HTML div props |
-
-    <br />
 
     ### **CommandMenu Props**
 
@@ -668,8 +638,6 @@ A `Command` is a powerful and flexible component for building command palettes, 
     | `value` | `string` | - | Currently selected item ID |
     | `className` | `string` | - | Optional CSS classes for the container |
 
-    <br />
-
     ### **CommandMenuGroup Type**
 
     Structure for organizing items into groups.
@@ -683,8 +651,6 @@ A `Command` is a powerful and flexible component for building command palettes, 
         }
       `} />
     </Canvas.Source>
-
-    <br />
 
     ### **CommandMenuItem Type**
 
@@ -704,16 +670,12 @@ A `Command` is a powerful and flexible component for building command palettes, 
       `} />
     </Canvas.Source>
 
-    <br />
-
     ## **Accessibility**
 
     -   **Name**: give `CommandDialog` a `title`, so the dialog has a name. Give the input a `placeholder` that says what people can search for.
     -   **Keyboard**: typing filters the list, the arrow keys move between items and Enter picks one. In a dialog, Escape closes it and returns focus to where it was.
     -   **List**: items are options in a list box, so screen readers announce the highlighted one while focus stays in the input. Separators and icons are hidden from screen readers.
     -   **Shortcuts**: shortcuts shown next to items are hints. Make sure each one also works when focus is anywhere on the page, and never require one.
-
-    <br />
 
     ## **FAQ**
 
@@ -748,8 +710,6 @@ A `Command` is a powerful and flexible component for building command palettes, 
           <CommandMenu groups={menuGroups} />
         </CommandDialog>
       `} />
-
-    <br />
 
     #### **2. How do I add a global keyboard shortcut to open the command palette?**
 
@@ -786,8 +746,6 @@ A `Command` is a powerful and flexible component for building command palettes, 
         }
       `} />
 
-    <br />
-
     #### **3. How do I handle item selection and close the dialog?**
 
     Inside the `onSelect` callback, update your state and close the dialog:
@@ -812,8 +770,6 @@ A `Command` is a powerful and flexible component for building command palettes, 
         ]
       `} />
 
-    <br />
-
     #### **4. Can I disable items in the command menu?**
 
     Yes, use the `disabled` prop on `CommandMenuItem`:
@@ -836,8 +792,6 @@ A `Command` is a powerful and flexible component for building command palettes, 
         ]
       `} />
 
-    <br />
-
     #### **5. How do I customize the empty state message?**
 
     Pass a custom message to the `emptyState` prop of `CommandMenu`:
@@ -849,8 +803,6 @@ A `Command` is a powerful and flexible component for building command palettes, 
           emptyState="No commands found. Try searching for something else."
         />
       `} />
-
-    <br />
 
     #### **6. How do I use icons with command items?**
 
@@ -887,8 +839,6 @@ A `Command` is a powerful and flexible component for building command palettes, 
         ]
       `} />
 
-    <br />
-
     #### **7. How do I display keyboard shortcuts alongside items?**
 
     Use the `shortcut` prop on `CommandMenuItem`. The component automatically renders it as a styled `<kbd>` element:
@@ -918,8 +868,6 @@ A `Command` is a powerful and flexible component for building command palettes, 
         ]
       `} />
 
-    <br />
-
     #### **8. Can I use Command outside of a dialog?**
 
     Yes! `Command` can be used as a standalone, static component. Simply render it without `CommandDialog`:
@@ -934,8 +882,6 @@ A `Command` is a powerful and flexible component for building command palettes, 
           </Command>
         </div>
       `} />
-
-    <br />
 
     #### **9. How do I track which item is selected?**
 
@@ -971,8 +917,6 @@ A `Command` is a powerful and flexible component for building command palettes, 
         )
       `} />
 
-    <br />
-
     #### **10. How do I adjust text sizes?**
 
     Use the `size` prop to control the font size of the input, group headings, and items:
@@ -984,8 +928,6 @@ A `Command` is a powerful and flexible component for building command palettes, 
 
         <CommandMenu groups={menuGroups} size="md" />
       `} />
-
-    <br />
 
     #### **11. How do I trigger actions on item selection?**
 
@@ -1011,8 +953,6 @@ A `Command` is a powerful and flexible component for building command palettes, 
           },
         ]
       `} />
-
-    <br />
 
     #### **12. Can I customize the appearance of the command dialog?**
 
@@ -1077,8 +1017,6 @@ A `Command` is a powerful and flexible component for building command palettes, 
     -   Jumping to pages, projects or people by name.
     -   A searchable list of actions in a sidebar.
 
-    <br />
-
     ## **Where it fits**
 
     ### **Command palette**
@@ -1087,15 +1025,11 @@ A `Command` is a powerful and flexible component for building command palettes, 
       <CommandPaletteScene />
     </UsageScene>
 
-    <br />
-
     ## **When not to use**
 
     -   For picking a value in a form. Use a select or a combo box.
     -   For a few actions on one item. Use `Dropdown`.
     -   As the only way to reach a feature. Keep it reachable in the interface too.
-
-    <br />
 
     ## **Do and Don't**
 
@@ -1109,8 +1043,6 @@ A `Command` is a powerful and flexible component for building command palettes, 
         <FlatPalettePreview />
       </Dont>
     </DoDont>
-
-    <br />
 
     ## **Guidelines**
 

@@ -54,8 +54,6 @@ It supports nested submenus, selection states (checkbox/radio), and keyboard sho
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Icons & Nested Submenus**
 
     The `ContextMenu` component automatically detects nested `children` in your items array and renders them as cascading submenus.
@@ -105,8 +103,6 @@ It supports nested submenus, selection states (checkbox/radio), and keyboard sho
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **Checkboxes & Radios**
 
@@ -198,16 +194,12 @@ It supports nested submenus, selection states (checkbox/radio), and keyboard sho
 
     <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
 
-    <br />
-
     ## **Import**
 
     <DocInfo 
       importStatement={`import { ContextMenu, ContextMenuItem } from '@clera/ui'`} 
       sourcePath={`components/context-menu`} 
     />
-
-    <br />
 
     ## **Component Structure**
 
@@ -226,8 +218,6 @@ It supports nested submenus, selection states (checkbox/radio), and keyboard sho
     -   **`ContextMenuItem`**: Individual items.
     -   **`ContextMenuCheckboxItem`**: Items with selection state.
 
-    <br />
-
     ## **API**
 
     ### **ContextMenu Props**
@@ -243,8 +233,6 @@ It supports nested submenus, selection states (checkbox/radio), and keyboard sho
     | `closeOnSelect` | `boolean` | `true` | If `false`, the menu will remain open after selecting an item. |
     | `onSelect` | `fn(value, item?)` | - | Global handler invoked when a non-checkbox/non-radio item is selected or when group handlers are not provided. |
     | `onGroupSelect` | `fn(groupId, value, item?)` | - | Handler invoked for grouped selections (useful for checkbox groups). |
-
-    <br />
 
     **Full handler signatures**
 
@@ -282,16 +270,12 @@ It supports nested submenus, selection states (checkbox/radio), and keyboard sho
       `} />
     </Canvas.Source>
 
-    <br />
-
     ## **Accessibility**
 
     -   **Trigger**: a context menu opens on right click or long press, and on the Context Menu key or Shift F10 when the trigger area has focus. Many people never find it, so offer the same actions in a visible menu or toolbar too.
     -   **Keyboard**: the arrow keys move between items, the right arrow opens a submenu, the left arrow and Escape close it and typing a letter jumps to the item that starts with it.
     -   **Items**: checkbox and radio items announce whether they are checked. Icons are hidden from screen readers, so the label carries the meaning.
     -   **Motion**: the open animation is turned off when people prefer reduced motion.
-
-    <br />
 
     ## **FAQ**
 
@@ -303,8 +287,6 @@ It supports nested submenus, selection states (checkbox/radio), and keyboard sho
           <div {...props} ref={ref}>Right click me</div>
         ))
       `} />
-
-    <br />
 
     #### **2. Can I use the primitives directly?**
     Yes! If you need very specific layout control, you can import `ContextMenuRoot`, `ContextMenuTrigger`, etc., and compose them manually.
@@ -318,8 +300,6 @@ It supports nested submenus, selection states (checkbox/radio), and keyboard sho
           </ContextMenuContent>
         </ContextMenuRoot>
       `} />
-
-    <br />
 
     #### **3. How do I disable items?**
     Simply add the `disabled: true` property to your item object.
@@ -371,8 +351,6 @@ It supports nested submenus, selection states (checkbox/radio), and keyboard sho
     -   Items on a canvas or in a tree.
     -   Apps where people expect desktop habits, like right click.
 
-    <br />
-
     ## **Where it fits**
 
     ### **File list**
@@ -381,14 +359,10 @@ It supports nested submenus, selection states (checkbox/radio), and keyboard sho
       <FileListScene />
     </UsageScene>
 
-    <br />
-
     ## **When not to use**
 
     -   As the only way to reach an action. Many people never right click, and touch screens need a long press.
     -   For menus opened from a button. Use `Dropdown`.
-
-    <br />
 
     ## **Do and Don't**
 
@@ -413,8 +387,6 @@ It supports nested submenus, selection states (checkbox/radio), and keyboard sho
         <LongMenuPreview />
       </Dont>
     </DoDont>
-
-    <br />
 
     ## **Guidelines**
 

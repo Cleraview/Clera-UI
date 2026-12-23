@@ -44,8 +44,6 @@ A component for toggling between two states, typically "on" and "off". It is com
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Sizes**
 
     `size` sets the track and thumb. `sm` is 16px tall, `md` is 20px and the default, and `lg` is 24px.
@@ -63,8 +61,6 @@ A component for toggling between two states, typically "on" and "off". It is com
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **Variants**
 
@@ -87,8 +83,6 @@ A component for toggling between two states, typically "on" and "off". It is com
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **With Labels**
 
@@ -141,8 +135,6 @@ A component for toggling between two states, typically "on" and "off". It is com
 
     <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
 
-    <br />
-
     ## **Import**
 
     <DocInfo 
@@ -150,23 +142,17 @@ A component for toggling between two states, typically "on" and "off". It is com
       sourcePath={`components/form/switch`} 
     />
 
-    <br />
-
     ## **API**
 
     Below are the props for the `Switch` component:
     
     <PropsTable />
 
-    <br />
-
     ## **Accessibility**
 
     -   **Name**: `label` names the switch. Without a visible label, pass `aria-label`.
     -   **Track text**: text inside the track, like On and Off, is hidden from screen readers because the switch already says whether it is on.
     -   **Effect**: a switch acts right away. Use a checkbox when the change is saved with a submit button.
-
-    <br />
 
     ## **FAQ**
 
@@ -234,8 +220,6 @@ A component for toggling between two states, typically "on" and "off". It is com
     -   Preferences like dark mode or notifications.
     -   Turning a feature on for an account.
 
-    <br />
-
     ## **Where it fits**
 
     ### **Settings list**
@@ -244,14 +228,10 @@ A component for toggling between two states, typically "on" and "off". It is com
       <SettingsScene />
     </UsageScene>
 
-    <br />
-
     ## **When not to use**
 
     -   In a form that is saved with a button. Use `Checkbox`.
     -   For choices with more than two states. Use `RadioGroup` or `Select`.
-
-    <br />
 
     ## **Do and Don't**
 
@@ -265,8 +245,6 @@ A component for toggling between two states, typically "on" and "off". It is com
         <NeedsSavePreview />
       </Dont>
     </DoDont>
-
-    <br />
 
     ## **Guidelines**
 

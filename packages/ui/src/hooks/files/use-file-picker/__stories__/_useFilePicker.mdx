@@ -38,8 +38,6 @@ Browsers only open the file dialog from a file input. `useFilePicker` owns that 
 -   **Other sources**: `addFiles` takes a `FileList` or an array of files from anywhere, like a paste event or a file your code downloaded from a provider.
 -   **Rejections you can show**: The files that failed a check from the latest batch stay in `rejections` until the next batch or `clearRejections`.
 
-<br />
-
 ## **Usage**
 
 Render `inputProps` on an input once, then call `open` from the trigger. Files that pass arrive in `onFilesAdded`.
@@ -72,8 +70,6 @@ Render `inputProps` on an input once, then call `open` from the trigger. Files t
   }
 `} />
 
-<br />
-
 ## **Examples**
 
 ### **Default**
@@ -105,8 +101,6 @@ A button that opens the dialog. Try a file over 5 MB, a file that is not an imag
   </Canvas.Source>
 </Canvas>
 
-<br />
-
 ### **Paste**
 
 `addFiles` accepts files from any source. Here a pasted image goes through the same checks as a picked one.
@@ -131,8 +125,6 @@ A button that opens the dialog. Try a file over 5 MB, a file that is not an imag
   </Canvas.Source>
 </Canvas>
 
-<br />
-
 ### **Cloud Drives**
 
 The hook does not talk to any provider. Open the provider's own picker in your code and pass the files it returns to `addFiles`, so they get the same checks. For a full drop area with source buttons, see the <a href="./?path=/docs/components-upload--docs" target="_top">Sources example on the Upload page</a>.
@@ -149,8 +141,6 @@ The hook does not talk to any provider. Open the provider's own picker in your c
   />
   <input {...picker.inputProps} />
 `} />
-
-<br />
 
 ## **Checking Files Without the Hook**
 
@@ -171,8 +161,6 @@ The rules are also exported as plain functions, for checks on the server or in t
 
 Files are checked in order. A file fails on its type first, then its size, then the count, so each rejection has a single reason.
 
-<br />
-
 ## **API**
 
 ### **Options**
@@ -190,8 +178,6 @@ Files are checked in order. A file fails on its type first, then its size, then 
     "clearRejections": {"description": "Empties `rejections`.", "table": {"type": {"summary": "() => void"}}},
   }}
 />
-
-<br />
 
 ## **Accessibility**
 

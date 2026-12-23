@@ -47,8 +47,6 @@ Shows code with syntax colors, line numbers, a copy button and tabs for each lan
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Tabs**
 
     Pass `items` to show one tab per language or framework. Each item has its own `label`, `language`, `icon` and `filename`, and the file name of the tab on screen shows next to the tabs. Use `defaultValue` to pick the first tab.
@@ -118,8 +116,6 @@ Shows code with syntax colors, line numbers, a copy button and tabs for each lan
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Install Commands**
 
     Items without a `value` use their `label`, so short lists stay short. Turn `lineNumbers` off for one line commands and add a header `icon`.
@@ -148,8 +144,6 @@ Shows code with syntax colors, line numbers, a copy button and tabs for each lan
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **Highlight Lines**
 
@@ -187,8 +181,6 @@ Shows code with syntax colors, line numbers, a copy button and tabs for each lan
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Collapsible**
 
     `collapsible` cuts long code to `collapsedHeight` with a button to show the rest. Code that already fits is never cut.
@@ -213,8 +205,6 @@ Shows code with syntax colors, line numbers, a copy button and tabs for each lan
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **Controlled**
 
@@ -256,8 +246,6 @@ Shows code with syntax colors, line numbers, a copy button and tabs for each lan
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Languages**
 
     Colors come from the Prism grammars that ship with the component. Short names work too, and the header shows a friendly name. Any other language, like Shell, shows as plain text with the same frame, numbers and copy button.
@@ -287,8 +275,6 @@ Shows code with syntax colors, line numbers, a copy button and tabs for each lan
       }
     `} />
 
-    <br />
-
     ## **Line Numbers**
 
     Numbers are on by default and are never copied with the code, by the copy button or by selecting text. Start from another number with `startLineNumber` when you show part of a file, and `highlightLines` counts from there too. Turn on `wrap` to wrap long lines instead of scrolling sideways.
@@ -309,8 +295,6 @@ Shows code with syntax colors, line numbers, a copy button and tabs for each lan
         return <CodeBlock code={EXCERPT} startLineNumber={42} highlightLines={[43]} wrap />
       }
     `} />
-
-    <br />
 
     ## **Copying**
 
@@ -334,8 +318,6 @@ Shows code with syntax colors, line numbers, a copy button and tabs for each lan
         )
       }
     `} />
-
-    <br />
 
     ## **Labels and Language**
 
@@ -371,8 +353,6 @@ Shows code with syntax colors, line numbers, a copy button and tabs for each lan
         )
       }
     `} />
-
-    <br />
 
     ## **Styling**
 
@@ -460,8 +440,6 @@ Shows code with syntax colors, line numbers, a copy button and tabs for each lan
 
     <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
 
-    <br />
-
     ## **Import**
 
     <DocInfo
@@ -469,13 +447,9 @@ Shows code with syntax colors, line numbers, a copy button and tabs for each lan
       sourcePath={`components/code-block`}
     />
 
-    <br />
-
     ## **API**
 
     <PropsTable />
-
-    <br />
 
     ## **Accessibility**
 
@@ -511,8 +485,6 @@ Shows code with syntax colors, line numbers, a copy button and tabs for each lan
     -   API references and integration steps.
     -   A settings page that hands out a snippet, like a webhook check or an embed code.
 
-    <br />
-
     ## **Where it fits**
 
     ### **Install guide**
@@ -527,14 +499,10 @@ Shows code with syntax colors, line numbers, a copy button and tabs for each lan
       <ApiSnippetScene />
     </UsageScene>
 
-    <br />
-
     ## **When not to use**
 
     -   For a single name inside a sentence, like a prop. Use inline code.
     -   For output people do not copy, like logs. A plain preformatted block is lighter.
-
-    <br />
 
     ## **Do and Don't**
 
@@ -559,8 +527,6 @@ Shows code with syntax colors, line numbers, a copy button and tabs for each lan
         <CommandWithNumbersPreview />
       </Dont>
     </DoDont>
-
-    <br />
 
     ## **Guidelines**
 

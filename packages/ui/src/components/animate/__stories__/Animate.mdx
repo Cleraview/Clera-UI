@@ -38,8 +38,6 @@ Enter and exit animations, rolling numbers and a burst effect, built on CSS and 
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Presets**
 
     `fade`, `scale`, `pop`, `slide-up`, `slide-down`, `slide-left` and `slide-right` animate content in and out. `spin` loops instead, see below.
@@ -57,8 +55,6 @@ Enter and exit animations, rolling numbers and a burst effect, built on CSS and 
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **Spin**
 
@@ -87,8 +83,6 @@ Enter and exit animations, rolling numbers and a burst effect, built on CSS and 
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Staggered**
 
     Use `asChild` to animate an element of your own without a wrapper, and a growing `delay` to stagger a list.
@@ -111,8 +105,6 @@ Enter and exit animations, rolling numbers and a burst effect, built on CSS and 
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Rolling Number**
 
     `AnimatedNumber` rolls up when the value grows and down when it shrinks. The old value is hidden from screen readers while it leaves.
@@ -130,8 +122,6 @@ Enter and exit animations, rolling numbers and a burst effect, built on CSS and 
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **Rotating Words**
 
@@ -234,16 +224,12 @@ Enter and exit animations, rolling numbers and a burst effect, built on CSS and 
 
     <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
 
-    <br />
-
     ## **Import**
 
     <DocInfo
       importStatement={`import { Animate, AnimatedNumber, Burst, RotatingText } from '@clera/ui'`}
       sourcePath={`components/animate`}
     />
-
-    <br />
 
     ## **API**
 
@@ -260,8 +246,6 @@ Enter and exit animations, rolling numbers and a burst effect, built on CSS and 
     ### **RotatingText**
 
     <PropsTable argTypes={rotatingTextArgTypes} />
-
-    <br />
 
     ## **Motion Tokens**
 
@@ -281,8 +265,6 @@ Enter and exit animations, rolling numbers and a burst effect, built on CSS and 
     | `--ease-ds-bounce` | `cubic-bezier(0.68, -0.6, 0.32, 1.6)` | A bigger overshoot, use sparingly |
 
     The keyframes are available as Tailwind classes too: `animate-ds-fade-in`, `animate-ds-scale-in`, `animate-ds-pop-in`, `animate-ds-slide-in`, `animate-ds-react`, `animate-ds-unreact` and their exit pairs.
-
-    <br />
 
     ## **Accessibility**
 
@@ -326,8 +308,6 @@ Enter and exit animations, rolling numbers and a burst effect, built on CSS and 
     -   A number changes, like a count of likes or unread messages.
     -   A quick reward for an action, like a burst on a like button.
 
-    <br />
-
     ## **Where it fits**
 
     ### **Saved notice**
@@ -342,15 +322,11 @@ Enter and exit animations, rolling numbers and a burst effect, built on CSS and 
       <LiveCountScene />
     </UsageScene>
 
-    <br />
-
     ## **When not to use**
 
     -   On content that is already on screen when the page loads. Turn `appear` off.
     -   To decorate. Motion that does not explain a change distracts.
     -   For long loading states. Use `Skeleton` or `Progress`.
-
-    <br />
 
     ## **Do and Don't**
 
@@ -375,8 +351,6 @@ Enter and exit animations, rolling numbers and a burst effect, built on CSS and 
         <CustomTimingPreview />
       </Dont>
     </DoDont>
-
-    <br />
 
     ## **Guidelines**
 

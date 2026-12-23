@@ -47,8 +47,6 @@ The `Select` component is a versatile dropdown menu that allows users to choose 
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **FullWidth**
     A full-width select that takes up the entire container width.
 
@@ -82,8 +80,6 @@ The `Select` component is a versatile dropdown menu that allows users to choose 
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **Disabled**
     A select that is disabled and cannot be interacted with.
@@ -119,8 +115,6 @@ The `Select` component is a versatile dropdown menu that allows users to choose 
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **ReadOnly**
     A select that is read-only and cannot be modified. Users can still see the selected value.
 
@@ -155,8 +149,6 @@ The `Select` component is a versatile dropdown menu that allows users to choose 
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **WithError**
     A select that displays an error message when the input is invalid. This is useful for form validation.
 
@@ -190,8 +182,6 @@ The `Select` component is a versatile dropdown menu that allows users to choose 
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **Controlled**
     A controlled select where the value is managed by React state. This allows for more complex interactions and validation.
@@ -266,8 +256,6 @@ The `Select` component is a versatile dropdown menu that allows users to choose 
 
     <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
 
-    <br />
-
     ## **Import**
 
     <DocInfo 
@@ -275,15 +263,11 @@ The `Select` component is a versatile dropdown menu that allows users to choose 
       sourcePath={`components/form/input`} 
     />
 
-    <br />
-
     ## **API**
 
     The `Select` component accepts the following props: 
 
     <PropsTable />
-
-    <br />
 
     ## **Accessibility**
 
@@ -291,8 +275,6 @@ The `Select` component is a versatile dropdown menu that allows users to choose 
     -   **Required and errors**: `required` and the error state are exposed on the trigger. Inside `FormItem`, the message is linked with `aria-describedby`.
     -   **Keyboard**: open with Enter, Space or the arrow keys, move with the arrows, type to jump to an option and press Escape to close.
     -   **Disabled options**: disabled options stay in the list but cannot be picked, and screen readers say they are disabled.
-
-    <br />
 
     ## **FAQ**
 
@@ -309,16 +291,12 @@ The `Select` component is a versatile dropdown menu that allows users to choose 
         />
       `} />
 
-    <br />
-
     #### **How do I make the Select component full width?**
     Set the fullWidth prop to true. This allows the Select to stretch across its container.
 
     <CodeBlock language="tsx" code={`
         <Select fullWidth options={options} />
       `} />
-
-    <br />
 
     #### **Can I disable the Select so users can't change the value?**
     Yes. Add the disabled prop to prevent user interaction.
@@ -327,16 +305,12 @@ The `Select` component is a versatile dropdown menu that allows users to choose 
         <Select disabled options={options} />
       `} />
 
-    <br />
-
     #### **How can I handle changes when a user selects an option?**
     Use the onChange callback to capture the selected value.
 
     <CodeBlock language="tsx" code={`
         <Select onChange={(val) => console.log(val)} options={options} />
       `} />
-
-    <br />
 
     #### **How do I show an error or validation state?**
     Use the hasError prop to visually indicate an error, and optionally show a message below the input via the FormInputWrapper.
@@ -370,8 +344,6 @@ The `Select` component is a versatile dropdown menu that allows users to choose 
     -   Countries, languages and currencies in a short list.
     -   Settings with several named options.
 
-    <br />
-
     ## **Where it fits**
 
     ### **Shipping form**
@@ -380,15 +352,11 @@ The `Select` component is a versatile dropdown menu that allows users to choose 
       <ShippingScene />
     </UsageScene>
 
-    <br />
-
     ## **When not to use**
 
     -   For two or three options. Show them all with `RadioGroup`.
     -   For long lists people search, like time zones. Use `ComboBox`.
     -   For actions. Use `Dropdown`.
-
-    <br />
 
     ## **Do and Don't**
 
@@ -402,8 +370,6 @@ The `Select` component is a versatile dropdown menu that allows users to choose 
         <FewOptionsSelectPreview />
       </Dont>
     </DoDont>
-
-    <br />
 
     ## **Guidelines**
 

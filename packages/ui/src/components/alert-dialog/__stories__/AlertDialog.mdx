@@ -39,8 +39,6 @@ A component for critical user confirmations and irreversible actions.
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **With Trigger Button**
 
     An alert dialog opened by a trigger button.
@@ -67,8 +65,6 @@ A component for critical user confirmations and irreversible actions.
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **With Loading State**
 
     Shows a locked dialog while the action is in progress.
@@ -94,8 +90,6 @@ A component for critical user confirmations and irreversible actions.
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Prevent Close During Loading**
 
     Prevents the dialog from being closed while the operation is active.
@@ -120,8 +114,6 @@ A component for critical user confirmations and irreversible actions.
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **Custom Text and Trigger**
 
@@ -187,8 +179,6 @@ A component for critical user confirmations and irreversible actions.
 
     <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
 
-    <br />
-
     ## **Import**
 
     <DocInfo 
@@ -196,15 +186,11 @@ A component for critical user confirmations and irreversible actions.
       sourcePath={`components/alert-dialog`}
     />
 
-    <br />
-
     ## **API**
 
     The following table lists all props available for the `AlertDialog` component.
 
     <PropsTable />
-
-    <br />
 
     ## **Accessibility**
 
@@ -213,8 +199,6 @@ A component for critical user confirmations and irreversible actions.
     -   **Actions**: name buttons by what they do, like `Delete project` and `Cancel`, never `Yes` and `No`.
     -   **Closing**: Escape cancels. The close button is named `Close alert`.
     -   **Motion**: the slide in is turned off when people prefer reduced motion.
-
-    <br />
 
     ## **FAQ**
 
@@ -307,8 +291,6 @@ A component for critical user confirmations and irreversible actions.
     -   Removing someone's access.
     -   Leaving a page with unsaved work.
 
-    <br />
-
     ## **Where it fits**
 
     ### **Delete confirmation**
@@ -317,15 +299,11 @@ A component for critical user confirmations and irreversible actions.
       <DeleteProjectScene />
     </UsageScene>
 
-    <br />
-
     ## **When not to use**
 
     -   Actions that are easy to undo. Do the action and offer undo in a `Toast`.
     -   Forms or longer tasks. Use `Dialog`.
     -   Messages that do not need a decision. Use `Alert` or `Toast`.
-
-    <br />
 
     ## **Do and Don't**
 
@@ -350,8 +328,6 @@ A component for critical user confirmations and irreversible actions.
         <RoutineConfirmPreview />
       </Dont>
     </DoDont>
-
-    <br />
 
     ## **Guidelines**
 

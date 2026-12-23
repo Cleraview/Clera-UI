@@ -14,8 +14,6 @@ import { CodeBlock } from "@clera/docs"
       sourcePath={`hooks/utilities/use-isomorphic-layout-effect`}
     />
 
-    <br />
-
     ## **Purpose and Context**
 
     A layout effect runs after React updates the page but before the browser paints, so a measurement taken there can adjust the layout without a visible jump. On the server there is no layout, and React warns when `useLayoutEffect` is used during server rendering.
@@ -23,8 +21,6 @@ import { CodeBlock } from "@clera/docs"
     This hook picks the right one for where the code runs. Use it in components that measure or position elements and also render on the server, like in a Next.js app. `useElementSize` and Progress Border use it for that reason.
 
     It takes exactly the same arguments as `useEffect` and `useLayoutEffect`.
-
-    <br />
 
     ## **Usage**
 
@@ -50,14 +46,10 @@ import { CodeBlock } from "@clera/docs"
       }
     `} />
 
-    <br />
-
     ## **When to Use It**
 
     -   **Use it** to read the size or position of an element and set state from it before the first paint.
     -   **Use `useEffect` instead** for anything that does not affect layout, like data fetching, subscriptions or analytics. Layout effects block painting, so keep them short.
-
-    <br />
 
     ## **API**
 

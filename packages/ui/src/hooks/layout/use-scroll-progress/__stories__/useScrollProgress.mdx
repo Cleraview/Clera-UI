@@ -14,8 +14,6 @@ import { Canvas, CodeBlock, DocInfo, DocsLayout, PropsTable, TableOfContents } f
       sourcePath={`hooks/layout/use-scroll-progress`}
     />
 
-    <br />
-
     ## **Purpose and Context**
 
     Use it for sections that stay pinned while the page scrolls past them, like a list of steps that lights up one at a time. Give the element a tall height and put a `position: sticky` child inside it. Progress is `0` when the element's top reaches the top of the screen and `1` when its bottom reaches the bottom.
@@ -25,8 +23,6 @@ import { Canvas, CodeBlock, DocInfo, DocsLayout, PropsTable, TableOfContents } f
     -   **Sticky headers**: `offsetTop` moves the start line down, for example below a fixed site header.
 
     The same folder exports `readScrollProgress`, the pure function the hook uses, for tests or your own scroll code.
-
-    <br />
 
     ## **Usage**
 
@@ -57,8 +53,6 @@ import { Canvas, CodeBlock, DocInfo, DocsLayout, PropsTable, TableOfContents } f
       }
     `} />
 
-    <br />
-
     ## **Examples**
 
     ### **Default**
@@ -83,8 +77,6 @@ import { Canvas, CodeBlock, DocInfo, DocsLayout, PropsTable, TableOfContents } f
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **API**
 

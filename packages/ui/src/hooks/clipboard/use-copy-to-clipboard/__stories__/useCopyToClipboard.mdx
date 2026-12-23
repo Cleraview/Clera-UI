@@ -14,15 +14,11 @@ import { Canvas, CodeBlock, DocInfo, DocsLayout, PropsTable, TableOfContents } f
       sourcePath={`hooks/clipboard/use-copy-to-clipboard`}
     />
 
-    <br />
-
     ## **Purpose and Context**
 
     Use it to turn any `Button` into a copy button, or to add copying to a control of your own, like a color swatch. It writes with the clipboard API, falls back to the selection copy method when that is blocked, and resets its status after `timeout`.
 
     After every copy it announces `copiedLabel` or `errorLabel` through one shared status region on the page. Your control needs no live region of its own, and its name should stay the same after a copy.
-
-    <br />
 
     ## **Icon Button**
 
@@ -61,8 +57,6 @@ import { Canvas, CodeBlock, DocInfo, DocsLayout, PropsTable, TableOfContents } f
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Label Button**
 
     With visible text, read `copied` to show a short confirmation in the label.
@@ -89,8 +83,6 @@ import { Canvas, CodeBlock, DocInfo, DocsLayout, PropsTable, TableOfContents } f
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **Custom Control**
 
@@ -119,16 +111,12 @@ import { Canvas, CodeBlock, DocInfo, DocsLayout, PropsTable, TableOfContents } f
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Accessibility**
 
     -   Name every copy control by what it copies, like "Copy install command". On an icon-only button the `aria-label` is the only name.
     -   Keep that name the same after a copy. The shared status region announces `copiedLabel` or `errorLabel`.
     -   The icon from `getButtonProps` changes shape on success and failure, so the result does not rely on color alone.
     -   Keep at least the `sm` button size so the target stays 24 by 24 pixels or larger.
-
-    <br />
 
     ## **API**
 

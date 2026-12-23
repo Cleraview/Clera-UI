@@ -43,8 +43,6 @@ A component for accepting user input with predefined formatting. it is useful fo
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Expiry Date**
     An expiry date input with a mask for month and year. It formats the input as `MM/YY`. Useful for credit card expiration dates.
 
@@ -73,8 +71,6 @@ A component for accepting user input with predefined formatting. it is useful fo
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **CVC Code**
     A CVC code input with a mask for 3-digit security codes. It formats the input as `123`. Commonly used for credit card security codes.
 
@@ -102,8 +98,6 @@ A component for accepting user input with predefined formatting. it is useful fo
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **Controlled Input Example**
 
@@ -138,8 +132,6 @@ A component for accepting user input with predefined formatting. it is useful fo
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ### **Implementation Notes**
 
@@ -187,8 +179,6 @@ A component for accepting user input with predefined formatting. it is useful fo
 
     <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
 
-    <br />
-
     ## **Import**
 
     <DocInfo 
@@ -196,23 +186,17 @@ A component for accepting user input with predefined formatting. it is useful fo
       sourcePath={`components/form/input`} 
     />
 
-    <br />
-
     ## **API**
 
     Below is a comprehensive list of all the props available for the Input component, along with their types, default values, and descriptions.
 
     <PropsTable />
 
-    <br />
-
     ## **Accessibility**
 
     -   **Label**: `label` is required. It stays visible above the value and names the input.
     -   **Format**: say the expected format in the description, like `MM/DD/YYYY`, because the mask alone is not announced.
     -   **Errors**: inside `FormItem`, the error and description are linked to the input and the input is marked invalid.
-
-    <br />
 
     ## **FAQ**
 
@@ -256,8 +240,6 @@ A component for accepting user input with predefined formatting. it is useful fo
     -   Phone numbers in a known format.
     -   Tax and ID numbers.
 
-    <br />
-
     ## **Where it fits**
 
     ### **Payment form**
@@ -266,14 +248,10 @@ A component for accepting user input with predefined formatting. it is useful fo
       <PaymentScene />
     </UsageScene>
 
-    <br />
-
     ## **When not to use**
 
     -   For text without a fixed format, like names and addresses. Use `Input`.
     -   For phone numbers from many countries with different formats, unless you switch the mask per country.
-
-    <br />
 
     ## **Do and Don't**
 
@@ -287,8 +265,6 @@ A component for accepting user input with predefined formatting. it is useful fo
         <FreeTextMaskPreview />
       </Dont>
     </DoDont>
-
-    <br />
 
     ## **Guidelines**
 

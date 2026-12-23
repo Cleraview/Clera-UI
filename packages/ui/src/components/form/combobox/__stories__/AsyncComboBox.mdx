@@ -112,8 +112,6 @@ It is ideal for searching large, remote datasets.
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Custom Not Found**
 
     You can pass a custom React node to the `notFoundContent` prop to be displayed when a search yields no results.
@@ -172,8 +170,6 @@ It is ideal for searching large, remote datasets.
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Grouping**
 
     `AsyncComboBox` expects `loadOptions` (and `loadDefaultOptions`) to return a grouped record where the keys are group titles and the values are arrays of option objects.
@@ -204,8 +200,6 @@ It is ideal for searching large, remote datasets.
 
     The component will render each record key as a group heading and the group items beneath it. Separators between groups are automatically inserted by `BaseComboBox` using the `styles.separator` class.
     
-    <br />
-
     ### **Custom Loading State**
 
     You can provide your own custom loading component via the `loading` prop, or a function to render a specific number of skeletons.
@@ -302,8 +296,6 @@ It is ideal for searching large, remote datasets.
 
     <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
 
-    <br />
-
     ## **Import**
 
     <DocInfo 
@@ -311,15 +303,11 @@ It is ideal for searching large, remote datasets.
       sourcePath={`components/form/async-combobox`} 
     />
 
-    <br />
-
     ## **API**
 
     This component accepts all standard `ComboBox` props, but replaces `options` with `loadOptions` and `renderItem`.
 
     <PropsTable />
-
-    <br />
 
     ## **Accessibility**
 
@@ -328,16 +316,12 @@ It is ideal for searching large, remote datasets.
     -   **Keyboard**: type to search, use the arrow keys to move through options, Enter to pick and Escape to close.
     -   **Motion**: the list does not zoom or fade when people prefer reduced motion.
 
-    <br />
-
     ## **FAQ**
 
     #### **1. How is this different from the `ComboBox`?**
 
     -   **`ComboBox` (Client-Side):** You must provide *all* options via the `options` prop. The component filters them in the browser. Use this for short lists (e.g., < 100 items).
     -   **`AsyncComboBox` (Server-Side):** You provide a `loadOptions` function. The component calls your function with the user's search term and expects a `Promise` of results. Use this for large, remote datasets.
-
-    <br />
 
     #### **2. How do I handle grouped results (e.g., "Destinations" and "Hotels")?**
 
@@ -355,8 +339,6 @@ It is ideal for searching large, remote datasets.
         }
       `} />
 
-    <br />
-
     #### **3. Can I use this with `react-hook-form`?**
 
     Yes. Just like the standard `ComboBox`, wrap it in a `Form.Item` component. The `onChange`, `value`, and `hasError` props will be injected automatically.
@@ -373,8 +355,6 @@ It is ideal for searching large, remote datasets.
         </Form>
       `} />
 
-    <br />
-
     #### **4. How do I change the debounce time?**
 
     Pass the `debounceMs` prop to the component. The default is `300` milliseconds. Setting it to `0` will make the search fire instantly on every keystroke.
@@ -387,8 +367,6 @@ It is ideal for searching large, remote datasets.
           debounceMs={500} 
         />
       `} />
-    
-    <br />
     
     #### **5. How does the selected value's label get displayed on load?**
 
@@ -447,8 +425,6 @@ It is ideal for searching large, remote datasets.
     -   Assigning a task to someone in a large company.
     -   Picking a customer, an order or a product from a big database.
 
-    <br />
-
     ## **Where it fits**
 
     ### **Task assignee**
@@ -457,14 +433,10 @@ It is ideal for searching large, remote datasets.
       <AssigneeScene />
     </UsageScene>
 
-    <br />
-
     ## **When not to use**
 
     -   When every option is already in the browser. Use `ComboBox`.
     -   For short lists. Use `Select`.
-
-    <br />
 
     ## **Guidelines**
 

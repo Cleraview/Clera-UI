@@ -54,8 +54,6 @@ A `ComboBox` combines a text input with a dropdown list, allowing users to selec
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Disabled State**
 
     A `ComboBox` in a disabled state. It cannot be opened or focused.
@@ -90,8 +88,6 @@ A `ComboBox` combines a text input with a dropdown list, allowing users to selec
       </Canvas.Source>
     </Canvas>
     
-    <br />
-
     ## **With Error**
 
     A `ComboBox` displaying an error state, which is passed down from the form controller.
@@ -125,8 +121,6 @@ A `ComboBox` combines a text input with a dropdown list, allowing users to selec
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **Grouping**
 
@@ -191,8 +185,6 @@ A `ComboBox` combines a text input with a dropdown list, allowing users to selec
 
     <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
 
-    <br />
-
     ## **Import**
 
     <DocInfo 
@@ -200,15 +192,11 @@ A `ComboBox` combines a text input with a dropdown list, allowing users to selec
       sourcePath={`components/form/combobox`} 
     />
 
-    <br />
-
     ## **API**
 
     Below is a comprehensive list of all the props available for the `ComboBox` component, along with their types, default values, and descriptions.
 
     <PropsTable />
-
-    <br />
 
     ## **Accessibility**
 
@@ -216,8 +204,6 @@ A `ComboBox` combines a text input with a dropdown list, allowing users to selec
     -   **Keyboard**: type to filter, use the arrow keys to move through options, Enter to pick and Escape to close.
     -   **Required and errors**: `required` and the error state are exposed on the input. Inside `FormItem`, the message is linked to it.
     -   **Motion**: the list does not zoom or fade when people prefer reduced motion.
-
-    <br />
 
     ## **FAQ**
 
@@ -241,8 +227,6 @@ A `ComboBox` combines a text input with a dropdown list, allowing users to selec
         </Form>
       `} />
 
-    <br />
-
     #### **2. What's the difference between `Select` and `ComboBox`?**
 
     Use `Select` for short lists (e.g., < 15-20 items) where searching is not needed. Use `ComboBox` for long lists where the user benefits from typing to filter the results.
@@ -264,8 +248,6 @@ A `ComboBox` combines a text input with a dropdown list, allowing users to selec
           options={allCountries} 
         />
       `} />
-
-    <br />
 
     #### **3. How do I set a default value?**
 
@@ -296,8 +278,6 @@ A `ComboBox` combines a text input with a dropdown list, allowing users to selec
         })
       `} />
     
-    <br />
-
     #### **4. How does the "No results found" message work?**
 
     This message is built-in! The component uses `cmdk`'s `CommandEmpty` component, which automatically displays when the user's search query returns no items from the `options` list. You can see this text by opening the ComboBox and typing "zzzz".
@@ -308,8 +288,6 @@ A `ComboBox` combines a text input with a dropdown list, allowing users to selec
           {options.map(...)}
         </CommandList>
       `} />
-    
-    <br />
     
     #### **5. How do I make the dropdown align with the input width?**
 
@@ -348,8 +326,6 @@ A `ComboBox` combines a text input with a dropdown list, allowing users to selec
     -   Time zones, countries and currencies.
     -   People, projects or tags from a known list.
 
-    <br />
-
     ## **Where it fits**
 
     ### **Time zone setting**
@@ -358,14 +334,10 @@ A `ComboBox` combines a text input with a dropdown list, allowing users to selec
       <TimezoneScene />
     </UsageScene>
 
-    <br />
-
     ## **When not to use**
 
     -   For short lists. Use `Select` or `RadioGroup`.
     -   When options come from a server as people type. Use `AsyncComboBox`.
-
-    <br />
 
     ## **Do and Don't**
 
@@ -379,8 +351,6 @@ A `ComboBox` combines a text input with a dropdown list, allowing users to selec
         <ShortListPreview />
       </Dont>
     </DoDont>
-
-    <br />
 
     ## **Guidelines**
 
