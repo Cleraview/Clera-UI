@@ -2,6 +2,33 @@ import { act, render, screen } from '@testing-library/react'
 import Drawer from '..'
 
 describe('components/Drawer', () => {
+  it('starts below an offset so a sticky header stays visible', () => {
+    render(
+      <Drawer open onClose={jest.fn()} offset={64}>
+        Body
+      </Drawer>
+    )
+    expect(screen.getByTestId('drawer-overlay').parentElement).toHaveStyle({
+      top: '64px',
+    })
+  })
+
+  it('slides with the given duration and easing', () => {
+    render(
+      <Drawer
+        open
+        onClose={jest.fn()}
+        duration={500}
+        easing="cubic-bezier(0.22, 1, 0.36, 1)"
+      >
+        Body
+      </Drawer>
+    )
+    expect(screen.getByRole('dialog').style.transition).toBe(
+      'transform 500ms cubic-bezier(0.22, 1, 0.36, 1)'
+    )
+  })
+
   it('blurs the overlay by default and tints it with overlayOpacity', () => {
     render(
       <Drawer open onClose={jest.fn()} overlayOpacity={0.3}>

@@ -15,6 +15,7 @@ export type DrawerProps = {
   position?: 'left' | 'right' | 'bottom' | 'top'
   size?: string | number
   duration?: number
+  easing?: string
   overlayOpacity?: number
   blur?: boolean
   title?: string
@@ -22,6 +23,7 @@ export type DrawerProps = {
   closeIcon?: ReactNode
   fullScreen?: boolean
   modal?: boolean
+  offset?: number | string
   'aria-label'?: string
   'aria-labelledby'?: string
 }
@@ -57,6 +59,7 @@ const Drawer: React.FC<DrawerProps> & DrawerSubcomponents = ({
   position = 'right',
   size,
   duration = 300,
+  easing = 'cubic-bezier(0.32, 0.72, 0, 1)',
   overlayOpacity = 0.5,
   blur = true,
   title,
@@ -64,6 +67,7 @@ const Drawer: React.FC<DrawerProps> & DrawerSubcomponents = ({
   closeIcon,
   fullScreen = false,
   modal = true,
+  offset,
   'aria-label': ariaLabel,
   'aria-labelledby': ariaLabelledby,
 }) => {
@@ -173,7 +177,10 @@ const Drawer: React.FC<DrawerProps> & DrawerSubcomponents = ({
   if (!isMounted) return null
 
   return (
-    <Portal.Root className={cn(styles.portal, !modal && styles.portalModeless)}>
+    <Portal.Root
+      className={cn(styles.portal, !modal && styles.portalModeless)}
+      style={offset === undefined ? undefined : { top: offset }}
+    >
       {modal && (
         <div
           data-testid="drawer-overlay"
@@ -203,7 +210,8 @@ const Drawer: React.FC<DrawerProps> & DrawerSubcomponents = ({
         style={{
           ...getPositionStyles(position, fullScreen, size),
           ...getTransformStyles(position, isVisible),
-          transition: `transform ${transitionMs}ms cubic-bezier(0.32, 0.72, 0, 1)`,
+          transition: `transform ${transitionMs}ms ${easing}`,
+          willChange: 'transform',
           overflow: 'hidden',
         }}
         onKeyDown={trapTab}

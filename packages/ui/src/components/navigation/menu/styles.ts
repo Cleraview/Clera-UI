@@ -177,6 +177,23 @@ export const styles = {
     focusRing
   ),
   drawerSubList: 'flex list-none flex-col gap-0.5',
+  drawerTopList: 'flex list-none flex-col',
+  drawerTopLink: cn(
+    'flex items-center gap-space-sm border-b border-ds-default px-space-xs py-space-md text-heading-2xl text-ds-default transition-colors hover:text-ds-subtle',
+    'aria-[current=page]:font-semibold',
+    focusRing
+  ),
+  drawerFooter: 'mt-space-xl flex flex-col gap-space-sm',
+  toggle: cn(
+    'relative inline-flex size-9 cursor-pointer items-center justify-center rounded-full text-ds-default transition-colors hover:bg-ds-neutral-subtle-hovered',
+    focusRing
+  ),
+  toggleIcon: 'flex w-[18px] flex-col gap-[4px]',
+  toggleBar:
+    'block h-[2px] w-full rounded-full bg-current transition-[translate,rotate,opacity] duration-300 ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none',
+  toggleTopOpen: 'translate-y-[6px] rotate-45',
+  toggleMiddleOpen: 'opacity-0',
+  toggleBottomOpen: '-translate-y-[6px] -rotate-45',
   drawerGroupTitle:
     'px-space-sm pt-space-sm text-label-sm font-semibold tracking-wide text-ds-subtle uppercase',
 }
