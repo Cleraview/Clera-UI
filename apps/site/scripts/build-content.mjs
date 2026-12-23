@@ -2,6 +2,7 @@ import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
 import config from '../content.config.mjs'
+import { buildNav } from './nav.mjs'
 
 const APP_ROOT = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -56,9 +57,18 @@ const packageSrcOf = file => {
   throw new Error(`No package for ${file}`)
 }
 
-const storiesTitle = file => {
+const metaSource = file => {
   const source = fs.readFileSync(file, 'utf8')
-  return source.match(/title:\s*['"`]([^'"`]+)['"`]/)?.[1]
+  const start = source.search(/const meta\b|export default\s*\{/)
+  return start < 0 ? source : source.slice(start)
+}
+
+const storiesTitle = file =>
+  metaSource(file).match(/\btitle:\s*['"`]([^'"`]+)['"`]/)?.[1]
+
+const storiesTags = file => {
+  const list = metaSource(file).match(/\btags:\s*\[([^\]]*)\]/)?.[1]
+  return list ? [...list.matchAll(/['"`]([^'"`]+)['"`]/g)].map(m => m[1]) : []
 }
 
 const introOf = source => {
@@ -94,6 +104,7 @@ export const readPage = file => {
     title,
     slug: slugOf(title),
     description: introOf(source),
+    tags: primary ? storiesTags(primary) : [],
     file,
     stories: [
       ...(primary ? [primary] : []),
@@ -154,6 +165,15 @@ const main = () => {
   writeIfChanged(
     path.join(CONTENT_DIR, 'index.generated.ts'),
     `export const pages = ${JSON.stringify(index, null, 2)} as const\n`
+  )
+
+  writeIfChanged(
+    path.join(CONTENT_DIR, 'nav.generated.ts'),
+    `import type { DocNavSection } from './nav'\n\nexport const navSections: DocNavSection[] = ${JSON.stringify(
+      buildNav(all, config.pages, config.nav, slugOf),
+      null,
+      2
+    )}\n`
   )
 
   const loaders = pages

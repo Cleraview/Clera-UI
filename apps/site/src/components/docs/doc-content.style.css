@@ -9,27 +9,31 @@
 }
 
 .doc-content :where(h2:not(.sb-unstyled *)) {
-  @apply text-heading-xl mt-space-3xl mb-space-md;
+  @apply text-heading-xl mt-space-md mb-2;
 }
 
 .doc-content :where(h3:not(.sb-unstyled *)) {
-  @apply text-heading-lg mt-space-2xl mb-space-sm;
+  @apply text-heading-lg mt-space-md mb-2;
+}
+
+.doc-content :where(h2:not(.sb-unstyled *) + h3, h3:not(.sb-unstyled *) + h4) {
+  @apply mt-0;
 }
 
 .doc-content :where(h4:not(.sb-unstyled *)) {
-  @apply text-heading-md mt-space-xl mb-space-sm;
+  @apply text-heading-md mt-space-md mb-2;
 }
 
 .doc-content :where(p:not(.sb-unstyled *)) {
-  @apply text-body-lg my-space-md;
+  @apply text-body-lg my-4;
 }
 
 .doc-content :where(ul:not(.sb-unstyled *)) {
-  @apply list-disc pl-space-xl my-space-md;
+  @apply list-disc pl-space-xl my-4;
 }
 
 .doc-content :where(ol:not(.sb-unstyled *)) {
-  @apply list-decimal pl-space-xl my-space-md;
+  @apply list-decimal pl-space-xl my-4;
 }
 
 .doc-content :where(li:not(.sb-unstyled *)) {

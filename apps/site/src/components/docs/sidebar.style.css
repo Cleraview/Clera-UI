@@ -1,0 +1,16 @@
+.docs-sidebar-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--text-color-ds-subtlest) 45%, transparent) transparent;
+  scrollbar-gutter: stable;
+}
+
+.docs-sidebar-scroll:hover {
+  scrollbar-color: color-mix(in oklab, var(--text-color-ds-subtlest) 75%, transparent) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .docs-sidebar-panel,
+  .docs-sidebar-handle {
+    transition: none !important;
+  }
+}
