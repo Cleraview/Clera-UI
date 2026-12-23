@@ -10,6 +10,7 @@ How Clera checks a change, from your machine to a published release. Each layer 
 | Pull request to `main` | `merge checks` plus a few side checks | The gate. One required result |
 | Push to `main` | test, a11y, e2e, Chromatic, CodeQL, versioning | Confirm `main` and set new baselines |
 | Manual | `publish.yaml` | Publish to npm and tag a release |
+| Site changes (PR or push to `main`) | `site.yaml` | Lighthouse gate for `apps/site`, then deploy to Vercel from `main` |
 
 ## Overview
 
@@ -138,6 +139,38 @@ flowchart TD
 
 Runs on `main` are never cancelled. Their concurrency groups include the commit SHA, so two quick merges each get a full result and Chromatic gets a baseline for every commit.
 
+## Docs site (apps/site)
+
+`site.yaml` is separate from `merge checks` and only runs when a change can affect the docs site: `apps/site`, the source of `ui`, `charts` and `docs`, the built tokens, the lockfile or the workflow itself. Other packages never wait on it.
+
+```mermaid
+flowchart LR
+  change[site change] --> build[build apps/site]
+  build --> mobile[Lighthouse mobile]
+  mobile --> desktop[Lighthouse desktop]
+  desktop -->|PR| done[report only]
+  desktop -->|push to main, all scores pass| deploy[vercel build and deploy --prod]
+```
+
+Lighthouse audits the home page and a doc page three times each and checks the median against these scores:
+
+| Category | Minimum |
+| --- | --- |
+| Performance | 90 |
+| Accessibility | 100 |
+| Best practices | 95 |
+| SEO | 100 |
+
+The reports are uploaded as the `lighthouse-reports` artifact. Run the same check locally with `pnpm --filter @clera/site build` and then `pnpm --filter @clera/site lighthouse`. The thresholds live in `apps/site/lighthouserc.cjs`.
+
+The site deploys only from this workflow. `apps/site/vercel.json` turns off Vercel Git deployments, so a push never reaches production without passing Lighthouse first. The deploy job needs these repository secrets:
+
+- `VERCEL_TOKEN`
+- `VERCEL_ORG_ID`
+- `VERCEL_PROJECT_ID`
+
+The Vercel project uses `apps/site` as its root directory. Production variables such as `NEXT_PUBLIC_GA_ID` and `NEXT_PUBLIC_SITE_URL` live in the Vercel project, and `vercel pull` brings them into the build. For the Lighthouse build, set the same values as the repository variables `GA_ID` and `SITE_URL`. See `apps/site/.env.example` for every variable.
+
 ## Required checks
 
 Set these as required in the `main` ruleset:
@@ -164,6 +197,7 @@ Leave bundle size and the labeler informational. `test.yaml` does not need to be
 | `pr-labeler.yaml` | PR to `main` | |
 | `versioning.yaml` | push to `main` | |
 | `publish.yaml` | manual | |
+| `site.yaml` | push and PR to `main` touching the site, manual | |
 
 `a11y.yaml` and `visual-regression.yaml` take a `storybook-artifact` input. With it they download the build from `merge checks`. Without it, as on a push to `main`, they build Storybook themselves.
 
