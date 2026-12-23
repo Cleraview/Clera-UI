@@ -46,11 +46,11 @@ export const useDemoCursor = (
   const dwell = useCallback(
     async (ms: number) => {
       await gate()
-      await run(
-        cursor.current?.animate([], { duration: reduced ? ms * 1.5 : ms })
-      )
+      const clock = cursor.current ?? stage.current
+      if (!clock) throw new PlaybackCancelled()
+      await run(clock.animate([], { duration: reduced ? ms * 1.5 : ms }))
     },
-    [gate, reduced, run]
+    [gate, reduced, run, stage]
   )
 
   const glide = useCallback(

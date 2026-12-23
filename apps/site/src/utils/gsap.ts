@@ -1,10 +1,12 @@
 'use client'
 
 import gsap from 'gsap'
+import { Observer } from 'gsap/Observer'
+import { ScrollToPlugin } from 'gsap/ScrollToPlugin'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 
-gsap.registerPlugin(ScrollTrigger, useGSAP)
+gsap.registerPlugin(ScrollTrigger, Observer, ScrollToPlugin, useGSAP)
 
 if (typeof window !== 'undefined' && typeof ResizeObserver !== 'undefined') {
   let frame = 0
@@ -19,4 +21,4 @@ if (typeof window !== 'undefined' && typeof ResizeObserver !== 'undefined') {
   document.fonts?.ready.then(() => ScrollTrigger.refresh())
 }
 
-export { gsap, ScrollTrigger, useGSAP }
+export { gsap, Observer, ScrollTrigger, useGSAP }

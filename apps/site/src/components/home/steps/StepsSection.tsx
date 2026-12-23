@@ -1,12 +1,11 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
 import type React from 'react'
 import { FiArrowRight } from 'react-icons/fi'
-import { Button, useMediaQuery, useReducedMotion } from '@clera/ui'
+import { Button, useMediaQuery } from '@clera/ui'
 import { cn } from '@clera/ui/utils'
 import { Reveal } from '~/components/home/reveal/Reveal'
-import { gsap, ScrollTrigger, useGSAP } from '~/utils/gsap'
+import { usePinnedSteps } from '~/components/home/pinned/usePinnedSteps'
 import { startHref } from '~/content/sections'
 import { ScenePanel } from '~/components/home/scene/ScenePanel'
 import { BuildScene } from './scenes/BuildScene'
@@ -14,13 +13,10 @@ import { InstallScene } from './scenes/InstallScene'
 import type { SceneProps } from '~/components/home/scene/useScene'
 import { ThemeScene } from './scenes/ThemeScene'
 
-const STAGE_TOP = 96
-const STEP_HOLD = 700
-
 interface Step {
   title: string
   href: string
-  context: string
+  cta: string
   bullets: [string, string][]
   scene: React.ComponentType<SceneProps>
 }
@@ -29,7 +25,7 @@ const STEPS: Step[] = [
   {
     title: 'Install and import',
     href: startHref,
-    context: 'about installing Clera',
+    cta: 'Read the install guide',
     bullets: [
       ['Add the package', ' with pnpm, npm, yarn or bun.'],
       ['Import the styles once', ' at the root of your app.'],
@@ -40,7 +36,7 @@ const STEPS: Step[] = [
   {
     title: 'Wrap it in the theme',
     href: '/foundations/colors/',
-    context: 'about theming',
+    cta: 'Explore theming and colors',
     bullets: [
       ['Add ThemeProvider', ' around your app.'],
       ['Switch light and dark', ' with data-theme, and every token follows.'],
@@ -51,7 +47,7 @@ const STEPS: Step[] = [
   {
     title: 'Build your first screen',
     href: '/components/',
-    context: 'about the components',
+    cta: 'Browse all components',
     bullets: [
       ['Compose components', ' from one import.'],
       ['Add charts', ' from @clera/charts that follow the same tokens.'],
@@ -107,7 +103,7 @@ const StepDetails: React.FC<{ step: Step }> = ({ step }) => (
       iconTone="info"
       className="mt-space-xl"
     >
-      Learn more<span className="sr-only"> {step.context}</span>
+      {step.cta}
     </Button>
   </>
 )
@@ -139,75 +135,8 @@ const StackedSteps: React.FC = () => (
   </ol>
 )
 
-const SNAP = [0, ...STEPS.map((_, index) => (index + 0.5) / STEPS.length), 1]
-
 const PinnedSteps: React.FC = () => {
-  const track = useRef<HTMLDivElement>(null)
-  const fill = useRef<HTMLSpanElement>(null)
-  const trigger = useRef<ScrollTrigger | null>(null)
-  const reduced = useReducedMotion()
-  const [target, setTarget] = useState(0)
-  const [active, setActive] = useState(0)
-  const steppedAt = useRef(0)
-
-  useGSAP(
-    () => {
-      const tween = gsap.fromTo(
-        fill.current,
-        { scaleY: 0 },
-        {
-          scaleY: 1,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: track.current,
-            start: `top top+=${STAGE_TOP}`,
-            end: 'bottom bottom',
-            scrub: reduced ? true : 0.6,
-            snap: reduced
-              ? undefined
-              : {
-                  snapTo: SNAP,
-                  inertia: false,
-                  duration: { min: 0.3, max: 0.8 },
-                  delay: 0.12,
-                  ease: 'power2.inOut',
-                },
-            onUpdate: self =>
-              setTarget(
-                Math.min(
-                  STEPS.length - 1,
-                  Math.floor(self.progress * STEPS.length)
-                )
-              ),
-          },
-        }
-      )
-      trigger.current = tween.scrollTrigger ?? null
-      ScrollTrigger.refresh()
-    },
-    { scope: track, dependencies: [reduced], revertOnUpdate: true }
-  )
-
-  useEffect(() => {
-    if (active === target) return
-    const wait = Math.max(0, STEP_HOLD - (Date.now() - steppedAt.current))
-    const timer = setTimeout(() => {
-      steppedAt.current = Date.now()
-      setActive(current => current + Math.sign(target - current))
-    }, wait)
-    return () => clearTimeout(timer)
-  }, [active, target])
-
-  const showStep = (index: number) => {
-    const current = trigger.current
-    if (!current || index === active) return
-    steppedAt.current = Date.now()
-    setActive(index)
-    window.scrollTo({
-      top: current.start + (current.end - current.start) * SNAP[index + 1],
-      behavior: 'instant',
-    })
-  }
+  const { track, fill, active, show: showStep } = usePinnedSteps(STEPS.length)
 
   return (
     <div ref={track} className="relative mt-16 h-[360vh]">
