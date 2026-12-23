@@ -6,6 +6,7 @@ import { StepsSection } from '~/components/home/steps/StepsSection'
 import { ChartsBand } from '~/components/home/charts-band/ChartsBand'
 import { AccessibilitySection } from '~/components/home/accessibility/AccessibilitySection'
 import { ShowcasesSection } from '~/components/home/showcases/ShowcasesSection'
+import { WhatsNewSection } from '~/components/home/whats-new/WhatsNewSection'
 
 export default function Home() {
   return (
@@ -19,6 +20,7 @@ export default function Home() {
       <ChartsBand />
       <AccessibilitySection />
       <ShowcasesSection />
+      <WhatsNewSection />
     </main>
   )
 }

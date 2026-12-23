@@ -2,10 +2,15 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import type React from 'react'
-import { FiArrowRight, FiGithub, FiMenu } from 'react-icons/fi'
-import { Button, NavigationMenu, NavigationMenuDrawer } from '@clera/ui'
+import { FiArrowRight, FiGithub } from 'react-icons/fi'
+import {
+  Button,
+  NavigationMenu,
+  NavigationMenuDrawer,
+  NavigationMenuToggle,
+} from '@clera/ui'
 import { cn } from '@clera/ui/utils'
 import site from '@ui/config/site'
 import { SiteLogo } from '~/components/layout/SiteLogo'
@@ -16,11 +21,22 @@ import { isDocsPath, startHref } from '~/content/sections'
 
 export const SiteNav: React.FC = () => {
   const pathname = usePathname()
+  const header = useRef<HTMLElement>(null)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [offset, setOffset] = useState(64)
   const docs = isDocsPath(pathname)
+  const close = () => setMenuOpen(false)
+
+  const toggle = () => {
+    if (!menuOpen && header.current) {
+      setOffset(Math.round(header.current.getBoundingClientRect().bottom))
+    }
+    setMenuOpen(value => !value)
+  }
 
   return (
     <header
+      ref={header}
       className={cn(
         'sticky top-0 z-40 bg-ds-elevation-surface',
         docs && 'border-b border-ds-default'
@@ -28,24 +44,12 @@ export const SiteNav: React.FC = () => {
     >
       <div
         className={cn(
-          'mx-auto flex h-(--site-header-height) items-center gap-space-sm md:gap-space-xl',
+          'mx-auto flex h-(--site-header-height) items-center gap-space-sm lg:gap-space-xl',
           docs
             ? 'max-w-[1440px] pr-space-xl pl-space-md lg:pr-space-3xl'
             : 'max-w-6xl px-space-md'
         )}
       >
-        <div className="flex items-center md:hidden">
-          <button
-            type="button"
-            aria-label="Open menu"
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen(true)}
-            className={iconButton}
-          >
-            <FiMenu aria-hidden className="size-5" />
-          </button>
-        </div>
-
         <Link
           href="/"
           aria-label="Clera home"
@@ -67,7 +71,7 @@ export const SiteNav: React.FC = () => {
               ? 'max-w-[1440px] pr-space-xl pl-space-md lg:pr-space-3xl'
               : 'max-w-6xl px-space-md',
           }}
-          className="hidden md:block"
+          className="hidden lg:block"
         />
 
         <div className="ml-auto flex items-center gap-1">
@@ -75,7 +79,7 @@ export const SiteNav: React.FC = () => {
             href={site.repoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={iconButton}
+            className={cn(iconButton, 'max-lg:hidden')}
           >
             <FiGithub aria-hidden className="size-4" />
             <span className="sr-only">
@@ -89,7 +93,7 @@ export const SiteNav: React.FC = () => {
               variant="secondary"
               rounded="full"
               size="sm"
-              className="ml-1"
+              className="ml-1 max-lg:hidden"
             >
               <Link href={`/${startHref}/`}>
                 Get started
@@ -97,16 +101,63 @@ export const SiteNav: React.FC = () => {
               </Link>
             </Button>
           ) : null}
+          <NavigationMenuToggle
+            open={menuOpen}
+            aria-controls="site-mobile-menu"
+            onClick={toggle}
+            className="-mr-2 lg:hidden"
+          />
         </div>
       </div>
 
       <NavigationMenuDrawer
         open={menuOpen}
-        onClose={() => setMenuOpen(false)}
+        onClose={close}
         items={MENU}
         linkAs={Link}
         activeHref={pathname}
         isActive={section => isSectionActive(pathname, section)}
+        depth="top"
+        position="right"
+        duration={600}
+        blur={false}
+        easing="cubic-bezier(0.5, 0, 0.15, 1)"
+        offset={offset}
+        size="100%"
+        showCloseButton={false}
+        aria-label="Menu"
+        id="site-mobile-menu"
+        footer={
+          <>
+            {startHref ? (
+              <Button
+                asChild
+                variant="secondary"
+                rounded="full"
+                size="lg"
+                className="w-full justify-center"
+              >
+                <Link href={`/${startHref}/`} onClick={close}>
+                  Get started
+                  <FiArrowRight aria-hidden className="size-4" />
+                </Link>
+              </Button>
+            ) : null}
+            <Button
+              asChild
+              variant="outlineSecondary"
+              rounded="full"
+              size="lg"
+              className="w-full justify-center"
+            >
+              <a href={site.repoUrl} target="_blank" rel="noopener noreferrer">
+                <FiGithub aria-hidden className="size-4" />
+                Star Clera on GitHub
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </Button>
+          </>
+        }
       />
     </header>
   )
