@@ -1,7 +1,7 @@
 import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
 import * as AnimateStories from "./Animate.stories"
-import { animatedNumberArgTypes, burstArgTypes } from "@/components/animate/__stories__/animateArgTypes"
+import { animatedNumberArgTypes, burstArgTypes, rotatingTextArgTypes } from "@/components/animate/__stories__/animateArgTypes"
 import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
 import { CustomTimingPreview, DecorativeMotionPreview, LiveCountScene, PurposefulMotionPreview, SavedNoticeScene, SharedTimingPreview } from "@/components/animate/__stories__/animateUsage"
 
@@ -133,6 +133,29 @@ Enter and exit animations, rolling numbers and a burst effect, built on CSS and 
 
     <br />
 
+    ## **Rotating Words**
+
+    `RotatingText` rolls a list of words up like a slot machine and stops on the last one. Set `loop` to roll from the last word back to the first and keep going. Each word is clipped to the height of the line. By default it reserves the width of the longest word so the line never jumps. In centered text, set `align="center"` so each word is centered in that width and the line never shifts sideways. Set `fit` when the width should follow the current word instead. Items can be nodes too, so a whole phrase like `<>Ship it <strong>fast.</strong></>` can roll as one line. Screen readers hear only the final phrase, or `label` when you set it.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AnimateStories.RotatingWords} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { type FC } from 'react'
+          import { RotatingText } from '@clera/ui'
+
+          const Headline: FC = () => (
+            <h1>
+              Ship it <RotatingText words={['fast.', 'themed.', 'consistent.', 'accessible.']} />
+            </h1>
+          )
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
     ## **Like Button**
 
     `useBurst` gives you a `fire` function and a `count` that changes on every fire. Use the count as a `key` to restart an animation, and render `Burst` while `playing` is true. The `animate-ds-react` class gives the icon the same pop that Bubble reactions use.
@@ -183,6 +206,7 @@ Enter and exit animations, rolling numbers and a burst effect, built on CSS and 
         { id: "spin", label: "Spin" },
         { id: "staggered", label: "Staggered" },
         { id: "rolling-number", label: "Rolling Number" },
+        { id: "rotating-words", label: "Rotating Words" },
         { id: "like-button", label: "Like Button" }
       ]}
     />
@@ -215,7 +239,7 @@ Enter and exit animations, rolling numbers and a burst effect, built on CSS and 
     ## **Import**
 
     <DocInfo
-      importStatement={`import { Animate, AnimatedNumber, Burst } from '@clera/ui'`}
+      importStatement={`import { Animate, AnimatedNumber, Burst, RotatingText } from '@clera/ui'`}
       sourcePath={`components/animate`}
     />
 
@@ -232,6 +256,10 @@ Enter and exit animations, rolling numbers and a burst effect, built on CSS and 
     ### **Burst**
 
     <PropsTable argTypes={burstArgTypes} />
+
+    ### **RotatingText**
+
+    <PropsTable argTypes={rotatingTextArgTypes} />
 
     <br />
 
@@ -261,6 +289,7 @@ Enter and exit animations, rolling numbers and a burst effect, built on CSS and 
     -   Every animation stops when the user turns on reduced motion, and exits finish at once so nothing waits on an animation that never runs.
     -   Content that is leaving gets `aria-hidden`, so screen readers skip it.
     -   `Burst` is decoration and is always hidden from screen readers. Give the control that fires it a proper name and state, like `aria-pressed`.
+    -   `RotatingText` hides the rolling words from screen readers and gives them one stable phrase. It plays once by default. If you set `loop`, give people a way to pause it with `playing`.
     -   Keep motion short and tied to something the user did or needs to notice.
   </div>
 
@@ -274,7 +303,8 @@ Enter and exit animations, rolling numbers and a burst effect, built on CSS and 
           label: "API",
           children: [
             { id: "animatednumber", label: "AnimatedNumber" },
-            { id: "burst", label: "Burst" }
+            { id: "burst", label: "Burst" },
+            { id: "rotatingtext", label: "RotatingText" }
           ]
         },
         { id: "motion-tokens", label: "Motion Tokens" },

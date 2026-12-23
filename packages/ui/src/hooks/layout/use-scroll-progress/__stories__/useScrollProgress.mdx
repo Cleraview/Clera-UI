@@ -1,0 +1,139 @@
+import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import * as ScrollProgressStories from "./useScrollProgress.stories"
+import { Canvas, CodeBlock, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera/docs"
+
+<Meta title="Hooks/Layout/useScrollProgress" of={ScrollProgressStories} />
+
+<DocsLayout>
+  <div>
+    # useScrollProgress
+
+    Reports how far the page has scrolled through a tall element, from `0` to `1`.
+    <DocInfo
+      importStatement={`import { useScrollProgress, readScrollProgress } from '@clera/ui/hooks'`}
+      sourcePath={`hooks/layout/use-scroll-progress`}
+    />
+
+    <br />
+
+    ## **Purpose and Context**
+
+    Use it for sections that stay pinned while the page scrolls past them, like a list of steps that lights up one at a time. Give the element a tall height and put a `position: sticky` child inside it. Progress is `0` when the element's top reaches the top of the screen and `1` when its bottom reaches the bottom.
+
+    -   **Scroll driven**: Scrolling back up runs the progress backwards, so the section reverses with no extra code.
+    -   **One update per frame**: Scroll events are batched into one read per animation frame, and tiny changes are skipped.
+    -   **Sticky headers**: `offsetTop` moves the start line down, for example below a fixed site header.
+
+    The same folder exports `readScrollProgress`, the pure function the hook uses, for tests or your own scroll code.
+
+    <br />
+
+    ## **Usage**
+
+    <CodeBlock code={`
+      import { useRef, type FC } from 'react'
+      import { useScrollProgress } from '@clera/ui/hooks'
+
+      interface StepsProps {
+        steps: string[]
+      }
+
+      const Steps: FC<StepsProps> = ({ steps }) => {
+        const ref = useRef<HTMLDivElement>(null)
+        const progress = useScrollProgress(ref, { offsetTop: 64 })
+        const active = Math.min(steps.length - 1, Math.floor(progress * steps.length))
+
+        return (
+          <section ref={ref} style={{ height: '300vh' }}>
+            <ol className="sticky top-16">
+              {steps.map((step, index) => (
+                <li key={step} aria-current={index === active ? 'step' : undefined}>
+                  {step}
+                </li>
+              ))}
+            </ol>
+          </section>
+        )
+      }
+    `} />
+
+    <br />
+
+    ## **Examples**
+
+    ### **Default**
+
+    Scroll the page. The card stays pinned while the steps light up one by one.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ScrollProgressStories.Default} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          const ref = useRef<HTMLDivElement>(null)
+          const progress = useScrollProgress(ref)
+
+          <div ref={ref} className="h-[300vh]">
+            <div className="sticky top-0 h-screen">
+              <div style={{ transform: \`scaleX(\${progress})\` }} />
+            </div>
+          </div>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **API**
+
+    ### **useScrollProgress**
+
+    <CodeBlock code={`
+      useScrollProgress(ref: RefObject<Element | null>, options?: UseScrollProgressOptions): number
+    `} />
+
+    #### **Options**
+
+    <PropsTable
+      argTypes={{
+        "offsetTop": {"description": "Pixels from the top of the screen where progress starts, like the height of a sticky header.", "table": {"type": {"summary": "number"}, "defaultValue": {"summary": "0"}}},
+      }}
+    />
+
+    #### **Returns**
+
+    <PropsTable
+      argTypes={{
+        "returns": {"description": "How far the page has scrolled through the element, from `0` to `1`.", "table": {"type": {"summary": "number"}}},
+      }}
+    />
+
+    ### **readScrollProgress**
+
+    <CodeBlock code={`
+      readScrollProgress(rect: { top: number, height: number }, viewportHeight: number, offsetTop?: number): number
+    `} />
+
+    The pure version of the math. An element shorter than the screen reads `0` before its top reaches `offsetTop` and `1` after.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "purpose-and-context", label: "Purpose and Context" },
+        { id: "usage", label: "Usage" },
+        { id: "examples", label: "Examples", children: [{ id: "default", label: "Default" }] },
+        {
+          id: "api",
+          label: "API",
+          children: [
+            { id: "usescrollprogress", label: "useScrollProgress" },
+            { id: "readscrollprogress", label: "readScrollProgress" }
+          ]
+        }
+      ]}
+    />
+  </div>
+</DocsLayout>
