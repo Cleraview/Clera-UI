@@ -22,6 +22,7 @@ export const BentoSection: React.FC = () => {
   return (
     <Reveal
       as="section"
+      id="foundations"
       aria-labelledby="bento-title"
       offset={80}
       className="mx-auto max-w-6xl px-space-md py-space-4xl"

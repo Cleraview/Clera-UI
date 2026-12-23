@@ -163,6 +163,7 @@ const Ledger: React.FC = () => (
 export const WhatsNewSection: React.FC = () => (
   <CursorArea
     label="You"
+    id="whats-new"
     aria-labelledby="whats-new-title"
     data-theme="dark"
     className="bg-ds-elevation-surface-sunken text-ds-default"

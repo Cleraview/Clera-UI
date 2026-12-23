@@ -9,7 +9,7 @@ const WASH =
   'bg-[radial-gradient(45%_70%_at_100%_0%,color-mix(in_oklab,var(--chart-ds-categorical-2)_14%,transparent),transparent),radial-gradient(45%_70%_at_0%_100%,color-mix(in_oklab,var(--chart-ds-categorical-1)_14%,transparent),transparent),radial-gradient(40%_60%_at_40%_0%,color-mix(in_oklab,var(--chart-ds-categorical-5)_10%,transparent),transparent)]'
 
 export const ChartsBand: React.FC = () => (
-  <section aria-labelledby="charts-band-title">
+  <section id="charts" aria-labelledby="charts-band-title">
     <div className={`relative overflow-hidden bg-ds-elevation-surface ${WASH}`}>
       <div className="relative mx-auto grid max-w-6xl items-center gap-space-2xl px-space-md py-space-4xl lg:min-h-[36rem] lg:grid-cols-[1fr_26rem] lg:gap-20">
         <div className="relative h-[24rem] lg:h-[30rem]">

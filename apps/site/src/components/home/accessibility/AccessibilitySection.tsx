@@ -213,6 +213,7 @@ export const AccessibilitySection: React.FC = () => {
   return (
     <Reveal
       as="section"
+      id="accessibility"
       aria-labelledby="a11y-band-title"
       className="mx-auto max-w-6xl px-space-md py-24 lg:pt-32 lg:pb-16"
     >

@@ -129,6 +129,7 @@ export const ShowcasesSection: React.FC = () => {
 
   return (
     <section
+      id="showcases"
       aria-labelledby={`${id}-title`}
       onFocus={onFocus}
       className="mx-auto max-w-6xl px-space-md py-24 lg:pt-16 lg:pb-32"

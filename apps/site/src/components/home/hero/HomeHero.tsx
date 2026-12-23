@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import type React from 'react'
+import { FiArrowRight } from 'react-icons/fi'
 import { Button } from '@clera/ui'
 import { sections, startHref } from '~/content/sections'
 import { HeroMotionProvider, HeroPauseButton } from './HeroMotion'
@@ -14,6 +15,7 @@ export const HomeHero: React.FC<{ children?: React.ReactNode }> = ({
 
   return (
     <section
+      id="home-hero"
       aria-labelledby="home-title"
       className="relative isolate overflow-clip"
     >
@@ -35,18 +37,28 @@ export const HomeHero: React.FC<{ children?: React.ReactNode }> = ({
           </p>
           <div className="mt-space-xl flex flex-wrap justify-center gap-space-sm">
             {startHref ? (
-              <Button asChild variant="primary" rounded="full" size="lg">
+              <Button
+                asChild
+                variant="primary"
+                rounded="full"
+                size="lg"
+                className="decoration-from-font underline-offset-4 hover:underline focus-visible:underline"
+              >
                 <Link href={`/${startHref}/`}>Get started</Link>
               </Button>
             ) : null}
             {components ? (
               <Button
-                asChild
-                variant="outlineSecondary"
-                rounded="full"
+                href={components.href}
+                variant="outlineNeutral"
+                hoverFill="neutral"
                 size="lg"
+                rounded="full"
+                icon={<FiArrowRight />}
+                iconPosition="right"
+                iconTone="default"
               >
-                <Link href={components.href}>Browse components</Link>
+                Browse components
               </Button>
             ) : null}
           </div>

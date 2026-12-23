@@ -1,0 +1,2 @@
+export const WASH =
+  'bg-[radial-gradient(40%_60%_at_0%_0%,color-mix(in_oklab,var(--chart-ds-categorical-4)_14%,transparent),transparent),radial-gradient(45%_70%_at_0%_100%,color-mix(in_oklab,var(--chart-ds-categorical-3)_14%,transparent),transparent),radial-gradient(40%_60%_at_100%_100%,color-mix(in_oklab,var(--chart-ds-categorical-2)_12%,transparent),transparent),radial-gradient(40%_50%_at_60%_0%,color-mix(in_oklab,var(--chart-ds-categorical-1)_10%,transparent),transparent)]'
