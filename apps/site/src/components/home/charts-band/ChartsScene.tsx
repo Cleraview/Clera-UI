@@ -8,6 +8,7 @@ import { WINDOW, WindowBar } from '~/components/home/scene/chrome'
 import { useScene } from '~/components/home/scene/useScene'
 import type { SceneProps, SceneScript } from '~/components/home/scene/useScene'
 import './charts-band.style.css'
+import { linePoints } from './_utils/linePoints'
 
 type ChartType = 'bar' | 'line' | 'donut'
 
@@ -127,12 +128,6 @@ const BarChart: React.FC<{ hover: number | null }> = ({ hover }) => (
     ))}
   </div>
 )
-
-const linePoints = (values: number[]) =>
-  values.map((value, index) => [
-    (index / (values.length - 1)) * 100,
-    100 - value,
-  ])
 
 const LineChart: React.FC<{ hover: number | null }> = ({ hover }) => {
   const series = [

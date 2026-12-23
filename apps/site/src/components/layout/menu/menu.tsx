@@ -1,4 +1,5 @@
 import type { NavigationMenuItemDef } from '@clera/ui'
+import { docGroup, docLink } from './_utils/links'
 import {
   AssistantPreview,
   BarPreview,
@@ -17,16 +18,6 @@ import {
 const AI_WASH =
   'bg-[radial-gradient(45%_80%_at_0%_0%,color-mix(in_oklab,var(--chart-ds-categorical-2)_16%,transparent),transparent),radial-gradient(40%_90%_at_100%_0%,color-mix(in_oklab,var(--chart-ds-categorical-5)_14%,transparent),transparent),radial-gradient(45%_80%_at_70%_100%,color-mix(in_oklab,var(--chart-ds-categorical-6)_14%,transparent),transparent),radial-gradient(35%_70%_at_20%_100%,color-mix(in_oklab,var(--chart-ds-categorical-1)_10%,transparent),transparent)]'
 
-const link = (prefix: string, title: string) => ({
-  title,
-  href: `/${prefix}/${title.toLowerCase().replace(/\s+/g, '-')}/`,
-})
-
-const group = (prefix: string, title: string, names: string[]) => ({
-  title,
-  items: names.map(name => link(prefix, name)),
-})
-
 export const MENU: NavigationMenuItemDef[] = [
   { label: 'Foundations', href: '/foundations/colors/' },
   {
@@ -35,14 +26,14 @@ export const MENU: NavigationMenuItemDef[] = [
     groupsTitle: 'Components',
     itemsTitle: 'Featured',
     groups: [
-      group('components', 'Form', ['Input', 'Select', 'Checkbox', 'Switch']),
-      group('components', 'Overlays', [
+      docGroup('components', 'Form', ['Input', 'Select', 'Checkbox', 'Switch']),
+      docGroup('components', 'Overlays', [
         'Dialog',
         'Drawer',
         'Popover',
         'Tooltip',
       ]),
-      group('components', 'Feedback', [
+      docGroup('components', 'Feedback', [
         'Alert',
         'Toast',
         'Progress',
@@ -51,10 +42,10 @@ export const MENU: NavigationMenuItemDef[] = [
       {
         title: 'Navigation',
         items: [
-          link('components/navigation', 'Breadcrumb'),
-          link('components/navigation', 'Pagination'),
+          docLink('components/navigation', 'Breadcrumb'),
+          docLink('components/navigation', 'Pagination'),
           { title: 'Navigation Menu', href: '/components/navigation/menu/' },
-          link('components', 'Command'),
+          docLink('components', 'Command'),
         ],
       },
     ],
@@ -86,10 +77,10 @@ export const MENU: NavigationMenuItemDef[] = [
     groupsTitle: 'Charts',
     itemsTitle: 'Featured',
     groups: [
-      group('charts', 'Comparison', ['Bar', 'Polar Bar', 'Radar']),
-      group('charts', 'Trends', ['Line', 'Multi X Line', 'Line Panels']),
-      group('charts', 'Composition', ['Pie', 'Combo']),
-      group('charts', 'Distribution', ['Scatter', 'Line Matrix']),
+      docGroup('charts', 'Comparison', ['Bar', 'Polar Bar', 'Radar']),
+      docGroup('charts', 'Trends', ['Line', 'Multi X Line', 'Line Panels']),
+      docGroup('charts', 'Composition', ['Pie', 'Combo']),
+      docGroup('charts', 'Distribution', ['Scatter', 'Line Matrix']),
     ],
     footer: { label: 'View all charts', href: '/charts/' },
     items: [
@@ -120,10 +111,10 @@ export const MENU: NavigationMenuItemDef[] = [
     groupsTitle: 'Clera AI',
     itemsTitle: 'Featured',
     groups: [
-      group('ai', 'Conversation', ['Chat', 'Message', 'Suggestions']),
-      group('ai', 'Input', ['Prompt Input', 'Attachments', 'Voice Input']),
-      group('ai', 'Output', ['Streaming Response', 'Reasoning', 'Sources']),
-      group('ai', 'Agents', ['Tool Call', 'Task List', 'Approval']),
+      docGroup('ai', 'Conversation', ['Chat', 'Message', 'Suggestions']),
+      docGroup('ai', 'Input', ['Prompt Input', 'Attachments', 'Voice Input']),
+      docGroup('ai', 'Output', ['Streaming Response', 'Reasoning', 'Sources']),
+      docGroup('ai', 'Agents', ['Tool Call', 'Task List', 'Approval']),
     ],
     footer: { label: 'View all AI components', href: '/ai/' },
     items: [
@@ -175,12 +166,3 @@ export const MENU: NavigationMenuItemDef[] = [
     ],
   },
 ]
-
-export const isSectionActive = (
-  pathname: string,
-  section: NavigationMenuItemDef
-) => {
-  const hrefs = [section.href, ...(section.items ?? []).map(item => item.href)]
-  const prefix = pathname.split('/')[1]
-  return Boolean(prefix) && hrefs.some(href => href?.split('/')[1] === prefix)
-}

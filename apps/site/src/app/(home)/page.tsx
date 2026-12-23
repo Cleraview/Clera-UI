@@ -9,10 +9,13 @@ import { AccessibilitySection } from '~/components/home/accessibility/Accessibil
 import { ShowcasesSection } from '~/components/home/showcases/ShowcasesSection'
 import { WhatsNewSection } from '~/components/home/whats-new/WhatsNewSection'
 import { ClosingSection } from '~/components/home/closing/ClosingSection'
+import { JsonLd } from '~/components/seo/JsonLd'
+import { homeStructuredData } from '~/config/structuredData'
 
 export default function Home() {
   return (
     <main id="main">
+      <JsonLd data={homeStructuredData} />
       <HomeHero>
         <HeroCanvas />
       </HomeHero>

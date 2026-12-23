@@ -3,6 +3,7 @@ import type React from 'react'
 import { FiGithub } from 'react-icons/fi'
 import { cn } from '@clera/ui/utils'
 import site from '@ui/config/site'
+import { CookieSettingsButton } from '~/components/consent'
 import { SiteLogo } from '~/components/layout/SiteLogo'
 import { focusRing, iconButton } from '~/components/layout/styles'
 
@@ -115,7 +116,12 @@ export const SiteFooter: React.FC = () => (
           © 2026 Cleraview. Built by{' '}
           <span className="font-semibold text-ds-default">Ferdi Ardiansa</span>.
         </p>
-        <p>Released under the MIT License.</p>
+        <div className="flex flex-wrap items-center gap-x-space-lg gap-y-space-xs">
+          <CookieSettingsButton
+            className={cn(LINK, 'text-body-sm hover:no-underline')}
+          />
+          <p>Released under the MIT License.</p>
+        </div>
       </div>
     </div>
   </footer>

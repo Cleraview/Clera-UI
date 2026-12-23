@@ -61,6 +61,16 @@ const storiesTitle = file => {
   return source.match(/title:\s*['"`]([^'"`]+)['"`]/)?.[1]
 }
 
+const introOf = source => {
+  const lines = source.split('\n').map(line => line.trim())
+  const heading = lines.findIndex(line => /^# /.test(line))
+  if (heading < 0) return undefined
+  const intro = lines
+    .slice(heading + 1)
+    .find(line => line && !line.startsWith('<') && !line.startsWith('#'))
+  return intro?.replace(/[*_`]/g, '')
+}
+
 export const readPage = file => {
   const source = fs.readFileSync(file, 'utf8')
   const stories = {}
@@ -83,6 +93,7 @@ export const readPage = file => {
   return {
     title,
     slug: slugOf(title),
+    description: introOf(source),
     file,
     stories: [
       ...(primary ? [primary] : []),
@@ -135,7 +146,11 @@ const main = () => {
 
   fs.mkdirSync(CONTENT_DIR, { recursive: true })
 
-  const index = pages.map(({ title, slug }) => ({ title, slug }))
+  const index = pages.map(({ title, slug, description }) => ({
+    title,
+    slug,
+    description: description ?? '',
+  }))
   writeIfChanged(
     path.join(CONTENT_DIR, 'index.generated.ts'),
     `export const pages = ${JSON.stringify(index, null, 2)} as const\n`
