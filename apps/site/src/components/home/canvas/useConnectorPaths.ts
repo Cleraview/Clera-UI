@@ -8,19 +8,32 @@ export interface Connector {
   end: { x: number; y: number }
 }
 
-const measure = (stage: HTMLElement, edges: Array<[string, string]>) => {
-  const box = stage.getBoundingClientRect()
-  const card = (id: string) =>
-    stage
-      .querySelector(`[data-demo-frame="${id}"] > div`)
-      ?.getBoundingClientRect()
+const offsetIn = (el: HTMLElement, root: HTMLElement) => {
+  let x = 0
+  let y = 0
+  let node: HTMLElement | null = el
+  while (node && node !== root) {
+    x += node.offsetLeft
+    y += node.offsetTop
+    node = node.offsetParent as HTMLElement | null
+  }
+  return { x, y, width: el.offsetWidth, height: el.offsetHeight }
+}
+
+const measure = (root: HTMLElement, edges: Array<[string, string]>) => {
+  const card = (id: string) => {
+    const el = root.querySelector<HTMLElement>(
+      `[data-demo-frame="${id}"] > div`
+    )
+    return el ? offsetIn(el, root) : null
+  }
 
   return edges.flatMap<Connector>(([from, to]) => {
     const a = card(from)
     const b = card(to)
     if (!a || !b) return []
-    const start = { x: a.right - box.left, y: a.top + a.height / 2 - box.top }
-    const end = { x: b.left - box.left, y: b.top + b.height / 2 - box.top }
+    const start = { x: a.x + a.width, y: a.y + a.height / 2 }
+    const end = { x: b.x, y: b.y + b.height / 2 }
     const bend = Math.max(40, (end.x - start.x) / 2)
     return [
       {
@@ -34,22 +47,22 @@ const measure = (stage: HTMLElement, edges: Array<[string, string]>) => {
 }
 
 export const useConnectorPaths = (
-  stage: React.RefObject<HTMLDivElement | null>,
+  root: React.RefObject<HTMLDivElement | null>,
   edges: Array<[string, string]>
 ) => {
   const [connectors, setConnectors] = useState<Connector[]>([])
 
   useEffect(() => {
-    const el = stage.current
+    const el = root.current
     if (!el) return
     const update = () => setConnectors(measure(el, edges))
     const observer = new ResizeObserver(update)
     observer.observe(el)
-    el.querySelectorAll('[data-demo-frame]').forEach(frame =>
-      observer.observe(frame)
+    el.querySelectorAll('[data-demo-frame] > div').forEach(card =>
+      observer.observe(card)
     )
     return () => observer.disconnect()
-  }, [stage, edges])
+  }, [root, edges])
 
   return connectors
 }

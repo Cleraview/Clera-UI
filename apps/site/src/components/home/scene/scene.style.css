@@ -1,0 +1,3 @@
+.scene:not([data-running]) * {
+  animation-play-state: paused !important;
+}

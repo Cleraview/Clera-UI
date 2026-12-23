@@ -12,3 +12,7 @@
     stroke-dashoffset: calc(var(--ribbon-offset) - 100px);
   }
 }
+
+.ai-ribbon:not([data-visible]) path {
+  animation-play-state: paused;
+}

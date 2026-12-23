@@ -154,7 +154,6 @@
   }
 }
 
-.bento:not([data-inview]) .mp-anim,
 .reveal:not([data-inview]) .mp-anim {
   animation-play-state: paused;
 }

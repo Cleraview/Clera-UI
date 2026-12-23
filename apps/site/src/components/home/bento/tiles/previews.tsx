@@ -57,11 +57,11 @@ export const AiPreview: React.FC = () => (
   <div className="absolute inset-0 flex items-center justify-center pr-space-lg pb-space-lg">
     <span className="relative">
       <FiNavigation2
-        className="mp-anim mp-rise absolute -top-space-xl -left-space-lg size-9 -rotate-45 fill-ds-neutral-bold stroke-ds-inverse text-ds-default"
+        className="mp-anim mp-rise absolute -top-space-xl left-space-xs size-9 -rotate-45 overflow-visible fill-ds-neutral-bold stroke-ds-inverse text-ds-default"
         style={delay(300)}
       />
       <span className="mp-anim mp-rise block rounded-full bg-[conic-gradient(from_120deg,var(--chart-ds-categorical-1),var(--chart-ds-categorical-2),var(--chart-ds-categorical-3),var(--chart-ds-categorical-1))] p-[3px]">
-        <span className="block rounded-full bg-ds-neutral-bold px-space-lg py-space-sm text-heading-2xl text-ds-inverse">
+        <span className="block rounded-full bg-ds-neutral-bold px-space-lg py-space-sm text-heading-2xl whitespace-nowrap text-ds-inverse lg:px-space-md lg:text-heading-xl xl:px-space-lg xl:text-heading-2xl">
           Clera AI
         </span>
       </span>
