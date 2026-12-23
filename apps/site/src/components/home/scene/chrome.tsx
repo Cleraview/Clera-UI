@@ -1,12 +1,7 @@
 import type React from 'react'
 import type { IconType } from 'react-icons'
-import {
-  FiBarChart2,
-  FiGrid,
-  FiLayers,
-  FiSettings,
-  FiUsers,
-} from 'react-icons/fi'
+import { FiBarChart2, FiLayers, FiSettings, FiUsers } from 'react-icons/fi'
+import { LuHouse } from 'react-icons/lu'
 import { cn } from '@clera/ui/utils'
 
 export const WINDOW =
@@ -32,7 +27,7 @@ export const WindowBar: React.FC<{
 )
 
 const NAV: [string, IconType][] = [
-  ['grid', FiGrid],
+  ['home', LuHouse],
   ['charts', FiBarChart2],
   ['people', FiUsers],
   ['settings', FiSettings],
