@@ -28,7 +28,7 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body>
+      <body className="flex min-h-dvh flex-col">
         <SiteChrome>{children}</SiteChrome>
       </body>
     </html>

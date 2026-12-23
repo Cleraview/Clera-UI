@@ -2,14 +2,16 @@ import type React from 'react'
 import { FiArrowRight } from 'react-icons/fi'
 import { Button } from '@clera/ui'
 import { Reveal } from '~/components/home/reveal/Reveal'
+import { WASH } from '~/components/home/wash'
 import { AiRibbons } from './AiRibbons'
 import './design-for-ai.style.css'
 
-const WASH =
-  'bg-[radial-gradient(40%_60%_at_0%_0%,color-mix(in_oklab,var(--chart-ds-categorical-4)_14%,transparent),transparent),radial-gradient(45%_70%_at_0%_100%,color-mix(in_oklab,var(--chart-ds-categorical-3)_14%,transparent),transparent),radial-gradient(40%_60%_at_100%_100%,color-mix(in_oklab,var(--chart-ds-categorical-2)_12%,transparent),transparent),radial-gradient(40%_50%_at_60%_0%,color-mix(in_oklab,var(--chart-ds-categorical-1)_10%,transparent),transparent)]'
-
 export const DesignForAiSection: React.FC = () => (
-  <section aria-labelledby="ai-band-title" className="mt-space-4xl">
+  <section
+    id="design-for-ai"
+    aria-labelledby="ai-band-title"
+    className="mt-space-4xl"
+  >
     <div className={`relative overflow-hidden bg-ds-elevation-surface ${WASH}`}>
       <AiRibbons />
       <div className="relative mx-auto max-w-6xl px-space-md pt-space-4xl pb-space-4xl md:pb-64 lg:flex lg:min-h-[30rem] lg:items-center lg:pb-space-4xl">

@@ -342,6 +342,7 @@ export const StepsSection: React.FC = () => {
   return (
     <Reveal
       as="section"
+      id="getting-started"
       aria-labelledby="steps-title"
       className="overflow-x-clip"
     >
