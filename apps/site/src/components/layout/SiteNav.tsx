@@ -46,9 +46,7 @@ export const SiteNav: React.FC = () => {
       <div
         className={cn(
           'mx-auto flex h-(--site-header-height) items-center gap-space-sm lg:gap-space-xl',
-          docs
-            ? 'max-w-[1440px] pr-space-xl pl-space-md lg:pr-space-3xl'
-            : 'max-w-6xl px-space-md'
+          docs ? 'px-space-md lg:px-8' : 'max-w-6xl px-space-md'
         )}
       >
         <Link
@@ -68,9 +66,7 @@ export const SiteNav: React.FC = () => {
           layout="mega"
           variant="elevated"
           classNames={{
-            container: docs
-              ? 'max-w-[1440px] pr-space-xl pl-space-md lg:pr-space-3xl'
-              : 'max-w-6xl px-space-md',
+            container: docs ? 'px-space-md lg:px-8' : 'max-w-6xl px-space-md',
           }}
           className="hidden lg:block"
         />

@@ -61,9 +61,9 @@ const LINK = cn(
   focusRing
 )
 
-export const SiteFooter: React.FC = () => (
+export const SiteFooter: React.FC<{ wide?: boolean }> = ({ wide }) => (
   <footer className="border-t border-ds-default bg-ds-elevation-surface">
-    <div className="mx-auto max-w-6xl px-space-md">
+    <div className={cn('mx-auto px-space-md', wide ? 'lg:px-8' : 'max-w-6xl')}>
       <div className="grid gap-space-2xl py-16 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,3fr)] lg:gap-16 lg:py-20">
         <div className="flex flex-col items-start gap-space-md">
           <Link
