@@ -644,20 +644,14 @@ To compare values across categories.
 
     <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
 
-    <br />
-
     ## **Import**
 
     <DocInfo importStatement={`import { Bar } from '@clera/charts'`} sourcePath={`components/bar`} extPath="charts" />
-
-    <br />
 
     ## **API**
 
     Below is a comprehensive list of all the props available for the Bar component, along with their types, default values, and descriptions.
     <PropsTable />
-
-    <br />
 
     ## **Accessibility**
 
@@ -666,8 +660,6 @@ To compare values across categories.
     -   **Color**: colors come from tokens that meet contrast in light and dark. Do not rely on color alone to tell series apart, keep the legend and labels on.
     -   **Tooltips**: tooltips follow the pointer, so keep anything essential out of them and in the text around the chart.
     -   **Motion**: set `animate={false}` when people prefer reduced motion.
-
-    <br />
 
     ## **FAQ**
 
@@ -678,8 +670,6 @@ To compare values across categories.
         <Bar showValueAxis data={data} />
         <Bar showValueAxis gridLines={false} data={data} />
       `} />
-
-    <br />
 
     #### **How do I render grouped bars with a legend?**
 
@@ -696,8 +686,6 @@ To compare values across categories.
         />
       `} />
 
-    <br />
-
     #### **How do I recolor individual bars?**
 
     Colors resolve in this order: a custom `color` on the datum/series → its `variant` (a token) → the chart `palette` (token default). So use `variant` to stay on-token, switch the whole chart to `palette="categorical"`, or pass a raw `color` for a one-off.
@@ -709,8 +697,6 @@ To compare values across categories.
           ]}
         />
       `} />
-
-    <br />
 
     #### **How do I create a stacked bar chart?**
 
@@ -727,8 +713,6 @@ To compare values across categories.
         />
       `} />
 
-    <br />
-
     #### **How do I show a background rail behind each bar?**
 
     Set `showTrack` for a faint full-length rail (great for usage/quota meters). Pair it with `max` for a meaningful 100%, and override the rail color with `trackColor` if needed (it defaults to a theme token).
@@ -741,8 +725,6 @@ To compare values across categories.
         />
       `} />
 
-    <br />
-
     #### **How do I add a target or average line?**
 
     Pass `referenceLine={{ value, label? }}`. The label renders as a pill positioned at the end of the line so it never overlaps the bar color, and it stays horizontal in both orientations.
@@ -750,16 +732,12 @@ To compare values across categories.
         <Bar referenceLine={{ value: 55000, label: 'Target' }} data={data} />
       `} />
 
-    <br />
-
     #### **How do I format values as currency or percentages?**
 
     Provide a `formatValue` callback. It is applied consistently to bar labels, value-axis ticks, the reference line, and the tooltip.
     <CodeBlock language="tsx" code={`
         <Bar formatValue={(v) => '$' + (v / 1000).toFixed(1) + 'k'} data={data} />
       `} />
-
-    <br />
 
     #### **How do I react to bar clicks or hover?**
 
@@ -772,8 +750,6 @@ To compare values across categories.
           onBarLeave={() => setActive(null)}
         />
       `} />
-
-    <br />
 
     #### **How do I access the ECharts instance directly?**
 
@@ -788,8 +764,6 @@ To compare values across categories.
         />
       `} />
 
-    <br />
-
     #### **How do I show loading and empty states?**
 
     Set `loading` to overlay a spinner while data is being fetched. When `data` is empty, a centered `emptyMessage` is shown instead of the chart.
@@ -797,8 +771,6 @@ To compare values across categories.
         <Bar loading data={data} />
         <Bar data={[]} emptyMessage="No revenue yet" />
       `} />
-
-    <br />
 
     #### **Does the chart adapt to light and dark themes?**
 
@@ -833,8 +805,6 @@ To compare values across categories.
     -   Ranking items, like the most visited pages.
     -   Showing a value per period when there are only a few periods.
 
-    <br />
-
     ## **Where it fits**
 
     ### **Dashboard card**
@@ -849,15 +819,11 @@ To compare values across categories.
       <TopPagesScene />
     </UsageScene>
 
-    <br />
-
     ## **When not to use**
 
     -   For a trend over many periods. Use `Line`.
     -   For parts of a whole. Use `Pie` when there are only a few parts.
     -   For a single number. Show it as text with a small label.
-
-    <br />
 
     ## **Do and Don't**
 
@@ -893,8 +859,6 @@ To compare values across categories.
         <RainbowPreview />
       </Dont>
     </DoDont>
-
-    <br />
 
     ## **Guidelines**
 

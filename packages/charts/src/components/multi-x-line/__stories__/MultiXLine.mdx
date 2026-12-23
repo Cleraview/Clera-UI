@@ -124,20 +124,14 @@ To compare series that don't share an x-axis.
 
     <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
 
-    <br />
-
     ## **Import**
 
     <DocInfo importStatement={`import { MultiXLine } from '@clera/charts'`} sourcePath={`components/multi-x-line`} extPath="charts" />
-
-    <br />
 
     ## **API**
 
     Below is a comprehensive list of all the props available for the MultiXLine component, along with their types, default values, and descriptions.
     <PropsTable />
-
-    <br />
 
     ## **Accessibility**
 
@@ -146,8 +140,6 @@ To compare series that don't share an x-axis.
     -   **Color**: colors come from tokens that meet contrast in light and dark. Do not rely on color alone to tell series apart, keep the legend and labels on.
     -   **Tooltips**: tooltips follow the pointer, so keep anything essential out of them and in the text around the chart.
     -   **Motion**: set `animate={false}` when people prefer reduced motion.
-
-    <br />
 
     ## **FAQ**
 
@@ -163,8 +155,6 @@ To compare series that don't share an x-axis.
         />
       `} />
 
-    <br />
-
     #### **How do I color each axis?**
 
     Set `color` on the axis (or a `variant`/`color` on its series). The x-axis line, its labels, and the series all pick up that color so the two axes stay distinguishable.
@@ -176,8 +166,6 @@ To compare series that don't share an x-axis.
           ]}
         />
       `} />
-
-    <br />
 
     #### **Does the chart adapt to light and dark themes?**
 
@@ -211,8 +199,6 @@ To compare series that don't share an x-axis.
     -   This year against last year, month by month.
     -   This launch against the last launch, day by day.
 
-    <br />
-
     ## **Where it fits**
 
     ### **Year over year**
@@ -221,14 +207,10 @@ To compare series that don't share an x-axis.
       <YearOverYearScene />
     </UsageScene>
 
-    <br />
-
     ## **When not to use**
 
     -   For series over the same dates. Use `Line`.
     -   For measures with different units. Use `LinePanels` or `Combo`.
-
-    <br />
 
     ## **Do and Don't**
 
@@ -242,8 +224,6 @@ To compare series that don't share an x-axis.
         <MismatchedPeriodsPreview />
       </Dont>
     </DoDont>
-
-    <br />
 
     ## **Guidelines**
 

@@ -204,20 +204,14 @@ To compare many small trends at once.
 
     <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
 
-    <br />
-
     ## **Import**
 
     <DocInfo importStatement={`import { LineMatrix } from '@clera/charts'`} sourcePath={`components/line-matrix`} extPath="charts" />
-
-    <br />
 
     ## **API**
 
     Below is a comprehensive list of all the props available for the LineMatrix component, along with their types, default values, and descriptions.
     <PropsTable />
-
-    <br />
 
     ## **Accessibility**
 
@@ -226,8 +220,6 @@ To compare many small trends at once.
     -   **Color**: colors come from tokens that meet contrast in light and dark. Do not rely on color alone to tell series apart, keep the legend and labels on.
     -   **Tooltips**: tooltips follow the pointer, so keep anything essential out of them and in the text around the chart.
     -   **Motion**: set `animate={false}` when people prefer reduced motion.
-
-    <br />
 
     ## **FAQ**
 
@@ -242,8 +234,6 @@ To compare many small trends at once.
         />
       `} />
 
-    <br />
-
     #### **How do I color cells by direction?**
 
     Set `colorByTrend` and each cell turns green if its line ended up over the data and red if it ended down. Override any single cell with its own `color` or `variant`.
@@ -251,16 +241,12 @@ To compare many small trends at once.
         <LineMatrix columns={cols} rows={rows} cells={cells} colorByTrend />
       `} />
 
-    <br />
-
     #### **How do I zoom a long series?**
 
     Turn on `zoom` for a single shared dataZoom slider (plus scroll/drag) that scrubs the x range of **every** cell at once, so the whole grid stays in sync.
     <CodeBlock language="tsx" code={`
         <LineMatrix columns={cols} rows={rows} cells={cells} zoom />
       `} />
-
-    <br />
 
     #### **How do I use real timestamps?**
 
@@ -273,8 +259,6 @@ To compare many small trends at once.
           formatX={(v) => new Date(v).toLocaleDateString()}
         />
       `} />
-
-    <br />
 
     #### **Does the chart adapt to light and dark themes?**
 
@@ -308,8 +292,6 @@ To compare many small trends at once.
     -   The same metrics across regions, teams or products.
     -   Spotting which cells go up and which go down, with `colorByTrend`.
 
-    <br />
-
     ## **Where it fits**
 
     ### **Regional review**
@@ -318,15 +300,11 @@ To compare many small trends at once.
       <RegionMetricsScene />
     </UsageScene>
 
-    <br />
-
     ## **When not to use**
 
     -   When people need exact values. Use a table.
     -   For one or two trends. Use `Line`.
     -   For trends that need to be compared on the same scale point by point. Use `LinePanels` or `Line`.
-
-    <br />
 
     ## **Do and Don't**
 
@@ -340,8 +318,6 @@ To compare many small trends at once.
         <HugeGridPreview />
       </Dont>
     </DoDont>
-
-    <br />
 
     ## **Guidelines**
 

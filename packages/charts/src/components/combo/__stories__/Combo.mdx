@@ -239,20 +239,14 @@ To overlay different series types on a shared category axis.
 
     <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
 
-    <br />
-
     ## **Import**
 
     <DocInfo importStatement={`import { Combo } from '@clera/charts'`} sourcePath={`components/combo`} extPath="charts" />
-
-    <br />
 
     ## **API**
 
     Below is a comprehensive list of all the props available for the Combo component, along with their types, default values, and descriptions.
     <PropsTable />
-
-    <br />
 
     ## **Accessibility**
 
@@ -261,8 +255,6 @@ To overlay different series types on a shared category axis.
     -   **Color**: colors come from tokens that meet contrast in light and dark. Do not rely on color alone to tell series apart, keep the legend and labels on.
     -   **Tooltips**: tooltips follow the pointer, so keep anything essential out of them and in the text around the chart.
     -   **Motion**: set `animate={false}` when people prefer reduced motion.
-
-    <br />
 
     ## **FAQ**
 
@@ -283,8 +275,6 @@ To overlay different series types on a shared category axis.
         />
       `} />
 
-    <br />
-
     #### **How do I make a smooth or filled line?**
 
     Use `type: 'line'` with `smooth: true`, or `type: 'area'` for a translucent fill under the line.
@@ -294,8 +284,6 @@ To overlay different series types on a shared category axis.
           series={[{ name: 'Active', type: 'area', smooth: true, data }]}
         />
       `} />
-
-    <br />
 
     #### **How do I access the ECharts instance?**
 
@@ -329,8 +317,6 @@ To overlay different series types on a shared category axis.
     -   Revenue as bars with margin as a line.
     -   Orders as bars with the conversion rate as a line.
 
-    <br />
-
     ## **Where it fits**
 
     ### **Finance overview**
@@ -339,14 +325,10 @@ To overlay different series types on a shared category axis.
       <RevenueMarginScene />
     </UsageScene>
 
-    <br />
-
     ## **When not to use**
 
     -   For two measures with the same unit. Use grouped `Bar` or `Line` with two series.
     -   For more than two or three measures. Split them into separate charts or `LinePanels`.
-
-    <br />
 
     ## **Do and Don't**
 
@@ -360,8 +342,6 @@ To overlay different series types on a shared category axis.
         <SharedAxisPreview />
       </Dont>
     </DoDont>
-
-    <br />
 
     ## **Guidelines**
 

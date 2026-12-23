@@ -120,20 +120,14 @@ To correlate several series on different scales.
 
     <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
 
-    <br />
-
     ## **Import**
 
     <DocInfo importStatement={`import { LinePanels } from '@clera/charts'`} sourcePath={`components/line-panels`} extPath="charts" />
-
-    <br />
 
     ## **API**
 
     Below is a comprehensive list of all the props available for the LinePanels component, along with their types, default values, and descriptions.
     <PropsTable />
-
-    <br />
 
     ## **Accessibility**
 
@@ -142,8 +136,6 @@ To correlate several series on different scales.
     -   **Color**: colors come from tokens that meet contrast in light and dark. Do not rely on color alone to tell series apart, keep the legend and labels on.
     -   **Tooltips**: tooltips follow the pointer, so keep anything essential out of them and in the text around the chart.
     -   **Motion**: set `animate={false}` when people prefer reduced motion.
-
-    <br />
 
     ## **FAQ**
 
@@ -159,8 +151,6 @@ To correlate several series on different scales.
         />
       `} />
 
-    <br />
-
     #### **How do I give each panel its own scale and format?**
 
     Every panel takes its own `min`, `max`, and `formatValue`, so a percentage panel and a throughput panel can sit together without sharing an axis.
@@ -173,16 +163,12 @@ To correlate several series on different scales.
         />
       `} />
 
-    <br />
-
     #### **How do I zoom all panels together?**
 
     Turn on `zoom` for a single dataZoom that scrubs every panel’s x range at once (with `zoomSlider={false}` for inside-only scroll/drag). The crosshair is linked across panels automatically.
     <CodeBlock language="tsx" code={`
         <LinePanels zoom panels={panels} />
       `} />
-
-    <br />
 
     #### **Does the chart adapt to light and dark themes?**
 
@@ -216,8 +202,6 @@ To correlate several series on different scales.
     -   Server metrics like CPU, memory and requests over the same hours.
     -   Weather data like rainfall and temperature over the same days.
 
-    <br />
-
     ## **Where it fits**
 
     ### **Monitoring**
@@ -226,14 +210,10 @@ To correlate several series on different scales.
       <ServerHealthScene />
     </UsageScene>
 
-    <br />
-
     ## **When not to use**
 
     -   For series with the same unit. Put them in one `Line`.
     -   For trends over different ranges. Use `MultiXLine` or separate charts.
-
-    <br />
 
     ## **Do and Don't**
 
@@ -247,8 +227,6 @@ To correlate several series on different scales.
         <SqueezedLinePreview />
       </Dont>
     </DoDont>
-
-    <br />
 
     ## **Guidelines**
 
