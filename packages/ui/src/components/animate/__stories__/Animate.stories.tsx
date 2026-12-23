@@ -12,8 +12,13 @@ import {
   AnimatedNumber,
   BURST_COLORS,
   Burst,
+  RotatingText,
 } from '..'
-import { animatedNumberArgTypes, burstArgTypes } from './animateArgTypes'
+import {
+  animatedNumberArgTypes,
+  burstArgTypes,
+  rotatingTextArgTypes,
+} from './animateArgTypes'
 
 const card =
   'flex h-20 w-40 items-center justify-center rounded-md border border-ds-default bg-ds-elevation-surface text-label-md text-ds-default shadow-(--shadow-ds-elevation-raised)'
@@ -399,6 +404,71 @@ export const RollingNumber: StoryObj<typeof AnimatedNumber> = {
       description: {
         story:
           '`AnimatedNumber` rolls the new value up when it grows and down when it shrinks. `format` turns the number into text, for example with thousands separators or a compact `1.3K`. Set a new `value` in the controls or use the buttons.',
+      },
+    },
+  },
+}
+
+const RotatingDemo = (args: React.ComponentProps<typeof RotatingText>) => {
+  const [run, setRun] = useState(0)
+  return (
+    <div className="flex flex-col items-start gap-space-lg">
+      <h2 className="text-heading-2xl text-ds-default">
+        Ship it <RotatingText key={run} {...args} className="text-ds-primary" />
+      </h2>
+      <Button
+        variant="outline"
+        size="sm"
+        icon={<MdRefresh />}
+        onClick={() => setRun(current => current + 1)}
+      >
+        Replay
+      </Button>
+    </div>
+  )
+}
+
+export const RotatingWords: StoryObj<typeof RotatingText> = {
+  render: args => <RotatingDemo {...args} />,
+  argTypes: {
+    ...rotatingTextArgTypes,
+    words: { ...rotatingTextArgTypes.words, control: 'object' },
+    interval: { ...rotatingTextArgTypes.interval, control: 'number' },
+    duration: { ...rotatingTextArgTypes.duration, control: 'number' },
+    loop: { ...rotatingTextArgTypes.loop, control: 'boolean' },
+    fit: { ...rotatingTextArgTypes.fit, control: 'boolean' },
+    align: {
+      ...rotatingTextArgTypes.align,
+      control: { type: 'inline-radio' },
+      options: ['start', 'center', 'end'],
+    },
+    playing: { ...rotatingTextArgTypes.playing, control: 'boolean' },
+    label: { ...rotatingTextArgTypes.label, control: 'text' },
+  },
+  args: {
+    words: ['fast.', 'themed.', 'consistent.', 'accessible.'],
+    interval: 2000,
+    duration: 650,
+    loop: false,
+    playing: true,
+  },
+  parameters: {
+    controls: {
+      include: [
+        'words',
+        'interval',
+        'duration',
+        'loop',
+        'fit',
+        'align',
+        'playing',
+        'label',
+      ],
+    },
+    docs: {
+      description: {
+        story:
+          '`RotatingText` rolls a list of words up like a slot machine and stops on the last one, or starts over from the first with `loop`. Screen readers hear only the final phrase. Change `key` to play it again, for example when the heading scrolls back into view.',
       },
     },
   },
