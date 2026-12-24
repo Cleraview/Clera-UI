@@ -13,7 +13,8 @@ const DOTS = cn(
 
 export interface ErrorScreenProps {
   code: string
-  lead: string
+  lead?: string
+  message?: string
   scene?: React.ReactNode
   trip?: (digit: number, order: number) => boolean
 }
@@ -21,6 +22,7 @@ export interface ErrorScreenProps {
 export const ErrorScreen: React.FC<ErrorScreenProps> = ({
   code,
   lead,
+  message,
   scene,
   trip,
 }) => (
@@ -42,7 +44,11 @@ export const ErrorScreen: React.FC<ErrorScreenProps> = ({
         {scene}
       </div>
       <h1 className="mt-space-2xl text-heading-4xl leading-[1.05] text-ds-default">
-        {lead} <span className="text-ds-primary">error {code}</span>
+        {message ? message : (
+          <>
+            {lead} <span className="text-ds-primary">error {code}</span>
+          </>
+        )}
       </h1>
     </div>
   </main>
