@@ -16,7 +16,7 @@ A side navigation that lists pages in sections and folds nested pages into branc
   <div>
     ## **Default**
 
-    Sections with a `label` get a heading, and `collapsible` lets people fold them. Items with `children` become branches. The branch that holds the current page opens on its own.
+    Sections with a `label` get a heading, and `collapsible` adds a chevron that folds its pages, the same way branches fold. Give a section an `href` to make its heading a link to the landing page of that group, and the chevron then toggles on its own. Items with `children` become branches. The branch that holds the current page opens on its own.
 
     <Canvas>
       <Canvas.Story>
@@ -52,6 +52,13 @@ A side navigation that lists pages in sections and folds nested pages into branc
                     ],
                   },
                 ],
+              },
+              {
+                id: 'charts',
+                label: 'Charts',
+                href: '/charts/',
+                collapsible: true,
+                items: [{ id: 'bar', label: 'Bar', href: '/charts/bar/' }],
               },
             ]}
           />
@@ -183,7 +190,7 @@ A side navigation that lists pages in sections and folds nested pages into branc
 
     -   The tree is a `nav` element. Give it a name with `aria-label`, like "Documentation", when the page has more than one navigation.
     -   Pages are lists of links. The current page has `aria-current="page"`.
-    -   Section labels are `h2` elements. Collapsible ones hold a button with `aria-expanded` and `aria-controls`, the rest stay plain headings that never hide their pages.
+    -   Section labels are `h2` elements. Collapsible ones hold a button with `aria-expanded` and `aria-controls`, Sections with an `href` hold a link that gets `aria-current="page"` on the landing page. The rest stay plain headings that never hide their pages.
     -   A branch with its own page keeps the label as a link and adds a chevron button named "Show" or "Hide" plus the label and "pages". Following the link also opens the branch.
     -   A branch without a page is a single button that opens and closes it.
     -   Disabled pages are plain text followed by the `disabledHint` for screen readers.

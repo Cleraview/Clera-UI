@@ -25,6 +25,7 @@ export const styles = {
   link: navItem,
   badge:
     'rounded-full bg-ds-primary-bold px-1.5 py-px text-label-xs text-ds-inverse',
+  badgeSlot: 'inline-flex shrink-0 items-center',
   viewportPosition: cva('absolute top-full flex', {
     variants: {
       align: {
@@ -134,6 +135,7 @@ export const styles = {
     focusRing
   ),
   groupLinkTitle: 'flex items-center gap-space-xs text-body-md',
+  groupStatic: 'flex flex-col gap-0.5 px-space-xs py-1.5 text-ds-subtlest',
   underline: cn(
     'bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-[position:0_100%] bg-no-repeat pb-px',
     'transition-[background-size] duration-300 ease-out motion-reduce:transition-none',
@@ -149,6 +151,7 @@ export const styles = {
   ),
   preview:
     'relative aspect-[16/10] overflow-hidden rounded-md border border-ds-default bg-ds-elevation-surface-sunken',
+  cardStatic: 'flex h-full flex-col gap-space-sm rounded-lg p-space-xs',
   cardBody: 'flex flex-col gap-0.5 px-space-xs pb-space-xs',
   cardHeader: 'flex items-center gap-space-xs',
   cardIcon: 'size-4 shrink-0 text-ds-subtle',
@@ -159,6 +162,8 @@ export const styles = {
     'group/link inline-flex items-center gap-1.5 rounded-md px-space-sm py-space-xs text-label-md text-ds-default outline-none',
     focusRing
   ),
+  footerStatic:
+    'inline-flex items-center gap-1.5 px-space-sm py-space-xs text-label-md text-ds-subtlest',
   footerArrow:
     'size-4 transition-transform group-hover/link:translate-x-0.5 motion-reduce:transition-none',
   drawerNav: 'flex flex-col',
@@ -171,6 +176,8 @@ export const styles = {
     'aria-[current=page]:bg-ds-neutral-subtle aria-[current=page]:font-semibold',
     focusRing
   ),
+  drawerStatic:
+    'flex items-center gap-space-xs px-space-sm py-space-sm text-body-xl text-ds-subtlest',
   drawerSectionLink: cn(
     'flex items-center gap-space-xs rounded-md px-space-sm py-space-sm text-heading-xl text-ds-default hover:bg-ds-neutral-subtle-hovered',
     'aria-[current=page]:bg-ds-neutral-subtle',

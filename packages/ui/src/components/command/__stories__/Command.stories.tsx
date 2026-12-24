@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { type ComponentProps, useState, useEffect } from 'react'
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import {
   FiFile,
@@ -129,7 +129,15 @@ const commandCode = (args: Record<string, unknown>) => {
   ].join('\n')
 }
 
-const meta: Meta<typeof Command> = {
+type CommandStoryArgs = ComponentProps<typeof Command> & {
+  title?: CommandDialogProps['title']
+  dialogSize?: CommandDialogProps['size']
+  autoFocusInput?: CommandDialogProps['autoFocusInput']
+  placeholder?: CommandMenuProps['placeholder']
+  emptyState?: CommandMenuProps['emptyState']
+}
+
+const meta: Meta<CommandStoryArgs> = {
   title: 'Components/Command',
   component: Command,
   tags: ['dev'],
@@ -194,7 +202,7 @@ const meta: Meta<typeof Command> = {
 
 export default meta
 
-type Story = StoryObj<typeof Command>
+type Story = StoryObj<CommandStoryArgs>
 
 export const Playground: Story = {
   render: args => {
@@ -252,15 +260,15 @@ export const Playground: Story = {
           open={open}
           onOpenChange={setOpen}
           title={args.title}
-          size={(args as CommandDialogProps).dialogSize}
-          autoFocusInput={(args as CommandDialogProps).autoFocusInput}
+          size={args.dialogSize}
+          autoFocusInput={args.autoFocusInput}
         >
           <CommandMenu
             key={open.toString()}
             groups={menuGroups}
             value={selectedValue}
-            placeholder={(args as CommandMenuProps).placeholder}
-            emptyState={(args as CommandMenuProps).emptyState}
+            placeholder={args.placeholder}
+            emptyState={args.emptyState}
           />
         </CommandDialog>
       </div>
@@ -272,7 +280,6 @@ export const Playground: Story = {
     autoFocusInput: true,
     placeholder: 'Search for something...',
     emptyState: 'No results found.',
-    componentSize: 'md',
   },
   parameters: {
     docs: {

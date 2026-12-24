@@ -15,7 +15,11 @@ import {
   NavigationMenuTrigger,
 } from '..'
 import { navigationMenuArgTypes } from './navigationMenuArgTypes'
-import { megaStoryItems, storyItems } from './navigationMenuStoryItems'
+import {
+  megaStoryItems,
+  soonStoryItems,
+  storyItems,
+} from './navigationMenuStoryItems'
 
 const meta: Meta<typeof NavigationMenu> = {
   title: 'Components/Navigation/Menu',
@@ -105,6 +109,24 @@ export const Mega: Story = {
       description: {
         story:
           '`layout="mega"` opens full width panels. A section with `groups` lists its links in titled groups on the left, ends them with the footer link and shows its cards on the right. `groupsTitle` and `itemsTitle` name the two sides. A section without groups shows its `title` and `description` above the cards.',
+      },
+    },
+  },
+}
+
+export const ComingSoon: Story = {
+  args: {
+    items: soonStoryItems,
+    layout: 'mega',
+    variant: 'elevated',
+    classNames: { container: 'max-w-5xl px-space-md' },
+  },
+  parameters: {
+    layout: 'fullscreen',
+    docs: {
+      description: {
+        story:
+          'Leave out `href` on a link, card or footer for a page that is not ready. It shows as plain text without hover, is skipped by Tab and arrow keys, and is never marked active. Pass a `badge` like "Coming soon" so everyone knows why it is not a link, because screen readers read the badge with the title.',
       },
     },
   },

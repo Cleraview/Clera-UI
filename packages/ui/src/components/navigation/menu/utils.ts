@@ -1,7 +1,10 @@
 import type { NavigationMenuItemDef } from './types'
 
 export const itemValue = (item: NavigationMenuItemDef, index: number) =>
-  item.value ?? (typeof item.label === 'string' ? item.label : `item-${index}`)
+  item.value ??
+  (typeof item.label === 'string'
+    ? item.label.trim().toLowerCase().replace(/\s+/g, '-')
+    : `item-${index}`)
 
 export const isItemActive = (
   item: NavigationMenuItemDef,

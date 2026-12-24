@@ -174,7 +174,7 @@ export const Default: Story = {
           <Dialog.Content>
             <div
               className="[&>*]:text-ds-default"
-              dangerouslySetInnerHTML={{ __html: args.children }}
+              dangerouslySetInnerHTML={{ __html: String(args.children ?? '') }}
             />
           </Dialog.Content>
         </Dialog>
@@ -215,7 +215,7 @@ export const PositionVariants: Story = {
           <Dialog.Content>
             <div
               className="[&>*]:text-ds-default"
-              dangerouslySetInnerHTML={{ __html: args.children }}
+              dangerouslySetInnerHTML={{ __html: String(args.children ?? '') }}
             />
           </Dialog.Content>
         </Dialog>
@@ -236,7 +236,7 @@ export const LargeDialog: Story = {
           <Dialog.Content>
             <div
               className="[&>*]:text-ds-default"
-              dangerouslySetInnerHTML={{ __html: args.children }}
+              dangerouslySetInnerHTML={{ __html: String(args.children ?? '') }}
             />
           </Dialog.Content>
         </Dialog>

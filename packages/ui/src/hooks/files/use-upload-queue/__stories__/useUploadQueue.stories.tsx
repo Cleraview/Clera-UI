@@ -54,10 +54,7 @@ const toAttachment = (record: StoredFile) => ({
   fileSize: record.bytes,
 })
 
-type DemoProps = Pick<
-  UseUploadQueueOptions<StoredFile>,
-  'concurrency' | 'autoRetry' | 'preview'
->
+type DemoProps = Partial<UseUploadQueueOptions<StoredFile>>
 
 const QueueDemo = ({ concurrency, autoRetry, preview }: DemoProps) => {
   const queue = useUploadQueue({
