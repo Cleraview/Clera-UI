@@ -40,7 +40,7 @@ export const ClosingSection: React.FC = () => {
               size="lg"
               className="decoration-from-font underline-offset-4 hover:underline focus-visible:underline"
             >
-              <Link href={`/${startHref}/`}>Get started</Link>
+              <Link href={startHref}>Get started</Link>
             </Button>
           ) : null}
           {components ? (

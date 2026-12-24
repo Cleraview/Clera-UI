@@ -1,4 +1,9 @@
-export type DocStatus = 'new' | 'updated' | 'beta' | 'experimental' | 'deprecated'
+export type DocStatus =
+  | 'new'
+  | 'updated'
+  | 'beta'
+  | 'experimental'
+  | 'deprecated'
 
 export interface DocNavItem {
   id: string
@@ -12,6 +17,7 @@ export interface DocNavItem {
 export interface DocNavSection {
   id: string
   label?: string
+  href?: string
   collapsible?: boolean
   items: DocNavItem[]
 }

@@ -4,6 +4,8 @@ import { FiArrowRight } from 'react-icons/fi'
 import { Badge } from '@clera/ui'
 import { cn } from '@clera/ui/utils'
 import { Reveal } from '~/components/home/reveal/Reveal'
+import { ComingSoonBadge } from '~/components/layout/ComingSoonBadge'
+import { docHref } from '~/content/links'
 import { CursorArea } from './CursorArea'
 import { RotatingDemo } from './RotatingDemo'
 import { DOT_GRID } from '~/utils/patterns'
@@ -19,12 +21,11 @@ interface Update {
   href: string
 }
 
-const FEATURED = {
+const FEATURED: Omit<Update, 'status' | 'href'> & { href?: string } = {
   date: 'Dec 23, 2026',
   dateTime: '2026-12-23',
   title: 'RotatingText and two scroll hooks',
   body: 'Swap the last word of a headline with a measured, motion safe transition. useInView and useScrollProgress drive reveals and progress bars without a scroll library.',
-  href: '/components/rotating-text/',
 }
 
 const UPDATES: Update[] = [
@@ -34,7 +35,7 @@ const UPDATES: Update[] = [
     status: 'New',
     title: 'Navigation menu with a mega layout',
     body: 'Data and compound APIs, rich mega panels and a mobile drawer, all reachable by keyboard.',
-    href: '/components/navigation/menu/',
+    href: docHref('Components/Navigation/Menu'),
   },
   {
     date: 'Dec 22',
@@ -42,7 +43,7 @@ const UPDATES: Update[] = [
     status: 'New',
     title: 'useCopyToClipboard',
     body: 'One hook behind every copy button, with a shared live region so screen readers hear the result.',
-    href: '/hooks/use-copy-to-clipboard/',
+    href: docHref('Hooks/Clipboard/useCopyToClipboard'),
   },
   {
     date: 'Dec 21',
@@ -50,7 +51,7 @@ const UPDATES: Update[] = [
     status: 'Improved',
     title: 'WCAG 2.2 AA across every story',
     body: 'Switch, CheckboxGroup, BrandLogo and every chart gained accessible names, and the axe baseline is now empty.',
-    href: '/guides/accessibility/',
+    href: docHref('Foundations/Accessibility'),
   },
   {
     date: 'Dec 17',
@@ -58,7 +59,7 @@ const UPDATES: Update[] = [
     status: 'New',
     title: 'TagInput',
     body: 'Turn typed or pasted values into removable tags, with full keyboard editing.',
-    href: '/components/tag-input/',
+    href: docHref('Components/Form/Tag Input'),
   },
 ]
 
@@ -96,16 +97,21 @@ const Featured: React.FC = () => (
       <RotatingDemo />
     </div>
     <h3 className="mt-space-xl text-heading-2xl text-ds-default">
-      <Link
-        href={FEATURED.href}
-        className={cn(LINK, STRETCH, 'group-hover/feat:underline')}
-      >
-        {FEATURED.title}
-      </Link>
+      {FEATURED.href ? (
+        <Link
+          href={FEATURED.href}
+          className={cn(LINK, STRETCH, 'group-hover/feat:underline')}
+        >
+          {FEATURED.title}
+        </Link>
+      ) : (
+        FEATURED.title
+      )}
     </h3>
     <p className="mt-space-sm text-body-lg text-ds-subtle">{FEATURED.body}</p>
     <div className="mt-auto flex items-center gap-space-sm pt-space-lg">
       <StatusBadge status="New" />
+      {FEATURED.href ? null : <ComingSoonBadge />}
       <span aria-hidden className="size-1 rounded-full bg-ds-neutral-bold" />
       <time
         dateTime={FEATURED.dateTime}
@@ -187,7 +193,7 @@ export const WhatsNewSection: React.FC = () => (
         </div>
         <div className="mp-anim mp-rise [--mp-delay:160ms]">
           <Link
-            href="/changelog/"
+            href={docHref('Changelog')}
             className={cn(
               'group/all inline-flex items-center gap-space-xs text-body-lg font-semibold text-ds-default',
               LINK

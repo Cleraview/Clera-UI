@@ -2,11 +2,12 @@ import Link from 'next/link'
 import type React from 'react'
 import { Card } from '@clera/ui'
 import { cn } from '@clera/ui/utils'
+import { ComingSoonBadge } from '~/components/layout/ComingSoonBadge'
 
 export interface BentoTileProps {
   title: string
   icon: React.ReactNode
-  href: string
+  href?: string
   className?: string
   previewClassName?: string
   children: React.ReactNode
@@ -25,7 +26,7 @@ export const BentoTile: React.FC<BentoTileProps> = ({
     roundedSize="lg"
     padding="lg"
     paddingAxis="all"
-    link={href}
+    link={href ?? null}
     linkAs={Link}
     linkLabel={title}
     className={cn(
@@ -41,9 +42,16 @@ export const BentoTile: React.FC<BentoTileProps> = ({
         >
           {icon}
         </span>
-        <h3 className="text-heading-xl text-ds-default decoration-2 underline-offset-4 group-hover/card:underline group-has-[>a:focus-visible]/card:underline">
+        <h3
+          className={cn(
+            'text-heading-xl text-ds-default',
+            href &&
+              'decoration-2 underline-offset-4 group-hover/card:underline group-has-[>a:focus-visible]/card:underline'
+          )}
+        >
           {title}
         </h3>
+        {href ? null : <ComingSoonBadge />}
       </div>
       <div
         aria-hidden

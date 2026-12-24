@@ -6,6 +6,7 @@ import { FiArrowRight } from 'react-icons/fi'
 import { RiSparkling2Line } from 'react-icons/ri'
 import { Button } from '@clera/ui'
 import { Reveal } from '~/components/home/reveal/Reveal'
+import { docHref } from '~/content/links'
 import { startHref } from '~/content/sections'
 import { BentoTile } from './BentoTile'
 import { BrandTile } from './BrandTile'
@@ -39,7 +40,7 @@ export const BentoSection: React.FC = () => {
           <BentoTile
             title="Color"
             icon={<FiDroplet />}
-            href="/foundations/colors/"
+            href={docHref('Foundations/Color')}
             previewClassName="min-h-80"
           >
             <ColorPreview />
@@ -49,7 +50,7 @@ export const BentoSection: React.FC = () => {
           <BentoTile
             title="Typography"
             icon={<FiType />}
-            href="/foundations/typography/"
+            href={docHref('Foundations/Typography')}
           >
             <TypographyPreview />
           </BentoTile>
@@ -58,7 +59,6 @@ export const BentoSection: React.FC = () => {
           <BentoTile
             title="Clera AI"
             icon={<RiSparkling2Line />}
-            href="/ai/"
             className="bg-[radial-gradient(120%_90%_at_100%_100%,color-mix(in_oklab,var(--chart-ds-categorical-2)_30%,transparent),transparent_70%),radial-gradient(90%_80%_at_0%_100%,color-mix(in_oklab,var(--chart-ds-categorical-1)_25%,transparent),transparent_70%)]"
           >
             <AiPreview />
@@ -68,7 +68,11 @@ export const BentoSection: React.FC = () => {
           <BrandTile href={startHref} />
         </li>
         <li className="mp-anim mp-rise [--mp-delay:380ms] lg:row-span-2">
-          <BentoTile title="Components" icon={<FiGrid />} href="/components/">
+          <BentoTile
+            title="Components"
+            icon={<FiGrid />}
+            href={docHref('Components')}
+          >
             <ComponentsPreview />
           </BentoTile>
         </li>
@@ -76,7 +80,7 @@ export const BentoSection: React.FC = () => {
           <BentoTile
             title="Accessibility"
             icon={<FiEye />}
-            href="/guides/accessibility/"
+            href={docHref('Foundations/Accessibility')}
           >
             <AccessibilityPreview />
           </BentoTile>
@@ -86,7 +90,7 @@ export const BentoSection: React.FC = () => {
             title="Tokens"
             icon={<FiHash />}
             previewClassName="-ml-space-lg"
-            href="/foundations/colors/"
+            href={docHref('Foundations/Tokens/Design Tokens')}
           >
             <TokensPreview />
           </BentoTile>
@@ -107,7 +111,7 @@ export const BentoSection: React.FC = () => {
           Get started
         </Button>
         <Button
-          href="/components/"
+          href={docHref('Components')}
           variant="outlineNeutral"
           hoverFill="info"
           size="xl"

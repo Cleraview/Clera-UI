@@ -44,6 +44,18 @@ const DocsTree: React.FC<{ current: string; onNavigate?: () => void }> = ({
   />
 )
 
+const isEditable = (target: EventTarget | null) =>
+  target instanceof HTMLElement &&
+  (target.isContentEditable ||
+    ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))
+
+const isToggleShortcut = (event: KeyboardEvent) =>
+  (event.metaKey || event.ctrlKey) &&
+  !event.altKey &&
+  !event.shiftKey &&
+  event.key.toLowerCase() === 'b' &&
+  !isEditable(event.target)
+
 const revealCurrent = (container: HTMLElement | null) => {
   const link = container?.querySelector<HTMLElement>('[aria-current="page"]')
   if (!container || !link) return
@@ -60,6 +72,7 @@ export const Sidebar: React.FC = () => {
   const [preferCollapsed, setPreferCollapsed] = React.useState(false)
   const [wideTab, setWideTab] = React.useState(false)
   const [openOnWide, setOpenOnWide] = React.useState(false)
+  const [modifier, setModifier] = React.useState('Ctrl')
 
   useIsomorphicLayoutEffect(() => {
     setPreferCollapsed(readSidebarCollapsed())
@@ -91,6 +104,20 @@ export const Sidebar: React.FC = () => {
     })
   }
 
+  const toggleRef = React.useRef(toggle)
+  toggleRef.current = toggle
+
+  React.useEffect(() => {
+    setModifier(/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘' : 'Ctrl')
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (!isToggleShortcut(event)) return
+      event.preventDefault()
+      toggleRef.current()
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [])
+
   const label = collapsed ? 'Show navigation' : 'Hide navigation'
 
   return (
@@ -111,10 +138,19 @@ export const Sidebar: React.FC = () => {
           <DocsTree current={current} />
         </div>
       </div>
-      <Tooltip content={label} side="right">
+      <Tooltip
+        content={
+          <span className="inline-flex items-center gap-space-sm">
+            {label}
+            <kbd className="font-sans opacity-70">{modifier} B</kbd>
+          </span>
+        }
+        side="right"
+      >
         <button
           type="button"
           aria-label={label}
+          aria-keyshortcuts="Meta+B Control+B"
           aria-expanded={!collapsed}
           aria-controls={panelId}
           onClick={toggle}

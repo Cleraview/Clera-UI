@@ -1,6 +1,5 @@
 import type React from 'react'
-import { FiArrowRight } from 'react-icons/fi'
-import { Button } from '@clera/ui'
+import { ComingSoonBadge } from '~/components/layout/ComingSoonBadge'
 import { Reveal } from '~/components/home/reveal/Reveal'
 import { WASH } from '~/components/home/_utils/wash'
 import { AiRibbons } from './AiRibbons'
@@ -26,19 +25,10 @@ export const DesignForAiSection: React.FC = () => (
             Chat bubbles, prompts, streaming states and feedback patterns that
             help people understand and trust AI features.
           </p>
-          <Button
-            href="/ai/"
-            variant="outlineNeutral"
-            hoverFill="warning"
-            size="xl"
-            rounded="full"
-            icon={<FiArrowRight />}
-            iconPosition="right"
-            iconTone="warning"
-            className="mp-anim mp-rise mt-space-lg [--mp-delay:240ms]"
-          >
-            Explore Clera AI
-          </Button>
+          <p className="mp-anim mp-rise mt-space-lg flex items-center gap-space-sm text-body-lg text-ds-default [--mp-delay:240ms]">
+            <ComingSoonBadge />
+            Clera AI components are on the way.
+          </p>
         </Reveal>
       </div>
     </div>

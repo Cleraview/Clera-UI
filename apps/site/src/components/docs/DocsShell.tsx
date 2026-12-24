@@ -17,7 +17,7 @@ export const DocsShell: React.FC<{ children: React.ReactNode }> = ({
           {children}
         </div>
       </main>
-      <SiteFooter wide />
+      <SiteFooter docs />
     </div>
   </div>
 )

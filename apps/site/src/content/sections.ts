@@ -1,4 +1,5 @@
 import { pages } from '~/content/index.generated'
+import { docHref } from '~/content/links'
 
 export interface SiteSection {
   name: string
@@ -16,10 +17,7 @@ export const sections: SiteSection[] = pages.reduce<SiteSection[]>(
   []
 )
 
-export const startHref =
-  pages.find(page => page.title.startsWith('Getting Started'))?.slug ??
-  pages[0]?.slug ??
-  ''
+export const startHref = docHref('Getting Started')
 
 export const isDocsPath = (pathname: string) =>
   pages.some(page => pathname.startsWith(`/${page.slug}`))

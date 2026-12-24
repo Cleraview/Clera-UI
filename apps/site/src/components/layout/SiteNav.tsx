@@ -92,7 +92,7 @@ export const SiteNav: React.FC = () => {
               size="sm"
               className="ml-1 max-lg:hidden"
             >
-              <Link href={`/${startHref}/`}>
+              <Link href={startHref}>
                 Get started
                 <FiArrowRight aria-hidden className="size-4" />
               </Link>
@@ -134,7 +134,7 @@ export const SiteNav: React.FC = () => {
                 size="lg"
                 className="w-full justify-center"
               >
-                <Link href={`/${startHref}/`} onClick={close}>
+                <Link href={startHref} onClick={close}>
                   Get started
                   <FiArrowRight aria-hidden className="size-4" />
                 </Link>
