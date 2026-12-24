@@ -340,6 +340,32 @@ describe('NavigationMenu mega layout', () => {
     )
   })
 
+  it('opens mega panels across the full width by default', () => {
+    render(<NavigationMenu aria-label="Main" items={megaItems} layout="mega" />)
+    expect(screen.getByRole('navigation', { name: 'Main' })).toHaveClass(
+      'static'
+    )
+  })
+
+  it('keeps a mega panel the size of its content when fullWidth is off', () => {
+    render(
+      <NavigationMenu
+        aria-label="Main"
+        items={megaItems}
+        layout="mega"
+        fullWidth={false}
+      />
+    )
+    expect(screen.getByRole('navigation', { name: 'Main' })).toHaveClass(
+      'relative'
+    )
+    openSection('Components')
+    const featured = screen.getByRole('region', { name: 'Featured' })
+    const cards = within(featured).getAllByRole('list')[0]
+    expect(cards).toHaveClass('w-full')
+    expect(cards).not.toHaveClass('w-[46rem]')
+  })
+
   it('lists grouped links under headings with View all last', () => {
     render(<NavigationMenu aria-label="Main" items={megaItems} layout="mega" />)
     openSection('Components')

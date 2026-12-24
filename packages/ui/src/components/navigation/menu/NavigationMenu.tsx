@@ -26,15 +26,19 @@ interface NavigationMenuContextValue {
   linkAs: NavigationMenuLinkComponent
   classNames: NavigationMenuClassNames
   mega: boolean
+  fullWidth: boolean
 }
 
 const NavigationMenuContext = createContext<NavigationMenuContextValue>({
   linkAs: 'a',
   classNames: {},
   mega: false,
+  fullWidth: false,
 })
 
 const useNavigationMenu = () => useContext(NavigationMenuContext)
+
+const MegaContext = createContext(false)
 
 export interface NavigationMenuProps extends Omit<
   React.ComponentPropsWithoutRef<typeof NavigationMenuPrimitive.Root>,
@@ -47,6 +51,7 @@ export interface NavigationMenuProps extends Omit<
   renderItem?: (item: NavigationMenuCardDef, index: number) => React.ReactNode
   align?: NavigationMenuAlign
   layout?: NavigationMenuLayout
+  fullWidth?: boolean
   variant?: NavigationMenuVariant
   openDelay?: number
   skipDelay?: number
@@ -145,7 +150,7 @@ export const NavigationMenuContent = forwardRef<
     },
     ref
   ) => {
-    const { classNames, mega } = useNavigationMenu()
+    const { classNames, mega, fullWidth } = useNavigationMenu()
     const body = (
       <>
         {title || description ? (
@@ -170,7 +175,7 @@ export const NavigationMenuContent = forwardRef<
       <NavigationMenuPrimitive.Content
         ref={ref}
         className={cn(
-          styles.content({ fullWidth: mega }),
+          styles.content({ fullWidth }),
           classNames.content,
           className
         )}
@@ -200,11 +205,12 @@ export const NavigationMenuGrid: React.FC<{
   className?: string
   children: React.ReactNode
 }> = ({ columns = 3, className, children }) => {
-  const { classNames, mega } = useNavigationMenu()
+  const { classNames, fullWidth } = useNavigationMenu()
+  const inMega = useContext(MegaContext)
   return (
     <ul
       className={cn(
-        styles.grid({ columns, fullWidth: mega }),
+        styles.grid({ columns, fullWidth: fullWidth || inMega }),
         classNames.grid,
         className
       )}
@@ -218,11 +224,13 @@ export const NavigationMenuMega: React.FC<{
   className?: string
   children: React.ReactNode
 }> = ({ className, children }) => {
-  const { mega } = useNavigationMenu()
+  const { fullWidth } = useNavigationMenu()
   return (
-    <div className={cn(styles.mega({ fullWidth: mega }), className)}>
-      {children}
-    </div>
+    <MegaContext.Provider value>
+      <div className={cn(styles.mega({ fullWidth }), className)}>
+        {children}
+      </div>
+    </MegaContext.Provider>
   )
 }
 
@@ -535,6 +543,7 @@ export const NavigationMenu = forwardRef<HTMLElement, NavigationMenuProps>(
       renderItem,
       align = 'start',
       layout = 'dropdown',
+      fullWidth: fullWidthProp,
       variant = 'outlined',
       openDelay = 150,
       skipDelay = 300,
@@ -546,18 +555,17 @@ export const NavigationMenu = forwardRef<HTMLElement, NavigationMenuProps>(
     ref
   ) => {
     const mega = layout === 'mega'
+    const fullWidth = fullWidthProp ?? mega
     return (
-      <NavigationMenuContext.Provider value={{ linkAs, classNames, mega }}>
+      <NavigationMenuContext.Provider
+        value={{ linkAs, classNames, mega, fullWidth }}
+      >
         <NavigationMenuPrimitive.Root
           ref={ref}
           delayDuration={openDelay}
           skipDelayDuration={skipDelay}
           data-layout={layout}
-          className={cn(
-            styles.root({ fullWidth: mega }),
-            classNames.root,
-            className
-          )}
+          className={cn(styles.root({ fullWidth }), classNames.root, className)}
           {...props}
         >
           <NavigationMenuPrimitive.List
@@ -575,10 +583,10 @@ export const NavigationMenu = forwardRef<HTMLElement, NavigationMenuProps>(
                 )
               : children}
           </NavigationMenuPrimitive.List>
-          <div className={styles.viewportPosition({ align, fullWidth: mega })}>
+          <div className={styles.viewportPosition({ align, fullWidth })}>
             <NavigationMenuPrimitive.Viewport
               className={cn(
-                styles.viewport({ variant, fullWidth: mega }),
+                styles.viewport({ variant, fullWidth }),
                 classNames.viewport
               )}
             />

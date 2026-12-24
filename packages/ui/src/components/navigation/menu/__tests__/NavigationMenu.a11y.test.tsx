@@ -83,6 +83,25 @@ describe('components/navigation-menu accessibility', () => {
     expect(await axe(container)).toHaveNoViolations()
   })
 
+  it('has no violations with a contained mega section open', async () => {
+    const { container } = render(
+      <NavigationMenu
+        aria-label="Main"
+        items={megaItems}
+        layout="mega"
+        fullWidth={false}
+      />
+    )
+    const trigger = screen.getByRole('button', { name: /Components/ })
+    fireEvent.click(trigger)
+    await waitFor(() =>
+      expect(
+        trigger.parentElement?.querySelector('[tabindex="0"]')
+      ).toHaveAttribute('aria-hidden', 'false')
+    )
+    expect(await axe(container)).toHaveNoViolations()
+  })
+
   it('has no violations with entries that have no page', async () => {
     const { container } = render(
       <NavigationMenu aria-label="Main" items={soonItems} layout="mega" />
