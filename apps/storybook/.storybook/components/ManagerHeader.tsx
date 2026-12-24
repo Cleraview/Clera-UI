@@ -65,7 +65,7 @@ export const ManagerHeader = () => {
   const navMenus = useMemo(() => [
     {
       label: 'Documentation',
-      url: 'overview--docs',
+      url: 'getting-started--docs',
       isActive: (id: string) =>
         id !== NOT_FOUND_ID && !isComponentsStory(id) && !isChartsStory(id),
     },
