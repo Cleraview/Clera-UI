@@ -6,7 +6,7 @@ import { PolarBar } from '../PolarBar'
 const meta: Meta<typeof PolarBar> = {
   title: 'Charts/Bar/Polar Bar',
   component: PolarBar,
-  tags: [],
+  tags: ['category:comparison'],
   parameters: {
     layout: 'fullscreen',
     playground: { code: { importPath: '@clera/charts' } },

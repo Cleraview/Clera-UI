@@ -16,7 +16,7 @@ import {
 const meta: Meta<typeof Scatter> = {
   title: 'Charts/Scatter',
   component: Scatter,
-  tags: [],
+  tags: ['category:distribution'],
   parameters: {
     layout: 'fullscreen',
     playground: { code: { importPath: '@clera/charts' } },
