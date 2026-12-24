@@ -1,17 +1,34 @@
 import type { StoryIndex } from '@clera/docs/utils/storyIndex'
 import links from '~/content/storybookLinks.generated.json'
 
-const pages: Record<string, { title: string; href: string }> = links
+interface SitePage {
+  title: string
+  href: string
+  tags?: string[]
+  description?: string
+}
+
+const pages: Record<string, SitePage> = links
 
 const docsIdOf = (id: string) => id.replace(/--.*$/, '--docs')
 
 export const docsHref = (id: string) => pages[docsIdOf(id)]?.href ?? '/'
 
-export const loadDocsIndex = async (): Promise<StoryIndex> => ({
+export const docsIndex: StoryIndex = {
   entries: Object.fromEntries(
     Object.entries(pages).map(([id, page]) => [
       id,
-      { id, title: page.title, type: 'docs' as const },
+      {
+        id,
+        title: page.title,
+        type: 'docs' as const,
+        tags: page.tags,
+        description: page.description,
+      },
     ])
   ),
-})
+}
+
+export const initialDocsIndex = docsIndex
+
+export const loadDocsIndex = async (): Promise<StoryIndex> => docsIndex
