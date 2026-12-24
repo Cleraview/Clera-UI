@@ -976,7 +976,7 @@ export const CalendarPie: Story = {
   },
 }
 
-export const ShareDataset: Story = {
+export const ShareDataset: StoryObj<typeof Combo> = {
   name: 'Share dataset',
   parameters: {
     docs: {
