@@ -76,6 +76,7 @@ export const Input: React.FC<Omit<InputProps, 'placeholder'>> = ({
   })
 
   const actualValue = isControlled ? (value as string) : internalValue
+  const isFilled = isControlled ? Boolean(String(value ?? '').length) : filled
 
   const validationConfig =
     validation ||
@@ -237,7 +238,7 @@ export const Input: React.FC<Omit<InputProps, 'placeholder'>> = ({
       disabled={disabled}
       readOnly={readOnly}
       focused={focused}
-      filled={filled}
+      filled={isFilled}
       hasIcon={!!resolvedIcon}
       icon={resolvedIcon}
       iconPosition={resolvedIconPosition}
