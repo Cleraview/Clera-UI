@@ -89,7 +89,7 @@ export const SiteNav: React.FC = () => {
             </span>
           </a>
           <ThemeToggle />
-          {startHref ? (
+          {startHref && !docs ? (
             <Button
               asChild
               variant="secondary"
@@ -131,7 +131,7 @@ export const SiteNav: React.FC = () => {
         id="site-mobile-menu"
         footer={
           <>
-            {startHref ? (
+            {startHref && !docs ? (
               <Button
                 asChild
                 variant="secondary"
