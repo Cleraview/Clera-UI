@@ -76,6 +76,8 @@ export default {
       'storybook/preview-api$': shim('previewApi.ts'),
       [`${fromRoot('packages/docs/src/utils/docsLinks')}$`]:
         shim('docsLinks.ts'),
+      [`${fromRoot('packages/docs/src/utils/changelogData')}$`]:
+        shim('changelogData.ts'),
     }
 
     const imageRule = config.module.rules.find(
