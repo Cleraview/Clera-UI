@@ -5,7 +5,7 @@ const desktop = process.env.SITE_LH_PRESET === 'desktop'
 module.exports = {
   ci: {
     collect: {
-      startServerCommand: `node scripts/serve.mjs out ${port}`,
+      startServerCommand: `node scripts/start.mjs out ${port}`,
       startServerReadyPattern: 'Site on',
       url: [`${base}/`, `${base}/components/button/`],
       numberOfRuns: 3,

@@ -5,9 +5,9 @@
   "description": "Public Clera documentation site. Renders the MDX docs and stories from every package with Next.js.",
   "scripts": {
     "content": "node scripts/build-content.mjs",
-    "dev": "pnpm content && next dev --webpack -p 3000",
-    "build": "pnpm content && next build --webpack",
-    "start": "node scripts/serve.mjs out 3000",
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/start.mjs",
     "type-check": "pnpm content && tsc --noEmit --incremental --tsBuildInfoFile node_modules/.cache/tsc/tsbuildinfo",
     "lighthouse": "pnpm lighthouse:mobile && pnpm lighthouse:desktop",
     "lighthouse:mobile": "lhci autorun --config=lighthouserc.cjs",

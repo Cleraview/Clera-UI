@@ -232,7 +232,7 @@ const assertUniqueSlugs = pages => {
   }
 }
 
-const main = () => {
+export const buildContent = () => {
   const all = walk(PACKAGES_ROOT)
     .filter(
       file =>
@@ -306,4 +306,4 @@ const main = () => {
   )
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) main()
+if (process.argv[1] === fileURLToPath(import.meta.url)) buildContent()
