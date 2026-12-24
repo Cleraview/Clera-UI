@@ -12,6 +12,11 @@
   code, kbd, pre, samp {
     font-variant-ligatures: none;
   }
+
+  ::highlight(search-match) {
+    background-color: var(--background-color-ds-accent-yellow-subtler);
+    color: var(--text-color-ds-default);
+  }
 }
 
 @import './utility.css';
