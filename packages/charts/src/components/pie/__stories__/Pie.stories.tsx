@@ -36,7 +36,7 @@ const caption = 'mb-2 text-center text-label-md font-medium text-ds-subtle'
 const meta: Meta<typeof Pie> = {
   title: 'Charts/Pie',
   component: Pie,
-  tags: [],
+  tags: ['category:composition'],
   parameters: {
     layout: 'fullscreen',
     playground: { code: { importPath: '@clera/charts' } },

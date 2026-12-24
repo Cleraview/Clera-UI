@@ -5,7 +5,7 @@ import type { LinePanel, LinePoint } from '../types'
 const meta: Meta<typeof LinePanels> = {
   title: 'Charts/Line/Line Panels',
   component: LinePanels,
-  tags: [],
+  tags: ['category:trends'],
   parameters: {
     layout: 'fullscreen',
     playground: { code: { importPath: '@clera/charts' } },

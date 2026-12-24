@@ -14,7 +14,7 @@ import type {
 const meta: Meta<typeof LineMatrix> = {
   title: 'Charts/Line/Line Matrix',
   component: LineMatrix,
-  tags: [],
+  tags: ['category:distribution'],
   parameters: {
     layout: 'fullscreen',
     playground: { code: { importPath: '@clera/charts' } },

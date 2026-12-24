@@ -4,7 +4,7 @@ import { MultiXLine } from '../MultiXLine'
 const meta: Meta<typeof MultiXLine> = {
   title: 'Charts/Line/Multi-X Line',
   component: MultiXLine,
-  tags: [],
+  tags: ['category:trends'],
   parameters: {
     layout: 'fullscreen',
     playground: { code: { importPath: '@clera/charts' } },

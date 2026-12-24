@@ -26,7 +26,7 @@ import {
 const meta: Meta<typeof Line> = {
   title: 'Charts/Line',
   component: Line,
-  tags: [],
+  tags: ['category:trends'],
   parameters: {
     layout: 'fullscreen',
     playground: { code: { importPath: '@clera/charts' } },

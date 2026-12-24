@@ -6,7 +6,7 @@ import { Combo } from '../Combo'
 const meta: Meta<typeof Combo> = {
   title: 'Charts/Combo',
   component: Combo,
-  tags: [],
+  tags: ['category:composition'],
   parameters: {
     layout: 'fullscreen',
     playground: { code: { importPath: '@clera/charts' } },
