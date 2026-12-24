@@ -6,7 +6,7 @@ import { elementVariantKeys } from '@/components/_core/element-config'
 const meta: Meta<typeof AlertDialog> = {
   title: 'Components/Dialog/Alert Dialog',
   component: AlertDialog,
-  tags: ['dev'],
+  tags: ['dev', 'category:overlays'],
   parameters: {
     layout: 'centered',
     playground: {

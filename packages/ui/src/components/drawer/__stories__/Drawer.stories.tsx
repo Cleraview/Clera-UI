@@ -8,7 +8,7 @@ import { Switch } from '@/components/form'
 const meta: Meta<typeof Drawer> = {
   title: 'Components/Drawer',
   component: Drawer,
-  tags: ['dev'],
+  tags: ['dev', 'category:overlays'],
   parameters: {
     layout: 'centered',
     playground: {

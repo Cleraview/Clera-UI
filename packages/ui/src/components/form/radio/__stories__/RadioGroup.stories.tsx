@@ -13,7 +13,7 @@ type PlaygroundRun = {
 const meta: Meta<typeof RadioGroup> = {
   title: 'Components/Form/Radio/Radio Group',
   component: RadioGroup,
-  tags: ['dev'],
+  tags: ['dev', 'category:forms-and-inputs'],
   argTypes: {
     value: {
       control: 'text',

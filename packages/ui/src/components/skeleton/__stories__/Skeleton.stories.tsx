@@ -7,7 +7,7 @@ const meta: Meta<typeof Skeleton> = {
   parameters: {
     layout: 'centered',
   },
-  tags: ['dev'],
+  tags: ['dev', 'category:feedback-and-status'],
   argTypes: {
     rounded: {
       control: { type: 'select' },

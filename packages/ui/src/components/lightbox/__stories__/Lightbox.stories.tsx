@@ -29,6 +29,7 @@ const downloadAction = (image: LightboxImage) => (
 
 const meta: Meta<typeof Lightbox> = {
   title: 'Components/Lightbox',
+  tags: ['category:overlays'],
   component: Lightbox,
   parameters: {
     layout: 'centered',

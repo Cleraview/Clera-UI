@@ -37,7 +37,7 @@ const TextHighlightDemo = ({ initialQuery = 'button size' }) => {
 const meta: Meta<typeof TextHighlightDemo> = {
   title: 'Hooks/Utilities/useTextHighlight',
   component: TextHighlightDemo,
-  tags: ['dev', 'status:new'],
+  tags: ['dev'],
   render: args => <TextHighlightDemo key={args.initialQuery} {...args} />,
   parameters: { layout: 'centered' },
   argTypes: {

@@ -32,7 +32,7 @@ const meta: Meta<ToastStoryArgs> = {
   parameters: {
     layout: 'centered',
   },
-  tags: [],
+  tags: ['category:feedback-and-status'],
   argTypes: {
     variant: {
       control: { type: 'select' },

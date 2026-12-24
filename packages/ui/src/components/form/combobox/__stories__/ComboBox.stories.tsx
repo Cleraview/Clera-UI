@@ -12,7 +12,7 @@ type PlaygroundRun = {
 const meta: Meta<typeof ComboBox> = {
   title: 'Components/Form/Combo Box',
   component: ComboBox,
-  tags: ['dev'],
+  tags: ['dev', 'category:forms-and-inputs'],
   parameters: {
     actions: { argTypesRegex: '^on.*' },
     layout: 'centered',

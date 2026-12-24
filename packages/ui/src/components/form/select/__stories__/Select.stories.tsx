@@ -10,7 +10,7 @@ type PlaygroundRun = {
 const meta: Meta<typeof Select> = {
   title: 'Components/Form/Select',
   component: Select,
-  tags: ['dev'],
+  tags: ['dev', 'category:forms-and-inputs'],
   parameters: {
     actions: { argTypesRegex: '^on.*' },
     layout: 'centered',

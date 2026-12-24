@@ -12,7 +12,7 @@ type PlaygroundRun = {
 const meta: Meta<typeof Switch> = {
   title: 'Components/Form/Switch',
   component: Switch,
-  tags: ['dev'],
+  tags: ['dev', 'category:forms-and-inputs'],
   parameters: {
     layout: 'centered',
     playground: {

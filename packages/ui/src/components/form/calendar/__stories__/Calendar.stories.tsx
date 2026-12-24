@@ -8,7 +8,7 @@ import { format as formatDateFns } from 'date-fns'
 const meta: Meta<typeof Calendar> = {
   title: 'Components/Form/Calendar',
   component: Calendar,
-  tags: ['dev'],
+  tags: ['dev', 'category:forms-and-inputs'],
   parameters: {
     layout: 'centered',
     actions: { argTypesRegex: '^on.*' },

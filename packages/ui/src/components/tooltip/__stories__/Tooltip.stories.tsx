@@ -14,7 +14,7 @@ const meta: Meta<typeof Tooltip> = {
       },
     },
   },
-  tags: ['dev'],
+  tags: ['dev', 'category:overlays'],
   argTypes: {
     content: {
       control: 'text',

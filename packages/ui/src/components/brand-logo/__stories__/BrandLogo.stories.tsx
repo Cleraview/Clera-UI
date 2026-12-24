@@ -4,7 +4,7 @@ import { BrandLogo } from '..'
 const meta: Meta<typeof BrandLogo> = {
   title: 'Components/Brand Logo',
   component: BrandLogo,
-  tags: ['dev'],
+  tags: ['dev', 'no-landing'],
   argTypes: {
     variant: {
       control: { type: 'select' },

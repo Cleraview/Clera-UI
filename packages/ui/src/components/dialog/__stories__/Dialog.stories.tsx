@@ -8,7 +8,7 @@ import { Switch } from '@/components/form'
 const meta: Meta<typeof Dialog> = {
   title: 'Components/Dialog',
   component: Dialog,
-  tags: ['dev'],
+  tags: ['dev', 'category:overlays'],
   parameters: {
     layout: 'centered',
     playground: {

@@ -24,7 +24,7 @@ const isEmail = (tag: string) =>
 const meta: Meta<typeof TagInput> = {
   title: 'Components/Form/Tag Input',
   component: TagInput,
-  tags: ['dev'],
+  tags: ['dev', 'category:forms-and-inputs'],
   parameters: {
     layout: 'centered',
     docs: {

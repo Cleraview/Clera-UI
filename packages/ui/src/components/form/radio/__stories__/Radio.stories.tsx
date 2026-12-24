@@ -6,7 +6,7 @@ import PromoVipIcon from '@/assets/images/promo-vip.svg'
 const meta: Meta<typeof Radio> = {
   title: 'Components/Form/Radio',
   component: Radio,
-  tags: ['dev'],
+  tags: ['dev', 'category:forms-and-inputs'],
   argTypes: {
     label: {
       control: 'text',

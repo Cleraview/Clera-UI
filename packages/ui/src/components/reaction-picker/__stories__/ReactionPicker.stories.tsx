@@ -16,7 +16,7 @@ import { anchorBox, postActions } from './reactionPickerSamples'
 const meta: Meta<typeof ReactionPicker> = {
   title: 'Components/Reaction Picker',
   component: ReactionPicker,
-  tags: ['dev'],
+  tags: ['dev', 'category:chat-and-messaging'],
   parameters: {
     layout: 'centered',
     playground: {

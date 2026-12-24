@@ -67,7 +67,7 @@ const SearchDialogDemo = ({
 const meta: Meta<DemoArgs> = {
   title: 'Components/Search Dialog',
   component: SearchDialog,
-  tags: ['dev', 'status:new'],
+  tags: ['dev', 'category:overlays'],
   render: args => <SearchDialogDemo {...args} />,
   args: {
     open: false,

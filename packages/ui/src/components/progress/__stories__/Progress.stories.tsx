@@ -26,7 +26,7 @@ const meta: Meta<typeof Progress> = {
       </div>
     ),
   ],
-  tags: ['dev'],
+  tags: ['dev', 'category:feedback-and-status'],
   argTypes: {
     value: {
       control: { type: 'range', min: 0, max: 100, step: 1 },

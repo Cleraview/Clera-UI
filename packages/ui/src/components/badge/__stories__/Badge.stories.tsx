@@ -30,7 +30,7 @@ const meta: Meta<typeof Badge> = {
       },
     },
   },
-  tags: ['dev'],
+  tags: ['dev', 'category:feedback-and-status'],
   argTypes: {
     variant: {
       control: { type: 'select' },

@@ -140,7 +140,7 @@ type CommandStoryArgs = ComponentProps<typeof Command> & {
 const meta: Meta<CommandStoryArgs> = {
   title: 'Components/Command',
   component: Command,
-  tags: ['dev'],
+  tags: ['dev', 'category:overlays'],
   parameters: {
     layout: 'centered',
     playground: { code: { template: commandCode } },
