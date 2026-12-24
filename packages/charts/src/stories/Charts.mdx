@@ -1,6 +1,14 @@
 import { Meta } from '@storybook/addon-docs/blocks'
-import { ChartsLanding } from './_components/ChartsLanding'
+import { ChartsIllustration, LandingHero, LandingIndex } from '@clera/docs'
 
 <Meta title="Charts/Overview" />
 
-<ChartsLanding />
+<LandingHero group="Charts" illustration={<ChartsIllustration />}>
+
+# Charts
+
+Chart components built on Apache ECharts and styled with Clera tokens. They follow light and dark mode, resize with their container and describe themselves to screen readers.
+
+</LandingHero>
+
+<LandingIndex group="Charts" />
