@@ -614,7 +614,7 @@ export const RightAxisIcons: Story = {
     formatValue: (v: number) => `${(v / 1000).toFixed(0)}k`,
     xAxisLabel: {
       margin: 12,
-      formatter: (value: string) => `{icon|}\n{label|${value}}`,
+      formatter: (value: string | number) => `{icon|}\n{label|${value}}`,
       rich: {
         icon: { height: 16, width: 16, backgroundColor: { image: PLAY_ICON } },
         label: { fontSize: 12, color: '#71717a', padding: [4, 0, 0, 0] },
