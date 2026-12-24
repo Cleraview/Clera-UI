@@ -1,8 +1,43 @@
 import React from 'react'
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import type { Changelog } from '@/utils/changelogData'
 import { DocTab, DocTabs, useDocTabActive } from '../DocTabs'
 import { TableOfContents } from '../TableOfContents'
+
+const mockPage: { id?: string; changelog: Changelog | null } = {
+  changelog: null,
+}
+
+jest.mock('../changelog/_hooks/useComponentChangelog', () => ({
+  useComponentChangelog: () => mockPage,
+}))
+
+const bubbleChangelog: Changelog = {
+  components: {
+    'components-bubble--docs': {
+      id: 'components-bubble--docs',
+      title: 'Components/Bubble',
+      label: 'Bubble',
+    },
+  },
+  upcoming: [
+    {
+      id: 'upcoming-bubble',
+      type: 'fix',
+      packages: ['@clera/ui'],
+      components: ['components-bubble--docs'],
+      contributors: [{ handle: 'octocat' }],
+      summary: [
+        {
+          type: 'paragraph',
+          children: [{ type: 'text', value: 'Bubble keeps its tail aligned.' }],
+        },
+      ],
+    },
+  ],
+  releases: [],
+}
 
 const renderTabs = () =>
   render(
@@ -31,6 +66,44 @@ beforeAll(() => {
 
 afterEach(() => {
   window.history.replaceState(null, '', '/')
+  mockPage.id = undefined
+  mockPage.changelog = null
+})
+
+describe('DocTabs changelog', () => {
+  it('adds a Changelog tab and a summary line on component pages', async () => {
+    mockPage.id = 'components-bubble--docs'
+    mockPage.changelog = bubbleChangelog
+    renderTabs()
+    expect(screen.getByRole('tab', { name: 'Changelog' })).toBeInTheDocument()
+    await userEvent.click(
+      screen.getByRole('button', { name: /1 unreleased change/ })
+    )
+    expect(screen.getByRole('tab', { name: 'Changelog' })).toHaveAttribute(
+      'aria-selected',
+      'true'
+    )
+    expect(
+      screen.getByText('Bubble keeps its tail aligned.')
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole('link', {
+        name: '@octocat on GitHub, opens in a new tab',
+      })
+    ).toHaveAttribute('href', 'https://github.com/octocat')
+    expect(
+      screen.getByRole('link', { name: /View all changes in the changelog/ })
+    ).toHaveAttribute(
+      'href',
+      './?path=/docs/changelog--docs&component=components-bubble--docs'
+    )
+  })
+
+  it('leaves pages outside the changelog untouched', () => {
+    mockPage.changelog = bubbleChangelog
+    renderTabs()
+    expect(screen.queryByRole('tab', { name: 'Changelog' })).toBeNull()
+  })
 })
 
 describe('DocTabs', () => {

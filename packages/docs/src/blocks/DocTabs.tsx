@@ -18,6 +18,9 @@ import {
 } from '../utils/docTabs'
 import { docsColumns } from './layout'
 import { NoticeSlot } from './notices/NoticeSlot'
+import { useComponentChangelog } from './changelog/_hooks/useComponentChangelog'
+import { ComponentChangelog } from './changelog/ComponentChangelog'
+import { ComponentChangeSummary } from './changelog/ComponentChangeSummary'
 
 export interface DocTabProps {
   id: string
@@ -78,6 +81,8 @@ const TabNotices: React.FC<{ id: string; wide: boolean }> = ({ id, wide }) => (
   </div>
 )
 
+export const CHANGELOG_TAB = 'changelog'
+
 const isTab = (
   child: React.ReactNode
 ): child is React.ReactElement<DocTabProps> =>
@@ -90,9 +95,22 @@ export const DocTabs: React.FC<DocTabsProps> = ({
   className,
 }) => {
   const desktop = useDesktop()
+  const { id: pageId, changelog } = useComponentChangelog()
   const { tabs, header, entries, single } = useMemo(() => {
     const parts = React.Children.toArray(children)
-    const declared = parts.filter(isTab)
+    const authored = parts.filter(isTab)
+    const withChangelog =
+      pageId &&
+      authored.length > 1 &&
+      !authored.some(tab => tab.props.id === CHANGELOG_TAB)
+    const declared = withChangelog
+      ? [
+          ...authored,
+          <DocTab key={CHANGELOG_TAB} id={CHANGELOG_TAB} label="Changelog">
+            <ComponentChangelog id={pageId} changelog={changelog} />
+          </DocTab>,
+        ]
+      : authored
     const tabs = declared.filter(tab => desktop || !tab.props.desktopOnly)
     return {
       tabs,
@@ -103,7 +121,7 @@ export const DocTabs: React.FC<DocTabsProps> = ({
         headingIds: collectHeadingIds(tab.props.children),
       })),
     }
-  }, [children, desktop])
+  }, [children, desktop, pageId, changelog])
   const [active, setActive] = useState(defaultTab ?? tabs[0]?.props.id)
   const [pendingHeading, setPendingHeading] = useState<string | null>(null)
   const [visited, setVisited] = useState<ReadonlySet<string>>(
@@ -205,6 +223,13 @@ export const DocTabs: React.FC<DocTabsProps> = ({
           <div className={wide ? docsColumns.wide : docsColumns.main}>
             <div className={headerText}>{header}</div>
             <NoticeSlot placement="subtitle" className="mt-space-lg" />
+            {pageId && changelog && !single && (
+              <ComponentChangeSummary
+                id={pageId}
+                changelog={changelog}
+                onOpen={() => select(CHANGELOG_TAB)}
+              />
+            )}
             {!single && (
               <div
                 ref={listRef}
@@ -253,7 +278,7 @@ export const DocTabs: React.FC<DocTabsProps> = ({
               id={`${baseId}-panel-${id}`}
               aria-labelledby={single ? undefined : `${baseId}-tab-${id}`}
               hidden={!selected}
-              className="[&_h2:first-child]:mt-space-md!"
+              className="[&_h2:first-child:not([data-flush])]:mt-space-md!"
             >
               <DocTabActiveContext.Provider value={selected}>
                 <TabNotices id={id} wide={Boolean(tab.props.wide)} />
