@@ -6,6 +6,7 @@ import { getStorySortParameter } from 'storybook/internal/csf-tools'
 import { sortStoriesV7 } from 'storybook/internal/preview-api'
 import { buildSearch } from './build-search.mjs'
 import { buildNav, landingPages } from './nav.mjs'
+import { buildChangelog } from '@clera/docs/scripts/build-changelog'
 import { readPage } from '@clera/docs/scripts/readPage'
 import { slugOf } from '@clera/docs/scripts/slugOf'
 import { mdxSources } from '@clera/docs/scripts/walk'
@@ -131,7 +132,7 @@ const assertUniqueSlugs = pages => {
   }
 }
 
-export const buildContent = () => {
+export const buildContent = async () => {
   const all = mdxSources(PACKAGES_ROOT).map(readPage).filter(Boolean)
 
   const pages = sortPages(all.filter(isPublished))
@@ -187,6 +188,8 @@ export const buildContent = () => {
     )}\n`
   )
 
+  await buildChangelog(path.join(CONTENT_DIR, 'changelog.generated.json'))
+
   writeRoutes(pages)
   const search = buildSearch({
     pages,
@@ -210,7 +213,6 @@ export const buildContent = () => {
   console.log(
     `docs search: ${search.entries} entries, titles ${Math.round(search.sizes.titles / 1024)} KB gzipped, content ${Math.round(search.sizes.content / 1024)} KB gzipped`
   )
-
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) buildContent()
+if (process.argv[1] === fileURLToPath(import.meta.url)) await buildContent()

@@ -9,8 +9,8 @@ const NEXT_BIN = require.resolve('next/dist/bin/next')
 const withHeap = options =>
   [options, `--max-old-space-size=${HEAP_MB}`].filter(Boolean).join(' ')
 
-export const runNext = args => {
-  buildContent()
+export const runNext = async args => {
+  await buildContent()
   const child = spawn(process.execPath, [NEXT_BIN, ...args], {
     stdio: 'inherit',
     env: { ...process.env, NODE_OPTIONS: withHeap(process.env.NODE_OPTIONS) },
