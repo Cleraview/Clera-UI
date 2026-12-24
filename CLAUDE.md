@@ -51,7 +51,7 @@ pnpm test:visual --story Components/Card --skip-build              # visual chec
 
 Coverage is off by default (`collectCoverage: false` in `@clera/config-jest`). Use `test:coverage` when you need it.
 
-Releases use Changesets (`pnpm changeset`, `pnpm changeset:version`). `versioning.yaml` opens the Version Packages PR on `main`, and `publish.yaml` is started by hand after it merges.
+Releases use Changesets (`pnpm changeset`, `pnpm changeset:version`). `versioning.yaml` opens the Version Packages PR on `main`, and `publish.yaml` is started by hand after it merges. `.changeset/README.md` is the guide for writing changesets (template, verbs, bump rules). `pnpm changeset:version` runs `changeset version` with the custom writer `.changeset/changelog.cjs` (emoji, PR link and `@author` resolved from the commit that added the changeset, GitHub token needed for usernames) and then `.changeset/format-changelog.mjs` (date line and component groups for the newest release). The docs changelog pages are built from each package's `CHANGELOG.md` plus pending changesets by `packages/docs/scripts/build-changelog.mjs`.
 
 ## Git hooks and CI
 
@@ -59,7 +59,7 @@ Releases use Changesets (`pnpm changeset`, `pnpm changeset:version`). `versionin
 - Pre-commit lint-staged works on staged files only: staged `packages/*/src/**/*.{ts,tsx}` runs incremental `type-check` for that package and its dependents plus `jest --findRelatedTests`, and staged files under `src/` run `eslint --cache`.
 - `docs/ci.md` documents every workflow with diagrams. Keep it in sync when workflows change.
 - PRs to `main` run `merge-checks.yaml`: a `changes` job picks the needed jobs by path, Storybook is built once and shared with a11y and Chromatic, and `ready to merge` is the single gate result. a11y, e2e and visual regression are reusable workflows (`workflow_call`) that also run on push to `main`.
-- PRs that change published code in `packages/ui/src`, `packages/charts/src` or `packages/tokens` must add a changeset.
+- PRs that change published code in `packages/ui/src`, `packages/charts/src` or `packages/tokens` must add a changeset written per `.changeset/README.md`: one user-facing change, first line starts with a verb (Fix, Add, Improve, Deprecate), component and prop names in backticks.
 - `test.yaml` (Node 22 and 23, Ubuntu and Windows) runs on push to `main`, `feat/**`, `fix/**` and `hotfix/**`, not on PRs.
 
 ## Architecture
