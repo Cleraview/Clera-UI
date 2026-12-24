@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from 'react'
 import { cn } from '@ui/utils/tailwind'
-import { listComponents } from '../utils/storyIndex'
-import type { ComponentLink, StoryIndex } from '../utils/storyIndex'
+import { loadDocsIndex } from '@/utils/docsLinks'
+import { listComponents } from '@/utils/storyIndex'
+import type { ComponentLink, StoryIndex } from '@/utils/storyIndex'
 
 interface ComponentIndexProps {
   list?: (index: StoryIndex) => ComponentLink[]
@@ -18,8 +19,7 @@ export const ComponentIndex = ({
 
   useEffect(() => {
     let active = true
-    fetch('./index.json')
-      .then(res => (res.ok ? (res.json() as Promise<StoryIndex>) : null))
+    loadDocsIndex()
       .then(index => {
         if (active) setComponents(index ? list(index) : [])
       })

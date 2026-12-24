@@ -1,11 +1,12 @@
 import React from 'react'
+import { docsHref } from '@/utils/docsLinks'
 import type { LinkTarget } from '@/utils/notices'
 import { useNoticeNavigate } from './NoticesContext'
 
 const hrefOf = (target: LinkTarget) => {
   switch (target.kind) {
     case 'story':
-      return `?path=/docs/${target.id}`
+      return docsHref(target.id)
     case 'anchor':
       return `#${target.id}`
     default:
