@@ -19,14 +19,15 @@ import { MENU } from '~/components/layout/menu/menu'
 import { isSectionActive } from '~/components/layout/menu/_utils/links'
 import { focusRing, iconButton } from '~/components/layout/styles'
 import { ThemeToggle } from '~/components/layout/ThemeToggle'
-import { isDocsPath, startHref } from '~/content/sections'
+import { useSiteChrome } from '~/contexts/SiteChromeContext'
+import { startHref } from '~/content/sections'
 
 export const SiteNav: React.FC = () => {
   const pathname = usePathname()
   const header = useRef<HTMLElement>(null)
   const [menuOpen, setMenuOpen] = useState(false)
   const [offset, setOffset] = useState(64)
-  const docs = isDocsPath(pathname)
+  const { docs } = useSiteChrome()
   const close = () => setMenuOpen(false)
 
   const toggle = () => {
@@ -76,7 +77,7 @@ export const SiteNav: React.FC = () => {
         />
 
         <div className="ml-auto flex items-center gap-1">
-          <SiteSearch />
+          {docs && <SiteSearch />}
           <a
             href={site.repoUrl}
             target="_blank"
