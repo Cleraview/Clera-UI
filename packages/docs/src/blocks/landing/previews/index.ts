@@ -1,23 +1,19 @@
 import React from 'react'
-import * as chat from './chat'
-import * as content from './content'
-import * as feedback from './feedback'
-import * as forms from './forms'
-import * as layout from './layout'
-import * as navigation from './navigation'
-import * as overlays from './overlays'
-import { SkeletonPreview } from './Skeleton'
+import * as charts from '@/blocks/landing/previews/charts'
+import * as components from '@/blocks/landing/previews/components'
+import * as foundations from '@/blocks/landing/previews/foundations'
+import * as guides from '@/blocks/landing/previews/guides'
+import { hookPreviews } from '@/blocks/landing/previews/hooks'
+import { SkeletonPreview } from '@/blocks/landing/previews/_parts/Skeleton'
 
 const SUFFIX = 'Preview'
 
 const modules: Record<string, React.FC>[] = [
-  chat,
-  content,
-  feedback,
-  forms,
-  layout,
-  navigation,
-  overlays,
+  charts,
+  components,
+  foundations,
+  guides,
+  hookPreviews,
   { SkeletonPreview },
 ]
 

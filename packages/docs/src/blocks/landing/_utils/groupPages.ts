@@ -1,5 +1,8 @@
-import { categoryLabel, OTHER_CATEGORY } from './categoryLabel'
-import type { LandingPage } from './landingEntries'
+import {
+  categoryLabel,
+  OTHER_CATEGORY,
+} from '@/blocks/landing/_utils/categoryLabel'
+import type { LandingPage } from '@/blocks/landing/_utils/landingEntries'
 
 export interface LandingGroup {
   id: string

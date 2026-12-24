@@ -1,12 +1,18 @@
 import { Meta } from '@storybook/addon-docs/blocks'
 import config from '@ui/config/site'
-import { ComponentIndex } from '../components/ComponentIndex'
-import { listHooks } from '../utils/storyIndex'
+import { CodeBlock } from '@clera/docs'
+import { HooksIllustration, LandingHero, LandingIndex } from '@clera/docs'
 
 <Meta title="Hooks Index" />
 
+<LandingHero group="Hooks" illustration={<HooksIllustration />}>
+
 # Hooks
 
-<p className="text-body-2xl text-ds-subtle mb-10!">The React hooks {config.title} components are built on, exported for your own components. Import them from <code>@clera/ui/hooks</code>. New hooks show up here as soon as they are added to Storybook.</p>
+The React hooks {config.title} components are built on, exported for your own components. Import them from `@clera/ui/hooks`.
 
-<ComponentIndex list={listHooks} linkClassName="font-(family-name:--font-code)" />
+<CodeBlock language="ts" lineNumbers={false} code="import { useInView } from '@clera/ui/hooks'" />
+
+</LandingHero>
+
+<LandingIndex group="Hooks" code layout="fit" />

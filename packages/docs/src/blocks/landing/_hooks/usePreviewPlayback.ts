@@ -1,38 +1,36 @@
 'use client'
 
-import { type RefObject, useCallback, useEffect, useRef, useState } from 'react'
-import { useInView } from '@ui/hooks/layout/use-in-view'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from '@ui/hooks/motion/use-reduced-motion'
 
 export const PREVIEW_LOOP_MS = 2600
 
-export const usePreviewPlayback = (ref: RefObject<Element | null>) => {
-  const inView = useInView(ref, { once: true, threshold: 0.35 })
+export const usePreviewPlayback = () => {
   const reduced = useReducedMotion()
   const [cycle, setCycle] = useState(0)
-  const [looping, setLooping] = useState(false)
-  const loopingRef = useRef(false)
+  const [playing, setPlaying] = useState(false)
+  const playingRef = useRef(false)
 
   useEffect(() => {
-    if (!looping || reduced) return
+    if (!playing || reduced) return
     const timer = window.setInterval(
       () => setCycle(value => value + 1),
       PREVIEW_LOOP_MS
     )
     return () => window.clearInterval(timer)
-  }, [looping, reduced])
+  }, [playing, reduced])
 
   const start = useCallback(() => {
-    if (reduced || loopingRef.current) return
-    loopingRef.current = true
+    if (reduced || playingRef.current) return
+    playingRef.current = true
     setCycle(value => value + 1)
-    setLooping(true)
+    setPlaying(true)
   }, [reduced])
 
   const stop = useCallback(() => {
-    loopingRef.current = false
-    setLooping(false)
+    playingRef.current = false
+    setPlaying(false)
   }, [])
 
-  return { inView, cycle, start, stop }
+  return { playing: playing && !reduced, cycle, start, stop }
 }

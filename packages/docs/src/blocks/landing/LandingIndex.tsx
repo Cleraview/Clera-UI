@@ -1,16 +1,26 @@
 'use client'
 
 import React from 'react'
-import { useLandingPages } from './_hooks/useLandingPages'
-import { LandingSection } from './LandingSection'
+import { useLandingPages } from '@/blocks/landing/_hooks/useLandingPages'
+import {
+  type LandingLayout,
+  LandingSection,
+} from '@/blocks/landing/LandingSection'
 
 export interface LandingIndexProps {
   group: string
+  depth?: number
   code?: boolean
+  layout?: LandingLayout
 }
 
-export const LandingIndex: React.FC<LandingIndexProps> = ({ group, code }) => {
-  const { groups, failed } = useLandingPages(group)
+export const LandingIndex: React.FC<LandingIndexProps> = ({
+  group,
+  depth,
+  code,
+  layout,
+}) => {
+  const { groups, failed } = useLandingPages(group, depth)
 
   if (failed)
     return (
@@ -23,7 +33,12 @@ export const LandingIndex: React.FC<LandingIndexProps> = ({ group, code }) => {
   return (
     <div className="sb-unstyled">
       {groups.map(item => (
-        <LandingSection key={item.id} group={item} code={code} />
+        <LandingSection
+          key={item.id}
+          group={item}
+          code={code}
+          layout={layout}
+        />
       ))}
     </div>
   )

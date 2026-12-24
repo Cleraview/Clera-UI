@@ -1,5 +1,5 @@
-import { heroPicks } from '../heroPicks'
-import type { LandingGroup } from '../groupPages'
+import { heroPicks } from '@/blocks/landing/_utils/heroPicks'
+import type { LandingGroup } from '@/blocks/landing/_utils/groupPages'
 
 const group = (id: string, names: string[]): LandingGroup => ({
   id,

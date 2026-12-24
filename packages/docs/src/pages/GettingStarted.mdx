@@ -1,66 +1,64 @@
 import { Meta } from '@storybook/addon-docs/blocks'
-import { Canvas } from "@clera/docs"
+import { MdTerminal } from 'react-icons/md'
+import { CodeBlock, GuideStep, GuideSteps } from '@clera/docs'
 import config from '@ui/config/site'
-import { FiPackage, FiFeather, FiMoon, FiGrid, FiLayout, FiSmartphone } from "react-icons/fi"
-import { MdTerminal } from "react-icons/md"
-import { CodeBlock } from "@clera/docs"
+import { GettingStartedIllustration, LandingHero, NextSteps } from '@clera/docs'
+
+export const STYLES_CODE = `import '@clera/ui/styles/globals.css'
+import '@clera/ui/styles/satoshi.css'
+import '@clera/ui/styles/jetbrains-mono.css'`
+
+export const THEME_CODE = `import type { FC, ReactNode } from 'react'
+import { ThemeProvider } from '@clera/ui'
+
+interface RootLayoutProps {
+  children: ReactNode
+}
+
+const RootLayout: FC<RootLayoutProps> = ({ children }) => {
+  return <ThemeProvider>{children}</ThemeProvider>
+}
+
+export default RootLayout`
+
+export const FIRST_COMPONENT_CODE = `import type { FC } from 'react'
+import { useState } from 'react'
+import { Button, Switch } from '@clera/ui'
+
+const Settings: FC = () => {
+  const [enabled, setEnabled] = useState(false)
+
+  return (
+    <div className="flex items-center gap-space-md">
+      <Switch
+        label="Email updates"
+        checked={enabled}
+        onChange={setEnabled}
+      />
+      <Button variant="primary">Save</Button>
+    </div>
+  )
+}
+
+export default Settings`
 
 <Meta title="Getting Started" />
 
-# {config.title}
+<LandingHero group="Getting Started" illustration={<GettingStartedIllustration />}>
 
-<p className="text-body-2xl text-ds-subtle mb-8">{config.description}</p>
+# Getting started
 
-Welcome to **{config.title}**, a comprehensive design system engineered to help you build consistent, accessible, and beautiful user interfaces with ease. It combines the flexibility of Tailwind CSS with the robustness of React.
+{config.title} gives you accessible React components, charts and design tokens that work in light and dark out of the box. Follow these four steps to add it to your app.
 
-<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 my-8">
-  <div className="p-4 border border-ds-default rounded-lg bg-ds-elevation-surface">
-    <div className="flex items-center gap-space-sm mb-space-sm font-bold text-ds-default">
-      <FiFeather className="w-5 h-5 text-(--fill-ds-icon)" />
-      <span>Lightweight</span>
-    </div>
-    <p className="text-body-md text-ds-subtle">Built on top of Tailwind CSS for minimal bundle size and maximum performance.</p>
-  </div>
-  <div className="p-4 border border-ds-default rounded-lg bg-ds-elevation-surface">
-    <div className="flex items-center gap-space-sm mb-space-sm font-bold text-ds-default">
-      <FiMoon className="w-5 h-5 text-(--fill-ds-icon)" />
-      <span>Dark Mode Ready</span>
-    </div>
-    <p className="text-body-md text-ds-subtle">Automatic dark mode support with semantic color tokens and intelligent switching.</p>
-  </div>
-  <div className="p-4 border border-ds-default rounded-lg bg-ds-elevation-surface">
-    <div className="flex items-center gap-space-sm mb-space-sm font-bold text-ds-default">
-      <FiPackage className="w-5 h-5 text-(--fill-ds-icon)" />
-      <span>Modular</span>
-    </div>
-    <p className="text-body-md text-ds-subtle">Import only what you need. Each component is independently tree-shakeable.</p>
-  </div>
-  <div className="p-4 border border-ds-default rounded-lg bg-ds-elevation-surface">
-    <div className="flex items-center gap-space-sm mb-space-sm font-bold text-ds-default">
-      <FiGrid className="w-5 h-5 text-(--fill-ds-icon)" />
-      <span>Accessible</span>
-    </div>
-    <p className="text-body-md text-ds-subtle">Follows WAI-ARIA patterns to ensure your app is usable by everyone.</p>
-  </div>
-  <div className="p-4 border border-ds-default rounded-lg bg-ds-elevation-surface">
-    <div className="flex items-center gap-2 space-sm-2 fonspace-sm-bold text-ds-default">
-      <FiLayout className="w-5 h-5 text-(--fill-ds-icon)" />
-      <span>Composable</span>
-    </div>
-    <p className="text-body-md text-ds-subtle">Designed with composition in mind, allowing for infinite layout possibilities.</p>
-  </div>
-  <div className="p-4 border border-ds-default rounded-lg bg-ds-elevation-surface">
-    <div className="flex items-center gap-2 space-sm-2 fonspace-sm-bold text-ds-default">
-      <FiSmartphone className="w-5 h-5 text-(--fill-ds-icon)" />
-      <span>Responsive</span>
-    </div>
-    <p className="text-body-md text-ds-subtle">Mobile-first approach ensuring a seamless experience across all devices.</p>
-  </div>
-</div>
+</LandingHero>
 
-## **Installation**
+## Set up
 
-Get up and running quickly by installing the package from your preferred package manager.
+<GuideSteps>
+
+<GuideStep title="Install the package" id="install">
+
+Add `@clera/ui` with the package manager your project uses.
 
 <CodeBlock
   icon={<MdTerminal />}
@@ -73,101 +71,42 @@ Get up and running quickly by installing the package from your preferred package
   ]}
 />
 
-## **Configuration**
+</GuideStep>
 
-To fully utilize the design system, you need to configure your application to load the necessary styles, fonts, and providers.
+<GuideStep title="Load the styles" id="styles">
 
-### **1. Global Styles**
+Import the global styles once at the root of your app, for example in `app/layout.tsx` or `src/main.tsx`. The font files are optional and load Satoshi for text and JetBrains Mono for code.
 
-Import the core CSS files at the root of your application (e.g., `pages/_app.tsx`, `app/layout.tsx`, or `src/main.tsx`).
+<CodeBlock language="ts" code={STYLES_CODE} />
 
-<CodeBlock language="ts" code={`
-import '@clera/ui/styles/globals.css'
-`} />
+</GuideStep>
 
-### **2. Typography**
+<GuideStep title="Add the theme provider" id="theme">
 
-{config.title} relies on the **Satoshi** font family for its distinct look and **JetBrains Mono** for code. Import the font CSS to ensure text and code render correctly.
+Wrap your app in `ThemeProvider` so components can follow the light and dark theme.
 
-<CodeBlock language="ts" code={`
-/* Import the Satoshi and JetBrains Mono font families (optional) */
-import '@clera/ui/styles/satoshi.css'
-import '@clera/ui/styles/jetbrains-mono.css'
-`} />
+<CodeBlock language="tsx" code={THEME_CODE} />
 
-### **3. Theme Provider**
+</GuideStep>
 
-Wrap your application with the `ThemeProvider` to enable dynamic theme switching and context access.
+<GuideStep title="Use your first component" id="first-component">
 
-<CodeBlock language="tsx" code={`
-import type { FC, ReactNode } from 'react'
-import { ThemeProvider } from '@clera/ui'
+Import components by name. Every component takes a label or accessible name, so people using a screen reader know what it does.
 
-interface RootLayoutProps {
-  children: ReactNode
-}
+<CodeBlock language="tsx" code={FIRST_COMPONENT_CODE} />
 
-const RootLayout: FC<RootLayoutProps> = ({ children }) => {
-  return <ThemeProvider>{children}</ThemeProvider>
-}
+</GuideStep>
 
-export default RootLayout
-`} />
+</GuideSteps>
 
----
+## Next steps
 
-## **Usage**
+Pick where to go from here.
 
-Once installed, you can import components individually. This example demonstrates how to build a simple card layout using {config.title} components.
+<NextSteps />
 
-<CodeBlock language="tsx" code={`
-import type { FC } from 'react'
-import { Badge, Button, Card } from '@clera/ui'
-import cover from './cover.jpg'
+## Get help
 
-const FeatureCard: FC = () => {
-  return (
-    <Card className="max-w-sm" thumbnail={cover} thumbnailMeta="Team planning around a table">
-      <Card.Content>
-        <div className="mb-space-sm flex items-center justify-between">
-          <Badge variant="success">New</Badge>
-          <span className="text-body-sm text-ds-subtle">March 10, 2024</span>
-        </div>
-
-        <h3 className="mb-space-sm text-heading-lg font-bold">
-          Supercharge your Workflow
-        </h3>
-
-        <p className="mb-space-lg text-body-md text-ds-subtle">
-          Experience the power of our new automation tools designed to save you time.
-        </p>
-
-        <Button variant="primary" fullWidth>
-          Get Started
-        </Button>
-      </Card.Content>
-    </Card>
-  )
-}
-
-export default FeatureCard
-` }
-/>
-
-## **Architecture**
-
-The design system is structured into three main layers:
-
-- **Design tokens**: Colors, spacing and typography from `@clera/tokens`, used through `ds-*` classes like `bg-ds-primary-bold`, `text-ds-subtle` and `p-space-md` so light and dark themes work everywhere.
-- **Components**: Atomic UI elements like `Button`, `Input`, and `Badge` built on those tokens.
-- **Patterns**: Complex compositions like `Card`, `Form`, and `Dialog` that solve specific user problems.
-
----
-
-## **Community & Support**
-
-Need help? Have a bug report or feature request?
-
-- **GitHub Repository**: [View Source]({config.repoUrl})
-- **Issues**: [Report a Bug]({config.repoUrl}/issues)
-- **Changelog**: [View Changes](?path=/docs/changelog--docs)
+- Read the source and open issues on [GitHub]({config.repoUrl}).
+- Report a bug in the [issue tracker]({config.repoUrl}/issues).
+- See what changed in the [changelog](?path=/docs/changelog--docs).

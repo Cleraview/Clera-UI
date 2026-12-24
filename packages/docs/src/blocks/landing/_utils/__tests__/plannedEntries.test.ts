@@ -1,6 +1,6 @@
 import type { PlannedPage } from '@/config/plannedPages'
-import type { LandingPage } from '../landingEntries'
-import { plannedEntries } from '../plannedEntries'
+import type { LandingPage } from '@/blocks/landing/_utils/landingEntries'
+import { plannedEntries } from '@/blocks/landing/_utils/plannedEntries'
 
 const planned: PlannedPage[] = [
   {
