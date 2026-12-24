@@ -22,10 +22,12 @@
     "storybook": "turbo run storybook",
     "dev": "turbo run dev",
     "changeset": "changeset --no-commit",
-    "changeset:version": "changeset version",
+    "changeset:version": "changeset version && node .changeset/format-changelog.mjs",
     "changeset:publish": "changeset publish"
   },
   "devDependencies": {
+    "@changesets/cli": "^2.29.8",
+    "@changesets/get-github-info": "^1.0.1",
     "@commitlint/cli": "^19.8.1",
     "@commitlint/config-conventional": "^19.8.1",
     "husky": "^9.1.7",
