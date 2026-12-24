@@ -15,7 +15,7 @@ const labelOf = (item: ContextMenuItemDef | undefined, fallback: string) =>
 const meta: Meta<typeof ContextMenu> = {
   title: 'Components/Dropdown Menu/Context Menu',
   component: ContextMenu,
-  tags: [],
+  tags: ['category:overlays'],
   parameters: {
     layout: 'centered',
     playground: {

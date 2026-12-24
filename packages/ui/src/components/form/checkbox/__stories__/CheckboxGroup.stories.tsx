@@ -13,7 +13,7 @@ type PlaygroundRun = {
 const meta: Meta<typeof CheckboxGroup> = {
   title: 'Components/Form/Checkbox/Checkbox Group',
   component: CheckboxGroup,
-  tags: [],
+  tags: ['category:forms-and-inputs'],
   parameters: {
     layout: 'centered',
     playground: {

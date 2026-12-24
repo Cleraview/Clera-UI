@@ -49,7 +49,7 @@ type CardStoryArgs = CardProps & {
 const meta: Meta<CardStoryArgs> = {
   title: 'Components/Card',
   component: Card,
-  tags: ['dev'],
+  tags: ['dev', 'category:content-and-media'],
   parameters: {
     actions: { disable: true },
     deepControls: {

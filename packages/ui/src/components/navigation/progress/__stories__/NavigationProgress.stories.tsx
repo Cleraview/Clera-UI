@@ -58,7 +58,7 @@ const meta: Meta<typeof NavigationProgress> = {
       },
     },
   },
-  tags: ['dev'],
+  tags: ['dev', 'category:navigation'],
   argTypes: {
     active: {
       control: { type: 'inline-radio' },

@@ -51,7 +51,7 @@ const meta: Meta<typeof Button> = {
       },
     },
   },
-  tags: [],
+  tags: ['category:forms-and-inputs'],
   argTypes: {
     variant: {
       control: { type: 'select' },

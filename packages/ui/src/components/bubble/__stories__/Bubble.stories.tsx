@@ -42,7 +42,7 @@ import {
 const meta: Meta<typeof Bubble> = {
   title: 'Components/Bubble',
   component: Bubble,
-  tags: ['dev'],
+  tags: ['dev', 'category:chat-and-messaging'],
   parameters: {
     layout: 'centered',
     playground: {

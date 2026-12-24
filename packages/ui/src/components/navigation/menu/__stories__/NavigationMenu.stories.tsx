@@ -24,7 +24,7 @@ import {
 const meta: Meta<typeof NavigationMenu> = {
   title: 'Components/Navigation/Menu',
   component: NavigationMenu,
-  tags: ['dev', 'status:new'],
+  tags: ['dev', 'category:navigation'],
   parameters: {
     layout: 'padded',
     playground: {

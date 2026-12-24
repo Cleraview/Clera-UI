@@ -38,7 +38,7 @@ const COLORS = [
 const meta: Meta<typeof Avatar> = {
   title: 'Components/Avatar',
   component: Avatar,
-  tags: ['dev'],
+  tags: ['dev', 'category:content-and-media'],
   parameters: {
     layout: 'centered',
     playground: {

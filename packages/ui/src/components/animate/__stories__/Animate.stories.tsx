@@ -36,7 +36,7 @@ const childOptions = {
 const meta: Meta<typeof Animate> = {
   title: 'Components/Animate',
   component: Animate,
-  tags: ['dev'],
+  tags: ['dev', 'category:content-and-media'],
   parameters: {
     layout: 'centered',
     chromatic: { disableSnapshot: true },

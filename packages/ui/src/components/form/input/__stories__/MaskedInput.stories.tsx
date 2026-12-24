@@ -13,7 +13,7 @@ type PlaygroundRun = {
 const meta: Meta<typeof MaskedInput> = {
   title: 'Components/Form/Input/Masked Input',
   component: MaskedInput,
-  tags: [],
+  tags: ['category:forms-and-inputs'],
   parameters: {
     playground: {
       actions: {

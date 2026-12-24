@@ -56,7 +56,7 @@ const CustomControlDemo = () => {
 
 const meta: Meta = {
   title: 'Hooks/Clipboard/useCopyToClipboard',
-  tags: ['dev', 'status:new'],
+  tags: ['dev'],
   parameters: { layout: 'centered' },
 }
 

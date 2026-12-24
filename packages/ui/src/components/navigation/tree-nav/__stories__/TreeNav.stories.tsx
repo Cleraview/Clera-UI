@@ -22,7 +22,7 @@ const routerLink = (item: TreeNavItem, props: TreeNavLinkProps) => (
 const meta: Meta<typeof TreeNav> = {
   title: 'Components/Navigation/Tree Nav',
   component: TreeNav,
-  tags: ['dev', 'status:new'],
+  tags: ['dev', 'category:navigation'],
   decorators: [
     Story => (
       <div className="w-64">

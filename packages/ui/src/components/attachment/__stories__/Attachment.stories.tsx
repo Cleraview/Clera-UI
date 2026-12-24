@@ -247,7 +247,7 @@ const meta: Meta<typeof Attachment> = {
       </div>
     ),
   ],
-  tags: ['dev'],
+  tags: ['dev', 'category:chat-and-messaging'],
   argTypes: {
     name: {
       control: 'text',
