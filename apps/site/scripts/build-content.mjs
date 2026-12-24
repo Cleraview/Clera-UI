@@ -6,6 +6,9 @@ import { getStorySortParameter } from 'storybook/internal/csf-tools'
 import { sortStoriesV7 } from 'storybook/internal/preview-api'
 import { buildSearch } from './build-search.mjs'
 import { buildNav, landingPages } from './nav.mjs'
+import { readPage } from '@clera/docs/scripts/readPage'
+import { slugOf } from '@clera/docs/scripts/slugOf'
+import { mdxSources } from '@clera/docs/scripts/walk'
 
 const APP_ROOT = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -22,111 +25,6 @@ const STORYBOOK_PREVIEW = path.join(
   'apps/storybook/.storybook/preview.tsx'
 )
 const UNPUBLISHED_TAGS = ['hidden', '!site']
-
-const walk = dir =>
-  fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
-    if (entry.name === 'node_modules' || entry.name.startsWith('.')) return []
-    const full = path.join(dir, entry.name)
-    return entry.isDirectory() ? walk(full) : [full]
-  })
-
-export const slugOf = title =>
-  title
-    .split('/')
-    .map(part =>
-      part
-        .trim()
-        .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-|-$/g, '')
-    )
-    .join('/')
-
-const resolveImport = (from, request) => {
-  const base = request.startsWith('@/')
-    ? path.join(packageSrcOf(from), request.slice(2))
-    : path.resolve(path.dirname(from), request)
-  const candidates = ['', '.tsx', '.ts', '/index.tsx', '/index.ts'].map(
-    ext => base + ext
-  )
-  return candidates.find(
-    file => fs.existsSync(file) && fs.statSync(file).isFile()
-  )
-}
-
-const packageSrcOf = file => {
-  let current = path.dirname(file)
-  while (current !== path.dirname(current)) {
-    if (
-      fs.existsSync(path.join(current, 'package.json')) &&
-      fs.existsSync(path.join(current, 'src'))
-    )
-      return path.join(current, 'src')
-    current = path.dirname(current)
-  }
-  throw new Error(`No package for ${file}`)
-}
-
-const metaSource = file => {
-  const source = fs.readFileSync(file, 'utf8')
-  const start = source.search(/const meta\b|export default\s*\{/)
-  return start < 0 ? source : source.slice(start)
-}
-
-const storiesTitle = file =>
-  metaSource(file).match(/\btitle:\s*['"`]([^'"`]+)['"`]/)?.[1]
-
-const tagList = list =>
-  list ? [...list.matchAll(/['"`]([^'"`]+)['"`]/g)].map(m => m[1]) : []
-
-const storiesTags = file =>
-  tagList(metaSource(file).match(/\btags:\s*\[([^\]]*)\]/)?.[1])
-
-const introOf = source => {
-  const lines = source.split('\n').map(line => line.trim())
-  const heading = lines.findIndex(line => /^# /.test(line))
-  if (heading < 0) return undefined
-  const intro = lines
-    .slice(heading + 1)
-    .find(line => line && !line.startsWith('<') && !line.startsWith('#'))
-  return intro?.replace(/[*_`]/g, '')
-}
-
-export const readPage = file => {
-  const source = fs.readFileSync(file, 'utf8')
-  const stories = {}
-  for (const match of source.matchAll(
-    /import\s+\*\s+as\s+(\w+)\s+from\s+['"]([^'"]+\.stories)['"]/g
-  )) {
-    const resolved = resolveImport(file, match[2])
-    if (resolved) stories[match[1]] = resolved
-  }
-
-  const meta = source.match(/<Meta\b([^>]*)\/?>/)?.[1] ?? ''
-  const metaOf = meta.match(/of=\{(\w+)\}/)?.[1]
-  const title =
-    meta.match(/title=["']([^"']+)["']/)?.[1] ??
-    (metaOf && stories[metaOf] ? storiesTitle(stories[metaOf]) : undefined)
-
-  if (!title) return undefined
-
-  const primary = metaOf ? stories[metaOf] : undefined
-  return {
-    title,
-    slug: slugOf(title),
-    description: introOf(source),
-    tags: [
-      ...tagList(meta.match(/tags=\{\[([^\]]*)\]\}/)?.[1]),
-      ...(primary ? storiesTags(primary) : []),
-    ],
-    file,
-    stories: [
-      ...(primary ? [primary] : []),
-      ...Object.values(stories).filter(story => story !== primary),
-    ],
-  }
-}
 
 const relativeImport = (file, from = CONTENT_DIR) => {
   const relative = path
@@ -234,13 +132,7 @@ const assertUniqueSlugs = pages => {
 }
 
 export const buildContent = () => {
-  const all = walk(PACKAGES_ROOT)
-    .filter(
-      file =>
-        file.endsWith('.mdx') && file.includes(`${path.sep}src${path.sep}`)
-    )
-    .map(readPage)
-    .filter(Boolean)
+  const all = mdxSources(PACKAGES_ROOT).map(readPage).filter(Boolean)
 
   const pages = sortPages(all.filter(isPublished))
   for (const page of pages) page.label = page.title.split('/').pop()
@@ -282,7 +174,12 @@ export const buildContent = () => {
       Object.fromEntries(
         pages.map(page => [
           toId(page.title, 'Docs'),
-          { title: page.title, href: `/${page.slug}/` },
+          {
+            title: page.title,
+            href: `/${page.slug}/`,
+            tags: page.tags,
+            description: page.description ?? '',
+          },
         ])
       ),
       null,
