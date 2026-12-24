@@ -4,6 +4,7 @@ import { fileURLToPath } from 'url'
 import { toId } from 'storybook/internal/csf'
 import { getStorySortParameter } from 'storybook/internal/csf-tools'
 import { sortStoriesV7 } from 'storybook/internal/preview-api'
+import { buildSearch } from './build-search.mjs'
 import { buildNav, landingPages } from './nav.mjs'
 
 const APP_ROOT = path.resolve(
@@ -290,6 +291,11 @@ export const buildContent = () => {
   )
 
   writeRoutes(pages)
+  const search = buildSearch({
+    pages,
+    landingPages: landingPages(pages),
+    outDir: path.join(PUBLIC_DIR, 'search'),
+  })
 
   copyDir(path.join(PACKAGES_ROOT, 'ui/public'), PUBLIC_DIR)
   copyDir(
@@ -304,6 +310,10 @@ export const buildContent = () => {
   console.log(
     `docs content: ${pages.length} pages published, ${all.length - pages.length} tagged ${UNPUBLISHED_TAGS.join(' or ')}`
   )
+  console.log(
+    `docs search: ${search.entries} entries, titles ${Math.round(search.sizes.titles / 1024)} KB gzipped, content ${Math.round(search.sizes.content / 1024)} KB gzipped`
+  )
+
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) buildContent()

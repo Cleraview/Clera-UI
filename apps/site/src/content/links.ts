@@ -12,6 +12,9 @@ export const docHref = (title: DocTitle, hash?: string) =>
 const LABELS = Object.fromEntries(
   pages.map(page => [page.title, page.label])
 ) as Record<DocTitle, string>
+export const pathOf = (href: string) =>
+  href.split(/[?#]/)[0].replace(/\/+$/, '') || '/'
+
 export const docLabel = (title: DocTitle) => LABELS[title]
 
 export interface SiteLink {
