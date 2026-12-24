@@ -52,7 +52,13 @@
 }
 
 .doc-content :where(:not(pre) > code:not(.sb-unstyled *, [class])) {
-  @apply text-body-md rounded-sm px-space-xs py-px bg-ds-elevation-surface-sunken;
+  @apply rounded-sm px-1.5 py-px bg-ds-neutral text-ds-default;
+  font-family: var(--font-code);
+  font-size: 0.875em;
+}
+
+.doc-content :where(pre:not(.sb-unstyled *, [class])) {
+  @apply my-space-md overflow-x-auto rounded-lg p-space-md text-body-sm bg-ds-neutral text-ds-default;
   font-family: var(--font-code);
 }
 
