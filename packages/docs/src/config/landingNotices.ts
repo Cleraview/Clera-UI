@@ -1,6 +1,16 @@
 import type { NoticeInput } from '../utils/notices'
 
 export const LANDING_NOTICES: Record<string, NoticeInput[]> = {
+  Changelog: [
+    {
+      id: 'changelog-unreleased',
+      type: 'info',
+      variant: 'solid',
+      title: 'Not on npm yet',
+      message:
+        'Clera has not had its first public release. Upcoming lists the changes that ship with it, and any version below was prepared before publishing.',
+    },
+  ],
   'Getting Started': [
     {
       id: 'getting-started-unreleased',

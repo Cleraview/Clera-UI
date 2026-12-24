@@ -10,6 +10,7 @@
     "./notices": "./src/utils/notices.ts",
     "./notice-icons": "./src/utils/noticeIcons.tsx",
     "./config/siteNotices": "./src/config/siteNotices.ts",
+    "./scripts/build-changelog": "./scripts/build-changelog.mjs",
     "./scripts/*": "./scripts/_utils/*.mjs",
     "./styles/*": "./src/styles/*"
   },
@@ -27,12 +28,15 @@
     "type-check": "tsc --noEmit --incremental --tsBuildInfoFile node_modules/.cache/tsc/tsbuildinfo",
     "scenes": "node scripts/render-scenes.mjs",
     "color-data": "node scripts/generate-color-data.mjs",
-    "landing": "node scripts/build-landing.mjs"
+    "landing": "node scripts/build-landing.mjs",
+    "changelog": "node scripts/build-changelog.mjs",
+    "generate": "node scripts/build-landing.mjs && node scripts/build-changelog.mjs"
   },
   "dependencies": {
     "@clera/tokens": "workspace:*",
     "@clera/ui": "workspace:*",
     "axe-core": "~4.14.1",
+    "mdast-util-from-markdown": "^2.0.2",
     "react-icons": "^5.5.0"
   },
   "peerDependencies": {

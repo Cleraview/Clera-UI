@@ -1,7 +1,7 @@
 import React from 'react'
 import { LANDING_NOTICES } from '@/config/landingNotices'
 import { resolveNotices } from '@/utils/notices'
-import { DocNotice } from '@/blocks/landing/../notices/DocNotice'
+import { DocNotice } from '@/blocks/notices/DocNotice'
 
 export const LandingNotices: React.FC<{ group: string }> = ({ group }) => {
   const notices = resolveNotices(LANDING_NOTICES[group])
