@@ -1,11 +1,15 @@
 import { Meta } from '@storybook/addon-docs/blocks'
 import config from '@ui/config/site'
-import { ComponentIndex } from '../components/ComponentIndex'
+import { LandingHero, LandingIndex } from '../blocks/landing'
 
 <Meta title="Components" />
 
+<LandingHero group="Components">
+
 # Components
 
-<p className="text-body-2xl text-ds-subtle mb-10!">Every UI component in {config.title}, in one place. New components show up here as soon as they are added to Storybook.</p>
+Every UI component in {config.title}, grouped by what it helps people do. Each one works with a keyboard and a screen reader, in light and dark.
 
-<ComponentIndex />
+</LandingHero>
+
+<LandingIndex group="Components" />

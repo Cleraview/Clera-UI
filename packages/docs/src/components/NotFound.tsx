@@ -3,7 +3,7 @@ import { cn } from '@ui/utils/tailwind'
 import { NotFoundIllustration } from '@/components/NotFoundIllustration'
 
 export const NOT_FOUND_ID = 'not-found--docs'
-export const HOME_HREF = './?path=/docs/overview--docs'
+export const HOME_HREF = './?path=/docs/getting-started--docs'
 
 export const NotFound = () => (
   <section
