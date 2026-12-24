@@ -9,7 +9,7 @@ const trip = (digit: number, order: number) =>
 export const ServerError: React.FC = () => (
   <ErrorScreen
     code="500"
-    lead="Oof..."
+    message="Be right back! We're gonna fix it"
     trip={trip}
     scene={<HomeNode start={pixelDrawMs('500') + 400} />}
   />
