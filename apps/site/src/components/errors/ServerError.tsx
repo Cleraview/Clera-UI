@@ -1,6 +1,6 @@
 import type React from 'react'
 import { ErrorScreen } from './ErrorScreen'
-import { HomeNode } from './HomeNode'
+import { ReloadNode } from './ReloadNode'
 import { pixelDrawMs } from './_utils/pixel'
 
 const trip = (digit: number, order: number) =>
@@ -9,8 +9,8 @@ const trip = (digit: number, order: number) =>
 export const ServerError: React.FC = () => (
   <ErrorScreen
     code="500"
-    message="Be right back! We're gonna fix it"
+    messages={["Be right back! We're gonna fix it"]}
     trip={trip}
-    scene={<HomeNode start={pixelDrawMs('500') + 400} />}
+    scene={<ReloadNode start={pixelDrawMs('500') + 400} />}
   />
 )
