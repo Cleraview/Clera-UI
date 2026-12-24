@@ -1,12 +1,12 @@
 'use client'
 
-import React, { Fragment, useRef } from 'react'
+import React, { Fragment } from 'react'
 import { Badge } from '@ui/components/badge'
 import { cn } from '@ui/utils/tailwind'
 import { DOC_STATUSES } from '@/utils/status'
-import { usePreviewPlayback } from './_hooks/usePreviewPlayback'
-import type { LandingPage } from './_utils/landingEntries'
-import { renderPreview } from './previews'
+import { usePreviewPlayback } from '@/blocks/landing/_hooks/usePreviewPlayback'
+import type { LandingPage } from '@/blocks/landing/_utils/landingEntries'
+import { renderPreview } from '@/blocks/landing/previews'
 
 export interface LandingCardProps {
   page: LandingPage
@@ -17,8 +17,7 @@ const CARD =
   'sb-unstyled group flex h-full flex-col overflow-hidden rounded-2xl border border-ds-default bg-ds-elevation-surface no-underline!'
 
 export const LandingCard: React.FC<LandingCardProps> = ({ page, code }) => {
-  const ref = useRef<HTMLElement>(null)
-  const { inView, cycle, start, stop } = usePreviewPlayback(ref)
+  const { playing, cycle, start, stop } = usePreviewPlayback()
   const status = page.status ? DOC_STATUSES[page.status] : undefined
   const linked = Boolean(page.href) && !page.planned
 
@@ -27,7 +26,7 @@ export const LandingCard: React.FC<LandingCardProps> = ({ page, code }) => {
       <span
         aria-hidden
         data-preview=""
-        data-inview={inView ? '' : undefined}
+        data-idle={playing ? undefined : ''}
         className="relative block h-40 shrink-0 overflow-hidden bg-ds-elevation-surface-sunken"
       >
         <Fragment key={cycle}>{renderPreview(page.name)}</Fragment>
@@ -66,14 +65,13 @@ export const LandingCard: React.FC<LandingCardProps> = ({ page, code }) => {
 
   if (!linked)
     return (
-      <div ref={ref as React.RefObject<HTMLDivElement>} className={CARD}>
+      <div onPointerEnter={start} onPointerLeave={stop} className={CARD}>
         {body}
       </div>
     )
 
   return (
     <a
-      ref={ref as React.RefObject<HTMLAnchorElement>}
       href={page.href}
       target="_top"
       onPointerEnter={start}

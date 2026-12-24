@@ -1,8 +1,11 @@
 import fs from 'fs'
 import { introOf } from './introOf.mjs'
 import { resolveImport } from './resolveImport.mjs'
+import { readSiteConfig, resolveConfig } from './siteConfig.mjs'
 import { slugOf } from './slugOf.mjs'
 import { storiesTags, storiesTitle, tagList } from './storiesMeta.mjs'
+
+const siteConfig = readSiteConfig()
 
 export const readPage = file => {
   const source = fs.readFileSync(file, 'utf8')
@@ -26,7 +29,7 @@ export const readPage = file => {
   return {
     title,
     slug: slugOf(title),
-    description: introOf(source),
+    description: resolveConfig(introOf(source), siteConfig),
     tags: [
       ...tagList(meta.match(/tags=\{\[([^\]]*)\]\}/)?.[1]),
       ...(primary ? storiesTags(primary) : []),

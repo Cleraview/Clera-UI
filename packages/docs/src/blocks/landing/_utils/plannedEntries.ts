@@ -1,5 +1,5 @@
 import type { PlannedPage } from '@/config/plannedPages'
-import type { LandingPage } from './landingEntries'
+import type { LandingPage } from '@/blocks/landing/_utils/landingEntries'
 
 const keyOf = (name: string) => name.trim().toLowerCase()
 

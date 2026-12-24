@@ -61,6 +61,11 @@
     animation: mp-dot 900ms ease-in-out var(--mp-delay, 0ms) 3;
   }
 
+  .mp-out {
+    animation-name: mp-out;
+    animation-duration: 300ms;
+  }
+
   .mp-caret {
     animation: mp-caret 1s steps(1) 4;
   }
@@ -148,12 +153,28 @@
   }
 }
 
+@keyframes mp-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-out {
+    display: none;
+  }
+}
+
 @keyframes mp-caret {
   50% {
     opacity: 0;
   }
 }
 
-[data-preview]:not([data-inview]) .mp-anim {
-  animation-play-state: paused;
+[data-preview][data-idle] .mp-anim {
+  animation: none;
+}
+
+[data-preview][data-idle] .mp-out {
+  opacity: 0;
 }

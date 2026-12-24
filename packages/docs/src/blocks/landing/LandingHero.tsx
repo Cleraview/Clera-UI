@@ -2,12 +2,15 @@
 
 import React from 'react'
 import { cn } from '@ui/utils/tailwind'
-import { useLandingPages } from './_hooks/useLandingPages'
-import { heroPicks } from './_utils/heroPicks'
-import { hasPreview, renderPreview } from './previews'
+import { useLandingPages } from '@/blocks/landing/_hooks/useLandingPages'
+import { heroPicks } from '@/blocks/landing/_utils/heroPicks'
+import { LandingNotices } from '@/blocks/landing/LandingNotices'
+import { hasPreview, renderPreview } from '@/blocks/landing/previews'
 
 export interface LandingHeroProps {
   group: string
+  depth?: number
+  illustration?: React.ReactNode
   children: React.ReactNode
   className?: string
 }
@@ -20,10 +23,12 @@ const TILTS = [
 
 export const LandingHero: React.FC<LandingHeroProps> = ({
   group,
+  depth,
+  illustration,
   children,
   className,
 }) => {
-  const { groups } = useLandingPages(group)
+  const { groups } = useLandingPages(group, depth)
   const picks = groups ? heroPicks(groups, TILTS.length, hasPreview) : []
 
   return (
@@ -34,26 +39,25 @@ export const LandingHero: React.FC<LandingHeroProps> = ({
         className
       )}
     >
-      <div className="max-w-[580px] [&_h1]:mb-space-md! [&_h1]:text-4xl! [&_h1]:leading-tight! [&_h1]:font-bold! [&_h1]:tracking-tight md:[&_h1]:text-5xl! md:[&_h1]:leading-[52px]! [&_p]:text-body-lg! [&_p]:text-ds-subtle!">
-        {children}
+      <div className="max-w-[580px]">
+        <div className="[&_h1]:mb-space-md! [&_h1]:text-4xl! [&_h1]:leading-tight! [&_h1]:font-bold! [&_h1]:tracking-tight md:[&_h1]:text-5xl! md:[&_h1]:leading-[52px]! [&_p]:text-body-lg! [&_p]:text-ds-subtle!">
+          {children}
+        </div>
+        <LandingNotices group={group} />
       </div>
-      <div
-        aria-hidden
-        data-preview=""
-        data-inview=""
-        className="relative hidden h-64 md:block"
-      >
-        {picks.map((page, i) => (
-          <span
-            key={page.id}
-            className={cn(
-              'absolute block h-40 w-60 overflow-hidden rounded-2xl border border-ds-default bg-ds-elevation-surface-sunken shadow-md',
-              TILTS[i]
-            )}
-          >
-            {renderPreview(page.name)}
-          </span>
-        ))}
+      <div aria-hidden className="relative hidden h-64 md:block">
+        {illustration ??
+          picks.map((page, i) => (
+            <span
+              key={page.id}
+              className={cn(
+                'absolute block h-40 w-60 overflow-hidden rounded-2xl border border-ds-default bg-ds-elevation-surface-sunken shadow-md',
+                TILTS[i]
+              )}
+            >
+              {renderPreview(page.name)}
+            </span>
+          ))}
       </div>
     </div>
   )

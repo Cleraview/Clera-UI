@@ -1,4 +1,4 @@
-import type { LandingGroup } from './groupPages'
+import type { LandingGroup } from '@/blocks/landing/_utils/groupPages'
 
 export const heroPicks = (
   groups: LandingGroup[],

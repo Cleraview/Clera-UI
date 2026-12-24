@@ -1,5 +1,5 @@
 import type { StoryIndex } from '@/utils/storyIndex'
-import { landingEntries } from '../landingEntries'
+import { landingEntries } from '@/blocks/landing/_utils/landingEntries'
 
 const index: StoryIndex = {
   entries: {
@@ -65,5 +65,10 @@ describe('landingEntries', () => {
       name: 'useInView',
       category: 'layout',
     })
+  })
+
+  it('keeps only pages up to the given depth', () => {
+    expect(landingEntries(index, 'Hooks', 1)).toEqual([])
+    expect(landingEntries(index, 'Hooks', 2)).toHaveLength(1)
   })
 })
