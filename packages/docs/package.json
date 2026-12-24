@@ -9,7 +9,9 @@
     "./status": "./src/utils/status.ts",
     "./notices": "./src/utils/notices.ts",
     "./notice-icons": "./src/utils/noticeIcons.tsx",
-    "./config/siteNotices": "./src/config/siteNotices.ts"
+    "./config/siteNotices": "./src/config/siteNotices.ts",
+    "./scripts/*": "./scripts/_utils/*.mjs",
+    "./styles/*": "./src/styles/*"
   },
   "files": [
     "src"
@@ -24,7 +26,8 @@
     "test:coverage": "jest --coverage",
     "type-check": "tsc --noEmit --incremental --tsBuildInfoFile node_modules/.cache/tsc/tsbuildinfo",
     "scenes": "node scripts/render-scenes.mjs",
-    "color-data": "node scripts/generate-color-data.mjs"
+    "color-data": "node scripts/generate-color-data.mjs",
+    "landing": "node scripts/build-landing.mjs"
   },
   "dependencies": {
     "@clera/tokens": "workspace:*",
