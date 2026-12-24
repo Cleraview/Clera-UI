@@ -57,6 +57,9 @@ apps/storybook/.visual
 test-results
 playwright-report
 
+# docs landing descriptions
+packages/docs/.generated
+
 # site (apps/site)
 apps/site/out
 apps/site/public
