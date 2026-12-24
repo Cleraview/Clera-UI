@@ -338,7 +338,7 @@ A drop area for picking files, with type, size and count checks and a list of th
     | `queue` | `useUploadQueue` in your component | A button, a counter or another list needs the same state. |
     | `items` | Your own state | You already track uploads, for example in a store. |
 
-    The queue keeps your API response as it is. A `toAttachment` function turns it into what the list shows, so the response does not need to match `Attachment` props. Recipes for S3, GraphQL, the AWS SDK and local state are in the <a href="./?path=/docs/hooks-useuploadqueue--docs" target="_top">useUploadQueue docs</a>, and in the Hooks tab above.
+    The queue keeps your API response as it is. A `toAttachment` function turns it into what the list shows, so the response does not need to match `Attachment` props. Recipes for S3, GraphQL, the AWS SDK and local state are in the <a href="./?path=/docs/hooks-files-useuploadqueue--docs" target="_top">useUploadQueue docs</a>, and in the Hooks tab above.
 
     ### **Shared Queue**
 
@@ -397,7 +397,7 @@ A drop area for picking files, with type, size and count checks and a list of th
 
     ## **Recipes**
 
-    Upload, `useUploadQueue` and `useFilePicker` combine with other components for common layouts. These are patterns to copy, not extra components. Both hooks have their own pages, <a href="./?path=/docs/hooks-useuploadqueue--docs" target="_top">useUploadQueue</a> and <a href="./?path=/docs/hooks-usefilepicker--docs" target="_top">useFilePicker</a>, and their full docs are also in the Hooks tab above.
+    Upload, `useUploadQueue` and `useFilePicker` combine with other components for common layouts. These are patterns to copy, not extra components. Both hooks have their own pages, <a href="./?path=/docs/hooks-files-useuploadqueue--docs" target="_top">useUploadQueue</a> and <a href="./?path=/docs/hooks-files-usefilepicker--docs" target="_top">useFilePicker</a>, and their full docs are also in the Hooks tab above.
 
     ### **In a Dialog**
 
@@ -641,7 +641,7 @@ A drop area for picking files, with type, size and count checks and a list of th
   <div>
     ## **useUploadQueue**
 
-    Upload keeps its list with `useUploadQueue` when you pass `upload`. Use the hook yourself to share one upload state between Upload, an `AttachmentGroup` and the rest of the page. It also has its own <a href="./?path=/docs/hooks-useuploadqueue--docs" target="_top">page in Hooks</a>.
+    Upload keeps its list with `useUploadQueue` when you pass `upload`. Use the hook yourself to share one upload state between Upload, an `AttachmentGroup` and the rest of the page. It also has its own <a href="./?path=/docs/hooks-files-useuploadqueue--docs" target="_top">page in Hooks</a>.
     <DocInfo
       importStatement={`import { useUploadQueue, createXhrUploader } from '@clera/ui/hooks'`}
       sourcePath={`hooks/files/use-upload-queue`}
@@ -653,7 +653,7 @@ A drop area for picking files, with type, size and count checks and a list of th
 
     ## **useFilePicker**
 
-    Upload is built on `useFilePicker`. Use the hook on its own to open the native file dialog from any element and check the picked files against type, size and count rules. It also has its own <a href="./?path=/docs/hooks-usefilepicker--docs" target="_top">page in Hooks</a>.
+    Upload is built on `useFilePicker`. Use the hook on its own to open the native file dialog from any element and check the picked files against type, size and count rules. It also has its own <a href="./?path=/docs/hooks-files-usefilepicker--docs" target="_top">page in Hooks</a>.
     <DocInfo
       importStatement={`import { useFilePicker } from '@clera/ui/hooks'`}
       sourcePath={`hooks/files/use-file-picker`}

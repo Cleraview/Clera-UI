@@ -124,7 +124,7 @@ export const Default: Story = {
 export const WithTriggerButton: Story = {
   tags: ['hidden'],
   args: {
-    trigger: <Button variant="outline">Delete Message</Button>,
+    trigger: <Button variant="outlineSecondary">Delete Message</Button>,
   },
   render: args => (
     <AlertDialog

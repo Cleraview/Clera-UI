@@ -24,7 +24,7 @@ export const Badge: React.FC<BadgeProps> = ({
   ...props
 }) => {
   return (
-    <div
+    <span
       className={cn(
         styles.badge({ variant, size, rounded }),
         iconPosition === 'right' && styles.reverse,
@@ -32,8 +32,8 @@ export const Badge: React.FC<BadgeProps> = ({
       )}
       {...props}
     >
-      {icon && <span>{icon}</span>}
+      {icon && <span className={styles.icon}>{icon}</span>}
       <span>{children}</span>
-    </div>
+    </span>
   )
 }

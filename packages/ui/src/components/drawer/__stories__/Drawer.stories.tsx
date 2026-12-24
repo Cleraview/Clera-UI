@@ -197,7 +197,7 @@ export const Default: Story = {
           <Drawer.Content>
             <div
               className="[&>*]:text-ds-default"
-              dangerouslySetInnerHTML={{ __html: args.children }}
+              dangerouslySetInnerHTML={{ __html: String(args.children ?? '') }}
             />
           </Drawer.Content>
         </Drawer>
@@ -216,7 +216,7 @@ export const LeftPosition: Story = {
         <div className="flex items-center gap-space-sm">
           <Switch
             checked={position === 'left'}
-            onChange={(checked: typeof position) =>
+            onChange={(checked: boolean) =>
               setPosition(checked ? 'left' : 'right')
             }
             checkedChildren="Left"
@@ -238,7 +238,7 @@ export const LeftPosition: Story = {
           <Drawer.Content>
             <div
               className="[&>*]:text-ds-default"
-              dangerouslySetInnerHTML={{ __html: args.children }}
+              dangerouslySetInnerHTML={{ __html: String(args.children ?? '') }}
             />
           </Drawer.Content>
         </Drawer>
@@ -265,7 +265,7 @@ export const FullScreen: Story = {
           <Drawer.Content>
             <div
               className="[&>*]:text-ds-default"
-              dangerouslySetInnerHTML={{ __html: args.children }}
+              dangerouslySetInnerHTML={{ __html: String(args.children ?? '') }}
             />
           </Drawer.Content>
         </Drawer>

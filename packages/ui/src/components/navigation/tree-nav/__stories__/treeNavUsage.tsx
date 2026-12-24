@@ -74,6 +74,16 @@ export const docsSections: TreeNavSection[] = [
       },
     ],
   },
+  {
+    id: 'charts',
+    label: 'Charts',
+    href: '#charts',
+    collapsible: true,
+    items: [
+      { id: 'bar', label: 'Bar', href: '#bar' },
+      { id: 'line', label: 'Line', href: '#line' },
+    ],
+  },
 ]
 
 const preventNavigation = (event: React.MouseEvent) => event.preventDefault()

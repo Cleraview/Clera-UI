@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import React from 'react'
-import { Card } from '..'
+import { Card, type CardProps } from '..'
 import { textHeadingSizeMap, textSizeMap } from '../Card'
 
 import AgileImage from '@/assets/images/agile-methodology.jpg'
@@ -33,7 +33,20 @@ const MultiDecorator = (Story: React.ComponentType) => (
   </div>
 )
 
-const meta: Meta<typeof Card> = {
+type CardBadge = NonNullable<CardProps['badge']>
+type CardTextSize = NonNullable<CardProps['textSize']>
+
+type CardStoryArgs = CardProps & {
+  'badge.label'?: CardBadge['label']
+  'badge.spacing'?: CardBadge['spacing']
+  'badge.size'?: CardBadge['size']
+  'badge.variant'?: CardBadge['variant']
+  'textSize.title'?: CardTextSize['title']
+  'textSize.description'?: CardTextSize['description']
+  'textSize.footerAction'?: CardTextSize['footerAction']
+}
+
+const meta: Meta<CardStoryArgs> = {
   title: 'Components/Card',
   component: Card,
   tags: ['dev'],
@@ -287,7 +300,7 @@ const meta: Meta<typeof Card> = {
     padding: 'sm',
     className: 'gradient-pink',
     link: 'https://google.com',
-    thumbnail: 'Agile Image',
+    thumbnail: 'Agile Image' as never,
     titleSpacing: 'xs',
     paddingAxis: 'y',
     metaItems: [],
@@ -305,7 +318,7 @@ const meta: Meta<typeof Card> = {
 
 export default meta
 
-type Story = StoryObj<typeof Card>
+type Story = StoryObj<CardStoryArgs>
 
 export const WithImage: Story = {
   args: {

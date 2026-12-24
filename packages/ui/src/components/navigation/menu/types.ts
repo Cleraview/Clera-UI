@@ -36,7 +36,7 @@ export interface NavigationMenuClassNames {
 
 export interface NavigationMenuCardDef {
   title: React.ReactNode
-  href: string
+  href?: string
   description?: React.ReactNode
   preview?: React.ReactNode
   icon?: React.ReactNode
@@ -46,7 +46,7 @@ export interface NavigationMenuCardDef {
 
 export interface NavigationMenuLinkDef {
   title: React.ReactNode
-  href: string
+  href?: string
   description?: React.ReactNode
   icon?: React.ReactNode
   badge?: React.ReactNode
@@ -61,7 +61,8 @@ export interface NavigationMenuGroupDef {
 
 export interface NavigationMenuFooterDef {
   label: React.ReactNode
-  href: string
+  href?: string
+  badge?: React.ReactNode
 }
 
 export type NavigationMenuColumns = 1 | 2 | 3 | 4

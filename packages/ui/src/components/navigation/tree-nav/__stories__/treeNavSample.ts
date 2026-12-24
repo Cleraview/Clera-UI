@@ -46,4 +46,11 @@ export const sections: TreeNavSection[] = [
       },
     ],
   },
+  {
+    id: 'charts',
+    label: 'Charts',
+    href: '/charts/',
+    collapsible: true,
+    items: [{ id: 'bar', label: 'Bar', href: '/charts/bar/' }],
+  },
 ]

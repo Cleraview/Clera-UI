@@ -132,7 +132,7 @@ export const CustomLabel: Story = {
     const [checked, setChecked] = useState(false)
     return (
       <Card
-        padding="none"
+        padding={null}
         className={cn(
           'border border-ds-default',
           checked

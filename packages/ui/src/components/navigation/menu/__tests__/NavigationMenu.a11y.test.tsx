@@ -8,6 +8,7 @@ import { axe } from '@/test-utils/axe'
 import {
   items,
   megaItems,
+  soonItems,
 } from '@/components/navigation/menu/__stories__/navigationMenuItems'
 import { stubResizeObserver } from '@/test-utils/resizeObserver'
 
@@ -80,6 +81,32 @@ describe('components/navigation-menu accessibility', () => {
       ).toHaveAttribute('aria-hidden', 'false')
     )
     expect(await axe(container)).toHaveNoViolations()
+  })
+
+  it('has no violations with entries that have no page', async () => {
+    const { container } = render(
+      <NavigationMenu aria-label="Main" items={soonItems} layout="mega" />
+    )
+    const trigger = screen.getByRole('button', { name: /Clera AI/ })
+    fireEvent.click(trigger)
+    await waitFor(() =>
+      expect(
+        trigger.parentElement?.querySelector('[tabindex="0"]')
+      ).toHaveAttribute('aria-hidden', 'false')
+    )
+    expect(await axe(container)).toHaveNoViolations()
+  })
+
+  it('has no violations for a drawer with entries that have no page', async () => {
+    render(
+      <NavigationMenuDrawer
+        open
+        onClose={jest.fn()}
+        items={soonItems}
+        duration={0}
+      />
+    )
+    expect(await axe(document.body)).toHaveNoViolations()
   })
 
   it('has no violations for the open drawer', async () => {

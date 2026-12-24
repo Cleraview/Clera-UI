@@ -417,7 +417,7 @@ const RotatingDemo = (args: React.ComponentProps<typeof RotatingText>) => {
         Ship it <RotatingText key={run} {...args} className="text-ds-primary" />
       </h2>
       <Button
-        variant="outline"
+        variant="outlineSecondary"
         size="sm"
         icon={<MdRefresh />}
         onClick={() => setRun(current => current + 1)}

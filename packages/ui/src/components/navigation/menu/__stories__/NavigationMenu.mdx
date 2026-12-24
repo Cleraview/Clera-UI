@@ -152,6 +152,68 @@ The main navigation of a site, with sections that open a panel of links on hover
       </Canvas.Source>
     </Canvas>
 
+    ## **Coming Soon**
+
+    Leave out `href` on a link, card or footer when its page is not ready yet. It shows as plain text without hover, Tab and the arrow keys skip it and it is never marked active. Pass a `badge` such as "Coming soon" so people know why it is not a link. Screen readers read the badge together with the title.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={NavigationMenuStories.ComingSoon} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
+          import Link from 'next/link'
+          import { Badge, NavigationMenu, type NavigationMenuItemDef } from '@clera/ui'
+
+          const soon = (
+            <Badge size="sm" variant="outlineLight">
+              Coming soon
+            </Badge>
+          )
+
+          const ITEMS: NavigationMenuItemDef[] = [
+            {
+              label: 'Clera AI',
+              value: 'ai',
+              groupsTitle: 'Clera AI',
+              itemsTitle: 'Featured',
+              groups: [
+                {
+                  title: 'Conversation',
+                  items: [
+                    { title: 'Chat', href: '/ai/chat/' },
+                    { title: 'Suggestions', badge: soon },
+                  ],
+                },
+              ],
+              items: [
+                {
+                  title: 'Streaming response',
+                  description: 'Answers that render as they arrive.',
+                  badge: soon,
+                },
+              ],
+              footer: { label: 'View all AI components', badge: soon },
+            },
+          ]
+
+          export const MainNav: FC = () => {
+            return (
+              <NavigationMenu
+                aria-label="Main"
+                items={ITEMS}
+                linkAs={Link}
+                layout="mega"
+                variant="elevated"
+              />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
     ## **Section Options**
 
     Every section can change its own layout. `columns` sets the grid, `badge` and `icon` decorate the trigger, `classNames` styles its parts, `renderItem` draws its cards and `content` replaces the whole panel.
@@ -338,6 +400,7 @@ The main navigation of a site, with sections that open a panel of links on hover
         { id: "default", label: "Default" },
         { id: "elevated", label: "Elevated" },
         { id: "mega", label: "Mega" },
+        { id: "coming-soon", label: "Coming Soon" },
         { id: "section-options", label: "Section Options" },
         { id: "compound", label: "Compound" },
         { id: "mobile-drawer", label: "Mobile Drawer" },
@@ -387,6 +450,7 @@ The main navigation of a site, with sections that open a panel of links on hover
     -   Panels opened by hover stay open while the pointer moves into them and close with Escape, so they meet WCAG 1.4.13.
     -   Clicking a trigger also opens its panel, so touch and keyboard users reach every link.
     -   The link and card that match `activeHref` get `aria-current="page"`.
+    -   A link, card or footer without `href` is plain text, not a focus stop. Give it a `badge` such as "Coming soon" so its state is spoken as well as shown.
     -   In the mega layout each side is a region named by its title, and each group is a list named by its group title.
     -   Previews are hidden from screen readers. A card is named by its title and description, so write both as real text.
     -   The panel and chevron motion turn off with the reduced motion setting.

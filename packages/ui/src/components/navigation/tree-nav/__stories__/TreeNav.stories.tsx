@@ -50,7 +50,7 @@ const meta: Meta<typeof TreeNav> = {
     sections: {
       control: 'object',
       description:
-        'Groups of pages. A section has an `id`, an optional `label` shown as a heading, `collapsible` to let people fold it, and its `items`. Each item has an `id`, a `label` and an `href`, plus optional `children`, a `badge` and `disabled`.',
+        'Groups of pages. A section has an `id`, an optional `label` shown as a heading, an optional `href` that turns the heading into a link, `collapsible` to let people fold it, and its `items`. Each item has an `id`, a `label` and an `href`, plus optional `children`, a `badge` and `disabled`.',
       table: { type: { summary: 'TreeNavSection[]' } },
     },
     currentHref: {

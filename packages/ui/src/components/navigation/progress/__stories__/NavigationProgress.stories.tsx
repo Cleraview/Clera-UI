@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { Button } from '@/components/button'
 import {
@@ -252,18 +252,24 @@ export const Default: Story = {
   },
 }
 
-const searchWith = (page: string) => {
-  const params = new URLSearchParams(window.location.search)
+const searchWith = (page: string, location?: Location) => {
+  const params = new URLSearchParams(location?.search)
   params.set('demo-page', page)
-  return `${window.location.pathname}?${params.toString()}`
+  return `${location?.pathname ?? ''}?${params.toString()}`
 }
 
 const AutoDemo = (args: NavigationProgressProps) => {
   const [page, setPage] = useState(PAGES[0])
+  const [location, setLocation] = useState<Location>()
+  useEffect(() => setLocation(window.location), [])
   const follow = (event: React.MouseEvent<HTMLAnchorElement>, next: string) => {
     event.preventDefault()
     setTimeout(() => {
-      window.history.pushState(null, '', searchWith(next.toLowerCase()))
+      window.history.pushState(
+        null,
+        '',
+        searchWith(next.toLowerCase(), window.location)
+      )
       setPage(next)
     }, 1200)
   }
@@ -275,7 +281,7 @@ const AutoDemo = (args: NavigationProgressProps) => {
         {PAGES.map(name => (
           <a
             key={name}
-            href={searchWith(name.toLowerCase())}
+            href={searchWith(name.toLowerCase(), location)}
             onClick={event => follow(event, name)}
             className="text-ds-primary underline-offset-4 hover:underline"
           >

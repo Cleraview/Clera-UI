@@ -45,7 +45,7 @@ const meta: Meta<typeof Avatar> = {
       code: {
         props: {
           src: {
-            [people[0].src]: { jsx: '"/avatars/daniela-moore.jpg"' },
+            [urlOf(Daniela)]: { jsx: '"/avatars/daniela-moore.jpg"' },
           },
           status: { none: null },
           icon: {

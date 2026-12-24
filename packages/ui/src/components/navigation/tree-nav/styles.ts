@@ -7,10 +7,30 @@ export const styles = {
   root: 'flex flex-col gap-space-xs text-body-md',
   section: 'flex flex-col',
   sectionHeading: 'm-0',
-  sectionToggle: `flex min-h-8 w-full cursor-pointer items-center justify-between rounded-md pr-space-xs pl-1.5 text-label-sm font-semibold text-ds-subtlest transition-colors hover:bg-ds-neutral-subtle-hovered hover:text-ds-subtle ${focus}`,
   sectionLabel:
     'flex min-h-8 items-center pl-1.5 text-label-sm font-semibold text-ds-subtlest',
-  sectionIcon: 'size-3.5 shrink-0 transition-transform duration-200',
+  sectionRow: cva(
+    'relative flex min-h-8 items-center gap-1 rounded-md pr-1 text-body-md transition-colors',
+    {
+      variants: {
+        active: {
+          true: 'bg-ds-selected text-ds-selected before:absolute before:top-1/2 before:left-0 before:h-3 before:w-0.5 before:-translate-y-1/2 before:rounded-full before:bg-(--border-color-ds-selected)',
+          false: 'text-ds-default hover:bg-ds-neutral-subtle-hovered',
+        },
+      },
+      defaultVariants: { active: false },
+    }
+  ),
+  sectionLinkRow: cva('relative rounded-md transition-colors', {
+    variants: {
+      active: {
+        true: 'bg-ds-selected text-ds-selected before:absolute before:top-1/2 before:left-0 before:h-3 before:w-0.5 before:-translate-y-1/2 before:rounded-full before:bg-(--border-color-ds-selected)',
+        false: 'text-ds-default hover:bg-ds-neutral-subtle-hovered',
+      },
+    },
+    defaultVariants: { active: false },
+  }),
+  sectionLink: `flex min-h-8 items-center rounded-md py-1.5 pr-space-xs pl-1.5 text-body-md font-semibold no-underline text-inherit ${focus}`,
   list: 'm-0 flex list-none flex-col p-0',
   row: cva(
     'relative flex min-h-8 items-center gap-1 rounded-md pr-1 transition-colors',

@@ -430,5 +430,5 @@ export const AdvancedValidation: Story = {
 }
 
 export const Playground: Story = {
-  args: { placeholder: 'Type something', icon: 'none' as never },
+  args: { label: 'Type something', icon: 'none' as never },
 }

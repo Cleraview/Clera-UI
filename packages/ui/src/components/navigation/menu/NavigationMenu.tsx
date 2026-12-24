@@ -6,6 +6,7 @@ import * as NavigationMenuPrimitive from '@radix-ui/react-navigation-menu'
 import { FiArrowRight, FiChevronDown } from 'react-icons/fi'
 import { cn } from '@/utils/tailwind'
 import { styles } from './styles'
+import { renderBadge } from './badge'
 import { useFocusProxyFix } from './useFocusProxyFix'
 import { isItemActive, itemValue } from './utils'
 import type {
@@ -111,7 +112,7 @@ export const NavigationMenuTrigger = forwardRef<
     >
       {icon}
       {children}
-      {badge ? <span className={styles.badge}>{badge}</span> : null}
+      {renderBadge(badge)}
       <FiChevronDown aria-hidden className={styles.chevron} />
     </NavigationMenuPrimitive.Trigger>
   )
@@ -270,6 +271,20 @@ export const NavigationMenuGroupLink: React.FC<
   Omit<NavigationMenuLinkDef, 'key'> & { active?: boolean; className?: string }
 > = ({ title, href, description, icon, badge, active, className }) => {
   const { linkAs: LinkAs, classNames } = useNavigationMenu()
+  const body = (
+    <>
+      <span className={styles.groupLinkTitle}>
+        {icon ? <span className={styles.cardIcon}>{icon}</span> : null}
+        <span className={styles.underline}>{title}</span>
+        {renderBadge(badge)}
+      </span>
+      {description ? (
+        <span className={styles.groupLinkDescription}>{description}</span>
+      ) : null}
+    </>
+  )
+  if (!href)
+    return <li className={cn(styles.groupStatic, className)}>{body}</li>
   return (
     <li>
       <NavigationMenuPrimitive.Link
@@ -277,23 +292,14 @@ export const NavigationMenuGroupLink: React.FC<
         active={active}
         className={cn(styles.groupLink, classNames.groupLink, className)}
       >
-        <LinkAs href={href}>
-          <span className={styles.groupLinkTitle}>
-            {icon ? <span className={styles.cardIcon}>{icon}</span> : null}
-            <span className={styles.underline}>{title}</span>
-            {badge ? <span className={styles.badge}>{badge}</span> : null}
-          </span>
-          {description ? (
-            <span className={styles.groupLinkDescription}>{description}</span>
-          ) : null}
-        </LinkAs>
+        <LinkAs href={href}>{body}</LinkAs>
       </NavigationMenuPrimitive.Link>
     </li>
   )
 }
 
 export interface NavigationMenuCardProps {
-  href: string
+  href?: string
   title: React.ReactNode
   description?: React.ReactNode
   preview?: React.ReactNode
@@ -319,6 +325,45 @@ export const NavigationMenuCard: React.FC<NavigationMenuCardProps> = ({
   classNames: own = {},
 }) => {
   const { linkAs: LinkAs, classNames } = useNavigationMenu()
+  const body = (
+    <>
+      {preview ? (
+        <span
+          aria-hidden
+          className={cn(styles.preview, classNames.preview, own.preview)}
+        >
+          {preview}
+        </span>
+      ) : null}
+      <span className={styles.cardBody}>
+        <span className={styles.cardHeader}>
+          {icon ? <span className={styles.cardIcon}>{icon}</span> : null}
+          <span
+            className={cn(
+              styles.cardTitle,
+              classNames.cardTitle,
+              own.cardTitle
+            )}
+          >
+            {title}
+          </span>
+          {renderBadge(badge)}
+        </span>
+        {description ? (
+          <span
+            className={cn(
+              styles.cardDescription,
+              classNames.cardDescription,
+              own.cardDescription
+            )}
+          >
+            {description}
+          </span>
+        ) : null}
+      </span>
+    </>
+  )
+  if (!href) return <li className={cn(styles.cardStatic, className)}>{body}</li>
   return (
     <li>
       <NavigationMenuPrimitive.Link
@@ -326,53 +371,26 @@ export const NavigationMenuCard: React.FC<NavigationMenuCardProps> = ({
         active={active}
         className={cn(styles.card, classNames.card, own.card, className)}
       >
-        <LinkAs href={href}>
-          {preview ? (
-            <span
-              aria-hidden
-              className={cn(styles.preview, classNames.preview, own.preview)}
-            >
-              {preview}
-            </span>
-          ) : null}
-          <span className={styles.cardBody}>
-            <span className={styles.cardHeader}>
-              {icon ? <span className={styles.cardIcon}>{icon}</span> : null}
-              <span
-                className={cn(
-                  styles.cardTitle,
-                  classNames.cardTitle,
-                  own.cardTitle
-                )}
-              >
-                {title}
-              </span>
-              {badge ? <span className={styles.badge}>{badge}</span> : null}
-            </span>
-            {description ? (
-              <span
-                className={cn(
-                  styles.cardDescription,
-                  classNames.cardDescription,
-                  own.cardDescription
-                )}
-              >
-                {description}
-              </span>
-            ) : null}
-          </span>
-        </LinkAs>
+        <LinkAs href={href}>{body}</LinkAs>
       </NavigationMenuPrimitive.Link>
     </li>
   )
 }
 
 export const NavigationMenuFooterLink: React.FC<{
-  href: string
+  href?: string
+  badge?: React.ReactNode
   children: React.ReactNode
   className?: string
-}> = ({ href, children, className }) => {
+}> = ({ href, badge, children, className }) => {
   const { linkAs: LinkAs } = useNavigationMenu()
+  if (!href)
+    return (
+      <span className={cn(styles.footerStatic, className)}>
+        {children}
+        {renderBadge(badge)}
+      </span>
+    )
   return (
     <NavigationMenuPrimitive.Link
       asChild
@@ -407,9 +425,7 @@ const renderSection = (
         >
           {item.icon}
           {item.label}
-          {item.badge ? (
-            <span className={styles.badge}>{item.badge}</span>
-          ) : null}
+          {renderBadge(item.badge)}
         </NavigationMenuLink>
       </NavigationMenuItem>
     )
@@ -420,14 +436,14 @@ const renderSection = (
     <NavigationMenuGrid columns={item.columns} className={own.grid}>
       {item.items.map((card, cardIndex) =>
         draw ? (
-          <Fragment key={card.key ?? card.href}>
+          <Fragment key={card.key ?? card.href ?? cardIndex}>
             {draw(card, cardIndex)}
           </Fragment>
         ) : (
           <NavigationMenuCard
-            key={card.key ?? card.href}
+            key={card.key ?? card.href ?? cardIndex}
             {...card}
-            active={card.href === activeHref}
+            active={Boolean(card.href) && card.href === activeHref}
             classNames={own}
           />
         )
@@ -435,7 +451,7 @@ const renderSection = (
     </NavigationMenuGrid>
   ) : null
   const footerLink = item.footer ? (
-    <NavigationMenuFooterLink href={item.footer.href}>
+    <NavigationMenuFooterLink href={item.footer.href} badge={item.footer.badge}>
       {item.footer.label}
     </NavigationMenuFooterLink>
   ) : null
@@ -474,11 +490,13 @@ const renderSection = (
                         title={group.title}
                         className={own.group}
                       >
-                        {group.items.map(link => (
+                        {group.items.map((link, linkIndex) => (
                           <NavigationMenuGroupLink
-                            key={link.key ?? link.href}
+                            key={link.key ?? link.href ?? linkIndex}
                             {...link}
-                            active={link.href === activeHref}
+                            active={
+                              Boolean(link.href) && link.href === activeHref
+                            }
                             className={own.groupLink}
                           />
                         ))}

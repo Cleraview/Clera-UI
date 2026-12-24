@@ -1,3 +1,5 @@
+import type { ArgTypes } from '@storybook/nextjs-vite'
+
 export const validationArgTypes = {
   validation: {
     control: false,
@@ -53,4 +55,4 @@ export const validationArgTypes = {
       type: { summary: '(isValid: boolean, errors: string[]) => void' },
     },
   },
-}
+} satisfies ArgTypes

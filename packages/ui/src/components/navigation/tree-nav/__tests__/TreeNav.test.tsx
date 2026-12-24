@@ -120,6 +120,39 @@ describe('components/TreeNav', () => {
     expect(screen.queryByRole('button', { name: 'Form' })).toBeNull()
   })
 
+  it('links a section heading to its landing page', () => {
+    render(<TreeNav sections={sections} currentHref="/charts/" />)
+    const heading = screen.getByRole('heading', { name: 'Charts' })
+    const link = screen.getByRole('link', { name: 'Charts' })
+    expect(heading).toContainElement(link)
+    expect(link).toHaveAttribute('href', '/charts/')
+    expect(link).toHaveAttribute('aria-current', 'page')
+  })
+
+  it('folds a linked section from its chevron', async () => {
+    const user = userEvent.setup()
+    render(<TreeNav sections={sections} />)
+    const toggle = screen.getByRole('button', { name: 'Hide Charts pages' })
+    expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    await user.click(toggle)
+    expect(
+      screen.getByRole('button', { name: 'Show Charts pages' })
+    ).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.queryByRole('link', { name: 'Bar' })).not.toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Charts' })).toBeInTheDocument()
+  })
+
+  it('leaves a linked section heading inactive on its pages', () => {
+    render(<TreeNav sections={sections} currentHref="/charts/bar/" />)
+    expect(screen.getByRole('link', { name: 'Charts' })).not.toHaveAttribute(
+      'aria-current'
+    )
+    expect(screen.getByRole('link', { name: 'Bar' })).toHaveAttribute(
+      'aria-current',
+      'page'
+    )
+  })
+
   it('renders disabled pages as text with a hint for screen readers', () => {
     render(<TreeNav sections={sections} disabledHint="soon" />)
     expect(screen.queryByRole('link', { name: /Changelog/ })).toBeNull()

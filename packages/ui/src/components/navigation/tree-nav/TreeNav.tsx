@@ -1,7 +1,7 @@
 'use client'
 
 import { forwardRef, useEffect, useId, useMemo } from 'react'
-import { FiChevronDown, FiChevronRight } from 'react-icons/fi'
+import { FiChevronRight } from 'react-icons/fi'
 import { cn } from '@/utils/tailwind/tailwind'
 import { useControllableState } from '@/hooks/utilities/use-controllable-state'
 import { styles } from './styles'
@@ -19,6 +19,7 @@ export interface TreeNavItem {
 export interface TreeNavSection {
   id: string
   label?: string
+  href?: string
   collapsible?: boolean
   items: TreeNavItem[]
 }
@@ -51,6 +52,9 @@ const defaultLink = (_item: TreeNavItem, props: TreeNavLinkProps) => (
   <a {...props} />
 )
 
+const isCurrent = (href: string | undefined, current: string | undefined) =>
+  Boolean(href && current) && normalizeHref(href!) === normalizeHref(current!)
+
 const labelText = (label: React.ReactNode) =>
   typeof label === 'string' || typeof label === 'number' ? String(label) : ''
 
@@ -73,9 +77,7 @@ const TreeNavRow: React.FC<{
     context
   const hasChildren = Boolean(item.children?.length)
   const expanded = hasChildren && open.has(item.id)
-  const active =
-    Boolean(item.href && current) &&
-    normalizeHref(item.href!) === normalizeHref(current!)
+  const active = isCurrent(item.href, current)
   const listId = `${baseId}-${item.id}`
   const name = labelText(item.label)
 
@@ -177,6 +179,86 @@ const TreeNavRow: React.FC<{
   )
 }
 
+const SectionHeading: React.FC<{
+  section: TreeNavSection
+  open: boolean
+  listId: string
+  context: ItemContext
+}> = ({ section, open, listId, context }) => {
+  const { current, toggle, expand, renderLink } = context
+  const active = isCurrent(section.href, current)
+  const label = section.label!
+
+  const link = section.href
+    ? renderLink(
+        { id: section.id, label, href: section.href },
+        {
+          href: section.href,
+          className: section.collapsible ? styles.link : styles.sectionLink,
+          'aria-current': active ? 'page' : undefined,
+          onClick: section.collapsible ? () => expand(section.id) : undefined,
+          children: label,
+        }
+      )
+    : null
+
+  if (!section.collapsible)
+    return link ? (
+      <h2
+        className={cn(styles.sectionHeading, styles.sectionLinkRow({ active }))}
+      >
+        {link}
+      </h2>
+    ) : (
+      <h2 className={cn(styles.sectionHeading, styles.sectionLabel)}>
+        {label}
+      </h2>
+    )
+
+  const chevron = (
+    <FiChevronRight
+      aria-hidden
+      className={cn(styles.toggleIcon, open && 'rotate-90')}
+    />
+  )
+
+  return (
+    <h2
+      className={cn(styles.sectionHeading, styles.sectionRow({ active }))}
+      style={{ paddingInlineStart: BASE_PADDING }}
+    >
+      {link ? (
+        <>
+          <button
+            type="button"
+            className={styles.toggle}
+            aria-expanded={open}
+            aria-controls={listId}
+            aria-label={`${open ? 'Hide' : 'Show'} ${label} pages`}
+            onClick={() => toggle(section.id)}
+          >
+            {chevron}
+          </button>
+          {link}
+        </>
+      ) : (
+        <button
+          type="button"
+          className={styles.branchButton({ disabled: false })}
+          aria-expanded={open}
+          aria-controls={listId}
+          onClick={() => toggle(section.id)}
+        >
+          <span aria-hidden className={styles.toggleSlot}>
+            {chevron}
+          </span>
+          <span className={styles.label}>{label}</span>
+        </button>
+      )}
+    </h2>
+  )
+}
+
 export const TreeNav = forwardRef<HTMLElement, TreeNavProps>(
   (
     {
@@ -204,8 +286,11 @@ export const TreeNav = forwardRef<HTMLElement, TreeNavProps>(
     )
     const activeSection = useMemo(
       () =>
-        sections.find(section => findTrail(section.items, currentHref).length)
-          ?.id,
+        sections.find(
+          section =>
+            isCurrent(section.href, currentHref) ||
+            findTrail(section.items, currentHref).length
+        )?.id,
       [sections, currentHref]
     )
 
@@ -265,39 +350,20 @@ export const TreeNav = forwardRef<HTMLElement, TreeNavProps>(
           const listId = `${baseId}-section-${section.id}`
           return (
             <div key={section.id} className={styles.section}>
-              {section.label &&
-                (section.collapsible ? (
-                  <h2 className={styles.sectionHeading}>
-                    <button
-                      type="button"
-                      className={styles.sectionToggle}
-                      aria-expanded={sectionOpen}
-                      aria-controls={listId}
-                      onClick={() => toggle(section.id)}
-                    >
-                      {section.label}
-                      <FiChevronDown
-                        aria-hidden
-                        className={cn(
-                          styles.sectionIcon,
-                          !sectionOpen && '-rotate-90'
-                        )}
-                      />
-                    </button>
-                  </h2>
-                ) : (
-                  <h2
-                    className={cn(styles.sectionHeading, styles.sectionLabel)}
-                  >
-                    {section.label}
-                  </h2>
-                ))}
+              {section.label && (
+                <SectionHeading
+                  section={section}
+                  open={sectionOpen}
+                  listId={listId}
+                  context={context}
+                />
+              )}
               <ul id={listId} hidden={!sectionOpen} className={styles.list}>
                 {section.items.map(item => (
                   <TreeNavRow
                     key={item.id}
                     item={item}
-                    depth={0}
+                    depth={section.label && section.collapsible ? 1 : 0}
                     context={context}
                   />
                 ))}

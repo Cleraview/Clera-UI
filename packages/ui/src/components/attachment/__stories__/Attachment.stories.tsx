@@ -8,6 +8,8 @@ import RegroupingImage from '@/assets/images/regrouping.jpg'
 import {
   Attachment,
   AttachmentGroup,
+  type AttachmentGroupItem,
+  type AttachmentGroupProps,
   type AttachmentGroupNavigation,
   type AttachmentGroupOrientation,
   type AttachmentProps,
@@ -725,6 +727,8 @@ type GroupArgs = AttachmentProps & {
   groupOrientation?: AttachmentGroupOrientation
   maxHeight?: number | string
   itemsPerView?: number
+  items?: AttachmentGroupItem[]
+  renderItem?: AttachmentGroupProps['renderItem']
 }
 
 type GroupStory = StoryObj<GroupArgs>

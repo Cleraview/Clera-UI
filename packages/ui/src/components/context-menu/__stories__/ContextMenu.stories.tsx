@@ -4,6 +4,14 @@ import { ContextMenu } from '../ContextMenu'
 import type { ContextMenuItemDef } from '../types'
 import { FaPaste, FaTrash, FaCog } from 'react-icons/fa'
 
+const labelOf = (item: ContextMenuItemDef | undefined, fallback: string) =>
+  item &&
+  typeof item === 'object' &&
+  'label' in item &&
+  typeof item.label === 'string'
+    ? item.label
+    : fallback
+
 const meta: Meta<typeof ContextMenu> = {
   title: 'Components/Dropdown Menu/Context Menu',
   component: ContextMenu,
@@ -149,7 +157,7 @@ export const Default: Story = {
           closeOnSelect={args.closeOnSelect}
           onSelect={(value: string, item) => {
             args.onSelect?.(value, item)
-            setSelectedLabel(item?.label ?? value)
+            setSelectedLabel(labelOf(item, value))
           }}
         />
       </div>
@@ -209,7 +217,7 @@ export const WithIconsAndSubmenu: Story = {
           onSelect={(value: string, item) => {
             args.onSelect?.(value, item)
             console.log('Selected item:', { value, item })
-            setSelectedLabel(item?.label ?? value)
+            setSelectedLabel(labelOf(item, value))
           }}
         />
       </div>
