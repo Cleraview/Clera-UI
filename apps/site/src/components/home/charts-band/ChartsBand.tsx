@@ -2,6 +2,7 @@ import type React from 'react'
 import { FiArrowRight } from 'react-icons/fi'
 import { Button } from '@clera/ui'
 import { Reveal } from '~/components/home/reveal/Reveal'
+import { docHref } from '~/content/links'
 import { ChartsScenePanel } from './ChartsScenePanel'
 import './charts-band.style.css'
 
@@ -32,7 +33,7 @@ export const ChartsBand: React.FC = () => (
             as your components, so light and dark just work.
           </p>
           <Button
-            href="/charts/"
+            href={docHref('Charts/Overview')}
             variant="outlineNeutral"
             hoverFill="success"
             size="xl"

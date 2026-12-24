@@ -61,4 +61,5 @@ playwright-report
 apps/site/out
 apps/site/public
 apps/site/src/content/*.generated.*
+apps/site/src/app/(docs)/(pages)
 apps/site/.lighthouseci

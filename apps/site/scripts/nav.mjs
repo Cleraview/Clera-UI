@@ -12,88 +12,71 @@ export const statusOf = tags =>
     .map(tag => tag.slice('status:'.length))
     .find(status => STATUSES.has(status))
 
-const byOrder = order => (a, b) => {
-  const ia = order.indexOf(a.name)
-  const ib = order.indexOf(b.name)
-  if (ia !== -1 || ib !== -1)
-    return (ia === -1 ? Infinity : ia) - (ib === -1 ? Infinity : ib)
-  return a.name.localeCompare(b.name)
-}
+const groupOf = page =>
+  page.title.includes('/') ? page.title.split('/')[0] : undefined
 
-const toItem = (node, pathKey, ctx) => {
-  const page = ctx.pages.get(pathKey)
-  const children = [...node.children.values()]
-    .sort(byOrder(ctx.order[pathKey] ?? []))
-    .map(child => toItem(child, `${pathKey}/${child.name}`, ctx))
-  return {
-    id: ctx.slugOf(pathKey),
-    label: node.name,
-    ...(page ? itemLink(page, ctx) : {}),
-    ...(children.length ? { children } : {}),
-  }
-}
+const overviewCandidates = group => [
+  group,
+  `${group} Index`,
+  `${group}/Overview`,
+]
 
-const itemLink = (page, ctx) => {
-  const status = statusOf(page.tags)
-  return {
-    href: `/${page.slug}/`,
-    ...(ctx.enabled.has(page.title) ? {} : { disabled: true }),
-    ...(status ? { status } : {}),
-  }
-}
-
-const overviewItem = (title, label, ctx) => {
-  const page = ctx.pages.get(title)
-  if (!page) return undefined
-  return { id: `${ctx.slugOf(title)}--overview`, label, ...itemLink(page, ctx) }
-}
-
-export const buildNav = (pages, enabledTitles, nav, slugOf) => {
-  const visible = pages.filter(
-    page =>
-      !page.tags.includes('hidden') &&
-      !nav.hidden.some(prefix =>
-        prefix.endsWith('/')
-          ? page.title.startsWith(prefix)
-          : page.title === prefix
-      )
+export const landingPages = pages => {
+  const titles = new Set(pages.map(page => page.title))
+  return new Map(
+    [...new Set(pages.map(groupOf).filter(Boolean))]
+      .map(group => [group, overviewCandidates(group).find(t => titles.has(t))])
+      .filter(([, title]) => title)
   )
-  const ctx = {
-    pages: new Map(visible.map(page => [page.title, page])),
-    enabled: new Set(enabledTitles),
-    order: nav.order,
-    slugOf,
+}
+
+export const buildNav = (pages, slugOf) => {
+  const byTitle = new Map(pages.map(page => [page.title, page]))
+  const groups = [...new Set(pages.map(groupOf).filter(Boolean))]
+  const overviews = landingPages(pages)
+  const overviewTitles = new Set(overviews.values())
+
+  const link = page => {
+    const status = statusOf(page.tags)
+    return { href: `/${page.slug}/`, ...(status ? { status } : {}) }
   }
 
-  const top = nav.top
-    .map(title => {
-      const page = ctx.pages.get(title)
-      return page && { id: slugOf(title), label: title, ...itemLink(page, ctx) }
-    })
-    .filter(Boolean)
+  const toItem = node => {
+    const children = [...node.children.values()].map(toItem)
+    return {
+      id: slugOf(node.key),
+      label: node.name,
+      ...(node.page ? link(node.page) : {}),
+      ...(children.length ? { children } : {}),
+    }
+  }
 
-  const sections = nav.sections.map(section => {
-    const root = { name: section.title, children: new Map() }
-    for (const page of visible) {
-      if (!page.title.startsWith(`${section.title}/`)) continue
-      if (page.title === section.overview) continue
+  const top = pages
+    .filter(page => !groupOf(page) && !overviewTitles.has(page.title))
+    .map(page => ({ id: slugOf(page.title), label: page.title, ...link(page) }))
+
+  const sections = groups.map(group => {
+    const root = { children: new Map() }
+    for (const page of pages) {
+      if (groupOf(page) !== group || overviewTitles.has(page.title)) continue
       let node = root
+      let key = group
       for (const part of page.title.split('/').slice(1)) {
+        key = `${key}/${part}`
         if (!node.children.has(part))
-          node.children.set(part, { name: part, children: new Map() })
+          node.children.set(part, { name: part, key, children: new Map() })
         node = node.children.get(part)
       }
+      node.page = page
     }
-    const items = [...root.children.values()]
-      .sort(byOrder(ctx.order[section.title] ?? []))
-      .map(child => toItem(child, `${section.title}/${child.name}`, ctx))
-    const overview =
-      section.overview && overviewItem(section.overview, 'Overview', ctx)
+    const items = [...root.children.values()].map(toItem)
+    const overview = overviews.get(group)
     return {
-      id: slugOf(section.title),
-      label: section.title,
-      collapsible: false,
-      items: overview ? [overview, ...items] : items,
+      id: slugOf(group),
+      label: group,
+      ...(overview ? { href: `/${byTitle.get(overview).slug}/` } : {}),
+      collapsible: true,
+      items,
     }
   })
 

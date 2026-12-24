@@ -7,6 +7,7 @@ import { FiArrowRight, FiPause, FiPlay } from 'react-icons/fi'
 import { Button, useInView, useReducedMotion } from '@clera/ui'
 import { cn } from '@clera/ui/utils'
 import { Reveal } from '~/components/home/reveal/Reveal'
+import { ComingSoonBadge } from '~/components/layout/ComingSoonBadge'
 import type { SceneProps } from '~/components/home/scene/useScene'
 import { DESIGN } from './AppFrame'
 import { AssistantScene } from './scenes/AssistantScene'
@@ -20,7 +21,7 @@ interface Showcase {
   title: string
   body: string
   cta: string
-  href: string
+  href?: string
   duration: number
   scene: React.ComponentType<SceneProps>
 }
@@ -31,7 +32,6 @@ const SHOWCASES: Showcase[] = [
     title: 'See what changed at a glance',
     body: 'Stat cards, charts, filters and a data table share one layout, so a busy dashboard still reads clearly at every size.',
     cta: 'View the analytics dashboard',
-    href: '/showcases/dashboard/',
     duration: 11000,
     scene: DashboardScene,
   },
@@ -40,7 +40,6 @@ const SHOWCASES: Showcase[] = [
     title: 'Forms people can trust',
     body: 'Labeled fields, inline validation and switches keep long settings pages easy to scan and safe to change.',
     cta: 'View the settings page',
-    href: '/showcases/settings/',
     duration: 13000,
     scene: SettingsScene,
   },
@@ -49,7 +48,6 @@ const SHOWCASES: Showcase[] = [
     title: 'An assistant that shows its work',
     body: 'Clera AI covers the prompt, streaming replies, thinking states and inline charts, ready to wire to your own model.',
     cta: 'View the AI assistant',
-    href: '/showcases/assistant/',
     duration: 13500,
     scene: AssistantScene,
   },
@@ -58,21 +56,27 @@ const SHOWCASES: Showcase[] = [
 const STAGE =
   'bg-[radial-gradient(60%_80%_at_50%_0%,var(--background-color-ds-elevation-surface),transparent),linear-gradient(120deg,color-mix(in_oklab,var(--background-color-ds-discovery-bold)_40%,var(--background-color-ds-elevation-surface)),color-mix(in_oklab,var(--chart-ds-categorical-3)_30%,var(--background-color-ds-elevation-surface))_50%,color-mix(in_oklab,var(--chart-ds-categorical-4)_38%,var(--background-color-ds-elevation-surface)))]'
 
-const ArrowLink: React.FC<{ href: string; children: React.ReactNode }> = ({
+const ArrowLink: React.FC<{ href?: string; children: React.ReactNode }> = ({
   href,
   children,
-}) => (
-  <Link
-    href={href}
-    className="group/arrow inline-flex items-center gap-space-xs rounded-sm text-body-lg font-semibold text-ds-default decoration-2 underline-offset-4 hover:underline focus-visible:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--border-color-ds-focused)"
-  >
-    {children}
-    <FiArrowRight
-      aria-hidden
-      className="size-4 transition-transform duration-200 group-hover/arrow:translate-x-0.5 motion-reduce:transition-none"
-    />
-  </Link>
-)
+}) =>
+  href ? (
+    <Link
+      href={href}
+      className="group/arrow inline-flex items-center gap-space-xs rounded-sm text-body-lg font-semibold text-ds-default decoration-2 underline-offset-4 hover:underline focus-visible:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--border-color-ds-focused)"
+    >
+      {children}
+      <FiArrowRight
+        aria-hidden
+        className="size-4 transition-transform duration-200 group-hover/arrow:translate-x-0.5 motion-reduce:transition-none"
+      />
+    </Link>
+  ) : (
+    <span className="inline-flex items-center gap-space-sm text-body-lg font-semibold text-ds-default">
+      {children}
+      <ComingSoonBadge />
+    </span>
+  )
 
 const useFit = (ref: React.RefObject<HTMLDivElement | null>) => {
   const [fit, setFit] = useState(1)
@@ -151,7 +155,7 @@ export const ShowcasesSection: React.FC = () => {
           </h2>
         </div>
         <div className="mp-anim mp-rise [--mp-delay:160ms]">
-          <ArrowLink href="/showcases/">View all showcases</ArrowLink>
+          <ArrowLink>View all showcases</ArrowLink>
         </div>
       </Reveal>
 

@@ -4,6 +4,7 @@ import { createRequire } from 'module'
 import { fileURLToPath } from 'url'
 import remarkGfm from 'remark-gfm'
 import rehypeSlug from 'rehype-slug'
+import { rehypeStorybookLinks } from './scripts/rehype-storybook-links.mjs'
 
 const require = createRequire(import.meta.url)
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -24,6 +25,25 @@ const findPackageSrc = dir => {
     current = path.dirname(current)
   }
   return null
+}
+
+const RAW_QUERY = /^\?raw$/
+
+const mdxOptions = {
+  providerImportSource: '@mdx-js/react',
+  remarkPlugins: [remarkGfm],
+  rehypePlugins: [
+    rehypeSlug,
+    [
+      rehypeStorybookLinks,
+      {
+        mapFile: path.join(
+          __dirname,
+          'src/content/storybookLinks.generated.json'
+        ),
+      },
+    ],
+  ],
 }
 
 export default {
@@ -53,6 +73,8 @@ export default {
       '@storybook/addon-docs/mdx-react-shim$': require.resolve('@mdx-js/react'),
       'storybook/actions$': shim('actions.ts'),
       'storybook/preview-api$': shim('previewApi.ts'),
+      [`${fromRoot('packages/docs/src/utils/docsLinks')}$`]:
+        shim('docsLinks.ts'),
     }
 
     const imageRule = config.module.rules.find(
@@ -60,18 +82,22 @@ export default {
     )
     if (imageRule) imageRule.exclude = /\.svg$/
     config.module.rules.push({ test: /\.svg$/, use: ['@svgr/webpack'] })
+    config.module.rules.push({
+      resourceQuery: RAW_QUERY,
+      exclude: /\.md$/,
+      type: 'asset/source',
+    })
 
     config.module.rules.push({
       test: /\.mdx$/,
+      use: [{ loader: '@mdx-js/loader', options: mdxOptions }],
+    })
+
+    config.module.rules.push({
+      test: /\.md$/,
+      resourceQuery: RAW_QUERY,
       use: [
-        {
-          loader: '@mdx-js/loader',
-          options: {
-            providerImportSource: '@mdx-js/react',
-            remarkPlugins: [remarkGfm],
-            rehypePlugins: [rehypeSlug],
-          },
-        },
+        { loader: '@mdx-js/loader', options: { ...mdxOptions, format: 'md' } },
       ],
     })
 
