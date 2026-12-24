@@ -1,22 +1,24 @@
+import { docsHref } from '@/utils/docsLinks'
+
 const foundationGuidelines = [
   {
     thumb: '/assets/color-illustration.jpg',
     title: 'Color',
-    link: '/?path=/docs/foundations-color--docs',
+    link: docsHref('foundations-color--docs', 'docs', '/'),
     description:
       'Define and apply a consistent color system to convey meaning, ensure accessibility, and maintain visual harmony across the product.',
   },
   {
     thumb: '/assets/typography-illustration.jpg',
     title: 'Typography',
-    link: '/?path=/docs/foundations-typography--docs',
+    link: docsHref('foundations-typography--docs', 'docs', '/'),
     description:
       'Use a clear and scalable typographic system to establish hierarchy, improve readability, and create a balanced user experience.',
   },
   {
     thumb: '/assets/spacing-illustration.jpg',
     title: 'Spacing',
-    link: '/?path=/docs/foundations-spacing--docs',
+    link: docsHref('foundations-spacing--docs', 'docs', '/'),
     description:
       'Apply spacing tokens to structure layouts, create rhythm, and ensure alignment that adapts well across devices and screen sizes.',
   },

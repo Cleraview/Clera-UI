@@ -1,3 +1,5 @@
+import { docsHref } from '@/utils/docsLinks'
+
 export interface StoryIndexEntry {
   id: string
   title: string
@@ -38,7 +40,7 @@ function listUnder(
   return [...byTitle.values()]
     .map(entry => ({
       name: formatName(entry.title.split('/').pop() ?? entry.title),
-      href: `./?path=/${entry.type === 'docs' ? 'docs' : 'story'}/${entry.id}`,
+      href: docsHref(entry.id, entry.type, './'),
     }))
     .sort((a, b) => a.name.localeCompare(b.name))
 }
