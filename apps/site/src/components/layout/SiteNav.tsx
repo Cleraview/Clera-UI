@@ -14,6 +14,7 @@ import {
 import { cn } from '@clera/ui/utils'
 import site from '@ui/config/site'
 import { SiteLogo } from '~/components/layout/SiteLogo'
+import { SiteSearch } from '~/components/search/SiteSearch'
 import { MENU } from '~/components/layout/menu/menu'
 import { isSectionActive } from '~/components/layout/menu/_utils/links'
 import { focusRing, iconButton } from '~/components/layout/styles'
@@ -64,14 +65,18 @@ export const SiteNav: React.FC = () => {
           activeHref={pathname}
           isActive={section => isSectionActive(pathname, section)}
           layout="mega"
+          fullWidth={!docs}
           variant="elevated"
           classNames={{
-            container: docs ? 'px-space-md lg:px-8' : 'max-w-6xl px-space-md',
+            container: docs
+              ? 'px-space-md py-space-xs'
+              : 'max-w-6xl px-space-md',
           }}
           className="hidden lg:block"
         />
 
         <div className="ml-auto flex items-center gap-1">
+          <SiteSearch />
           <a
             href={site.repoUrl}
             target="_blank"
