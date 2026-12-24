@@ -7,6 +7,7 @@ import { FiFileText, FiFolder, FiSearch } from 'react-icons/fi'
 import {
   Badge,
   SearchDialog,
+  withNavigationProgress,
   type SearchDialogGroup,
   type SearchDialogResult,
 } from '@clera/ui'
@@ -25,7 +26,7 @@ const isTyping = (target: EventTarget | null) =>
     Boolean(target.closest('input, textarea, select, [role="textbox"]')))
 
 export const SiteSearch: React.FC = () => {
-  const router = useRouter()
+  const router = withNavigationProgress(useRouter())
   const [open, setOpen] = useState(false)
   const search = useDocsSearch()
   const popular = useMemo<SearchDialogGroup[]>(
