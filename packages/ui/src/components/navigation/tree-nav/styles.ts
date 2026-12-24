@@ -1,3 +1,4 @@
+import { cn } from '@/utils/tailwind/tailwind'
 import { cva } from 'class-variance-authority'
 
 const focus =
@@ -32,6 +33,10 @@ export const styles = {
   }),
   sectionLink: `flex min-h-8 items-center rounded-md py-1.5 pr-space-xs pl-1.5 text-body-md font-semibold no-underline text-inherit ${focus}`,
   list: 'm-0 flex list-none flex-col p-0',
+  branch: cn(
+    '[&>li]:relative [&>li]:before:pointer-events-none [&>li]:before:absolute [&>li]:before:inset-y-0 [&>li]:before:left-(--tree-guide) [&>li]:before:w-px [&>li]:before:bg-(--border-color-ds-default)',
+    '[&>li:first-child]:before:-top-2 [&>li:last-child]:before:bottom-[calc(100%-1rem)]'
+  ),
   row: cva(
     'relative flex min-h-8 items-center gap-1 rounded-md pr-1 transition-colors',
     {
@@ -61,6 +66,6 @@ export const styles = {
     'inline-flex size-6 shrink-0 items-center justify-center text-ds-subtle',
   disabled:
     'flex min-h-8 min-w-0 flex-1 cursor-pointer items-center gap-space-xs py-1.5 pr-1 font-semibold text-ds-subtlest',
-  label: 'min-w-0 flex-1 truncate',
+  label: 'relative -top-px min-w-0 flex-1 truncate',
   badge: 'ml-auto inline-flex shrink-0',
 }

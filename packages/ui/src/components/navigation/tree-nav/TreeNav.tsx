@@ -47,6 +47,12 @@ export interface TreeNavProps extends Omit<
 
 const INDENT = 12
 const BASE_PADDING = 4
+const TOGGLE_CENTER = 12
+
+const guideStyle = (depth: number) =>
+  ({
+    '--tree-guide': `${BASE_PADDING + depth * INDENT + TOGGLE_CENTER}px`,
+  }) as React.CSSProperties
 
 const defaultLink = (_item: TreeNavItem, props: TreeNavLinkProps) => (
   <a {...props} />
@@ -164,7 +170,12 @@ const TreeNavRow: React.FC<{
         {row}
       </div>
       {hasChildren && (
-        <ul id={listId} hidden={!expanded} className={styles.list}>
+        <ul
+          id={listId}
+          hidden={!expanded}
+          className={cn(styles.list, styles.branch)}
+          style={guideStyle(depth)}
+        >
           {item.children!.map(child => (
             <TreeNavRow
               key={child.id}
@@ -197,7 +208,7 @@ const SectionHeading: React.FC<{
           className: section.collapsible ? styles.link : styles.sectionLink,
           'aria-current': active ? 'page' : undefined,
           onClick: section.collapsible ? () => expand(section.id) : undefined,
-          children: label,
+          children: <span className={styles.label}>{label}</span>,
         }
       )
     : null
@@ -358,7 +369,19 @@ export const TreeNav = forwardRef<HTMLElement, TreeNavProps>(
                   context={context}
                 />
               )}
-              <ul id={listId} hidden={!sectionOpen} className={styles.list}>
+              <ul
+                id={listId}
+                hidden={!sectionOpen}
+                className={cn(
+                  styles.list,
+                  section.label && section.collapsible && styles.branch
+                )}
+                style={
+                  section.label && section.collapsible
+                    ? guideStyle(0)
+                    : undefined
+                }
+              >
                 {section.items.map(item => (
                   <TreeNavRow
                     key={item.id}

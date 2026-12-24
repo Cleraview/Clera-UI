@@ -93,6 +93,8 @@ The main navigation of a site, with sections that open a panel of links on hover
 
     `layout="mega"` opens each panel across the full width of the header. Its inner container takes `classNames.container`, so give it the same width and padding as your header and page. A section with `groups` lists its links in titled groups on the left, ends them with the footer link and shows its preview cards on the right. Name the two sides with `groupsTitle` and `itemsTitle`. A section without groups shows its `title` and `description` above its cards.
 
+    Set `fullWidth={false}` to keep the mega panel the size of its content instead, under the menu. This suits a header that sits next to a sidebar, where a panel across the whole page would cover it.
+
     <Canvas>
       <Canvas.Story>
         <Story of={NavigationMenuStories.Mega} />
