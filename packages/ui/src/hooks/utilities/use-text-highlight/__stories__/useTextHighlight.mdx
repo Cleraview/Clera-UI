@@ -1,0 +1,141 @@
+import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import * as TextHighlightStories from "./useTextHighlight.stories"
+import { Canvas, CodeBlock, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera/docs"
+
+<Meta title="Hooks/Utilities/useTextHighlight" of={TextHighlightStories} />
+
+<DocsLayout>
+  <div>
+    # useTextHighlight
+
+    Marks words inside an element without changing its markup, like the matches of a search on the page it opened.
+    <DocInfo
+      importStatement={`import { useTextHighlight } from '@clera/ui/hooks'`}
+      sourcePath={`hooks/utilities/use-text-highlight`}
+    />
+
+    ## **Purpose and Context**
+
+    Use it when someone arrives from a search and should see where the words they typed appear. It paints the matches with the CSS Custom Highlight API, so no `<mark>` elements are added and React keeps full control of the text.
+
+    -   **Whole words and prefixes**: A term matches at the start of a word and covers the rest of it, so `acce` marks `accessible`.
+    -   **Follows the content**: When the text inside the element changes, for example after a tab opens, the marks are painted again.
+    -   **Out of the way**: By default the marks go away on the next click or key press, so they guide the eye without staying in the way.
+    -   **Safe everywhere**: On the server and in browsers without the Highlight API it does nothing and the text reads as usual.
+
+    ## **Usage**
+
+    Style the highlight once with the `::highlight()` pseudo element. The Clera stylesheet already styles the default `search-match` name with a yellow background that keeps the text at AA contrast in light and dark.
+
+    <CodeBlock code={`
+      import { useRef, type FC, type ReactNode } from 'react'
+      import { useTextHighlight } from '@clera/ui/hooks'
+
+      interface ArticleProps {
+        terms: string[]
+        children: ReactNode
+      }
+
+      const Article: FC<ArticleProps> = ({ terms, children }) => {
+        const ref = useRef<HTMLElement>(null)
+        useTextHighlight(ref, terms)
+
+        return <article ref={ref}>{children}</article>
+      }
+    `} />
+
+    ## **Examples**
+
+    ### **Default**
+
+    Type in the field to change the words. The demo turns off `clearOnInteraction` so the marks stay while you type.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={TextHighlightStories.Default} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          const ref = useRef<HTMLDivElement>(null)
+          const terms = query.toLowerCase().split(/\\s+/).filter(Boolean)
+          useTextHighlight(ref, terms, { clearOnInteraction: false })
+
+          <div ref={ref}>
+            <p>Buttons start actions...</p>
+          </div>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ### **Prefix**
+
+    Partial words match the start of longer ones, so `acce` and `focus` mark `accessible` and `focusable`.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={TextHighlightStories.Prefix} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          useTextHighlight(ref, ['acce', 'focus'])
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Accessibility**
+
+    Highlights are visual only. Screen readers do not announce them, so never use them as the only way to show something important. When they mark search matches, the page itself should still make sense without them.
+
+    The default style pairs `accent-yellow-subtler` with the default text color, which passes 4.5:1 in light and dark. If you style another name, check the contrast of your own pair.
+
+    ## **API**
+
+    <CodeBlock code={`
+      useTextHighlight(
+        ref: RefObject<HTMLElement | null>,
+        terms: readonly string[],
+        options?: UseTextHighlightOptions
+      ): void
+    `} />
+
+    #### **Options**
+
+    <PropsTable
+      argTypes={{
+        "name": {"description": "Name of the highlight, used in `::highlight(name)` to style it. Use different names to show more than one kind of mark.", "table": {"type": {"summary": "string"}, "defaultValue": {"summary": "'search-match'"}}},
+        "enabled": {"description": "Turns the marks on or off without changing the terms.", "table": {"type": {"summary": "boolean"}, "defaultValue": {"summary": "true"}}},
+        "clearOnInteraction": {"description": "Removes the marks on the next pointer down or key press anywhere on the page.", "table": {"type": {"summary": "boolean"}, "defaultValue": {"summary": "true"}}},
+      }}
+    />
+
+    #### **Helpers**
+
+    <PropsTable
+      argTypes={{
+        "findTextRanges": {"description": "Returns a `Range` for every match of the terms in the text inside a node. Text in `script`, `style`, `noscript` and `textarea` is skipped.", "table": {"type": {"summary": "(root: Node, terms: readonly string[]) => Range[]"}}},
+        "supportsTextHighlight": {"description": "Whether the browser supports the CSS Custom Highlight API.", "table": {"type": {"summary": "() => boolean"}}},
+      }}
+    />
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "purpose-and-context", label: "Purpose and Context" },
+        { id: "usage", label: "Usage" },
+        {
+          id: "examples",
+          label: "Examples",
+          children: [
+            { id: "default", label: "Default" },
+            { id: "prefix", label: "Prefix" }
+          ]
+        },
+        { id: "accessibility", label: "Accessibility" },
+        { id: "api", label: "API" }
+      ]}
+    />
+  </div>
+</DocsLayout>

@@ -1,0 +1,348 @@
+import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
+import * as SearchDialogStories from "./SearchDialog.stories"
+import { Canvas, CodeBlock, DocInfo, DocsLayout, DocTab, DocTabs, Playground, PropsTable, TableOfContents } from "@clera/docs"
+
+<Meta title="Components/Search Dialog" of={SearchDialogStories} />
+
+<DocTabs>
+# Search Dialog
+
+A search box in a dialog that lists grouped results with the matched words marked. It shows what you give it, so you can connect it to any search index.
+
+<DocTab id="examples" label="Examples">
+<DocsLayout>
+  <div>
+    ## **Default**
+
+    Before anything is typed, the groups you pass work as suggestions. Here they are popular pages. Type to filter the sample results.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={SearchDialogStories.Playground} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source dark code={`
+          import { useState, type FC } from 'react'
+          import { Button, SearchDialog, type SearchDialogGroup } from '@clera/ui'
+          import { FiSearch } from 'react-icons/fi'
+
+          interface DocsSearchProps {
+            search: (query: string) => SearchDialogGroup[]
+            onNavigate: (id: string) => void
+          }
+
+          const DocsSearch: FC<DocsSearchProps> = ({ search, onNavigate }) => {
+            const [open, setOpen] = useState(false)
+            const [query, setQuery] = useState('')
+
+            return (
+              <>
+                <Button variant="outlineSecondary" icon={<FiSearch aria-hidden />} onClick={() => setOpen(true)}>
+                  Search docs
+                </Button>
+                <SearchDialog
+                  open={open}
+                  onOpenChange={setOpen}
+                  query={query}
+                  onQueryChange={setQuery}
+                  groups={search(query)}
+                  onSelect={result => {
+                    setOpen(false)
+                    onNavigate(result.id)
+                  }}
+                  placeholder="Search components, hooks and tokens"
+                />
+              </>
+            )
+          }
+        `}/>
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Results**
+
+    Results come in groups. Each result can carry match ranges for its title, subtitle and excerpt, and those parts are wrapped in `<mark>`. When a group has a `total` larger than the results you pass, a show all row appears and calls `onShowAll` with the group id.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={SearchDialogStories.Results} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source dark code={`
+          const groups: SearchDialogGroup[] = [
+            {
+              id: 'components',
+              label: 'Components',
+              total: 7,
+              results: [
+                {
+                  id: 'button-sizes',
+                  title: 'Sizes',
+                  titleMatches: [[0, 4]],
+                  subtitle: 'Button',
+                  subtitleMatches: [[0, 6]],
+                  excerpt: 'Pick a button size that matches the controls around it.',
+                  excerptMatches: [[7, 13], [14, 18]],
+                },
+              ],
+            },
+          ]
+
+          <SearchDialog
+            open={open}
+            onOpenChange={setOpen}
+            query={query}
+            onQueryChange={setQuery}
+            groups={groups}
+            onSelect={result => navigate(result.id)}
+            onShowAll={groupId => loadAll(groupId)}
+          />
+        `}/>
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Pages and Sections**
+
+    Set `nested` on results that belong to the result before them, like the sections of a page. A line runs from the parent icon down to the last nested result and ends with a rounded corner, so each section reads as part of its page.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={SearchDialogStories.PagesAndSections} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source dark code={`
+          const groups: SearchDialogGroup[] = [
+            {
+              id: 'components',
+              label: 'Components',
+              results: [
+                { id: 'button', title: 'Button', icon: <FiFileText aria-hidden /> },
+                { id: 'button-sizes', title: 'Sizes', icon: <FiHash aria-hidden />, nested: true },
+                { id: 'button-icon-only', title: 'Icon only', icon: <FiHash aria-hidden />, nested: true },
+              ],
+            },
+          ]
+        `}/>
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Partial Results**
+
+    Set `status` to `partial` while a larger index is still loading. The results you have stay on screen with a short note that more are coming.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={SearchDialogStories.Partial} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source dark code={`
+          <SearchDialog {...props} status={contentReady ? 'ready' : 'partial'} />
+        `}/>
+      </Canvas.Source>
+    </Canvas>
+
+    ## **No Results**
+
+    A query without groups shows the `noResults` message, which you can change to suggest other words.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={SearchDialogStories.NoResults} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source dark code={`
+          <SearchDialog
+            {...props}
+            groups={[]}
+            noResults={query => \`Nothing matches “\${query}”. Try a component name.\`}
+          />
+        `}/>
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Failed**
+
+    With `status` set to `error`, the dialog shows the error text and a retry row that calls `onRetry`.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={SearchDialogStories.Failed} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source dark code={`
+          <SearchDialog {...props} status="error" onRetry={loadIndex} />
+        `}/>
+      </Canvas.Source>
+    </Canvas>
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "default", label: "Default" },
+        { id: "results", label: "Results" },
+        { id: "pages-and-sections", label: "Pages and Sections" },
+        { id: "partial-results", label: "Partial Results" },
+        { id: "no-results", label: "No Results" },
+        { id: "failed", label: "Failed" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    ## **Import**
+
+    <DocInfo
+      importStatement={`import { SearchDialog } from '@clera/ui'`}
+      sourcePath={`components/search-dialog`}
+    />
+
+    ## **API**
+
+    All available props for the Search Dialog component. The dialog is controlled, so keep `open` and `query` in state.
+
+    <PropsTable />
+
+    ## **Accessibility**
+
+    -   **Name**: the dialog and the search box are both named by `label`. Set it to what people search, like `Search docs`.
+    -   **Keyboard**: the search box takes focus when the dialog opens. Arrow keys move through the results, Enter picks one and Escape closes the dialog. Focus returns to the button that opened it.
+    -   **Announcements**: the number of results, the loading note and the error text are announced politely as they change.
+    -   **Marks**: matched words use `<mark>` with a yellow background that keeps AA contrast in light and dark.
+    -   **Small screens**: the dialog fills the screen and shows a `Cancel` button, so there is always a visible way out.
+    -   **What you provide**: a trigger with a visible name or an `aria-label`, and result titles that make sense on their own.
+
+    ## **FAQ**
+
+    #### **Does it search for me?**
+
+    No. It renders the groups you pass. Run your search in `onQueryChange` and pass the new groups. Searching in a Web Worker keeps typing smooth on big indexes.
+
+    #### **How do I open it with a keyboard shortcut?**
+
+    Listen for the key on `document` and set `open`. Skip the shortcut while focus is in a field, so people can still type the key.
+
+    <CodeBlock code={`
+      useEffect(() => {
+        const onKeyDown = (event: KeyboardEvent) => {
+          const target = event.target as HTMLElement
+          if (event.key !== '/' || target.isContentEditable || target.closest('input, textarea, select')) return
+          event.preventDefault()
+          setOpen(true)
+        }
+        document.addEventListener('keydown', onKeyDown)
+        return () => document.removeEventListener('keydown', onKeyDown)
+      }, [])
+    `} />
+
+    #### **How do I mark the words on the page that opens?**
+
+    Pass the query words to the `useTextHighlight` hook on the target page. It paints them with the CSS Custom Highlight API without changing the markup.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
+        { id: "api", label: "API" },
+        { id: "accessibility", label: "Accessibility" },
+        {
+          id: "faq",
+          label: "FAQ",
+          children: [
+            { id: "does-it-search-for-me", label: "Does it search for me?" },
+            { id: "how-do-i-open-it-with-a-keyboard-shortcut", label: "How do I open it with a keyboard shortcut?" },
+            { id: "how-do-i-mark-the-words-on-the-page-that-opens", label: "How do I mark the words on the page that opens?" }
+          ]
+        }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    -   To search a whole site or app from anywhere, like docs, settings or help articles.
+    -   When results fall into kinds people know, like components, hooks and tokens.
+
+    ## **When not to use**
+
+    -   To filter a list that is already on screen. Use a search field above the list.
+    -   To run commands or actions. Use `Command`.
+    -   To pick a value in a form. Use `Combobox`.
+
+    ## **Guidelines**
+
+    ### **Result content**
+
+    -   Keep groups in a fixed order people can learn, and show a few results per group with a show all row.
+    -   Give each result a short title, the page it belongs to as the subtitle and a line of text around the match.
+    -   Mark the words that matched so people see why a result is there.
+
+    ### **Before typing**
+
+    -   Offer popular destinations as groups, so the dialog is useful before the first key.
+
+    ### **Speed**
+
+    -   Search on every key press and keep it fast. Load a small index of titles first and set `status` to `partial` until the rest arrives.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "guidelines",
+          label: "Guidelines",
+          children: [
+            { id: "result-content", label: "Result content" },
+            { id: "before-typing", label: "Before typing" },
+            { id: "speed", label: "Speed" }
+          ]
+        }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={SearchDialogStories.Playground} />
+</DocTab>
+
+</DocTabs>
