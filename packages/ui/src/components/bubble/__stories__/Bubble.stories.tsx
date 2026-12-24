@@ -255,16 +255,36 @@ export const Statuses: Story = {
 }
 
 export const Grouped: StoryObj<typeof BubbleGroup> = {
-  render: args => (
+  render: ({
+    side,
+    variant,
+    avatar,
+    avatarAlign,
+    timePlacement,
+    reactionsPlacement,
+    reactionsVariant,
+    name,
+    tail,
+  }) => (
     <div className="flex flex-col gap-space-md">
-      <BubbleGroup {...args}>
+      <BubbleGroup
+        side={side}
+        variant={variant}
+        avatar={avatar}
+        avatarAlign={avatarAlign}
+        timePlacement={timePlacement}
+        reactionsPlacement={reactionsPlacement}
+        reactionsVariant={reactionsVariant}
+        name={name}
+        tail={tail}
+      >
         <Bubble>Morning!</Bubble>
         <Bubble>I pushed the new avatar sizes.</Bubble>
         <Bubble time="9:41" defaultReactions={groupReactions}>
           Can you take a look before lunch?
         </Bubble>
       </BubbleGroup>
-      <BubbleGroup side="end" tail={args.tail} avatarAlign={args.avatarAlign}>
+      <BubbleGroup side="end" tail={tail} avatarAlign={avatarAlign}>
         <Bubble>Sure, looking now.</Bubble>
         <Bubble time="9:43" status="read">
           The xl size feels right.

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { isValidElement, useEffect, useRef, useState } from 'react'
 
 import { Button } from '@/components/button'
 import { Lightbox } from '@/components/lightbox'
@@ -12,8 +12,8 @@ import {
 import { cancelButton, danielaAvatar, incoming, photos } from './bubbleSamples'
 
 const reactionsKey = (reactions?: BubbleReaction[]) =>
-  JSON.stringify(reactions ?? null, (key, value) =>
-    key === 'emoji' && typeof value !== 'string' ? 'element' : value
+  JSON.stringify(reactions ?? null, (_key, value) =>
+    isValidElement(value) ? 'element' : value
   )
 
 export const ReactionsDemo = (args: React.ComponentProps<typeof Bubble>) => (
@@ -88,13 +88,15 @@ const toneUrl = (seconds: number) => {
 }
 
 export const AudioExample = (args: React.ComponentProps<typeof Bubble>) => {
-  const src = useMemo(() => toneUrl(8), [])
-  useEffect(() => () => URL.revokeObjectURL(src), [src])
+  const [src, setSrc] = useState<string>()
+  useEffect(() => {
+    const url = toneUrl(8)
+    setSrc(url)
+    return () => URL.revokeObjectURL(url)
+  }, [])
   return (
     <div className="flex flex-col gap-space-md">
-      <Bubble {...args}>
-        <BubbleAudio src={src} duration={8} />
-      </Bubble>
+      <Bubble {...args}>{src && <BubbleAudio src={src} duration={8} />}</Bubble>
       <Bubble
         {...args}
         side="end"
@@ -102,7 +104,7 @@ export const AudioExample = (args: React.ComponentProps<typeof Bubble>) => {
         name={undefined}
         avatar={undefined}
       >
-        <BubbleAudio src={src} duration={8} />
+        {src && <BubbleAudio src={src} duration={8} />}
       </Bubble>
     </div>
   )
