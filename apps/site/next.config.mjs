@@ -60,6 +60,7 @@ export default {
   outputFileTracingRoot: WORKSPACE_ROOT,
   experimental: {
     optimizePackageImports: ['@clera/ui', '@clera/charts', '@clera/docs'],
+    webpackMemoryOptimizations: true,
   },
   webpack: (config, { webpack }) => {
     config.resolve.alias = {
