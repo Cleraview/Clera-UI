@@ -8,6 +8,8 @@
     "dev": "node scripts/dev.mjs",
     "build": "node scripts/build.mjs",
     "start": "node scripts/start.mjs",
+    "doc:build": "vercel build --target=production",
+    "doc:deploy": "pnpm doc:build && vercel deploy --target=production --prebuilt",
     "test": "jest",
     "type-check": "pnpm content && tsc --noEmit --incremental --tsBuildInfoFile node_modules/.cache/tsc/tsbuildinfo",
     "lighthouse": "pnpm lighthouse:mobile && pnpm lighthouse:desktop",
@@ -48,6 +50,7 @@
     "storybook": "^10.1.8",
     "tailwindcss": "^4.1.18",
     "ts-jest": "^29.4.6",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "vercel": "^59.23.2"
   }
 }
