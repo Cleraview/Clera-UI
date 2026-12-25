@@ -21,7 +21,7 @@ const AI_WASH =
   'bg-[radial-gradient(45%_80%_at_0%_0%,color-mix(in_oklab,var(--chart-ds-categorical-2)_16%,transparent),transparent),radial-gradient(40%_90%_at_100%_0%,color-mix(in_oklab,var(--chart-ds-categorical-5)_14%,transparent),transparent),radial-gradient(45%_80%_at_70%_100%,color-mix(in_oklab,var(--chart-ds-categorical-6)_14%,transparent),transparent),radial-gradient(35%_70%_at_20%_100%,color-mix(in_oklab,var(--chart-ds-categorical-1)_10%,transparent),transparent)]'
 
 export const MENU: NavigationMenuItemDef[] = [
-  { label: 'Foundations', href: docHref('Foundations/Color') },
+  { label: 'Foundations', href: docHref('Foundations') },
   {
     label: 'Components',
     value: 'components',

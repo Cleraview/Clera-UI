@@ -103,7 +103,7 @@ const Columns: React.FC<FooterProps> = ({ docs }) => (
   <nav
     aria-label="Footer"
     className={cn(
-      'grid gap-x-space-lg gap-y-space-2xl',
+      'grid gap-x-space-lg gap-y-space-lg md:gap-y-space-2xl',
       docs
         ? 'grid-cols-[repeat(auto-fill,minmax(10.5rem,1fr))] gap-x-space-xl'
         : 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-5'
@@ -140,10 +140,10 @@ export const SiteFooter: React.FC<FooterProps> = ({ docs }) => (
     <div className={cn('mx-auto px-space-md', docs ? 'lg:px-8' : 'max-w-6xl')}>
       <div
         className={cn(
-          'grid py-16',
+          'grid py-space-lg md:py-16',
           docs
             ? 'gap-space-xl'
-            : 'gap-space-2xl lg:grid-cols-[minmax(0,1.2fr)_minmax(0,3fr)] lg:gap-16 lg:py-20'
+            : 'gap-space-lg md:gap-space-2xl lg:grid-cols-[minmax(0,1.2fr)_minmax(0,3fr)] lg:gap-16 lg:py-20'
         )}
       >
         <Brand docs={docs} />
