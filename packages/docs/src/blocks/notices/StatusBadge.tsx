@@ -2,7 +2,7 @@ import React from 'react'
 import { Badge } from '@ui/components/badge'
 import { cn } from '@ui/utils/tailwind'
 import { DOC_STATUSES } from '@/utils/status'
-import { useDocStatus } from './NoticesContext'
+import { useDocStatus } from '@/contexts/notices/NoticesContext'
 
 const BADGE_VARIANTS = {
   primary: 'outlinePrimary',

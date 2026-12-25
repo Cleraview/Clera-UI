@@ -9,7 +9,7 @@ export {
   useNoticeNavigate,
   useNotices,
   type NoticesProviderProps,
-} from './NoticesContext'
+} from '@/contexts/notices/NoticesContext'
 export { readDocNotices } from '@/utils/docNotices'
 export type {
   Notice,

@@ -59,7 +59,7 @@ const mockStory = {
 }
 
 let mockTabActive = true
-jest.mock('../../DocTabs', () => ({
+jest.mock('@/contexts/doc-tabs/DocTabActiveContext', () => ({
   useDocTabActive: () => mockTabActive,
 }))
 

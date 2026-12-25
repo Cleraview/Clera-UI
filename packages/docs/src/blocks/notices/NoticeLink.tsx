@@ -1,7 +1,7 @@
 import React from 'react'
 import { docsHref } from '@/utils/docsLinks'
 import type { LinkTarget } from '@/utils/notices'
-import { useNoticeNavigate } from './NoticesContext'
+import { useNoticeNavigate } from '@/contexts/notices/NoticesContext'
 
 const hrefOf = (target: LinkTarget) => {
   switch (target.kind) {

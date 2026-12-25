@@ -1,6 +1,4 @@
 import React, {
-  createContext,
-  useContext,
   useEffect,
   useId,
   useMemo,
@@ -21,6 +19,9 @@ import { NoticeSlot } from './notices/NoticeSlot'
 import { useComponentChangelog } from './changelog/_hooks/useComponentChangelog'
 import { ComponentChangelog } from './changelog/ComponentChangelog'
 import { ComponentChangeSummary } from './changelog/ComponentChangeSummary'
+import { DocTabActiveProvider } from '@/contexts/doc-tabs/DocTabActiveContext'
+
+export { useDocTabActive } from '@/contexts/doc-tabs/DocTabActiveContext'
 
 export interface DocTabProps {
   id: string
@@ -42,10 +43,6 @@ const headerText = cn(
   '[&>p]:text-body-xl! [&>p]:font-medium!',
   '[&_h1]:text-4xl! md:[&_h1]:text-[2.75rem]! [&_h1]:font-black! [&_h1]:leading-[1.1]! [&_h1]:tracking-tight!'
 )
-
-const DocTabActiveContext = createContext(true)
-
-export const useDocTabActive = () => useContext(DocTabActiveContext)
 
 export const DocTab: React.FC<DocTabProps> = ({ children }) => <>{children}</>
 
@@ -280,10 +277,10 @@ export const DocTabs: React.FC<DocTabsProps> = ({
               hidden={!selected}
               className="[&_h2:first-child:not([data-flush])]:mt-space-md!"
             >
-              <DocTabActiveContext.Provider value={selected}>
+              <DocTabActiveProvider value={selected}>
                 <TabNotices id={id} wide={Boolean(tab.props.wide)} />
                 {tab}
-              </DocTabActiveContext.Provider>
+              </DocTabActiveProvider>
             </div>
           )
         })}
