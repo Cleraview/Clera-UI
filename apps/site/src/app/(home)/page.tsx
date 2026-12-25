@@ -1,4 +1,3 @@
-import { SectionIndicator } from '@clera/ui'
 import { HeroCanvas } from '~/components/home/canvas/HeroCanvas'
 import { HomeHero } from '~/components/home/hero/HomeHero'
 import { DesignForAiSection } from '~/components/home/design-for-ai/DesignForAiSection'
@@ -9,6 +8,7 @@ import { AccessibilitySection } from '~/components/home/accessibility/Accessibil
 import { ShowcasesSection } from '~/components/home/showcases/ShowcasesSection'
 import { WhatsNewSection } from '~/components/home/whats-new/WhatsNewSection'
 import { ClosingSection } from '~/components/home/closing/ClosingSection'
+import { SectionIndicator } from '~/components/home/section-indicator/SectionIndicator'
 import { JsonLd } from '~/components/seo/JsonLd'
 import { homeStructuredData } from '~/config/structuredData'
 

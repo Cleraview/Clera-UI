@@ -2,8 +2,12 @@ import { baseConfig } from '@clera/config-jest'
 
 export default {
   ...baseConfig,
-  testEnvironment: 'node',
-  setupFilesAfterEnv: [],
+  transform: {
+    '^.+\\.tsx?$': [
+      'ts-jest',
+      { useESM: true, tsconfig: 'tsconfig.jest.json' },
+    ],
+  },
   testPathIgnorePatterns: ['/node_modules/', '/out/', '/.next/'],
   moduleNameMapper: {
     ...baseConfig.moduleNameMapper,
