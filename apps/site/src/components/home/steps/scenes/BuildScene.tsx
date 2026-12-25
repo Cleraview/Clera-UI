@@ -217,7 +217,7 @@ const Field: React.FC<{ label: string; children: React.ReactNode }> = ({
 )
 
 const ProjectDialog: React.FC<{ state: BuildState }> = ({ state }) => (
-  <div className="absolute inset-0 z-10 flex items-start justify-center bg-ds-neutral-bold/25 pt-space-xs pr-10 motion-safe:animate-ds-fade-in sm:pt-space-2xl">
+  <div className="absolute inset-0 z-10 flex items-start justify-center bg-ds-neutral-bold/25 pt-space-xs motion-safe:animate-ds-fade-in sm:pt-space-2xl sm:pr-10">
     <div className="flex w-[min(21rem,88%)] flex-col gap-space-sm sm:gap-space-md rounded-xl border border-ds-default bg-ds-elevation-surface p-space-md shadow-ds-elevation-overlay motion-safe:animate-ds-scale-in sm:p-space-lg">
       <p className="text-heading-md text-ds-default">New project</p>
       <Field label="Name">
@@ -320,13 +320,13 @@ export const BuildScene: React.FC<SceneProps> = ({ running }) => {
       <div
         className={cn(
           WINDOW,
-          'top-14 -right-10 -bottom-10 left-[5%] sm:left-[8%]'
+          'top-14 right-[5%] -bottom-10 left-[5%] sm:-right-10 sm:left-[8%]'
         )}
       >
         <WindowBar title="Projects" icon={LuHouse} />
         <div className="flex min-h-0 flex-1">
           <AppSidebar active={0} />
-          <div className="flex min-w-0 flex-1 flex-col gap-space-md p-space-md pr-12 sm:p-space-lg sm:pr-14">
+          <div className="flex min-w-0 flex-1 flex-col gap-space-md p-space-md sm:p-space-lg sm:pr-14">
             <div className="flex items-center justify-between gap-space-md">
               <p className="text-heading-md">Projects</p>
               <span
@@ -337,11 +337,11 @@ export const BuildScene: React.FC<SceneProps> = ({ running }) => {
                 New project
               </span>
             </div>
-            <div className="grid grid-cols-3 gap-space-sm">
+            <div className="-mr-space-md flex gap-space-sm sm:mr-0 sm:grid sm:grid-cols-3">
               {STATS.map(stat => (
                 <div
                   key={stat.label}
-                  className="rounded-lg bg-ds-elevation-surface-sunken p-space-sm sm:p-space-md"
+                  className="w-32 shrink-0 rounded-lg bg-ds-elevation-surface-sunken p-space-sm sm:w-auto sm:p-space-md"
                 >
                   <p className="text-body-sm text-ds-subtle">{stat.label}</p>
                   <AnimatedNumber

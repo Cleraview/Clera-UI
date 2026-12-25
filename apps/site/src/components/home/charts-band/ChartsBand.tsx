@@ -12,12 +12,12 @@ const WASH =
 export const ChartsBand: React.FC = () => (
   <section id="charts" aria-labelledby="charts-band-title">
     <div className={`relative overflow-hidden bg-ds-elevation-surface ${WASH}`}>
-      <div className="relative mx-auto grid max-w-6xl items-center gap-space-2xl px-space-md py-space-4xl lg:min-h-[36rem] lg:grid-cols-[1fr_26rem] lg:gap-20">
+      <div className="relative mx-auto grid max-w-6xl items-center gap-space-2xl px-space-md py-space-xl md:py-space-4xl lg:min-h-[36rem] lg:grid-cols-[1fr_26rem] lg:gap-20">
         <div className="relative h-[24rem] lg:h-[30rem]">
           <div aria-hidden className="charts-grid absolute -inset-space-xl" />
           <ChartsScenePanel className="size-full" />
         </div>
-        <Reveal offset={80} className="max-lg:row-start-1">
+        <Reveal className="max-lg:row-start-1">
           <p className="mp-anim mp-rise flex items-center gap-space-xs text-label-sm tracking-[0.12em] text-ds-subtle uppercase">
             <span aria-hidden className="size-1.5 bg-ds-success-bold" />
             Clera Charts

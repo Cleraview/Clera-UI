@@ -166,7 +166,7 @@ export const HeroCanvas: React.FC = () => {
   }, [running, reduced])
 
   return (
-    <div className="relative mx-auto hidden max-w-6xl px-space-xl pb-space-4xl md:block">
+    <div className="hero-in hero-in-slow relative mx-auto hidden max-w-6xl px-space-xl pb-space-4xl [--hero-delay:500ms] md:block">
       <div
         ref={stage}
         data-running={running || undefined}

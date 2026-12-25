@@ -1,5 +1,19 @@
 @import '@clera/docs/styles/previewMotion.css';
 
-.reveal:not([data-inview]) .mp-anim {
+.reveal .mp-anim:not([data-inview]) {
   animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal .mp-rise {
+    animation-name: site-rise;
+    animation-duration: 800ms;
+  }
+}
+
+@keyframes site-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
 }
