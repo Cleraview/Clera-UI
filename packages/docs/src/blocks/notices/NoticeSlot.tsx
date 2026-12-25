@@ -1,7 +1,7 @@
 import React from 'react'
 import { cn } from '@ui/utils/tailwind'
 import { docsColumns } from '../layout'
-import { slotKey, type NoticePlacement } from '@/utils/notices'
+import { slotKey, type NoticePlacement } from '@/utils/notices/notices'
 import { DocNotice } from './DocNotice'
 import { useNotices } from '@/contexts/notices/NoticesContext'
 

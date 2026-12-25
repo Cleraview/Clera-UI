@@ -1,4 +1,4 @@
-import type { MarkdownNode } from '@/utils/changelogData'
+import type { MarkdownNode } from '@/utils/changelog/changelogData'
 
 export const plainText = (nodes: MarkdownNode[]): string =>
   nodes

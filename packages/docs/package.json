@@ -6,9 +6,9 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./status": "./src/utils/status.ts",
-    "./notices": "./src/utils/notices.ts",
-    "./notice-icons": "./src/utils/noticeIcons.tsx",
+    "./status": "./src/utils/notices/status.ts",
+    "./notices": "./src/utils/notices/notices.ts",
+    "./notice-icons": "./src/utils/notices/noticeIcons.tsx",
     "./config/siteNotices": "./src/config/siteNotices.ts",
     "./scripts/build-changelog": "./scripts/build-changelog.mjs",
     "./scripts/*": "./scripts/_utils/*.mjs",

@@ -7,17 +7,17 @@ import {
   TagInput,
 } from '@ui/components/form'
 import { cn } from '@ui/utils/tailwind'
-import { parseDefault } from '../../utils/playground'
+import { parseDefault } from '@/utils/playground/playground'
 import type {
   PlaygroundArgType,
   PlaygroundControlKind,
-} from '../../utils/playground'
+} from '@/utils/playground/playground'
 import {
   isPrimitiveList,
   kindOf,
   resolveOptions,
   type PlaygroundFieldsConfig,
-} from '../../utils/playgroundFields'
+} from '@/utils/playground/playgroundFields'
 import { ObjectControl, isListType } from './ObjectControl'
 
 export interface PropControlProps {

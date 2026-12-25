@@ -5,7 +5,7 @@ import type {
   PlaygroundArgs,
   PlaygroundParameters,
   PlaygroundStoryExport,
-} from './types'
+} from '@/blocks/playground/types'
 
 export const STORY_EVENTS = {
   update: 'updateStoryArgs',

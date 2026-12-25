@@ -2,7 +2,7 @@
 
 import React, { useMemo } from 'react'
 import { FiClock } from 'react-icons/fi'
-import type { Changelog } from '@/utils/changelogData'
+import type { Changelog } from '@/utils/changelog/changelogData'
 import { componentChanges } from '@/blocks/changelog/_utils/componentChanges'
 import { formatDate } from '@/blocks/changelog/_utils/formatDate'
 import { lastChange } from '@/blocks/changelog/_utils/lastChange'

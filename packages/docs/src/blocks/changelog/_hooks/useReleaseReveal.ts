@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useState } from 'react'
-import type { Release } from '@/utils/changelogData'
+import type { Release } from '@/utils/changelog/changelogData'
 import {
   OLDER_RELEASES_STEP,
   UNRELEASED_ANCHOR,

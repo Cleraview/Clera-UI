@@ -9,8 +9,8 @@ import {
   type NoticeTone,
   type ResolvedAction,
   type ResolvedNotice,
-} from '@/utils/notices'
-import { renderNoticeIcon } from '@/utils/noticeIcons'
+} from '@/utils/notices/notices'
+import { renderNoticeIcon } from '@/utils/notices/noticeIcons'
 import { NoticeLink } from './NoticeLink'
 
 const SOLID: Record<NoticeTone, ElementVariant> = {

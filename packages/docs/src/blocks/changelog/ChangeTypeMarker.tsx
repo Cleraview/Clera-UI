@@ -1,6 +1,6 @@
 import React from 'react'
 import { Badge } from '@ui/components/badge'
-import type { ChangeType } from '@/utils/changelogData'
+import type { ChangeType } from '@/utils/changelog/changelogData'
 import { changeTypeOf } from '@/blocks/changelog/_utils/changeTypes'
 
 export const ChangeTypeMarker: React.FC<{ type: ChangeType }> = ({ type }) => {

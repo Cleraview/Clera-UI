@@ -4,9 +4,9 @@ import {
   parseInline,
   resolveNotices,
   slotKey,
-} from '../notices'
-import { statusFromTags } from '../status'
-import { readDocNotices } from '../docNotices'
+} from '@/utils/notices/notices'
+import { statusFromTags } from '@/utils/notices/status'
+import { readDocNotices } from '@/utils/notices/docNotices'
 
 describe('slotKey', () => {
   it('maps every placement to a slot', () => {

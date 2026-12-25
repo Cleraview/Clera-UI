@@ -1,4 +1,4 @@
-import type { Release } from '@/utils/changelogData'
+import type { Release } from '@/utils/changelog/changelogData'
 import { packageLabel } from '@/blocks/changelog/_utils/packageLabel'
 
 export const ALL_VERSIONS = 'all'

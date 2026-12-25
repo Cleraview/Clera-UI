@@ -5,7 +5,7 @@ import {
   ACCESSIBILITY_MIN_RUN_MS,
   toReport,
   useAccessibilityCheck,
-} from '../useAccessibilityCheck'
+} from '@/blocks/playground/_hooks/useAccessibilityCheck'
 
 const mockRun = jest.fn()
 jest.mock('axe-core', () => ({

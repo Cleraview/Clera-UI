@@ -1,4 +1,4 @@
-import { hostWindow } from '@/utils/docTabs'
+import { hostWindow } from '@/utils/tabs/docTabs'
 
 export const readSearchParam = (name: string) =>
   new URLSearchParams(hostWindow().location.search).get(name) ?? undefined

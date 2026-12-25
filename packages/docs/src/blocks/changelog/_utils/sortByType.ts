@@ -1,4 +1,4 @@
-import type { ChangeEntry } from '@/utils/changelogData'
+import type { ChangeEntry } from '@/utils/changelog/changelogData'
 import { CHANGE_TYPES } from '@/blocks/changelog/_utils/changeTypes'
 
 const rank = (entry: ChangeEntry) =>

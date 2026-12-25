@@ -4,7 +4,7 @@ import React, { useId, useState } from 'react'
 import { FiChevronRight } from 'react-icons/fi'
 import { Badge } from '@ui/components/badge'
 import { cn } from '@ui/utils/tailwind'
-import type { Release } from '@/utils/changelogData'
+import type { Release } from '@/utils/changelog/changelogData'
 import { hasBreaking } from '@/blocks/changelog/_utils/hasBreaking'
 import { majorGroups } from '@/blocks/changelog/_utils/majorGroups'
 

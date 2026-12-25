@@ -1,4 +1,4 @@
-import type { ChangeEntry } from '@/utils/changelogData'
+import type { ChangeEntry } from '@/utils/changelog/changelogData'
 import { groupByType } from '@/blocks/changelog/_utils/groupByType'
 
 export const changeCounts = (entries: ChangeEntry[]) =>

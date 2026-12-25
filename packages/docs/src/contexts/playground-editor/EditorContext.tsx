@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react'
-import type { PlaygroundFieldsConfig } from '@/utils/playgroundFields'
+import type { PlaygroundFieldsConfig } from '@/utils/playground/playgroundFields'
 
 interface EditorContextValue {
   draft: unknown

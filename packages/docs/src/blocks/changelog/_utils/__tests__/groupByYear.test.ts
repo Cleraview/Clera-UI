@@ -1,4 +1,4 @@
-import type { Release } from '@/utils/changelogData'
+import type { Release } from '@/utils/changelog/changelogData'
 import { groupByYear, UNDATED } from '@/blocks/changelog/_utils/groupByYear'
 
 const release = (version: string, date?: string): Release => ({

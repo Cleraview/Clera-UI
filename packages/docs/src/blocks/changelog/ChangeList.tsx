@@ -1,5 +1,5 @@
 import React from 'react'
-import type { ChangeEntry } from '@/utils/changelogData'
+import type { ChangeEntry } from '@/utils/changelog/changelogData'
 import { ChangeItem } from '@/blocks/changelog/ChangeItem'
 
 export interface ChangeListProps {

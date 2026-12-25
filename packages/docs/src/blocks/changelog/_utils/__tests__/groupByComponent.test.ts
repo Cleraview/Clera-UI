@@ -1,4 +1,7 @@
-import type { ChangeEntry, ComponentPage } from '@/utils/changelogData'
+import type {
+  ChangeEntry,
+  ComponentPage,
+} from '@/utils/changelog/changelogData'
 import { groupByComponent } from '../groupByComponent'
 import { sortByType } from '../sortByType'
 

@@ -1,4 +1,4 @@
-import type { Changelog, Release } from '@/utils/changelogData'
+import type { Changelog, Release } from '@/utils/changelog/changelogData'
 
 export type LastChange =
   | { kind: 'upcoming'; count: number }

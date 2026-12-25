@@ -1,4 +1,4 @@
-import type { ChangeEntry, ChangeType } from '@/utils/changelogData'
+import type { ChangeEntry, ChangeType } from '@/utils/changelog/changelogData'
 import { groupByType } from '@/blocks/changelog/_utils/groupByType'
 
 const entry = (id: string, type: ChangeType): ChangeEntry => ({

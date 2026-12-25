@@ -1,4 +1,4 @@
-import type { StoryIndex } from '@/utils/storyIndex'
+import type { StoryIndex } from '@/utils/stories/storyIndex'
 
 export type DocsView = 'docs' | 'story'
 

@@ -1,7 +1,7 @@
 import React from 'react'
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import { DocTab, DocTabs } from '../../DocTabs'
-import { DISMISSED_NOTICES_KEY } from '@/utils/notices'
+import { DISMISSED_NOTICES_KEY } from '@/utils/notices/notices'
 import { NoticesProvider } from '@/contexts/notices/NoticesContext'
 import { NoticeHeading, NoticeTitle } from '../NoticeHeading'
 import { NoticeSlot } from '../NoticeSlot'

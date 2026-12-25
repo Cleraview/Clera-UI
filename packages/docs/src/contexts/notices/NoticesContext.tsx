@@ -14,8 +14,8 @@ import {
   type NoticePlacement,
   type ResolvedNotice,
   writeDismissedNotices,
-} from '@/utils/notices'
-import { statusFromTags, type DocStatus } from '@/utils/status'
+} from '@/utils/notices/notices'
+import { statusFromTags, type DocStatus } from '@/utils/notices/status'
 
 interface NoticesContextValue {
   status?: DocStatus

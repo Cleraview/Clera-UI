@@ -1,4 +1,4 @@
-import type { StoryIndex } from '@/utils/storyIndex'
+import type { StoryIndex } from '@/utils/stories/storyIndex'
 import { landingEntries } from '@/blocks/landing/_utils/landingEntries'
 
 const index: StoryIndex = {

@@ -12,7 +12,7 @@ import {
   setIn,
   summarizeValue,
   updateList,
-} from '../playgroundFields'
+} from '@/utils/playground/playgroundFields'
 
 const FiHome = () => null
 const noop = () => undefined

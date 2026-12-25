@@ -1,7 +1,7 @@
 import React from 'react'
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import type { Changelog } from '@/utils/changelogData'
+import type { Changelog } from '@/utils/changelog/changelogData'
 import { DocTab, DocTabs, useDocTabActive } from '../DocTabs'
 import { TableOfContents } from '../TableOfContents'
 

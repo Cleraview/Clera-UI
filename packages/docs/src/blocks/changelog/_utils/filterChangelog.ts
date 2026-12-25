@@ -1,4 +1,8 @@
-import type { ChangeEntry, Changelog, ChangeType } from '@/utils/changelogData'
+import type {
+  ChangeEntry,
+  Changelog,
+  ChangeType,
+} from '@/utils/changelog/changelogData'
 import { plainText } from '@/blocks/changelog/_utils/plainText'
 
 export interface ChangelogFilter {

@@ -4,8 +4,8 @@ import type {
   PlaygroundActionCode,
   PlaygroundArgType,
   PlaygroundCodeConfig,
-} from '../../utils/playground'
-import type { PlaygroundFieldsConfig } from '../../utils/playgroundFields'
+} from '@/utils/playground/playground'
+import type { PlaygroundFieldsConfig } from '@/utils/playground/playgroundFields'
 
 export type PlaygroundStoryExport = React.ComponentProps<typeof Story>['of']
 

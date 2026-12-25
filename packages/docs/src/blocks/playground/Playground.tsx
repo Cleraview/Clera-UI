@@ -26,21 +26,21 @@ import {
   buildPlaygroundCode,
   isActionArg,
   summarizePayload,
-} from '../../utils/playground'
+} from '@/utils/playground/playground'
 import { useDocTabActive } from '@/contexts/doc-tabs/DocTabActiveContext'
 import { activeItemClass, focusRingClass } from '../layout'
 import { AccessibilityPanel } from './AccessibilityPanel'
 import { ActionsPanel } from './ActionsPanel'
 import { CodePanel } from './CodePanel'
 import { PropsPanel } from './PropsPanel'
-import type { PlaygroundActionCode } from '../../utils/playground'
+import type { PlaygroundActionCode } from '@/utils/playground/playground'
 import type { PlaygroundActionEntry, PlaygroundStoryExport } from './types'
 import {
   PLAYGROUND_EVENT,
   STORY_EVENTS,
   usePlaygroundStory,
-} from './usePlaygroundStory'
-import { useAccessibilityCheck } from './useAccessibilityCheck'
+} from '@/blocks/playground/_hooks/usePlaygroundStory'
+import { useAccessibilityCheck } from '@/blocks/playground/_hooks/useAccessibilityCheck'
 
 export interface PlaygroundViewport {
   id: string

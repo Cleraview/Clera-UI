@@ -1,7 +1,7 @@
 import React from 'react'
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { Playground } from '../Playground'
-import { STORY_EVENTS } from '../usePlaygroundStory'
+import { STORY_EVENTS } from '@/blocks/playground/_hooks/usePlaygroundStory'
 
 type Listener = (payload: unknown) => void
 

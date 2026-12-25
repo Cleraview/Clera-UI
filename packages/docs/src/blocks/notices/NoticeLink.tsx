@@ -1,6 +1,6 @@
 import React from 'react'
-import { docsHref } from '@/utils/docsLinks'
-import type { LinkTarget } from '@/utils/notices'
+import { docsHref } from '@/utils/stories/docsLinks'
+import type { LinkTarget } from '@/utils/notices/notices'
 import { useNoticeNavigate } from '@/contexts/notices/NoticesContext'
 
 const hrefOf = (target: LinkTarget) => {

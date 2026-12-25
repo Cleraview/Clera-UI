@@ -1,8 +1,8 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { initialDocsIndex, loadDocsIndex } from '@/utils/docsLinks'
-import type { StoryIndex } from '@/utils/storyIndex'
+import { initialDocsIndex, loadDocsIndex } from '@/utils/stories/docsLinks'
+import type { StoryIndex } from '@/utils/stories/storyIndex'
 
 export const useDocsIndex = () => {
   const [index, setIndex] = useState<StoryIndex | null>(initialDocsIndex)

@@ -1,10 +1,10 @@
-import type { ChangeEntry, Changelog } from '@/utils/changelogData'
+import type { ChangeEntry, Changelog } from '@/utils/changelog/changelogData'
 import { componentChanges } from '../componentChanges'
 import { componentOptions, ALL_COMPONENTS } from '../componentOptions'
 import { contributorLabel } from '../contributorLabel'
 import { lastChange } from '../lastChange'
 import { withSearchParam } from '../withSearchParam'
-import { docIdOf } from '@/utils/docId'
+import { docIdOf } from '@/utils/stories/docId'
 
 const entry = (id: string, components: string[]): ChangeEntry => ({
   id,
