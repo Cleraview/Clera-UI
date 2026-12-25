@@ -12,6 +12,16 @@ const meta: Meta<typeof Radar> = {
   component: Radar,
   tags: ['category:comparison'],
   parameters: {
+    related: [
+      {
+        title: 'Charts/Bar',
+        text: 'To compare a single measure, use a {bar} chart.',
+      },
+      {
+        title: 'Charts/Bar/Polar Bar',
+        text: 'For a circular look with one measure, use a {polar bar} chart.',
+      },
+    ],
     layout: 'fullscreen',
     playground: { code: { importPath: '@clera/charts' } },
     chartLayout: { maxWidth: 720, padding: 4 },

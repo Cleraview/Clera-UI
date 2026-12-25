@@ -8,6 +8,16 @@ const meta: Meta<typeof Combo> = {
   component: Combo,
   tags: ['category:composition'],
   parameters: {
+    related: [
+      {
+        title: 'Charts/Bar',
+        text: 'To compare categories only, use a {bar} chart.',
+      },
+      {
+        title: 'Charts/Line',
+        text: 'To show trends only, use a {line} chart.',
+      },
+    ],
     layout: 'fullscreen',
     playground: { code: { importPath: '@clera/charts' } },
     chartLayout: { maxWidth: 820 },

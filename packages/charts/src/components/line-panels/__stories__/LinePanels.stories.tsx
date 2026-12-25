@@ -7,6 +7,16 @@ const meta: Meta<typeof LinePanels> = {
   component: LinePanels,
   tags: ['category:trends'],
   parameters: {
+    related: [
+      {
+        title: 'Charts/Line',
+        text: 'To put all series on one chart, use a {line} chart.',
+      },
+      {
+        title: 'Charts/Line/Line Matrix',
+        text: 'For a grid of many small charts, use a {line matrix}.',
+      },
+    ],
     layout: 'fullscreen',
     playground: { code: { importPath: '@clera/charts' } },
     chartLayout: { maxWidth: 820 },

@@ -28,6 +28,20 @@ const meta: Meta<typeof Line> = {
   component: Line,
   tags: ['category:trends'],
   parameters: {
+    related: [
+      {
+        title: 'Charts/Line/Multi-X Line',
+        text: 'For series on different time ranges, use a {multi-X line} chart.',
+      },
+      {
+        title: 'Charts/Line/Line Panels',
+        text: 'To give each series its own small chart, use {line panels}.',
+      },
+      {
+        title: 'Charts/Bar',
+        text: 'To compare categories, use a {bar} chart.',
+      },
+    ],
     layout: 'fullscreen',
     playground: { code: { importPath: '@clera/charts' } },
     chartLayout: { maxWidth: 720, padding: 4 },

@@ -18,6 +18,16 @@ const meta: Meta<typeof Scatter> = {
   component: Scatter,
   tags: ['category:distribution'],
   parameters: {
+    related: [
+      {
+        title: 'Charts/Line',
+        text: 'To show values over time, use a {line} chart.',
+      },
+      {
+        title: 'Charts/Line/Line Matrix',
+        text: 'To show many series side by side, use a {line matrix}.',
+      },
+    ],
     layout: 'fullscreen',
     playground: { code: { importPath: '@clera/charts' } },
     chartLayout: { maxWidth: 720, padding: 4 },
