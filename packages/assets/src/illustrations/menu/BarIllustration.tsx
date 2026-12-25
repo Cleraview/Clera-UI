@@ -21,17 +21,17 @@ export const BarIllustration: React.FC = () => (
         rx="30"
         fill={PALETTE.teal}
       />
-      {BARS.map(([x, h], i) => (
+      {BARS.map(([x, height], index) => (
         <rect
           key={x}
           x={x}
-          y={108 - h}
+          y={108 - height}
           width="12"
-          height={h}
+          height={height}
           rx="5"
           fill={INK}
           className="mp-anim mp-grow origin-bottom [transform-box:fill-box]"
-          style={revealDelay(300 + i * 120)}
+          style={revealDelay(300 + index * 120)}
         />
       ))}
     </g>

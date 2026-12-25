@@ -16,17 +16,17 @@ export const StreamIllustration: React.FC = () => (
         rx="28"
         fill={PALETTE.violet}
       />
-      {LINES.map((w, i) => (
+      {LINES.map((width, index) => (
         <rect
-          key={i}
+          key={index}
           x="66"
-          y={46 + i * 16}
-          width={w}
+          y={46 + index * 16}
+          width={width}
           height="8"
           rx="4"
           fill={INK}
           className="mp-anim mp-stream origin-left [transform-box:fill-box]"
-          style={revealDelay(300 + i * 300)}
+          style={revealDelay(300 + index * 300)}
         />
       ))}
     </g>

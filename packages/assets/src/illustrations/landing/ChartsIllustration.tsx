@@ -44,17 +44,17 @@ export const ChartsIllustration: React.FC = () => (
         rx="52"
         fill={PALETTE.teal}
       />
-      {BARS.map(([x, h], i) => (
+      {BARS.map(([x, height], index) => (
         <rect
           key={x}
           x={x}
-          y={200 - h}
+          y={200 - height}
           width="22"
-          height={h}
+          height={height}
           rx="8"
           fill={INK}
           className="mp-anim mp-grow origin-bottom [transform-box:fill-box]"
-          style={revealDelay(400 + i * 120)}
+          style={revealDelay(400 + index * 120)}
         />
       ))}
     </g>
@@ -83,7 +83,7 @@ export const ChartsIllustration: React.FC = () => (
       [96, 196],
       [160, 214],
       [236, 150],
-    ].map(([cx, cy], i) => (
+    ].map(([cx, cy], index) => (
       <circle
         key={cx}
         cx={cx}
@@ -93,7 +93,7 @@ export const ChartsIllustration: React.FC = () => (
         stroke={PALETTE.gap}
         strokeWidth="4"
         className="mp-anim mp-fade"
-        style={revealDelay(1500 + i * 120)}
+        style={revealDelay(1500 + index * 120)}
       />
     ))}
     <Sparkle x={330} y={196} at={1800} />

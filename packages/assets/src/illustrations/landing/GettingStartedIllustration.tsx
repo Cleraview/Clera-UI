@@ -18,10 +18,10 @@ const TRAIL = [
 export const GettingStartedIllustration: React.FC = () => (
   <Canvas>
     <Tile x={18} y={78} size={156} fill={PALETTE.violet} at={0}>
-      <Draw d="M8 18 L24 30 L8 42" at={300} />
-      <Draw d="M32 44 H52" at={700} />
+      <Draw path="M8 18 L24 30 L8 42" at={300} />
+      <Draw path="M32 44 H52" at={700} />
     </Tile>
-    {TRAIL.map(([cx, cy], i) => (
+    {TRAIL.map(([cx, cy], index) => (
       <circle
         key={cx}
         cx={cx}
@@ -29,7 +29,7 @@ export const GettingStartedIllustration: React.FC = () => (
         r="5"
         fill="var(--text-color-ds-subtle)"
         className="mp-anim mp-fade"
-        style={revealDelay(800 + i * 150)}
+        style={revealDelay(800 + index * 150)}
       />
     ))}
     <g className="mp-anim mp-rise" style={revealDelay(1300)}>
@@ -48,7 +48,7 @@ export const GettingStartedIllustration: React.FC = () => (
     </g>
     <Tile x={206} y={160} size={96} fill={PALETTE.teal} at={500}>
       <Draw
-        d="M30 6 L54 18 V44 L30 56 L6 44 V18 Z M6 18 L30 30 L54 18 M30 30 V56"
+        path="M30 6 L54 18 V44 L30 56 L6 44 V18 Z M6 18 L30 30 L54 18 M30 30 V56"
         at={800}
       />
     </Tile>

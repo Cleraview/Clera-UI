@@ -2,42 +2,46 @@ import React from 'react'
 import { revealDelay } from '@assets/utils/revealDelay'
 import { Canvas, INK, PALETTE } from '@assets/illustrations/_parts'
 
-const FRAME = { x: 14, y: 22, w: 332, h: 236 }
+const FRAME = { x: 14, y: 22, width: 332, height: 236 }
 
 const Panel: React.FC<{
   x: number
   y: number
-  w: number
-  h: number
+  width: number
+  height: number
   fill: string
   at: number
   children?: React.ReactNode
-}> = ({ x, y, w, h, fill, at, children }) => (
+}> = ({ x, y, width, height, fill, at, children }) => (
   <g className="mp-anim mp-fade" style={revealDelay(at)}>
-    <rect x={x} y={y} width={w} height={h} fill={fill} />
+    <rect x={x} y={y} width={width} height={height} fill={fill} />
     {children}
   </g>
 )
 
-const DOTS = Array.from({ length: 4 }, (_, r) =>
-  Array.from({ length: 4 }, (_, c) => [258 + c * 20, 42 + r * 20])
+const DOTS = Array.from({ length: 4 }, (_, row) =>
+  Array.from({ length: 4 }, (_, column) => [258 + column * 20, 42 + row * 20])
 ).flat()
 
-const GRID_X = Array.from({ length: 9 }, (_, i) => 14 + i * 20)
-const GRID_Y = Array.from({ length: 7 }, (_, i) => 132 + i * 20)
+const GRID_X = Array.from({ length: 9 }, (_, index) => 14 + index * 20)
+const GRID_Y = Array.from({ length: 7 }, (_, index) => 132 + index * 20)
 
 export const HooksIllustration: React.FC = () => (
   <Canvas>
     <defs>
       <clipPath id="hooks-frame">
-        <rect
-          {...{ x: FRAME.x, y: FRAME.y, width: FRAME.w, height: FRAME.h }}
-          rx="30"
-        />
+        <rect {...FRAME} rx="30" />
       </clipPath>
     </defs>
     <g clipPath="url(#hooks-frame)">
-      <Panel x={14} y={22} w={124} h={110} fill={PALETTE.violet} at={0}>
+      <Panel
+        x={14}
+        y={22}
+        width={124}
+        height={110}
+        fill={PALETTE.violet}
+        at={0}
+      >
         <path
           d="M30 86 C 44 50, 58 50, 52 74 S 74 98, 80 66 S 104 46, 98 74 S 116 92, 124 70"
           fill="none"
@@ -52,8 +56,8 @@ export const HooksIllustration: React.FC = () => (
       <Panel
         x={138}
         y={22}
-        w={104}
-        h={110}
+        width={104}
+        height={110}
         fill="var(--background-color-ds-neutral-bold)"
         at={120}
       >
@@ -62,36 +66,50 @@ export const HooksIllustration: React.FC = () => (
           [170, 72, 46],
           [170, 92, 60],
           [158, 112, 30],
-        ].map(([x, y, w], i) => (
+        ].map(([x, y, width], index) => (
           <rect
             key={y}
             x={x}
             y={y - 4}
-            width={w}
+            width={width}
             height="8"
             rx="4"
             fill={INK}
-            opacity={i === 1 ? 1 : 0.55}
+            opacity={index === 1 ? 1 : 0.55}
             className="mp-anim mp-stream origin-left [transform-box:fill-box]"
-            style={revealDelay(500 + i * 120)}
+            style={revealDelay(500 + index * 120)}
           />
         ))}
       </Panel>
-      <Panel x={242} y={22} w={104} h={110} fill={PALETTE.teal} at={240}>
-        {DOTS.map(([cx, cy], i) => (
+      <Panel
+        x={242}
+        y={22}
+        width={104}
+        height={110}
+        fill={PALETTE.teal}
+        at={240}
+      >
+        {DOTS.map(([cx, cy], index) => (
           <circle
-            key={i}
+            key={index}
             cx={cx}
             cy={cy}
-            r={i === 9 ? 7 : 2.5}
-            fill={i === 9 ? PALETTE.orange : INK}
-            opacity={i === 9 ? 1 : 0.6}
-            className={i === 9 ? 'mp-anim mp-press' : undefined}
-            style={i === 9 ? revealDelay(1100) : undefined}
+            r={index === 9 ? 7 : 2.5}
+            fill={index === 9 ? PALETTE.orange : INK}
+            opacity={index === 9 ? 1 : 0.6}
+            className={index === 9 ? 'mp-anim mp-press' : undefined}
+            style={index === 9 ? revealDelay(1100) : undefined}
           />
         ))}
       </Panel>
-      <Panel x={14} y={132} w={176} h={126} fill={PALETTE.orange} at={360}>
+      <Panel
+        x={14}
+        y={132}
+        width={176}
+        height={126}
+        fill={PALETTE.orange}
+        at={360}
+      >
         {GRID_X.map(x => (
           <line
             key={`x${x}`}
@@ -142,7 +160,14 @@ export const HooksIllustration: React.FC = () => (
           </text>
         </g>
       </Panel>
-      <Panel x={190} y={132} w={156} h={126} fill={PALETTE.blue} at={480}>
+      <Panel
+        x={190}
+        y={132}
+        width={156}
+        height={126}
+        fill={PALETTE.blue}
+        at={480}
+      >
         <path
           d="M212 178 H324 M212 170 V186 M324 170 V186"
           stroke={INK}

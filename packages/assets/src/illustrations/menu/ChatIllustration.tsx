@@ -26,7 +26,7 @@ export const ChatIllustration: React.FC = () => (
         d="M118 84 H196 A14 14 0 0 1 210 98 V112 A14 14 0 0 1 196 126 V138 L182 126 H118 A14 14 0 0 1 104 112 V98 A14 14 0 0 1 118 84 Z"
         fill={PALETTE.teal}
       />
-      {[136, 156, 176].map((cx, i) => (
+      {[136, 156, 176].map((cx, index) => (
         <circle
           key={cx}
           cx={cx}
@@ -34,7 +34,7 @@ export const ChatIllustration: React.FC = () => (
           r="5"
           fill={INK}
           className="mp-anim mp-dot"
-          style={revealDelay(900 + i * 150)}
+          style={revealDelay(900 + index * 150)}
         />
       ))}
     </g>
