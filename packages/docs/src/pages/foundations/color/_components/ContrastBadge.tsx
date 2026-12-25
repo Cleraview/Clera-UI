@@ -2,15 +2,13 @@ import React from 'react'
 import type { ContrastResult } from '@tokens/contrast'
 import { Tooltip } from '@ui/components/tooltip'
 import { cn } from '@ui/utils/tailwind'
-import { toClassName } from '@/pages/foundations/color/_utils/tokens'
+
+import { describeResult } from '@/pages/foundations/color/_utils/describeResult'
 
 export interface ContrastBadgeProps {
   result?: ContrastResult
   exemption?: string
 }
-
-export const describeResult = (result: ContrastResult) =>
-  `${result.theme === 'dark' ? 'Dark' : 'Light'} theme. ${toClassName(result.foreground)} on ${toClassName(result.background)}: ${result.ratio.toFixed(2)}:1, needs ${result.min}:1 for ${result.kind === 'text' ? 'text' : 'icons and borders'}`
 
 export const ContrastBadge: React.FC<ContrastBadgeProps> = ({
   result,

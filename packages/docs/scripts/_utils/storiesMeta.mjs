@@ -7,7 +7,7 @@ const metaSource = file => {
 }
 
 export const tagList = list =>
-  list ? [...list.matchAll(/['"`]([^'"`]+)['"`]/g)].map(m => m[1]) : []
+  list ? [...list.matchAll(/['"`]([^'"`]+)['"`]/g)].map(match => match[1]) : []
 
 export const storiesTitle = file =>
   metaSource(file).match(/\btitle:\s*['"`]([^'"`]+)['"`]/)?.[1]

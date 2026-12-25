@@ -41,6 +41,7 @@ import {
   usePlaygroundStory,
 } from '@/blocks/playground/_hooks/usePlaygroundStory'
 import { useAccessibilityCheck } from '@/blocks/playground/_hooks/useAccessibilityCheck'
+import { prefersDark } from '@/blocks/playground/_utils/prefersDark'
 
 export interface PlaygroundViewport {
   id: string
@@ -136,10 +137,6 @@ const Divider = () => (
     className="mx-space-xs h-4 w-px bg-(--border-color-ds-default)"
   />
 )
-
-const prefersDark = () =>
-  typeof window !== 'undefined' &&
-  window.matchMedia?.('(prefers-color-scheme: dark)').matches
 
 export const Playground: React.FC<PlaygroundProps> = ({ of, height = 360 }) => {
   const { theme } = useTheme()

@@ -9,11 +9,11 @@ import {
 export const GridPreview: React.FC = () => (
   <Stage>
     <Frame className="grid-cols-12 grid-rows-3">
-      {GRID_ROWS.flatMap((row, r) =>
-        row.map((span, i) => (
+      {GRID_ROWS.flatMap((row, rowIndex) =>
+        row.map((span, spanIndex) => (
           <Block
-            key={`${r}-${i}`}
-            at={r * 200 + i * 80}
+            key={`${rowIndex}-${spanIndex}`}
+            at={rowIndex * 200 + spanIndex * 80}
             style={{ gridColumn: `span ${span}` }}
           />
         ))

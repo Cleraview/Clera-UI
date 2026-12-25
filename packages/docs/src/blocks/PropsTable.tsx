@@ -1,6 +1,7 @@
 import React, { Fragment } from 'react'
 import { useOf } from '@storybook/addon-docs/blocks'
 import { cn } from '@ui/utils/tailwind'
+import { collectRows } from '@/blocks/_utils/collectRows'
 
 type ArgTypeTable = {
   disable?: boolean
@@ -23,7 +24,7 @@ type ResolvedMeta = {
   preparedMeta?: PreparedMetaLike
 }
 
-type Row = {
+export type Row = {
   name: string
   description: string
   typeSummary: string
@@ -35,35 +36,20 @@ const RichText: React.FC<{ text: string }> = ({ text }) => {
   const parts = text.split('`')
   return (
     <>
-      {parts.map((part, i) =>
-        i % 2 === 1 ? (
+      {parts.map((part, index) =>
+        index % 2 === 1 ? (
           <code
-            key={i}
+            key={index}
             className="text-body-sm bg-ds-elevation-surface-sunken rounded-sm px-space-xs py-px font-(family-name:--font-code)"
           >
             {part}
           </code>
         ) : (
-          <Fragment key={i}>{part}</Fragment>
+          <Fragment key={index}>{part}</Fragment>
         )
       )}
     </>
   )
-}
-
-function collectRows(argTypes: Record<string, ArgType | undefined>): Row[] {
-  return Object.entries(argTypes)
-    .filter((entry): entry is [string, ArgType] => {
-      const [, argType] = entry
-      return Boolean(argType) && !argType?.table?.disable
-    })
-    .map(([name, argType]) => ({
-      name,
-      description: argType.description ?? '',
-      typeSummary: argType.table?.type?.summary ?? argType.type?.name ?? '',
-      defaultValue: argType.table?.defaultValue?.summary,
-      required: argType.type?.required ?? false,
-    }))
 }
 
 export interface PropsTableProps {

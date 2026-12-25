@@ -8,7 +8,10 @@ import {
 } from '@/pages/foundations/color/_utils/vision'
 import { ChartLegend, ColumnChart, LineChart } from './MiniCharts'
 
-const CATEGORICAL = Array.from({ length: 8 }, (_, i) => `categorical-${i + 1}`)
+const CATEGORICAL = Array.from(
+  { length: 8 },
+  (_, index) => `categorical-${index + 1}`
+)
 const PLANS = [
   'Free',
   'Starter',
@@ -77,10 +80,10 @@ export const VisionPreview: React.FC<VisionPreviewProps> = ({ className }) => {
           </figcaption>
           <ColumnChart
             label="Seats by plan, one bar per categorical color"
-            data={PLANS.map((plan, i) => ({
+            data={PLANS.map((plan, index) => ({
               label: plan.slice(0, 3),
-              value: VALUES[i],
-              color: CATEGORICAL[i],
+              value: VALUES[index],
+              color: CATEGORICAL[index],
             }))}
             height={180}
           />

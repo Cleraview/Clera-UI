@@ -23,7 +23,10 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
 
   useEffect(() => {
     const flattenIds = (nodes: TOCItem[]): string[] =>
-      nodes.flatMap(n => [n.id, ...(n.children ? flattenIds(n.children) : [])])
+      nodes.flatMap(node => [
+        node.id,
+        ...(node.children ? flattenIds(node.children) : []),
+      ])
 
     const ids = flattenIds(items)
     const headings = ids
@@ -38,9 +41,9 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
       if (!headings.length) return
 
       let current = headings[0].id
-      for (const h of headings) {
-        const top = h.getBoundingClientRect().top
-        if (top - TOP_OFFSET <= 0) current = h.id
+      for (const heading of headings) {
+        const top = heading.getBoundingClientRect().top
+        if (top - TOP_OFFSET <= 0) current = heading.id
         else break
       }
 
@@ -140,8 +143,8 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
                 item.id !== activeId &&
                 'text-ds-subtlest! hover:text-ds-subtle!'
             )}
-            onClick={e => {
-              e.preventDefault()
+            onClick={event => {
+              event.preventDefault()
               document
                 .getElementById(item.id)
                 ?.scrollIntoView({ behavior: 'smooth' })

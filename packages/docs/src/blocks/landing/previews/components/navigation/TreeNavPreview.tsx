@@ -8,15 +8,15 @@ import { TREE } from '@/blocks/landing/previews/components/navigation/_parts'
 export const TreeNavPreview: React.FC = () => (
   <Stage className="justify-start pl-space-xl">
     <span className="flex w-40 flex-col gap-1">
-      {TREE.map((row, i) => (
+      {TREE.map((row, index) => (
         <span
-          key={i}
+          key={index}
           className={cn(
             'mp-anim mp-rise relative flex h-5 items-center gap-1 rounded px-1',
             row.depth && 'ml-3 border-l border-ds-default pl-2',
             row.active && 'bg-ds-selected'
           )}
-          style={revealDelay(i * 120)}
+          style={revealDelay(index * 120)}
         >
           {!row.depth && <FiFileText className="size-3 text-ds-subtle" />}
           <Line

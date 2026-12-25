@@ -24,23 +24,23 @@ export const collectTokenNames = (rules: ArrayLike<RuleLike>) => {
   const visit = (list: ArrayLike<RuleLike>) => {
     for (const rule of Array.from(list)) {
       if (rule.style)
-        for (let i = 0; i < rule.style.length; i++) {
-          const name = rule.style[i]
+        for (let index = 0; index < rule.style.length; index++) {
+          const name = rule.style[index]
           if (isColorToken(name)) names.add(name)
         }
       if (rule.cssRules) visit(rule.cssRules)
     }
   }
   visit(rules)
-  return [...names].sort((a, b) =>
-    a.localeCompare(b, undefined, { numeric: true })
+  return [...names].sort((left, blue) =>
+    left.localeCompare(blue, undefined, { numeric: true })
   )
 }
 
 export const normalizeColor = (value: string) => {
   try {
-    const [r, g, b, a] = parseColor(value)
-    return `rgba(${r}, ${g}, ${b}, ${Math.round(a * 1000) / 1000})`
+    const [red, green, blue, alpha] = parseColor(value)
+    return `rgba(${red}, ${green}, ${blue}, ${Math.round(alpha * 1000) / 1000})`
   } catch {
     return null
   }

@@ -10,14 +10,14 @@ export interface LandingGroup {
   pages: LandingPage[]
 }
 
-const byName = (a: LandingPage, b: LandingPage) =>
-  Number(Boolean(a.planned)) - Number(Boolean(b.planned)) ||
-  a.name.localeCompare(b.name)
+const byName = (left: LandingPage, right: LandingPage) =>
+  Number(Boolean(left.planned)) - Number(Boolean(right.planned)) ||
+  left.name.localeCompare(right.name)
 
-const byLabel = (a: LandingGroup, b: LandingGroup) => {
-  if (a.id === OTHER_CATEGORY) return 1
-  if (b.id === OTHER_CATEGORY) return -1
-  return a.label.localeCompare(b.label)
+const byLabel = (left: LandingGroup, right: LandingGroup) => {
+  if (left.id === OTHER_CATEGORY) return 1
+  if (right.id === OTHER_CATEGORY) return -1
+  return left.label.localeCompare(right.label)
 }
 
 export const groupPages = (pages: LandingPage[]): LandingGroup[] => {

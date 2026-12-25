@@ -20,15 +20,15 @@ export const MenuList: React.FC<{
   active?: number
 }> = ({ at, rows = 4, active = 1 }) => (
   <Panel className="mp-anim mp-rise w-36 gap-0.5 p-1" style={revealDelay(at)}>
-    {Array.from({ length: rows }, (_, i) => (
+    {Array.from({ length: rows }, (_, index) => (
       <span
-        key={i}
+        key={index}
         className={cn(
           'flex h-5 items-center rounded px-2',
-          i === active && 'bg-ds-neutral-subtle'
+          index === active && 'bg-ds-neutral-subtle'
         )}
       >
-        <Line width={`${50 + ((i * 17) % 35)}%`} />
+        <Line width={`${50 + ((index * 17) % 35)}%`} />
       </span>
     ))}
   </Panel>
@@ -57,17 +57,17 @@ export const SearchPanel: React.FC<{ query: string; tree?: boolean }> = ({
         {query}
       </span>
     </span>
-    {[0, 1, 2].map(i => (
+    {[0, 1, 2].map(index => (
       <span
-        key={i}
+        key={index}
         className={cn(
           'mp-anim mp-rise flex h-5 items-center gap-1 rounded px-1',
-          i === 0 && 'bg-ds-neutral-subtle',
-          tree && i > 0 && 'ml-3 border-l border-ds-default pl-2'
+          index === 0 && 'bg-ds-neutral-subtle',
+          tree && index > 0 && 'ml-3 border-l border-ds-default pl-2'
         )}
-        style={revealDelay(700 + i * 150)}
+        style={revealDelay(700 + index * 150)}
       >
-        <Line width={`${70 - i * 12}%`} />
+        <Line width={`${70 - index * 12}%`} />
       </span>
     ))}
   </Panel>

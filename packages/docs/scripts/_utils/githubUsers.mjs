@@ -51,8 +51,8 @@ export const resolveGithubLogins = async ({ repo, shas, cacheFile }) => {
     const logins = await Promise.all(
       missing.map(sha => fetchLogin(repo, sha, token))
     )
-    missing.forEach((sha, i) => {
-      if (logins[i]) cache[sha] = logins[i]
+    missing.forEach((sha, index) => {
+      if (logins[index]) cache[sha] = logins[index]
     })
     fs.mkdirSync(path.dirname(cacheFile), {
       recursive: true,

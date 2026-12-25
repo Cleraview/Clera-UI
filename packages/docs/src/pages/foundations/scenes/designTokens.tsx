@@ -13,20 +13,29 @@ import { MdCheckCircle, MdInfo } from 'react-icons/md'
 import { Button } from '@ui/components/button'
 import { cn } from '@ui/utils/tailwind'
 import { Marker, SceneCanvas, TokenPill } from './Annotate'
+import { cssVar } from '@/utils/styles/cssVar'
 
 const ink = 'bg-(--text-color-ds-default)'
 
-const HLine: React.FC<{ x: number; y: number; w: number }> = ({ x, y, w }) => (
+const HLine: React.FC<{ x: number; y: number; width: number }> = ({
+  x,
+  y,
+  width,
+}) => (
   <span
     className={cn('absolute h-0.5', ink)}
-    style={{ left: x, top: y - 1, width: w }}
+    style={{ left: x, top: y - 1, width }}
   />
 )
 
-const VLine: React.FC<{ x: number; y: number; h: number }> = ({ x, y, h }) => (
+const VLine: React.FC<{ x: number; y: number; height: number }> = ({
+  x,
+  y,
+  height,
+}) => (
   <span
     className={cn('absolute w-0.5', ink)}
-    style={{ left: x - 1, top: y, height: h }}
+    style={{ left: x - 1, top: y, height }}
   />
 )
 
@@ -36,8 +45,6 @@ const Dot: React.FC<{ x: number; y: number }> = ({ x, y }) => (
     style={{ left: x - 4, top: y - 4 }}
   />
 )
-
-const swatch = (name: string) => `var(--${name})`
 
 export const IconTokenScene: React.FC = () => (
   <SceneCanvas height={220}>
@@ -51,7 +58,7 @@ export const IconTokenScene: React.FC = () => (
           side="left"
           length={44}
           label="fill-ds-icon-success"
-          swatch={swatch('fill-ds-icon-success')}
+          swatch={cssVar('fill-ds-icon-success')}
         />
       </span>
       <div className="flex flex-col gap-1">
@@ -72,9 +79,9 @@ const IconChoice: React.FC<{ token: string }> = ({ token }) => (
         <MdInfo
           aria-hidden
           className="size-6"
-          style={{ color: swatch(token) }}
+          style={{ color: cssVar(token) }}
         />
-        <Marker side="top" length={28} label={token} swatch={swatch(token)} />
+        <Marker side="top" length={28} label={token} swatch={cssVar(token)} />
       </span>
       <div className="flex flex-col gap-1">
         <span className="text-heading-sm">Plan renews soon</span>
@@ -158,28 +165,28 @@ export const EnvironmentsScene: React.FC = () => (
         {label}
       </span>
     ))}
-    <HLine x={152} y={88} w={24} />
-    <VLine x={176} y={88} h={138} />
+    <HLine x={152} y={88} width={24} />
+    <VLine x={176} y={88} height={138} />
     {layers.map(({ label, value, y }) => (
       <React.Fragment key={label}>
-        <HLine x={176} y={y + 34} w={10} />
+        <HLine x={176} y={y + 34} width={10} />
         <Dot x={186} y={y + 34} />
         <span
           className="absolute left-[194px] flex flex-col gap-1"
           style={{ top: y }}
         >
           <Caption>{label}</Caption>
-          <TokenPill swatch={swatch('background-color-ds-primary-bold')}>
+          <TokenPill swatch={cssVar('background-color-ds-primary-bold')}>
             {value}
           </TokenPill>
         </span>
       </React.Fragment>
     ))}
-    <HLine x={378} y={226} w={8} />
-    <VLine x={386} y={103} h={176} />
+    <HLine x={378} y={226} width={8} />
+    <VLine x={386} y={103} height={176} />
     {outputs.map(({ label, value, icon: Icon, y }) => (
       <React.Fragment key={label}>
-        <HLine x={386} y={y + 20} w={22} />
+        <HLine x={386} y={y + 20} width={22} />
         <Dot x={410} y={y + 20} />
         <span
           className="absolute left-[418px] inline-flex size-10 items-center justify-center rounded-lg border border-ds-default bg-ds-elevation-surface-raised text-ds-default shadow-ds-elevation-raised"
@@ -236,7 +243,7 @@ export const ElevationExampleScene: React.FC = () => (
         gap={0}
         length={48}
         label="bg-ds-elevation-surface"
-        swatch={swatch('background-color-ds-elevation-surface')}
+        swatch={cssVar('background-color-ds-elevation-surface')}
         swatchClassName="border border-(--border-color-ds-input)"
       />
       <Marker
@@ -320,14 +327,14 @@ export const TypographyExampleScene: React.FC = () => (
     <span className="absolute top-[70px] right-[502px]">
       <TokenPill>text-heading-2xl</TokenPill>
     </span>
-    <HLine x={280} y={84} w={34} />
+    <HLine x={280} y={84} width={34} />
     <Dot x={314} y={84} />
     <span className="absolute top-[120px] right-[516px]">
       <TokenPill>text-heading-md</TokenPill>
     </span>
-    <HLine x={266} y={134} w={48} />
-    <VLine x={286} y={134} h={88} />
-    <HLine x={286} y={222} w={28} />
+    <HLine x={266} y={134} width={48} />
+    <VLine x={286} y={134} height={88} />
+    <HLine x={286} y={222} width={28} />
     <Dot x={314} y={134} />
     <Dot x={314} y={222} />
   </SceneCanvas>

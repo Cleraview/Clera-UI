@@ -8,17 +8,19 @@ export const CalendarPreview: React.FC = () => (
     <Panel className="gap-1 p-space-sm">
       <Line width="40%" className="mb-1" />
       <span className="grid grid-cols-7 gap-1">
-        {Array.from({ length: 21 }, (_, i) => (
+        {Array.from({ length: 21 }, (_, index) => (
           <span
-            key={i}
+            key={index}
             className={cn(
               'size-4 rounded-sm',
-              i >= 9 && i <= 12
+              index >= 9 && index <= 12
                 ? 'mp-anim mp-fade bg-ds-primary-bold'
                 : 'bg-ds-neutral-subtle'
             )}
             style={
-              i >= 9 && i <= 12 ? revealDelay(200 + (i - 9) * 120) : undefined
+              index >= 9 && index <= 12
+                ? revealDelay(200 + (index - 9) * 120)
+                : undefined
             }
           />
         ))}

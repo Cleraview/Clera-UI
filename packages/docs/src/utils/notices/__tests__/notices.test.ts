@@ -187,9 +187,9 @@ describe('resolveNotices', () => {
       { message: 'A', placement: { tab: 'usage' } },
       { message: 'B' },
     ])
-    expect(noticesForSlot(notices, 'tab:usage').map(n => n.message)).toEqual([
-      'A',
-    ])
+    expect(
+      noticesForSlot(notices, 'tab:usage').map(notice => notice.message)
+    ).toEqual(['A'])
   })
 })
 

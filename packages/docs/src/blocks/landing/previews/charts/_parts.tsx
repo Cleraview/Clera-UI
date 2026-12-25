@@ -2,7 +2,9 @@ import type React from 'react'
 import { cn } from '@ui/utils/tailwind'
 import { revealDelay } from '@/blocks/landing/_utils/revealDelay'
 
-export const C = [1, 2, 3, 4].map(i => `var(--chart-ds-categorical-${i})`)
+export const CATEGORICAL = [1, 2, 3, 4].map(
+  step => `var(--chart-ds-categorical-${step})`
+)
 
 export const GROW = 'mp-anim mp-grow origin-bottom [transform-box:fill-box]'
 
@@ -30,13 +32,13 @@ export const Axis: React.FC = () => (
 )
 
 export const Path: React.FC<{
-  d: string
+  path: string
   color: string
   at?: number
   width?: number
-}> = ({ d, color, at = 0, width = 2.5 }) => (
+}> = ({ path, color, at = 0, width = 2.5 }) => (
   <path
-    d={d}
+    d={path}
     pathLength={1}
     stroke={color}
     strokeWidth={width}
@@ -48,25 +50,6 @@ export const Path: React.FC<{
 )
 
 export const BARS = [60, 82, 45, 95, 70, 52]
-
-export const polar = (cx: number, cy: number, r: number, deg: number) => {
-  const rad = ((deg - 90) * Math.PI) / 180
-  return [cx + r * Math.cos(rad), cy + r * Math.sin(rad)]
-}
-
-export const wedge = (r: number, start: number, end: number, inner = 0) => {
-  const [x1, y1] = polar(100, 55, r, start)
-  const [x2, y2] = polar(100, 55, r, end)
-  const [x3, y3] = polar(100, 55, inner, end)
-  const [x4, y4] = polar(100, 55, inner, start)
-  const large = end - start > 180 ? 1 : 0
-  return `M${x4} ${y4} L${x1} ${y1} A${r} ${r} 0 ${large} 1 ${x2} ${y2} L${x3} ${y3} A${inner} ${inner} 0 ${large} 0 ${x4} ${y4} Z`
-}
-
-export const radarPoints = (values: number[]) =>
-  values
-    .map((v, i) => polar(100, 57, v, (360 / values.length) * i).join(','))
-    .join(' ')
 
 export const LINE_A =
   'M10 80 C 40 70, 55 40, 80 48 S 130 85, 150 50 S 180 25, 190 22'

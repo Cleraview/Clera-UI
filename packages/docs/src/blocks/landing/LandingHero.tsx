@@ -47,12 +47,12 @@ export const LandingHero: React.FC<LandingHeroProps> = ({
       </div>
       <div aria-hidden className="relative hidden h-64 md:block">
         {illustration ??
-          picks.map((page, i) => (
+          picks.map((page, index) => (
             <span
               key={page.id}
               className={cn(
                 'absolute block h-40 w-60 overflow-hidden rounded-2xl border border-ds-default bg-ds-elevation-surface-sunken shadow-md',
-                TILTS[i]
+                TILTS[index]
               )}
             >
               {renderPreview(page.name)}

@@ -5,34 +5,12 @@ import type { ElementVariant } from '@ui/components/_core/element-config'
 import { cn } from '@ui/utils/tailwind'
 import {
   parseInline,
-  type NoticeVariant,
-  type NoticeTone,
   type ResolvedAction,
   type ResolvedNotice,
 } from '@/utils/notices/notices'
 import { renderNoticeIcon } from '@/utils/notices/noticeIcons'
 import { NoticeLink } from './NoticeLink'
-
-const SOLID: Record<NoticeTone, ElementVariant> = {
-  primary: 'primary',
-  info: 'info',
-  success: 'success',
-  warning: 'warning',
-  light: 'light',
-  destructive: 'destructive',
-}
-
-const OUTLINE: Record<NoticeTone, ElementVariant> = {
-  primary: 'outlinePrimary',
-  info: 'outlineInfo',
-  success: 'outlineSuccess',
-  warning: 'outlineWarning',
-  light: 'outlineLight',
-  destructive: 'outlineDestructive',
-}
-
-const toneVariant = (tone: NoticeTone, variant: NoticeVariant) =>
-  variant === 'solid' ? SOLID[tone] : OUTLINE[tone]
+import { toneVariant } from '@/blocks/notices/_utils/toneVariant'
 
 const ACTION_VARIANTS: Record<
   'solid' | 'outline',

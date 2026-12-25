@@ -12,15 +12,12 @@ import {
 import { hexOf } from '@/pages/foundations/color/_utils/palette'
 import {
   groupOf,
-  matchesQuery,
   toUtility,
   type TokenGroup,
 } from '@/pages/foundations/color/_utils/tokens'
 import { ContrastBadge } from './ContrastBadge'
 import { CopyCode } from './CopyCode'
-
-const matching = (state: SwatchState) =>
-  state.tokens.names.filter(name => matchesQuery(name, state.query))
+import { matching } from '@/pages/foundations/color/_utils/matchingTokens'
 
 export const SwatchSearch: React.FC = () => {
   const state = useSwatches()

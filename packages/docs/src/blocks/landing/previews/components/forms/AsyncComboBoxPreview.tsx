@@ -14,11 +14,11 @@ export const AsyncComboBoxPreview: React.FC = () => (
         </span>
       </span>
       <span className="flex gap-0.5">
-        {[0, 1, 2].map(i => (
+        {[0, 1, 2].map(index => (
           <span
-            key={i}
+            key={index}
             className="mp-anim mp-dot size-1 rounded-full bg-ds-neutral-bold"
-            style={revealDelay(i * 150)}
+            style={revealDelay(index * 150)}
           />
         ))}
       </span>

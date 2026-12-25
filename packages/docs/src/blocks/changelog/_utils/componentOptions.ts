@@ -15,7 +15,7 @@ export const componentOptions = (changelog: Changelog) => {
     { value: ALL_COMPONENTS, label: 'All components' },
     ...Object.values(changelog.components)
       .filter(page => used.has(page.id))
-      .sort((a, b) => a.title.localeCompare(b.title))
+      .sort((left, right) => left.title.localeCompare(right.title))
       .map(page => ({
         value: page.id,
         label: page.label,

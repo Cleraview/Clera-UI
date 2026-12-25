@@ -11,11 +11,11 @@ export const MessagingPreview: React.FC = () => (
         <Message width="65%" at={0} />
         <Message width="50%" mine at={300} />
         <span className="flex gap-0.5 self-start rounded-2xl rounded-bl-sm bg-ds-neutral-subtle-pressed px-2 py-1.5">
-          {[0, 1, 2].map(i => (
+          {[0, 1, 2].map(index => (
             <span
-              key={i}
+              key={index}
               className="mp-anim mp-dot size-1 rounded-full bg-ds-neutral-bold"
-              style={revealDelay(600 + i * 150)}
+              style={revealDelay(600 + index * 150)}
             />
           ))}
         </span>

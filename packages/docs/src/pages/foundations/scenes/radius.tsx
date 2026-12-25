@@ -2,21 +2,20 @@ import React from 'react'
 import { FiPlus, FiSettings, FiX } from 'react-icons/fi'
 import { cn } from '@ui/utils/tailwind'
 import { Anchor, DoTile, Marker, SceneCanvas } from './Annotate'
-
-const r = (step: string) => ({ borderRadius: `var(--radius-ds-${step})` })
+import { radiusOf } from '@/pages/foundations/scenes/_utils/radiusOf'
 
 export const RadiusOverviewScene: React.FC = () => (
   <SceneCanvas height={320}>
     <div
       className="absolute top-[40px] left-[230px] flex w-[320px] flex-col gap-space-md bg-ds-elevation-surface p-space-lg shadow-ds-elevation-raised"
-      style={r('lg')}
+      style={radiusOf('lg')}
     >
       <Marker side="left" y="32px" length={40} gap={0} label="rounded-ds-lg" />
       <div className="flex items-center gap-space-sm">
         <Anchor>
           <span
             className="inline-flex size-10 items-center justify-center bg-ds-accent-violet-subtler text-label-md text-ds-accent-violet-bolder"
-            style={r('full')}
+            style={radiusOf('full')}
           >
             NW
           </span>
@@ -29,7 +28,7 @@ export const RadiusOverviewScene: React.FC = () => (
         <Anchor className="ml-auto">
           <span
             className="inline-flex h-6 items-center bg-ds-success px-2 text-label-sm text-ds-success"
-            style={r('sm')}
+            style={radiusOf('sm')}
           >
             Active
           </span>
@@ -40,7 +39,7 @@ export const RadiusOverviewScene: React.FC = () => (
         <Anchor>
           <span
             className="inline-flex h-8 items-center bg-ds-primary-bold px-3 text-label-md font-bold text-ds-inverse"
-            style={r('md')}
+            style={radiusOf('md')}
           >
             Manage plan
           </span>
@@ -61,7 +60,7 @@ export const RadiusScaleScene: React.FC = () => (
         <div key={step} className="flex flex-col items-center gap-space-sm">
           <span
             className="block size-[64px] border-t-2 border-l-2 border-ds-bold bg-ds-elevation-surface"
-            style={r(step)}
+            style={radiusOf(step)}
           />
           <span className="text-label-md">{step}</span>
           <span className="font-mono text-[11px] text-ds-subtle">
@@ -79,7 +78,7 @@ const Segmented: React.FC<{ nested: boolean; wide?: boolean }> = ({
 }) => (
   <span
     className={cn('flex gap-1 bg-ds-neutral', wide ? 'p-2' : 'p-1')}
-    style={r(wide ? '2xl' : 'xl')}
+    style={radiusOf(wide ? '2xl' : 'xl')}
   >
     {['Monthly', 'Yearly'].map((label, index) => (
       <span
@@ -88,7 +87,7 @@ const Segmented: React.FC<{ nested: boolean; wide?: boolean }> = ({
           'inline-flex h-8 items-center px-space-sm text-label-md',
           index === 0 && 'bg-ds-elevation-surface shadow-ds-elevation-raised'
         )}
-        style={nested ? r('lg') : r(wide ? '2xl' : 'xl')}
+        style={nested ? radiusOf('lg') : radiusOf(wide ? '2xl' : 'xl')}
       >
         {label}
       </span>
@@ -132,7 +131,7 @@ export const ShapesScene: React.FC = () => (
             <span
               key={tag}
               className="inline-flex h-6 items-center bg-ds-accent-blue-subtler px-2.5 text-label-sm text-ds-accent-blue-bolder"
-              style={r('full')}
+              style={radiusOf('full')}
             >
               {tag}
             </span>
@@ -156,7 +155,7 @@ export const ShapesScene: React.FC = () => (
                   'bg-ds-accent-orange-subtler',
                 ][index]
               )}
-              style={r('full')}
+              style={radiusOf('full')}
             >
               {initials}
             </span>
@@ -173,7 +172,7 @@ export const ShapesScene: React.FC = () => (
             <span
               key={index}
               className="inline-flex size-8 items-center justify-center bg-ds-neutral"
-              style={r('md')}
+              style={radiusOf('md')}
             >
               <Icon aria-hidden className="size-4" />
             </span>
@@ -188,11 +187,11 @@ export const ShapesScene: React.FC = () => (
         <span className="flex h-12 items-center">
           <span
             className="flex h-6 w-11 items-center bg-ds-primary-bold p-0.5"
-            style={r('full')}
+            style={radiusOf('full')}
           >
             <span
               className="ml-auto size-5 bg-ds-elevation-surface"
-              style={r('full')}
+              style={radiusOf('full')}
             />
           </span>
         </span>
@@ -209,19 +208,19 @@ const Group: React.FC<{ mixed: boolean }> = ({ mixed }) => (
   <div className="flex items-center gap-space-xs">
     <span
       className="inline-flex h-9 w-[150px] items-center border border-ds-input bg-ds-input px-space-sm text-body-md"
-      style={r(mixed ? 'none' : 'md')}
+      style={radiusOf(mixed ? 'none' : 'md')}
     >
       Search reports
     </span>
     <span
       className="inline-flex h-9 items-center border border-ds-input bg-ds-input px-space-sm text-body-md"
-      style={r(mixed ? 'xl' : 'md')}
+      style={radiusOf(mixed ? 'xl' : 'md')}
     >
       This month
     </span>
     <span
       className="inline-flex h-9 items-center bg-ds-primary-bold px-3 text-label-md font-bold text-ds-inverse"
-      style={r(mixed ? 'full' : 'md')}
+      style={radiusOf(mixed ? 'full' : 'md')}
     >
       Export
     </span>

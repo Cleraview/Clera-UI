@@ -5,4 +5,4 @@ const rank = (entry: ChangeEntry) =>
   CHANGE_TYPES.findIndex(info => info.type === entry.type)
 
 export const sortByType = (entries: ChangeEntry[]) =>
-  [...entries].sort((a, b) => rank(a) - rank(b))
+  [...entries].sort((left, right) => rank(left) - rank(right))

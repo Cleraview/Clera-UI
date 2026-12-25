@@ -26,7 +26,9 @@ export const groupByComponent = (
   for (const entry of entries) {
     const owner = entry.components
       .filter(id => (counts.get(id) ?? 0) >= MIN_GROUP_SIZE)
-      .sort((a, b) => (counts.get(b) ?? 0) - (counts.get(a) ?? 0))[0]
+      .sort(
+        (left, right) => (counts.get(right) ?? 0) - (counts.get(left) ?? 0)
+      )[0]
     if (owner) owners.set(owner, [...(owners.get(owner) ?? []), entry])
     else rest.push(entry)
   }
@@ -40,8 +42,9 @@ export const groupByComponent = (
   const groups = grouped
     .filter(group => group.entries.length >= MIN_GROUP_SIZE)
     .sort(
-      (a, b) =>
-        b.entries.length - a.entries.length || a.label.localeCompare(b.label)
+      (left, right) =>
+        right.entries.length - left.entries.length ||
+        left.label.localeCompare(right.label)
     )
 
   return {

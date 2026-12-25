@@ -2,6 +2,7 @@ import React from 'react'
 import { cn } from '@ui/utils/tailwind'
 import type { LandingGroup } from '@/blocks/landing/_utils/groupPages'
 import { LandingCard } from '@/blocks/landing/LandingCard'
+import { columnsOf } from '@/blocks/landing/_utils/columnsOf'
 
 export type LandingLayout = 'grid' | 'fit'
 
@@ -9,18 +10,6 @@ export interface LandingSectionProps {
   group: LandingGroup
   code?: boolean
   layout?: LandingLayout
-}
-
-const COLUMNS = {
-  grid: 'sm:grid-cols-2 lg:grid-cols-3',
-  one: '',
-  two: 'sm:grid-cols-2',
-}
-
-const columnsOf = (layout: LandingLayout, count: number) => {
-  if (layout === 'grid') return COLUMNS.grid
-  if (count === 1) return COLUMNS.one
-  return count === 2 ? COLUMNS.two : COLUMNS.grid
 }
 
 export const LandingSection: React.FC<LandingSectionProps> = ({

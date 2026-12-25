@@ -7,14 +7,14 @@ import { REACTIONS } from '@/blocks/landing/previews/components/chat/_parts'
 export const ReactionPickerPreview: React.FC = () => (
   <Stage className="flex-col gap-1.5">
     <Panel className="mp-anim mp-rise flex-row gap-0.5 rounded-full p-1">
-      {REACTIONS.map((emoji, i) => (
+      {REACTIONS.map((emoji, index) => (
         <span
           key={emoji}
           className={cn(
             'flex size-7 items-center justify-center rounded-full text-base',
-            i === 1 && 'mp-anim mp-press bg-ds-neutral-subtle'
+            index === 1 && 'mp-anim mp-press bg-ds-neutral-subtle'
           )}
-          style={i === 1 ? revealDelay(500) : undefined}
+          style={index === 1 ? revealDelay(500) : undefined}
         >
           {emoji}
         </span>

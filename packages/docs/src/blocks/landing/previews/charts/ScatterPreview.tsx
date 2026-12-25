@@ -1,22 +1,27 @@
 import type React from 'react'
 import { revealDelay } from '@/blocks/landing/_utils/revealDelay'
 import { Stage } from '@/blocks/landing/previews/_parts/Stage'
-import { C, Plot, Axis, DOTS } from '@/blocks/landing/previews/charts/_parts'
+import {
+  CATEGORICAL,
+  Plot,
+  Axis,
+  DOTS,
+} from '@/blocks/landing/previews/charts/_parts'
 
 export const ScatterPreview: React.FC = () => (
   <Stage>
     <Plot>
       <Axis />
-      {DOTS.map(([x, y, s], i) => (
+      {DOTS.map(([x, y, size], index) => (
         <circle
-          key={i}
+          key={index}
           cx={x}
           cy={y}
-          r={s ? 4 : 5}
-          fill={C[s]}
+          r={size ? 4 : 5}
+          fill={CATEGORICAL[size]}
           fillOpacity="0.85"
           className="mp-anim mp-fade"
-          style={revealDelay(i * 50)}
+          style={revealDelay(index * 50)}
         />
       ))}
     </Plot>

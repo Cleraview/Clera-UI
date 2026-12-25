@@ -26,11 +26,10 @@ import {
   resolveOptions,
   setIn,
   updateList,
-  type KnownField,
   type Path,
-  type PlaygroundFieldConfig,
-  type PlaygroundFieldsConfig,
 } from '@/utils/playground/playgroundFields'
+import { toNumbers } from '@/blocks/playground/_utils/toNumbers'
+import { configFields } from '@/blocks/playground/_utils/configFields'
 
 const fieldLabelClass = 'font-mono text-label-sm! font-semibold text-ds-default'
 
@@ -42,8 +41,6 @@ const ReadOnlyValue = ({ value }: { value: unknown }) => (
     <span className="shrink-0">Edit in code only</span>
   </span>
 )
-
-const toNumbers = (tags: string[]) => tags.map(Number)
 
 interface ValueControlProps {
   id: string
@@ -198,22 +195,6 @@ const FieldRow = ({ path, fieldKey }: { path: Path; fieldKey: string }) => {
     </div>
   )
 }
-
-const configFields = (fields: PlaygroundFieldsConfig): KnownField[] =>
-  Object.entries(fields)
-    .filter(([key]) => !key.startsWith('$'))
-    .map(([key, config]) => [key, config as PlaygroundFieldConfig] as const)
-    .filter(([, config]) => !config.readOnly)
-    .map(([key, config]) => ({
-      key,
-      kind:
-        config.kind === 'tags'
-          ? ('array' as const)
-          : config.kind === 'multiline' || !config.kind
-            ? ('string' as const)
-            : config.kind,
-      sample: undefined,
-    }))
 
 interface ObjectFieldsProps {
   path: Path
@@ -398,7 +379,7 @@ export const ListEditor = ({ path }: { path: Path }) => {
   }
   const remove = (at: number) => {
     setDraft(next =>
-      updateList(next, path, items => items.filter((_, i) => i !== at))
+      updateList(next, path, items => items.filter((_, index) => index !== at))
     )
     remap(index => (index === at ? null : index > at ? index - 1 : index))
   }

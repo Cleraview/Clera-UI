@@ -5,9 +5,9 @@ import { Button } from '@ui/components/button'
 import { Input, Select } from '@ui/components/form'
 import { Pagination } from '@ui/components/navigation/pagination'
 import { type ControlSize, controlSizes } from '@ui/components/_core/sizes'
+import { isFieldSize } from '@/pages/foundations/sizing/_utils/isFieldSize'
 
 const SIZES: ControlSize[] = ['xs', 'sm', 'md', 'lg', 'xl']
-const FIELD_SIZES = ['sm', 'md', 'lg'] as const
 
 const HEIGHTS: Record<ControlSize, { control: string; compact: string }> = {
   xs: { control: '24px', compact: '16px' },
@@ -21,9 +21,6 @@ const options = [
   { label: 'Weekly', value: 'weekly' },
   { label: 'Monthly', value: 'monthly' },
 ]
-
-const isFieldSize = (size: ControlSize): size is (typeof FIELD_SIZES)[number] =>
-  (FIELD_SIZES as readonly string[]).includes(size)
 
 export const SizeScaleTable = () => (
   <table className="sb-unstyled w-full border-collapse text-body-md">

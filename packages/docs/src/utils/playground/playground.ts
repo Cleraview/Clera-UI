@@ -271,12 +271,12 @@ export const mergeImports = (lines: string[]): string[] => {
   const rank = (source: string) =>
     source === 'react' ? 0 : source.startsWith('@clera/') ? 1 : 2
   const sorted = [...named.entries()].sort(
-    ([a], [b]) => rank(a) - rank(b) || a.localeCompare(b)
+    ([left], [right]) => rank(left) - rank(right) || left.localeCompare(right)
   )
   const bare = (name: string) => name.replace(/^type\s+/, '')
   const format = (source: string, names: Set<string>) => {
-    const list = [...names].sort((a, b) =>
-      bare(a) < bare(b) ? -1 : bare(a) > bare(b) ? 1 : 0
+    const list = [...names].sort((left, right) =>
+      bare(left) < bare(right) ? -1 : bare(left) > bare(right) ? 1 : 0
     )
     const allTypes = list.every(name => name.startsWith('type '))
     return allTypes
