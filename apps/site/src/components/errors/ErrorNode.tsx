@@ -1,11 +1,9 @@
 import type React from 'react'
 import { CursorGlyph } from '~/components/cursor/CursorGlyph'
+import { errorTiming } from '~/components/errors/_utils/errorTiming'
 
 export const errorActionClass =
   'error-node group/action inline-flex cursor-pointer items-center gap-space-xs rounded-sm py-space-xs text-body-lg font-semibold text-ds-default underline decoration-transparent decoration-2 underline-offset-4 transition-[text-decoration-color] hover:decoration-current! focus-visible:decoration-current!'
-
-export const errorTiming = (start: number) =>
-  ({ '--error-start': `${start}ms` }) as React.CSSProperties
 
 export const ErrorNode: React.FC<{
   start: number

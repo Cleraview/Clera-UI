@@ -3,7 +3,7 @@ import type React from 'react'
 
 export interface Connector {
   id: string
-  d: string
+  path: string
   start: { x: number; y: number }
   end: { x: number; y: number }
 }
@@ -29,18 +29,21 @@ const measure = (root: HTMLElement, edges: Array<[string, string]>) => {
   }
 
   return edges.flatMap<Connector>(([from, to]) => {
-    const a = card(from)
-    const b = card(to)
-    if (!a || !b) return []
-    const start = { x: a.x + a.width, y: a.y + a.height / 2 }
-    const end = { x: b.x, y: b.y + b.height / 2 }
+    const fromCard = card(from)
+    const toCard = card(to)
+    if (!fromCard || !toCard) return []
+    const start = {
+      x: fromCard.x + fromCard.width,
+      y: fromCard.y + fromCard.height / 2,
+    }
+    const end = { x: toCard.x, y: toCard.y + toCard.height / 2 }
     const bend = Math.max(40, (end.x - start.x) / 2)
     return [
       {
         id: `${from}-${to}`,
         start,
         end,
-        d: `M ${start.x} ${start.y} C ${start.x + bend} ${start.y}, ${end.x - bend} ${end.y}, ${end.x} ${end.y}`,
+        path: `M ${start.x} ${start.y} C ${start.x + bend} ${start.y}, ${end.x - bend} ${end.y}, ${end.x} ${end.y}`,
       },
     ]
   })

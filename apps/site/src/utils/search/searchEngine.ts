@@ -81,10 +81,10 @@ export const queryTerms = (query: string) => {
   return [
     ...new Set(
       words.filter(
-        (word, i) =>
+        (word, index) =>
           !STOP_WORDS.has(word) ||
           (typing &&
-            i === words.length - 1 &&
+            index === words.length - 1 &&
             word.length >= PREFIX_TYPED_LENGTH)
       )
     ),
@@ -98,7 +98,7 @@ export const matchRanges = (text: string, terms: string[]): Range[] => {
   const pattern = new RegExp(
     `(?<![\\p{L}\\p{N}])(?:${terms
       .slice()
-      .sort((a, b) => b.length - a.length)
+      .sort((left, right) => right.length - left.length)
       .map(escape)
       .join('|')})[\\p{L}\\p{N}]*`,
     'giu'
@@ -274,10 +274,10 @@ export const createEngine = () => {
     return [...grouped.entries()]
       .map(([group, list]) => {
         const ordered = list.sort(
-          (a, b) =>
-            pageBest.get(b.page)! - pageBest.get(a.page)! ||
-            a.page.localeCompare(b.page) ||
-            b.score - a.score
+          (left, right) =>
+            pageBest.get(right.page)! - pageBest.get(left.page)! ||
+            left.page.localeCompare(right.page) ||
+            right.score - left.score
         )
         const shown = group === expand ? ordered : ordered.slice(0, perGroup)
         return {
@@ -291,8 +291,9 @@ export const createEngine = () => {
         }
       })
       .sort(
-        (a, b) =>
-          b.best - a.best || groups.indexOf(a.group) - groups.indexOf(b.group)
+        (left, right) =>
+          right.best - left.best ||
+          groups.indexOf(left.group) - groups.indexOf(right.group)
       )
       .map(({ group, hits, total }) => ({ group, hits, total }))
   }

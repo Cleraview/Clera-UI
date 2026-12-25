@@ -28,7 +28,7 @@ export const Connectors: React.FC<ConnectorsProps> = ({
         className={entering ? 'opacity-0' : undefined}
       >
         <path
-          d={connector.d}
+          d={connector.path}
           fill="none"
           stroke={BORDER}
           strokeWidth="1.5"
@@ -37,7 +37,7 @@ export const Connectors: React.FC<ConnectorsProps> = ({
         />
         <path
           data-glow={connector.id}
-          d={connector.d}
+          d={connector.path}
           pathLength={1}
           fill="none"
           stroke={GLOW}

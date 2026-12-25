@@ -2,9 +2,7 @@ import type React from 'react'
 import { ErrorScreen } from './ErrorScreen'
 import { ReloadNode } from './ReloadNode'
 import { pixelDrawMs } from './_utils/pixel'
-
-const trip = (digit: number, order: number) =>
-  digit === 2 && order >= 4 && order <= 9
+import { trip } from '~/components/errors/_utils/trip'
 
 export const ServerError: React.FC = () => (
   <ErrorScreen

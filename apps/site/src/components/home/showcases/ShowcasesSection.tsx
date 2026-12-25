@@ -109,7 +109,9 @@ export const ShowcasesSection: React.FC = () => {
   const select = (index: number) => {
     setActive(index)
     setVisits(previous =>
-      previous.map((count, i) => (i === index ? count + 1 : count))
+      previous.map((count, position) =>
+        position === index ? count + 1 : count
+      )
     )
   }
 

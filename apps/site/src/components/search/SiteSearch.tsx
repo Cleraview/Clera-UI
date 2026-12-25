@@ -17,13 +17,9 @@ import { iconButton } from '~/components/layout/styles'
 import { popularGroups } from '~/components/search/_utils/popularGroups'
 import { useDocsSearch } from '~/components/search/_hooks/useDocsSearch'
 import { handOffHighlight, warmSearch } from '~/utils/search/searchClient'
+import { isTyping } from '~/utils/dom/isTyping'
 
 const SHORTCUT = '/'
-
-const isTyping = (target: EventTarget | null) =>
-  target instanceof HTMLElement &&
-  (target.isContentEditable ||
-    Boolean(target.closest('input, textarea, select, [role="textbox"]')))
 
 export const SiteSearch: React.FC = () => {
   const router = withNavigationProgress(useRouter())

@@ -104,32 +104,35 @@ describe('components/SectionIndicator geometry', () => {
   it('reads the active section and how far the next one has come', () => {
     expect(readProgress([-500, 200, 900], 500, 300)).toEqual({
       index: 1,
-      t: 0,
+      progress: 0,
     })
     expect(readProgress([-500, 200, 650], 500, 300)).toEqual({
       index: 1,
-      t: 0.5,
+      progress: 0.5,
     })
-    expect(readProgress([600, 1200], 500, 300)).toEqual({ index: 0, t: 0 })
+    expect(readProgress([600, 1200], 500, 300)).toEqual({
+      index: 0,
+      progress: 0,
+    })
   })
 
   it('grows down to the next dot, then pulls the top along', () => {
-    expect(indicatorGeometry({ index: 0, t: 0 }, 36, 12)).toEqual({
+    expect(indicatorGeometry({ index: 0, progress: 0 }, 36, 12)).toEqual({
       top: 0,
       height: 12,
       index: 0,
     })
-    expect(indicatorGeometry({ index: 0, t: 0.5 }, 36, 12)).toEqual({
+    expect(indicatorGeometry({ index: 0, progress: 0.5 }, 36, 12)).toEqual({
       top: 0,
       height: 48,
       index: 0,
     })
-    expect(indicatorGeometry({ index: 0, t: 0.75 }, 36, 12)).toEqual({
+    expect(indicatorGeometry({ index: 0, progress: 0.75 }, 36, 12)).toEqual({
       top: 18,
       height: 30,
       index: 1,
     })
-    expect(indicatorGeometry({ index: 0, t: 1 }, 36, 12)).toEqual({
+    expect(indicatorGeometry({ index: 0, progress: 1 }, 36, 12)).toEqual({
       top: 36,
       height: 12,
       index: 1,

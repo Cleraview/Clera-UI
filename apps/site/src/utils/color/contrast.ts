@@ -12,19 +12,26 @@ const toRgb = (color: string) => {
 }
 
 const channel = (value: number) => {
-  const v = value / 255
-  return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4
+  const channel = value / 255
+  return channel <= 0.03928
+    ? channel / 12.92
+    : ((channel + 0.055) / 1.055) ** 2.4
 }
 
 const luminance = (color: string) => {
-  const [r, g, b] = toRgb(color)
-  return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b)
+  const [red, green, blue] = toRgb(color)
+  return (
+    0.2126 * channel(red) + 0.7152 * channel(green) + 0.0722 * channel(blue)
+  )
 }
 
 export const contrastRatio = (foreground: string, background: string) => {
-  const a = luminance(foreground)
-  const b = luminance(background)
-  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)
+  const foregroundLuminance = luminance(foreground)
+  const backgroundLuminance = luminance(background)
+  return (
+    (Math.max(foregroundLuminance, backgroundLuminance) + 0.05) /
+    (Math.min(foregroundLuminance, backgroundLuminance) + 0.05)
+  )
 }
 
 export const measureContrast = (text: Element, surface: Element) =>

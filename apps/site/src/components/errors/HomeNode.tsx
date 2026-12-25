@@ -3,11 +3,8 @@ import type React from 'react'
 import { FiArrowRight } from 'react-icons/fi'
 import { cn } from '@clera/ui/utils'
 import { focusRing } from '~/components/layout/styles'
-import {
-  ErrorNode,
-  errorActionClass,
-  errorTiming,
-} from '~/components/errors/ErrorNode'
+import { ErrorNode, errorActionClass } from '~/components/errors/ErrorNode'
+import { errorTiming } from '~/components/errors/_utils/errorTiming'
 
 export const HomeNode: React.FC<{ start: number }> = ({ start }) => (
   <ErrorNode start={start}>
