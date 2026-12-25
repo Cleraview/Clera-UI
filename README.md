@@ -77,7 +77,7 @@ Publishing happens from CI once the version PR lands on `main`.
 
 - Commits follow Conventional Commits, and commitlint checks the message on commit.
 - Pre-commit runs lint-staged on staged files: type-check and related tests for touched package sources, eslint for touched files.
-- [docs/ci.md](docs/ci.md) explains every CI workflow, what runs on a PR and what you can run locally first (`pnpm test:all`, `pnpm test:visual`).
+- [.github/ci.md](.github/ci.md) explains every CI workflow, what runs on a PR and what you can run locally first (`pnpm test:all`, `pnpm test:visual`).
 
 ## License
 
