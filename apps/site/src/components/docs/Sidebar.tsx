@@ -3,11 +3,19 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import React from 'react'
-import { FiSidebar } from 'react-icons/fi'
-import { Drawer, Tooltip, TreeNav, useIsomorphicLayoutEffect } from '@clera/ui'
+import { FiSidebar, FiX } from 'react-icons/fi'
+import {
+  Breadcrumb,
+  Button,
+  Drawer,
+  Tooltip,
+  TreeNav,
+  useIsomorphicLayoutEffect,
+} from '@clera/ui'
 import { cn } from '@clera/ui/utils'
 import { navSections } from '~/content/nav.generated'
-import { findLabel, toTreeSections } from './_utils/navSections'
+import { docTrail } from './_utils/docTrail'
+import { toTreeSections } from './_utils/navSections'
 import {
   readSidebarCollapsed,
   subscribeWideTab,
@@ -170,32 +178,64 @@ export const Sidebar: React.FC = () => {
 export const MobileDocsNav: React.FC = () => {
   const current = useCurrentPath()
   const [open, setOpen] = React.useState(false)
-  const label = navSections
-    .map(section => findLabel(section.items, current))
-    .find(Boolean)
+  const trail = docTrail(navSections, current)
+  const titleId = React.useId()
 
   return (
-    <div className="sticky top-(--site-header-height) z-20 border-b border-ds-default bg-ds-elevation-surface px-space-md py-space-xs lg:hidden">
+    <div className="sticky top-(--site-header-height) z-20 flex items-center gap-space-sm border-b border-ds-default bg-ds-elevation-surface px-space-md py-space-xs lg:hidden">
       <button
         type="button"
+        aria-label="Open navigation"
         aria-haspopup="dialog"
         aria-expanded={open}
         onClick={() => setOpen(true)}
-        className="inline-flex min-h-10 items-center gap-space-xs rounded-md px-space-xs text-label-md font-semibold text-ds-default hover:bg-ds-neutral-subtle-hovered focus-visible:outline-2 focus-visible:outline-(--border-color-ds-focused)"
+        className="inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-md text-ds-default hover:bg-ds-neutral-subtle-hovered focus-visible:outline-2 focus-visible:outline-(--border-color-ds-focused)"
       >
         <FiSidebar aria-hidden className="size-4" />
-        Documentation
-        {label && <span className="font-normal text-ds-subtle">/ {label}</span>}
       </button>
+      {trail.length > 0 && (
+        <>
+          <span
+            aria-hidden
+            className="h-5 shrink-0 border-l border-ds-default"
+          />
+          <Breadcrumb
+            size="sm"
+            items={trail}
+            maxItems={3}
+            renderLink={(_item, props) => <Link {...props} />}
+            className="min-w-0 pl-space-xs"
+          />
+        </>
+      )}
       <Drawer
         open={open}
         onClose={() => setOpen(false)}
         position="left"
         size="min(320px, 88vw)"
-        title="Documentation"
+        showCloseButton={false}
+        aria-labelledby={titleId}
         duration={500}
         easing="cubic-bezier(0.5, 0, 0.15, 1)"
       >
+        <div className="flex items-center border-b border-ds-default py-space-sm pl-3">
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            rounded="full"
+            aria-label="Close navigation"
+            icon={<FiX aria-hidden />}
+            onClick={() => setOpen(false)}
+            className="size-8 shrink-0 p-0"
+          />
+          <h2
+            id={titleId}
+            className="text-heading-md font-semibold text-ds-default"
+          >
+            Documentation
+          </h2>
+        </div>
         <Drawer.Content className="px-space-sm pb-space-xl">
           <DocsTree current={current} onNavigate={() => setOpen(false)} />
         </Drawer.Content>
