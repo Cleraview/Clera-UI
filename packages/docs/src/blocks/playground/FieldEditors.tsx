@@ -1,4 +1,4 @@
-import { createContext, useContext, useId, useState } from 'react'
+import { useId, useState } from 'react'
 import {
   FiArrowDown,
   FiArrowUp,
@@ -10,7 +10,8 @@ import {
 import { Button } from '@ui/components/button'
 import { Input, Select, Switch, TagInput } from '@ui/components/form'
 import { cn } from '@ui/utils/tailwind'
-import { focusRingClass } from '../layout'
+import { focusRingClass } from '@/blocks/layout'
+import { useEditor } from '@/contexts/playground-editor/EditorContext'
 import {
   blankFor,
   describeReadOnly,
@@ -29,23 +30,7 @@ import {
   type Path,
   type PlaygroundFieldConfig,
   type PlaygroundFieldsConfig,
-} from '../../utils/playgroundFields'
-
-interface EditorContextValue {
-  draft: unknown
-  fields: PlaygroundFieldsConfig
-  args: Record<string, unknown>
-  setDraft: (update: (draft: unknown) => unknown) => void
-}
-
-export const EditorContext = createContext<EditorContextValue>({
-  draft: undefined,
-  fields: {},
-  args: {},
-  setDraft: () => undefined,
-})
-
-const useEditor = () => useContext(EditorContext)
+} from '@/utils/playgroundFields'
 
 const fieldLabelClass = 'font-mono text-label-sm! font-semibold text-ds-default'
 

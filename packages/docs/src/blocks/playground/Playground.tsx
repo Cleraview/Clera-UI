@@ -27,7 +27,7 @@ import {
   isActionArg,
   summarizePayload,
 } from '../../utils/playground'
-import { useDocTabActive } from '../DocTabs'
+import { useDocTabActive } from '@/contexts/doc-tabs/DocTabActiveContext'
 import { activeItemClass, focusRingClass } from '../layout'
 import { AccessibilityPanel } from './AccessibilityPanel'
 import { ActionsPanel } from './ActionsPanel'

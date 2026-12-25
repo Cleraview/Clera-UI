@@ -3,7 +3,7 @@ import { cn } from '@ui/utils/tailwind'
 import { docsColumns } from '../layout'
 import { slotKey, type NoticePlacement } from '@/utils/notices'
 import { DocNotice } from './DocNotice'
-import { useNotices } from './NoticesContext'
+import { useNotices } from '@/contexts/notices/NoticesContext'
 
 export interface NoticeSlotProps {
   placement: NoticePlacement

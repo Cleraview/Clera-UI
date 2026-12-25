@@ -7,7 +7,8 @@ import {
   summarizeValue,
   type PlaygroundFieldsConfig,
 } from '../../utils/playgroundFields'
-import { EditorContext, ListEditor, ObjectFields } from './FieldEditors'
+import { EditorProvider } from '@/contexts/playground-editor/EditorContext'
+import { ListEditor, ObjectFields } from './FieldEditors'
 
 export interface ObjectControlProps {
   name: string
@@ -82,7 +83,7 @@ export const ObjectControl: React.FC<ObjectControlProps> = ({
         overlayClassName="z-[9999]"
       >
         <Dialog.Content className="max-h-[60vh] overflow-y-auto">
-          <EditorContext.Provider
+          <EditorProvider
             value={{
               draft,
               fields,
@@ -95,7 +96,7 @@ export const ObjectControl: React.FC<ObjectControlProps> = ({
             ) : (
               <ObjectFields path={[]} siblings={[draft]} />
             )}
-          </EditorContext.Provider>
+          </EditorProvider>
         </Dialog.Content>
         <Dialog.Footer>
           <Button type="button" variant="ghost" onClick={() => setOpen(false)}>
