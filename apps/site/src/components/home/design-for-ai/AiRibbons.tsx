@@ -30,12 +30,12 @@ export const AiRibbons: React.FC = () => {
       preserveAspectRatio="xMaxYMid slice"
       className="ai-ribbon pointer-events-none absolute max-md:hidden inset-x-0 bottom-0 h-56 w-full lg:inset-y-0 lg:right-0 lg:left-1/2 lg:h-full lg:w-1/2 lg:[mask-image:linear-gradient(to_right,transparent,black_25%)]"
     >
-      {RIBBONS.map((d, ribbon) =>
+      {RIBBONS.map((path, ribbon) =>
         COLORS.map((color, index) => (
           <path
-            key={`${d}-${color}`}
+            key={`${path}-${color}`}
             className={ribbon === 1 ? 'max-lg:hidden' : undefined}
-            d={d}
+            d={path}
             pathLength={100}
             fill="none"
             stroke={color}

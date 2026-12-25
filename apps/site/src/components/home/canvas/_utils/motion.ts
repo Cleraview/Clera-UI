@@ -159,10 +159,12 @@ export const createStageMotion = (playback: Playback) => {
 
   const morph = async (from: Element, to: Element) => {
     await playback.gate()
-    const a = from.getBoundingClientRect()
-    const b = to.getBoundingClientRect()
-    const dx = b.left + b.width / 2 - (a.left + a.width / 2)
-    const dy = b.top + b.height / 2 - (a.top + a.height / 2)
+    const fromRect = from.getBoundingClientRect()
+    const toRect = to.getBoundingClientRect()
+    const dx =
+      toRect.left + toRect.width / 2 - (fromRect.left + fromRect.width / 2)
+    const dy =
+      toRect.top + toRect.height / 2 - (fromRect.top + fromRect.height / 2)
     await run([
       pose(
         from,

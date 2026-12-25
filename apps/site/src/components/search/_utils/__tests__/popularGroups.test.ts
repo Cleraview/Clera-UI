@@ -66,9 +66,9 @@ describe('popularGroups', () => {
         groups: [
           {
             title: 'All',
-            items: Array.from({ length: 9 }, (_, i) => ({
-              title: `Hook ${i}`,
-              href: `/hooks/${i}/`,
+            items: Array.from({ length: 9 }, (_, index) => ({
+              title: `Hook ${index}`,
+              href: `/hooks/${index}/`,
             })),
           },
         ],

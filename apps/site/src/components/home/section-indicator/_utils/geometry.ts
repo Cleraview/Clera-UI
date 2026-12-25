@@ -35,7 +35,7 @@ export const colorValue = (color: SectionIndicatorColor) =>
 
 export interface SectionProgress {
   index: number
-  t: number
+  progress: number
 }
 
 export const readProgress = (
@@ -44,14 +44,14 @@ export const readProgress = (
   zone: number
 ): SectionProgress => {
   let index = 0
-  for (let i = 0; i < tops.length; i++) {
-    if (tops[i] <= line) index = i
+  for (let position = 0; position < tops.length; position++) {
+    if (tops[position] <= line) index = position
   }
   const next = tops[index + 1]
-  if (next === undefined || zone <= 0) return { index, t: 0 }
+  if (next === undefined || zone <= 0) return { index, progress: 0 }
   const distance = next - line
-  const t = distance >= zone ? 0 : 1 - distance / zone
-  return { index, t: Math.min(1, Math.max(0, t)) }
+  const progress = distance >= zone ? 0 : 1 - distance / zone
+  return { index, progress: Math.min(1, Math.max(0, progress)) }
 }
 
 export interface IndicatorGeometry {
@@ -61,19 +61,19 @@ export interface IndicatorGeometry {
 }
 
 export const indicatorGeometry = (
-  { index, t }: SectionProgress,
+  { index, progress }: SectionProgress,
   pitch: number,
   size: number,
   stretch = true
 ): IndicatorGeometry => {
   const base = index * pitch
   if (!stretch) {
-    const settled = t >= 0.5 ? index + 1 : index
+    const settled = progress >= 0.5 ? index + 1 : index
     return { top: settled * pitch, height: size, index: settled }
   }
-  if (t <= 0.5) {
-    return { top: base, height: size + pitch * (t / 0.5), index }
+  if (progress <= 0.5) {
+    return { top: base, height: size + pitch * (progress / 0.5), index }
   }
-  const shift = pitch * ((t - 0.5) / 0.5)
+  const shift = pitch * ((progress - 0.5) / 0.5)
   return { top: base + shift, height: size + pitch - shift, index: index + 1 }
 }
