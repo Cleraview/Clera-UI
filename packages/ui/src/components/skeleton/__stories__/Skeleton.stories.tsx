@@ -5,6 +5,16 @@ const meta: Meta<typeof Skeleton> = {
   title: 'Components/Skeleton',
   component: Skeleton,
   parameters: {
+    related: [
+      {
+        title: 'Components/Progress/Progress Bar',
+        text: 'When progress can be measured, use a {progress bar}.',
+      },
+      {
+        title: 'Components/Navigation/Progress',
+        text: 'To show that a route is changing, use {navigation progress}.',
+      },
+    ],
     layout: 'centered',
   },
   tags: ['dev', 'category:feedback-and-status'],

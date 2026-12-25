@@ -45,6 +45,16 @@ const meta: Meta<typeof ProgressBorder> = {
   title: 'Components/Progress/Progress Border',
   component: ProgressBorder,
   parameters: {
+    related: [
+      {
+        title: 'Components/Progress/Progress Bar',
+        text: 'For progress on its own line, use a {progress bar}.',
+      },
+      {
+        title: 'Components/Progress/Progress Circle',
+        text: 'For compact progress in a tight space, use a {progress circle}.',
+      },
+    ],
     layout: 'centered',
     playground: {
       code: {

@@ -396,6 +396,16 @@ const meta: Meta<typeof AsyncComboBox> = {
   component: AsyncComboBox,
   tags: ['category:forms-and-inputs'],
   parameters: {
+    related: [
+      {
+        title: 'Components/Form/Combo Box',
+        text: 'When all options are known up front, use a {combo box}.',
+      },
+      {
+        title: 'Components/Form/Select',
+        text: 'For a short list that needs no typing, use a {select}.',
+      },
+    ],
     playground: {
       code: {
         hooks: [

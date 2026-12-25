@@ -30,6 +30,16 @@ const meta: Meta<ToastStoryArgs> = {
   title: 'Components/Toast',
   component: Toast,
   parameters: {
+    related: [
+      {
+        title: 'Components/Alert',
+        text: 'For a message that stays on the page, use an {alert}.',
+      },
+      {
+        title: 'Components/Dialog/Alert Dialog',
+        text: 'When people must decide before going on, use an {alert dialog}.',
+      },
+    ],
     layout: 'centered',
   },
   tags: ['category:feedback-and-status'],

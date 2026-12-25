@@ -6,6 +6,20 @@ const meta: Meta<typeof Progress> = {
   title: 'Components/Progress/Progress Bar',
   component: Progress,
   parameters: {
+    related: [
+      {
+        title: 'Components/Progress/Progress Circle',
+        text: 'For compact progress in a tight space, use a {progress circle}.',
+      },
+      {
+        title: 'Components/Progress/Progress Border',
+        text: 'To show progress around an existing element, use a {progress border}.',
+      },
+      {
+        title: 'Components/Skeleton',
+        text: 'When progress cannot be measured, use a {skeleton}.',
+      },
+    ],
     layout: 'centered',
     playground: {
       code: {

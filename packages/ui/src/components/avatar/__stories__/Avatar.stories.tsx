@@ -40,6 +40,16 @@ const meta: Meta<typeof Avatar> = {
   component: Avatar,
   tags: ['dev', 'category:content-and-media'],
   parameters: {
+    related: [
+      {
+        title: 'Components/Badge',
+        text: 'To show a status next to a name, use a {badge}.',
+      },
+      {
+        title: 'Components/Card',
+        text: 'For a profile or summary block, use a {card}.',
+      },
+    ],
     layout: 'centered',
     playground: {
       code: {

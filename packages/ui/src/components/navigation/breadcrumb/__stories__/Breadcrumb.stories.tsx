@@ -35,6 +35,16 @@ const meta: Meta<typeof Breadcrumb> = {
   component: Breadcrumb,
   tags: ['dev', 'category:navigation'],
   parameters: {
+    related: [
+      {
+        title: 'Components/Navigation/Tree Nav',
+        text: 'To browse a deep hierarchy, use a {tree nav}.',
+      },
+      {
+        title: 'Components/Navigation/Menu',
+        text: 'For top level site navigation, use a {navigation menu}.',
+      },
+    ],
     layout: 'centered',
     playground: {
       code: {

@@ -51,6 +51,16 @@ const meta: Meta<CardStoryArgs> = {
   component: Card,
   tags: ['dev', 'category:content-and-media'],
   parameters: {
+    related: [
+      {
+        title: 'Components/Avatar',
+        text: 'To show a picture or initials for a person, use an {avatar}.',
+      },
+      {
+        title: 'Components/Skeleton',
+        text: 'To hold the space while the card loads, use a {skeleton}.',
+      },
+    ],
     actions: { disable: true },
     deepControls: {
       enabled: true,

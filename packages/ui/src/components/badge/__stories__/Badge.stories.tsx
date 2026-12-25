@@ -11,6 +11,16 @@ const meta: Meta<typeof Badge> = {
   title: 'Components/Badge',
   component: Badge,
   parameters: {
+    related: [
+      {
+        title: 'Components/Alert',
+        text: 'For a message with more detail, use an {alert}.',
+      },
+      {
+        title: 'Components/Avatar',
+        text: 'To show a picture or initials for a person, use an {avatar}.',
+      },
+    ],
     layout: 'centered',
     playground: {
       code: {

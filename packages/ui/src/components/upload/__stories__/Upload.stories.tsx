@@ -151,6 +151,20 @@ const meta: Meta<typeof Upload> = {
   title: 'Components/Upload',
   component: Upload,
   parameters: {
+    related: [
+      {
+        title: 'Components/Attachment',
+        text: 'To show files once they are added, use an {attachment}.',
+      },
+      {
+        title: 'Hooks/Files/useFilePicker',
+        text: 'To open the file picker from any element, use {useFilePicker}.',
+      },
+      {
+        title: 'Hooks/Files/useUploadQueue',
+        text: 'To build your own upload flow, use {useUploadQueue}.',
+      },
+    ],
     layout: 'centered',
     playground: {
       fields: {

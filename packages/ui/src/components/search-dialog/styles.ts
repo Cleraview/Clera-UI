@@ -3,7 +3,7 @@ import { cn } from '@/utils/tailwind'
 export const styles = {
   dialog: cn(
     'flex max-h-[min(640px,80dvh)] flex-col p-0',
-    'max-sm:inset-0 max-sm:h-dvh max-sm:max-h-none max-sm:w-screen max-sm:max-w-none max-sm:translate-x-0 max-sm:rounded-none'
+    'max-sm:inset-x-0 max-sm:top-(--search-dialog-viewport-top,0px) max-sm:bottom-auto max-sm:h-(--search-dialog-viewport-height,100dvh) max-sm:max-h-none max-sm:w-screen max-sm:max-w-none max-sm:translate-x-0 max-sm:rounded-none'
   ),
   command: 'flex min-h-0 flex-1 flex-col rounded-none border-0 shadow-none',
   inputRow: 'relative flex items-center border-b border-ds-default',

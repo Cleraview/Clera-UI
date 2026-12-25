@@ -17,6 +17,16 @@ const meta: Meta<typeof ContextMenu> = {
   component: ContextMenu,
   tags: ['category:overlays'],
   parameters: {
+    related: [
+      {
+        title: 'Components/Dropdown Menu',
+        text: 'To open actions from a button, use a {dropdown menu}.',
+      },
+      {
+        title: 'Components/Command',
+        text: 'For a searchable list of actions, use a {command} menu.',
+      },
+    ],
     layout: 'centered',
     playground: {
       fields: {

@@ -26,6 +26,16 @@ const meta: Meta<typeof QueryDemo> = {
   component: QueryDemo,
   tags: ['dev'],
   parameters: {
+    related: [
+      {
+        title: 'Hooks/Layout/useElementSize',
+        text: "To respond to an element's size instead, use {useElementSize}.",
+      },
+      {
+        title: 'Hooks/Motion/useReducedMotion',
+        text: 'For the motion preference only, use {useReducedMotion}.',
+      },
+    ],
     layout: 'centered',
     chromatic: { disableSnapshot: true },
   },

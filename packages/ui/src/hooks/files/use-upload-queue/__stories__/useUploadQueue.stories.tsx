@@ -112,6 +112,16 @@ const meta: Meta<typeof QueueDemo> = {
   title: 'Hooks/Files/useUploadQueue',
   component: QueueDemo,
   parameters: {
+    related: [
+      {
+        title: 'Hooks/Files/useFilePicker',
+        text: 'To let people pick files, use {useFilePicker}.',
+      },
+      {
+        title: 'Components/Upload',
+        text: 'For a ready made upload field, use {upload}.',
+      },
+    ],
     layout: 'centered',
     chromatic: { disableSnapshot: true },
   },

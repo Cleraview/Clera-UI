@@ -32,6 +32,20 @@ const meta: Meta<typeof Button> = {
   title: 'Components/Button',
   component: Button,
   parameters: {
+    related: [
+      {
+        title: 'Components/Dropdown Menu',
+        text: 'To put several actions behind one button, use a {dropdown menu}.',
+      },
+      {
+        title: 'Components/Dialog/Alert Dialog',
+        text: 'To confirm a destructive action, use an {alert dialog}.',
+      },
+      {
+        title: 'Components/Form/Switch',
+        text: 'For a setting that applies right away, use a {switch}.',
+      },
+    ],
     layout: 'centered',
     playground: {
       code: {

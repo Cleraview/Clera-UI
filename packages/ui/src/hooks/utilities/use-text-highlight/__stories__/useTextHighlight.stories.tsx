@@ -39,7 +39,15 @@ const meta: Meta<typeof TextHighlightDemo> = {
   component: TextHighlightDemo,
   tags: ['dev'],
   render: args => <TextHighlightDemo key={args.initialQuery} {...args} />,
-  parameters: { layout: 'centered' },
+  parameters: {
+    related: [
+      {
+        title: 'Components/Search Dialog',
+        text: 'To search pages with matches highlighted, use a {search dialog}.',
+      },
+    ],
+    layout: 'centered',
+  },
   argTypes: {
     initialQuery: {
       control: 'text',

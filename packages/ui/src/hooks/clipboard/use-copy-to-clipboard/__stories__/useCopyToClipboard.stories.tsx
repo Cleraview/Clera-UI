@@ -57,7 +57,15 @@ const CustomControlDemo = () => {
 const meta: Meta = {
   title: 'Hooks/Clipboard/useCopyToClipboard',
   tags: ['dev'],
-  parameters: { layout: 'centered' },
+  parameters: {
+    related: [
+      {
+        title: 'Components/Code Block',
+        text: 'For code with a copy button built in, use a {code block}.',
+      },
+    ],
+    layout: 'centered',
+  },
 }
 
 export default meta

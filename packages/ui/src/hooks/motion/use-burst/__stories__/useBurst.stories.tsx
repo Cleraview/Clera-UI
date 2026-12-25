@@ -34,6 +34,16 @@ const meta: Meta<typeof BurstDemo> = {
   component: BurstDemo,
   tags: ['dev'],
   parameters: {
+    related: [
+      {
+        title: 'Components/Reaction Picker',
+        text: 'To see the burst in a real component, look at the {reaction picker}.',
+      },
+      {
+        title: 'Hooks/Motion/useReducedMotion',
+        text: 'To skip motion when people ask for less, use {useReducedMotion}.',
+      },
+    ],
     layout: 'centered',
     chromatic: { disableSnapshot: true },
   },

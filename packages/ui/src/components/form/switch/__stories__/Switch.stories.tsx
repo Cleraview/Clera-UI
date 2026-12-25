@@ -14,6 +14,16 @@ const meta: Meta<typeof Switch> = {
   component: Switch,
   tags: ['dev', 'category:forms-and-inputs'],
   parameters: {
+    related: [
+      {
+        title: 'Components/Form/Checkbox',
+        text: 'For a choice that is saved with a form, use a {checkbox}.',
+      },
+      {
+        title: 'Components/Form/Radio/Radio Group',
+        text: 'For more than two options, use a {radio group}.',
+      },
+    ],
     layout: 'centered',
     playground: {
       code: {

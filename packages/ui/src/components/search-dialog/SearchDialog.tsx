@@ -8,6 +8,7 @@ import { SearchDialogFooter } from './SearchDialogFooter'
 import { SearchDialogInput } from './SearchDialogInput'
 import { isWaiting, SearchDialogMessages } from './SearchDialogMessages'
 import { SearchDialogResults } from './SearchDialogResults'
+import { useVisibleViewport } from '@/components/search-dialog/_hooks/useVisibleViewport'
 import { styles } from './styles'
 import type { SearchDialogGroup, SearchDialogProps } from './types'
 
@@ -41,6 +42,7 @@ export const SearchDialog: FC<SearchDialogProps> = ({
   className,
 }) => {
   const inputRef = useRef<HTMLInputElement>(null)
+  useVisibleViewport(open)
   const typed = query.trim()
   const visible = groups.filter(group => group.results.length)
   const count = visible.reduce(
@@ -60,7 +62,7 @@ export const SearchDialog: FC<SearchDialogProps> = ({
       className={cn(styles.dialog, className)}
       onOpenAutoFocus={event => {
         event.preventDefault()
-        inputRef.current?.focus()
+        inputRef.current?.focus({ preventScroll: true })
       }}
     >
       <Command

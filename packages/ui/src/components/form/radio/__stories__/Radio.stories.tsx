@@ -28,7 +28,19 @@ const meta: Meta<typeof Radio> = {
       },
     },
   },
-  parameters: { layout: 'centered' },
+  parameters: {
+    related: [
+      {
+        title: 'Components/Form/Radio/Radio Group',
+        text: 'To group radios under one label, use a {radio group}.',
+      },
+      {
+        title: 'Components/Form/Checkbox',
+        text: 'For an option that stands on its own, use a {checkbox}.',
+      },
+    ],
+    layout: 'centered',
+  },
 }
 export default meta
 

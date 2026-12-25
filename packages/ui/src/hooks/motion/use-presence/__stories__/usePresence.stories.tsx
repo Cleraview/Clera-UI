@@ -34,6 +34,16 @@ const meta: Meta<typeof PresenceDemo> = {
   component: PresenceDemo,
   tags: ['dev'],
   parameters: {
+    related: [
+      {
+        title: 'Components/Animate',
+        text: 'For ready made enter and exit motion, use {animate}.',
+      },
+      {
+        title: 'Hooks/Motion/useReducedMotion',
+        text: 'To skip motion when people ask for less, use {useReducedMotion}.',
+      },
+    ],
     layout: 'centered',
     chromatic: { disableSnapshot: true },
   },

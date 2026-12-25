@@ -6,6 +6,12 @@ const meta: Meta<typeof Tooltip> = {
   title: 'Components/Tooltip',
   component: Tooltip,
   parameters: {
+    related: [
+      {
+        title: 'Components/Popover',
+        text: 'For interactive content or longer text, use a {popover}.',
+      },
+    ],
     layout: 'centered',
     playground: {
       code: {
