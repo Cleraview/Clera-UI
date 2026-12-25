@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { ComboBox } from '@/components/form/combobox'
-import { axe } from '@/test-utils/axe'
+import { axe } from '@test-utils/axe'
 
 const options = [
   { value: 'starter', label: 'Starter' },

@@ -1,6 +1,6 @@
 import { render } from '@testing-library/react'
 import { BaseAlertDialog } from '@/components/alert-dialog/AlertDialog'
-import { axe } from '@/test-utils/axe'
+import { axe } from '@test-utils/axe'
 
 describe('components/alert-dialog accessibility', () => {
   it('has no violations for an open alert dialog', async () => {

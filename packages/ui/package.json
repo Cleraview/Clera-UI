@@ -19,8 +19,8 @@
   "scripts": {
     "clean": "rm -rf dist .cache storybook-static",
     "clean-install": "rm -rf node_modules dist .cache storybook-static && pnpm i",
-    "bundle:es": "BABEL_ENV=es babel src --out-dir dist/es --extensions \".ts,.tsx\" --ignore \"**/*.stories.tsx\",\"**/*.test.tsx\",\"**/*.test.ts\",\"**/__stories__\",\"**/__tests__\",\"**/__mocks__\",\"**/config/**\",\"**/stories/**\",\"**/test-utils/**\"",
-    "bundle:cjs": "babel src --out-dir dist/lib --extensions \".ts,.tsx\" --ignore \"**/*.stories.tsx\",\"**/*.test.tsx\",\"**/*.test.ts\",\"**/__stories__\",\"**/__tests__\",\"**/__mocks__\",\"**/config/**\",\"**/stories/**\",\"**/test-utils/**\" --plugins @babel/plugin-transform-modules-commonjs",
+    "bundle:es": "BABEL_ENV=es babel src --out-dir dist/es --extensions \".ts,.tsx\" --ignore \"**/*.stories.tsx\",\"**/*.test.tsx\",\"**/*.test.ts\",\"**/__stories__\",\"**/__tests__\",\"**/__mocks__\",\"**/config/**\",\"**/stories/**\"",
+    "bundle:cjs": "babel src --out-dir dist/lib --extensions \".ts,.tsx\" --ignore \"**/*.stories.tsx\",\"**/*.test.tsx\",\"**/*.test.ts\",\"**/__stories__\",\"**/__tests__\",\"**/__mocks__\",\"**/config/**\",\"**/stories/**\" --plugins @babel/plugin-transform-modules-commonjs",
     "bundle:types": "tsc --emitDeclarationOnly --outDir dist/es && tsc --emitDeclarationOnly --outDir dist/lib",
     "bundle:css": "postcss src/styles/globals.css -o dist/es/clera-ui.css && postcss src/styles/globals.css -o dist/lib/clera-ui.css",
     "bundle:umd": "webpack --config webpack.config.cjs",

@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { Alert } from '@/components/alert'
-import { axe } from '@/test-utils/axe'
+import { axe } from '@test-utils/axe'
 
 describe('components/alert accessibility', () => {
   it('has no violations for a titled alert with an action', async () => {

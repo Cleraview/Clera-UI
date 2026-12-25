@@ -1,6 +1,6 @@
 import { render } from '@testing-library/react'
 import { RadioGroup } from '@/components/form/radio'
-import { axe } from '@/test-utils/axe'
+import { axe } from '@test-utils/axe'
 
 describe('components/form/radio accessibility', () => {
   it('has no violations for a radio group', async () => {

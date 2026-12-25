@@ -18,7 +18,7 @@ import {
   megaItems,
   soonItems,
 } from '@/components/navigation/menu/__stories__/navigationMenuItems'
-import { stubResizeObserver } from '@/test-utils/resizeObserver'
+import { stubResizeObserver } from '@test-utils/resizeObserver'
 
 stubResizeObserver()
 

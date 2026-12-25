@@ -1,6 +1,6 @@
 import { render } from '@testing-library/react'
 import { Skeleton } from '@/components/skeleton'
-import { axe } from '@/test-utils/axe'
+import { axe } from '@test-utils/axe'
 
 describe('components/skeleton accessibility', () => {
   it('has no violations for a skeleton', async () => {

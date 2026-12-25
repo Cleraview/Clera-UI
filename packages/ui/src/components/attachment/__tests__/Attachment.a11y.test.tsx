@@ -1,6 +1,6 @@
 import { render } from '@testing-library/react'
 import { Attachment } from '@/components/attachment'
-import { axe } from '@/test-utils/axe'
+import { axe } from '@test-utils/axe'
 
 describe('components/attachment accessibility', () => {
   it('has no violations for an idle attachment', async () => {

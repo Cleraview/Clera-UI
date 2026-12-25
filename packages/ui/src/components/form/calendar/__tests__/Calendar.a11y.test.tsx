@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import Calendar from '@/components/form/calendar'
-import { axe } from '@/test-utils/axe'
+import { axe } from '@test-utils/axe'
 
 describe('components/form/calendar accessibility', () => {
   it('names the date field from its label', async () => {

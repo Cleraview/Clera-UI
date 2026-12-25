@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import { Button } from '@/components/button'
-import { axe } from '@/test-utils/axe'
+import { axe } from '@test-utils/axe'
 import { useCopyToClipboard } from '..'
 
 beforeEach(() => {

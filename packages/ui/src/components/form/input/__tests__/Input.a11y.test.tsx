@@ -1,6 +1,6 @@
 import { render } from '@testing-library/react'
 import { Input } from '@/components/form/input'
-import { axe } from '@/test-utils/axe'
+import { axe } from '@test-utils/axe'
 
 describe('components/form/input accessibility', () => {
   it('has no violations for a labeled input', async () => {

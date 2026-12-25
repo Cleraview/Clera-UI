@@ -4,13 +4,13 @@ import {
   NavigationMenuDrawer,
   NavigationMenuToggle,
 } from '@/components/navigation/menu'
-import { axe } from '@/test-utils/axe'
+import { axe } from '@test-utils/axe'
 import {
   items,
   megaItems,
   soonItems,
 } from '@/components/navigation/menu/__stories__/navigationMenuItems'
-import { stubResizeObserver } from '@/test-utils/resizeObserver'
+import { stubResizeObserver } from '@test-utils/resizeObserver'
 
 stubResizeObserver()
 

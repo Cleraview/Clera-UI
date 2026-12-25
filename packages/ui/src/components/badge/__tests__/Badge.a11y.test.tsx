@@ -1,6 +1,6 @@
 import { render } from '@testing-library/react'
 import { Badge } from '@/components/badge'
-import { axe } from '@/test-utils/axe'
+import { axe } from '@test-utils/axe'
 
 describe('components/badge accessibility', () => {
   it('has no violations for a badge', async () => {

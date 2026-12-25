@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { CheckboxGroup } from '@/components/form/checkbox'
-import { axe } from '@/test-utils/axe'
+import { axe } from '@test-utils/axe'
 
 jest.setTimeout(20000)
 

@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { Progress, ProgressBorder, ProgressCircle } from '@/components/progress'
-import { axe } from '@/test-utils/axe'
+import { axe } from '@test-utils/axe'
 
 describe('components/progress accessibility', () => {
   it('has no violations for a progress bar', async () => {

@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { Pagination } from '@/components/navigation/pagination'
-import { axe } from '@/test-utils/axe'
+import { axe } from '@test-utils/axe'
 
 jest.setTimeout(20000)
 
