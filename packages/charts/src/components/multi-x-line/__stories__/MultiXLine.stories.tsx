@@ -6,6 +6,16 @@ const meta: Meta<typeof MultiXLine> = {
   component: MultiXLine,
   tags: ['category:trends'],
   parameters: {
+    related: [
+      {
+        title: 'Charts/Line',
+        text: 'When all series share one axis, use a {line} chart.',
+      },
+      {
+        title: 'Charts/Combo',
+        text: 'To show bars and lines on one axis, use a {combo} chart.',
+      },
+    ],
     layout: 'fullscreen',
     playground: { code: { importPath: '@clera/charts' } },
     chartLayout: { maxWidth: 820 },

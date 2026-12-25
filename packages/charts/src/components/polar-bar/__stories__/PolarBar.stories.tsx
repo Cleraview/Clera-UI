@@ -8,6 +8,16 @@ const meta: Meta<typeof PolarBar> = {
   component: PolarBar,
   tags: ['category:comparison'],
   parameters: {
+    related: [
+      {
+        title: 'Charts/Bar',
+        text: 'When exact values matter, use a {bar} chart.',
+      },
+      {
+        title: 'Charts/Radar',
+        text: 'To compare several measures at once, use a {radar} chart.',
+      },
+    ],
     layout: 'fullscreen',
     playground: { code: { importPath: '@clera/charts' } },
     chartLayout: { maxWidth: 720, padding: 4 },
