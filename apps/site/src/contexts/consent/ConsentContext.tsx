@@ -6,8 +6,8 @@ import {
   readConsent,
   writeConsent,
   type ConsentChoice,
-} from './_utils/storage'
-import { updateAnalyticsConsent } from './_utils/gtag'
+} from '~/utils/consent/storage'
+import { updateAnalyticsConsent } from '~/utils/consent/gtag'
 
 type ConsentContextValue = {
   ready: boolean

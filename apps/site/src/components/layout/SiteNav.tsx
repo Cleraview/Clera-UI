@@ -21,7 +21,7 @@ import { withDrawerLabels } from '~/components/layout/menu/_utils/withDrawerLabe
 import { useMenuDrawer } from '~/components/layout/_hooks/useMenuDrawer'
 import { focusRing, iconButton } from '~/components/layout/styles'
 import { ThemeToggle } from '~/components/layout/ThemeToggle'
-import { useSiteChrome } from '~/contexts/SiteChromeContext'
+import { useSiteChrome } from '~/contexts/site-chrome/SiteChromeContext'
 import { startHref } from '~/content/sections'
 
 export const SiteNav: React.FC = () => {

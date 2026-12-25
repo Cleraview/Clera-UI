@@ -11,7 +11,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const WORKSPACE_ROOT = path.resolve(__dirname, '../..')
 const PACKAGES_ROOT = path.join(WORKSPACE_ROOT, 'packages')
 const fromRoot = (...parts) => path.join(WORKSPACE_ROOT, ...parts)
-const shim = file => path.join(__dirname, 'src/storybook', file)
+const shim = file => path.join(__dirname, 'src/shims/storybook', file)
 
 const findPackageSrc = dir => {
   let current = dir
@@ -69,7 +69,7 @@ export default {
       '@charts': fromRoot('packages/charts/src'),
       '@tokens': fromRoot('packages/tokens/src'),
       '@clera/docs': fromRoot('packages/docs/src'),
-      'next/link$': path.join(__dirname, 'src/shims/link.tsx'),
+      'next/link$': path.join(__dirname, 'src/shims/next/link.tsx'),
       '@mdx-js/react$': require.resolve('@mdx-js/react'),
       '@storybook/addon-docs/blocks$': shim('blocks.tsx'),
       '@storybook/addon-docs/mdx-react-shim$': require.resolve('@mdx-js/react'),

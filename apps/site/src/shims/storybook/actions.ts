@@ -1,4 +1,5 @@
-import { getActiveChannel, STORY_EVENTS } from './docsPage'
+import { getActiveChannel } from '~/utils/storybook/channel'
+import { STORY_EVENTS } from '~/utils/storybook/storyEvents'
 
 let counter = 0
 

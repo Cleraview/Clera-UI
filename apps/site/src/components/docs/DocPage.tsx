@@ -11,12 +11,12 @@ import {
   SITE_NOTICES,
 } from '@clera/docs'
 import type { NoticeInput } from '@clera/docs/notices'
-import { DocsContextBridge } from '~/storybook/blocks'
+import { DocsContextBridge } from '~/contexts/docs/DocsContext'
 import {
   DocsPageProvider,
   useDocsPage,
-  type StoriesModule,
-} from '~/storybook/docsPage'
+} from '~/contexts/docs-page/DocsPageContext'
+import type { StoriesModule } from '~/utils/storybook/types'
 import './doc-content.style.css'
 
 const mdxComponents = {

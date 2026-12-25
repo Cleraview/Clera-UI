@@ -3,8 +3,8 @@
 import React from 'react'
 import Script from 'next/script'
 import { GA_ID } from '~/config/analytics'
-import { useConsent } from './ConsentProvider'
-import { ensureGtag } from './_utils/gtag'
+import { useConsent } from '~/contexts/consent/ConsentContext'
+import { ensureGtag } from '~/utils/consent/gtag'
 
 export const Analytics: React.FC = () => {
   const { choice } = useConsent()

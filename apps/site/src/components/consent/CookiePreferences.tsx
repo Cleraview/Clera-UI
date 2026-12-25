@@ -3,7 +3,7 @@
 import React from 'react'
 import { Button, Dialog, Switch } from '@clera/ui'
 import { analyticsEnabled } from '~/config/analytics'
-import { useConsent } from './ConsentProvider'
+import { useConsent } from '~/contexts/consent/ConsentContext'
 
 type Category = {
   id: 'necessary' | 'analytics'
