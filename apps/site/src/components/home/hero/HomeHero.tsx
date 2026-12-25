@@ -3,7 +3,7 @@ import type React from 'react'
 import { FiArrowRight } from 'react-icons/fi'
 import { Button } from '@clera/ui'
 import { sections, startHref } from '~/content/sections'
-import { HeroMotionProvider, HeroPauseButton } from './HeroMotion'
+import { HeroMotionProvider } from './HeroMotion'
 import { HeroRotatingLine } from './HeroRotatingLine'
 import { InstallCommand } from './InstallCommand'
 import './hero.style.css'
@@ -21,21 +21,22 @@ export const HomeHero: React.FC<{ children?: React.ReactNode }> = ({
     >
       <HeroMotionProvider>
         <div aria-hidden className="home-dots absolute inset-0 -z-10" />
-        <div className="mx-auto flex max-w-5xl flex-col items-center px-space-xl pt-space-4xl pb-space-2xl text-center md:pt-[7rem]">
+        <div className="mx-auto flex max-w-5xl flex-col items-center px-space-xl pt-space-4xl pb-space-xl text-center md:pt-[7rem] md:pb-space-2xl">
           <h1
             id="home-title"
             className="text-[2.75rem] leading-[1.02] font-bold tracking-tight text-balance text-ds-default md:text-[4.5rem]"
           >
-            Build the interface.
-            <br />
-            <HeroRotatingLine />
+            <span className="hero-move block">Build the interface.</span>
+            <span className="hero-move block [--hero-delay:100ms]">
+              <HeroRotatingLine />
+            </span>
           </h1>
-          <p className="mt-space-lg max-w-2xl text-body-xl text-balance text-ds-subtle">
+          <p className="hero-in mt-space-lg max-w-2xl text-body-xl [--hero-delay:200ms] text-balance text-ds-subtle">
             React components, charts and design tokens. Every component meets
             WCAG 2.2 AA in light and dark, so your users get the same experience
             you designed.
           </p>
-          <div className="mt-space-xl flex flex-wrap justify-center gap-space-sm">
+          <div className="hero-in mt-space-xl flex flex-wrap justify-center gap-space-sm [--hero-delay:300ms]">
             {startHref ? (
               <Button
                 asChild
@@ -62,10 +63,9 @@ export const HomeHero: React.FC<{ children?: React.ReactNode }> = ({
               </Button>
             ) : null}
           </div>
-          <div className="mt-space-lg">
+          <div className="hero-in mt-space-lg [--hero-delay:400ms]">
             <InstallCommand />
           </div>
-          <HeroPauseButton className="mt-space-lg md:hidden" />
         </div>
         {children}
       </HeroMotionProvider>

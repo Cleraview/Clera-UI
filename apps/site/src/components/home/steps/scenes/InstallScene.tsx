@@ -204,7 +204,7 @@ export const InstallScene: React.FC<SceneProps> = ({ running }) => {
         <div
           className={cn(
             WINDOW,
-            'top-[48%] -right-8 -bottom-8 left-[10%] origin-top-left motion-safe:animate-ds-scale-in sm:left-[20%] lg:top-[52%]'
+            'top-[48%] right-[5%] -bottom-8 left-[10%] origin-top-left sm:-right-8 motion-safe:animate-ds-scale-in sm:left-[20%] lg:top-[52%]'
           )}
         >
           <WindowBar title="app/layout.tsx" icon={FiFileText}>

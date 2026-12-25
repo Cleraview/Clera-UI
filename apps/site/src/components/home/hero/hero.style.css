@@ -6,9 +6,44 @@
     transparent 0
   );
   background-size: 22px 22px;
+  opacity: 0.4;
   mask-image: linear-gradient(to bottom, black 55%, transparent);
 }
 
 :is([data-theme='dark'], .dark) .home-dots {
   --home-dot-color: var(--border-color-ds-default);
+}
+
+@media (width < 48rem) {
+  .hero-rotating-line [data-testid='rotating-text-track'] > .invisible ~ .invisible {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-in,
+  .hero-move {
+    animation-duration: 800ms;
+    animation-delay: var(--hero-delay, 0ms);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    animation-fill-mode: both;
+  }
+
+  .hero-in {
+    animation-name: site-rise;
+  }
+
+  .hero-in-slow {
+    animation-duration: 1000ms;
+  }
+
+  .hero-move {
+    animation-name: hero-move;
+  }
+}
+
+@keyframes hero-move {
+  from {
+    transform: translateY(24px);
+  }
 }

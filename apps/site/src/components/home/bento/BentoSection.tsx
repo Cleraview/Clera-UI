@@ -25,8 +25,7 @@ export const BentoSection: React.FC = () => {
       as="section"
       id="foundations"
       aria-labelledby="bento-title"
-      offset={80}
-      className="mx-auto max-w-6xl px-space-md py-space-4xl"
+      className="mx-auto max-w-6xl px-space-md py-space-xl md:py-space-4xl"
     >
       <h2
         id="bento-title"

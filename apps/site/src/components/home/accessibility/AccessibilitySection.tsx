@@ -190,7 +190,7 @@ const StackedPoints: React.FC = () => (
     <Header />
     <ol className="mt-space-2xl flex list-none flex-col gap-16">
       {POINTS.map(point => (
-        <Reveal key={point.title} as="li" offset={80}>
+        <Reveal key={point.title} as="li">
           <div className="mp-anim mp-rise border-t border-ds-default pt-space-md">
             <h3 className="text-heading-xl text-ds-default">{point.title}</h3>
             <p className="mt-space-xs text-body-md text-ds-subtle">
@@ -216,7 +216,7 @@ export const AccessibilitySection: React.FC = () => {
       as="section"
       id="accessibility"
       aria-labelledby="a11y-band-title"
-      className="mx-auto max-w-6xl px-space-md py-24 lg:pt-32 lg:pb-16"
+      className="mx-auto max-w-6xl px-space-md py-space-xl md:py-24 lg:pt-32 lg:pb-16"
     >
       {pinned ? <PinnedPoints /> : <StackedPoints />}
     </Reveal>

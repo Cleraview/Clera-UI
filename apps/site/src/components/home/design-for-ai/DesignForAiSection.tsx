@@ -9,12 +9,12 @@ export const DesignForAiSection: React.FC = () => (
   <section
     id="design-for-ai"
     aria-labelledby="ai-band-title"
-    className="mt-space-4xl"
+    className="mt-space-xl md:mt-space-4xl"
   >
     <div className={`relative overflow-hidden bg-ds-elevation-surface ${WASH}`}>
       <AiRibbons />
-      <div className="relative mx-auto max-w-6xl px-space-md pt-space-4xl pb-space-4xl md:pb-64 lg:flex lg:min-h-[30rem] lg:items-center lg:pb-space-4xl">
-        <Reveal offset={80} className="max-w-xl">
+      <div className="relative mx-auto max-w-6xl px-space-md py-space-xl md:pt-space-4xl md:pb-64 lg:flex lg:min-h-[30rem] lg:items-center lg:pb-space-4xl">
+        <Reveal className="max-w-xl">
           <h2
             id="ai-band-title"
             className="mp-anim mp-rise text-[2.75rem] leading-none font-extrabold tracking-tight text-ds-default md:text-[4rem]"

@@ -347,7 +347,7 @@ export const StepsSection: React.FC = () => {
       aria-labelledby="steps-title"
       className="overflow-x-clip"
     >
-      <div className="mx-auto max-w-6xl px-space-md py-24 lg:pt-40 lg:pb-16">
+      <div className="mx-auto max-w-6xl px-space-md py-space-xl md:py-24 lg:pt-40 lg:pb-16">
         <p className="mp-anim mp-rise flex items-center gap-space-xs text-label-sm tracking-[0.12em] text-ds-subtle uppercase">
           <span aria-hidden className="size-1.5 bg-ds-primary-bold" />
           Getting started

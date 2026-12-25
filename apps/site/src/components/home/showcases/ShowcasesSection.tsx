@@ -84,7 +84,7 @@ const useFit = (ref: React.RefObject<HTMLDivElement | null>) => {
     const element = ref.current
     if (!element) return
     const observer = new ResizeObserver(([entry]) =>
-      setFit(Math.max(0.45, entry.contentRect.width / DESIGN.width))
+      setFit(Math.min(1, entry.contentRect.width / DESIGN.width))
     )
     observer.observe(element)
     return () => observer.disconnect()
@@ -136,12 +136,9 @@ export const ShowcasesSection: React.FC = () => {
       id="showcases"
       aria-labelledby={`${id}-title`}
       onFocus={onFocus}
-      className="mx-auto max-w-6xl px-space-md py-24 lg:pt-16 lg:pb-32"
+      className="mx-auto max-w-6xl px-space-md py-space-xl md:py-24 lg:pt-16 lg:pb-32"
     >
-      <Reveal
-        offset={80}
-        className="flex flex-col gap-space-lg lg:flex-row lg:items-end lg:justify-between"
-      >
+      <Reveal className="flex flex-col gap-space-lg lg:flex-row lg:items-end lg:justify-between">
         <div>
           <p className="mp-anim mp-rise flex items-center gap-space-xs text-label-sm tracking-[0.12em] text-ds-subtle uppercase">
             <span aria-hidden className="size-1.5 bg-ds-discovery-bold" />

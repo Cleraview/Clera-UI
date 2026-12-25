@@ -2,7 +2,7 @@
 
 import { useRef } from 'react'
 import type React from 'react'
-import { RotatingText, useInView } from '@clera/ui'
+import { RotatingText, useInView, useMediaQuery } from '@clera/ui'
 import { useHeroMotion } from './HeroMotion'
 
 const WORDS = ['fast.', 'themed.', 'consistent.', 'responsive.', 'accessible.']
@@ -17,9 +17,10 @@ export const HeroRotatingLine: React.FC = () => {
   const ref = useRef<HTMLSpanElement>(null)
   const visible = useInView(ref)
   const { paused } = useHeroMotion()
+  const wide = useMediaQuery('(min-width: 48rem)')
 
   return (
-    <span ref={ref}>
+    <span ref={ref} className="hero-rotating-line">
       <RotatingText
         words={PHRASES}
         label="Ship it accessible."
@@ -27,7 +28,7 @@ export const HeroRotatingLine: React.FC = () => {
         duration={750}
         loop
         align="center"
-        playing={visible && !paused}
+        playing={wide && visible && !paused}
       />
     </span>
   )
