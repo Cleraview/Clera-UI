@@ -1,6 +1,6 @@
 import { render } from '@testing-library/react'
 import { Bubble } from '@/components/bubble'
-import { axe } from '@/test-utils/axe'
+import { axe } from '@test-utils/axe'
 
 describe('components/bubble accessibility', () => {
   it('has no violations for a message bubble', async () => {

@@ -1,6 +1,6 @@
 import { act, render } from '@testing-library/react'
 import { Card } from '@/components/card'
-import { axe } from '@/test-utils/axe'
+import { axe } from '@test-utils/axe'
 
 const image = { src: '/report.jpg', width: 400, height: 240 }
 

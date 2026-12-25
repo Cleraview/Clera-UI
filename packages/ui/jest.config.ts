@@ -7,6 +7,7 @@ const config: Config = {
     '\\.(css|scss|sass)$': 'identity-obj-proxy',
     '\\.svg$': '<rootDir>/__mocks__/svg.ts',
     '^@/(.*)$': '<rootDir>/src/$1',
+    '^@test-utils/(.*)$': '<rootDir>/test-utils/$1',
   },
 }
 
