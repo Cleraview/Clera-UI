@@ -39,7 +39,7 @@ export const LandingSection: React.FC<LandingSectionProps> = ({
       </h2>
       <ul
         className={cn(
-          'm-0 grid list-none grid-cols-1 gap-2 p-0',
+          'm-0 grid list-none grid-cols-1 gap-space-md p-0 sm:gap-2',
           columnsOf(layout, group.pages.length)
         )}
       >
