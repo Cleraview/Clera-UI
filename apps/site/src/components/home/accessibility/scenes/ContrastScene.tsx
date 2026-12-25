@@ -6,9 +6,12 @@ import { FiCheck, FiMoon, FiSun } from 'react-icons/fi'
 import { AnimatedNumber } from '@clera/ui'
 import { cn } from '@clera/ui/utils'
 import { DemoCursor } from '~/components/home/canvas/DemoCursor'
-import { useScene } from '~/components/home/scene/useScene'
-import type { SceneProps, SceneScript } from '~/components/home/scene/useScene'
-import { measureContrast } from '~/utils/contrast'
+import { useScene } from '~/components/home/scene/_hooks/useScene'
+import type {
+  SceneProps,
+  SceneScript,
+} from '~/components/home/scene/_hooks/useScene'
+import { measureContrast } from '~/utils/color/contrast'
 import { SignupForm } from './SignupForm'
 
 interface ContrastState {

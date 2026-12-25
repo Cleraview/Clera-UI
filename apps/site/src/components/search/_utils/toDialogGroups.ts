@@ -1,7 +1,7 @@
 import { createElement } from 'react'
 import { FiFileText, FiHash } from 'react-icons/fi'
 import type { SearchDialogGroup, SearchDialogResult } from '@clera/ui'
-import type { SearchGroup, SearchHit } from '~/utils/searchEngine'
+import type { SearchGroup, SearchHit } from '~/utils/search/searchEngine'
 
 export interface SearchTarget {
   href: string

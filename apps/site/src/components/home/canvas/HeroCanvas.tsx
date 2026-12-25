@@ -20,12 +20,15 @@ import {
   INITIAL_DEMO_STATE,
 } from './frames'
 import type { DemoState } from './frames'
-import { createStageMotion } from './motion'
-import { createPlayback, PlaybackCancelled } from './playback'
-import type { Playback } from './playback'
-import { playAiTasks, playBuild } from './scripts'
-import { useConnectorPaths } from './useConnectorPaths'
-import { useDemoCursor } from './useDemoCursor'
+import { createStageMotion } from '~/components/home/canvas/_utils/motion'
+import {
+  createPlayback,
+  PlaybackCancelled,
+} from '~/components/home/canvas/_utils/playback'
+import type { Playback } from '~/components/home/canvas/_utils/playback'
+import { playAiTasks, playBuild } from '~/components/home/canvas/_utils/scripts'
+import { useConnectorPaths } from '~/components/home/canvas/_hooks/useConnectorPaths'
+import { useDemoCursor } from '~/components/home/canvas/_hooks/useDemoCursor'
 import '../scene/scene.style.css'
 import './canvas.style.css'
 

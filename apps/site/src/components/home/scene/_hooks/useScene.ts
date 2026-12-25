@@ -5,9 +5,9 @@ import { useReducedMotion } from '@clera/ui'
 import {
   createPlayback,
   PlaybackCancelled,
-} from '~/components/home/canvas/playback'
-import type { Playback } from '~/components/home/canvas/playback'
-import { useDemoCursor } from '~/components/home/canvas/useDemoCursor'
+} from '~/components/home/canvas/_utils/playback'
+import type { Playback } from '~/components/home/canvas/_utils/playback'
+import { useDemoCursor } from '~/components/home/canvas/_hooks/useDemoCursor'
 
 export interface SceneControls<S> {
   update: (patch: Partial<S>) => void

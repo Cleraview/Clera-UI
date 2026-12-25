@@ -3,7 +3,7 @@ import {
   type ContentIndex,
   type SearchGroup,
   type TitlesIndex,
-} from '~/utils/searchEngine'
+} from '~/utils/search/searchEngine'
 
 export type SearchStatus = 'idle' | 'loading' | 'partial' | 'ready' | 'error'
 

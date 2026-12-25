@@ -2,7 +2,7 @@
 
 import { useCallback, useRef, useState } from 'react'
 import { useReducedMotion } from '@clera/ui'
-import { gsap, Observer, ScrollTrigger, useGSAP } from '~/utils/gsap'
+import { gsap, Observer, ScrollTrigger, useGSAP } from '~/utils/motion/gsap'
 
 const STAGE_TOP = 96
 

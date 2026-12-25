@@ -75,9 +75,9 @@ export default {
       '@storybook/addon-docs/mdx-react-shim$': require.resolve('@mdx-js/react'),
       'storybook/actions$': shim('actions.ts'),
       'storybook/preview-api$': shim('previewApi.ts'),
-      [`${fromRoot('packages/docs/src/utils/docsLinks')}$`]:
+      [`${fromRoot('packages/docs/src/utils/stories/docsLinks')}$`]:
         shim('docsLinks.ts'),
-      [`${fromRoot('packages/docs/src/utils/changelogData')}$`]:
+      [`${fromRoot('packages/docs/src/utils/changelog/changelogData')}$`]:
         shim('changelogData.ts'),
     }
 

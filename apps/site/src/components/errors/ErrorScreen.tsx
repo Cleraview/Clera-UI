@@ -1,6 +1,6 @@
 import type React from 'react'
 import { cn } from '@clera/ui/utils'
-import { DOT_GRID } from '~/utils/patterns'
+import { DOT_GRID } from '~/utils/styles/patterns'
 import { ErrorHeadline } from './ErrorHeadline'
 import { ErrorPageMarker } from './ErrorPageMarker'
 import { PixelCode } from './PixelCode'

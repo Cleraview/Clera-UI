@@ -16,7 +16,7 @@ import { MENU } from '~/components/layout/menu/menu'
 import { iconButton } from '~/components/layout/styles'
 import { popularGroups } from '~/components/search/_utils/popularGroups'
 import { useDocsSearch } from '~/components/search/_hooks/useDocsSearch'
-import { handOffHighlight, warmSearch } from '~/utils/searchClient'
+import { handOffHighlight, warmSearch } from '~/utils/search/searchClient'
 
 const SHORTCUT = '/'
 

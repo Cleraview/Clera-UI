@@ -5,10 +5,13 @@ import { FiBarChart2, FiPieChart, FiTrendingUp } from 'react-icons/fi'
 import { cn } from '@clera/ui/utils'
 import { DemoCursor } from '~/components/home/canvas/DemoCursor'
 import { WINDOW, WindowBar } from '~/components/home/scene/chrome'
-import { useScene } from '~/components/home/scene/useScene'
-import type { SceneProps, SceneScript } from '~/components/home/scene/useScene'
-import './charts-band.style.css'
+import { useScene } from '~/components/home/scene/_hooks/useScene'
+import type {
+  SceneProps,
+  SceneScript,
+} from '~/components/home/scene/_hooks/useScene'
 import { linePoints } from './_utils/linePoints'
+import './charts-band.style.css'
 
 type ChartType = 'bar' | 'line' | 'donut'
 

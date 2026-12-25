@@ -3,7 +3,7 @@ import type {
   SearchRequest,
   SearchResponse,
   SearchStatus,
-} from '~/utils/searchWorker'
+} from '~/utils/search/searchWorker'
 
 type Listener = (message: SearchResponse) => void
 

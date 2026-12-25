@@ -57,7 +57,7 @@ export default docPage(Content, [${stories.map(story => story.name).join(', ')}]
 }
 
 const routePage =
-  page => `import { docMetadata } from '~/components/docs/docMetadata'
+  page => `import { docMetadata } from '~/components/docs/_utils/docMetadata'
 import Content from './content'
 
 export const metadata = docMetadata(${JSON.stringify(page.slug)})

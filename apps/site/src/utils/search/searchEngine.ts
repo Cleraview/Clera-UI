@@ -83,7 +83,9 @@ export const queryTerms = (query: string) => {
       words.filter(
         (word, i) =>
           !STOP_WORDS.has(word) ||
-          (typing && i === words.length - 1 && word.length >= PREFIX_TYPED_LENGTH)
+          (typing &&
+            i === words.length - 1 &&
+            word.length >= PREFIX_TYPED_LENGTH)
       )
     ),
   ]
@@ -257,7 +259,10 @@ export const createEngine = () => {
 
     const pageBest = new Map<string, number>()
     for (const item of kept)
-      pageBest.set(item.page, Math.max(pageBest.get(item.page) ?? 0, item.score))
+      pageBest.set(
+        item.page,
+        Math.max(pageBest.get(item.page) ?? 0, item.score)
+      )
 
     const grouped = new Map<string, typeof kept>()
     for (const item of kept) {

@@ -1,4 +1,4 @@
-import type { StoryIndex } from '@clera/docs/utils/storyIndex'
+import type { StoryIndex } from '@clera/docs/utils/stories/storyIndex'
 import links from '~/content/storybookLinks.generated.json'
 
 interface SitePage {
