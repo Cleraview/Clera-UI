@@ -112,12 +112,14 @@ describe('components/NavigationProgress', () => {
     expect(bar()).toBeInTheDocument()
   })
 
-  it('starts on an internal link click and finishes when the url changes', () => {
+  it('starts on an internal link click and finishes when the url changes', async () => {
     render(<NavigationProgress delay={0} minDuration={0} />)
     clickLink('/pricing')
     advance(0)
     expect(bar()).toBeInTheDocument()
-    act(() => window.history.pushState(null, '', '/pricing'))
+    await act(async () => {
+      window.history.pushState(null, '', '/pricing')
+    })
     advance(1000)
     expect(bar()).not.toBeInTheDocument()
   })

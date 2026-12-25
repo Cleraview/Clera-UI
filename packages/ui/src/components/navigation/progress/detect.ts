@@ -27,7 +27,7 @@ const wrap = (method: HistoryMethod): HistoryMethod =>
   function (this: History, ...args) {
     const before = window.location.href
     const result = method.apply(this, args)
-    if (window.location.href !== before) notify()
+    if (window.location.href !== before) void Promise.resolve().then(notify)
     return result
   }
 

@@ -50,27 +50,39 @@ describe('navigation-progress/isNavigationClick', () => {
 })
 
 describe('navigation-progress/watchUrl', () => {
-  it('reports url changes from push, replace and popstate', () => {
+  it('reports url changes from push, replace and popstate', async () => {
     const original = window.history.pushState
     const listener = jest.fn()
     const stop = watchUrl(listener)
     window.history.pushState(null, '', '/one')
     window.history.replaceState(null, '', '/two')
     window.dispatchEvent(new PopStateEvent('popstate'))
+    await Promise.resolve()
     expect(listener).toHaveBeenCalledTimes(3)
     stop()
     expect(window.history.pushState).toBe(original)
   })
 
-  it('ignores history calls that keep the same url', () => {
+  it('waits for the current task before reporting history calls', async () => {
+    const listener = jest.fn()
+    const stop = watchUrl(listener)
+    window.history.pushState(null, '', '/later')
+    expect(listener).not.toHaveBeenCalled()
+    await Promise.resolve()
+    expect(listener).toHaveBeenCalledTimes(1)
+    stop()
+  })
+
+  it('ignores history calls that keep the same url', async () => {
     const listener = jest.fn()
     const stop = watchUrl(listener)
     window.history.replaceState({ scroll: 10 }, '', window.location.href)
+    await Promise.resolve()
     expect(listener).not.toHaveBeenCalled()
     stop()
   })
 
-  it('keeps the patch while another watcher is still listening', () => {
+  it('keeps the patch while another watcher is still listening', async () => {
     const original = window.history.pushState
     const first = jest.fn()
     const second = jest.fn()
@@ -78,6 +90,7 @@ describe('navigation-progress/watchUrl', () => {
     const stopSecond = watchUrl(second)
     stopFirst()
     window.history.pushState(null, '', '/three')
+    await Promise.resolve()
     expect(first).not.toHaveBeenCalled()
     expect(second).toHaveBeenCalledTimes(1)
     stopSecond()
