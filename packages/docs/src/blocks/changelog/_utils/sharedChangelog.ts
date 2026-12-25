@@ -1,4 +1,4 @@
-import { loadChangelog, type Changelog } from '@/utils/changelogData'
+import { loadChangelog, type Changelog } from '@/utils/changelog/changelogData'
 
 let pending: Promise<Changelog | null> | null = null
 

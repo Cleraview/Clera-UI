@@ -11,7 +11,7 @@ import type {
   AccessibilityReport,
   AccessibilityRule,
   AccessibilityStatus,
-} from './useAccessibilityCheck'
+} from '@/blocks/playground/_hooks/useAccessibilityCheck'
 
 export interface AccessibilityPanelProps {
   status: AccessibilityStatus

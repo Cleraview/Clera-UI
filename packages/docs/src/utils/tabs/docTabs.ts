@@ -1,5 +1,5 @@
 import React from 'react'
-import type { TOCItem } from '../blocks/TableOfContents'
+import type { TOCItem } from '@/blocks/TableOfContents'
 
 export interface DocTabEntry {
   id: string

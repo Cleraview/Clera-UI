@@ -1,6 +1,6 @@
 import React from 'react'
 import { FiGitCommit, FiGitPullRequest } from 'react-icons/fi'
-import type { ChangeEntry } from '@/utils/changelogData'
+import type { ChangeEntry } from '@/utils/changelog/changelogData'
 import { commitUrl, pullUrl } from '@/blocks/changelog/_utils/githubUrls'
 import { ExternalLink } from '@/blocks/changelog/ExternalLink'
 

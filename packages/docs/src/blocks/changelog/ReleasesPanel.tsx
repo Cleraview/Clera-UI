@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react'
 import { Button } from '@ui/components/button'
-import type { ComponentPage, Release } from '@/utils/changelogData'
+import type { ComponentPage, Release } from '@/utils/changelog/changelogData'
 import { groupByYear } from '@/blocks/changelog/_utils/groupByYear'
 import { ReleaseCard } from '@/blocks/changelog/ReleaseCard'
 

@@ -6,7 +6,7 @@ import {
   cloneDraft,
   summarizeValue,
   type PlaygroundFieldsConfig,
-} from '../../utils/playgroundFields'
+} from '@/utils/playground/playgroundFields'
 import { EditorProvider } from '@/contexts/playground-editor/EditorContext'
 import { ListEditor, ObjectFields } from './FieldEditors'
 

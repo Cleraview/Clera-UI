@@ -30,7 +30,7 @@ import {
   type Path,
   type PlaygroundFieldConfig,
   type PlaygroundFieldsConfig,
-} from '@/utils/playgroundFields'
+} from '@/utils/playground/playgroundFields'
 
 const fieldLabelClass = 'font-mono text-label-sm! font-semibold text-ds-default'
 

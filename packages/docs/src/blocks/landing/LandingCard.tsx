@@ -3,7 +3,7 @@
 import React, { Fragment } from 'react'
 import { Badge } from '@ui/components/badge'
 import { cn } from '@ui/utils/tailwind'
-import { DOC_STATUSES } from '@/utils/status'
+import { DOC_STATUSES } from '@/utils/notices/status'
 import { usePreviewPlayback } from '@/blocks/landing/_hooks/usePreviewPlayback'
 import type { LandingPage } from '@/blocks/landing/_utils/landingEntries'
 import { renderPreview } from '@/blocks/landing/previews'

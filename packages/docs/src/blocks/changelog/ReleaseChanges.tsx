@@ -1,5 +1,8 @@
 import React, { useMemo } from 'react'
-import type { ChangeEntry, ComponentPage } from '@/utils/changelogData'
+import type {
+  ChangeEntry,
+  ComponentPage,
+} from '@/utils/changelog/changelogData'
 import { groupByComponent } from '@/blocks/changelog/_utils/groupByComponent'
 import { ChangeList } from '@/blocks/changelog/ChangeList'
 

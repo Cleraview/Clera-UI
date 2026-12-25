@@ -1,4 +1,4 @@
-import type { Release } from '@/utils/changelogData'
+import type { Release } from '@/utils/changelog/changelogData'
 import { hasBreaking } from '@/blocks/changelog/_utils/hasBreaking'
 import { majorGroups } from '@/blocks/changelog/_utils/majorGroups'
 

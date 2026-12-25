@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useState } from 'react'
-import type { ChangeType } from '@/utils/changelogData'
+import type { ChangeType } from '@/utils/changelog/changelogData'
 import type { ChangelogFilter } from '@/blocks/changelog/_utils/filterChangelog'
 import { CHANGE_TYPES } from '@/blocks/changelog/_utils/changeTypes'
 import {

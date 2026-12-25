@@ -4,7 +4,7 @@ import { Button } from '@ui/components/button'
 import { Tooltip } from '@ui/components/tooltip'
 import { cn } from '@ui/utils/tailwind'
 import { focusRingClass } from '../layout'
-import { resolveControl, splitDescription } from '../../utils/playground'
+import { resolveControl, splitDescription } from '@/utils/playground/playground'
 import { PropControl, controlId } from './PropControl'
 import type {
   PlaygroundArgTypes,

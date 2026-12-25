@@ -6,7 +6,7 @@ import { Button } from '@ui/components/button'
 import { ComboBox } from '@ui/components/form/combobox'
 import { Input } from '@ui/components/form/input'
 import { Select } from '@ui/components/form/select'
-import type { ChangeType, Release } from '@/utils/changelogData'
+import type { ChangeType, Release } from '@/utils/changelog/changelogData'
 import { CHANGE_TYPES } from '@/blocks/changelog/_utils/changeTypes'
 import {
   isFiltering,

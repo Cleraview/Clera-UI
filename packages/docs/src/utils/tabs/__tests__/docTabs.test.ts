@@ -1,6 +1,6 @@
 import React from 'react'
-import { TableOfContents } from '../../blocks/TableOfContents'
-import { collectHeadingIds, resolveTab, writeHash } from '../docTabs'
+import { TableOfContents } from '@/blocks/TableOfContents'
+import { collectHeadingIds, resolveTab, writeHash } from '@/utils/tabs/docTabs'
 
 const tabs = [
   { id: 'examples', headingIds: ['default', 'sent'] },

@@ -13,7 +13,7 @@ import {
   hostWindow,
   resolveTab,
   writeHash,
-} from '../utils/docTabs'
+} from '@/utils/tabs/docTabs'
 import { docsColumns } from './layout'
 import { NoticeSlot } from './notices/NoticeSlot'
 import { useComponentChangelog } from './changelog/_hooks/useComponentChangelog'

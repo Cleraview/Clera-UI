@@ -1,5 +1,5 @@
 import React from 'react'
-import type { Contributor } from '@/utils/changelogData'
+import type { Contributor } from '@/utils/changelog/changelogData'
 import { contributorLabel } from '@/blocks/changelog/_utils/contributorLabel'
 import { profileUrl } from '@/blocks/changelog/_utils/githubUrls'
 import { ExternalLink } from '@/blocks/changelog/ExternalLink'

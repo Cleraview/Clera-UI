@@ -1,4 +1,4 @@
-import { statusFromTags, type DocStatus } from '@/utils/status'
+import { statusFromTags, type DocStatus } from '@/utils/notices/status'
 
 export const LANDING_STATUSES: readonly DocStatus[] = [
   'beta',

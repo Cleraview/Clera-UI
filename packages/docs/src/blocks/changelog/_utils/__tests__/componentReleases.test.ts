@@ -1,4 +1,4 @@
-import type { ChangeEntry, Release } from '@/utils/changelogData'
+import type { ChangeEntry, Release } from '@/utils/changelog/changelogData'
 import { changeCounts } from '../changeCounts'
 import { olderShownFor, visibleCount } from '../componentReleases'
 import { hasBreaking } from '../hasBreaking'

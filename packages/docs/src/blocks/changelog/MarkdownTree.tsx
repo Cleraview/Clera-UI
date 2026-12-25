@@ -1,6 +1,6 @@
 import React from 'react'
 import { cn } from '@ui/utils/tailwind'
-import type { MarkdownNode } from '@/utils/changelogData'
+import type { MarkdownNode } from '@/utils/changelog/changelogData'
 import { CodeBlock } from '@/blocks/CodeBlock'
 import { issueUrl } from '@/blocks/changelog/_utils/githubUrls'
 import { splitIssueRefs } from '@/blocks/changelog/_utils/issueRefs'

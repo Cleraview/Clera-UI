@@ -7,7 +7,7 @@ import {
   resolveControl,
   splitDescription,
   summarizePayload,
-} from '../playground'
+} from '@/utils/playground/playground'
 
 describe('resolveControl', () => {
   it('maps Storybook control types to our controls', () => {

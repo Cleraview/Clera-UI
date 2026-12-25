@@ -1,4 +1,7 @@
-import type { ChangeEntry, ComponentPage } from '@/utils/changelogData'
+import type {
+  ChangeEntry,
+  ComponentPage,
+} from '@/utils/changelog/changelogData'
 import { sortByType } from '@/blocks/changelog/_utils/sortByType'
 
 export const MIN_GROUP_SIZE = 2

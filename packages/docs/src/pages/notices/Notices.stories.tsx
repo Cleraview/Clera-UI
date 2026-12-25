@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs'
 import { DocNotice } from '@/blocks/notices/DocNotice'
-import { resolveNotices, type NoticeInput } from '@/utils/notices'
+import { resolveNotices, type NoticeInput } from '@/utils/notices/notices'
 
 const SAMPLES: NoticeInput[] = [
   {

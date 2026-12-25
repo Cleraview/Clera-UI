@@ -1,4 +1,4 @@
-import type { Release } from '@/utils/changelogData'
+import type { Release } from '@/utils/changelog/changelogData'
 
 export interface MajorGroup {
   key: string
