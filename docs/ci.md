@@ -169,7 +169,7 @@ The site deploys only from this workflow. `apps/site/vercel.json` turns off Verc
 - `VERCEL_ORG_ID`
 - `VERCEL_PROJECT_ID`
 
-The Vercel project uses `apps/site` as its root directory. Production variables such as `NEXT_PUBLIC_GA_ID` and `NEXT_PUBLIC_SITE_URL` live in the Vercel project, and `vercel pull` brings them into the build. For the Lighthouse build, set the same values as the repository variables `GA_ID` and `SITE_URL`. See `apps/site/.env.example` for every variable.
+The Vercel project leaves its root directory empty, like the Storybook project, and the deploy job runs the Vercel CLI from `apps/site`. To deploy by hand, run `pnpm --filter @clera/site doc:deploy` after linking the project once with `vercel link` inside `apps/site`. The site is a static export, and `next.config.mjs` aliases `next/link` to `src/shims/link.tsx` so links do not prefetch by default. A static export prefetch fetches the first bytes of each page with an HTTP range request, Vercel caches that partial page in Chrome, and Chrome crashes ("Aw, Snap!") when you reload a page reached that way. Production variables such as `NEXT_PUBLIC_GA_ID` and `NEXT_PUBLIC_SITE_URL` live in the Vercel project, and `vercel pull` brings them into the build. For the Lighthouse build, set the same values as the repository variables `GA_ID` and `SITE_URL`. See `apps/site/.env.example` for every variable.
 
 ## Required checks
 
