@@ -20,6 +20,8 @@ import { useComponentChangelog } from './changelog/_hooks/useComponentChangelog'
 import { ComponentChangelog } from './changelog/ComponentChangelog'
 import { ComponentChangeSummary } from './changelog/ComponentChangeSummary'
 import { DocTabActiveProvider } from '@/contexts/doc-tabs/DocTabActiveContext'
+import { DocPageNav } from '@/blocks/doc-footer/DocPageNav'
+import { DocRelated } from '@/blocks/doc-footer/DocRelated'
 import { subscribeDesktop, readDesktop } from '@/blocks/_utils/desktopQuery'
 
 export { useDocTabActive } from '@/contexts/doc-tabs/DocTabActiveContext'
@@ -74,6 +76,8 @@ const TabNotices: React.FC<{ id: string; wide: boolean }> = ({ id, wide }) => (
 )
 
 export const CHANGELOG_TAB = 'changelog'
+const USAGE_TAB = 'usage'
+const CODE_TAB = 'code'
 
 export const DocTabs: React.FC<DocTabsProps> = ({
   children,
@@ -270,6 +274,8 @@ export const DocTabs: React.FC<DocTabsProps> = ({
               <DocTabActiveProvider value={selected}>
                 <TabNotices id={id} wide={Boolean(tab.props.wide)} />
                 {tab}
+                {id === USAGE_TAB && <DocRelated />}
+                {id === CODE_TAB && <DocPageNav />}
               </DocTabActiveProvider>
             </div>
           )
