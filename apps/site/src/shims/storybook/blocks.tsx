@@ -42,7 +42,11 @@ export const Story: React.FC<{
       </p>
     )
   }
-  return <StoryRenderer story={story} />
+  return (
+    <div className="sb-story sb-unstyled">
+      <StoryRenderer story={story} />
+    </div>
+  )
 }
 
 export const Source: React.FC<{

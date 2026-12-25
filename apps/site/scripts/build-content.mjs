@@ -52,7 +52,7 @@ import Content from ${JSON.stringify(relativeImport(page.file, dir))}
 ${stories.map(story => `import * as ${story.name} from ${JSON.stringify(story.from)}`).join('\n')}
 import { docPage } from '~/components/docs/DocPage'
 
-export default docPage(Content, [${stories.map(story => story.name).join(', ')}])
+export default docPage(Content, [${stories.map(story => story.name).join(', ')}], ${JSON.stringify(page.title)})
 `
 }
 
