@@ -1,5 +1,5 @@
 import type React from 'react'
-import { revealDelay } from '@/blocks/landing/_utils/revealDelay'
+import { revealDelay } from '@assets/utils/revealDelay'
 
 export const Sparkle: React.FC<{ x: number; y: number; at: number }> = ({
   x,

@@ -1,10 +1,7 @@
 import type React from 'react'
-import { revealDelay } from '~/utils/motion/revealDelay'
-import {
-  PALETTE,
-  Sparkle,
-} from '@clera/docs/blocks/landing/illustrations/_parts'
-import { MenuCanvas } from '~/components/layout/menu/illustrations/MenuCanvas'
+import { revealDelay } from '@assets/utils/revealDelay'
+import { PALETTE, Sparkle } from '@assets/illustrations/_parts'
+import { MenuCanvas } from '@assets/illustrations/menu/MenuCanvas'
 
 export const PieIllustration: React.FC = () => (
   <MenuCanvas>

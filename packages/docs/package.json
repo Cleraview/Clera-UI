@@ -33,6 +33,7 @@
     "generate": "node scripts/build-landing.mjs && node scripts/build-changelog.mjs"
   },
   "dependencies": {
+    "@clera/assets": "workspace:*",
     "@clera/tokens": "workspace:*",
     "@clera/ui": "workspace:*",
     "axe-core": "~4.14.1",

@@ -1,5 +1,5 @@
 import type React from 'react'
-import { Canvas } from '@clera/docs/blocks/landing/illustrations/_parts'
+import { Canvas } from '@assets/illustrations/_parts'
 
 export const MenuCanvas: React.FC<{ children: React.ReactNode }> = ({
   children,

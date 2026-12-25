@@ -1,6 +1,6 @@
 import type React from 'react'
-import { revealDelay } from '@/blocks/landing/_utils/revealDelay'
-import { INK } from '@/blocks/landing/illustrations/_parts/palette'
+import { revealDelay } from '@assets/utils/revealDelay'
+import { INK } from '@assets/illustrations/_parts/palette'
 
 export interface TileProps {
   x: number

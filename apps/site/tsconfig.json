@@ -13,7 +13,9 @@
       "@clera/docs/blocks/*": ["../../packages/docs/src/blocks/*"],
       "@clera/docs/config/*": ["../../packages/docs/src/config/*"],
       "@clera/docs/utils/*": ["../../packages/docs/src/utils/*"],
-      "@tokens/*": ["../../packages/tokens/src/*"]
+      "@tokens/*": ["../../packages/tokens/src/*"],
+      "@clera/assets/*": ["../../packages/assets/src/*"],
+      "@assets/*": ["../../packages/assets/src/*"]
     },
     "plugins": [{ "name": "next" }]
   },
