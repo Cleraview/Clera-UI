@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useRef, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import type React from 'react'
 import { FiArrowRight, FiGithub } from 'react-icons/fi'
 import {
@@ -17,6 +17,8 @@ import { SiteLogo } from '~/components/layout/SiteLogo'
 import { SiteSearch } from '~/components/search/SiteSearch'
 import { MENU } from '~/components/layout/menu/menu'
 import { isSectionActive } from '~/components/layout/menu/_utils/links'
+import { withDrawerLabels } from '~/components/layout/menu/_utils/withDrawerLabels'
+import { useMenuDrawer } from '~/components/layout/_hooks/useMenuDrawer'
 import { focusRing, iconButton } from '~/components/layout/styles'
 import { ThemeToggle } from '~/components/layout/ThemeToggle'
 import { useSiteChrome } from '~/contexts/SiteChromeContext'
@@ -25,16 +27,24 @@ import { startHref } from '~/content/sections'
 export const SiteNav: React.FC = () => {
   const pathname = usePathname()
   const header = useRef<HTMLElement>(null)
-  const [menuOpen, setMenuOpen] = useState(false)
   const [offset, setOffset] = useState(64)
   const { docs } = useSiteChrome()
-  const close = () => setMenuOpen(false)
+  const menu = useMenuDrawer()
+  const { close } = menu
+  const drawerItems = useMemo(
+    () => withDrawerLabels(MENU, menu.visible),
+    [menu.visible]
+  )
 
   const toggle = () => {
-    if (!menuOpen && header.current) {
+    if (menu.visible) {
+      close()
+      return
+    }
+    if (header.current) {
       setOffset(Math.round(header.current.getBoundingClientRect().bottom))
     }
-    setMenuOpen(value => !value)
+    menu.show()
   }
 
   return (
@@ -105,7 +115,7 @@ export const SiteNav: React.FC = () => {
             </Button>
           ) : null}
           <NavigationMenuToggle
-            open={menuOpen}
+            open={menu.visible}
             aria-controls="site-mobile-menu"
             onClick={toggle}
             className="-mr-2 lg:hidden"
@@ -114,9 +124,9 @@ export const SiteNav: React.FC = () => {
       </div>
 
       <NavigationMenuDrawer
-        open={menuOpen}
+        open={menu.open}
         onClose={close}
-        items={MENU}
+        items={drawerItems}
         linkAs={Link}
         activeHref={pathname}
         isActive={section => isSectionActive(pathname, section)}
@@ -138,7 +148,9 @@ export const SiteNav: React.FC = () => {
                 variant="secondary"
                 rounded="full"
                 size="lg"
-                className="w-full justify-center"
+                data-closing={menu.closing || undefined}
+                style={{ '--action-i': 0 } as React.CSSProperties}
+                className="drawer-action w-full justify-center"
               >
                 <Link href={startHref} onClick={close}>
                   Get started
@@ -151,7 +163,9 @@ export const SiteNav: React.FC = () => {
               variant="outlineSecondary"
               rounded="full"
               size="lg"
-              className="w-full justify-center"
+              data-closing={menu.closing || undefined}
+              style={{ '--action-i': 1 } as React.CSSProperties}
+              className="drawer-action w-full justify-center"
             >
               <a href={site.repoUrl} target="_blank" rel="noopener noreferrer">
                 <FiGithub aria-hidden className="size-4" />
