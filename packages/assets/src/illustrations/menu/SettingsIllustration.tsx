@@ -20,7 +20,7 @@ export const SettingsIllustration: React.FC = () => (
         rx="26"
         fill={PALETTE.teal}
       />
-      {ROWS.map(([y, knob], i) => (
+      {ROWS.map(([y, knob], index) => (
         <g key={y}>
           <rect
             x="66"
@@ -37,7 +37,7 @@ export const SettingsIllustration: React.FC = () => (
             r="9"
             fill={INK}
             className="mp-anim mp-knob-lg"
-            style={revealDelay(400 + i * 150)}
+            style={revealDelay(400 + index * 150)}
           />
         </g>
       ))}

@@ -12,17 +12,17 @@ export const DashboardIllustration: React.FC = () => (
         [68, 52],
         [86, 40],
         [104, 62],
-      ].map(([x, h], i) => (
+      ].map(([x, height], index) => (
         <rect
           key={x}
           x={x}
-          y={102 - h}
+          y={102 - height}
           width="12"
-          height={h}
+          height={height}
           rx="5"
           fill={INK}
           className="mp-anim mp-grow origin-bottom [transform-box:fill-box]"
-          style={revealDelay(300 + i * 100)}
+          style={revealDelay(300 + index * 100)}
         />
       ))}
     </g>
