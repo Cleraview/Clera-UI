@@ -1,6 +1,6 @@
 import React from 'react'
-import { revealDelay } from '@/blocks/landing/_utils/revealDelay'
-import { Canvas, INK, PALETTE } from '@/blocks/landing/illustrations/_parts'
+import { revealDelay } from '@assets/utils/revealDelay'
+import { Canvas, INK, PALETTE } from '@assets/illustrations/_parts'
 
 const FRAME = { x: 14, y: 22, w: 332, h: 236 }
 

@@ -1,11 +1,6 @@
 import React from 'react'
-import { revealDelay } from '@/blocks/landing/_utils/revealDelay'
-import {
-  Canvas,
-  INK,
-  PALETTE,
-  Sparkle,
-} from '@/blocks/landing/illustrations/_parts'
+import { revealDelay } from '@assets/utils/revealDelay'
+import { Canvas, INK, PALETTE, Sparkle } from '@assets/illustrations/_parts'
 
 const BARS = [
   [70, 70],

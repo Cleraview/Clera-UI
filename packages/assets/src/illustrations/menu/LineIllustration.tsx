@@ -1,11 +1,7 @@
 import type React from 'react'
-import { revealDelay } from '~/utils/motion/revealDelay'
-import {
-  INK,
-  PALETTE,
-  Sparkle,
-} from '@clera/docs/blocks/landing/illustrations/_parts'
-import { MenuCanvas } from '~/components/layout/menu/illustrations/MenuCanvas'
+import { revealDelay } from '@assets/utils/revealDelay'
+import { INK, PALETTE, Sparkle } from '@assets/illustrations/_parts'
+import { MenuCanvas } from '@assets/illustrations/menu/MenuCanvas'
 
 const LINE = 'M78 98 L100 78 L122 88 L160 52'
 

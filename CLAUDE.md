@@ -9,6 +9,7 @@ Clera is a pnpm + Turborepo monorepo for a React design system. Workspaces (`pnp
 - `@clera/ui` (`packages/ui`): React components (Radix based, Tailwind v4, `cva` variants in each component's `styles.ts`).
 - `@clera/charts` (`packages/charts`): chart components built on tree-shaken Apache ECharts.
 - `@clera/tokens` (`packages/tokens`): design tokens. JSON sources in `tokens/`, generated CSS in `dist/` (committed on purpose).
+- `@clera/assets` (`packages/assets`): private package with the illustrations shared by docs and the site (`src/illustrations/landing`, `src/illustrations/menu`, shared `_parts`). Consumed from source, imported as `@clera/assets/...`.
 - `@clera/docs` (`packages/docs`): all Storybook documentation. Exported MDX building blocks (`DocsLayout`, `Canvas`, `DocInfo`, `PropsTable`, `TableOfContents`) plus the site pages (Overview, Components, Getting Started, Changelog, Foundations).
 - `@clera/config-jest` (`packages/configs/jest`): shared Jest base config.
 - `@clera/storybook` (`apps/storybook`): one Storybook that loads `packages/*/src/**/*.mdx` and `*.stories.*` from every package.
@@ -74,6 +75,8 @@ Every package imports its own source via `@/` (e.g. `@/utils`), and it must reso
 - Storybook (`apps/storybook/.storybook/main.ts`): a `NormalModuleReplacementPlugin` walks up from the importing file to the nearest dir with `package.json` + `src/` and rewrites `@/` there. Static aliases `@ui -> packages/ui/src` and `@clera/docs -> packages/docs/src` exist for cross-package reach.
 
 Do not use `@/` to reach into another package. Chart MDX imports doc components from `@clera/docs`.
+
+Like `@clera/charts` below, `@clera/assets` uses its own `@assets/` alias instead of `@/` (tsconfig, its `jest.config.ts`, and `@assets` plus `@clera/assets` aliases in Storybook, the site and the docs and site Jest configs).
 
 Exception: `@clera/charts` uses `@charts/` instead of `@/` (tsconfig, its `jest.config.ts`, and static `@charts` aliases in Storybook and the site), so apps that type-check charts source next to docs and ui do not mix up their `@/` paths. Source files under `packages/ui/src/hooks/` import each other and `src/utils` with relative paths for the same reason, because charts type-checks `@clera/ui/hooks` from source.
 

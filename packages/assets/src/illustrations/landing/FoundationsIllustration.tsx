@@ -1,10 +1,5 @@
 import React from 'react'
-import {
-  Canvas,
-  Draw,
-  Sparkle,
-  Tile,
-} from '@/blocks/landing/illustrations/_parts'
+import { Canvas, Draw, Sparkle, Tile } from '@assets/illustrations/_parts'
 
 export const FoundationsIllustration: React.FC = () => (
   <Canvas>

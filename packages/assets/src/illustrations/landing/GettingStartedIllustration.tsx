@@ -1,5 +1,5 @@
 import React from 'react'
-import { revealDelay } from '@/blocks/landing/_utils/revealDelay'
+import { revealDelay } from '@assets/utils/revealDelay'
 import {
   Canvas,
   Draw,
@@ -7,7 +7,7 @@ import {
   PALETTE,
   Sparkle,
   Tile,
-} from '@/blocks/landing/illustrations/_parts'
+} from '@assets/illustrations/_parts'
 
 const TRAIL = [
   [192, 124],

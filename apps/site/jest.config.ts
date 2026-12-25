@@ -12,5 +12,7 @@ export default {
   moduleNameMapper: {
     ...baseConfig.moduleNameMapper,
     '^~/(.*)$': '<rootDir>/src/$1',
+    '^@clera/assets/(.*)$': '<rootDir>/../../packages/assets/src/$1',
+    '^@assets/(.*)$': '<rootDir>/../../packages/assets/src/$1',
   },
 }

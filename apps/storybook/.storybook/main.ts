@@ -30,47 +30,55 @@ type StorybookConfig = Record<string, any>
 const config: StorybookConfig = {
   stories: [
     fromRoot('packages/*/src/**/*.mdx'),
-    fromRoot('packages/*/src/**/*.stories.@(js|jsx|mjs|ts|tsx)')
+    fromRoot('packages/*/src/**/*.stories.@(js|jsx|mjs|ts|tsx)'),
   ],
   addons: [
-    "@storybook/addon-webpack5-compiler-swc",
-    "storybook-addon-deep-controls",
+    '@storybook/addon-webpack5-compiler-swc',
+    'storybook-addon-deep-controls',
     {
-      name: "@storybook/addon-docs",
+      name: '@storybook/addon-docs',
       options: {
         mdxPluginOptions: {
           mdxCompileOptions: {
-            remarkPlugins: [remarkGfm]
-          }
-        }
-      }
-    }
+            remarkPlugins: [remarkGfm],
+          },
+        },
+      },
+    },
   ],
   framework: {
-    name: "@storybook/nextjs",
-    options: {}
+    name: '@storybook/nextjs',
+    options: {},
   },
   staticDirs: [
     fromRoot('packages/ui/public'),
     {
-      from: fromRoot('packages/docs/src/assets'), to: "/assets"
+      from: fromRoot('packages/docs/src/assets'),
+      to: '/assets',
     },
     {
-      from: fromRoot('packages/docs/.generated'), to: "/"
+      from: fromRoot('packages/docs/.generated'),
+      to: '/',
     },
     {
-      from: fromRoot('packages/ui/src/assets/images/themes'), to: "/images/themes"
+      from: fromRoot('packages/ui/src/assets/images/themes'),
+      to: '/images/themes',
     },
     {
-      from: fromRoot('packages/ui/src/assets/fonts'), to: "/fonts"
-    }
+      from: fromRoot('packages/ui/src/assets/fonts'),
+      to: '/fonts',
+    },
   ],
   webpackFinal: async (config: WebpackConfiguration) => {
     config.module = config.module || {}
     config.module.rules = (config.module.rules || []) as any[]
 
-    const imageRule = config.module.rules.find((rule: any) =>
-      !!rule && typeof rule === 'object' && rule.test instanceof RegExp && rule.test.test('.svg')
+    const imageRule = config.module.rules.find(
+      (rule: any) =>
+        !!rule &&
+        typeof rule === 'object' &&
+        rule.test instanceof RegExp &&
+        rule.test.test('.svg')
     )
 
     if (imageRule) {
@@ -84,7 +92,9 @@ const config: StorybookConfig = {
         '@charts': fromRoot('packages/charts/src'),
         '@tokens': fromRoot('packages/tokens/src'),
         '@clera/docs': fromRoot('packages/docs/src'),
-      };
+        '@clera/assets': fromRoot('packages/assets/src'),
+        '@assets': fromRoot('packages/assets/src'),
+      }
     }
 
     config.module.rules.push({
@@ -92,7 +102,7 @@ const config: StorybookConfig = {
       use: ['@svgr/webpack'],
     })
 
-    config.plugins = config.plugins || [];
+    config.plugins = config.plugins || []
     config.plugins.push(
       new webpack.NormalModuleReplacementPlugin(/^@\//, resource => {
         const src = findPackageSrc(resource.context)
@@ -102,16 +112,16 @@ const config: StorybookConfig = {
       })
     )
     config.plugins.push({
-      apply: (compiler) => {
-        compiler.hooks.done.tap('MyCustomSignalPlugin', (stats) => {
+      apply: compiler => {
+        compiler.hooks.done.tap('MyCustomSignalPlugin', stats => {
           if (!stats.hasErrors()) {
-            console.log('STORYBOOK_SERVER_READY_SIGNAL');
+            console.log('STORYBOOK_SERVER_READY_SIGNAL')
           }
-        });
+        })
       },
     })
 
     return config
-  }
+  },
 }
 export default config

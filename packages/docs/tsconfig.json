@@ -5,7 +5,9 @@
     "paths": {
       "@/*": ["./src/*", "../ui/src/*"],
       "@ui/*": ["../ui/src/*"],
-      "@tokens/*": ["../tokens/src/*"]
+      "@tokens/*": ["../tokens/src/*"],
+      "@clera/assets/*": ["../assets/src/*"],
+      "@assets/*": ["../assets/src/*"]
     }
   },
   "include": ["src"],
