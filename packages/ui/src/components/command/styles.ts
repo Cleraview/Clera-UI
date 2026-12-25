@@ -27,7 +27,8 @@ export const styles = {
       'w-full bg-transparent placeholder:text-ds-subtlest',
       'ml-space-sm focus:outline-none focus:ring-0 border-none p-0',
       'caret-(--fill-ds-icon-subtle) text-ds-default',
-      elementTextSizes.md
+      elementTextSizes.md,
+      'pointer-coarse:text-base'
     ),
   },
   list: 'max-h-[300px] overflow-y-auto overflow-x-hidden p-space-xs outline-none scrollbar',

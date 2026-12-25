@@ -24,6 +24,16 @@ const meta: Meta<typeof MotionDemo> = {
   component: MotionDemo,
   tags: ['dev'],
   parameters: {
+    related: [
+      {
+        title: 'Hooks/Motion/usePresence',
+        text: 'To play exit motion before an element unmounts, use {usePresence}.',
+      },
+      {
+        title: 'Hooks/Layout/useMediaQuery',
+        text: 'For any other media query, use {useMediaQuery}.',
+      },
+    ],
     layout: 'centered',
     chromatic: { disableSnapshot: true },
   },

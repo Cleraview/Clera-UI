@@ -18,6 +18,20 @@ const meta: Meta<typeof ReactionPicker> = {
   component: ReactionPicker,
   tags: ['dev', 'category:chat-and-messaging'],
   parameters: {
+    related: [
+      {
+        title: 'Components/Bubble',
+        text: 'To show the message a reaction belongs to, use a {bubble}.',
+      },
+      {
+        title: 'Components/Popover',
+        text: 'For other small panels near a trigger, use a {popover}.',
+      },
+      {
+        title: 'Hooks/Motion/useBurst',
+        text: 'To add a celebration burst of your own, use {useBurst}.',
+      },
+    ],
     layout: 'centered',
     playground: {
       code: {

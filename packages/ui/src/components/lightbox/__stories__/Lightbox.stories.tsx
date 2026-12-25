@@ -32,6 +32,16 @@ const meta: Meta<typeof Lightbox> = {
   tags: ['category:overlays'],
   component: Lightbox,
   parameters: {
+    related: [
+      {
+        title: 'Components/Dialog',
+        text: 'To show any other content in a modal, use a {dialog}.',
+      },
+      {
+        title: 'Components/Attachment',
+        text: 'To preview files in a chat, use an {attachment}.',
+      },
+    ],
     layout: 'centered',
     playground: {
       code: {

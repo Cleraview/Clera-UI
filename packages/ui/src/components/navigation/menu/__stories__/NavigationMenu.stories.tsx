@@ -26,6 +26,20 @@ const meta: Meta<typeof NavigationMenu> = {
   component: NavigationMenu,
   tags: ['dev', 'category:navigation'],
   parameters: {
+    related: [
+      {
+        title: 'Components/Navigation/Tree Nav',
+        text: 'For a sidebar with nested pages, use a {tree nav}.',
+      },
+      {
+        title: 'Components/Navigation/Breadcrumb',
+        text: 'To show where a page sits, use a {breadcrumb}.',
+      },
+      {
+        title: 'Components/Dropdown Menu',
+        text: 'For actions instead of navigation, use a {dropdown menu}.',
+      },
+    ],
     layout: 'padded',
     playground: {
       code: { skip: ['items', 'linkAs', 'isActive', 'renderItem'] },

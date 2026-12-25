@@ -10,6 +10,20 @@ const meta: Meta<typeof Input> = {
   component: Input,
   tags: ['category:forms-and-inputs'],
   parameters: {
+    related: [
+      {
+        title: 'Components/Form/Input/Masked Input',
+        text: 'For a fixed format like a phone number, use a {masked input}.',
+      },
+      {
+        title: 'Components/Form/Combo Box',
+        text: 'To suggest values while people type, use a {combo box}.',
+      },
+      {
+        title: 'Components/Form/Tag Input',
+        text: 'To enter several values in one field, use a {tag input}.',
+      },
+    ],
     playground: {
       code: {
         props: {

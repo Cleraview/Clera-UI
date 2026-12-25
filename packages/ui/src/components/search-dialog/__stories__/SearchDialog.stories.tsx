@@ -78,6 +78,16 @@ const meta: Meta<DemoArgs> = {
     onSelect: () => undefined,
   },
   parameters: {
+    related: [
+      {
+        title: 'Components/Command',
+        text: 'To run actions by name, use a {command} menu.',
+      },
+      {
+        title: 'Components/Form/Combo Box',
+        text: 'To search inside a form field, use a {combo box}.',
+      },
+    ],
     layout: 'centered',
     docs: {
       description: {

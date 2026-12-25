@@ -31,6 +31,16 @@ const meta: Meta<typeof TreeNav> = {
     ),
   ],
   parameters: {
+    related: [
+      {
+        title: 'Components/Navigation/Menu',
+        text: 'For top level site navigation, use a {navigation menu}.',
+      },
+      {
+        title: 'Components/Navigation/Breadcrumb',
+        text: 'To show where a page sits, use a {breadcrumb}.',
+      },
+    ],
     layout: 'centered',
     playground: {
       code: {

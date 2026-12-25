@@ -8,6 +8,16 @@ const meta: Meta<typeof AlertDialog> = {
   component: AlertDialog,
   tags: ['dev', 'category:overlays'],
   parameters: {
+    related: [
+      {
+        title: 'Components/Dialog',
+        text: 'For any content that is not a decision, use a {dialog}.',
+      },
+      {
+        title: 'Components/Toast',
+        text: 'To report the result afterwards, use a {toast}.',
+      },
+    ],
     layout: 'centered',
     playground: {
       code: {

@@ -10,6 +10,20 @@ const meta: Meta<typeof Alert> = {
   title: 'Components/Alert',
   component: Alert,
   parameters: {
+    related: [
+      {
+        title: 'Components/Toast',
+        text: 'For a brief message that disappears on its own, use a {toast}.',
+      },
+      {
+        title: 'Components/Dialog/Alert Dialog',
+        text: 'When people must make a decision before going on, use an {alert dialog}.',
+      },
+      {
+        title: 'Components/Badge',
+        text: 'To show a short status label, use a {badge}.',
+      },
+    ],
     layout: 'centered',
     playground: {
       code: {

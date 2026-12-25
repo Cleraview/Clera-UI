@@ -15,6 +15,16 @@ const meta: Meta<typeof MaskedInput> = {
   component: MaskedInput,
   tags: ['category:forms-and-inputs'],
   parameters: {
+    related: [
+      {
+        title: 'Components/Form/Input',
+        text: 'For free text, use an {input}.',
+      },
+      {
+        title: 'Components/Form/Calendar',
+        text: 'To pick a date visually, use a {calendar}.',
+      },
+    ],
     playground: {
       actions: {
         onRawChange: {

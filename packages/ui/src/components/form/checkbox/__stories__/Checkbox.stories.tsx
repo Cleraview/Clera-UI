@@ -14,6 +14,20 @@ const meta: Meta<typeof Checkbox> = {
   component: Checkbox,
   tags: ['dev', 'category:forms-and-inputs'],
   parameters: {
+    related: [
+      {
+        title: 'Components/Form/Checkbox/Checkbox Group',
+        text: 'For several related options, use a {checkbox group}.',
+      },
+      {
+        title: 'Components/Form/Switch',
+        text: 'For a setting that applies right away, use a {switch}.',
+      },
+      {
+        title: 'Components/Form/Radio/Radio Group',
+        text: 'When only one option is allowed, use a {radio group}.',
+      },
+    ],
     layout: 'centered',
     playground: {
       actions: {

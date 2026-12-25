@@ -10,6 +10,16 @@ const meta: Meta<typeof Drawer> = {
   component: Drawer,
   tags: ['dev', 'category:overlays'],
   parameters: {
+    related: [
+      {
+        title: 'Components/Dialog',
+        text: 'For a centered panel that takes full focus, use a {dialog}.',
+      },
+      {
+        title: 'Components/Popover',
+        text: 'For a small panel next to its trigger, use a {popover}.',
+      },
+    ],
     layout: 'centered',
     playground: {
       code: {

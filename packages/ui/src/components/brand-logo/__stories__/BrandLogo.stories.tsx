@@ -3,6 +3,14 @@ import { BrandLogo } from '..'
 
 const meta: Meta<typeof BrandLogo> = {
   title: 'Components/Brand Logo',
+  parameters: {
+    related: [
+      {
+        title: 'Components/Avatar',
+        text: 'To show a picture or initials for a person, use an {avatar}.',
+      },
+    ],
+  },
   component: BrandLogo,
   tags: ['dev', 'no-landing'],
   argTypes: {

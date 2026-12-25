@@ -67,6 +67,20 @@ const meta: Meta<typeof Popover> = {
   component: Popover,
   tags: ['dev', 'category:overlays'],
   parameters: {
+    related: [
+      {
+        title: 'Components/Tooltip',
+        text: 'For a short text hint with nothing to click, use a {tooltip}.',
+      },
+      {
+        title: 'Components/Dialog',
+        text: "When the content needs the user's full focus, use a {dialog}.",
+      },
+      {
+        title: 'Components/Dropdown Menu',
+        text: 'To show a list of actions from a button, use a {dropdown menu}.',
+      },
+    ],
     layout: 'centered',
     playground: {
       code: {

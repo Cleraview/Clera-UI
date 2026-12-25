@@ -44,6 +44,20 @@ const meta: Meta<typeof Bubble> = {
   component: Bubble,
   tags: ['dev', 'category:chat-and-messaging'],
   parameters: {
+    related: [
+      {
+        title: 'Components/Attachment',
+        text: 'To show files inside a message, use an {attachment}.',
+      },
+      {
+        title: 'Components/Reaction Picker',
+        text: 'To let people reply with a quick emoji, use a {reaction picker}.',
+      },
+      {
+        title: 'Components/Avatar',
+        text: 'To show who sent the message, use an {avatar}.',
+      },
+    ],
     layout: 'centered',
     playground: {
       code: {

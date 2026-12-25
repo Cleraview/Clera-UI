@@ -38,6 +38,16 @@ const meta: Meta<typeof Animate> = {
   component: Animate,
   tags: ['dev', 'category:content-and-media'],
   parameters: {
+    related: [
+      {
+        title: 'Hooks/Motion/usePresence',
+        text: 'To play exit motion before an element unmounts, use {usePresence}.',
+      },
+      {
+        title: 'Hooks/Motion/useReducedMotion',
+        text: 'To respect the reduced motion setting in your own code, use {useReducedMotion}.',
+      },
+    ],
     layout: 'centered',
     chromatic: { disableSnapshot: true },
     playground: {

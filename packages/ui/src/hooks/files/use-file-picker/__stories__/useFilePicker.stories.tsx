@@ -107,6 +107,16 @@ const meta: Meta<typeof PickerDemo> = {
   component: PickerDemo,
   tags: ['dev'],
   parameters: {
+    related: [
+      {
+        title: 'Hooks/Files/useUploadQueue',
+        text: 'To upload the files people pick, use {useUploadQueue}.',
+      },
+      {
+        title: 'Components/Upload',
+        text: 'For a ready made upload field, use {upload}.',
+      },
+    ],
     layout: 'centered',
   },
   argTypes: {

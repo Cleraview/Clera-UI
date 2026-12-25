@@ -26,6 +26,16 @@ const meta: Meta<typeof TagInput> = {
   component: TagInput,
   tags: ['dev', 'category:forms-and-inputs'],
   parameters: {
+    related: [
+      {
+        title: 'Components/Form/Combo Box',
+        text: 'To pick one value from a list, use a {combo box}.',
+      },
+      {
+        title: 'Components/Form/Input',
+        text: 'For a single free text value, use an {input}.',
+      },
+    ],
     layout: 'centered',
     docs: {
       description: {
