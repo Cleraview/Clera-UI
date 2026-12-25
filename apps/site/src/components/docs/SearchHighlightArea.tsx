@@ -9,7 +9,7 @@ import {
   clearHighlight,
   highlightSnapshot,
   subscribeHighlight,
-} from '~/utils/searchClient'
+} from '~/utils/search/searchClient'
 
 const Painter: React.FC<{
   target: RefObject<HTMLElement | null>

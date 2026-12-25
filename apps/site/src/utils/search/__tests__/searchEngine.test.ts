@@ -5,7 +5,7 @@ import {
   queryTerms,
   type ContentIndex,
   type TitlesIndex,
-} from '~/utils/searchEngine'
+} from '~/utils/search/searchEngine'
 
 const titles: TitlesIndex = {
   groups: ['Components', 'Hooks', 'Charts', 'Foundations', 'Tokens', 'Guides'],
@@ -94,7 +94,9 @@ describe('search engine', () => {
       .search('button size')
       .flatMap(group => group.hits)
     expect(hits.map(hit => hit.id)).toContain('components/button#sizes')
-    expect(hits.map(hit => hit.id)).not.toContain('hooks/layout/use-media-query')
+    expect(hits.map(hit => hit.id)).not.toContain(
+      'hooks/layout/use-media-query'
+    )
     expect(hits[0].id).toBe('components/button#sizes')
   })
 

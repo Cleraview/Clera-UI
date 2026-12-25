@@ -1,5 +1,5 @@
 import type React from 'react'
-import type { Connector } from './useConnectorPaths'
+import type { Connector } from '~/components/home/canvas/_hooks/useConnectorPaths'
 
 const BORDER = 'var(--border-color-ds-bold)'
 const GLOW = 'var(--background-color-ds-primary-bold)'

@@ -12,7 +12,7 @@ import {
   FiVolume2,
 } from 'react-icons/fi'
 import { Avatar } from '@clera/ui'
-import { revealDelay } from '~/utils/motion'
+import { revealDelay } from '~/utils/motion/revealDelay'
 
 export const TypographyPreview: React.FC = () => (
   <div className="mp-anim mp-rise absolute top-0 left-0 w-[115%] rounded-tl-xl border border-ds-default bg-ds-elevation-surface p-space-lg shadow-sm">

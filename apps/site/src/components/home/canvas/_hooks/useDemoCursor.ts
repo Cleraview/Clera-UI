@@ -1,8 +1,8 @@
 import { useCallback, useRef } from 'react'
 import type React from 'react'
-import type { DemoCursorRefs } from './DemoCursor'
-import { PlaybackCancelled } from './playback'
-import type { Playback } from './playback'
+import type { DemoCursorRefs } from '~/components/home/canvas/DemoCursor'
+import { PlaybackCancelled } from '~/components/home/canvas/_utils/playback'
+import type { Playback } from '~/components/home/canvas/_utils/playback'
 
 const EASE = 'cubic-bezier(0.65, 0, 0.35, 1)'
 

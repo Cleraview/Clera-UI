@@ -1,5 +1,5 @@
 import { toDialogGroups } from '~/components/search/_utils/toDialogGroups'
-import type { SearchHit } from '~/utils/searchEngine'
+import type { SearchHit } from '~/utils/search/searchEngine'
 
 const hit = (overrides: Partial<SearchHit>): SearchHit => ({
   id: 'id',

@@ -6,8 +6,11 @@ import { Badge, Switch } from '@clera/ui'
 import { cn } from '@clera/ui/utils'
 import { DemoCursor } from '~/components/home/canvas/DemoCursor'
 import { AppSidebar, WINDOW, WindowBar } from '~/components/home/scene/chrome'
-import { useScene } from '~/components/home/scene/useScene'
-import type { SceneProps, SceneScript } from '~/components/home/scene/useScene'
+import { useScene } from '~/components/home/scene/_hooks/useScene'
+import type {
+  SceneProps,
+  SceneScript,
+} from '~/components/home/scene/_hooks/useScene'
 
 const ACCENT = {
   '--background-color-ds-primary-bold':

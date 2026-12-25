@@ -2,14 +2,14 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { toDialogGroups } from '~/components/search/_utils/toDialogGroups'
-import type { SearchGroup } from '~/utils/searchEngine'
-import type { SearchStatus } from '~/utils/searchWorker'
+import type { SearchGroup } from '~/utils/search/searchEngine'
+import type { SearchStatus } from '~/utils/search/searchWorker'
 import {
   querySearch,
   searchStatus,
   subscribeSearch,
   warmSearch,
-} from '~/utils/searchClient'
+} from '~/utils/search/searchClient'
 
 interface Answer {
   query: string

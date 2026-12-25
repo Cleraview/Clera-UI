@@ -12,8 +12,11 @@ import {
   WINDOW,
   WindowBar,
 } from '~/components/home/scene/chrome'
-import { useScene } from '~/components/home/scene/useScene'
-import type { SceneProps, SceneScript } from '~/components/home/scene/useScene'
+import { useScene } from '~/components/home/scene/_hooks/useScene'
+import type {
+  SceneProps,
+  SceneScript,
+} from '~/components/home/scene/_hooks/useScene'
 
 const STATS = [
   { label: 'Active', value: 24 },

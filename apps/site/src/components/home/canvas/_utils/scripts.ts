@@ -1,7 +1,15 @@
 import type React from 'react'
-import type { AiState, TaskId } from './ai-tasks/AiTaskFrames'
-import { AI_PROMPT, BRANCHES, MERGES, TASKS } from './ai-tasks/AiTaskFrames'
-import type { DemoState } from './frames'
+import type {
+  AiState,
+  TaskId,
+} from '~/components/home/canvas/ai-tasks/AiTaskFrames'
+import {
+  AI_PROMPT,
+  BRANCHES,
+  MERGES,
+  TASKS,
+} from '~/components/home/canvas/ai-tasks/AiTaskFrames'
+import type { DemoState } from '~/components/home/canvas/frames'
 import type { StageMotion } from './motion'
 
 export interface ScriptContext {

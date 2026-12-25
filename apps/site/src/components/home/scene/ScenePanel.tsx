@@ -5,7 +5,7 @@ import type React from 'react'
 import { FiPause, FiPlay } from 'react-icons/fi'
 import { Button, useInView, useReducedMotion } from '@clera/ui'
 import { cn } from '@clera/ui/utils'
-import type { SceneProps } from '~/components/home/scene/useScene'
+import type { SceneProps } from '~/components/home/scene/_hooks/useScene'
 import './scene.style.css'
 
 const PANEL =

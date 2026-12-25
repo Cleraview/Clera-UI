@@ -8,7 +8,7 @@ import { ComingSoonBadge } from '~/components/layout/ComingSoonBadge'
 import { docHref } from '~/content/links'
 import { CursorArea } from './CursorArea'
 import { RotatingDemo } from './RotatingDemo'
-import { DOT_GRID } from '~/utils/patterns'
+import { DOT_GRID } from '~/utils/styles/patterns'
 
 type Status = 'Added' | 'Improved'
 

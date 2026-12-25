@@ -13,8 +13,11 @@ import {
 import { cn } from '@clera/ui/utils'
 import { DemoCursor } from '~/components/home/canvas/DemoCursor'
 import { Caret, WINDOW, WindowBar } from '~/components/home/scene/chrome'
-import { useScene } from '~/components/home/scene/useScene'
-import type { SceneProps, SceneScript } from '~/components/home/scene/useScene'
+import { useScene } from '~/components/home/scene/_hooks/useScene'
+import type {
+  SceneProps,
+  SceneScript,
+} from '~/components/home/scene/_hooks/useScene'
 
 const COMMAND = 'pnpm add @clera/ui'
 const CHARTS_COMMAND = 'pnpm add @clera/charts'

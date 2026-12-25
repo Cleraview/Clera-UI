@@ -8,8 +8,8 @@ import {
   parseInline,
   resolveNotices,
   type LinkTarget,
-} from '@clera/docs/utils/notices'
-import { renderNoticeIcon } from '@clera/docs/utils/noticeIcons'
+} from '@clera/docs/utils/notices/notices'
+import { renderNoticeIcon } from '@clera/docs/utils/notices/noticeIcons'
 
 const linkClass =
   'inline-flex items-center gap-1 rounded-sm font-medium underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--border-color-ds-inverse)'

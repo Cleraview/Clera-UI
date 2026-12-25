@@ -5,8 +5,11 @@ import { FiAlertCircle, FiCheck, FiCheckCircle, FiLoader } from 'react-icons/fi'
 import { cn } from '@clera/ui/utils'
 import { DemoCursor } from '~/components/home/canvas/DemoCursor'
 import { FieldText, WINDOW } from '~/components/home/scene/chrome'
-import { useScene } from '~/components/home/scene/useScene'
-import type { SceneProps, SceneScript } from '~/components/home/scene/useScene'
+import { useScene } from '~/components/home/scene/_hooks/useScene'
+import type {
+  SceneProps,
+  SceneScript,
+} from '~/components/home/scene/_hooks/useScene'
 import { AppFrame, Card, NavList, Photo } from '../AppFrame'
 
 interface SettingsState {

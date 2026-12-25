@@ -1,5 +1,5 @@
 import type React from 'react'
-import { revealDelay } from '~/utils/motion'
+import { revealDelay } from '~/utils/motion/revealDelay'
 import {
   INK,
   PALETTE,

@@ -3,8 +3,11 @@
 import { useLayoutEffect, useState } from 'react'
 import type React from 'react'
 import { FiVolume2 } from 'react-icons/fi'
-import { useScene } from '~/components/home/scene/useScene'
-import type { SceneProps, SceneScript } from '~/components/home/scene/useScene'
+import { useScene } from '~/components/home/scene/_hooks/useScene'
+import type {
+  SceneProps,
+  SceneScript,
+} from '~/components/home/scene/_hooks/useScene'
 import type { FormTarget } from './SignupForm'
 import { SignupForm } from './SignupForm'
 
