@@ -107,7 +107,7 @@ export const SiteSearch: React.FC = () => {
         onShowAll={search.showAll}
         onRetry={search.retry}
         label="Search docs"
-        placeholder="Search components, hooks, charts and tokens"
+        placeholder="Search docs"
       />
     </>
   )

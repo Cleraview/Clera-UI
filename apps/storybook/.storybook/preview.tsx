@@ -68,7 +68,6 @@ const preview: PreviewConfig = {
           'Hooks',
           'Charts',
           ['Overview', '*'],
-          'Guides',
         ],
       },
     },
