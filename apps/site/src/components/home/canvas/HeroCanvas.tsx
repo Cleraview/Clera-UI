@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type React from 'react'
 import { useInView, useReducedMotion } from '@clera/ui'
-import { HeroPauseButton, useHeroMotion } from '../hero/HeroMotion'
+import { HeroPauseButton } from '~/components/home/hero/HeroPauseButton'
+import { useHeroMotion } from '~/contexts/hero-motion/HeroMotionContext'
 import {
   AI_EDGES,
   AiTaskFrames,

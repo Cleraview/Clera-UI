@@ -2,7 +2,7 @@
 
 import { Button } from '@clera/ui'
 import { analyticsEnabled } from '~/config/analytics'
-import { useConsent } from './ConsentProvider'
+import { useConsent } from '~/contexts/consent/ConsentContext'
 
 export const CookieBanner: React.FC = () => {
   const { ready, choice, preferencesOpen, setPreferencesOpen, save } =

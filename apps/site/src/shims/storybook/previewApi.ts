@@ -1,11 +1,11 @@
-import { useStoryContext } from './StoryRenderer'
-import type { Args } from './docsPage'
+import { useCurrentStory } from '~/contexts/current-story/CurrentStoryContext'
+import type { Args } from '~/utils/storybook/types'
 
 export const useArgs = (): [
   Args,
   (updated: Args) => void,
   (argNames?: string[]) => void,
 ] => {
-  const context = useStoryContext()
+  const context = useCurrentStory()
   return [context.args, context.updateArgs, context.resetArgs]
 }

@@ -3,7 +3,7 @@
 import { useRef } from 'react'
 import type React from 'react'
 import { RotatingText, useInView, useMediaQuery } from '@clera/ui'
-import { useHeroMotion } from './HeroMotion'
+import { useHeroMotion } from '~/contexts/hero-motion/HeroMotionContext'
 
 const WORDS = ['fast.', 'themed.', 'consistent.', 'responsive.', 'accessible.']
 
