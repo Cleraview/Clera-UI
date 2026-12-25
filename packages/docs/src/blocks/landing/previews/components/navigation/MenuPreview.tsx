@@ -18,10 +18,10 @@ export const MenuPreview: React.FC = () => (
       className="mp-anim mp-rise grid grid-cols-2 gap-space-xs p-space-sm"
       style={revealDelay(300)}
     >
-      {[0, 1, 2, 3].map(i => (
-        <span key={i} className="flex items-center gap-1">
+      {[0, 1, 2, 3].map(index => (
+        <span key={index} className="flex items-center gap-1">
           <span className="size-3 rounded-sm bg-ds-neutral" />
-          <Line width={`${50 + i * 10}%`} />
+          <Line width={`${50 + index * 10}%`} />
         </span>
       ))}
     </Panel>

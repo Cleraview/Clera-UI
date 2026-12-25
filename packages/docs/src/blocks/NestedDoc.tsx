@@ -1,6 +1,5 @@
 import React, { useMemo } from 'react'
 import { useMDXComponents } from '@storybook/addon-docs/mdx-react-shim'
-import type { TOCItem } from './TableOfContents'
 
 type HeadingTag = 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'
 type HeadingProps = React.HTMLAttributes<HTMLHeadingElement>
@@ -15,13 +14,6 @@ export interface NestedDocProps {
   idPrefix: string
   headingShift?: number
 }
-
-export const prefixToc = (items: TOCItem[], idPrefix: string): TOCItem[] =>
-  items.map(item => ({
-    ...item,
-    id: `${idPrefix}-${item.id}`,
-    children: item.children ? prefixToc(item.children, idPrefix) : undefined,
-  }))
 
 export const NestedDoc: React.FC<NestedDocProps> = ({
   doc: Doc,

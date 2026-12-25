@@ -5,16 +5,16 @@ import { Stage } from '@/blocks/landing/previews/_parts/Stage'
 
 export const AnimatePreview: React.FC = () => (
   <Stage className="gap-space-sm">
-    {['mp-rise', 'mp-grow', 'mp-fade'].map((motion, i) => (
+    {['mp-rise', 'mp-grow', 'mp-fade'].map((motion, index) => (
       <span
         key={motion}
         className={cn(
           'mp-anim size-10 origin-bottom rounded-lg bg-ds-primary-bold',
           motion,
-          i === 1 && 'bg-ds-discovery-bold',
-          i === 2 && 'bg-ds-success-bold'
+          index === 1 && 'bg-ds-discovery-bold',
+          index === 2 && 'bg-ds-success-bold'
         )}
-        style={revealDelay(i * 200)}
+        style={revealDelay(index * 200)}
       />
     ))}
   </Stage>

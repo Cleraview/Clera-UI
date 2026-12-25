@@ -67,7 +67,7 @@ const toRules = (results: AxeResults['violations']): AccessibilityRule[] =>
         summary: node.failureSummary ?? '',
       })),
     }))
-    .sort((a, b) => impactRank(a.impact) - impactRank(b.impact))
+    .sort((left, right) => impactRank(left.impact) - impactRank(right.impact))
 
 export const toReport = (results: AxeResults): AccessibilityReport => ({
   violations: toRules(results.violations),

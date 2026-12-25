@@ -3,9 +3,9 @@ import {
   BLUE,
   Emblem,
   ORANGE,
-  rise,
   TEAL,
 } from '@/blocks/landing/previews/_parts/Emblem'
+import { rise } from '@/blocks/landing/previews/_utils/rise'
 
 export const ElevationPreview: React.FC = () => (
   <Emblem>

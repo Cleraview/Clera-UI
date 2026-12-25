@@ -9,6 +9,7 @@ import {
 } from '@/utils/playground/playgroundFields'
 import { EditorProvider } from '@/contexts/playground-editor/EditorContext'
 import { ListEditor, ObjectFields } from './FieldEditors'
+import { isListType } from '@/blocks/playground/_utils/isListType'
 
 export interface ObjectControlProps {
   name: string
@@ -18,8 +19,6 @@ export interface ObjectControlProps {
   args: Record<string, unknown>
   onChange: (value: unknown) => void
 }
-
-export const isListType = (summary = '') => /\[\]$|^Array</.test(summary.trim())
 
 export const ObjectControl: React.FC<ObjectControlProps> = ({
   name,

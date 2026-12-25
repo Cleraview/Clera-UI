@@ -40,7 +40,7 @@ const violation = (id: string, impact: string | null) => ({
 
 const settleMicrotasks = () =>
   act(async () => {
-    for (let i = 0; i < 10; i += 1) await Promise.resolve()
+    for (let tick = 0; tick < 10; tick += 1) await Promise.resolve()
   })
 
 const flush = async () => {

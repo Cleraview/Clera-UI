@@ -9,14 +9,19 @@ import {
   StackedColumnChart,
 } from '@/pages/foundations/color/_components/MiniCharts'
 import { Marker, SceneCanvas, StepBadge } from './Annotate'
-
-const swatch = (name: string) => `var(--${name})`
+import { plotY } from '@/pages/foundations/scenes/_utils/plotY'
+import { planLines } from '@/pages/foundations/scenes/_utils/planLines'
+import { cssVar } from '@/utils/styles/cssVar'
 
 const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug']
 
-const Spot: React.FC<{ n: number; x: number; y: number }> = ({ n, x, y }) => (
+const Spot: React.FC<{ step: number; x: number; y: number }> = ({
+  step,
+  x,
+  y,
+}) => (
   <span className="absolute" style={{ left: x - 14, top: y - 14 }}>
-    <StepBadge className="size-7 text-xs">{n}</StepBadge>
+    <StepBadge className="size-7 text-xs">{step}</StepBadge>
   </span>
 )
 
@@ -30,8 +35,6 @@ const Leader: React.FC<{ x1: number; x2: number; y: number }> = ({
     style={{ left: Math.min(x1, x2), top: y, width: Math.abs(x2 - x1) }}
   />
 )
-
-const plotY = (value: number) => 136 + 8 + 188 - (value / 60000) * 188
 
 export const AnatomyScene: React.FC = () => (
   <SceneCanvas height={400}>
@@ -79,17 +82,17 @@ export const AnatomyScene: React.FC = () => (
         />
       </div>
     </div>
-    <Spot n={1} x={40} y={71} />
+    <Spot step={1} x={40} y={71} />
     <Leader x1={54} x2={94} y={71} />
-    <Spot n={2} x={40} y={105} />
+    <Spot step={2} x={40} y={105} />
     <Leader x1={54} x2={94} y={105} />
-    <Spot n={3} x={40} y={plotY(30000)} />
+    <Spot step={3} x={40} y={plotY(30000)} />
     <Leader x1={54} x2={100} y={plotY(30000)} />
-    <Spot n={4} x={744} y={plotY(44000)} />
+    <Spot step={4} x={744} y={plotY(44000)} />
     <Leader x1={678} x2={730} y={plotY(44000)} />
-    <Spot n={5} x={744} y={plotY(32600)} />
+    <Spot step={5} x={744} y={plotY(32600)} />
     <Leader x1={678} x2={730} y={plotY(32600)} />
-    <Spot n={6} x={744} y={plotY(15000)} />
+    <Spot step={6} x={744} y={plotY(15000)} />
     <Leader x1={688} x2={730} y={plotY(15000)} />
   </SceneCanvas>
 )
@@ -105,11 +108,11 @@ const plans = [
 const Region: React.FC<{
   x: number
   y: number
-  w: number
-  h: number
+  width: number
+  height: number
   children: React.ReactNode
-}> = ({ x, y, w, h, children }) => (
-  <span className="absolute" style={{ left: x, top: y, width: w, height: h }}>
+}> = ({ x, y, width, height, children }) => (
+  <span className="absolute" style={{ left: x, top: y, width, height }}>
     {children}
   </span>
 )
@@ -139,22 +142,22 @@ export const HoverStateScene: React.FC = () => {
           focus={{ series: 0, category: 3, color: 'categorical-1-hovered' }}
         />
       </div>
-      <Region x={left + barX} y={base - proH} w={48} h={proH}>
+      <Region x={left + barX} y={base - proH} width={48} height={proH}>
         <Marker
           side="right"
           length={44}
           gap={0}
           label="chart-ds-categorical-1-hovered"
-          swatch={swatch('chart-ds-categorical-1-hovered')}
+          swatch={cssVar('chart-ds-categorical-1-hovered')}
         />
       </Region>
-      <Region x={left + barX} y={base - proH - teamH} w={48} h={teamH}>
+      <Region x={left + barX} y={base - proH - teamH} width={48} height={teamH}>
         <Marker
           side="right"
           length={44}
           gap={0}
           label="opacity 15%"
-          swatch={swatch('chart-ds-categorical-2')}
+          swatch={cssVar('chart-ds-categorical-2')}
           swatchClassName="opacity-15"
         />
       </Region>
@@ -164,7 +167,7 @@ export const HoverStateScene: React.FC = () => {
           <span className="flex items-center gap-1.5">
             <span
               className="size-2.5 rounded-full"
-              style={{ background: swatch('chart-ds-categorical-1-hovered') }}
+              style={{ background: cssVar('chart-ds-categorical-1-hovered') }}
             />
             Pro
           </span>
@@ -240,22 +243,22 @@ export const MeaningfulScene: React.FC = () => {
           showValues
         />
       </div>
-      <Region x={left + 59} y={top + 232 - paidH} w={48} h={paidH}>
+      <Region x={left + 59} y={top + 232 - paidH} width={48} height={paidH}>
         <Marker
           side="left"
           length={40}
           gap={8}
           label="chart-ds-success"
-          swatch={swatch('chart-ds-success')}
+          swatch={cssVar('chart-ds-success')}
         />
       </Region>
-      <Region x={left + 341} y={top + 232 - draftH} w={48} h={draftH}>
+      <Region x={left + 341} y={top + 232 - draftH} width={48} height={draftH}>
         <Marker
           side="right"
           length={40}
           gap={8}
           label="chart-ds-neutral"
-          swatch={swatch('chart-ds-neutral')}
+          swatch={cssVar('chart-ds-neutral')}
         />
       </Region>
     </SceneCanvas>
@@ -296,9 +299,9 @@ export const HighlightDoScene: React.FC = () => (
       width={316}
       height={146}
       showValues
-      data={signups.map((d, i) => ({
-        ...d,
-        color: i === signups.length - 1 ? 'violet-bold' : 'neutral',
+      data={signups.map((signup, index) => ({
+        ...signup,
+        color: index === signups.length - 1 ? 'violet-bold' : 'neutral',
       }))}
     />
   </Card>
@@ -311,7 +314,10 @@ export const HighlightDontScene: React.FC = () => (
       width={316}
       height={146}
       showValues
-      data={signups.map((d, i) => ({ ...d, color: `categorical-${i + 1}` }))}
+      data={signups.map((signup, index) => ({
+        ...signup,
+        color: `categorical-${index + 1}`,
+      }))}
     />
   </Card>
 )
@@ -335,10 +341,10 @@ const manySources = [
     'Docs',
     'Forum',
     'Video',
-  ].map((label, i) => ({
+  ].map((label, index) => ({
     label,
     value: 2,
-    color: `categorical-${(i % 8) + 1}`,
+    color: `categorical-${(index % 8) + 1}`,
   })),
 ]
 
@@ -379,12 +385,6 @@ export const OtherDontScene: React.FC = () => (
     </div>
   </Card>
 )
-
-const planLines = (colors: string[]) => [
-  { label: 'Starter', color: colors[0], values: [18, 20, 19, 23, 24, 26] },
-  { label: 'Team', color: colors[1], values: [10, 13, 15, 16, 19, 22] },
-  { label: 'Pro', color: colors[2], values: [6, 7, 9, 11, 12, 15] },
-]
 
 const halfYear = ['Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug']
 

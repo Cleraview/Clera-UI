@@ -5,11 +5,11 @@ import { BADGES } from '@/blocks/landing/previews/components/feedback/_parts'
 
 export const BadgePreview: React.FC = () => (
   <Stage className="gap-space-xs">
-    {BADGES.map((badge, i) => (
+    {BADGES.map((badge, index) => (
       <span
         key={badge.label}
         className={`mp-anim mp-rise rounded-full px-2 py-0.5 text-label-xs font-semibold ${badge.className}`}
-        style={revealDelay(i * 150)}
+        style={revealDelay(index * 150)}
       >
         {badge.label}
       </span>

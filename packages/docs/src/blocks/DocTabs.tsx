@@ -20,6 +20,7 @@ import { useComponentChangelog } from './changelog/_hooks/useComponentChangelog'
 import { ComponentChangelog } from './changelog/ComponentChangelog'
 import { ComponentChangeSummary } from './changelog/ComponentChangeSummary'
 import { DocTabActiveProvider } from '@/contexts/doc-tabs/DocTabActiveContext'
+import { subscribeDesktop, readDesktop } from '@/blocks/_utils/desktopQuery'
 
 export { useDocTabActive } from '@/contexts/doc-tabs/DocTabActiveContext'
 
@@ -48,23 +49,17 @@ export const DocTab: React.FC<DocTabProps> = ({ children }) => <>{children}</>
 
 DocTab.displayName = 'DocTab'
 
+const isTab = (
+  child: React.ReactNode
+): child is React.ReactElement<DocTabProps> =>
+  React.isValidElement(child) && child.type === DocTab
+
 export interface DocTabsProps {
   children: React.ReactNode
   defaultTab?: string
   syncHash?: boolean
   className?: string
 }
-
-export const DESKTOP_QUERY = '(min-width: 1024px)'
-
-const subscribeDesktop = (onChange: () => void) => {
-  const query = hostWindow().matchMedia?.(DESKTOP_QUERY)
-  query?.addEventListener('change', onChange)
-  return () => query?.removeEventListener('change', onChange)
-}
-
-const readDesktop = () =>
-  hostWindow().matchMedia?.(DESKTOP_QUERY).matches ?? true
 
 const useDesktop = () =>
   useSyncExternalStore(subscribeDesktop, readDesktop, () => true)
@@ -79,11 +74,6 @@ const TabNotices: React.FC<{ id: string; wide: boolean }> = ({ id, wide }) => (
 )
 
 export const CHANGELOG_TAB = 'changelog'
-
-const isTab = (
-  child: React.ReactNode
-): child is React.ReactElement<DocTabProps> =>
-  React.isValidElement(child) && child.type === DocTab
 
 export const DocTabs: React.FC<DocTabsProps> = ({
   children,

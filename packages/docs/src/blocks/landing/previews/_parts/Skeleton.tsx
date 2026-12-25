@@ -9,12 +9,12 @@ export const SkeletonPreview: React.FC = () => (
         <span className="size-6 shrink-0 rounded-full bg-ds-skeleton" />
         <Line width="50%" className="bg-ds-skeleton" />
       </span>
-      {['90%', '75%', '60%'].map((width, i) => (
+      {['90%', '75%', '60%'].map((width, index) => (
         <Line
           key={width}
           width={width}
           className="mp-anim mp-fade bg-ds-skeleton"
-          style={revealDelay(150 * i)}
+          style={revealDelay(150 * index)}
         />
       ))}
     </Panel>

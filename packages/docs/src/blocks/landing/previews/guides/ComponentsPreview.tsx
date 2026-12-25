@@ -4,10 +4,10 @@ import {
   Emblem,
   GAP,
   ORANGE,
-  rise,
   TEAL,
   VIOLET,
 } from '@/blocks/landing/previews/_parts/Emblem'
+import { rise } from '@/blocks/landing/previews/_utils/rise'
 
 export const ComponentsPreview: React.FC = () => (
   <Emblem>

@@ -45,12 +45,12 @@ export const Options: React.FC<{ at: number; active?: number }> = ({
   active = 1,
 }) => (
   <Panel className="mp-anim mp-rise w-44 gap-1 p-1" style={revealDelay(at)}>
-    {['70%', '55%', '62%'].map((width, i) => (
+    {['70%', '55%', '62%'].map((width, index) => (
       <span
         key={width}
         className={cn(
           'flex h-6 items-center rounded px-2',
-          i === active && 'bg-ds-neutral-subtle'
+          index === active && 'bg-ds-neutral-subtle'
         )}
       >
         <Line width={width} />

@@ -5,16 +5,16 @@ import { Stage } from '@/blocks/landing/previews/_parts/Stage'
 
 export const PaginationPreview: React.FC = () => (
   <Stage className="gap-1">
-    {['1', '2', '3', '…', '9'].map((page, i) => (
+    {['1', '2', '3', '…', '9'].map((page, index) => (
       <span
         key={page}
         className={cn(
           'flex size-7 items-center justify-center rounded-md text-label-sm',
-          i === 1
+          index === 1
             ? 'mp-anim mp-press bg-ds-primary-bold text-ds-inverse'
             : 'text-ds-default'
         )}
-        style={i === 1 ? revealDelay(400) : undefined}
+        style={index === 1 ? revealDelay(400) : undefined}
       >
         {page}
       </span>

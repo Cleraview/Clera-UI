@@ -199,14 +199,12 @@ export const Anchor: React.FC<{
 
 Anchor.displayName = 'Anchor'
 
-export const tokenVar = (name: string) => `var(--${name})`
-
-export const Num: React.FC<{ n: number; className?: string }> = ({
-  n,
+export const Num: React.FC<{ step: number; className?: string }> = ({
+  step,
   className,
 }) => (
   <span className={cn('absolute z-20', className)}>
-    <StepBadge className="size-6 text-xs">{n}</StepBadge>
+    <StepBadge className="size-6 text-xs">{step}</StepBadge>
   </span>
 )
 

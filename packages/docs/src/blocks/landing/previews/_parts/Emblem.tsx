@@ -1,5 +1,5 @@
 import React from 'react'
-import { revealDelay } from '@/blocks/landing/_utils/revealDelay'
+
 import { Stage } from '@/blocks/landing/previews/_parts/Stage'
 
 export const VIOLET = 'var(--background-color-ds-accent-violet-bolder)'
@@ -19,8 +19,3 @@ export const Emblem: React.FC<{ children: React.ReactNode }> = ({
     </svg>
   </Stage>
 )
-
-export const rise = (at: number) => ({
-  className: 'mp-anim mp-rise',
-  style: revealDelay(at),
-})

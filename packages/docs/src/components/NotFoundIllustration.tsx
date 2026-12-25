@@ -1,6 +1,6 @@
-const color = (token: string) => `var(--${token})`
+import { cssVar } from '@/utils/styles/cssVar'
 
-const TRAIL = color('text-color-ds-accent-violet')
+const TRAIL = cssVar('text-color-ds-accent-violet')
 
 export const NotFoundIllustration = ({ className }: { className?: string }) => (
   <svg
@@ -16,23 +16,23 @@ export const NotFoundIllustration = ({ className }: { className?: string }) => (
       cy="204"
       rx="108"
       ry="8"
-      fill={color('background-color-ds-accent-gray-subtlest')}
+      fill={cssVar('background-color-ds-accent-gray-subtlest')}
     />
     <path
       d="M40 62 L100 46 L100 180 L40 196 Z"
-      fill={color('background-color-ds-accent-blue-subtlest')}
+      fill={cssVar('background-color-ds-accent-blue-subtlest')}
     />
     <path
       d="M100 46 L160 62 L160 196 L100 180 Z"
-      fill={color('background-color-ds-accent-blue-subtler')}
+      fill={cssVar('background-color-ds-accent-blue-subtler')}
     />
     <path
       d="M160 62 L220 46 L220 180 L160 196 Z"
-      fill={color('background-color-ds-accent-blue-subtlest')}
+      fill={cssVar('background-color-ds-accent-blue-subtlest')}
     />
     <path
       d="M52 92 C 70 86, 82 100, 92 94 M112 128 C 126 120, 138 134, 150 126 M172 88 C 186 80, 198 94, 210 86"
-      stroke={color('text-color-ds-subtlest')}
+      stroke={cssVar('text-color-ds-subtlest')}
       strokeWidth="1.5"
       strokeLinecap="round"
     />
@@ -47,7 +47,7 @@ export const NotFoundIllustration = ({ className }: { className?: string }) => (
       cx="66"
       cy="164"
       r="7"
-      fill={color('background-color-ds-elevation-surface')}
+      fill={cssVar('background-color-ds-elevation-surface')}
       stroke={TRAIL}
       strokeWidth="3"
     />
@@ -55,11 +55,11 @@ export const NotFoundIllustration = ({ className }: { className?: string }) => (
     <path d="M286 60 L326 30 L306 72 Z" fill={TRAIL} />
     <path
       d="M306 72 L326 30 L300 62 L302 80 Z"
-      fill={color('background-color-ds-accent-violet-bolder')}
+      fill={cssVar('background-color-ds-accent-violet-bolder')}
     />
     <path
       d="M254 30 h8 M258 26 v8 M312 104 h6 M315 101 v6 M238 132 h6 M241 129 v6"
-      stroke={color('text-color-ds-subtlest')}
+      stroke={cssVar('text-color-ds-subtlest')}
       strokeWidth="1.5"
       strokeLinecap="round"
     />

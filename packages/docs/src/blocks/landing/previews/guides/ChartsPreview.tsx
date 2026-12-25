@@ -3,10 +3,10 @@ import {
   BLUE,
   Emblem,
   ORANGE,
-  rise,
   TEAL,
   VIOLET,
 } from '@/blocks/landing/previews/_parts/Emblem'
+import { rise } from '@/blocks/landing/previews/_utils/rise'
 
 export const ChartsPreview: React.FC = () => (
   <Emblem>
@@ -15,17 +15,17 @@ export const ChartsPreview: React.FC = () => (
       [44, 60, VIOLET],
       [70, 28, ORANGE],
       [96, 50, BLUE],
-    ].map(([x, h, fill], i) => (
+    ].map(([x, height, fill], index) => (
       <rect
         key={x}
         x={x as number}
-        y={86 - (h as number)}
+        y={86 - (height as number)}
         width="22"
-        height={h as number}
+        height={height as number}
         rx="6"
         fill={fill as string}
         className="mp-anim mp-grow origin-bottom [transform-box:fill-box]"
-        style={rise(i * 120).style}
+        style={rise(index * 120).style}
       />
     ))}
   </Emblem>

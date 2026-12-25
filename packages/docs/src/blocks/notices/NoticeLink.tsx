@@ -1,18 +1,8 @@
 import React from 'react'
-import { docsHref } from '@/utils/stories/docsLinks'
+
 import type { LinkTarget } from '@/utils/notices/notices'
 import { useNoticeNavigate } from '@/contexts/notices/NoticesContext'
-
-const hrefOf = (target: LinkTarget) => {
-  switch (target.kind) {
-    case 'story':
-      return docsHref(target.id)
-    case 'anchor':
-      return `#${target.id}`
-    default:
-      return target.href
-  }
-}
+import { hrefOf } from '@/blocks/notices/_utils/hrefOf'
 
 export interface NoticeLinkProps extends Omit<
   React.AnchorHTMLAttributes<HTMLAnchorElement>,

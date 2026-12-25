@@ -26,8 +26,8 @@ const WHITE: Rgb = [255, 255, 255]
 const BLACK: Rgb = [0, 0, 0]
 
 export const rgbOf = (value: string): Rgb => {
-  const [r, g, b] = parseColor(value)
-  return [r, g, b]
+  const [red, green, blue] = parseColor(value)
+  return [red, green, blue]
 }
 
 export const hexOf = (value: string) => toHex(rgbOf(value)).toUpperCase()
@@ -48,12 +48,13 @@ export const usageCount = (item: { light: string[]; dark: string[] }) =>
   new Set([...item.light, ...item.dark]).size
 
 export const tonesByHue = () =>
-  [...TONES].sort((a, b) => {
-    const [ar, ag, ab] = rgbOf(a.value)
-    const [br, bg, bb] = rgbOf(b.value)
-    const hue = ([r, g, b]: Rgb) =>
-      Math.atan2(Math.sqrt(3) * (g - b), 2 * r - g - b)
-    const chroma = ([r, g, b]: Rgb) => Math.max(r, g, b) - Math.min(r, g, b)
+  [...TONES].sort((left, blue) => {
+    const [ar, ag, ab] = rgbOf(left.value)
+    const [br, bg, bb] = rgbOf(blue.value)
+    const hue = ([red, green, blue]: Rgb) =>
+      Math.atan2(Math.sqrt(3) * (green - blue), 2 * red - green - blue)
+    const chroma = ([red, green, blue]: Rgb) =>
+      Math.max(red, green, blue) - Math.min(red, green, blue)
     const grayA = chroma([ar, ag, ab]) < 16
     const grayB = chroma([br, bg, bb]) < 16
     if (grayA !== grayB) return grayA ? 1 : -1

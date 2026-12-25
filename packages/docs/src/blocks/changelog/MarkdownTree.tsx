@@ -11,12 +11,12 @@ const INLINE_CODE =
 
 const Text: React.FC<{ value: string }> = ({ value }) => (
   <>
-    {splitIssueRefs(value).map((part, i) =>
+    {splitIssueRefs(value).map((part, index) =>
       typeof part === 'string' ? (
-        <React.Fragment key={i}>{part}</React.Fragment>
+        <React.Fragment key={index}>{part}</React.Fragment>
       ) : (
         <ExternalLink
-          key={i}
+          key={index}
           href={issueUrl(part.issue)}
           label={`Issue ${part.issue} on GitHub`}
           className="underline"
@@ -30,8 +30,8 @@ const Text: React.FC<{ value: string }> = ({ value }) => (
 
 const Children: React.FC<{ nodes?: MarkdownNode[] }> = ({ nodes = [] }) => (
   <>
-    {nodes.map((node, i) => (
-      <Node key={i} node={node} />
+    {nodes.map((node, index) => (
+      <Node key={index} node={node} />
     ))}
   </>
 )

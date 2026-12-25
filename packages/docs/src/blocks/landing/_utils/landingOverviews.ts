@@ -35,5 +35,5 @@ export const landingOverviews = (index: StoryIndex): LandingPage[] => {
         },
       ]
     })
-    .sort((a, b) => a.name.localeCompare(b.name))
+    .sort((left, right) => left.name.localeCompare(right.name))
 }

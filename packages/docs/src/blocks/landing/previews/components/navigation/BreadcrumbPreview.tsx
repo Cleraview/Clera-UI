@@ -6,22 +6,22 @@ import { Stage } from '@/blocks/landing/previews/_parts/Stage'
 
 export const BreadcrumbPreview: React.FC = () => (
   <Stage className="gap-1 text-label-sm">
-    {['Home', 'Docs', 'Button'].map((crumb, i, all) => (
+    {['Home', 'Docs', 'Button'].map((crumb, index, all) => (
       <span
         key={crumb}
         className="mp-anim mp-rise flex items-center gap-1"
-        style={revealDelay(i * 200)}
+        style={revealDelay(index * 200)}
       >
         <span
           className={cn(
-            i === all.length - 1
+            index === all.length - 1
               ? 'font-semibold text-ds-default'
               : 'text-ds-link underline underline-offset-2'
           )}
         >
           {crumb}
         </span>
-        {i < all.length - 1 && (
+        {index < all.length - 1 && (
           <FiChevronRight className="size-3 text-ds-subtle" />
         )}
       </span>

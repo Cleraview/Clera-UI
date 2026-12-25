@@ -44,7 +44,7 @@ describe('plannedEntries', () => {
 
   it('drops a planned page once a real page with its name ships', () => {
     const names = plannedEntries(planned, 'Components', released).map(
-      p => p.name
+      page => page.name
     )
     expect(names).not.toContain('Button')
   })

@@ -12,6 +12,9 @@ import type {
   AccessibilityRule,
   AccessibilityStatus,
 } from '@/blocks/playground/_hooks/useAccessibilityCheck'
+import { plural } from '@/utils/text/plural'
+import { summarize } from '@/blocks/playground/_utils/summarize'
+import { findElement } from '@/blocks/playground/_utils/findElement'
 
 export interface AccessibilityPanelProps {
   status: AccessibilityStatus
@@ -28,9 +31,6 @@ const IMPACT_VARIANT: Record<AccessibilityImpact, BadgeProps['variant']> = {
   moderate: 'info',
   minor: 'secondary',
 }
-
-const plural = (count: number, word: string, many = `${word}s`) =>
-  `${count} ${count === 1 ? word : many}`
 
 type ResultTab = keyof AccessibilityReport
 
@@ -63,29 +63,6 @@ const RESULT_TABS: {
     icon: <FiCheckCircle className="size-5 text-ds-success" aria-hidden />,
   },
 ]
-
-const summarize = (
-  status: AccessibilityStatus,
-  report?: AccessibilityReport
-) => {
-  if (status === 'error') return 'The check could not run'
-  if (status === 'running' || !report) return 'Checking the preview'
-  const parts = [
-    plural(report.violations.length, 'violation'),
-    plural(report.passes.length, 'pass', 'passes'),
-  ]
-  if (report.incomplete.length > 0)
-    parts.push(`${report.incomplete.length} to review`)
-  return parts.join(', ')
-}
-
-const findElement = (selector: string) => {
-  try {
-    return document.querySelector<HTMLElement>(selector)
-  } catch {
-    return null
-  }
-}
 
 const useHighlight = () => {
   const current = useRef<{
