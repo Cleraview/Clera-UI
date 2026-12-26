@@ -17,6 +17,20 @@ const meta: Meta<typeof Bar> = {
   component: Bar,
   tags: ['category:comparison'],
   parameters: {
+    related: [
+      {
+        title: 'Charts/Bar/Polar Bar',
+        text: 'To arrange bars around a circle, use a {polar bar} chart.',
+      },
+      {
+        title: 'Charts/Line',
+        text: 'To show change over time, use a {line} chart.',
+      },
+      {
+        title: 'Charts/Combo',
+        text: 'To show bars and lines together, use a {combo} chart.',
+      },
+    ],
     layout: 'fullscreen',
     playground: { code: { importPath: '@clera/charts' } },
     chartLayout: { maxWidth: 820 },

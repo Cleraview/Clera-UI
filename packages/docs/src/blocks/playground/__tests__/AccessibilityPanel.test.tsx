@@ -4,7 +4,7 @@ import { AccessibilityPanel, HIGHLIGHT_OUTLINE } from '../AccessibilityPanel'
 import type {
   AccessibilityReport,
   AccessibilityRule,
-} from '../useAccessibilityCheck'
+} from '@/blocks/playground/_hooks/useAccessibilityCheck'
 
 const rule = (
   id: string,

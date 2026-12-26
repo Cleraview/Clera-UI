@@ -23,6 +23,12 @@ const meta: Meta<typeof Pagination> = {
   title: 'Components/Navigation/Pagination',
   component: Pagination,
   parameters: {
+    related: [
+      {
+        title: 'Components/Skeleton',
+        text: 'To hold the space while the next page loads, use a {skeleton}.',
+      },
+    ],
     playground: {
       actions: {
         onPageChange: {

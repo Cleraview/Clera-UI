@@ -16,6 +16,16 @@ const meta: Meta<typeof LineMatrix> = {
   component: LineMatrix,
   tags: ['category:distribution'],
   parameters: {
+    related: [
+      {
+        title: 'Charts/Line/Line Panels',
+        text: 'To stack panels in a single column, use {line panels}.',
+      },
+      {
+        title: 'Charts/Scatter',
+        text: 'To show the relationship between two values, use a {scatter} chart.',
+      },
+    ],
     layout: 'fullscreen',
     playground: { code: { importPath: '@clera/charts' } },
     chartLayout: {},

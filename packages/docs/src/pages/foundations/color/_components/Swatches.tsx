@@ -1,58 +1,23 @@
-import React, { createContext, useContext, useMemo, useState } from 'react'
+import React from 'react'
 import { FiSearch } from 'react-icons/fi'
 import { Input } from '@ui/components/form/input'
 import { cn } from '@ui/utils/tailwind'
 import type { ContrastResult, Theme } from '@tokens/contrast'
 import {
-  useThemeTokens,
-  useTokenContrast,
-  type ThemeTokens,
-  type TokenContrast,
-} from '@/pages/foundations/color/_hooks/useThemeTokens'
+  SwatchProvider,
+  useOptionalSwatches,
+  useSwatches,
+  type SwatchState,
+} from '@/contexts/swatches/SwatchContext'
 import { hexOf } from '@/pages/foundations/color/_utils/palette'
 import {
   groupOf,
-  matchesQuery,
   toUtility,
   type TokenGroup,
 } from '@/pages/foundations/color/_utils/tokens'
 import { ContrastBadge } from './ContrastBadge'
 import { CopyCode } from './CopyCode'
-
-interface SwatchState {
-  tokens: ThemeTokens
-  contrast: Map<string, TokenContrast>
-  query: string
-  setQuery: (query: string) => void
-}
-
-const SwatchContext = createContext<SwatchState | null>(null)
-
-export const SwatchProvider: React.FC<{ children: React.ReactNode }> = ({
-  children,
-}) => {
-  const tokens = useThemeTokens()
-  const contrast = useTokenContrast(tokens)
-  const [query, setQuery] = useState('')
-  const value = useMemo(
-    () => ({ tokens, contrast, query, setQuery }),
-    [tokens, contrast, query]
-  )
-  return (
-    <SwatchContext.Provider value={value}>{children}</SwatchContext.Provider>
-  )
-}
-
-SwatchProvider.displayName = 'SwatchProvider'
-
-const useSwatches = () => {
-  const state = useContext(SwatchContext)
-  if (!state) throw new Error('Swatch components need a SwatchProvider')
-  return state
-}
-
-const matching = (state: SwatchState) =>
-  state.tokens.names.filter(name => matchesQuery(name, state.query))
+import { matching } from '@/pages/foundations/color/_utils/matchingTokens'
 
 export const SwatchSearch: React.FC = () => {
   const state = useSwatches()
@@ -228,7 +193,7 @@ const ConnectedTable: React.FC<SwatchTableProps> = props => (
 )
 
 export const SwatchTable: React.FC<SwatchTableProps> = props =>
-  useContext(SwatchContext) ? (
+  useOptionalSwatches() ? (
     <ConnectedTable {...props} />
   ) : (
     <SwatchProvider>

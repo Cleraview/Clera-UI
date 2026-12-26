@@ -1,4 +1,4 @@
-import type { Changelog } from '@/utils/changelogData'
+import type { Changelog } from '@/utils/changelog/changelogData'
 
 export const componentChanges = (
   changelog: Changelog,

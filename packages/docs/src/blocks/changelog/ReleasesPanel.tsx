@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react'
 import { Button } from '@ui/components/button'
-import type { ComponentPage, Release } from '@/utils/changelogData'
+import type { ComponentPage, Release } from '@/utils/changelog/changelogData'
 import { groupByYear } from '@/blocks/changelog/_utils/groupByYear'
 import { ReleaseCard } from '@/blocks/changelog/ReleaseCard'
 
@@ -31,7 +31,7 @@ export const ReleasesPanel: React.FC<ReleasesPanelProps> = ({
 
   return (
     <div className="flex min-w-0 flex-col gap-space-2xl">
-      {groupByYear(shown).map(({ year, releases: items }, i) => (
+      {groupByYear(shown).map(({ year, releases: items }, yearIndex) => (
         <section
           key={year}
           aria-labelledby={`changelog-${year}`}
@@ -43,12 +43,12 @@ export const ReleasesPanel: React.FC<ReleasesPanelProps> = ({
           >
             {year}
           </h2>
-          {items.map((release, j) => (
+          {items.map((release, releaseIndex) => (
             <ReleaseCard
               key={release.id}
               release={release}
               pages={pages}
-              defaultOpen={i === 0 && j === 0}
+              defaultOpen={yearIndex === 0 && releaseIndex === 0}
               forceOpen={filtering}
             />
           ))}

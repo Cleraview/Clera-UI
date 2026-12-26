@@ -14,6 +14,20 @@ const meta: Meta<typeof ComboBox> = {
   component: ComboBox,
   tags: ['dev', 'category:forms-and-inputs'],
   parameters: {
+    related: [
+      {
+        title: 'Components/Form/Combo Box/Async Combo Box',
+        text: 'When options load from a server, use an {async combo box}.',
+      },
+      {
+        title: 'Components/Form/Select',
+        text: 'For a short list that needs no typing, use a {select}.',
+      },
+      {
+        title: 'Components/Form/Tag Input',
+        text: 'To enter several free text values, use a {tag input}.',
+      },
+    ],
     actions: { argTypesRegex: '^on.*' },
     layout: 'centered',
     playground: {

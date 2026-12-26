@@ -44,6 +44,16 @@ const meta: Meta<typeof NavigationProgress> = {
   title: 'Components/Navigation/Progress',
   component: NavigationProgress,
   parameters: {
+    related: [
+      {
+        title: 'Components/Progress/Progress Bar',
+        text: 'For a task with measurable progress, use a {progress bar}.',
+      },
+      {
+        title: 'Components/Skeleton',
+        text: 'To hold the space for content that is still loading, use a {skeleton}.',
+      },
+    ],
     layout: 'centered',
     chromatic: { disableSnapshot: true },
     playground: {

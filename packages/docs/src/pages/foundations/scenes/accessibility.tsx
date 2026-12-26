@@ -9,14 +9,8 @@ import {
 import { MdError } from 'react-icons/md'
 import { Button } from '@ui/components/button'
 import { cn } from '@ui/utils/tailwind'
-import {
-  Anchor,
-  DoTile,
-  Marker,
-  SceneCanvas,
-  TokenPill,
-  tokenVar,
-} from './Annotate'
+import { Anchor, DoTile, Marker, SceneCanvas, TokenPill } from './Annotate'
+import { cssVar } from '@/utils/styles/cssVar'
 
 const ring =
   'outline-2 outline-solid outline-offset-2 outline-(--border-color-ds-focused)'
@@ -74,7 +68,7 @@ export const FocusScene: React.FC = () => (
           length={56}
           gap={6}
           label="border-ds-focused"
-          swatch={tokenVar('border-color-ds-focused')}
+          swatch={cssVar('border-color-ds-focused')}
         />
         <Marker side="left" length={40} gap={6} label="2px ring, 2px gap" />
       </Field>

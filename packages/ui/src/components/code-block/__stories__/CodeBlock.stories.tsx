@@ -40,6 +40,12 @@ const meta: Meta<typeof CodeBlock> = {
   tags: ['category:content-and-media'],
   component: CodeBlock,
   parameters: {
+    related: [
+      {
+        title: 'Hooks/Clipboard/useCopyToClipboard',
+        text: 'To copy any other text, use {useCopyToClipboard}.',
+      },
+    ],
     layout: 'padded',
     playground: {
       fields: {

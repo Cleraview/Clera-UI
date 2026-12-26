@@ -12,6 +12,20 @@ const meta: Meta<typeof Select> = {
   component: Select,
   tags: ['dev', 'category:forms-and-inputs'],
   parameters: {
+    related: [
+      {
+        title: 'Components/Form/Combo Box',
+        text: 'For a long list that needs search, use a {combo box}.',
+      },
+      {
+        title: 'Components/Form/Radio/Radio Group',
+        text: 'To show a few options all at once, use a {radio group}.',
+      },
+      {
+        title: 'Components/Dropdown Menu',
+        text: 'For actions instead of values, use a {dropdown menu}.',
+      },
+    ],
     actions: { argTypesRegex: '^on.*' },
     layout: 'centered',
     playground: {

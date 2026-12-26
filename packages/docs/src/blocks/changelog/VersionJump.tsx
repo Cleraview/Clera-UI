@@ -2,7 +2,7 @@
 
 import React from 'react'
 import { ComboBox } from '@ui/components/form/combobox'
-import type { Release } from '@/utils/changelogData'
+import type { Release } from '@/utils/changelog/changelogData'
 import {
   UNRELEASED_OPTION,
   jumpOptions,

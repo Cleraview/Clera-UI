@@ -73,25 +73,29 @@ const readReleases = indexes =>
       const file = path.join(REPO_ROOT, 'packages', dir, 'CHANGELOG.md')
       if (!fs.existsSync(file)) return []
       const releases = parseChangelog(fs.readFileSync(file, 'utf8'))
-      return releases.map((release, i) => {
+      return releases.map((release, releaseIndex) => {
         const id = `${name}@${release.version}`
         return {
           id,
           package: name,
           version: release.version,
-          previous: releases[i + 1]?.version,
+          previous: releases[releaseIndex + 1]?.version,
           date:
             release.date ?? releaseDate(REPO_ROOT, name, release.version, file),
-          entries: release.entries.map((entry, j) =>
-            withRefs(indexes, { ...entry, packages: [name] }, `${id}-${j}`)
+          entries: release.entries.map((entry, entryIndex) =>
+            withRefs(
+              indexes,
+              { ...entry, packages: [name] },
+              `${id}-${entryIndex}`
+            )
           ),
         }
       })
     })
     .sort(
-      (a, b) =>
-        (b.date ?? '').localeCompare(a.date ?? '') ||
-        a.package.localeCompare(b.package)
+      (left, right) =>
+        (right.date ?? '').localeCompare(left.date ?? '') ||
+        left.package.localeCompare(right.package)
     )
 
 const readUpcoming = indexes => {

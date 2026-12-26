@@ -41,6 +41,16 @@ const meta: Meta<typeof InViewDemo> = {
   component: InViewDemo,
   tags: ['dev'],
   parameters: {
+    related: [
+      {
+        title: 'Hooks/Layout/useScrollProgress',
+        text: 'To know how far an element has scrolled, use {useScrollProgress}.',
+      },
+      {
+        title: 'Hooks/Layout/useElementSize',
+        text: "To read an element's width and height, use {useElementSize}.",
+      },
+    ],
     layout: 'centered',
     chromatic: { disableSnapshot: true },
   },

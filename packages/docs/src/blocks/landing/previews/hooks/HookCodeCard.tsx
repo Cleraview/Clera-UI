@@ -7,14 +7,14 @@ import { SWAP_AT, Swap } from '@/blocks/landing/previews/hooks/Swap'
 export const HookCodeCard: React.FC<{ hook: HookCard }> = ({ hook }) => (
   <Stage>
     <span className="flex w-60 flex-col gap-space-xs rounded-lg border border-ds-default bg-ds-elevation-surface-raised p-space-sm font-(family-name:--font-code) text-label-xs shadow-sm">
-      {hook.lines.map((line, i) => (
+      {hook.lines.map((line, lineIndex) => (
         <span
-          key={i}
+          key={lineIndex}
           className="mp-anim mp-type overflow-hidden whitespace-pre"
-          style={revealDelay(i * 250)}
+          style={revealDelay(lineIndex * 250)}
         >
-          {line.map(([kind, text], j) => (
-            <span key={j} className={KIND[kind]}>
+          {line.map(([kind, text], tokenIndex) => (
+            <span key={tokenIndex} className={KIND[kind]}>
               {text}
             </span>
           ))}

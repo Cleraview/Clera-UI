@@ -9,8 +9,8 @@ export {
   useNoticeNavigate,
   useNotices,
   type NoticesProviderProps,
-} from './NoticesContext'
-export { readDocNotices } from '@/utils/docNotices'
+} from '@/contexts/notices/NoticesContext'
+export { readDocNotices } from '@/utils/notices/docNotices'
 export type {
   Notice,
   NoticeAction,
@@ -21,5 +21,9 @@ export type {
   NoticePlacement,
   NoticeTone,
   NoticeType,
-} from '@/utils/notices'
-export { DOC_STATUSES, statusFromTags, type DocStatus } from '@/utils/status'
+} from '@/utils/notices/notices'
+export {
+  DOC_STATUSES,
+  statusFromTags,
+  type DocStatus,
+} from '@/utils/notices/status'

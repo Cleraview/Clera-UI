@@ -123,13 +123,13 @@ export const LayeringScene: React.FC = () => (
     <div className="absolute inset-[24px] overflow-hidden rounded-lg border border-ds-default bg-ds-elevation-surface">
       <div className="relative flex h-11 items-center border-b border-ds-default px-space-md text-heading-sm">
         Billing
-        <Num n={2} className="top-2.5 right-3" />
+        <Num step={2} className="top-2.5 right-3" />
       </div>
       <div className="absolute top-11 left-0 h-[3px] w-2/3 bg-ds-primary-bold">
-        <Num n={3} className="-top-2.5 left-[66%]" />
+        <Num step={3} className="-top-2.5 left-[66%]" />
       </div>
       <div className="relative flex flex-col gap-space-sm p-space-md">
-        <Num n={1} className="top-3 right-3" />
+        <Num step={1} className="top-3 right-3" />
         {['Plan', 'Payment method', 'Invoices'].map(name => (
           <div
             key={name}
@@ -140,9 +140,9 @@ export const LayeringScene: React.FC = () => (
         ))}
       </div>
       <div className="absolute inset-0 bg-ds-elevation-surface-overlay backdrop-blur-ds-overlay" />
-      <Num n={4} className="bottom-3 left-3" />
+      <Num step={4} className="bottom-3 left-3" />
       <div className="absolute top-[86px] left-[150px] flex w-[380px] flex-col gap-space-sm rounded-xl border border-ds-default bg-ds-elevation-surface p-space-lg shadow-2xl">
-        <Num n={5} className="-top-3 -left-3" />
+        <Num step={5} className="-top-3 -left-3" />
         <span className="flex items-center justify-between text-heading-sm">
           Change plan
           <FiX aria-hidden className="size-4 text-(--fill-ds-icon-subtle)" />
@@ -158,7 +158,7 @@ export const LayeringScene: React.FC = () => (
         </div>
       </div>
       <div className="absolute top-[190px] left-[174px] flex w-[200px] flex-col rounded-md border border-ds-default bg-ds-elevation-surface p-space-xs shadow-ds-elevation-overlay">
-        <Num n={6} className="-top-3 -right-3" />
+        <Num step={6} className="-top-3 -right-3" />
         {['Starter', 'Team', 'Business'].map(plan => (
           <span
             key={plan}
@@ -172,7 +172,7 @@ export const LayeringScene: React.FC = () => (
         ))}
       </div>
       <div className="absolute right-[16px] bottom-[16px] flex w-[220px] items-center gap-space-sm rounded-md border border-ds-default bg-ds-elevation-surface p-space-sm text-body-sm shadow-md">
-        <Num n={7} className="-top-3 -left-3" />
+        <Num step={7} className="-top-3 -left-3" />
         Plan saved
       </div>
     </div>

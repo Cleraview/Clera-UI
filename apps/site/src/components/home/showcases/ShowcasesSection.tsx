@@ -8,7 +8,7 @@ import { Button, useInView, useReducedMotion } from '@clera/ui'
 import { cn } from '@clera/ui/utils'
 import { Reveal } from '~/components/home/reveal/Reveal'
 import { ComingSoonBadge } from '~/components/layout/ComingSoonBadge'
-import type { SceneProps } from '~/components/home/scene/useScene'
+import type { SceneProps } from '~/components/home/scene/_hooks/useScene'
 import { DESIGN } from './AppFrame'
 import { AssistantScene } from './scenes/AssistantScene'
 import { DashboardScene } from './scenes/DashboardScene'
@@ -109,7 +109,9 @@ export const ShowcasesSection: React.FC = () => {
   const select = (index: number) => {
     setActive(index)
     setVisits(previous =>
-      previous.map((count, i) => (i === index ? count + 1 : count))
+      previous.map((count, position) =>
+        position === index ? count + 1 : count
+      )
     )
   }
 

@@ -1,7 +1,7 @@
 import { act, render, screen } from '@testing-library/react'
 import { TableOfContents } from '../TableOfContents'
 
-const IDS = Array.from({ length: 30 }, (_, i) => `section-${i}`)
+const IDS = Array.from({ length: 30 }, (_, index) => `section-${index}`)
 
 const rect = (top: number, height = 20) =>
   ({
@@ -19,10 +19,10 @@ const rect = (top: number, height = 20) =>
 const setup = () => {
   document.body.innerHTML = ''
   const headingTops = new Map<string, number>()
-  IDS.forEach((id, i) => {
+  IDS.forEach((id, index) => {
     const heading = document.createElement('h2')
     heading.id = id
-    headingTops.set(id, 200 + i * 400)
+    headingTops.set(id, 200 + index * 400)
     heading.getBoundingClientRect = () => rect(headingTops.get(id) ?? 0)
     document.body.appendChild(heading)
   })
@@ -35,8 +35,8 @@ const setup = () => {
   nav.scrollTop = 0
   nav.getBoundingClientRect = () => rect(0, 200)
   nav.scrollTo = jest.fn() as never
-  nav.querySelectorAll<HTMLAnchorElement>('a').forEach((link, i) => {
-    link.getBoundingClientRect = () => rect(40 + i * 30 - nav.scrollTop)
+  nav.querySelectorAll<HTMLAnchorElement>('a').forEach((link, index) => {
+    link.getBoundingClientRect = () => rect(40 + index * 30 - nav.scrollTop)
   })
 
   const scrollPageTo = (id: string) => {

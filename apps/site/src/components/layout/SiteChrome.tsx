@@ -4,11 +4,11 @@ import type React from 'react'
 import { ThemeProvider } from '@clera/ui/theme'
 import {
   Analytics,
-  ConsentProvider,
   CookieBanner,
   CookiePreferences,
 } from '~/components/consent'
-import { SiteChromeProvider } from '~/contexts/SiteChromeContext'
+import { ConsentProvider } from '~/contexts/consent/ConsentContext'
+import { SiteChromeProvider } from '~/contexts/site-chrome/SiteChromeContext'
 import { SiteFrame } from '~/components/layout/SiteFrame'
 
 export const SiteChrome: React.FC<{ children: React.ReactNode }> = ({

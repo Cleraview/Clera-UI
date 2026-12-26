@@ -1,6 +1,6 @@
 import React from 'react'
 import { cn } from '@ui/utils/tailwind'
-import { chartVar } from './MiniCharts'
+import { chartVar } from '@/pages/foundations/color/_utils/chartVar'
 
 export interface ColorStripProps {
   colors: { token: string; label?: string }[]

@@ -1,5 +1,8 @@
 import React from 'react'
-import type { ChangeEntry, ComponentPage } from '@/utils/changelogData'
+import type {
+  ChangeEntry,
+  ComponentPage,
+} from '@/utils/changelog/changelogData'
 import { ReleaseChanges } from '@/blocks/changelog/ReleaseChanges'
 
 export interface UpcomingPanelProps {

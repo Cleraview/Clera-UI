@@ -4,13 +4,15 @@ import { Button } from '@ui/components/button'
 import { Tooltip } from '@ui/components/tooltip'
 import { cn } from '@ui/utils/tailwind'
 import { focusRingClass } from '../layout'
-import { resolveControl, splitDescription } from '../../utils/playground'
-import { PropControl, controlId } from './PropControl'
+import { resolveControl, splitDescription } from '@/utils/playground/playground'
+import { PropControl } from './PropControl'
+import { controlId } from '@/blocks/playground/_utils/controlId'
 import type {
   PlaygroundArgTypes,
   PlaygroundArgs,
   PlaygroundParameters,
 } from './types'
+import { sameValue } from '@/blocks/playground/_utils/sameValue'
 
 export interface PropsPanelProps {
   args: PlaygroundArgs
@@ -20,9 +22,6 @@ export interface PropsPanelProps {
   onReset: (names?: string[]) => void
   fields?: PlaygroundParameters['fields']
 }
-
-const sameValue = (a: unknown, b: unknown) =>
-  JSON.stringify(a) === JSON.stringify(b)
 
 const DEFAULT_INLINE_MAX = 24
 

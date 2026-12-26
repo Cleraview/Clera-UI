@@ -22,6 +22,20 @@ const meta: Meta<typeof Dropdown> = {
   component: Dropdown,
   tags: ['dev', 'category:overlays'],
   parameters: {
+    related: [
+      {
+        title: 'Components/Dropdown Menu/Context Menu',
+        text: 'To open the same actions on right click, use a {context menu}.',
+      },
+      {
+        title: 'Components/Form/Select',
+        text: 'To pick one value in a form, use a {select}.',
+      },
+      {
+        title: 'Components/Command',
+        text: 'For a searchable list of actions, use a {command} menu.',
+      },
+    ],
     layout: 'centered',
     playground: {
       fields: {

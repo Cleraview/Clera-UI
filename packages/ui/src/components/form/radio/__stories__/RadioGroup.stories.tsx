@@ -64,6 +64,16 @@ const meta: Meta<typeof RadioGroup> = {
     gap: 'md',
   },
   parameters: {
+    related: [
+      {
+        title: 'Components/Form/Select',
+        text: 'For a long list of options, use a {select}.',
+      },
+      {
+        title: 'Components/Form/Checkbox/Checkbox Group',
+        text: 'When people can choose several options, use a {checkbox group}.',
+      },
+    ],
     layout: 'centered',
     playground: {
       code: {

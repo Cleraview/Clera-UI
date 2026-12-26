@@ -1,5 +1,5 @@
 import { useOf } from '@storybook/addon-docs/blocks'
-import { docIdOf } from '@/utils/docId'
+import { docIdOf } from '@/utils/stories/docId'
 
 const readTitle = (resolve: () => unknown) => {
   try {

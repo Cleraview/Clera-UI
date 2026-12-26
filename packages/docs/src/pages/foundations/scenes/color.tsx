@@ -16,8 +16,7 @@ import {
 import { Button } from '@ui/components/button'
 import { cn } from '@ui/utils/tailwind'
 import { Marker, SceneCanvas } from './Annotate'
-
-const swatch = (name: string) => `var(--${name})`
+import { cssVar } from '@/utils/styles/cssVar'
 
 const Anchor: React.FC<{
   children: React.ReactNode
@@ -37,7 +36,7 @@ export const ColorRolesScene: React.FC = () => (
             length={40}
             gap={12}
             label="text-ds-default"
-            swatch={swatch('text-color-ds-default')}
+            swatch={cssVar('text-color-ds-default')}
           />
         </Anchor>
         <Anchor className="self-start">
@@ -49,7 +48,7 @@ export const ColorRolesScene: React.FC = () => (
             length={40}
             gap={12}
             label="text-ds-subtle"
-            swatch={swatch('text-color-ds-subtle')}
+            swatch={cssVar('text-color-ds-subtle')}
           />
         </Anchor>
       </div>
@@ -61,7 +60,7 @@ export const ColorRolesScene: React.FC = () => (
           length={40}
           gap={10}
           label="border-ds-input"
-          swatch={swatch('border-color-ds-input')}
+          swatch={cssVar('border-color-ds-input')}
         />
       </div>
       <div className="flex items-center justify-between">
@@ -75,7 +74,7 @@ export const ColorRolesScene: React.FC = () => (
             length={44}
             gap={4}
             label="text-ds-link"
-            swatch={swatch('text-color-ds-link')}
+            swatch={cssVar('text-color-ds-link')}
           />
         </Anchor>
         <Anchor>
@@ -85,7 +84,7 @@ export const ColorRolesScene: React.FC = () => (
             length={40}
             gap={10}
             label="bg-ds-primary-bold"
-            swatch={swatch('background-color-ds-primary-bold')}
+            swatch={cssVar('background-color-ds-primary-bold')}
           />
         </Anchor>
       </div>
@@ -108,7 +107,7 @@ const Point: React.FC<{
       length={length}
       gap={0}
       label={label}
-      swatch={swatch(token)}
+      swatch={cssVar(token)}
     />
   </span>
 )
@@ -224,14 +223,14 @@ export const ColorStatusScene: React.FC = () => (
             <Icon
               aria-hidden
               className="size-5"
-              style={{ color: swatch(`fill-ds-icon-${role}`) }}
+              style={{ color: cssVar(`fill-ds-icon-${role}`) }}
             />
             <Marker
               side="left"
               length={20}
               gap={20}
               label={`fill-ds-icon-${role}`}
-              swatch={swatch(`fill-ds-icon-${role}`)}
+              swatch={cssVar(`fill-ds-icon-${role}`)}
             />
           </span>
           <span className="flex flex-col">
@@ -243,7 +242,7 @@ export const ColorStatusScene: React.FC = () => (
             length={20}
             gap={0}
             label={`bg-ds-${role}`}
-            swatch={swatch(`background-color-ds-${role}`)}
+            swatch={cssVar(`background-color-ds-${role}`)}
           />
         </div>
       ))}
@@ -275,8 +274,8 @@ const AccentTag: React.FC<{
   <span
     className="relative inline-flex h-6 items-center rounded-sm px-2 text-label-sm"
     style={{
-      background: swatch(`background-color-ds-accent-${hue}-subtler`),
-      color: swatch(`text-color-ds-accent-${hue}-bolder`),
+      background: cssVar(`background-color-ds-accent-${hue}-subtler`),
+      color: cssVar(`text-color-ds-accent-${hue}-bolder`),
     }}
   >
     {label}
@@ -309,7 +308,7 @@ export const ColorAccentsScene: React.FC = () => (
                       length={66}
                       gap={0}
                       label="bg-ds-accent-violet-subtler"
-                      swatch={swatch(
+                      swatch={cssVar(
                         'background-color-ds-accent-violet-subtler'
                       )}
                     />
@@ -318,7 +317,7 @@ export const ColorAccentsScene: React.FC = () => (
                       length={130}
                       gap={4}
                       label="text-ds-accent-violet-bolder"
-                      swatch={swatch('text-color-ds-accent-violet-bolder')}
+                      swatch={cssVar('text-color-ds-accent-violet-bolder')}
                     />
                   </>
                 ) : null}
@@ -394,14 +393,14 @@ const InvoiceList: React.FC<{ withText: boolean }> = ({ withText }) => (
             <Icon
               aria-hidden
               className="size-4"
-              style={{ color: swatch(`fill-ds-icon-${status}`) }}
+              style={{ color: cssVar(`fill-ds-icon-${status}`) }}
             />
             {label}
           </span>
         ) : (
           <span
             className="size-2.5 rounded-full"
-            style={{ background: swatch(`fill-ds-icon-${status}`) }}
+            style={{ background: cssVar(`fill-ds-icon-${status}`) }}
           />
         )}
       </div>

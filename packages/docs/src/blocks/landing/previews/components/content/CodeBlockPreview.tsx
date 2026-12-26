@@ -15,11 +15,11 @@ export const CodeBlockPreview: React.FC = () => (
         </span>
         <FiCopy className="size-3 text-ds-subtle" />
       </span>
-      {CODE.map((row, i) => (
+      {CODE.map((row, index) => (
         <span
-          key={i}
+          key={index}
           className="mp-anim mp-rise flex gap-1"
-          style={revealDelay(i * 150)}
+          style={revealDelay(index * 150)}
         >
           {row.map(token => (
             <span key={token} className={cn('h-2 rounded-full', token)} />

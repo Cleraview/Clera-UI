@@ -142,6 +142,20 @@ const meta: Meta<CommandStoryArgs> = {
   component: Command,
   tags: ['dev', 'category:overlays'],
   parameters: {
+    related: [
+      {
+        title: 'Components/Search Dialog',
+        text: 'To search pages and content, use a {search dialog}.',
+      },
+      {
+        title: 'Components/Dropdown Menu',
+        text: 'For a short list of actions, use a {dropdown menu}.',
+      },
+      {
+        title: 'Components/Form/Combo Box',
+        text: 'To pick a value inside a form, use a {combo box}.',
+      },
+    ],
     layout: 'centered',
     playground: { code: { template: commandCode } },
   },

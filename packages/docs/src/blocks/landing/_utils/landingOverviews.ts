@@ -1,5 +1,5 @@
-import { docsHref } from '@/utils/docsLinks'
-import type { StoryIndex } from '@/utils/storyIndex'
+import { docsHref } from '@/utils/stories/docsLinks'
+import type { StoryIndex } from '@/utils/stories/storyIndex'
 import { OTHER_CATEGORY } from '@/blocks/landing/_utils/categoryLabel'
 import {
   type LandingPage,
@@ -35,5 +35,5 @@ export const landingOverviews = (index: StoryIndex): LandingPage[] => {
         },
       ]
     })
-    .sort((a, b) => a.name.localeCompare(b.name))
+    .sort((left, right) => left.name.localeCompare(right.name))
 }

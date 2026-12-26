@@ -6,8 +6,10 @@ import {
   cloneDraft,
   summarizeValue,
   type PlaygroundFieldsConfig,
-} from '../../utils/playgroundFields'
-import { EditorContext, ListEditor, ObjectFields } from './FieldEditors'
+} from '@/utils/playground/playgroundFields'
+import { EditorProvider } from '@/contexts/playground-editor/EditorContext'
+import { ListEditor, ObjectFields } from './FieldEditors'
+import { isListType } from '@/blocks/playground/_utils/isListType'
 
 export interface ObjectControlProps {
   name: string
@@ -17,8 +19,6 @@ export interface ObjectControlProps {
   args: Record<string, unknown>
   onChange: (value: unknown) => void
 }
-
-export const isListType = (summary = '') => /\[\]$|^Array</.test(summary.trim())
 
 export const ObjectControl: React.FC<ObjectControlProps> = ({
   name,
@@ -82,7 +82,7 @@ export const ObjectControl: React.FC<ObjectControlProps> = ({
         overlayClassName="z-[9999]"
       >
         <Dialog.Content className="max-h-[60vh] overflow-y-auto">
-          <EditorContext.Provider
+          <EditorProvider
             value={{
               draft,
               fields,
@@ -95,7 +95,7 @@ export const ObjectControl: React.FC<ObjectControlProps> = ({
             ) : (
               <ObjectFields path={[]} siblings={[draft]} />
             )}
-          </EditorContext.Provider>
+          </EditorProvider>
         </Dialog.Content>
         <Dialog.Footer>
           <Button type="button" variant="ghost" onClick={() => setOpen(false)}>

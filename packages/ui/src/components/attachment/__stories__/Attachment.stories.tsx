@@ -178,6 +178,20 @@ const meta: Meta<typeof Attachment> = {
   title: 'Components/Attachment',
   component: Attachment,
   parameters: {
+    related: [
+      {
+        title: 'Components/Upload',
+        text: 'To let people pick and send files, use {upload}.',
+      },
+      {
+        title: 'Components/Bubble',
+        text: 'To show the message a file belongs to, use a {bubble}.',
+      },
+      {
+        title: 'Hooks/Files/useUploadQueue',
+        text: 'To track upload progress yourself, use {useUploadQueue}.',
+      },
+    ],
     layout: 'centered',
     playground: {
       fields: {

@@ -2,19 +2,13 @@ import React from 'react'
 import { FiTrash2, FiZap } from 'react-icons/fi'
 import { Button } from '@ui/components/button'
 import type { PlaygroundActionEntry } from './types'
+import { formatTime } from '@/blocks/playground/_utils/formatTime'
 
 export interface ActionsPanelProps {
   entries: PlaygroundActionEntry[]
   available: string[]
   onClear: () => void
 }
-
-const formatTime = (time: Date) =>
-  time.toLocaleTimeString(undefined, {
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-  })
 
 export const ActionsPanel: React.FC<ActionsPanelProps> = ({
   entries,

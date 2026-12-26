@@ -7,18 +7,22 @@ import {
   TagInput,
 } from '@ui/components/form'
 import { cn } from '@ui/utils/tailwind'
-import { parseDefault } from '../../utils/playground'
+import { parseDefault } from '@/utils/playground/playground'
 import type {
   PlaygroundArgType,
   PlaygroundControlKind,
-} from '../../utils/playground'
+} from '@/utils/playground/playground'
 import {
   isPrimitiveList,
   kindOf,
   resolveOptions,
   type PlaygroundFieldsConfig,
-} from '../../utils/playgroundFields'
-import { ObjectControl, isListType } from './ObjectControl'
+} from '@/utils/playground/playgroundFields'
+import { ObjectControl } from './ObjectControl'
+import { isListType } from '@/blocks/playground/_utils/isListType'
+import { controlId } from '@/blocks/playground/_utils/controlId'
+import { optionsOf } from '@/blocks/playground/_utils/optionsOf'
+import { toJson, toText } from '@/blocks/playground/_utils/valueText'
 
 export interface PropControlProps {
   name: string
@@ -31,17 +35,6 @@ export interface PropControlProps {
 }
 
 const PRIMITIVE_LIST = /^(string|number)\[\]$|^Array<(string|number)>$/
-
-export const controlId = (name: string) => `playground-prop-${name}`
-
-const optionsOf = (argType: PlaygroundArgType) =>
-  (argType.options ?? []).map(option => {
-    const value = String(option)
-    return { value, label: argType.labels?.[value] ?? value }
-  })
-
-const toJson = (value: unknown) =>
-  value === undefined ? '' : JSON.stringify(value, null, 2)
 
 const JsonControl = ({
   name,
@@ -95,9 +88,6 @@ const JsonControl = ({
 }
 
 export const DRAFT_DELAY_MS = 150
-
-const toText = (value: unknown) =>
-  value === undefined || value === null ? '' : String(value)
 
 const DraftInput = ({
   name,

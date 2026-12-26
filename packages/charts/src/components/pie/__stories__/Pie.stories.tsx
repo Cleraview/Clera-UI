@@ -38,6 +38,16 @@ const meta: Meta<typeof Pie> = {
   component: Pie,
   tags: ['category:composition'],
   parameters: {
+    related: [
+      {
+        title: 'Charts/Bar',
+        text: 'To compare values that are close in size, use a {bar} chart.',
+      },
+      {
+        title: 'Charts/Bar/Polar Bar',
+        text: 'For a rounded look with exact lengths, use a {polar bar} chart.',
+      },
+    ],
     layout: 'fullscreen',
     playground: { code: { importPath: '@clera/charts' } },
     chartLayout: { maxWidth: 760, padding: 4 },

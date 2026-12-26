@@ -1,6 +1,4 @@
 import React, {
-  createContext,
-  useContext,
   useEffect,
   useId,
   useMemo,
@@ -15,12 +13,18 @@ import {
   hostWindow,
   resolveTab,
   writeHash,
-} from '../utils/docTabs'
+} from '@/utils/tabs/docTabs'
 import { docsColumns } from './layout'
 import { NoticeSlot } from './notices/NoticeSlot'
 import { useComponentChangelog } from './changelog/_hooks/useComponentChangelog'
 import { ComponentChangelog } from './changelog/ComponentChangelog'
 import { ComponentChangeSummary } from './changelog/ComponentChangeSummary'
+import { DocTabActiveProvider } from '@/contexts/doc-tabs/DocTabActiveContext'
+import { DocPageNav } from '@/blocks/doc-footer/DocPageNav'
+import { DocRelated } from '@/blocks/doc-footer/DocRelated'
+import { subscribeDesktop, readDesktop } from '@/blocks/_utils/desktopQuery'
+
+export { useDocTabActive } from '@/contexts/doc-tabs/DocTabActiveContext'
 
 export interface DocTabProps {
   id: string
@@ -43,13 +47,14 @@ const headerText = cn(
   '[&_h1]:text-4xl! md:[&_h1]:text-[2.75rem]! [&_h1]:font-black! [&_h1]:leading-[1.1]! [&_h1]:tracking-tight!'
 )
 
-const DocTabActiveContext = createContext(true)
-
-export const useDocTabActive = () => useContext(DocTabActiveContext)
-
 export const DocTab: React.FC<DocTabProps> = ({ children }) => <>{children}</>
 
 DocTab.displayName = 'DocTab'
+
+const isTab = (
+  child: React.ReactNode
+): child is React.ReactElement<DocTabProps> =>
+  React.isValidElement(child) && child.type === DocTab
 
 export interface DocTabsProps {
   children: React.ReactNode
@@ -57,17 +62,6 @@ export interface DocTabsProps {
   syncHash?: boolean
   className?: string
 }
-
-export const DESKTOP_QUERY = '(min-width: 1024px)'
-
-const subscribeDesktop = (onChange: () => void) => {
-  const query = hostWindow().matchMedia?.(DESKTOP_QUERY)
-  query?.addEventListener('change', onChange)
-  return () => query?.removeEventListener('change', onChange)
-}
-
-const readDesktop = () =>
-  hostWindow().matchMedia?.(DESKTOP_QUERY).matches ?? true
 
 const useDesktop = () =>
   useSyncExternalStore(subscribeDesktop, readDesktop, () => true)
@@ -82,11 +76,8 @@ const TabNotices: React.FC<{ id: string; wide: boolean }> = ({ id, wide }) => (
 )
 
 export const CHANGELOG_TAB = 'changelog'
-
-const isTab = (
-  child: React.ReactNode
-): child is React.ReactElement<DocTabProps> =>
-  React.isValidElement(child) && child.type === DocTab
+const USAGE_TAB = 'usage'
+const CODE_TAB = 'code'
 
 export const DocTabs: React.FC<DocTabsProps> = ({
   children,
@@ -280,10 +271,12 @@ export const DocTabs: React.FC<DocTabsProps> = ({
               hidden={!selected}
               className="[&_h2:first-child:not([data-flush])]:mt-space-md!"
             >
-              <DocTabActiveContext.Provider value={selected}>
+              <DocTabActiveProvider value={selected}>
                 <TabNotices id={id} wide={Boolean(tab.props.wide)} />
                 {tab}
-              </DocTabActiveContext.Provider>
+                {id === USAGE_TAB && <DocRelated />}
+                {id === CODE_TAB && <DocPageNav />}
+              </DocTabActiveProvider>
             </div>
           )
         })}

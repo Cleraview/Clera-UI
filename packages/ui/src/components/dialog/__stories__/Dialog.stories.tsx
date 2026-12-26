@@ -10,6 +10,20 @@ const meta: Meta<typeof Dialog> = {
   component: Dialog,
   tags: ['dev', 'category:overlays'],
   parameters: {
+    related: [
+      {
+        title: 'Components/Dialog/Alert Dialog',
+        text: 'To ask people to confirm or cancel, use an {alert dialog}.',
+      },
+      {
+        title: 'Components/Drawer',
+        text: 'For a panel that slides in from the edge, use a {drawer}.',
+      },
+      {
+        title: 'Components/Popover',
+        text: 'For a small panel that keeps the page usable, use a {popover}.',
+      },
+    ],
     layout: 'centered',
     playground: {
       code: {

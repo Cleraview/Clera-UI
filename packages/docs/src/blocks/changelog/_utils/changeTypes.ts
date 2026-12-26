@@ -1,5 +1,5 @@
 import type { BadgeProps } from '@ui/components/badge'
-import type { ChangeType } from '@/utils/changelogData'
+import type { ChangeType } from '@/utils/changelog/changelogData'
 
 export interface ChangeTypeInfo {
   type: ChangeType

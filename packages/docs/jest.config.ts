@@ -8,6 +8,8 @@ const config: Config = {
     '^@/(.*)$': ['<rootDir>/src/$1', '<rootDir>/../ui/src/$1'],
     '^@ui/(.*)$': '<rootDir>/../ui/src/$1',
     '^@tokens/(.*)$': '<rootDir>/../tokens/src/$1',
+    '^@clera/assets/(.*)$': '<rootDir>/../assets/src/$1',
+    '^@assets/(.*)$': '<rootDir>/../assets/src/$1',
   },
 }
 

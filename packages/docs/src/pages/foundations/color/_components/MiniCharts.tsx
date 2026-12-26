@@ -1,38 +1,16 @@
 import React from 'react'
 import { cn } from '@ui/utils/tailwind'
+import { chartVar } from '@/pages/foundations/color/_utils/chartVar'
+import {
+  ticks,
+  niceMax,
+  formatTick,
+} from '@/pages/foundations/color/_utils/chartScale'
+import { spreadLabels } from '@/pages/foundations/color/_utils/spreadLabels'
 
 const TEXT = 'var(--text-color-ds-subtle)'
 const GRID = 'var(--border-color-ds-default)'
 const AXIS = 'var(--border-color-ds-bold)'
-
-export const chartVar = (name: string) =>
-  name.startsWith('var(') || name.startsWith('#')
-    ? name
-    : `var(--chart-ds-${name})`
-
-const ticks = (max: number, count: number) =>
-  Array.from({ length: count + 1 }, (_, i) => (max / count) * i)
-
-export const niceMax = (value: number, count = 4) => {
-  if (value <= 0) return count
-  const step = value / count
-  const magnitude = 10 ** Math.floor(Math.log10(step))
-  const nice =
-    [1, 1.5, 2, 2.5, 4, 5, 10].find(factor => factor * magnitude >= step) ?? 10
-  return nice * magnitude * count
-}
-
-export const spreadLabels = (positions: number[], gap = 13) => {
-  const order = positions.map((y, i) => ({ y, i })).sort((a, b) => a.y - b.y)
-  for (let k = 1; k < order.length; k++)
-    if (order[k].y - order[k - 1].y < gap) order[k].y = order[k - 1].y + gap
-  const result = [...positions]
-  for (const { y, i } of order) result[i] = y
-  return result
-}
-
-const formatTick = (value: number) =>
-  value >= 1000 ? `${Math.round(value / 100) / 10}k` : `${Math.round(value)}`
 
 interface FrameProps {
   width: number
@@ -134,11 +112,12 @@ export const ColumnChart: React.FC<ColumnChartProps> = ({
   className,
 }) => {
   const max =
-    maxProp ?? niceMax(Math.max(...data.map(d => d.value)) * 1.05, gridLines)
+    maxProp ??
+    niceMax(Math.max(...data.map(datum => datum.value)) * 1.05, gridLines)
   const left = showAxis ? 36 : 8
   const right = 8
   const top = showValues ? 20 : 8
-  const icons = data.some(d => d.icon)
+  const icons = data.some(datum => datum.icon)
   const bottom = icons ? 48 : 24
   const plotWidth = width - left - right
   const plotHeight = height - top - bottom
@@ -160,15 +139,15 @@ export const ColumnChart: React.FC<ColumnChartProps> = ({
         className,
       }}
     >
-      {data.map((datum, i) => {
-        const h = (datum.value / max) * plotHeight
-        const x = left + band * i + (band - barWidth) / 2
-        const y = top + plotHeight - h
+      {data.map((datum, index) => {
+        const barHeight = (datum.value / max) * plotHeight
+        const x = left + band * index + (band - barWidth) / 2
+        const y = top + plotHeight - barHeight
         const cx = x + barWidth / 2
         return (
           <g key={datum.label}>
             <path
-              d={`M${x},${y + h} V${y + 3} Q${x},${y} ${x + 3},${y} H${x + barWidth - 3} Q${x + barWidth},${y} ${x + barWidth},${y + 3} V${y + h} Z`}
+              d={`M${x},${y + barHeight} V${y + 3} Q${x},${y} ${x + 3},${y} H${x + barWidth - 3} Q${x + barWidth},${y} ${x + barWidth},${y + 3} V${y + barHeight} Z`}
               fill={chartVar(datum.color)}
               opacity={datum.opacity ?? 1}
             />
@@ -246,8 +225,8 @@ export const StackedColumnChart: React.FC<StackedColumnChartProps> = ({
   focus,
   className,
 }) => {
-  const totals = categories.map((_, c) =>
-    series.reduce((sum, s) => sum + (s.values[c] ?? 0), 0)
+  const totals = categories.map((_, categoryIndex) =>
+    series.reduce((sum, entry) => sum + (entry.values[categoryIndex] ?? 0), 0)
   )
   const top = 8
   const max_ = max ?? niceMax(Math.max(...totals) * 1.05, gridLines)
@@ -274,27 +253,30 @@ export const StackedColumnChart: React.FC<StackedColumnChartProps> = ({
       }}
       max={max_}
     >
-      {categories.map((category, c) => {
-        const x = left + band * c + (band - barWidth) / 2
+      {categories.map((category, categoryIndex) => {
+        const x = left + band * categoryIndex + (band - barWidth) / 2
         let base = top + plotHeight
         return (
           <g key={category}>
-            {series.map((s, i) => {
-              const h = ((s.values[c] ?? 0) / max_) * plotHeight
-              base -= h
-              const focused = focus?.series === i && focus?.category === c
+            {series.map((entry, seriesIndex) => {
+              const barHeight =
+                ((entry.values[categoryIndex] ?? 0) / max_) * plotHeight
+              base -= barHeight
+              const focused =
+                focus?.series === seriesIndex &&
+                focus?.category === categoryIndex
               const opacity = focus && !focused ? (focus.dim ?? 0.15) : 1
               const fill =
                 focused && focus?.color
                   ? chartVar(focus.color)
-                  : chartVar(s.color)
+                  : chartVar(entry.color)
               return (
                 <rect
-                  key={s.label}
+                  key={entry.label}
                   x={x}
                   y={base}
                   width={barWidth}
-                  height={Math.max(h - 1, 0)}
+                  height={Math.max(barHeight - 1, 0)}
                   fill={fill}
                   opacity={opacity}
                 />
@@ -356,7 +338,10 @@ export const LineChart: React.FC<LineChartProps> = ({
 }) => {
   const max =
     maxProp ??
-    niceMax(Math.max(...series.flatMap(s => s.values)) * 1.05, gridLines)
+    niceMax(
+      Math.max(...series.flatMap(entry => entry.values)) * 1.05,
+      gridLines
+    )
   const left = showAxis ? 36 : 8
   const right = endLabels ? 84 : 12
   const top = 8
@@ -364,10 +349,13 @@ export const LineChart: React.FC<LineChartProps> = ({
   const plotWidth = width - left - right
   const plotHeight = height - top - bottom
   const step = plotWidth / Math.max(categories.length - 1, 1)
-  const point = (value: number, i: number) =>
-    [left + step * i, top + plotHeight - (value / max) * plotHeight] as const
+  const point = (value: number, index: number) =>
+    [
+      left + step * index,
+      top + plotHeight - (value / max) * plotHeight,
+    ] as const
   const labelY = spreadLabels(
-    series.map(s => point(s.values[s.values.length - 1], 0)[1])
+    series.map(entry => point(entry.values[entry.values.length - 1], 0)[1])
   )
   return (
     <Frame
@@ -385,10 +373,10 @@ export const LineChart: React.FC<LineChartProps> = ({
         className,
       }}
     >
-      {categories.map((category, i) => (
+      {categories.map((category, index) => (
         <text
           key={category}
-          x={left + step * i}
+          x={left + step * index}
           y={height - 6}
           textAnchor="middle"
           fontSize={11}
@@ -397,27 +385,27 @@ export const LineChart: React.FC<LineChartProps> = ({
           {category}
         </text>
       ))}
-      {series.map((s, index) => {
-        const points = s.values.map(point)
-        const d = points
-          .map(([x, y], i) => `${i ? 'L' : 'M'}${x},${y}`)
+      {series.map((entry, index) => {
+        const points = entry.values.map(point)
+        const path = points
+          .map(([x, y], pointIndex) => `${pointIndex ? 'L' : 'M'}${x},${y}`)
           .join(' ')
         const [lastX] = points[points.length - 1]
         return (
-          <g key={s.label} opacity={s.opacity ?? 1}>
-            {area && !s.dashed ? (
+          <g key={entry.label} opacity={entry.opacity ?? 1}>
+            {area && !entry.dashed ? (
               <path
-                d={`${d} L${lastX},${top + plotHeight} L${left},${top + plotHeight} Z`}
-                fill={chartVar(s.color)}
+                d={`${path} L${lastX},${top + plotHeight} L${left},${top + plotHeight} Z`}
+                fill={chartVar(entry.color)}
                 opacity={0.12}
               />
             ) : null}
             <path
-              d={d}
+              d={path}
               fill="none"
-              stroke={chartVar(s.color)}
-              strokeWidth={s.strokeWidth ?? 2}
-              strokeDasharray={s.dashed ? '5 4' : undefined}
+              stroke={chartVar(entry.color)}
+              strokeWidth={entry.strokeWidth ?? 2}
+              strokeDasharray={entry.dashed ? '5 4' : undefined}
               strokeLinejoin="round"
               strokeLinecap="round"
             />
@@ -429,7 +417,7 @@ export const LineChart: React.FC<LineChartProps> = ({
                 fontWeight={600}
                 fill="var(--text-color-ds-default)"
               >
-                {s.label}
+                {entry.label}
               </text>
             ) : null}
           </g>
@@ -462,9 +450,9 @@ export const DonutChart: React.FC<DonutChartProps> = ({
   thickness = 28,
   className,
 }) => {
-  const total = data.reduce((sum, d) => sum + d.value, 0)
-  const r = (size - thickness) / 2
-  const circumference = 2 * Math.PI * r
+  const total = data.reduce((sum, datum) => sum + datum.value, 0)
+  const radius = (size - thickness) / 2
+  const circumference = 2 * Math.PI * radius
   let offset = 0
   return (
     <svg
@@ -484,7 +472,7 @@ export const DonutChart: React.FC<DonutChartProps> = ({
               key={segment.label}
               cx={size / 2}
               cy={size / 2}
-              r={r}
+              r={radius}
               fill="none"
               stroke={chartVar(segment.color)}
               strokeWidth={thickness}

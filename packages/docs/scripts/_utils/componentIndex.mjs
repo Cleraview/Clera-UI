@@ -96,8 +96,8 @@ export const buildComponentIndex = (repoRoot, packageDirs) => {
     for (const folder of storyFolders) {
       const stories = readStories(folder)
       if (!stories.length) continue
-      const primary = stories.reduce((a, b) =>
-        b.title.length < a.title.length ? b : a
+      const primary = stories.reduce((shortest, story) =>
+        story.title.length < shortest.title.length ? story : shortest
       )
       for (const story of stories) {
         const id = docIdOf(story.title)
@@ -115,7 +115,7 @@ export const buildComponentIndex = (repoRoot, packageDirs) => {
     }
   }
 
-  folders.sort((a, b) => b.dir.length - a.dir.length)
+  folders.sort((left, right) => right.dir.length - left.dir.length)
   return { pages, names, folders }
 }
 

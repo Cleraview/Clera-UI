@@ -26,21 +26,22 @@ import {
   buildPlaygroundCode,
   isActionArg,
   summarizePayload,
-} from '../../utils/playground'
-import { useDocTabActive } from '../DocTabs'
+} from '@/utils/playground/playground'
+import { useDocTabActive } from '@/contexts/doc-tabs/DocTabActiveContext'
 import { activeItemClass, focusRingClass } from '../layout'
 import { AccessibilityPanel } from './AccessibilityPanel'
 import { ActionsPanel } from './ActionsPanel'
 import { CodePanel } from './CodePanel'
 import { PropsPanel } from './PropsPanel'
-import type { PlaygroundActionCode } from '../../utils/playground'
+import type { PlaygroundActionCode } from '@/utils/playground/playground'
 import type { PlaygroundActionEntry, PlaygroundStoryExport } from './types'
 import {
   PLAYGROUND_EVENT,
   STORY_EVENTS,
   usePlaygroundStory,
-} from './usePlaygroundStory'
-import { useAccessibilityCheck } from './useAccessibilityCheck'
+} from '@/blocks/playground/_hooks/usePlaygroundStory'
+import { useAccessibilityCheck } from '@/blocks/playground/_hooks/useAccessibilityCheck'
+import { prefersDark } from '@/blocks/playground/_utils/prefersDark'
 
 export interface PlaygroundViewport {
   id: string
@@ -136,10 +137,6 @@ const Divider = () => (
     className="mx-space-xs h-4 w-px bg-(--border-color-ds-default)"
   />
 )
-
-const prefersDark = () =>
-  typeof window !== 'undefined' &&
-  window.matchMedia?.('(prefers-color-scheme: dark)').matches
 
 export const Playground: React.FC<PlaygroundProps> = ({ of, height = 360 }) => {
   const { theme } = useTheme()

@@ -15,8 +15,8 @@ export const parseChangeset = markdown => {
     ),
   ].map(([, name, bump]) => ({ name: name.trim(), bump }))
   if (!bumps.length || !match[2].trim()) return null
-  const top = bumps.reduce((a, b) =>
-    RANK.indexOf(b.bump) > RANK.indexOf(a.bump) ? b : a
+  const top = bumps.reduce((highest, bump) =>
+    RANK.indexOf(bump.bump) > RANK.indexOf(highest.bump) ? bump : highest
   )
   const { summary, authors, pr, commit, type } = splitSummaryMeta(
     match[2].trim()

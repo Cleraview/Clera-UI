@@ -1,7 +1,8 @@
 import React from 'react'
 import { FiCheck } from 'react-icons/fi'
 import { cn } from '@ui/utils/tailwind'
-import { DoTile, Marker, SceneCanvas, tokenVar } from './Annotate'
+import { DoTile, Marker, SceneCanvas } from './Annotate'
+import { cssVar } from '@/utils/styles/cssVar'
 
 const Plan: React.FC<{
   name: string
@@ -40,7 +41,7 @@ export const BorderAnatomyScene: React.FC = () => (
         length={36}
         gap={0}
         label="border-ds-default"
-        swatch={tokenVar('border-color-ds-default')}
+        swatch={cssVar('border-color-ds-default')}
       />
       <span className="text-heading-sm">Workspace name</span>
       <span className="relative flex h-9 items-center rounded-md border-ds-thin border-ds-input bg-ds-input px-space-sm text-body-md">
@@ -50,7 +51,7 @@ export const BorderAnatomyScene: React.FC = () => (
           length={60}
           gap={0}
           label="border-ds-input"
-          swatch={tokenVar('border-color-ds-input')}
+          swatch={cssVar('border-color-ds-input')}
         />
       </span>
       <span className="relative flex h-9 items-center rounded-md border-ds-thin border-ds-destructive bg-ds-input px-space-sm text-body-md">
@@ -60,7 +61,7 @@ export const BorderAnatomyScene: React.FC = () => (
           length={60}
           gap={0}
           label="border-ds-destructive"
-          swatch={tokenVar('border-color-ds-destructive')}
+          swatch={cssVar('border-color-ds-destructive')}
         />
       </span>
       <span className="text-helper-error">

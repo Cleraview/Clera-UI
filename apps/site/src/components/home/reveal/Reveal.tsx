@@ -3,7 +3,7 @@
 import { useRef } from 'react'
 import type React from 'react'
 import { cn } from '@clera/ui/utils'
-import { gsap, ScrollTrigger, useGSAP } from '~/utils/gsap'
+import { gsap, ScrollTrigger, useGSAP } from '~/utils/motion/gsap'
 
 export interface RevealProps extends React.HTMLAttributes<HTMLElement> {
   as?: 'section' | 'div' | 'li'

@@ -18,9 +18,7 @@ import { ChangelogTabs } from '@/blocks/changelog/ChangelogTabs'
 import { ReleasesPanel } from '@/blocks/changelog/ReleasesPanel'
 import { UpcomingPanel } from '@/blocks/changelog/UpcomingPanel'
 import { LandingNotices } from '@/blocks/landing/LandingNotices'
-
-const plural = (count: number, word: string) =>
-  `${count} ${word}${count === 1 ? '' : 's'}`
+import { plural } from '@/utils/text/plural'
 
 export const ChangelogIndex: React.FC = () => {
   const { changelog, failed } = useChangelog()

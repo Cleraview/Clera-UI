@@ -2,7 +2,7 @@
 
 import React, { useId, useState } from 'react'
 import { Badge } from '@ui/components/badge'
-import type { ChangeEntry } from '@/utils/changelogData'
+import type { ChangeEntry } from '@/utils/changelog/changelogData'
 import { packageLabel } from '@/blocks/changelog/_utils/packageLabel'
 import { ChangeTypeMarker } from '@/blocks/changelog/ChangeTypeMarker'
 import { Contributors } from '@/blocks/changelog/Contributors'

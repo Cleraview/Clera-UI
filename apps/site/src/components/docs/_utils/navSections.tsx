@@ -1,5 +1,5 @@
 import { Badge, type TreeNavItem, type TreeNavSection } from '@clera/ui'
-import { DOC_STATUSES } from '@clera/docs/utils/status'
+import { DOC_STATUSES } from '@clera/docs/utils/notices/status'
 import type { DocNavItem, DocNavSection } from '~/content/nav'
 
 const BADGE_VARIANTS = {

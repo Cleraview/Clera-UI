@@ -17,6 +17,7 @@
     "lighthouse:desktop": "SITE_LH_PRESET=desktop lhci autorun --config=lighthouserc.cjs"
   },
   "dependencies": {
+    "@clera/assets": "workspace:*",
     "@clera/charts": "workspace:*",
     "@clera/docs": "workspace:*",
     "@clera/tokens": "workspace:*",

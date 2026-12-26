@@ -54,6 +54,12 @@ const meta: Meta<typeof ProgressDemo> = {
   component: ProgressDemo,
   tags: ['dev'],
   parameters: {
+    related: [
+      {
+        title: 'Hooks/Layout/useInView',
+        text: 'To know only whether an element is visible, use {useInView}.',
+      },
+    ],
     layout: 'fullscreen',
     chromatic: { disableSnapshot: true },
   },

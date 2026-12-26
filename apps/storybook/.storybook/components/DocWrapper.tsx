@@ -3,7 +3,13 @@ import { SELECT_STORY } from 'storybook/internal/core-events'
 import type React from 'react'
 import { DocsContainer } from '@storybook/addon-docs/blocks'
 import { useTheme, getInitialTheme, THEME_STORAGE_KEY } from '@clera/ui/theme'
-import { NoticesProvider, PageNotices, readDocNotices } from '@clera/docs'
+import {
+  DocPageProvider,
+  NoticesProvider,
+  PageNotices,
+  readDocNotices,
+  readDocPage,
+} from '@clera/docs'
 
 export type DocsContext = Record<string, unknown>
 
@@ -19,13 +25,14 @@ export type DocWrapperProps = {
 
 export const DocWrapper: React.FC<DocWrapperProps> = ({ context, children }) => {
   const { handleSetTheme } = useTheme()
+  const currentId = new URLSearchParams(window.location.search).get('id')
   const source = useMemo(
-    () =>
-      readDocNotices(
-        context,
-        new URLSearchParams(window.location.search).get('id')
-      ),
-    [context]
+    () => readDocNotices(context, currentId),
+    [context, currentId]
+  )
+  const page = useMemo(
+    () => readDocPage(context, currentId),
+    [context, currentId]
   )
   const navigate = useCallback(
     (storyId: string) =>
@@ -56,8 +63,10 @@ export const DocWrapper: React.FC<DocWrapperProps> = ({ context, children }) => 
         tags={source.tags}
         navigate={navigate}
       >
-        <PageNotices />
-        {children}
+        <DocPageProvider title={page.title} related={page.related}>
+          <PageNotices />
+          {children}
+        </DocPageProvider>
       </NoticesProvider>
     </DocsContainer>
   )

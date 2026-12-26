@@ -9,6 +9,7 @@ Clera is a pnpm + Turborepo monorepo for a React design system. Workspaces (`pnp
 - `@clera/ui` (`packages/ui`): React components (Radix based, Tailwind v4, `cva` variants in each component's `styles.ts`).
 - `@clera/charts` (`packages/charts`): chart components built on tree-shaken Apache ECharts.
 - `@clera/tokens` (`packages/tokens`): design tokens. JSON sources in `tokens/`, generated CSS in `dist/` (committed on purpose).
+- `@clera/assets` (`packages/assets`): private package with the illustrations shared by docs and the site (`src/illustrations/landing`, `src/illustrations/menu`, shared `_parts`). Consumed from source, imported as `@clera/assets/...`.
 - `@clera/docs` (`packages/docs`): all Storybook documentation. Exported MDX building blocks (`DocsLayout`, `Canvas`, `DocInfo`, `PropsTable`, `TableOfContents`) plus the site pages (Overview, Components, Getting Started, Changelog, Foundations).
 - `@clera/config-jest` (`packages/configs/jest`): shared Jest base config.
 - `@clera/storybook` (`apps/storybook`): one Storybook that loads `packages/*/src/**/*.mdx` and `*.stories.*` from every package.
@@ -32,7 +33,7 @@ pnpm test:a11y      # builds Storybook, then axe on every story in light and dar
 pnpm test:a11y:update # rewrites apps/storybook/e2e/a11y-baseline.json after fixing violations
 pnpm test:coverage   # jest with coverage
 pnpm test:all        # lint, type-check, test and test:a11y in one go
-pnpm test:visual     # local visual regression: screenshots every story vs main, see docs/ci.md
+pnpm test:visual     # local visual regression: screenshots every story vs main, see .github/ci.md
 ```
 
 Scope to one package with `--filter`:
@@ -57,7 +58,7 @@ Releases use Changesets (`pnpm changeset`, `pnpm changeset:version`). `versionin
 
 - Commits must follow Conventional Commits (commitlint). PR titles are checked too.
 - Pre-commit lint-staged works on staged files only: staged `packages/*/src/**/*.{ts,tsx}` runs incremental `type-check` for that package and its dependents plus `jest --findRelatedTests`, and staged files under `src/` run `eslint --cache`.
-- `docs/ci.md` documents every workflow with diagrams. Keep it in sync when workflows change.
+- `.github/ci.md` documents every workflow with diagrams. Keep it in sync when workflows change.
 - PRs to `main` run `merge-checks.yaml`: a `changes` job picks the needed jobs by path, Storybook is built once and shared with a11y and Chromatic, and `ready to merge` is the single gate result. a11y, e2e and visual regression are reusable workflows (`workflow_call`) that also run on push to `main`.
 - PRs that change published code in `packages/ui/src`, `packages/charts/src` or `packages/tokens` must add a changeset written per `.changeset/README.md`: one user-facing change, first line starts with a verb (Fix, Add, Improve, Deprecate), component and prop names in backticks.
 - `test.yaml` (Node 22 and 23, Ubuntu and Windows) runs on push to `main`, `feat/**`, `fix/**` and `hotfix/**`, not on PRs.
@@ -74,6 +75,8 @@ Every package imports its own source via `@/` (e.g. `@/utils`), and it must reso
 - Storybook (`apps/storybook/.storybook/main.ts`): a `NormalModuleReplacementPlugin` walks up from the importing file to the nearest dir with `package.json` + `src/` and rewrites `@/` there. Static aliases `@ui -> packages/ui/src` and `@clera/docs -> packages/docs/src` exist for cross-package reach.
 
 Do not use `@/` to reach into another package. Chart MDX imports doc components from `@clera/docs`.
+
+Like `@clera/charts` below, `@clera/assets` uses its own `@assets/` alias instead of `@/` (tsconfig, its `jest.config.ts`, and `@assets` plus `@clera/assets` aliases in Storybook, the site and the docs and site Jest configs).
 
 Exception: `@clera/charts` uses `@charts/` instead of `@/` (tsconfig, its `jest.config.ts`, and static `@charts` aliases in Storybook and the site), so apps that type-check charts source next to docs and ui do not mix up their `@/` paths. Source files under `packages/ui/src/hooks/` import each other and `src/utils` with relative paths for the same reason, because charts type-checks `@clera/ui/hooks` from source.
 
@@ -126,7 +129,7 @@ Docs code reaches UI source through `@ui/` (its tsconfig also falls back `@/` to
 
 Storybook uses `@storybook/nextjs` (`Meta`, `StoryObj`). Each component has an MDX page built from `@clera/docs` components and a stories file where every prop has a full `argTypes` entry (`description`, `table.type.summary`, `table.defaultValue.summary`). Use `parameters.docs.description` for explanatory text instead of JSDoc. Stories with random or animated data set `chromatic: { disableSnapshot: true }`.
 
-Page statuses and notices are data, never hand-written Alerts in MDX. A `status:new|updated|beta|experimental|deprecated` tag on the stories meta drives the sidebar badge, the title badge and a default notice. `@clera/ui` and `@clera/charts` have not been released yet, so do not use `status:new` or `status:updated`, and do not show "New" badges or "new" counts anywhere in docs or the site until the first release. `parameters.notices` adds notices placed on the page, after the subtitle, at the top of a tab or under a `##` heading (see the Guides/Statuses and Notices page and `packages/docs/src/utils/notices.ts`).
+Page statuses and notices are data, never hand-written Alerts in MDX. A `status:new|updated|beta|experimental|deprecated` tag on the stories meta drives the sidebar badge, the title badge and a default notice. `@clera/ui` and `@clera/charts` have not been released yet, so do not use `status:new` or `status:updated`, and do not show "New" badges or "new" counts anywhere in docs or the site until the first release. `parameters.notices` adds notices placed on the page, after the subtitle, at the top of a tab or under a `##` heading (see `packages/docs/src/utils/notices/notices.ts`).
 
 ## Accessibility
 
@@ -139,9 +142,46 @@ Accessibility is a requirement, not a follow-up. Every new component or feature,
 - its stories add nothing to `a11y-baseline.json`, and violations already listed for a component you touch get fixed in the same change,
 - its stories and MDX show accessible usage (real labels, named icon-only buttons) and the docs say what the consumer must provide.
 
-## Writing conventions
+## Code structure and readability
 
-- No inline code comments in TS/TSX source, tests or stories.
-- Split helpers and hooks into one file per concern. Put them in `_utils/` and `_hooks/` inside the component or feature folder that uses them, with tests in `_utils/__tests__/`. Keep the component file at the folder root. Logic shared across a whole package goes in that package's `src/utils/`.
+Code must stay easy to read, maintain and find. These rules apply to every package and app, and to changes in existing files.
+
+### Where things go
+
+```
+src/
+  components/<feature>/          one folder per feature
+    <Feature>.tsx                components at the folder root
+    styles.ts                    cva or class constants for this feature
+    _hooks/use<Thing>.ts         hooks used only by this feature
+    _utils/<thing>.ts            pure helpers used only by this feature
+    _utils/__tests__/            their tests
+    __tests__/                   component tests
+  contexts/<group>/              every React context, never inside components/ or blocks/
+    <Name>Context.tsx            context, provider and use<Name> hook
+  hooks/                         hooks shared across the whole package
+  utils/                         pure logic shared across the whole package
+```
+
+- One concern per file. Do not grow catch-all `utils.ts` or `helpers.ts` files.
+- No hook file (`use*.ts`) and no helper file sits loose next to components. Hooks go in `_hooks/`, helpers in `_utils/`.
+- Contexts and providers live in `src/contexts/<group>/` (`~/contexts/...` in the site, `@/contexts/...` in packages). A module that only stands in for a third party API (for example `apps/site/src/shims/storybook/blocks.tsx`) may re-export a context but does not define it.
+- Illustrations and image assets shared by the site and docs live in `@clera/assets` (`packages/assets`), not in `apps/site` or `packages/docs`. Live component previews and animated page scenes are page content and stay with their page.
+- Generic UI built for the site or docs goes in `@clera/ui`. The site keeps only content and site wiring.
+- Import a package's own files through its alias (`@/`, `~/` in the site, `@charts/` in charts), never with `../` chains.
+
+### Naming
+
+- No one letter names for variables, parameters or callbacks: `event`, `index`, `rect`, `entry`, `left`/`right`, `previous`/`next`, never `e`, `i`, `r`, `a`, `b`. The only exception is `x` and `y` for coordinates in SVG or geometry math.
+- Names say what the value is (`visibleSections`, not `list` or `data2`). Booleans read as questions (`isOpen`, `hasError`, `canSubmit`).
+- Components and contexts are PascalCase, hooks start with `use`, files are named after their main export.
+
+### Writing
+
+- No inline code comments in TS/TSX source, tests or stories. Make the code explain itself through names and small functions instead.
+- Prefer small functions with early returns over nested conditionals. Extract a named helper instead of a long inline expression.
+- Format `.ts` and `.tsx` files with Prettier by explicit path. Never run Prettier on folders that contain MDX or CSS.
+
+## Writing conventions
 - Badges and alerts added to docs or site pages use solid variants (for example `variant="info"`, not `outlineInfo`), unless a solid one fails contrast on its surface.
 - Prose in MDX docs and story descriptions must not use em dashes or semicolons.

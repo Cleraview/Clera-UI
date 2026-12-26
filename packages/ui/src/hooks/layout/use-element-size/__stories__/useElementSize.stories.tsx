@@ -44,6 +44,16 @@ const meta: Meta<typeof SizeDemo> = {
   component: SizeDemo,
   tags: ['dev'],
   parameters: {
+    related: [
+      {
+        title: 'Hooks/Layout/useMediaQuery',
+        text: 'To respond to the viewport instead, use {useMediaQuery}.',
+      },
+      {
+        title: 'Hooks/Layout/useInView',
+        text: 'To know when an element is on screen, use {useInView}.',
+      },
+    ],
     layout: 'centered',
   },
 }

@@ -1,4 +1,4 @@
-import type { NoticeInput } from '../utils/notices'
+import type { NoticeInput } from '@/utils/notices/notices'
 
 export const LANDING_NOTICES: Record<string, NoticeInput[]> = {
   Changelog: [

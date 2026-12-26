@@ -1,7 +1,6 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import {
   ChartLegend,
-  chartVar,
   ColumnChart,
   DonutChart,
   LineChart,
@@ -13,9 +12,10 @@ import {
   SwatchProvider,
   VisionPreview,
   CopyCode,
-  niceMax,
-  spreadLabels,
 } from '@/pages/foundations/color/_components'
+import { chartVar } from '@/pages/foundations/color/_utils/chartVar'
+import { niceMax } from '@/pages/foundations/color/_utils/chartScale'
+import { spreadLabels } from '@/pages/foundations/color/_utils/spreadLabels'
 
 describe('chartVar', () => {
   it('maps short names to chart variables and keeps raw colors', () => {
@@ -73,14 +73,14 @@ describe('mini charts', () => {
       />
     )
     const rects = Array.from(container.querySelectorAll('rect'))
-    const focused = rects.filter(r => r.getAttribute('opacity') === '1')
+    const focused = rects.filter(rect => rect.getAttribute('opacity') === '1')
     expect(focused).toHaveLength(1)
     expect(focused[0]).toHaveAttribute(
       'fill',
       'var(--chart-ds-categorical-1-hovered)'
     )
     expect(
-      rects.filter(r => r.getAttribute('opacity') === '0.15')
+      rects.filter(rect => rect.getAttribute('opacity') === '0.15')
     ).toHaveLength(3)
   })
 

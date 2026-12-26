@@ -10,6 +10,16 @@ const meta: Meta<typeof Calendar> = {
   component: Calendar,
   tags: ['dev', 'category:forms-and-inputs'],
   parameters: {
+    related: [
+      {
+        title: 'Components/Form/Input/Masked Input',
+        text: 'To type a date in a fixed format, use a {masked input}.',
+      },
+      {
+        title: 'Components/Popover',
+        text: 'To open the calendar from a field, place it in a {popover}.',
+      },
+    ],
     layout: 'centered',
     actions: { argTypesRegex: '^on.*' },
     playground: {

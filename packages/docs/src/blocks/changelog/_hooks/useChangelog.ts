@@ -1,7 +1,10 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { initialChangelog, type Changelog } from '@/utils/changelogData'
+import {
+  initialChangelog,
+  type Changelog,
+} from '@/utils/changelog/changelogData'
 import { sharedChangelog } from '@/blocks/changelog/_utils/sharedChangelog'
 
 export const useChangelog = () => {
