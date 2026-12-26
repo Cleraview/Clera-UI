@@ -47,4 +47,12 @@ describe('components/Select', () => {
       '[&>span]:min-h-[1lh]'
     )
   })
+
+  it('rounds the border and surface with the rounded prop', () => {
+    const { container } = render(
+      <Select label="Icon" options={options} rounded="full" />
+    )
+    expect(container.querySelector('fieldset')).toHaveClass('rounded-full')
+    expect(container.firstElementChild).toHaveClass('rounded-full')
+  })
 })

@@ -13,7 +13,11 @@ import {
   floatingLabelActive,
   fieldHorizontalPadding,
 } from '@/components/_core/field-config'
-import { elementIconSizes } from '@/components/_core/element-config'
+import {
+  elementIconSizes,
+  elementRadius,
+  type ElementRadius,
+} from '@/components/_core/element-config'
 import type { IconPosition } from './types'
 
 type LabelOptions = {
@@ -35,9 +39,14 @@ export const getPaddingClass = (size: FieldSize, pos?: IconPosition) =>
       ? fieldPaddingsWithIconRight[size]
       : fieldPaddings[size]
 
-export const root = (fullWidth?: boolean, disabled?: boolean) =>
+export const root = (
+  fullWidth?: boolean,
+  disabled?: boolean,
+  rounded: ElementRadius = 'sm'
+) =>
   cn(
     'relative bg-ds-elevation-surface',
+    elementRadius[rounded],
     fullWidth && 'w-full',
     disabled && 'opacity-60'
   )
@@ -117,10 +126,12 @@ export const interactiveLayer = (disabled: boolean | undefined) =>
 export const fieldset = (
   state: FieldState,
   active?: boolean,
-  inputSize: FieldSize = 'md'
+  inputSize: FieldSize = 'md',
+  rounded: ElementRadius = 'sm'
 ) =>
   cn(
-    'min-w-[0%] absolute bottom-0 left-0 w-full rounded-sm pointer-events-none border transition-all duration-200 overflow-hidden',
+    'min-w-[0%] absolute bottom-0 left-0 w-full pointer-events-none border transition-all duration-200 overflow-hidden',
+    elementRadius[rounded],
     active ? '-top-1.5' : 'top-0',
     fieldHorizontalPadding[inputSize],
     fieldStateStyles[state].border

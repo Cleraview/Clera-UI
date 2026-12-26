@@ -48,6 +48,9 @@ const meta: Meta<typeof Drawer> = {
           },
         },
       },
+      fields: {
+        easing: { $self: { editor: 'cubicBezier' } },
+      },
     },
   },
   argTypes: {

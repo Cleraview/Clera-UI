@@ -150,6 +150,35 @@ A `ComboBox` combines a text input with a dropdown list, allowing users to selec
     </Canvas>
 
     The visual separator between consecutive groups is inserted by the shared `BaseComboBox` implementation and uses the `styles.separator` class in [src/components/form/combobox/styles.ts](src/components/form/combobox/styles.ts).
+
+    ## **Rounded**
+
+    Set `rounded` to change the corner radius. Use `full` for a pill that matches pill shaped toolbars and buttons.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ComboBoxStories.Rounded} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
+          import { ComboBox, type ComboBoxOption } from '@clera/ui'
+
+          const OPTIONS: ComboBoxOption[] = [
+            { value: 'id', label: 'Indonesia' },
+            { value: 'sg', label: 'Singapore' },
+            { value: 'us', label: 'United States' },
+          ]
+
+          const ComboBoxRoundedExample: FC = () => {
+            return <ComboBox label="Country" options={OPTIONS} rounded="full" />
+          }
+
+          export default ComboBoxRoundedExample
+        `} />
+      </Canvas.Source>
+    </Canvas>
   </div>
 
   <div>
@@ -158,7 +187,8 @@ A `ComboBox` combines a text input with a dropdown list, allowing users to selec
         { id: "default", label: "Default" },
         { id: "disabled-state", label: "Disabled State" },
         { id: "with-error", label: "With Error" },
-        { id: "grouping", label: "Grouping" }
+        { id: "grouping", label: "Grouping" },
+        { id: "rounded", label: "Rounded" }
       ]}
     />
   </div>

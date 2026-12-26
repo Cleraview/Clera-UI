@@ -139,6 +139,29 @@ A component for selecting dates and date ranges, built upon `react-day-picker`.
         `} />
       </Canvas.Source>
     </Canvas>
+
+    ## **Rounded**
+
+    Set `rounded` to change the corner radius. Use `full` for a pill that matches pill shaped toolbars and buttons.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={CalendarStories.Rounded} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source dark code={`
+          import type { FC } from 'react'
+          import { Calendar } from '@clera/ui'
+
+          const CalendarRoundedExample: FC = () => {
+            return <Calendar label="Start date" mode="single" rounded="full" />
+          }
+
+          export default CalendarRoundedExample
+        `} />
+      </Canvas.Source>
+    </Canvas>
   </div>
 
   <div>
@@ -147,7 +170,8 @@ A component for selecting dates and date ranges, built upon `react-day-picker`.
         { id: "single-date", label: "Single Date" },
         { id: "date-range", label: "Date Range" },
         { id: "multiple-dates", label: "Multiple Dates" },
-        { id: "controlled-example", label: "Controlled Example" }
+        { id: "controlled-example", label: "Controlled Example" },
+        { id: "rounded", label: "Rounded" }
       ]}
     />
   </div>

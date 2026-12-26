@@ -81,6 +81,40 @@ The `Select` component is a versatile dropdown menu that allows users to choose 
       </Canvas.Source>
     </Canvas>
 
+    ## **Rounded**
+    Set `rounded` to change the corner radius. Use `full` for a pill that matches pill shaped toolbars and buttons.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={SelectStories.Rounded} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
+          import { Select, type SelectOption } from '@clera/ui'
+
+          const OPTIONS: SelectOption[] = [
+            { value: 'option-1', label: 'Option 1' },
+            { value: 'option-2', label: 'Option 2' },
+            { value: 'option-3', label: 'Option 3' },
+          ]
+
+          const SelectRoundedExample: FC = () => {
+            return (
+              <Select
+                label="Option"
+                options={OPTIONS}
+                rounded="full"
+              />
+            )
+          }
+
+          export default SelectRoundedExample
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
     ## **Disabled**
     A select that is disabled and cannot be interacted with.
 

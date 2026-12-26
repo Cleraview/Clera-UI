@@ -79,6 +79,15 @@ const meta: Meta<typeof Input> = {
         defaultValue: { summary: 'md' },
       },
     },
+    rounded: {
+      control: 'select',
+      options: ['none', 'sm', 'md', 'full'],
+      description: 'Corner radius of the input. Use `full` for a pill shape.',
+      table: {
+        type: { summary: 'none | sm | md | full' },
+        defaultValue: { summary: 'sm' },
+      },
+    },
     readOnly: {
       control: 'boolean',
       description: 'Determines if the input is read-only',
@@ -222,6 +231,25 @@ export const Large: Story = {
   args: {
     inputSize: 'lg',
     label: 'Large',
+  },
+}
+
+export const Rounded: Story = {
+  render: args => (
+    <div className="flex flex-col gap-space-sm">
+      <Input {...args} rounded="none" label="No radius" />
+      <Input {...args} rounded="sm" label="Small radius" />
+      <Input {...args} rounded="md" label="Medium radius" />
+      <Input {...args} rounded="full" label="Pill" />
+    </div>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Set `rounded` to match the shape of nearby controls, for example `full` inside a pill toolbar.',
+      },
+    },
   },
 }
 

@@ -117,6 +117,16 @@ const meta: Meta<typeof ComboBox> = {
         defaultValue: { summary: 'md' },
       },
     },
+    rounded: {
+      control: 'select',
+      options: ['none', 'sm', 'md', 'full'],
+      description:
+        'Corner radius of the combobox. Use `full` for a pill shape.',
+      table: {
+        type: { summary: 'none | sm | md | full' },
+        defaultValue: { summary: 'sm' },
+      },
+    },
     disabled: {
       control: 'boolean',
       description: 'Determines if the combobox is disabled.',
@@ -217,6 +227,28 @@ export const WithForm: Story = {
   ),
   args: {
     options: countryOptions,
+  },
+}
+
+export const Rounded: Story = {
+  render: args => (
+    <div className="flex w-64 flex-col gap-space-sm">
+      <ComboBox {...args} rounded="none" label="No radius" />
+      <ComboBox {...args} rounded="sm" label="Small radius" />
+      <ComboBox {...args} rounded="md" label="Medium radius" />
+      <ComboBox {...args} rounded="full" label="Pill" />
+    </div>
+  ),
+  args: {
+    options: countryOptions,
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Set `rounded` to match the shape of nearby controls, for example `full` inside a pill toolbar.',
+      },
+    },
   },
 }
 

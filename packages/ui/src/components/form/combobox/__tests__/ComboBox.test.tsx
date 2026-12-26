@@ -54,4 +54,23 @@ describe('components/form/ComboBox', () => {
     expect(screen.getByText('Loading results...')).toBeInTheDocument()
     expect(screen.queryByText('No results found.')).not.toBeInTheDocument()
   })
+
+  it('rounds the combobox border and surface with the rounded prop', () => {
+    const { container } = render(
+      <ComboBox label="Plan" options={options} rounded="full" />
+    )
+    expect(container.querySelector('fieldset')).toHaveClass('rounded-full')
+    expect(container.firstElementChild).toHaveClass('rounded-full')
+  })
+
+  it('passes the rounded prop through the async combobox', () => {
+    const { container } = render(
+      <AsyncComboBox
+        label="City"
+        rounded="md"
+        loadOptions={() => new Promise(() => {})}
+      />
+    )
+    expect(container.querySelector('fieldset')).toHaveClass('rounded-md')
+  })
 })

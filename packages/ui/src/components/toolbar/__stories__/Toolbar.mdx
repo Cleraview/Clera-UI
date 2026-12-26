@@ -1,0 +1,451 @@
+import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
+import * as ToolbarStories from "./Toolbar.stories"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { CanvasControlsScene, EditorHeaderScene, GroupedToolsPreview, UngroupedToolsPreview } from "@/components/toolbar/__stories__/toolbarUsage"
+
+<Meta title="Components/Toolbar" of={ToolbarStories} />
+
+<DocTabs>
+# Toolbar
+
+A toolbar groups buttons and toggles that act on the same view, like zoom and grid controls over a canvas or text styles above an editor. It is one stop for the Tab key and the arrow keys move inside it.
+
+<DocTab id="examples" label="Examples">
+<DocsLayout>
+  <div>
+    ## **Basic Toolbar**
+
+    `Toolbar` holds the items. `Toolbar.Button` runs an action, `Toolbar.Toggle` turns something on or off and `Toolbar.Separator` splits the groups. An icon only item gets its name and tooltip from `label`.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ToolbarStories.Default} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
+          import { FiGrid, FiMaximize, FiMinus, FiPlus } from 'react-icons/fi'
+          import { Toolbar } from '@clera/ui'
+
+          const CanvasToolbar: FC = () => (
+            <Toolbar aria-label="Canvas">
+              <Toolbar.Button icon={<FiMinus />} label="Zoom out" shortcut="-" />
+              <Toolbar.Button label="Reset zoom">100%</Toolbar.Button>
+              <Toolbar.Button icon={<FiPlus />} label="Zoom in" shortcut="=" />
+              <Toolbar.Separator />
+              <Toolbar.Toggle icon={<FiGrid />} label="Grid" shortcut="G" />
+              <Toolbar.Button icon={<FiMaximize />} label="Fullscreen" shortcut="F" />
+            </Toolbar>
+          )
+
+          export default CanvasToolbar
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Variants**
+
+    `floating` raises the toolbar over content, `outline` sits on the page with a border and `plain` has no container for use inside a header.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ToolbarStories.Variants} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Toolbar aria-label="Canvas" variant="floating">...</Toolbar>
+          <Toolbar aria-label="Canvas" variant="outline">...</Toolbar>
+          <Toolbar aria-label="Canvas" variant="plain">...</Toolbar>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Radius**
+
+    `radius` sets the corners to `none`, `md` or `full`. The buttons inside follow the same shape.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ToolbarStories.Radius} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Toolbar aria-label="Canvas" radius="none">...</Toolbar>
+          <Toolbar aria-label="Canvas" radius="md">...</Toolbar>
+          <Toolbar aria-label="Canvas" radius="full">...</Toolbar>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Sizes**
+
+    `size` sets the button height. `md` is 32px and `sm` is 28px for tight spaces.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ToolbarStories.Sizes} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Toolbar aria-label="Canvas" size="sm">...</Toolbar>
+          <Toolbar aria-label="Canvas" size="md">...</Toolbar>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Toggle Groups**
+
+    `Toolbar.ToggleGroup` with `type="multiple"` holds options that stack, like bold and italic. With `type="single"` only one item stays on.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ToolbarStories.ToggleGroups} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
+          import { FiAlignCenter, FiAlignLeft, FiBold, FiItalic } from 'react-icons/fi'
+          import { Toolbar } from '@clera/ui'
+
+          const FormattingToolbar: FC = () => (
+            <Toolbar aria-label="Formatting">
+              <Toolbar.ToggleGroup type="multiple" aria-label="Text style">
+                <Toolbar.ToggleItem value="bold" icon={<FiBold />} label="Bold" shortcut="⌘B" />
+                <Toolbar.ToggleItem value="italic" icon={<FiItalic />} label="Italic" shortcut="⌘I" />
+              </Toolbar.ToggleGroup>
+              <Toolbar.Separator />
+              <Toolbar.ToggleGroup type="single" aria-label="Text alignment" defaultValue="left">
+                <Toolbar.ToggleItem value="left" icon={<FiAlignLeft />} label="Align left" />
+                <Toolbar.ToggleItem value="center" icon={<FiAlignCenter />} label="Align center" />
+              </Toolbar.ToggleGroup>
+            </Toolbar>
+          )
+
+          export default FormattingToolbar
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **With Menus**
+
+    `Toolbar.Menu` opens a menu from the toolbar, like the shape tools or the zoom level in a design tool. It takes the same `items` as `Dropdown` and calls `onSelect` with the `value` that was picked. Put it next to a tool to offer more versions of that tool.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ToolbarStories.WithMenus} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { useState, type FC } from 'react'
+          import { FiCircle, FiHash, FiMinus, FiMousePointer, FiSquare } from 'react-icons/fi'
+          import { Toolbar } from '@clera/ui'
+
+          const SHAPES = [
+            { value: 'rectangle', label: 'Rectangle', icon: FiSquare, shortcut: 'R' },
+            { value: 'ellipse', label: 'Ellipse', icon: FiCircle, shortcut: 'O' },
+            { value: 'line', label: 'Line', icon: FiMinus, shortcut: 'L' },
+          ]
+
+          const DesignToolbar: FC = () => {
+            const [tool, setTool] = useState('move')
+            const [shape, setShape] = useState(SHAPES[0])
+            const ShapeIcon = shape.icon
+
+            const pickShape = (value: string) => {
+              const nextShape = SHAPES.find(option => option.value === value)
+              if (!nextShape) return
+              setShape(nextShape)
+              setTool('shape')
+            }
+
+            return (
+              <Toolbar aria-label="Design tools" radius="full">
+                <Toolbar.ToggleGroup type="single" aria-label="Tool" value={tool} onValueChange={setTool}>
+                  <Toolbar.ToggleItem value="move" icon={<FiMousePointer />} label="Move" shortcut="V" />
+                  <Toolbar.ToggleItem value="frame" icon={<FiHash />} label="Frame" shortcut="F" />
+                  <Toolbar.ToggleItem value="shape" icon={<ShapeIcon />} label={shape.label} />
+                </Toolbar.ToggleGroup>
+                <Toolbar.Menu label="Shape tools" items={SHAPES} onSelect={pickShape} />
+                <Toolbar.Separator />
+                <Toolbar.Menu label="Zoom" items={[{ value: 'fit', label: 'Zoom to fit' }]}>
+                  100%
+                </Toolbar.Menu>
+              </Toolbar>
+            )
+          }
+
+          export default DesignToolbar
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Vertical**
+
+    `orientation="vertical"` stacks the items. The up and down arrows move between them and tooltips open to the side.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ToolbarStories.Vertical} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Toolbar aria-label="Canvas" orientation="vertical">...</Toolbar>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Placement**
+
+    `placement` pins the toolbar to an edge or corner of the nearest parent with `position: relative`. The `left` and `right` placements turn the toolbar vertical.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ToolbarStories.Placement} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <div className="relative h-64">
+            <Toolbar aria-label="Canvas" placement="bottom-center" radius="full">...</Toolbar>
+          </div>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **With Text**
+
+    Items with visible text do not need a `label`. `Toolbar.Link` goes to another page and still moves with the arrow keys.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ToolbarStories.WithText} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Toolbar aria-label="Document" variant="outline">
+            <Toolbar.Button>Undo</Toolbar.Button>
+            <Toolbar.Button>Redo</Toolbar.Button>
+            <Toolbar.Separator />
+            <Toolbar.Toggle defaultPressed>Preview</Toolbar.Toggle>
+            <Toolbar.Separator />
+            <Toolbar.Link href="/help">Help</Toolbar.Link>
+          </Toolbar>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "basic-toolbar", label: "Basic Toolbar" },
+        { id: "variants", label: "Variants" },
+        { id: "radius", label: "Radius" },
+        { id: "sizes", label: "Sizes" },
+        { id: "toggle-groups", label: "Toggle Groups" },
+        { id: "with-menus", label: "With Menus" },
+        { id: "vertical", label: "Vertical" },
+        { id: "placement", label: "Placement" },
+        { id: "with-text", label: "With Text" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    ## **Import**
+
+    <DocInfo
+      importStatement={`import { Toolbar } from '@clera/ui'`}
+      sourcePath={`components/toolbar`}
+    />
+
+    ## **API**
+
+    Below are the props for the `Toolbar` root:
+
+    <PropsTable />
+
+    ### **Toolbar.Button**
+
+    -   `icon` shows an icon before the text, or on its own.
+    -   `label` names an icon only button and shows in its tooltip. It is required when there is no text.
+    -   `shortcut` shows a key in the tooltip and sets `aria-keyshortcuts`. The toolbar does not listen for the key, so bind it in your app.
+
+    ### **Toolbar.Toggle**
+
+    -   Takes the same props as `Toolbar.Button`.
+    -   `pressed`, `defaultPressed` and `onPressedChange` hold the on or off state.
+
+    ### **Toolbar.ToggleGroup and Toolbar.ToggleItem**
+
+    -   `type` is `single` or `multiple`. `value`, `defaultValue` and `onValueChange` hold the selected items.
+    -   Give the group an `aria-label` that names the choice.
+    -   Each `Toolbar.ToggleItem` takes a `value` plus the `icon`, `label` and `shortcut` of a button.
+
+    ### **Toolbar.Menu**
+
+    -   `items` lists the menu items in the same shape as `Dropdown`, with `label`, `value`, `icon` and `shortcut`.
+    -   `label` names the trigger and shows in its tooltip. Text in `children` shows next to the chevron, like a zoom level.
+    -   `onSelect` is called with the `value` of the picked item. `align` lines the menu up with the trigger.
+
+    ### **Toolbar.Link and Toolbar.Separator**
+
+    -   `Toolbar.Link` takes `href` plus the `icon`, `label` and `shortcut` of a button.
+    -   `Toolbar.Separator` draws a line across the toolbar and turns with its orientation.
+
+    ## **Accessibility**
+
+    -   **Name**: give `Toolbar` an `aria-label`, or `aria-labelledby` pointing at a visible heading. Every icon only item needs a `label`.
+    -   **Keyboard**: Tab moves focus into the toolbar once and out again. The arrow keys move between items and wrap at the ends, and Home and End jump to the first and last item. Disabled items are skipped.
+    -   **Menus**: a menu trigger says it opens a menu and whether it is open. Enter, Space or the down arrow opens it, and Escape closes it and returns focus to the trigger.
+    -   **Tooltips**: a tooltip with the label and shortcut opens on hover and on keyboard focus, so people who use a keyboard see the same hint.
+    -   **State**: toggles report pressed and items in a single group report checked, and both change in color and background so state does not rely on color alone.
+    -   **Target size**: buttons are at least 28px, above the 24px minimum.
+
+    ## **FAQ**
+
+    ### **How do I make a shortcut work?**
+    `shortcut` only shows the key. Listen for it yourself and only while focus is inside your view, so the key does not clash with typing in a field.
+
+    <CodeBlock language="tsx" code={`
+        useEffect(() => {
+          const handleKey = (event: KeyboardEvent) => {
+            if (event.key === 'f') toggleFullscreen()
+          }
+          view.current?.addEventListener('keydown', handleKey)
+          return () => view.current?.removeEventListener('keydown', handleKey)
+        }, [])
+      `} />
+
+    ### **Why does placement do nothing?**
+    A placed toolbar is positioned against the nearest parent with `position: relative`. Add `relative` to the area it belongs to.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
+        { id: "api", label: "API" },
+        { id: "accessibility", label: "Accessibility" },
+        { id: "faq", label: "FAQ" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use a toolbar for a set of controls that act on the same thing and are used often.
+
+    -   Zoom, grid and fullscreen controls over a canvas or a map.
+    -   Text styles above an editor.
+    -   Actions on a selected file, like rename, share and delete.
+
+    ## **Where it fits**
+
+    ### **Canvas controls**
+
+    <UsageScene label="Design" title="Canvas controls" description="A floating pill toolbar pinned to the bottom of the canvas keeps zoom and view controls close without covering the work.">
+      <CanvasControlsScene />
+    </UsageScene>
+
+    ### **Editor header**
+
+    <UsageScene label="Docs" title="Editor header" description="A plain toolbar sits in the header of an editor and holds the text styles.">
+      <EditorHeaderScene />
+    </UsageScene>
+
+    ## **When not to use**
+
+    -   For one or two actions. Use `Button` on its own.
+    -   For links between pages. Use `Navigation Menu` or `Breadcrumb`.
+    -   For switching views. Use `Tabs`.
+
+    ## **Do and Don't**
+
+    ### **Group related tools**
+
+    <DoDont>
+      <Do caption="Group related tools and split the groups with separators.">
+        <GroupedToolsPreview />
+      </Do>
+      <Dont caption="Put unrelated tools in one row in no order. People have to read every icon to find one.">
+        <UngroupedToolsPreview />
+      </Dont>
+    </DoDont>
+
+    ## **Guidelines**
+
+    -   Keep the most used tools first and destructive ones last.
+    -   Use icons people already know and always give them a `label`.
+    -   Keep a floating toolbar to one row. Move rarely used tools into a menu.
+    -   Keep the same tools in the same order across the product.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "canvas-controls", label: "Canvas controls" },
+            { id: "editor-header", label: "Editor header" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "group-related-tools", label: "Group related tools" }
+          ]
+        },
+        { id: "guidelines", label: "Guidelines" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={ToolbarStories.Playground} />
+</DocTab>
+
+</DocTabs>

@@ -76,6 +76,15 @@ const meta: Meta<typeof MaskedInput> = {
         defaultValue: { summary: 'md' },
       },
     },
+    rounded: {
+      control: 'select',
+      options: ['none', 'sm', 'md', 'full'],
+      description: 'Corner radius of the input. Use `full` for a pill shape.',
+      table: {
+        type: { summary: 'none | sm | md | full' },
+        defaultValue: { summary: 'sm' },
+      },
+    },
     fullWidth: {
       control: 'boolean',
       description:

@@ -29,4 +29,11 @@ describe('components/form/combobox accessibility', () => {
     expect(trigger).toHaveAttribute('aria-invalid', 'true')
     expect(trigger).toHaveAttribute('aria-describedby', 'plan-error')
   })
+
+  it('has no violations as a pill with an error', async () => {
+    const { container } = render(
+      <ComboBox label="Plan" options={options} rounded="full" hasError />
+    )
+    expect(await axe(container)).toHaveNoViolations()
+  })
 })

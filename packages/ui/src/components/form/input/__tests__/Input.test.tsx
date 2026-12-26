@@ -131,4 +131,17 @@ describe('components/form/Input', () => {
     rerender(<Input id="password" label="Password" type="password" />)
     expect(screen.getByLabelText('Password')).toHaveAttribute('type', 'text')
   })
+
+  it('rounds the border and surface with the rounded prop', () => {
+    const { container } = render(
+      <Input id="search" label="Search" rounded="full" />
+    )
+    expect(container.querySelector('fieldset')).toHaveClass('rounded-full')
+    expect(container.firstElementChild).toHaveClass('rounded-full')
+  })
+
+  it('keeps the small radius by default', () => {
+    const { container } = render(<Input id="name" label="Name" />)
+    expect(container.querySelector('fieldset')).toHaveClass('rounded-sm')
+  })
 })

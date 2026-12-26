@@ -23,6 +23,7 @@ import {
 } from './_utils/mask-format'
 import { getMaskFromPreset, MaskPresetKey } from './_utils/mask-presets'
 import { type FieldSize } from '@/components/_core/field-config'
+import type { ElementRadius } from '@/components/_core/element-config'
 import { FormInputWrapper } from '../FormInputWrapper'
 
 export interface MaskedInputProps extends InputHTMLAttributes<HTMLInputElement> {
@@ -36,6 +37,7 @@ export interface MaskedInputProps extends InputHTMLAttributes<HTMLInputElement> 
   onBlur?: () => void
   fullWidth?: boolean
   inputSize?: FieldSize
+  rounded?: ElementRadius
   hasError?: boolean
   maxRawLength?: number
 }
@@ -55,6 +57,7 @@ export const MaskedInput = forwardRef<HTMLInputElement, MaskedInputProps>(
       placeholder: _placeholder,
       fullWidth,
       inputSize = 'md',
+      rounded = 'sm',
       disabled,
       value,
       hasError = false,
@@ -229,6 +232,7 @@ export const MaskedInput = forwardRef<HTMLInputElement, MaskedInputProps>(
         icon={autoIcon}
         iconPosition={resolvedIconPosition}
         fullWidth={fullWidth}
+        rounded={rounded}
       >
         <input
           id={inputId}

@@ -3,6 +3,7 @@
 import { forwardRef, ReactNode, useState } from 'react'
 import { FiCheck } from 'react-icons/fi'
 import { type FieldSize } from '@/components/_core/field-config'
+import type { ElementRadius } from '@/components/_core/element-config'
 import { BaseComboBox, ComboBoxItem, ComboBoxGroup } from './BaseComboBox'
 import { styles } from './styles'
 
@@ -22,6 +23,7 @@ export type ComboBoxProps = {
   disabled?: boolean
   required?: boolean
   inputSize?: FieldSize
+  rounded?: ElementRadius
   value?: string
   defaultValue?: string
   hasError?: boolean
@@ -46,6 +48,7 @@ export const ComboBox = forwardRef<HTMLButtonElement, ComboBoxProps>(
       readOnly,
       className,
       inputSize = 'md',
+      rounded = 'sm',
       value,
       hasError,
       'aria-describedby': ariaDescribedBy,
@@ -136,6 +139,7 @@ export const ComboBox = forwardRef<HTMLButtonElement, ComboBoxProps>(
         searchValue={search}
         onSearchChange={setSearch}
         inputSize={inputSize}
+        rounded={rounded}
         fullWidth={fullWidth}
         readOnly={readOnly}
         disabled={disabled}

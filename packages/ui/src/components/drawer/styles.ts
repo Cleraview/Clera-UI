@@ -9,7 +9,7 @@ export const styles = {
     'absolute flex flex-col bg-ds-elevation-surface text-body-md text-ds-default shadow-2xl outline-none',
   header: 'flex items-center gap-2 p-space-md border-b border-ds-default',
   closeButton:
-    'p-space-xs rounded-full hover:bg-ds-inverse-subtle-hovered/20 transition-colors cursor-pointer',
+    '-ms-space-xs p-space-xs rounded-full hover:bg-ds-inverse-subtle-hovered/20 transition-colors cursor-pointer',
   title: 'text-heading-md font-semibold text-ds-default',
   head: 'p-space-md border-b',
   contentBase: 'flex-1 overflow-auto p-space-md',

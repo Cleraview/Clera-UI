@@ -51,4 +51,11 @@ describe('components/form/select accessibility', () => {
     expect(trigger).toHaveAttribute('aria-invalid', 'true')
     expect(trigger).toHaveAttribute('aria-describedby', 'plan-error')
   })
+
+  it('has no violations for a pill select', async () => {
+    const { container } = render(
+      <Select label="Plan" options={options} value="team" rounded="full" />
+    )
+    expect(await axe(container)).toHaveNoViolations()
+  })
 })

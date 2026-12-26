@@ -1,0 +1,377 @@
+import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
+import * as TabsStories from "./Tabs.stories"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { RangeSwitchScene, SettingsSectionsScene, SiblingViewsPreview, StepsAsTabsPreview } from "@/components/tabs/__stories__/tabsUsage"
+
+<Meta title="Components/Navigation/Tabs" of={TabsStories} />
+
+<DocTabs>
+# Tabs
+
+Tabs switch between views of the same content. Use them with a panel for each tab, or as a list on its own to pick one option, like a segmented control.
+
+<DocTab id="examples" label="Examples">
+<DocsLayout>
+  <div>
+    ## **Basic Tabs**
+
+    `Tabs` holds the state, `Tabs.List` holds the tabs and each `Tabs.Panel` shows the content for the tab with the same `value`.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={TabsStories.Default} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
+          import { Tabs } from '@clera/ui'
+
+          const ProjectTabs: FC = () => (
+            <Tabs defaultValue="overview">
+              <Tabs.List aria-label="Project">
+                <Tabs.Tab value="overview">Overview</Tabs.Tab>
+                <Tabs.Tab value="activity">Activity</Tabs.Tab>
+                <Tabs.Tab value="settings">Settings</Tabs.Tab>
+              </Tabs.List>
+              <Tabs.Panel value="overview">Three tasks are due this week.</Tabs.Panel>
+              <Tabs.Panel value="activity">Mia closed two issues.</Tabs.Panel>
+              <Tabs.Panel value="settings">Only admins can rename the project.</Tabs.Panel>
+            </Tabs>
+          )
+
+          export default ProjectTabs
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Segmented**
+
+    `variant="segmented"` puts the tabs on a track and raises the selected one.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={TabsStories.Segmented} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Tabs defaultValue="overview" variant="segmented">
+            ...
+          </Tabs>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **List Only**
+
+    Give `Tabs.List` its own `value` and `onValueChange`, or a `defaultValue`, and use it without `Tabs` or panels. It picks one option and screen readers announce it as a group of options.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={TabsStories.ListOnly} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { useState, type FC } from 'react'
+          import { Tabs } from '@clera/ui'
+
+          const ThemePicker: FC = () => {
+            const [theme, setTheme] = useState('system')
+            return (
+              <Tabs.List
+                aria-label="Color theme"
+                variant="segmented"
+                value={theme}
+                onValueChange={setTheme}
+              >
+                <Tabs.Tab value="light">Light</Tabs.Tab>
+                <Tabs.Tab value="dark">Dark</Tabs.Tab>
+                <Tabs.Tab value="system">System</Tabs.Tab>
+              </Tabs.List>
+            )
+          }
+
+          export default ThemePicker
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **With Icons**
+
+    `icon` adds an icon before the label. Icons are hidden from screen readers, so the label still names the tab.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={TabsStories.WithIcons} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Tabs.Tab value="overview" icon={<FiGrid />}>Overview</Tabs.Tab>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Icon Only**
+
+    A tab without a label needs an `aria-label` that says what it shows.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={TabsStories.IconOnly} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Tabs.List aria-label="Layout" variant="segmented" defaultValue="grid">
+            <Tabs.Tab value="grid" icon={<FiGrid />} aria-label="Grid" />
+            <Tabs.Tab value="list" icon={<FiList />} aria-label="List" />
+          </Tabs.List>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Sizes**
+
+    `size` sets the text and height. `md` is the default and `sm` fits toolbars.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={TabsStories.Sizes} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Tabs defaultValue="overview" variant="segmented" size="sm">...</Tabs>
+          <Tabs defaultValue="overview" variant="segmented" size="md">...</Tabs>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Full Width**
+
+    `fullWidth` stretches the list and shares the width between the tabs.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={TabsStories.FullWidth} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Tabs defaultValue="overview" variant="segmented" fullWidth>...</Tabs>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Disabled**
+
+    A disabled tab stays in place so the layout does not jump, but it cannot be selected and the arrow keys skip it.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={TabsStories.Disabled} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Tabs.Tab value="settings" disabled>Settings</Tabs.Tab>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "basic-tabs", label: "Basic Tabs" },
+        { id: "segmented", label: "Segmented" },
+        { id: "list-only", label: "List Only" },
+        { id: "with-icons", label: "With Icons" },
+        { id: "icon-only", label: "Icon Only" },
+        { id: "sizes", label: "Sizes" },
+        { id: "full-width", label: "Full Width" },
+        { id: "disabled", label: "Disabled" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    ## **Import**
+
+    <DocInfo
+      importStatement={`import { Tabs } from '@clera/ui'`}
+      sourcePath={`components/tabs`}
+    />
+
+    ## **API**
+
+    Below are the props for the `Tabs` root:
+
+    <PropsTable />
+
+    ### **Tabs.List**
+
+    -   `aria-label` or `aria-labelledby` names the list. It is required.
+    -   `variant`, `size` and `fullWidth` override the values from `Tabs`.
+    -   `value`, `defaultValue` and `onValueChange` turn it into a list on its own, without panels.
+
+    ### **Tabs.Tab**
+
+    -   `value` links the tab to its panel, or is the value it reports as a list on its own.
+    -   `icon` shows an icon before the label.
+    -   `disabled` keeps the tab visible but stops it from being selected.
+
+    ### **Tabs.Panel**
+
+    -   `value` matches the tab that shows it.
+    -   `forceMount` keeps the panel in the page while it is hidden, for content that must keep its state.
+
+    ## **Accessibility**
+
+    -   **Name**: give `Tabs.List` an `aria-label`, or `aria-labelledby` pointing at a visible heading. Icon only tabs need their own `aria-label`.
+    -   **With panels**: the list is a tab list. Each panel is named by its tab, and Tab moves from the selected tab into the panel.
+    -   **List on its own**: it is a group of options, because tabs without panels would tell screen readers there is content that is not there.
+    -   **Keyboard**: the arrow keys move between tabs and wrap at the ends. With panels, Home and End jump to the first and last tab. Disabled tabs are skipped.
+    -   **State**: the selected tab changes in text color and in its bar or raised track, so it does not rely on color alone.
+
+    ## **FAQ**
+
+    ### **How do I keep the selected tab in the URL?**
+    Control the tabs with `value` and `onValueChange`, and read and write the value from your router.
+
+    <CodeBlock language="tsx" code={`
+        const [tab, setTab] = useState(searchParams.get('tab') ?? 'overview')
+
+        <Tabs value={tab} onValueChange={setTab}>...</Tabs>
+      `} />
+
+    ### **Should a tab select on focus?**
+    By default a tab is selected as soon as it gets focus. If a panel is slow to render, set `activationMode="manual"` so people choose with Enter or Space.
+
+    ### **When should I use the list on its own?**
+    When the choice changes a view on the same screen, like a date range or a layout. Use a Radio Group when the choice is saved with a form.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
+        { id: "api", label: "API" },
+        { id: "accessibility", label: "Accessibility" },
+        { id: "faq", label: "FAQ" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use tabs to switch between views of the same thing without leaving the page.
+
+    -   Sections of a settings page, like General, Members and Billing.
+    -   Filters of one list, like Open, Paid and Overdue invoices.
+    -   A small choice that changes a view, like Day, Week and Month.
+
+    ## **Where it fits**
+
+    ### **Settings sections**
+
+    <UsageScene label="Workspace" title="Settings sections" description="Each tab holds one group of settings, and the panel below changes with it.">
+      <SettingsSectionsScene />
+    </UsageScene>
+
+    ### **Range switch**
+
+    <UsageScene label="Calendar" title="Range switch" description="A segmented list on its own changes the range of the numbers next to it.">
+      <RangeSwitchScene />
+    </UsageScene>
+
+    ## **When not to use**
+
+    -   For steps that must happen in order. Use `Progress` to show the steps.
+    -   For links to other pages. Use `Navigation Menu` or `Breadcrumb`.
+    -   For a choice that is saved with a form. Use `RadioGroup` or `Select`.
+
+    ## **Do and Don't**
+
+    ### **Views, not steps**
+
+    <DoDont>
+      <Do caption="Use tabs for views people can visit in any order.">
+        <SiblingViewsPreview />
+      </Do>
+      <Dont caption="Use tabs for steps. People can jump ahead and skip what is required.">
+        <StepsAsTabsPreview />
+      </Dont>
+    </DoDont>
+
+    ## **Guidelines**
+
+    -   Keep labels to one or two words and start each with a capital letter.
+    -   Use between two and seven tabs. With more, try a select or split the page.
+    -   Keep the tabs in the same order every time the page loads.
+    -   Select the most used tab first.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "settings-sections", label: "Settings sections" },
+            { id: "range-switch", label: "Range switch" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "views-not-steps", label: "Views, not steps" }
+          ]
+        },
+        { id: "guidelines", label: "Guidelines" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={TabsStories.Playground} />
+</DocTab>
+
+</DocTabs>
