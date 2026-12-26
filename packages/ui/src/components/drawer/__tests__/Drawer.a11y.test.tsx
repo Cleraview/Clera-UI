@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import { useState } from 'react'
 import Drawer from '@/components/drawer'
-import { axe } from '@/test-utils/axe'
+import { axe } from '@test-utils/axe'
 
 jest.setTimeout(20000)
 

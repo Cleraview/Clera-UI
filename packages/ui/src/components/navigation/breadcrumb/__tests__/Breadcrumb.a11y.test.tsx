@@ -1,6 +1,6 @@
 import { render } from '@testing-library/react'
 import { Breadcrumb } from '@/components/navigation/breadcrumb'
-import { axe } from '@/test-utils/axe'
+import { axe } from '@test-utils/axe'
 
 describe('components/breadcrumb accessibility', () => {
   it('has no violations for a breadcrumb', async () => {

@@ -1,5 +1,5 @@
-import { groupPages } from '../groupPages'
-import type { LandingPage } from '../landingEntries'
+import { groupPages } from '@/blocks/landing/_utils/groupPages'
+import type { LandingPage } from '@/blocks/landing/_utils/landingEntries'
 
 const page = (name: string, category: string): LandingPage => ({
   id: name,

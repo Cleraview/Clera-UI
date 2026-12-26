@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { RotatingText } from '@/components/animate'
-import { axe } from '@/test-utils/axe'
+import { axe } from '@test-utils/axe'
 
 describe('components/RotatingText accessibility', () => {
   it('names a heading with one stable phrase', async () => {

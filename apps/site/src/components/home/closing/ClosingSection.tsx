@@ -17,10 +17,7 @@ export const ClosingSection: React.FC = () => {
       aria-labelledby="closing-title"
       className={cn('relative overflow-hidden bg-ds-elevation-surface', WASH)}
     >
-      <Reveal
-        offset={80}
-        className="mx-auto flex max-w-6xl flex-col items-center px-space-md py-24 text-center lg:py-32"
-      >
+      <Reveal className="mx-auto flex max-w-6xl flex-col items-center px-space-md py-space-xl text-center md:py-24 lg:py-32">
         <h2
           id="closing-title"
           className="mp-anim mp-rise max-w-3xl text-heading-4xl leading-[1.05] text-ds-default"

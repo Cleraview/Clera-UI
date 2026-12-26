@@ -8,7 +8,7 @@ import {
   popularGroups,
   sampleGroups,
 } from '@/components/search-dialog/__stories__/searchDialogSample'
-import { axe } from '@/test-utils/axe'
+import { axe } from '@test-utils/axe'
 
 jest.setTimeout(20000)
 

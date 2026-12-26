@@ -25,15 +25,3 @@ const toItem = ({ status, children, ...item }: DocNavItem): TreeNavItem => {
 
 export const toTreeSections = (sections: DocNavSection[]): TreeNavSection[] =>
   sections.map(section => ({ ...section, items: section.items.map(toItem) }))
-
-export const findLabel = (
-  items: readonly DocNavItem[],
-  href: string
-): string | undefined => {
-  for (const item of items) {
-    if (item.href === href) return item.label
-    const inner = item.children && findLabel(item.children, href)
-    if (inner) return inner
-  }
-  return undefined
-}

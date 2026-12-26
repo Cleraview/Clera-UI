@@ -1,6 +1,6 @@
 import { act, render } from '@testing-library/react'
 import { Tooltip } from '@/components/tooltip/Tooltip'
-import { axe } from '@/test-utils/axe'
+import { axe } from '@test-utils/axe'
 
 beforeAll(() => {
   global.ResizeObserver = class {

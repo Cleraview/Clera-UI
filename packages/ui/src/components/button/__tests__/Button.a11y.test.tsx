@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react'
 import { FiDownload } from 'react-icons/fi'
 import { SiDropbox } from 'react-icons/si'
 import { Button } from '@/components/button'
-import { axe } from '@/test-utils/axe'
+import { axe } from '@test-utils/axe'
 
 describe('components/button accessibility', () => {
   it('has no violations for a text button', async () => {

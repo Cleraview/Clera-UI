@@ -10,7 +10,7 @@ import { CursorArea } from './CursorArea'
 import { RotatingDemo } from './RotatingDemo'
 import { DOT_GRID } from '~/utils/patterns'
 
-type Status = 'New' | 'Improved'
+type Status = 'Added' | 'Improved'
 
 interface Update {
   date: string
@@ -32,7 +32,7 @@ const UPDATES: Update[] = [
   {
     date: 'Dec 22',
     dateTime: '2026-12-22',
-    status: 'New',
+    status: 'Added',
     title: 'Navigation menu with a mega layout',
     body: 'Data and compound APIs, rich mega panels and a mobile drawer, all reachable by keyboard.',
     href: docHref('Components/Navigation/Menu'),
@@ -40,7 +40,7 @@ const UPDATES: Update[] = [
   {
     date: 'Dec 22',
     dateTime: '2026-12-22',
-    status: 'New',
+    status: 'Added',
     title: 'useCopyToClipboard',
     body: 'One hook behind every copy button, with a shared live region so screen readers hear the result.',
     href: docHref('Hooks/Clipboard/useCopyToClipboard'),
@@ -56,16 +56,16 @@ const UPDATES: Update[] = [
   {
     date: 'Dec 17',
     dateTime: '2026-12-17',
-    status: 'New',
+    status: 'Added',
     title: 'TagInput',
     body: 'Turn typed or pasted values into removable tags, with full keyboard editing.',
     href: docHref('Components/Form/Tag Input'),
   },
 ]
 
-const BADGE: Record<Status, 'outlineSuccess' | 'outlineInfo'> = {
-  New: 'outlineSuccess',
-  Improved: 'outlineInfo',
+const BADGE: Record<Status, 'success' | 'info'> = {
+  Added: 'success',
+  Improved: 'info',
 }
 
 const DOTS = cn(DOT_GRID, 'bg-size-[16px_16px]')
@@ -75,8 +75,11 @@ const LINK =
 
 const STRETCH = 'after:absolute after:inset-0 after:content-[""]'
 
-const StatusBadge: React.FC<{ status: Status }> = ({ status }) => (
-  <Badge variant={BADGE[status]} rounded="full" size="sm">
+const StatusBadge: React.FC<{ status: Status; className?: string }> = ({
+  status,
+  className,
+}) => (
+  <Badge variant={BADGE[status]} rounded="full" size="sm" className={className}>
     {status}
   </Badge>
 )
@@ -110,8 +113,8 @@ const Featured: React.FC = () => (
     </h3>
     <p className="mt-space-sm text-body-lg text-ds-subtle">{FEATURED.body}</p>
     <div className="mt-auto flex items-center gap-space-sm pt-space-lg">
-      <StatusBadge status="New" />
-      {FEATURED.href ? null : <ComingSoonBadge />}
+      <StatusBadge status="Added" />
+      {FEATURED.href ? null : <ComingSoonBadge variant="light" />}
       <span aria-hidden className="size-1 rounded-full bg-ds-neutral-bold" />
       <time
         dateTime={FEATURED.dateTime}
@@ -129,13 +132,12 @@ const Ledger: React.FC = () => (
       <Reveal
         as="li"
         key={update.title}
-        offset={40}
         data-cursor-target
-        className="group/row relative grid grid-cols-[4.5rem_1fr] gap-space-md border-t border-ds-default py-space-lg first:border-t-0 first:pt-0 sm:grid-cols-[5.5rem_1fr]"
+        className="group/row relative grid grid-cols-1 gap-space-md border-t border-ds-default py-space-lg first:border-t-0 first:pt-0 sm:grid-cols-[5.5rem_1fr]"
       >
         <time
           dateTime={update.dateTime}
-          className="mp-anim mp-rise pt-0.5 font-mono text-label-sm text-ds-subtle"
+          className="mp-anim mp-rise pt-0.5 font-mono text-label-sm text-ds-subtle max-sm:hidden"
           style={{ '--mp-delay': `${index * 80}ms` } as React.CSSProperties}
         >
           {update.date}
@@ -146,7 +148,7 @@ const Ledger: React.FC = () => (
             { '--mp-delay': `${index * 80 + 40}ms` } as React.CSSProperties
           }
         >
-          <StatusBadge status={update.status} />
+          <StatusBadge status={update.status} className="self-start" />
           <h3 className="text-heading-lg text-ds-default">
             <Link
               href={update.href}
@@ -159,6 +161,15 @@ const Ledger: React.FC = () => (
             <p className="-translate-y-1 overflow-hidden text-body-md text-ds-subtle opacity-0 transition-[opacity,translate] duration-300 ease-out group-focus-within/row:translate-y-0 group-focus-within/row:opacity-100 group-hover/row:translate-y-0 group-hover/row:opacity-100 motion-reduce:transition-none [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100">
               {update.body}
             </p>
+          </div>
+          <div className="mt-space-xs flex items-center gap-space-sm sm:hidden">
+            <span aria-hidden className="w-6 border-t border-ds-default" />
+            <time
+              dateTime={update.dateTime}
+              className="font-mono text-label-sm text-ds-subtle"
+            >
+              {update.date}
+            </time>
           </div>
         </div>
       </Reveal>
@@ -174,11 +185,8 @@ export const WhatsNewSection: React.FC = () => (
     data-theme="dark"
     className="bg-ds-elevation-surface-sunken text-ds-default"
   >
-    <div className="mx-auto max-w-6xl px-space-md py-24 lg:py-32">
-      <Reveal
-        offset={80}
-        className="flex flex-col gap-space-lg lg:flex-row lg:items-end lg:justify-between"
-      >
+    <div className="mx-auto max-w-6xl px-space-md py-space-xl md:py-24 lg:py-32">
+      <Reveal className="flex flex-col gap-space-lg lg:flex-row lg:items-end lg:justify-between">
         <div>
           <p className="mp-anim mp-rise flex items-center gap-space-xs text-label-sm tracking-[0.12em] text-ds-subtle uppercase">
             <span aria-hidden className="size-1.5 bg-ds-neutral-bold" />
@@ -208,7 +216,7 @@ export const WhatsNewSection: React.FC = () => (
         </div>
       </Reveal>
       <div className="mt-space-2xl grid gap-space-2xl lg:grid-cols-2 lg:gap-0">
-        <Reveal offset={60} className="lg:pr-16">
+        <Reveal className="lg:pr-16">
           <div className="mp-anim mp-rise h-full">
             <Featured />
           </div>

@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import { FiFile } from 'react-icons/fi'
 import { Command, CommandMenu } from '@/components/command'
-import { axe } from '@/test-utils/axe'
+import { axe } from '@test-utils/axe'
 
 jest.setTimeout(20000)
 

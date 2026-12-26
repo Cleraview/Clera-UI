@@ -1,0 +1,36 @@
+@media (prefers-reduced-motion: no-preference) {
+  .drawer-char {
+    display: inline-block;
+    animation: drawer-char-in 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(240ms + var(--menu-i, 0) * 60ms + var(--char-i, 0) * 14ms);
+  }
+
+  .drawer-label[data-state='closed'] .drawer-char {
+    animation: drawer-out 180ms cubic-bezier(0.4, 0, 1, 1) both;
+    animation-delay: calc(40ms + var(--menu-i, 0) * 30ms + var(--char-i, 0) * 5ms);
+  }
+
+  .drawer-action {
+    animation: site-rise 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(600ms + var(--action-i, 0) * 80ms);
+  }
+
+  .drawer-action[data-closing] {
+    animation: drawer-out 180ms cubic-bezier(0.4, 0, 1, 1) both;
+    animation-delay: calc(190ms + var(--action-i, 0) * 30ms);
+  }
+}
+
+@keyframes drawer-char-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.6em);
+  }
+}
+
+@keyframes drawer-out {
+  to {
+    opacity: 0;
+    transform: translateY(0.4em);
+  }
+}

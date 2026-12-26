@@ -34,6 +34,19 @@ describe('components/form/Input', () => {
     expect(input).toHaveValue('test@example.com')
   })
 
+  it('moves the label when a controlled value changes from outside', () => {
+    const { rerender } = render(<Input id="query" label="Query" value="" />)
+    const label = () => screen.getByText('Query', { selector: 'label' })
+    const empty = label().className
+
+    rerender(<Input id="query" label="Query" value="chart" />)
+    const filled = label().className
+    expect(filled).not.toBe(empty)
+
+    rerender(<Input id="query" label="Query" value="" />)
+    expect(label().className).toBe(empty)
+  })
+
   it('resets label position on blur when input is empty', () => {
     render(<Input id="email" label="Email" />)
 

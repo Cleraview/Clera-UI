@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { Select } from '@/components/form/select'
-import { axe } from '@/test-utils/axe'
+import { axe } from '@test-utils/axe'
 
 describe('components/form/select accessibility', () => {
   it('has no violations for a labeled select', async () => {

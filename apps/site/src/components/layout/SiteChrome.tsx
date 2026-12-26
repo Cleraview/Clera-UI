@@ -1,6 +1,5 @@
 'use client'
 
-import { usePathname } from 'next/navigation'
 import type React from 'react'
 import { ThemeProvider } from '@clera/ui/theme'
 import {
@@ -9,15 +8,12 @@ import {
   CookieBanner,
   CookiePreferences,
 } from '~/components/consent'
-import { AnnouncementBar } from '~/components/layout/AnnouncementBar'
-import { SiteFooter } from '~/components/layout/SiteFooter'
-import { SiteNav } from '~/components/layout/SiteNav'
-import { isDocsPath } from '~/content/sections'
+import { SiteChromeProvider } from '~/contexts/SiteChromeContext'
+import { SiteFrame } from '~/components/layout/SiteFrame'
 
 export const SiteChrome: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
-  const docs = isDocsPath(usePathname())
   return (
     <ThemeProvider>
       <ConsentProvider>
@@ -27,10 +23,9 @@ export const SiteChrome: React.FC<{ children: React.ReactNode }> = ({
         >
           Skip to content
         </a>
-        <AnnouncementBar />
-        <SiteNav />
-        <div className="flex-1">{children}</div>
-        {!docs && <SiteFooter />}
+        <SiteChromeProvider>
+          <SiteFrame>{children}</SiteFrame>
+        </SiteChromeProvider>
         <CookieBanner />
         <CookiePreferences />
         <Analytics />

@@ -1,6 +1,6 @@
 import { render } from '@testing-library/react'
 import { TreeNav } from '@/components/navigation/tree-nav'
-import { axe } from '@/test-utils/axe'
+import { axe } from '@test-utils/axe'
 import { sections } from '../__stories__/treeNavSample'
 
 describe('components/tree-nav accessibility', () => {

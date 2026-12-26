@@ -146,22 +146,21 @@ export const BaseComboBox = forwardRef<HTMLButtonElement, BaseComboBoxProps>(
       })
     })()
 
-    const hasAnyItems = (nodes: ReactNode): boolean => {
+    const contains = (nodes: ReactNode, type: unknown): boolean => {
       let found = false
       Children.forEach(nodes, node => {
-        if (found) return
-        if (!isValidElement(node)) return
-        if (node.type === ComboBoxItem) {
+        if (found || !isValidElement(node)) return
+        if (node.type === type) {
           found = true
           return
         }
         const childNodes = (node.props as { children?: ReactNode })?.children
-        if (childNodes) {
-          if (hasAnyItems(childNodes)) found = true
-        }
+        if (childNodes && contains(childNodes, type)) found = true
       })
       return found
     }
+
+    const loading = contains(children, ComboBoxLoading)
 
     return (
       <FormInputWrapper
@@ -254,9 +253,8 @@ export const BaseComboBox = forwardRef<HTMLButtonElement, BaseComboBoxProps>(
                   aria-label={`Search ${label}`}
                 />
                 <CommandList className={styles.commandList}>
-                  {hasAnyItems(children) ? (
-                    renderedChildren
-                  ) : (
+                  {renderedChildren}
+                  {!loading && (
                     <CommandEmpty className={styles.empty}>
                       {empty ?? emptyMessage ?? 'No results found.'}
                     </CommandEmpty>

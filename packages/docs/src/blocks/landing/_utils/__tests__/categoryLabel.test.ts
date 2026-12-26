@@ -1,5 +1,5 @@
-import { categoryLabel } from '../categoryLabel'
-import { categorySlug } from '../categorySlug'
+import { categoryLabel } from '@/blocks/landing/_utils/categoryLabel'
+import { categorySlug } from '@/blocks/landing/_utils/categorySlug'
 
 describe('categoryLabel', () => {
   it('turns a slug into a sentence case label', () => {

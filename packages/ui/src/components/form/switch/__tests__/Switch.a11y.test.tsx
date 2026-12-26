@@ -1,6 +1,6 @@
 import { render } from '@testing-library/react'
 import { Switch } from '@/components/form/switch'
-import { axe } from '@/test-utils/axe'
+import { axe } from '@test-utils/axe'
 
 describe('components/form/switch accessibility', () => {
   it('has no violations with an aria-label', async () => {

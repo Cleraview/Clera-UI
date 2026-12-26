@@ -1,9 +1,9 @@
 import { docsHref } from '@/utils/docsLinks'
 import type { DocStatus } from '@/utils/status'
 import type { StoryIndex, StoryIndexEntry } from '@/utils/storyIndex'
-import { OTHER_CATEGORY } from './categoryLabel'
-import { categorySlug } from './categorySlug'
-import { landingStatus } from './landingStatus'
+import { OTHER_CATEGORY } from '@/blocks/landing/_utils/categoryLabel'
+import { categorySlug } from '@/blocks/landing/_utils/categorySlug'
+import { landingStatus } from '@/blocks/landing/_utils/landingStatus'
 
 export interface LandingPage {
   id: string
@@ -19,7 +19,7 @@ export interface LandingPage {
 const CATEGORY_TAG = 'category:'
 export const HIDDEN_TAG = 'no-landing'
 
-const overviewTitles = (group: string) =>
+export const overviewTitles = (group: string) =>
   new Set([group, `${group} Index`, `${group}/Overview`])
 
 const categoryOf = (entry: StoryIndexEntry, group: string) => {
@@ -39,15 +39,20 @@ const preferDocs = (entries: StoryIndexEntry[]) => {
   return [...byTitle.values()]
 }
 
+const depthOf = (title: string, group: string) =>
+  title.slice(group.length + 1).split('/').length
+
 export const landingEntries = (
   index: StoryIndex,
-  group: string
+  group: string,
+  depth = Infinity
 ): LandingPage[] => {
   const skip = overviewTitles(group)
   const entries = Object.values(index.entries).filter(
     entry =>
       entry.title.startsWith(`${group}/`) &&
       !skip.has(entry.title) &&
+      depthOf(entry.title, group) <= depth &&
       !entry.tags?.includes(HIDDEN_TAG)
   )
   return preferDocs(entries).map(entry => ({

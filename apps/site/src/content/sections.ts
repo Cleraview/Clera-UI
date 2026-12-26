@@ -19,5 +19,7 @@ export const sections: SiteSection[] = pages.reduce<SiteSection[]>(
 
 export const startHref = docHref('Getting Started')
 
-export const isDocsPath = (pathname: string) =>
-  pages.some(page => pathname.startsWith(`/${page.slug}`))
+export const isDocsPath = (pathname: string) => {
+  const path = pathname.replace(/\/+$/, '')
+  return pages.some(page => path === `/${page.slug}`)
+}

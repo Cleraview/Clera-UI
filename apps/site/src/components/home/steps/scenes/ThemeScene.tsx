@@ -112,7 +112,7 @@ const AppView: React.FC<{
         <p className="text-heading-md">Settings</p>
         <span
           data-demo-target="theme"
-          className="mr-8 flex size-8 items-center justify-center rounded-full border border-ds-default text-ds-subtle sm:mr-10"
+          className="flex size-8 items-center justify-center rounded-full border border-ds-default text-ds-subtle sm:mr-10"
         >
           {theme === 'light' ? (
             <FiSun className="size-4" />
@@ -121,8 +121,8 @@ const AppView: React.FC<{
           )}
         </span>
       </div>
-      <div className="flex flex-col gap-space-lg p-space-md sm:p-space-lg">
-        <div className="flex items-center justify-between gap-space-md pr-8 sm:pr-10">
+      <div className="flex flex-col gap-space-sm p-space-md sm:gap-space-lg sm:p-space-lg">
+        <div className="flex items-center justify-between gap-space-md sm:pr-10">
           <p className="text-heading-sm">Notifications</p>
           {state.saved && (
             <Badge
@@ -136,7 +136,9 @@ const AppView: React.FC<{
           )}
         </div>
         <div className="flex flex-col gap-space-md">
-          <Switch label="Product updates" checked />
+          <div className="max-sm:hidden">
+            <Switch label="Product updates" checked />
+          </div>
           <div data-demo-target="digest" className="w-fit">
             <Switch label="Weekly digest" checked={state.digest} />
           </div>
@@ -144,8 +146,8 @@ const AppView: React.FC<{
             <Switch label="Mentions" checked />
           </div>
         </div>
-        <div className="flex flex-wrap items-center gap-space-xs">
-          <span className="mr-space-xs text-label-sm text-ds-subtle">
+        <div className="flex flex-col items-start gap-space-xs sm:flex-row sm:flex-wrap sm:items-center">
+          <span className="text-label-sm text-ds-subtle sm:mr-space-xs">
             Accent
           </span>
           {TOKENS.map(token => (
@@ -189,7 +191,7 @@ export const ThemeScene: React.FC<SceneProps> = ({ running }) => {
       <div
         className={cn(
           WINDOW,
-          'top-14 -right-10 -bottom-10 left-[5%] sm:left-[8%]'
+          'top-14 right-[5%] -bottom-10 left-[5%] sm:-right-10 sm:left-[8%]'
         )}
       >
         <WindowBar title="Settings" icon={FiSettings} />

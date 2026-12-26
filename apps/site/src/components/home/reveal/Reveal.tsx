@@ -1,41 +1,46 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 import type React from 'react'
 import { cn } from '@clera/ui/utils'
-import { ScrollTrigger, useGSAP } from '~/utils/gsap'
+import { gsap, ScrollTrigger, useGSAP } from '~/utils/gsap'
 
 export interface RevealProps extends React.HTMLAttributes<HTMLElement> {
   as?: 'section' | 'div' | 'li'
-  offset?: number
 }
+
+const START = 'top 85%'
 
 export const Reveal: React.FC<RevealProps> = ({
   as: Tag = 'div',
-  offset = 120,
   className,
   children,
   ...props
 }) => {
   const ref = useRef<HTMLElement>(null)
-  const [inView, setInView] = useState(false)
 
   useGSAP(
     () => {
-      ScrollTrigger.create({
-        trigger: ref.current,
-        start: `top bottom-=${offset}`,
+      const items = gsap.utils.toArray<HTMLElement>(
+        '.mp-anim:not([data-inview])',
+        ref.current
+      )
+      if (items.length === 0) return
+      ScrollTrigger.batch(items, {
+        start: START,
+        end: 'max',
         once: true,
-        onEnter: () => setInView(true),
+        onEnter: batch => {
+          batch.forEach(item => item.setAttribute('data-inview', ''))
+        },
       })
     },
-    { scope: ref, dependencies: [offset] }
+    { scope: ref, dependencies: [children], revertOnUpdate: true }
   )
 
   return (
     <Tag
       ref={ref as React.Ref<HTMLDivElement & HTMLLIElement>}
-      data-inview={inView || undefined}
       className={cn('reveal', className)}
       {...props}
     >
