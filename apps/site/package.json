@@ -8,7 +8,7 @@
     "dev": "node scripts/dev.mjs",
     "build": "node scripts/build.mjs",
     "start": "node scripts/start.mjs",
-    "test": "jest",
+    "test": "pnpm content && jest",
     "type-check": "pnpm content && tsc --noEmit --incremental --tsBuildInfoFile node_modules/.cache/tsc/tsbuildinfo",
     "lighthouse": "pnpm lighthouse:mobile && pnpm lighthouse:desktop",
     "lighthouse:mobile": "lhci autorun --config=lighthouserc.cjs",
