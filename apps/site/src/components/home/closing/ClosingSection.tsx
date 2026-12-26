@@ -5,7 +5,7 @@ import { Button } from '@clera/ui'
 import { cn } from '@clera/ui/utils'
 import { InstallCommand } from '~/components/home/hero/InstallCommand'
 import { Reveal } from '~/components/home/reveal/Reveal'
-import { WASH } from '~/components/home/wash'
+import { WASH } from '~/components/home/_utils/wash'
 import { sections, startHref } from '~/content/sections'
 
 export const ClosingSection: React.FC = () => {
@@ -40,7 +40,7 @@ export const ClosingSection: React.FC = () => {
               size="lg"
               className="decoration-from-font underline-offset-4 hover:underline focus-visible:underline"
             >
-              <Link href={`/${startHref}/`}>Get started</Link>
+              <Link href={startHref}>Get started</Link>
             </Button>
           ) : null}
           {components ? (

@@ -38,8 +38,6 @@ A component that renders a related set of checkboxes and manages their collectiv
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Controlled**
 
     The controlled example demonstrates passing `value` and `onChange` to manage selection externally.
@@ -101,8 +99,6 @@ A component that renders a related set of checkboxes and manages their collectiv
 
     <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
 
-    <br />
-
     ## **Import**
 
     <DocInfo 
@@ -110,21 +106,15 @@ A component that renders a related set of checkboxes and manages their collectiv
       sourcePath={`components/form/checkbox`} 
     />
 
-    <br />
-
     ## **API**
 
     <PropsTable />
-
-    <br />
 
     ## **Accessibility**
 
     -   **Group name**: pass `aria-label`, or `aria-labelledby` with the id of a visible heading, so screen readers read the question before each option. Without them the group falls back to `name`, which is rarely a good label.
     -   **Options**: every option has its own label. Keep labels short and parallel.
     -   **Errors**: show the error next to the group label and in text, not only as a red border.
-
-    <br />
 
     ## **FAQ**
 
@@ -191,8 +181,6 @@ A component that renders a related set of checkboxes and manages their collectiv
     -   Filters with several values.
     -   Features to turn on in a plan.
 
-    <br />
-
     ## **Where it fits**
 
     ### **Notification settings**
@@ -201,14 +189,10 @@ A component that renders a related set of checkboxes and manages their collectiv
       <NotificationsScene />
     </UsageScene>
 
-    <br />
-
     ## **When not to use**
 
     -   When only one option can be picked. Use `RadioGroup`.
     -   For long lists people need to search. Use a searchable list.
-
-    <br />
 
     ## **Guidelines**
 

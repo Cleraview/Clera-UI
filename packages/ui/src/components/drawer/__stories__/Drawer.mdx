@@ -48,8 +48,6 @@ A panel that slides in from the side of the screen to display additional content
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Left Position**
 
     A drawer that slides in from the left.
@@ -84,8 +82,6 @@ A panel that slides in from the side of the screen to display additional content
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Full Screen**
 
     A full-screen drawer.
@@ -119,8 +115,6 @@ A panel that slides in from the side of the screen to display additional content
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **Without Overlay**
 
@@ -199,13 +193,9 @@ A panel that slides in from the side of the screen to display additional content
 
     <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
 
-    <br />
-
     ## **Import**
 
     <DocInfo importStatement={`import { Drawer } from '@clera/ui'`} sourcePath={`components/drawer`} />
-
-    <br />
 
     ## **API**
 
@@ -213,16 +203,12 @@ A panel that slides in from the side of the screen to display additional content
 
     <PropsTable />
 
-    <br />
-
     ## **Accessibility**
 
     -   **Name**: `title` shows a heading and names the drawer. Without a title, pass `aria-label`, or `aria-labelledby` with the id of your own heading.
     -   **Focus**: a modal drawer moves focus to its first control when it opens, keeps Tab and Shift+Tab inside, and returns focus to the element that opened it when it closes. A drawer with `modal={false}` leaves focus where it is, because the page stays usable.
     -   **Closing**: Escape closes the drawer, and so does the close button, which is named "Close drawer". Keep `showCloseButton` on, or give people another visible way to close it.
     -   **Motion**: when someone asks for reduced motion, the drawer opens and closes without sliding.
-
-    <br />
 
     ## **FAQ**
 
@@ -234,8 +220,6 @@ A panel that slides in from the side of the screen to display additional content
         <Drawer open={true}>Drawer Content</Drawer>
       `} />
 
-    <br />
-
     #### **How do I change the position of the drawer?**
 
     Use the `position` prop to specify the side of the screen from which the drawer appears. Options are `left`, `right`, `top`, and `bottom`.
@@ -243,8 +227,6 @@ A panel that slides in from the side of the screen to display additional content
     <CodeBlock language="tsx" code={`
         <Drawer position="left">Drawer Content</Drawer>
       `} />
-
-    <br />
 
     #### **How do I make the drawer full screen?**
 
@@ -280,8 +262,6 @@ A panel that slides in from the side of the screen to display additional content
     -   Details of a selected item.
     -   Navigation on small screens.
 
-    <br />
-
     ## **Where it fits**
 
     ### **Filter panel**
@@ -290,14 +270,10 @@ A panel that slides in from the side of the screen to display additional content
       <FilterDrawerScene />
     </UsageScene>
 
-    <br />
-
     ## **When not to use**
 
     -   For a short decision or a small form. Use `Dialog`.
     -   For the main flow of a page, like checkout. Use a page.
-
-    <br />
 
     ## **Do and Don't**
 
@@ -311,8 +287,6 @@ A panel that slides in from the side of the screen to display additional content
         <MainFlowPreview />
       </Dont>
     </DoDont>
-
-    <br />
 
     ## **Guidelines**
 

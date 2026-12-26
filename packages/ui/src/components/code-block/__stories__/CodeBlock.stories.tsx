@@ -37,6 +37,7 @@ const frameworkItemsWithIcons = frameworkItems.map(item => ({
 
 const meta: Meta<typeof CodeBlock> = {
   title: 'Components/Code Block',
+  tags: ['category:content-and-media'],
   component: CodeBlock,
   parameters: {
     layout: 'padded',

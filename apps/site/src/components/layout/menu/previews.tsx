@@ -1,8 +1,6 @@
 import type React from 'react'
 import { cn } from '@clera/ui/utils'
-
-const delay = (ms: number) =>
-  ({ '--mp-delay': `${ms}ms` }) as React.CSSProperties
+import { revealDelay } from '~/utils/motion'
 
 const Stage: React.FC<{ className?: string; children: React.ReactNode }> = ({
   className,
@@ -30,18 +28,18 @@ const Bubble: React.FC<{ mine?: boolean; width: string; at: number }> = ({
         ? 'self-end bg-ds-primary-bold'
         : 'self-start bg-ds-neutral-subtle-pressed'
     )}
-    style={{ width, ...delay(at) }}
+    style={{ width, ...revealDelay(at) }}
   />
 )
 
 const MiniSwitch: React.FC<{ at: number }> = ({ at }) => (
   <span
     className="mp-anim mp-track flex h-3.5 w-6 items-center rounded-full bg-ds-primary-bold p-0.5"
-    style={delay(at)}
+    style={revealDelay(at)}
   >
     <span
       className="mp-anim mp-knob ml-auto size-2.5 rounded-full bg-ds-elevation-surface"
-      style={delay(at)}
+      style={revealDelay(at)}
     />
   </span>
 )
@@ -51,11 +49,11 @@ export const ButtonPreview: React.FC = () => (
     <span className="relative">
       <span
         className="mp-anim mp-ring absolute inset-0 rounded-full opacity-0 border-2 border-(--background-color-ds-primary-bold)"
-        style={delay(500)}
+        style={revealDelay(500)}
       />
       <span
         className="mp-anim mp-press relative block rounded-full bg-ds-primary-bold px-space-md py-1.5 text-label-sm text-ds-inverse"
-        style={delay(500)}
+        style={revealDelay(500)}
       >
         Save
       </span>
@@ -70,11 +68,11 @@ export const SwitchPreview: React.FC = () => (
   <Stage>
     <span
       className="mp-anim mp-track flex h-7 w-12 items-center rounded-full bg-ds-primary-bold p-1"
-      style={delay(300)}
+      style={revealDelay(300)}
     >
       <span
         className="mp-anim mp-knob-lg ml-auto size-5 rounded-full bg-ds-elevation-surface shadow-sm"
-        style={delay(300)}
+        style={revealDelay(300)}
       />
     </span>
   </Stage>
@@ -84,7 +82,7 @@ export const ToastPreview: React.FC = () => (
   <Stage className="items-end">
     <span
       className="mp-anim mp-rise flex items-center gap-space-xs rounded-md border border-ds-default bg-ds-elevation-surface px-space-sm py-space-xs text-label-sm text-ds-default shadow-md"
-      style={delay(250)}
+      style={revealDelay(250)}
     >
       <span className="size-2 rounded-full bg-ds-success-bold" />
       Changes saved
@@ -98,7 +96,7 @@ export const BarPreview: React.FC = () => (
       <span
         key={height}
         className="mp-anim mp-grow block w-4 origin-bottom rounded-t-sm bg-ds-primary-bold"
-        style={{ height: `${height}%`, ...delay(index * 90) }}
+        style={{ height: `${height}%`, ...revealDelay(index * 90) }}
       />
     ))}
   </Stage>
@@ -141,7 +139,7 @@ export const DonutPreview: React.FC = () => (
           strokeDasharray={`${slice.value} 1`}
           strokeDashoffset={-slice.offset}
           className="mp-anim mp-fade"
-          style={delay(index * 180)}
+          style={revealDelay(index * 180)}
         />
       ))}
     </svg>
@@ -156,13 +154,13 @@ export const ChatPreview: React.FC = () => (
       <Bubble width="70%" at={700} />
       <span
         className="mp-anim mp-rise flex gap-1 self-start"
-        style={delay(1050)}
+        style={revealDelay(1050)}
       >
         {[0, 1, 2].map(dot => (
           <span
             key={dot}
             className="mp-dot size-1.5 rounded-full bg-ds-neutral-bold"
-            style={delay(dot * 150)}
+            style={revealDelay(dot * 150)}
           />
         ))}
       </span>
@@ -176,7 +174,7 @@ export const PromptPreview: React.FC = () => (
       <span className="flex flex-1 items-center overflow-hidden">
         <span
           className="mp-anim mp-type block overflow-hidden text-body-sm whitespace-nowrap text-ds-default"
-          style={delay(200)}
+          style={revealDelay(200)}
         >
           Summarize this week
         </span>
@@ -204,7 +202,7 @@ export const StreamPreview: React.FC = () => (
         <span
           key={width}
           className="mp-anim mp-stream block h-2.5 origin-left rounded-full bg-ds-neutral-subtle-pressed"
-          style={{ width: `${width}%`, ...delay(index * 300) }}
+          style={{ width: `${width}%`, ...revealDelay(index * 300) }}
         />
       ))}
     </span>
@@ -220,7 +218,7 @@ export const DashboardPreview: React.FC = () => (
           <span
             key={card}
             className="mp-anim mp-rise h-6 flex-1 rounded-sm border border-ds-default bg-ds-elevation-surface"
-            style={delay(card * 120)}
+            style={revealDelay(card * 120)}
           />
         ))}
       </span>
@@ -229,7 +227,7 @@ export const DashboardPreview: React.FC = () => (
           <span
             key={height}
             className="mp-anim mp-grow block flex-1 origin-bottom rounded-t-[2px] bg-ds-primary-bold"
-            style={{ height: `${height}%`, ...delay(300 + index * 70) }}
+            style={{ height: `${height}%`, ...revealDelay(300 + index * 70) }}
           />
         ))}
       </span>

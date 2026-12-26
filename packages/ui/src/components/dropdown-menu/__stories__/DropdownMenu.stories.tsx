@@ -20,7 +20,7 @@ import { DropdownItemDef } from '../DropdownMenu'
 const meta: Meta<typeof Dropdown> = {
   title: 'Components/Dropdown Menu',
   component: Dropdown,
-  tags: ['dev'],
+  tags: ['dev', 'category:overlays'],
   parameters: {
     layout: 'centered',
     playground: {

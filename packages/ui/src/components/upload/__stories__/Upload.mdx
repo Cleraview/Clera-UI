@@ -47,8 +47,6 @@ A drop area for picking files, with type, size and count checks and a list of th
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Interactive**
 
     Pass `upload`, a function that sends one file and returns your API response. Upload calls it for each file that passes the checks, shows the progress it reports and handles retry and cancel. Removing a file while it uploads aborts the request through `signal`.
@@ -71,8 +69,6 @@ A drop area for picking files, with type, size and count checks and a list of th
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **Sources**
 
@@ -112,8 +108,6 @@ A drop area for picking files, with type, size and count checks and a list of th
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Restricted**
 
     Limit the type, size and number of files. Rejected files show a message and are passed to `onFilesRejected`.
@@ -135,8 +129,6 @@ A drop area for picking files, with type, size and count checks and a list of th
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **Single File**
 
@@ -160,8 +152,6 @@ A drop area for picking files, with type, size and count checks and a list of th
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Variants**
 
     `variant` sets the border of the drop area. `dashed` is the default, `solid` draws a full outline and `ghost` drops the outline for a tinted background.
@@ -179,8 +169,6 @@ A drop area for picking files, with type, size and count checks and a list of th
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **Customized**
 
@@ -217,8 +205,6 @@ A drop area for picking files, with type, size and count checks and a list of th
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **With Files**
 
     <Canvas>
@@ -240,8 +226,6 @@ A drop area for picking files, with type, size and count checks and a list of th
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **Cards**
 
@@ -265,8 +249,6 @@ A drop area for picking files, with type, size and count checks and a list of th
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Horizontal Cards**
 
     `cardOrientation` sets the shape of each card and `orientation` sets the direction the group scrolls. Mix them freely, for example horizontal cards in a vertical list.
@@ -289,8 +271,6 @@ A drop area for picking files, with type, size and count checks and a list of th
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Items Placement**
 
     `itemsPlacement` moves the file list around the drop area. `bottom` is the default, `top` puts it above, and `start` and `end` put it beside the drop area. Side placements stack again when the container gets narrower than about 30rem.
@@ -307,8 +287,6 @@ A drop area for picking files, with type, size and count checks and a list of th
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **With Confirmation**
 
@@ -336,8 +314,6 @@ A drop area for picking files, with type, size and count checks and a list of th
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Disabled**
 
     <Canvas>
@@ -352,8 +328,6 @@ A drop area for picking files, with type, size and count checks and a list of th
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Uploading**
 
     There are three ways to connect Upload to a backend. They all render the same list.
@@ -364,7 +338,7 @@ A drop area for picking files, with type, size and count checks and a list of th
     | `queue` | `useUploadQueue` in your component | A button, a counter or another list needs the same state. |
     | `items` | Your own state | You already track uploads, for example in a store. |
 
-    The queue keeps your API response as it is. A `toAttachment` function turns it into what the list shows, so the response does not need to match `Attachment` props. Recipes for S3, GraphQL, the AWS SDK and local state are in the <a href="./?path=/docs/hooks-useuploadqueue--docs" target="_top">useUploadQueue docs</a>, and in the Hooks tab above.
+    The queue keeps your API response as it is. A `toAttachment` function turns it into what the list shows, so the response does not need to match `Attachment` props. Recipes for S3, GraphQL, the AWS SDK and local state are in the <a href="./?path=/docs/hooks-files-useuploadqueue--docs" target="_top">useUploadQueue docs</a>, and in the Hooks tab above.
 
     ### **Shared Queue**
 
@@ -390,8 +364,6 @@ A drop area for picking files, with type, size and count checks and a list of th
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ### **Editing Saved Files**
 
@@ -423,11 +395,9 @@ A drop area for picking files, with type, size and count checks and a list of th
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Recipes**
 
-    Upload, `useUploadQueue` and `useFilePicker` combine with other components for common layouts. These are patterns to copy, not extra components. Both hooks have their own pages, <a href="./?path=/docs/hooks-useuploadqueue--docs" target="_top">useUploadQueue</a> and <a href="./?path=/docs/hooks-usefilepicker--docs" target="_top">useFilePicker</a>, and their full docs are also in the Hooks tab above.
+    Upload, `useUploadQueue` and `useFilePicker` combine with other components for common layouts. These are patterns to copy, not extra components. Both hooks have their own pages, <a href="./?path=/docs/hooks-files-useuploadqueue--docs" target="_top">useUploadQueue</a> and <a href="./?path=/docs/hooks-files-usefilepicker--docs" target="_top">useFilePicker</a>, and their full docs are also in the Hooks tab above.
 
     ### **In a Dialog**
 
@@ -464,8 +434,6 @@ A drop area for picking files, with type, size and count checks and a list of th
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ### **Chat Composer**
 
     When there is no room for a drop area, open the picker from a button or menu item with `useFilePicker` and send its files to the queue. The attached files render as cards from `queue.attachments`, a pasted image goes through the same checks, and Send waits until every upload finishes.
@@ -501,8 +469,6 @@ A drop area for picking files, with type, size and count checks and a list of th
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **Accessibility**
 
@@ -576,16 +542,12 @@ A drop area for picking files, with type, size and count checks and a list of th
 
     <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
 
-    <br />
-
     ## **Import**
 
     <DocInfo
       importStatement={`import { Upload } from '@clera/ui'`}
       sourcePath={`components/upload`}
     />
-
-    <br />
 
     ## **API**
 
@@ -615,8 +577,6 @@ A drop area for picking files, with type, size and count checks and a list of th
     -   Importing a file, like a CSV of contacts.
     -   Adding photos or documents to a record.
 
-    <br />
-
     ## **Where it fits**
 
     ### **Support form**
@@ -625,14 +585,10 @@ A drop area for picking files, with type, size and count checks and a list of th
       <SupportFormScene />
     </UsageScene>
 
-    <br />
-
     ## **When not to use**
 
     -   To show files that are already attached and can not change. Use `Attachment`.
     -   For one avatar picture. A button that opens the file picker is lighter.
-
-    <br />
 
     ## **Do and Don't**
 
@@ -646,8 +602,6 @@ A drop area for picking files, with type, size and count checks and a list of th
         <HiddenLimitsPreview />
       </Dont>
     </DoDont>
-
-    <br />
 
     ## **Guidelines**
 
@@ -687,7 +641,7 @@ A drop area for picking files, with type, size and count checks and a list of th
   <div>
     ## **useUploadQueue**
 
-    Upload keeps its list with `useUploadQueue` when you pass `upload`. Use the hook yourself to share one upload state between Upload, an `AttachmentGroup` and the rest of the page. It also has its own <a href="./?path=/docs/hooks-useuploadqueue--docs" target="_top">page in Hooks</a>.
+    Upload keeps its list with `useUploadQueue` when you pass `upload`. Use the hook yourself to share one upload state between Upload, an `AttachmentGroup` and the rest of the page. It also has its own <a href="./?path=/docs/hooks-files-useuploadqueue--docs" target="_top">page in Hooks</a>.
     <DocInfo
       importStatement={`import { useUploadQueue, createXhrUploader } from '@clera/ui/hooks'`}
       sourcePath={`hooks/files/use-upload-queue`}
@@ -699,7 +653,7 @@ A drop area for picking files, with type, size and count checks and a list of th
 
     ## **useFilePicker**
 
-    Upload is built on `useFilePicker`. Use the hook on its own to open the native file dialog from any element and check the picked files against type, size and count rules. It also has its own <a href="./?path=/docs/hooks-usefilepicker--docs" target="_top">page in Hooks</a>.
+    Upload is built on `useFilePicker`. Use the hook on its own to open the native file dialog from any element and check the picked files against type, size and count rules. It also has its own <a href="./?path=/docs/hooks-files-usefilepicker--docs" target="_top">page in Hooks</a>.
     <DocInfo
       importStatement={`import { useFilePicker } from '@clera/ui/hooks'`}
       sourcePath={`hooks/files/use-file-picker`}

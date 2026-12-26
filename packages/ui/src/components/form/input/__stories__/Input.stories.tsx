@@ -8,7 +8,7 @@ import { validationArgTypes } from './inputArgTypes'
 const meta: Meta<typeof Input> = {
   title: 'Components/Form/Input',
   component: Input,
-  tags: [],
+  tags: ['category:forms-and-inputs'],
   parameters: {
     playground: {
       code: {
@@ -430,5 +430,5 @@ export const AdvancedValidation: Story = {
 }
 
 export const Playground: Story = {
-  args: { placeholder: 'Type something', icon: 'none' as never },
+  args: { label: 'Type something', icon: 'none' as never },
 }

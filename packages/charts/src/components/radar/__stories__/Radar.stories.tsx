@@ -10,7 +10,7 @@ import {
 const meta: Meta<typeof Radar> = {
   title: 'Charts/Radar',
   component: Radar,
-  tags: [],
+  tags: ['category:comparison'],
   parameters: {
     layout: 'fullscreen',
     playground: { code: { importPath: '@clera/charts' } },

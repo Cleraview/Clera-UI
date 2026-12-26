@@ -15,7 +15,7 @@ const linkedinIcon = renderToStaticMarkup(<FaLinkedin color="#0A66C2" />)
 const meta: Meta<typeof Bar> = {
   title: 'Charts/Bar',
   component: Bar,
-  tags: [],
+  tags: ['category:comparison'],
   parameters: {
     layout: 'fullscreen',
     playground: { code: { importPath: '@clera/charts' } },

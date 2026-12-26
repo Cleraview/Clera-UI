@@ -50,8 +50,6 @@ Every upload screen needs the same state: a list of files, the progress of each 
 -   **Ready for the list**: `attachments` is the list already shaped for `AttachmentGroup items`, with remove, retry and cancel wired up.
 -   **One state, many places**: Pass the same queue to `Upload queue`, an `AttachmentGroup`, a Save button or a progress counter.
 
-<br />
-
 ## **Usage**
 
 <CodeBlock code={`
@@ -66,8 +64,6 @@ Every upload screen needs the same state: a list of files, the progress of each 
   <AttachmentGroup items={queue.attachments} />
   <Button disabled={queue.isUploading} onClick={() => save(queue.results)}>Save</Button>
 `} />
-
-<br />
 
 ## **Examples**
 
@@ -96,8 +92,6 @@ A queue fed by `useFilePicker` and shown with `AttachmentGroup`. The buttons cal
   </Canvas.Source>
 </Canvas>
 
-<br />
-
 ### **One at a Time**
 
 `concurrency` limits how many files upload together and `autoRetry` starts a failed upload again before showing an error.
@@ -113,8 +107,6 @@ A queue fed by `useFilePicker` and shown with `AttachmentGroup`. The buttons cal
     `} />
   </Canvas.Source>
 </Canvas>
-
-<br />
 
 ## **Your Response Shape**
 
@@ -145,8 +137,6 @@ Your API decides its own field names. `toAttachment` is the only place that know
 -   **Status, progress and errors** always come from the queue. Your API never sends them.
 
 For a plain list with no uploads, keep the same function next to your API code and pass `records.map(toAttachment)` to `AttachmentGroup items`.
-
-<br />
 
 ## **Backends**
 
@@ -244,8 +234,6 @@ When the files go with the form instead of uploading one by one, resolve right a
 
 Check type and size on the server too. The checks in the browser are only there to help people, and they are easy to get around.
 
-<br />
-
 ## **API**
 
 ### **Options**
@@ -298,8 +286,6 @@ Builds an `upload` function that sends files with `XMLHttpRequest` and reports r
 />
 
 A `PUT` with no `fields` sends the file as the body with its content type, which is what presigned URLs expect. Otherwise the file is sent as form data after the fields. Responses outside 2xx reject with an `XhrUploadError` that has `status` and `body`.
-
-<br />
 
 ## **Accessibility**
 

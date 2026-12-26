@@ -46,8 +46,6 @@ A thin bar across the top of the window that shows a page is loading after someo
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Auto Detect**
 
     The links below act like a router that takes a moment to load. The bar follows them without any code in the links.
@@ -65,8 +63,6 @@ A thin bar across the top of the window that shows a page is loading after someo
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Controlled**
 
     Pass `active` when your router already knows when it is loading. Automatic detection turns off and the bar follows the prop.
@@ -83,8 +79,6 @@ A thin bar across the top of the window that shows a page is loading after someo
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Placement and Spinner**
 
     Set `placement="bottom"` to move the bar to the bottom edge and `spinner` to add a small ring in the corner. Turn off the glow with `glow={false}`.
@@ -100,8 +94,6 @@ A thin bar across the top of the window that shows a page is loading after someo
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **Variants**
 
@@ -122,8 +114,6 @@ A thin bar across the top of the window that shows a page is loading after someo
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Sizes**
 
     <Canvas>
@@ -139,8 +129,6 @@ A thin bar across the top of the window that shows a page is loading after someo
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **Starting It From Code**
 
@@ -183,8 +171,6 @@ A thin bar across the top of the window that shows a page is loading after someo
     -   **`reset()`**: Finishes everything at once.
 
     Inside components, `useNavigationProgress()` returns the same functions plus `active`, which is `true` while the bar is running.
-
-    <br />
 
     ## **Router Recipes**
 
@@ -243,16 +229,12 @@ A thin bar across the top of the window that shows a page is loading after someo
 
     <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
 
-    <br />
-
     ## **Import**
 
     <DocInfo
       importStatement={`import { NavigationProgress } from '@clera/ui'`}
       sourcePath={`components/navigation/progress`}
     />
-
-    <br />
 
     ## **Setup**
 
@@ -283,13 +265,9 @@ A thin bar across the top of the window that shows a page is loading after someo
       export default RootLayout
     `} />
 
-    <br />
-
     ## **API**
 
     <PropsTable />
-
-    <br />
 
     ## **Accessibility**
 
@@ -321,8 +299,6 @@ A thin bar across the top of the window that shows a page is loading after someo
     -   Client side routing that waits for data.
     -   Server rendered pages that load after a click.
 
-    <br />
-
     ## **Where it fits**
 
     ### **Page change**
@@ -331,14 +307,10 @@ A thin bar across the top of the window that shows a page is loading after someo
       <PageChangeScene />
     </UsageScene>
 
-    <br />
-
     ## **When not to use**
 
     -   For loading inside a page, like a table or a card. Use `Skeleton` or `Progress`.
     -   For uploads or long tasks. Use `Progress` with a value.
-
-    <br />
 
     ## **Do and Don't**
 
@@ -352,8 +324,6 @@ A thin bar across the top of the window that shows a page is loading after someo
         <ManyBarsPreview />
       </Dont>
     </DoDont>
-
-    <br />
 
     ## **Guidelines**
 

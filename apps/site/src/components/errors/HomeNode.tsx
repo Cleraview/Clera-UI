@@ -2,7 +2,7 @@ import Link from 'next/link'
 import type React from 'react'
 import { FiArrowRight } from 'react-icons/fi'
 import { cn } from '@clera/ui/utils'
-import { CursorGlyph } from '~/components/home/canvas/DemoCursor'
+import { CursorGlyph } from '~/components/cursor/CursorGlyph'
 import { focusRing } from '~/components/layout/styles'
 
 export const HomeNode: React.FC<{ start: number }> = ({ start }) => {

@@ -182,20 +182,14 @@ To trigger an operation.
 
     <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
 
-    <br />
-
     ## **Import**
 
     <DocInfo importStatement={`import { Button } from '@clera/ui'`} sourcePath={`components/button`} />
-
-    <br />
 
     ## **API**
 
     Below is a comprehensive list of all the props available for the Button component, along with their types, default values, and descriptions.
     <PropsTable />
-
-    <br />
 
     ## **Accessibility**
 
@@ -206,8 +200,6 @@ To trigger an operation.
     -   **Hover fill**: the fill and the label underline also show on keyboard focus, and the text and icon switch to the matching inverse color, so the contrast holds in light and dark.
     -   **Icon color**: `iconTone` only changes the icon. Icons stay hidden from screen readers, so the label still has to say what the button does.
     -   **Motion**: the loading spinner turns slower and the color changes skip their transition when people prefer reduced motion.
-
-    <br />
 
     ## **FAQ**
 
@@ -225,16 +217,12 @@ To trigger an operation.
         <Button variant="secondary">Click me</Button>
       `} />
 
-    <br />
-
     #### **How do I change the size of a button?**
 
     You can use the `size` prop to control the button's size. Available sizes are: `xs`, `sm`, `md` (default), and `lg`.
     <CodeBlock language="tsx" code={`
         <Button size="lg">Click me</Button>
       `} />
-
-    <br />
 
     #### **How do I add an icon to a button?**
 
@@ -250,16 +238,12 @@ To trigger an operation.
         </Button>
       `} />
 
-    <br />
-
     #### **How do I make a button take up the full width of its container?**
 
     Set the `fullWidth` prop to `true` to make the button span the entire width of its parent container.
     <CodeBlock language="tsx" code={`
         <Button fullWidth>Click me</Button>
       `} />
-
-    <br />
 
     #### **How do I show a loading indicator on a button?**
 
@@ -268,8 +252,6 @@ To trigger an operation.
         <Button loading>Click me</Button>
       `} />
 
-    <br />
-
     #### **How do I disable a button?**
 
     Set the `disabled` prop to `true` to disable the button and prevent user interaction.
@@ -277,16 +259,12 @@ To trigger an operation.
         <Button disabled>Click me</Button>
       `} />
 
-    <br />
-
     #### **How do I control the button's border radius?**
 
     Use the `rounded` prop to control the button's border radius. Options include `none` (sharp corners), `sm`, `md`, `lg`, and `full` (pill-shaped).
     <CodeBlock language="tsx" code={`
         <Button rounded="full">Click me</Button>
       `} />
-
-    <br />
 
     #### **How do I make a button that goes to another page?**
 
@@ -297,8 +275,6 @@ To trigger an operation.
         </Button>
       `} />
 
-    <br />
-
     #### **How do I fill a button only on hover?**
 
     Combine `variant="outlineNeutral"` with `hoverFill`. Pick the fill from `primary`, `info`, `success`, `warning`, `destructive` or `neutral`.
@@ -307,8 +283,6 @@ To trigger an operation.
           See what is new
         </Button>
       `} />
-
-    <br />
 
     #### **How do I change the icon color?**
 
@@ -321,8 +295,6 @@ To trigger an operation.
         </Button>
       `} />
 
-    <br />
-
     #### **Can I render the Button component as a child of another component?**
 
     Yes, you can use the `asChild` prop (via `Slot`) to render the Button as a child element, allowing you to integrate it with other UI primitives or custom wrappers.
@@ -331,8 +303,6 @@ To trigger an operation.
           <Link href="/custom">Click me</Link>
         </Button>
       `} />
-
-    <br />
 
     #### **How can I apply custom styles to the inner content of the button?**
 
@@ -367,8 +337,6 @@ To trigger an operation.
     -   Actions in a toolbar or a page header.
     -   Secondary choices next to the main one, like Cancel.
 
-    <br />
-
     ## **Where it fits**
 
     ### **Form footer**
@@ -383,14 +351,10 @@ To trigger an operation.
       <ToolbarScene />
     </UsageScene>
 
-    <br />
-
     ## **When not to use**
 
     -   To go to another page with a plain button. Pass `href` so it renders as a link, or use a text link.
     -   For a choice between options. Use a radio group, a select or a `Dropdown`.
-
-    <br />
 
     ## **Do and Don't**
 
@@ -426,8 +390,6 @@ To trigger an operation.
         <DoubleSubmitPreview />
       </Dont>
     </DoDont>
-
-    <br />
 
     ## **Guidelines**
 

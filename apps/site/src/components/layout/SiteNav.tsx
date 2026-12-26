@@ -14,7 +14,9 @@ import {
 import { cn } from '@clera/ui/utils'
 import site from '@ui/config/site'
 import { SiteLogo } from '~/components/layout/SiteLogo'
-import { MENU, isSectionActive } from '~/components/layout/menu/menu'
+import { SiteSearch } from '~/components/search/SiteSearch'
+import { MENU } from '~/components/layout/menu/menu'
+import { isSectionActive } from '~/components/layout/menu/_utils/links'
 import { focusRing, iconButton } from '~/components/layout/styles'
 import { ThemeToggle } from '~/components/layout/ThemeToggle'
 import { isDocsPath, startHref } from '~/content/sections'
@@ -45,9 +47,7 @@ export const SiteNav: React.FC = () => {
       <div
         className={cn(
           'mx-auto flex h-(--site-header-height) items-center gap-space-sm lg:gap-space-xl',
-          docs
-            ? 'max-w-[1440px] pr-space-xl pl-space-md lg:pr-space-3xl'
-            : 'max-w-6xl px-space-md'
+          docs ? 'px-space-md lg:px-8' : 'max-w-6xl px-space-md'
         )}
       >
         <Link
@@ -65,16 +65,18 @@ export const SiteNav: React.FC = () => {
           activeHref={pathname}
           isActive={section => isSectionActive(pathname, section)}
           layout="mega"
+          fullWidth={!docs}
           variant="elevated"
           classNames={{
             container: docs
-              ? 'max-w-[1440px] pr-space-xl pl-space-md lg:pr-space-3xl'
+              ? 'px-space-md py-space-xs'
               : 'max-w-6xl px-space-md',
           }}
           className="hidden lg:block"
         />
 
         <div className="ml-auto flex items-center gap-1">
+          <SiteSearch />
           <a
             href={site.repoUrl}
             target="_blank"
@@ -95,7 +97,7 @@ export const SiteNav: React.FC = () => {
               size="sm"
               className="ml-1 max-lg:hidden"
             >
-              <Link href={`/${startHref}/`}>
+              <Link href={startHref}>
                 Get started
                 <FiArrowRight aria-hidden className="size-4" />
               </Link>
@@ -137,7 +139,7 @@ export const SiteNav: React.FC = () => {
                 size="lg"
                 className="w-full justify-center"
               >
-                <Link href={`/${startHref}/`} onClick={close}>
+                <Link href={startHref} onClick={close}>
                   Get started
                   <FiArrowRight aria-hidden className="size-4" />
                 </Link>

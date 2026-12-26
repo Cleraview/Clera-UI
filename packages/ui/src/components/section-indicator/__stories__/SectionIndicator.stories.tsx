@@ -42,7 +42,7 @@ const meta: Meta<typeof SectionIndicator> = {
     docs: { story: { inline: false, height: '480px' } },
     chromatic: { disableSnapshot: true },
   },
-  tags: ['dev', 'status:new'],
+  tags: ['dev', 'category:navigation'],
   args: {
     sections: SECTIONS.map(section => ({ target: section.id })),
     side: 'left',

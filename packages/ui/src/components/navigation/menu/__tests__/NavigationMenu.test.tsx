@@ -10,11 +10,13 @@ import {
   NavigationMenuLink,
   NavigationMenuToggle,
   NavigationMenuTrigger,
+  type NavigationMenuItemDef,
   type NavigationMenuLinkProps,
 } from '@/components/navigation/menu'
 import {
   items,
   megaItems,
+  soonItems,
 } from '@/components/navigation/menu/__stories__/navigationMenuItems'
 import { stubResizeObserver } from '@/test-utils/resizeObserver'
 
@@ -338,6 +340,32 @@ describe('NavigationMenu mega layout', () => {
     )
   })
 
+  it('opens mega panels across the full width by default', () => {
+    render(<NavigationMenu aria-label="Main" items={megaItems} layout="mega" />)
+    expect(screen.getByRole('navigation', { name: 'Main' })).toHaveClass(
+      'static'
+    )
+  })
+
+  it('keeps a mega panel the size of its content when fullWidth is off', () => {
+    render(
+      <NavigationMenu
+        aria-label="Main"
+        items={megaItems}
+        layout="mega"
+        fullWidth={false}
+      />
+    )
+    expect(screen.getByRole('navigation', { name: 'Main' })).toHaveClass(
+      'relative'
+    )
+    openSection('Components')
+    const featured = screen.getByRole('region', { name: 'Featured' })
+    const cards = within(featured).getAllByRole('list')[0]
+    expect(cards).toHaveClass('w-full')
+    expect(cards).not.toHaveClass('w-[46rem]')
+  })
+
   it('lists grouped links under headings with View all last', () => {
     render(<NavigationMenu aria-label="Main" items={megaItems} layout="mega" />)
     openSection('Components')
@@ -400,5 +428,81 @@ describe('NavigationMenu mega layout', () => {
     expect(screen.getByRole('list', { name: 'Form' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Dialog' })).toBeInTheDocument()
     expect(screen.queryByTestId('mega-preview')).not.toBeInTheDocument()
+  })
+})
+
+describe('NavigationMenu entries without a page', () => {
+  it('shows them as text with their badge instead of links', () => {
+    render(<NavigationMenu aria-label="Main" items={soonItems} layout="mega" />)
+    openSection('Clera AI')
+    expect(screen.getByRole('link', { name: 'Chat' })).toBeInTheDocument()
+    for (const name of [
+      'Suggestions',
+      'Streaming response',
+      'View all AI components',
+    ]) {
+      expect(
+        screen.queryByRole('link', { name: new RegExp(name) })
+      ).not.toBeInTheDocument()
+      expect(
+        screen.getByText(name).closest('li') ?? screen.getByText(name)
+      ).toHaveTextContent('Coming soon')
+    }
+  })
+
+  it('wraps text badges in a pill and leaves badge elements as they are', () => {
+    const badgeItems: NavigationMenuItemDef[] = [
+      {
+        ...soonItems[0],
+        groups: [
+          {
+            title: 'Conversation',
+            items: [
+              { title: 'Suggestions', badge: 'Soon' },
+              {
+                title: 'Reasoning',
+                badge: <span data-testid="custom-badge">Later</span>,
+              },
+            ],
+          },
+        ],
+      },
+    ]
+    render(
+      <NavigationMenu aria-label="Main" items={badgeItems} layout="mega" />
+    )
+    openSection('Clera AI')
+    expect(screen.getByText('Soon')).toHaveClass('bg-ds-primary-bold')
+    const custom = screen.getByTestId('custom-badge')
+    expect(custom.parentElement).not.toHaveClass('bg-ds-primary-bold')
+    expect(custom.parentElement).not.toHaveClass('text-ds-inverse')
+  })
+
+  it('never marks them active', () => {
+    render(<NavigationMenu aria-label="Main" items={soonItems} layout="mega" />)
+    openSection('Clera AI')
+    const suggestions = screen.getByText('Suggestions')
+    expect(suggestions.closest('[data-active]')).toBeNull()
+    expect(
+      screen.getByRole('button', { name: /Clera AI/ })
+    ).not.toHaveAttribute('data-active')
+  })
+
+  it('lists them as text in the drawer', () => {
+    render(
+      <NavigationMenuDrawer
+        open
+        onClose={jest.fn()}
+        items={soonItems}
+        duration={0}
+      />
+    )
+    expect(screen.getByRole('link', { name: 'Chat' })).toBeInTheDocument()
+    expect(
+      screen.queryByRole('link', { name: /Suggestions/ })
+    ).not.toBeInTheDocument()
+    expect(screen.getByText('Suggestions').parentElement).toHaveTextContent(
+      'Coming soon'
+    )
   })
 })

@@ -45,7 +45,7 @@ const meta: Meta<typeof Alert> = {
       },
     },
   },
-  tags: ['dev'],
+  tags: ['dev', 'category:feedback-and-status'],
   args: {
     variant: 'primary',
     icon: 'info',

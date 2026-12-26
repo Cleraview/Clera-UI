@@ -63,6 +63,15 @@ export const navigationMenuArgTypes: Partial<ArgTypes> = {
       defaultValue: { summary: "'dropdown'" },
     },
   },
+  fullWidth: {
+    control: 'boolean',
+    description:
+      'Opens the panels across the full width of the header. Turn it off to keep a mega panel the size of its content, under the menu, like in a docs header next to a sidebar.',
+    table: {
+      type: { summary: 'boolean' },
+      defaultValue: { summary: "true with layout='mega', otherwise false" },
+    },
+  },
   variant: {
     control: { type: 'inline-radio' },
     options: ['outlined', 'elevated'],

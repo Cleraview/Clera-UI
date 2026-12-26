@@ -56,6 +56,9 @@ const config: StorybookConfig = {
       from: fromRoot('packages/docs/src/assets'), to: "/assets"
     },
     {
+      from: fromRoot('packages/docs/.generated'), to: "/"
+    },
+    {
       from: fromRoot('packages/ui/src/assets/images/themes'), to: "/images/themes"
     },
     {

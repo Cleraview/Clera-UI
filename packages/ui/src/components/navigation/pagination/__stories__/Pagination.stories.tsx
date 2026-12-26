@@ -37,7 +37,7 @@ const meta: Meta<typeof Pagination> = {
     },
     layout: 'centered',
   },
-  tags: ['dev'],
+  tags: ['dev', 'category:navigation'],
   argTypes: {
     currentPage: {
       control: 'number',

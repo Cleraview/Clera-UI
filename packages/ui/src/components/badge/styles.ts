@@ -7,7 +7,7 @@ import { cn } from '@/utils/tailwind'
 import { type ControlSize, compactSizes } from '@/components/_core/sizes'
 
 const badgeSize = (size: ControlSize) =>
-  cn(compactSizes[size].text, compactSizes[size].py, compactSizes[size].px)
+  cn(compactSizes[size].text, compactSizes[size].track, compactSizes[size].px)
 
 const sizes = {
   xs: badgeSize('xs'),
@@ -19,7 +19,7 @@ const sizes = {
 
 export const styles = {
   badge: cva(
-    'inline-flex align-self items-center gap-space-xs font-bold rounded-full border',
+    'inline-flex shrink-0 items-center self-center gap-space-xs whitespace-nowrap rounded-full border align-middle font-bold',
     {
       variants: {
         variant: elementVariants,
@@ -58,4 +58,5 @@ export const styles = {
     }
   ),
   reverse: 'flex-row-reverse',
+  icon: 'inline-flex shrink-0 items-center',
 }

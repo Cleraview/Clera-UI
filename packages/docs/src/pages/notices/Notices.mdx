@@ -28,8 +28,6 @@ Mark a page with a status and show notices on it from data, without writing an A
 
     To replace the default message, add a notice whose `type` matches the status.
 
-    <br />
-
     ## **Notices**
 
     Notices live in `parameters.notices` as plain data. A string is the shortest form and shows an info notice after the subtitle.
@@ -46,8 +44,6 @@ Mark a page with a status and show notices on it from data, without writing an A
       }
     `} />
 
-    <br />
-
     ## **Placements**
 
     Pick where a notice shows with `placement`. It defaults to `'subtitle'`.
@@ -59,8 +55,6 @@ Mark a page with a status and show notices on it from data, without writing an A
     -   `{ section: 'heading-id' }` sits right under the heading with that id.
 
     Heading ids come from the heading text, so `## **Async options**` becomes `async-options`.
-
-    <br />
 
     ## **Actions and links**
 
@@ -80,8 +74,6 @@ Mark a page with a status and show notices on it from data, without writing an A
 
     The first action is the primary button and the second is a link button unless you set `variant`. Messages also support `code` and `[links](url)` inline.
 
-    <br />
-
     ## **Custom content**
 
     Use `render` when the data does not describe what you need. The result still goes into the chosen placement.
@@ -92,8 +84,6 @@ Mark a page with a status and show notices on it from data, without writing an A
         render: () => <MigrationChecklist />,
       }
     `} />
-
-    <br />
 
     ## **Site wide notices**
 
@@ -122,8 +112,6 @@ Mark a page with a status and show notices on it from data, without writing an A
 
     <Story of={NoticesStories.Gallery} />
 
-    <br />
-
     ## **Fields**
 
     | Field | Values | Default |
@@ -142,8 +130,6 @@ Mark a page with a status and show notices on it from data, without writing an A
     | `closable` | Remembers the dismissal across reloads | `false` |
     | `until` | A date after which the notice stops showing | None |
     | `render` | A function that returns custom content | None |
-
-    <br />
 
     ## **Icons**
 

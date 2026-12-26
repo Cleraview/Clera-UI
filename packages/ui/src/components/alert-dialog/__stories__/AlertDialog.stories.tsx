@@ -6,7 +6,7 @@ import { elementVariantKeys } from '@/components/_core/element-config'
 const meta: Meta<typeof AlertDialog> = {
   title: 'Components/Dialog/Alert Dialog',
   component: AlertDialog,
-  tags: ['dev'],
+  tags: ['dev', 'category:overlays'],
   parameters: {
     layout: 'centered',
     playground: {
@@ -124,7 +124,7 @@ export const Default: Story = {
 export const WithTriggerButton: Story = {
   tags: ['hidden'],
   args: {
-    trigger: <Button variant="outline">Delete Message</Button>,
+    trigger: <Button variant="outlineSecondary">Delete Message</Button>,
   },
   render: args => (
     <AlertDialog

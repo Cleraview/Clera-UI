@@ -9,6 +9,7 @@ import '@clera/ui/styles/satoshi.css'
 import '@clera/ui/styles/jetbrains-mono.css'
 import '@clera/ui/styles/prose.css'
 import '@clera/ui/styles/globals.css'
+import '@clera/docs/styles/previewMotion.css'
 import '@clera/tokens/native/color-light-scope.css'
 
 type PreviewConfig = {
@@ -40,7 +41,7 @@ const preview: PreviewConfig = {
         // A nested array orders that group's children: Charts lists its
         // Overview landing page first, then everything else alphabetically.
         order: [
-          'Overview',
+          'Getting Started',
           'Foundations',
           [
             'Accessibility',

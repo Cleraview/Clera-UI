@@ -36,7 +36,7 @@ const childOptions = {
 const meta: Meta<typeof Animate> = {
   title: 'Components/Animate',
   component: Animate,
-  tags: ['dev'],
+  tags: ['dev', 'category:content-and-media'],
   parameters: {
     layout: 'centered',
     chromatic: { disableSnapshot: true },
@@ -417,7 +417,7 @@ const RotatingDemo = (args: React.ComponentProps<typeof RotatingText>) => {
         Ship it <RotatingText key={run} {...args} className="text-ds-primary" />
       </h2>
       <Button
-        variant="outline"
+        variant="outlineSecondary"
         size="sm"
         icon={<MdRefresh />}
         onClick={() => setRun(current => current + 1)}

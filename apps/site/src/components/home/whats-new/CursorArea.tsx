@@ -2,8 +2,9 @@
 
 import { useEffect, useRef } from 'react'
 import type React from 'react'
+import { useMediaQuery, useReducedMotion } from '@clera/ui'
 import { cn } from '@clera/ui/utils'
-import { CursorGlyph } from '~/components/home/canvas/DemoCursor'
+import { CursorGlyph } from '~/components/cursor/CursorGlyph'
 
 interface CursorAreaProps extends React.HTMLAttributes<HTMLElement> {
   label: string
@@ -18,16 +19,15 @@ export const CursorArea: React.FC<CursorAreaProps> = ({
   ...props
 }) => {
   const area = useRef<HTMLElement>(null)
+  const fine = useMediaQuery('(hover: hover) and (pointer: fine)')
+  const reduced = useReducedMotion()
   const cursor = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const el = area.current
     const dot = cursor.current
     if (!el || !dot) return
-    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
-    const reduced = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches
+    if (!fine) return
 
     let x = 0
     let y = 0
@@ -93,7 +93,7 @@ export const CursorArea: React.FC<CursorAreaProps> = ({
       el.removeEventListener('pointerleave', leave)
       window.removeEventListener('scroll', scroll)
     }
-  }, [])
+  }, [fine, reduced])
 
   return (
     <section

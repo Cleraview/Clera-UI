@@ -38,8 +38,6 @@ A popup that displays information related to an element when the element receive
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Light Theme**
 
     A tooltip using the light color theme.
@@ -63,8 +61,6 @@ A popup that displays information related to an element when the element receive
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **Positioning**
 
@@ -129,20 +125,14 @@ A popup that displays information related to an element when the element receive
 
     <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
 
-    <br />
-
     ## **Import**
 
     <DocInfo importStatement={`import { Tooltip } from '@clera/ui'`} sourcePath={`components/tooltip`} />
-
-    <br />
 
     ## **API**
 
     Below is a comprehensive list of all the props available for the Tooltip component, along with their types, default values, and descriptions.
     <PropsTable />
-
-    <br />
 
     ## **Accessibility**
 
@@ -151,8 +141,6 @@ A popup that displays information related to an element when the element receive
     -   **Icon buttons**: a tooltip does not replace a name. Give icon-only triggers an `aria-label` too.
     -   **Closing**: press Escape to close it.
     -   **Motion**: the zoom and fade are turned off when people prefer reduced motion.
-
-    <br />
 
     ## **FAQ**
 
@@ -172,7 +160,6 @@ A popup that displays information related to an element when the element receive
         }
       `} />
 
-    <br />
     #### **How do I change the color theme?**
 
     Use the `theme` prop to switch between `dark` (default) and `light` modes.
@@ -189,7 +176,6 @@ A popup that displays information related to an element when the element receive
         }
       `} />
 
-    <br />
     #### **How do I adjust the hover delay?**
 
     Use the `delayDuration` prop to set the time in milliseconds before the tooltip appears.
@@ -232,8 +218,6 @@ A popup that displays information related to an element when the element receive
     -   Showing a keyboard shortcut.
     -   Showing the full text of a truncated label.
 
-    <br />
-
     ## **Where it fits**
 
     ### **Editor toolbar**
@@ -242,15 +226,11 @@ A popup that displays information related to an element when the element receive
       <ToolbarScene />
     </UsageScene>
 
-    <br />
-
     ## **When not to use**
 
     -   For information people need to finish a task. Show it on the page.
     -   For content with links or buttons. Use `Popover`.
     -   On touch screens as the only way to explain something, since there is no hover.
-
-    <br />
 
     ## **Do and Don't**
 
@@ -275,8 +255,6 @@ A popup that displays information related to an element when the element receive
         <RichTipPreview />
       </Dont>
     </DoDont>
-
-    <br />
 
     ## **Guidelines**
 

@@ -9,6 +9,11 @@ import { useDocsPage, type DocsPageValue, type StoriesModule } from './docsPage'
 
 export const Meta: React.FC<Record<string, unknown>> = () => null
 
+export const Markdown: React.FC<{
+  children?: React.ReactNode | React.ComponentType
+}> = ({ children: Content }) =>
+  typeof Content === 'function' ? <Content /> : <>{Content}</>
+
 const isModule = (value: unknown): value is StoriesModule =>
   typeof value === 'object' && value !== null && 'default' in value
 

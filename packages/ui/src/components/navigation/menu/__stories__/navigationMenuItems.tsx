@@ -63,3 +63,28 @@ export const megaItems: NavigationMenuItemDef[] = [
     footer: { label: 'View all showcases', href: '/showcases/' },
   },
 ]
+
+export const soonItems: NavigationMenuItemDef[] = [
+  {
+    label: 'Clera AI',
+    groupsTitle: 'Clera AI',
+    itemsTitle: 'Featured',
+    groups: [
+      {
+        title: 'Conversation',
+        items: [
+          { title: 'Chat', href: '/ai/chat/' },
+          { title: 'Suggestions', badge: 'Coming soon' },
+        ],
+      },
+    ],
+    items: [
+      {
+        title: 'Streaming response',
+        description: 'Answers that render as they arrive.',
+        badge: 'Coming soon',
+      },
+    ],
+    footer: { label: 'View all AI components', badge: 'Coming soon' },
+  },
+]

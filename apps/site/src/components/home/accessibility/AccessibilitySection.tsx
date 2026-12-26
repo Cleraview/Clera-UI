@@ -8,6 +8,7 @@ import { useMediaQuery } from '@clera/ui'
 import { cn } from '@clera/ui/utils'
 import { usePinnedSteps } from '~/components/home/pinned/usePinnedSteps'
 import { Reveal } from '~/components/home/reveal/Reveal'
+import { docHref } from '~/content/links'
 import { ScenePanel } from '~/components/home/scene/ScenePanel'
 import type { SceneProps } from '~/components/home/scene/useScene'
 import { ContrastScene } from './scenes/ContrastScene'
@@ -85,7 +86,7 @@ const Header: React.FC = () => (
 const GuideLink: React.FC<{ className?: string }> = ({ className }) => (
   <li className={cn('border-t border-ds-default pt-space-md', className)}>
     <Link
-      href="/guides/accessibility/"
+      href={docHref('Foundations/Accessibility')}
       className="group/guide inline-flex items-center gap-space-xs rounded-sm text-body-lg font-semibold text-ds-default decoration-2 underline-offset-4 hover:underline focus-visible:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--border-color-ds-focused)"
     >
       Read the accessibility guide

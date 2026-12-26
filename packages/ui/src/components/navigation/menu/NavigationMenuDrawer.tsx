@@ -6,6 +6,7 @@ import type { DrawerProps } from '@/components/drawer'
 import { cn } from '@/utils/tailwind'
 import { isItemActive, itemValue } from './utils'
 import { styles } from './styles'
+import { renderBadge } from './badge'
 import type {
   NavigationMenuItemDef,
   NavigationMenuLinkComponent,
@@ -50,6 +51,33 @@ export const NavigationMenuDrawer: React.FC<NavigationMenuDrawerProps> = ({
   }
   const current = (href: string) =>
     href === activeHref ? ('page' as const) : undefined
+
+  const entry = (
+    href: string | undefined,
+    label: React.ReactNode,
+    icon?: React.ReactNode,
+    badge?: React.ReactNode,
+    className?: string
+  ) => {
+    const content = (
+      <>
+        {icon}
+        {label}
+        {renderBadge(badge)}
+      </>
+    )
+    if (!href) return <span className={styles.drawerStatic}>{content}</span>
+    return (
+      <LinkAs
+        href={href}
+        onClick={follow(href)}
+        aria-current={current(href)}
+        className={cn(styles.drawerLink, className)}
+      >
+        {content}
+      </LinkAs>
+    )
+  }
 
   return (
     <Drawer
@@ -140,46 +168,39 @@ export const NavigationMenuDrawer: React.FC<NavigationMenuDrawerProps> = ({
                                 aria-labelledby={groupId}
                                 className={styles.drawerSubList}
                               >
-                                {group.items.map(link => (
-                                  <li key={link.key ?? link.href}>
-                                    <LinkAs
-                                      href={link.href}
-                                      onClick={follow(link.href)}
-                                      aria-current={current(link.href)}
-                                      className={styles.drawerLink}
-                                    >
-                                      {link.icon}
-                                      {link.title}
-                                    </LinkAs>
+                                {group.items.map((link, linkIndex) => (
+                                  <li key={link.key ?? link.href ?? linkIndex}>
+                                    {entry(
+                                      link.href,
+                                      link.title,
+                                      link.icon,
+                                      link.badge
+                                    )}
                                   </li>
                                 ))}
                               </ul>
                             </li>
                           )
                         })
-                      : item.items?.map(card => (
-                          <li key={card.key ?? card.href}>
-                            <LinkAs
-                              href={card.href}
-                              onClick={follow(card.href)}
-                              aria-current={current(card.href)}
-                              className={styles.drawerLink}
-                            >
-                              {card.icon}
-                              {card.title}
-                            </LinkAs>
+                      : item.items?.map((card, cardIndex) => (
+                          <li key={card.key ?? card.href ?? cardIndex}>
+                            {entry(
+                              card.href,
+                              card.title,
+                              card.icon,
+                              card.badge
+                            )}
                           </li>
                         ))}
                     {item.footer ? (
                       <li>
-                        <LinkAs
-                          href={item.footer.href}
-                          onClick={follow(item.footer.href)}
-                          aria-current={current(item.footer.href)}
-                          className={cn(styles.drawerLink, 'text-ds-subtle')}
-                        >
-                          {item.footer.label}
-                        </LinkAs>
+                        {entry(
+                          item.footer.href,
+                          item.footer.label,
+                          undefined,
+                          item.footer.badge,
+                          'text-ds-subtle'
+                        )}
                       </li>
                     ) : null}
                   </ul>

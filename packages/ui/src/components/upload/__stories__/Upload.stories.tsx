@@ -205,7 +205,7 @@ const meta: Meta<typeof Upload> = {
         </div>
       ),
   ],
-  tags: ['dev'],
+  tags: ['dev', 'category:forms-and-inputs'],
   argTypes: {
     accept: {
       control: 'text',

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { ErrorScreen } from '~/components/errors/ErrorScreen'
 import { HomeNode } from '~/components/errors/HomeNode'
-import { pixelDrawMs } from '~/components/errors/PixelCode'
+import { pixelDrawMs } from '~/components/errors/_utils/pixel'
 
 export const metadata: Metadata = { title: 'Page not found' }
 

@@ -8,6 +8,7 @@ import { cn } from '@clera/ui/utils'
 import { Reveal } from '~/components/home/reveal/Reveal'
 import { usePinnedSteps } from '~/components/home/pinned/usePinnedSteps'
 import { gsap, ScrollTrigger, useGSAP } from '~/utils/gsap'
+import { docHref } from '~/content/links'
 import { startHref } from '~/content/sections'
 import { ScenePanel } from '~/components/home/scene/ScenePanel'
 import { BuildScene } from './scenes/BuildScene'
@@ -37,7 +38,7 @@ const STEPS: Step[] = [
   },
   {
     title: 'Wrap it in the theme',
-    href: '/foundations/colors/',
+    href: docHref('Foundations/Color'),
     cta: 'Explore theming and colors',
     bullets: [
       ['Add ThemeProvider', ' around your app.'],
@@ -48,7 +49,7 @@ const STEPS: Step[] = [
   },
   {
     title: 'Build your first screen',
-    href: '/components/',
+    href: docHref('Components'),
     cta: 'Browse all components',
     bullets: [
       ['Compose components', ' from one import.'],

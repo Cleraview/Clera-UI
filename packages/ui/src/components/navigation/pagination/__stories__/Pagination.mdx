@@ -43,8 +43,6 @@ Use the `Pagination` shortcut for the common case, or compose the parts for tabl
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Many Pages**
 
     When there are more pages than fit, an ellipsis replaces the pages that are far from the current one.
@@ -72,8 +70,6 @@ Use the `Pagination` shortcut for the common case, or compose the parts for tabl
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **Custom Siblings**
 
@@ -103,8 +99,6 @@ Use the `Pagination` shortcut for the common case, or compose the parts for tabl
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **Sizes**
 
@@ -140,8 +134,6 @@ Use the `Pagination` shortcut for the common case, or compose the parts for tabl
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Variants**
 
     `variant` sets the look of the pages that are not active. `ghost` stays quiet, `outline` boxes every page and `light` gives each page a soft fill.
@@ -170,8 +162,6 @@ Use the `Pagination` shortcut for the common case, or compose the parts for tabl
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **Shapes**
 
@@ -202,8 +192,6 @@ Use the `Pagination` shortcut for the common case, or compose the parts for tabl
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Colors**
 
     `color` picks a theme color for the active page. For a brand color outside the theme, pass any CSS color to `accentColor` and its text color to `accentForegroundColor`.
@@ -233,8 +221,6 @@ Use the `Pagination` shortcut for the common case, or compose the parts for tabl
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Arrows Only**
 
     `PaginationNav` shows only the first, previous, next and last arrows. It suits feeds and compact toolbars.
@@ -261,8 +247,6 @@ Use the `Pagination` shortcut for the common case, or compose the parts for tabl
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **Custom Arrows and Pages**
 
@@ -299,8 +283,6 @@ Use the `Pagination` shortcut for the common case, or compose the parts for tabl
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Disabled**
 
     `disabled` turns off every page and arrow, for example while the next page loads.
@@ -320,8 +302,6 @@ Use the `Pagination` shortcut for the common case, or compose the parts for tabl
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ## **Layouts**
 
@@ -357,8 +337,6 @@ Use the `Pagination` shortcut for the common case, or compose the parts for tabl
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ### **Outline Buttons**
 
     Every page and arrow gets a border, with first and last buttons at both ends.
@@ -389,8 +367,6 @@ Use the `Pagination` shortcut for the common case, or compose the parts for tabl
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ### **Page Select**
 
     A page select between the arrows lets people reach any page in two clicks.
@@ -419,8 +395,6 @@ Use the `Pagination` shortcut for the common case, or compose the parts for tabl
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ### **Go to Page**
 
     Numbered pages with a go to page field. Press Enter or Go. A number outside the range lands on the nearest page.
@@ -447,8 +421,6 @@ Use the `Pagination` shortcut for the common case, or compose the parts for tabl
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ### **Info, Pages and Per Page**
 
@@ -477,8 +449,6 @@ Use the `Pagination` shortcut for the common case, or compose the parts for tabl
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
     ### **In a Card**
 
@@ -509,8 +479,6 @@ Use the `Pagination` shortcut for the common case, or compose the parts for tabl
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ### **Centered Info**
 
     Previous and next on the sides with the page info in the center.
@@ -538,8 +506,6 @@ Use the `Pagination` shortcut for the common case, or compose the parts for tabl
         `} />
       </Canvas.Source>
     </Canvas>
-
-    <br />
 
   </div>
 
@@ -595,16 +561,12 @@ Use the `Pagination` shortcut for the common case, or compose the parts for tabl
 
     <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
 
-    <br />
-
     ## **Import**
 
     <DocInfo
       importStatement={`import { Pagination, PaginationProvider, PaginationPages } from '@clera/ui'`}
       sourcePath={`components/navigation/pagination`}
     />
-
-    <br />
 
     ## **Component Structure**
 
@@ -623,15 +585,11 @@ Use the `Pagination` shortcut for the common case, or compose the parts for tabl
     ### **3. The primitives**
     Styled pieces for a fully manual layout: `PaginationRoot`, `PaginationContent`, `PaginationItem`, `PaginationLink` and `PaginationEllipsis`.
 
-    <br />
-
     ## **API**
 
     ### **Pagination Props**
 
     <PropsTable />
-
-    <br />
 
     ### **PaginationProvider Props**
 
@@ -649,8 +607,6 @@ Use the `Pagination` shortcut for the common case, or compose the parts for tabl
     | `disabled` | `boolean` | `false` | Turns off every part inside. |
     | `getPageHref` | `(page: number) => string` | - | Renders pages as links to these urls instead of buttons. |
 
-    <br />
-
     ### **Parts Props**
 
     | Part | Props |
@@ -662,16 +618,12 @@ Use the `Pagination` shortcut for the common case, or compose the parts for tabl
     | `PaginationPageSelect` | `label` (default "Page"), `showTotal`, `size`. |
     | `PaginationJump` | `label` (default "Go to page"), `buttonLabel`, `showButton`, `size`. |
 
-    <br />
-
     ## **Accessibility**
 
     -   **Landmark**: the root is a navigation region named `Pagination`. Pass `aria-label` when there are two on a page, like `Results pages` and `Comments pages`.
     -   **Current page**: the current page is marked with `aria-current`, so screen readers say which page is open.
     -   **Arrows**: arrow buttons are named, like `Go to next page`. When an arrow shows text, like `Back`, that text names it.
     -   **Status**: the range text, like `1–10 of 120`, is a polite live region, so screen readers hear the new range after a change.
-
-    <br />
 
     ## **FAQ**
 
@@ -692,12 +644,8 @@ Use the `Pagination` shortcut for the common case, or compose the parts for tabl
         }
       `} />
 
-    <br />
-
     #### **2. How do I read the state in my own component?**
     Call `usePaginationState` inside a `PaginationProvider`. It returns the page, page count, range and the setters.
-
-    <br />
 
     #### **3. Why isn't the component rendering?**
     `Pagination` hides itself when there is only one page. Set `hideOnSinglePage={false}` to keep it on screen.
@@ -746,8 +694,6 @@ Use the `Pagination` shortcut for the common case, or compose the parts for tabl
     -   Search results.
     -   Lists where people need to come back to a page, like page 3 of results.
 
-    <br />
-
     ## **Where it fits**
 
     ### **Table footer**
@@ -756,15 +702,11 @@ Use the `Pagination` shortcut for the common case, or compose the parts for tabl
       <TableFooterScene />
     </UsageScene>
 
-    <br />
-
     ## **When not to use**
 
     -   For feeds people browse without a goal. Use infinite scroll or a Load more button.
     -   For a list that fits on one or two screens. Show it all.
     -   For steps in a flow. Use a stepper.
-
-    <br />
 
     ## **Do and Don't**
 
@@ -789,8 +731,6 @@ Use the `Pagination` shortcut for the common case, or compose the parts for tabl
         <NoContextPreview />
       </Dont>
     </DoDont>
-
-    <br />
 
     ## **Guidelines**
 

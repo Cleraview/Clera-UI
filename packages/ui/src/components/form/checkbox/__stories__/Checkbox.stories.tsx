@@ -12,7 +12,7 @@ type PlaygroundRun = {
 const meta: Meta<typeof Checkbox> = {
   title: 'Components/Form/Checkbox',
   component: Checkbox,
-  tags: ['dev'],
+  tags: ['dev', 'category:forms-and-inputs'],
   parameters: {
     layout: 'centered',
     playground: {
@@ -132,7 +132,7 @@ export const CustomLabel: Story = {
     const [checked, setChecked] = useState(false)
     return (
       <Card
-        padding="none"
+        padding={null}
         className={cn(
           'border border-ds-default',
           checked

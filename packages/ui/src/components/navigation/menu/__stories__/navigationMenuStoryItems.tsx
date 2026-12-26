@@ -1,5 +1,6 @@
 import type React from 'react'
 import { FiBarChart2, FiBox, FiCpu, FiLayout } from 'react-icons/fi'
+import { Badge } from '@/components/badge'
 import type { NavigationMenuItemDef } from '@/components/navigation/menu'
 
 const Bars: React.FC = () => (
@@ -178,5 +179,50 @@ export const megaStoryItems: NavigationMenuItemDef[] = [
     ...storyItems[3],
     title: 'Showcases',
     description: 'Full pages built with Clera components, ready to copy.',
+  },
+]
+
+const soon = (
+  <Badge size="sm" variant="outlineLight">
+    Coming soon
+  </Badge>
+)
+
+export const soonStoryItems: NavigationMenuItemDef[] = [
+  megaStoryItems[0],
+  {
+    label: 'Clera AI',
+    value: 'ai',
+    groupsTitle: 'Clera AI',
+    itemsTitle: 'Featured',
+    groups: [
+      {
+        title: 'Conversation',
+        items: [
+          { title: 'Chat', href: '#chat' },
+          { title: 'Suggestions', badge: soon },
+        ],
+      },
+      {
+        title: 'Output',
+        items: [
+          { title: 'Reasoning', badge: soon },
+          { title: 'Sources', badge: soon },
+        ],
+      },
+    ],
+    items: [
+      {
+        title: 'Chat',
+        description: 'Message threads for assistants.',
+        href: '#chat',
+      },
+      {
+        title: 'Streaming response',
+        description: 'Answers that render as they arrive.',
+        badge: soon,
+      },
+    ],
+    footer: { label: 'View all AI components', badge: soon },
   },
 ]

@@ -39,8 +39,6 @@ A component for selecting a single option from a set of choices. It is typically
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Custom Label Content (Image + Text)**
 
     `RadioGroup` supports custom label nodes via the Options API by passing a ReactNode label. The rendering and click behavior for custom labels is handled by `Radio`.
@@ -115,8 +113,6 @@ A component for selecting a single option from a set of choices. It is typically
 
     <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
 
-    <br />
-
     ## **Import**
 
     <DocInfo 
@@ -124,15 +120,11 @@ A component for selecting a single option from a set of choices. It is typically
       sourcePath={`components/form/radio`} 
     />
 
-    <br />
-
     ## **API**
 
     Below are the props for the `RadioGroup` component:
 
     <PropsTable />
-
-    <br />
 
     ## **Options API**
 
@@ -162,15 +154,11 @@ A component for selecting a single option from a set of choices. It is typically
       </Canvas.Source>
     </Canvas>
 
-    <br />
-
     ## **Accessibility**
 
     -   **Group name**: pass `aria-labelledby` with the id of a visible label that asks the question, like `Delivery speed`, or `aria-label` when there is none.
     -   **Keyboard**: Tab moves into the group, the arrow keys move and pick between options.
     -   **Errors**: show the error next to the group label and in text, not only as a red border.
-
-    <br />
 
     ## **FAQ**
 
@@ -263,8 +251,6 @@ A component for selecting a single option from a set of choices. It is typically
     -   Delivery or payment methods.
     -   Settings with two to seven named options.
 
-    <br />
-
     ## **Where it fits**
 
     ### **Plan picker**
@@ -273,14 +259,10 @@ A component for selecting a single option from a set of choices. It is typically
       <PlanScene />
     </UsageScene>
 
-    <br />
-
     ## **When not to use**
 
     -   When people can pick more than one option. Use `CheckboxGroup`.
     -   For long lists. Use `Select` or `ComboBox`.
-
-    <br />
 
     ## **Do and Don't**
 
@@ -294,8 +276,6 @@ A component for selecting a single option from a set of choices. It is typically
         <NoDefaultPreview />
       </Dont>
     </DoDont>
-
-    <br />
 
     ## **Guidelines**
 

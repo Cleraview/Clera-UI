@@ -38,14 +38,14 @@ const COLORS = [
 const meta: Meta<typeof Avatar> = {
   title: 'Components/Avatar',
   component: Avatar,
-  tags: ['dev'],
+  tags: ['dev', 'category:content-and-media'],
   parameters: {
     layout: 'centered',
     playground: {
       code: {
         props: {
           src: {
-            [people[0].src]: { jsx: '"/avatars/daniela-moore.jpg"' },
+            [urlOf(Daniela)]: { jsx: '"/avatars/daniela-moore.jpg"' },
           },
           status: { none: null },
           icon: {

@@ -8,7 +8,7 @@ import { Switch } from '@/components/form'
 const meta: Meta<typeof Dialog> = {
   title: 'Components/Dialog',
   component: Dialog,
-  tags: ['dev'],
+  tags: ['dev', 'category:overlays'],
   parameters: {
     layout: 'centered',
     playground: {
@@ -174,7 +174,7 @@ export const Default: Story = {
           <Dialog.Content>
             <div
               className="[&>*]:text-ds-default"
-              dangerouslySetInnerHTML={{ __html: args.children }}
+              dangerouslySetInnerHTML={{ __html: String(args.children ?? '') }}
             />
           </Dialog.Content>
         </Dialog>
@@ -215,7 +215,7 @@ export const PositionVariants: Story = {
           <Dialog.Content>
             <div
               className="[&>*]:text-ds-default"
-              dangerouslySetInnerHTML={{ __html: args.children }}
+              dangerouslySetInnerHTML={{ __html: String(args.children ?? '') }}
             />
           </Dialog.Content>
         </Dialog>
@@ -236,7 +236,7 @@ export const LargeDialog: Story = {
           <Dialog.Content>
             <div
               className="[&>*]:text-ds-default"
-              dangerouslySetInnerHTML={{ __html: args.children }}
+              dangerouslySetInnerHTML={{ __html: String(args.children ?? '') }}
             />
           </Dialog.Content>
         </Dialog>

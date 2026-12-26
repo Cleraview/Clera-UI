@@ -65,7 +65,7 @@ const contents = {
 const meta: Meta<typeof Popover> = {
   title: 'Components/Popover',
   component: Popover,
-  tags: ['dev'],
+  tags: ['dev', 'category:overlays'],
   parameters: {
     layout: 'centered',
     playground: {
