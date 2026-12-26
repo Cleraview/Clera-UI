@@ -12,7 +12,9 @@ test.describe('App Router', () => {
   }) => {
     await page.getByRole('link', { name: 'Slow page', exact: true }).click()
     await expect(bar).toBeVisible()
-    await expect(bar).toHaveAttribute('role', 'progressbar')
+    await expect(
+      bar.getByRole('progressbar', { name: 'Loading page' })
+    ).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Slow page' })).toBeVisible()
     await expect(bar).toHaveCount(0)
     await expect(page).toHaveURL('/slow')
