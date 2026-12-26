@@ -30,6 +30,9 @@ const readJson = file => JSON.parse(fs.readFileSync(file, 'utf-8'))
 const writeJson = (file, data) =>
   fs.writeFileSync(file, `${JSON.stringify(data, null, 2)}\n`)
 
+const installedVersion = name =>
+  readJson(path.join(appDir, 'node_modules', name, 'package.json')).version
+
 if (!process.env.SKIP_BUNDLE) {
   run('pnpm', ['--filter', '@clera/ui', 'bundle'], rootDir)
 }
@@ -55,6 +58,7 @@ try {
   const pkg = readJson(path.join(consumerDir, 'package.json'))
   pkg.dependencies['@clera/ui'] = `file:../${tarball}`
   delete pkg.dependencies['@clera/tokens']
+  pkg.devDependencies['@playwright/test'] = installedVersion('@playwright/test')
   writeJson(path.join(consumerDir, 'package.json'), pkg)
 
   const base = readJson(path.join(rootDir, 'tsconfig.base.json'))
