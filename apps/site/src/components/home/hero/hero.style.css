@@ -1,0 +1,14 @@
+.home-dots {
+  --home-dot-color: color-mix(in oklab, var(--border-color-ds-bold) 50%, var(--border-color-ds-default));
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    var(--home-dot-color) 1px,
+    transparent 0
+  );
+  background-size: 22px 22px;
+  mask-image: linear-gradient(to bottom, black 55%, transparent);
+}
+
+:is([data-theme='dark'], .dark) .home-dots {
+  --home-dot-color: var(--border-color-ds-default);
+}

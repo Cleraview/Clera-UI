@@ -5,7 +5,7 @@ import { registerGeoMap } from '../registerGeoMap'
 import { registerCalendar } from '../registerCalendar'
 import { Combo } from '../../combo'
 import type { PieDatum } from '../types'
-import { resolveCategoricalPalette } from '@/utils'
+import { resolveCategoricalPalette } from '@charts/utils'
 import {
   trafficSources,
   spend,

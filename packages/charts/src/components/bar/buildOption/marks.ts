@@ -1,4 +1,4 @@
-import { resolveVariant } from '@/utils'
+import { resolveVariant } from '@charts/utils'
 import type { BarContext } from './context'
 
 export function createBarMarks(ctx: BarContext) {

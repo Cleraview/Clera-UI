@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import type React from 'react'
 import { SiteChrome } from '~/components/layout/SiteChrome'
-import './globals.css'
+import '~/styles/globals.css'
 
 export const metadata: Metadata = {
   title: { default: 'Clera UI', template: '%s · Clera UI' },
@@ -28,7 +28,7 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body>
+      <body className="flex min-h-dvh flex-col">
         <SiteChrome>{children}</SiteChrome>
       </body>
     </html>

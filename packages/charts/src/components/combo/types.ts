@@ -7,7 +7,7 @@ import type {
   AxisNameOrientation,
   BaseLegendProps,
   BaseChartProps,
-} from '@/utils'
+} from '@charts/utils'
 
 export type {
   AxisLabelOverride,

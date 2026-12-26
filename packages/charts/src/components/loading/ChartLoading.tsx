@@ -2,13 +2,13 @@
 
 import React, { useEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
-import { resolveThemedColor } from '@/utils'
+import { resolveThemedColor } from '@charts/utils'
 import type {
   ChartSpinnerVariant,
   ChartLoadingSize,
   ChartThemedColor,
   ChartTheme,
-} from '@/utils'
+} from '@charts/utils'
 
 export interface ChartLoadingProps {
   show: boolean

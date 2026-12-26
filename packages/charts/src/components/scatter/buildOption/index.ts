@@ -7,7 +7,7 @@ import {
   buildTooltipChrome,
   buildAxisPointerLabel,
   buildCrossAxisPointer,
-} from '@/utils'
+} from '@charts/utils'
 import { buildTimelineOption } from './timeline'
 import { createScatterContext } from './context'
 import { buildScatterSeries, buildRegressionSeries } from './series'

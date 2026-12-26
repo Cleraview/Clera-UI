@@ -9,7 +9,10 @@ import {
   elementPaddingKeys,
   elementVariantKeys,
 } from '@/components/_core/element-config'
-import { Button } from '../../button'
+import { FiArrowRight } from 'react-icons/fi'
+import { Button } from '@/components/button'
+import { Switch } from '@/components/form'
+import { Badge } from '@/components/badge'
 
 const textHeadingSizeKeys = Object.keys(textHeadingSizeMap)
 const textSizeKeys = Object.keys(textSizeMap)
@@ -169,6 +172,15 @@ const meta: Meta<typeof Card> = {
         defaultValue: { summary: '' },
       },
     },
+    linkAs: {
+      control: false,
+      description:
+        'The component that renders `link`, like the `Link` of your router. It receives `href`, `className` and the ARIA attributes.',
+      table: {
+        type: { summary: 'ElementType' },
+        defaultValue: { summary: 'next/link' },
+      },
+    },
     linkLabel: {
       control: 'text',
       description:
@@ -314,6 +326,49 @@ export const WithImage: Story = {
 }
 
 WithImage.decorators = [MultiDecorator]
+
+export const WithMedia: Story = {
+  args: {
+    thumbnail: undefined,
+    title: 'Components',
+    description: 'Buttons, inputs and overlays that share one design language.',
+    className: '',
+    bordered: true,
+    roundedSize: 'lg',
+    padding: 'md',
+    paddingAxis: 'all',
+    link: '#components',
+    'badge.label': '',
+    footer: (
+      <FiArrowRight
+        aria-hidden
+        className="mt-space-sm size-4 text-ds-subtle transition-transform group-hover/card:translate-x-0.5 motion-reduce:transition-none"
+      />
+    ),
+  },
+  render: args => (
+    <div className="max-w-xs mx-auto">
+      <Card {...args}>
+        <Card.Media
+          decorative
+          className="flex aspect-[4/3] items-center justify-center gap-space-sm bg-ds-elevation-surface-sunken"
+        >
+          <Button size="sm">Save</Button>
+          <Switch aria-label="Notifications" checked onChange={() => {}} />
+          <Badge variant="success">Live</Badge>
+        </Card.Media>
+      </Card>
+    </div>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          '`Card.Media` takes any content, like live components, an SVG or a chart. With `decorative` it is hidden from screen readers and cannot take focus, so the whole card stays one link named by its title and described by its description. The card scales up slightly on hover and keyboard focus, unless reduced motion is on, and children can react with `group-hover/card:`.',
+      },
+    },
+  },
+}
 
 export const WithCustomContent: Story = {
   args: {

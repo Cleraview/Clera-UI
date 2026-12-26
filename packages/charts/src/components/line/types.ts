@@ -9,7 +9,7 @@ import type {
   BaseChartProps,
   ChartPalette,
   ChartCurve,
-} from '@/utils'
+} from '@charts/utils'
 
 export type {
   AxisLabelOverride,

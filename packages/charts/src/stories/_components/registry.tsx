@@ -10,18 +10,18 @@ import {
   LuColumns3,
   LuTarget,
 } from 'react-icons/lu'
-import { Combo } from '@/components/combo'
+import { Combo } from '@charts/components/combo'
 
-import * as BarStories from '@/components/bar/__stories__/Bar.stories'
-import * as ComboStories from '@/components/combo/__stories__/Combo.stories'
-import * as LineStories from '@/components/line/__stories__/Line.stories'
-import * as LineMatrixStories from '@/components/line-matrix/__stories__/LineMatrix.stories'
-import * as LinePanelsStories from '@/components/line-panels/__stories__/LinePanels.stories'
-import * as MultiXLineStories from '@/components/multi-x-line/__stories__/MultiXLine.stories'
-import * as PieStories from '@/components/pie/__stories__/Pie.stories'
-import * as PolarBarStories from '@/components/polar-bar/__stories__/PolarBar.stories'
-import * as RadarStories from '@/components/radar/__stories__/Radar.stories'
-import * as ScatterStories from '@/components/scatter/__stories__/Scatter.stories'
+import * as BarStories from '@charts/components/bar/__stories__/Bar.stories'
+import * as ComboStories from '@charts/components/combo/__stories__/Combo.stories'
+import * as LineStories from '@charts/components/line/__stories__/Line.stories'
+import * as LineMatrixStories from '@charts/components/line-matrix/__stories__/LineMatrix.stories'
+import * as LinePanelsStories from '@charts/components/line-panels/__stories__/LinePanels.stories'
+import * as MultiXLineStories from '@charts/components/multi-x-line/__stories__/MultiXLine.stories'
+import * as PieStories from '@charts/components/pie/__stories__/Pie.stories'
+import * as PolarBarStories from '@charts/components/polar-bar/__stories__/PolarBar.stories'
+import * as RadarStories from '@charts/components/radar/__stories__/Radar.stories'
+import * as ScatterStories from '@charts/components/scatter/__stories__/Scatter.stories'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export interface ChartGroup {

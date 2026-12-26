@@ -3,6 +3,7 @@
 import type React from 'react'
 import { ThemeProvider } from '@clera/ui/theme'
 import { AnnouncementBar } from '~/components/layout/AnnouncementBar'
+import { SiteFooter } from '~/components/layout/SiteFooter'
 import { SiteNav } from '~/components/layout/SiteNav'
 
 export const SiteChrome: React.FC<{ children: React.ReactNode }> = ({
@@ -17,6 +18,7 @@ export const SiteChrome: React.FC<{ children: React.ReactNode }> = ({
     </a>
     <AnnouncementBar />
     <SiteNav />
-    {children}
+    <div className="flex-1">{children}</div>
+    <SiteFooter />
   </ThemeProvider>
 )

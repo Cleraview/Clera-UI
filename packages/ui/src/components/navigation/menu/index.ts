@@ -18,6 +18,8 @@ export type {
 } from './NavigationMenu'
 export { NavigationMenuDrawer } from './NavigationMenuDrawer'
 export type { NavigationMenuDrawerProps } from './NavigationMenuDrawer'
+export { NavigationMenuToggle } from './NavigationMenuToggle'
+export type { NavigationMenuToggleProps } from './NavigationMenuToggle'
 export type {
   NavigationMenuAlign,
   NavigationMenuCardDef,

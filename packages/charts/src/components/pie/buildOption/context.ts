@@ -1,5 +1,9 @@
-import { lighten, resolveVariant, resolveCategoricalPalette } from '@/utils'
-import type { ThemeColors } from '@/utils'
+import {
+  lighten,
+  resolveVariant,
+  resolveCategoricalPalette,
+} from '@charts/utils'
+import type { ThemeColors } from '@charts/utils'
 import { computeCalendarLayout } from './calendar'
 import type { PieCoord, PieSeries } from '../types'
 import type { BuildPieOptionParams } from './params'

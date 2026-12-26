@@ -23,4 +23,43 @@ describe('components/button accessibility', () => {
     )
     expect(await axe(container)).toHaveNoViolations()
   })
+  it('has no violations for a link button with an icon', async () => {
+    const { container } = render(
+      <Button
+        href="/start"
+        variant="outlineNeutral"
+        hoverFill="info"
+        icon={<FiDownload />}
+        iconPosition="right"
+        iconTone="info"
+      >
+        Get started
+      </Button>
+    )
+    expect(
+      screen.getByRole('link', { name: 'Get started' })
+    ).toBeInTheDocument()
+    expect(await axe(container)).toHaveNoViolations()
+  })
+  it('exposes a disabled link as a disabled link without an href', async () => {
+    const { container } = render(
+      <Button href="/start" disabled>
+        Get started
+      </Button>
+    )
+    const link = screen.getByRole('link', { name: 'Get started' })
+    expect(link).toHaveAttribute('aria-disabled', 'true')
+    expect(link).not.toHaveAttribute('href')
+    expect(await axe(container)).toHaveNoViolations()
+  })
+  it('has no violations for a hover fill button in dark mode', async () => {
+    document.documentElement.setAttribute('data-theme', 'dark')
+    const { container } = render(
+      <Button variant="outlineNeutral" hoverFill="info">
+        See what is new
+      </Button>
+    )
+    expect(await axe(container)).toHaveNoViolations()
+    document.documentElement.removeAttribute('data-theme')
+  })
 })

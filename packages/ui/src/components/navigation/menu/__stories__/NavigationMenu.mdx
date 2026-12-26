@@ -294,6 +294,52 @@ The main navigation of a site, with sections that open a panel of links on hover
         `} />
       </Canvas.Source>
     </Canvas>
+
+    ## **Mobile Header**
+
+    For a short mobile menu, set `depth="top"` so the drawer lists only the top level sections in large text, and put extra actions in `footer`. `NavigationMenuToggle` draws a menu icon that turns into a close icon while the menu is open. Give the drawer an `offset` equal to your header height so the toggle stays visible above it.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={NavigationMenuStories.MobileHeader} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { useState, type FC } from 'react'
+          import Link from 'next/link'
+          import { Button, NavigationMenuDrawer, NavigationMenuToggle, type NavigationMenuItemDef } from '@clera/ui'
+
+          export const MobileHeader: FC<{ items: NavigationMenuItemDef[]; pathname: string }> = ({ items, pathname }) => {
+            const [open, setOpen] = useState(false)
+
+            return (
+              <header className="flex h-16 items-center justify-between px-4">
+                <Link href="/">Clera</Link>
+                <NavigationMenuToggle
+                  open={open}
+                  aria-controls="mobile-menu"
+                  onClick={() => setOpen(value => !value)}
+                />
+                <NavigationMenuDrawer
+                  open={open}
+                  onClose={() => setOpen(false)}
+                  items={items}
+                  linkAs={Link}
+                  activeHref={pathname}
+                  depth="top"
+                  position="top"
+                  offset={64}
+                  showCloseButton={false}
+                  aria-label="Menu"
+                  footer={<Button href="/getting-started/">Get started</Button>}
+                />
+              </header>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
   </div>
 
   <div>
@@ -304,7 +350,8 @@ The main navigation of a site, with sections that open a panel of links on hover
         { id: "mega", label: "Mega" },
         { id: "section-options", label: "Section Options" },
         { id: "compound", label: "Compound" },
-        { id: "mobile-drawer", label: "Mobile Drawer" }
+        { id: "mobile-drawer", label: "Mobile Drawer" },
+        { id: "mobile-header", label: "Mobile Header" }
       ]}
     />
   </div>
@@ -359,7 +406,9 @@ The main navigation of a site, with sections that open a panel of links on hover
     -   In the mega layout each side is a region named by its title, and each group is a list named by its group title.
     -   Previews are hidden from screen readers. A card is named by its title and description, so write both as real text.
     -   The panel and chevron motion turn off with the reduced motion setting.
-    -   `NavigationMenuDrawer` is a dialog named by its `title`, with its own navigation landmark named by `navLabel`.
+    -   `NavigationMenuDrawer` is a dialog named by its `title`, with its own navigation landmark named by `navLabel`. Without a `title`, name it with `aria-label`.
+    -   `NavigationMenuToggle` keeps the name Menu and reports the state with `aria-expanded`. Point it at the drawer with `aria-controls`. Its icon motion turns off with the reduced motion setting.
+    -   Escape closes the drawer and returns focus to the toggle.
   </div>
 
   <div>

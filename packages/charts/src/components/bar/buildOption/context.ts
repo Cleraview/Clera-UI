@@ -1,5 +1,5 @@
-import { resolveCategoricalPalette } from '@/utils'
-import type { ThemeColors } from '@/utils'
+import { resolveCategoricalPalette } from '@charts/utils'
+import type { ThemeColors } from '@charts/utils'
 import type { BuildBarOptionParams } from './params'
 
 export function createBarContext(

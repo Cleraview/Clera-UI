@@ -5,7 +5,7 @@ import {
   buildCrossAxisPointer,
   formatAxisTooltip,
   valueOf,
-} from '@/utils'
+} from '@charts/utils'
 import type { LineContext } from './context'
 
 export function buildLineDataZoom(ctx: LineContext) {

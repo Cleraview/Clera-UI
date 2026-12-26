@@ -1,0 +1,138 @@
+import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import * as InViewStories from "./useInView.stories"
+import { Canvas, CodeBlock, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera/docs"
+
+<Meta title="Hooks/Layout/useInView" of={InViewStories} />
+
+<DocsLayout>
+  <div>
+    # useInView
+
+    Tells you whether an element is on screen and updates as it scrolls in and out.
+    <DocInfo
+      importStatement={`import { useInView } from '@clera/ui/hooks'`}
+      sourcePath={`hooks/layout/use-in-view`}
+    />
+
+    <br />
+
+    ## **Purpose and Context**
+
+    Use it to start work only when something can be seen, like playing a reveal when a section scrolls in, pausing an animation that has left the screen or loading a heavy chart late. It is built on `IntersectionObserver`, so it costs nothing while the page scrolls.
+
+    -   **Both directions**: The value turns back to `false` when the element leaves, so a reveal can play again every time it comes back.
+    -   **Once when you want it**: Set `once` to stop watching after the first time it shows.
+    -   **Safe everywhere**: On the server, and in browsers without `IntersectionObserver`, it stays `false`.
+
+    <br />
+
+    ## **Usage**
+
+    <CodeBlock code={`
+      import { useRef, type FC, type ReactNode } from 'react'
+      import { useInView } from '@clera/ui/hooks'
+
+      interface RevealProps {
+        children: ReactNode
+      }
+
+      const Reveal: FC<RevealProps> = ({ children }) => {
+        const ref = useRef<HTMLDivElement>(null)
+        const inView = useInView(ref, { rootMargin: '-120px' })
+
+        return (
+          <div ref={ref} data-inview={inView || undefined} className="reveal">
+            {children}
+          </div>
+        )
+      }
+    `} />
+
+    <br />
+
+    ## **Examples**
+
+    ### **Default**
+
+    Scroll the page. Each card fades in when it enters and out again when it leaves.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={InViewStories.Default} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          const ref = useRef<HTMLDivElement>(null)
+          const inView = useInView(ref, { rootMargin: '-40px' })
+
+          <div ref={ref} className={inView ? 'opacity-100' : 'opacity-0'}>
+            {inView ? 'In view' : 'Out of view'}
+          </div>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ### **Once**
+
+    With `once`, the value stays `true` after the first time the element shows and the observer is released.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={InViewStories.Once} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          const inView = useInView(ref, { once: true })
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **API**
+
+    <CodeBlock code={`
+      useInView(ref: RefObject<Element | null>, options?: UseInViewOptions): boolean
+    `} />
+
+    #### **Options**
+
+    <PropsTable
+      argTypes={{
+        "once": {"description": "Stops watching after the element shows for the first time, so the value stays `true`.", "table": {"type": {"summary": "boolean"}, "defaultValue": {"summary": "false"}}},
+        "rootMargin": {"description": "Grows or shrinks the viewport before checking, like `-120px` to wait until the element is well inside.", "table": {"type": {"summary": "string"}}},
+        "threshold": {"description": "How much of the element must be visible, from `0` to `1`.", "table": {"type": {"summary": "number | number[]"}, "defaultValue": {"summary": "0"}}},
+      }}
+    />
+
+    #### **Returns**
+
+    <PropsTable
+      argTypes={{
+        "returns": {"description": "Whether the element is on screen right now.", "table": {"type": {"summary": "boolean"}}},
+      }}
+    />
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "purpose-and-context", label: "Purpose and Context" },
+        { id: "usage", label: "Usage" },
+        {
+          id: "examples",
+          label: "Examples",
+          children: [
+            { id: "default", label: "Default" },
+            { id: "once", label: "Once" }
+          ]
+        },
+        { id: "api", label: "API" }
+      ]}
+    />
+  </div>
+</DocsLayout>

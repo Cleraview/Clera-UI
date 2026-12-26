@@ -130,4 +130,129 @@ describe('components/Button', () => {
     expect(button.firstElementChild).toHaveClass('min-w-[1lh]', 'min-h-[1lh]')
     expect(button.querySelectorAll('span')).toHaveLength(1)
   })
+
+  describe('as a link', () => {
+    it('renders an anchor with the inner layout when href is set', () => {
+      render(
+        <Button
+          href="/start"
+          icon={<svg data-testid="arrow" />}
+          iconPosition="right"
+        >
+          Get started
+        </Button>
+      )
+      const link = screen.getByRole('link', { name: 'Get started' })
+      expect(link.tagName).toBe('A')
+      expect(link).toHaveAttribute('href', '/start')
+      expect(link).not.toHaveAttribute('disabled')
+      expect(link.firstElementChild).toHaveClass('flex-row-reverse')
+      expect(screen.getByTestId('arrow')).toBeInTheDocument()
+    })
+
+    it('renders through linkAs and passes target and rel', () => {
+      render(
+        <Button
+          href="/docs"
+          linkAs={CustomLink}
+          target="_blank"
+          rel="noreferrer"
+        >
+          Docs
+        </Button>
+      )
+      const link = screen.getByTestId('custom-link')
+      expect(link).toHaveAttribute('href', '/docs')
+      expect(link).toHaveAttribute('target', '_blank')
+      expect(link).toHaveAttribute('rel', 'noreferrer')
+    })
+
+    it('drops href and marks the link disabled', () => {
+      render(
+        <Button href="/start" linkAs={CustomLink} disabled>
+          Get started
+        </Button>
+      )
+      const link = screen.getByRole('link', { name: 'Get started' })
+      expect(link.tagName).toBe('A')
+      expect(link).not.toHaveAttribute('href')
+      expect(link).toHaveAttribute('aria-disabled', 'true')
+      expect(screen.queryByTestId('custom-link')).not.toBeInTheDocument()
+    })
+  })
+
+  describe('hover fill', () => {
+    it('adds the solid fill and the label underline on hover and focus', () => {
+      render(
+        <Button variant="outlineNeutral" hoverFill="info">
+          See what is new
+        </Button>
+      )
+      const button = screen.getByRole('button', { name: 'See what is new' })
+      expect(button).toHaveClass(
+        'border-ds-default',
+        'bg-transparent',
+        'hover:bg-ds-info-bold',
+        'hover:text-ds-inverse',
+        'focus-visible:bg-ds-info-bold',
+        'active:bg-ds-info-bold'
+      )
+      expect(button).not.toHaveClass('active:bg-ds-neutral/40')
+      expect(screen.getByText('See what is new')).toHaveClass(
+        'group-hover/btn:underline',
+        'group-focus-visible/btn:underline'
+      )
+    })
+
+    it('uses the warning inverse text on a warning fill', () => {
+      render(<Button hoverFill="warning">Review</Button>)
+      expect(screen.getByRole('button')).toHaveClass(
+        'hover:text-ds-warning-inverse'
+      )
+    })
+
+    it('skips the fill when disabled', () => {
+      render(
+        <Button variant="outlineNeutral" hoverFill="info" disabled>
+          Locked
+        </Button>
+      )
+      expect(screen.getByRole('button')).not.toHaveClass(
+        'hover:bg-ds-info-bold'
+      )
+      expect(screen.getByText('Locked')).not.toHaveClass(
+        'group-hover/btn:underline'
+      )
+    })
+  })
+
+  describe('icon tone', () => {
+    it('colors the icon and turns it inverse under a fill', () => {
+      render(
+        <Button
+          icon={<svg data-testid="arrow" />}
+          iconTone="info"
+          hoverFill="info"
+          iconClassName="size-5"
+        >
+          Next
+        </Button>
+      )
+      const icon = screen.getByTestId('arrow').parentElement
+      expect(icon).toHaveAttribute('aria-hidden', 'true')
+      expect(icon).toHaveClass(
+        'text-ds-info',
+        'group-hover/btn:text-ds-inverse',
+        'group-focus-visible/btn:text-ds-inverse',
+        'size-5'
+      )
+    })
+
+    it('leaves the icon color alone without a tone', () => {
+      render(<Button icon={<svg data-testid="arrow" />}>Next</Button>)
+      expect(screen.getByTestId('arrow').parentElement).not.toHaveClass(
+        'text-ds-info'
+      )
+    })
+  })
 })

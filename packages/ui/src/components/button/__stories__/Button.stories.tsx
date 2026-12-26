@@ -9,6 +9,25 @@ import {
   elementPaddingKeys,
 } from '@/components/_core/element-config'
 
+const variantKeys = [...elementVariantKeys, 'outlineNeutral']
+const fillKeys = [
+  'primary',
+  'info',
+  'success',
+  'warning',
+  'destructive',
+  'neutral',
+]
+const toneKeys = [
+  'default',
+  'subtle',
+  'primary',
+  'info',
+  'success',
+  'warning',
+  'destructive',
+]
+
 const meta: Meta<typeof Button> = {
   title: 'Components/Button',
   component: Button,
@@ -36,11 +55,11 @@ const meta: Meta<typeof Button> = {
   argTypes: {
     variant: {
       control: { type: 'select' },
-      options: elementVariantKeys,
+      options: variantKeys,
       description:
-        'Visual style of the button, reflecting different semantic purposes (e.g., primary for main actions, destructive for dangerous actions).',
+        'Visual style of the button, reflecting different semantic purposes (e.g., primary for main actions, destructive for dangerous actions). `outlineNeutral` is a transparent button with a gray border, made to pair with `hoverFill`.',
       table: {
-        type: { summary: elementVariantKeys.join(' | ') },
+        type: { summary: variantKeys.join(' | ') },
         defaultValue: { summary: 'primary' },
       },
     },
@@ -145,6 +164,68 @@ const meta: Meta<typeof Button> = {
         defaultValue: { summary: 'false' },
       },
     },
+    hoverFill: {
+      control: { type: 'select' },
+      options: [undefined, ...fillKeys],
+      description:
+        'Fills the button with this solid color on hover and keyboard focus, turns the text and icon inverse and underlines the label. Skipped while disabled.',
+      table: {
+        type: { summary: fillKeys.join(' | ') },
+        defaultValue: { summary: '-' },
+      },
+    },
+    href: {
+      control: 'text',
+      description:
+        'Renders the button as a link with the same layout, icon and sizes. A disabled link drops its href and gets `aria-disabled`.',
+      table: {
+        type: { summary: 'string' },
+        defaultValue: { summary: '-' },
+      },
+    },
+    linkAs: {
+      control: false,
+      description:
+        'Link component used when `href` is set. Defaults to `next/link`, pass your own router link outside Next.js.',
+      table: {
+        type: { summary: 'ElementType' },
+        defaultValue: { summary: 'next/link' },
+      },
+    },
+    target: {
+      control: 'text',
+      description: 'Link target, only used with `href`.',
+      table: {
+        type: { summary: 'string' },
+        defaultValue: { summary: '-' },
+      },
+    },
+    rel: {
+      control: 'text',
+      description: 'Link relationship, only used with `href`.',
+      table: {
+        type: { summary: 'string' },
+        defaultValue: { summary: '-' },
+      },
+    },
+    iconTone: {
+      control: { type: 'select' },
+      options: [undefined, ...toneKeys],
+      description:
+        'Color token for the icon. With `hoverFill` the icon turns inverse on hover and focus.',
+      table: {
+        type: { summary: toneKeys.join(' | ') },
+        defaultValue: { summary: 'inherits the text color' },
+      },
+    },
+    iconClassName: {
+      control: 'text',
+      description: 'Custom class name for the icon wrapper.',
+      table: {
+        type: { summary: 'string' },
+        defaultValue: { summary: '-' },
+      },
+    },
     onClick: {
       action: 'clicked',
       description: 'Event handler triggered when the button is clicked.',
@@ -220,6 +301,79 @@ export const Outline: Story = {
   },
 }
 
+export const HoverFill: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'A transparent `outlineNeutral` button that fills with a solid color only on hover and keyboard focus. The label underlines at the same time, and `iconTone` colors the icon until the fill turns it inverse.',
+      },
+    },
+  },
+  render: () => (
+    <div className="flex flex-wrap gap-space-md">
+      <Button
+        variant="outlineNeutral"
+        hoverFill="info"
+        size="xl"
+        rounded="full"
+        icon={<FiArrowRight />}
+        iconPosition="right"
+        iconTone="info"
+      >
+        Get started
+      </Button>
+      <Button
+        variant="outlineNeutral"
+        hoverFill="primary"
+        size="lg"
+        rounded="full"
+        icon={<FiArrowRight />}
+        iconPosition="right"
+        iconTone="primary"
+      >
+        Primary fill
+      </Button>
+      <Button variant="outlineNeutral" hoverFill="neutral" rounded="full">
+        Neutral fill
+      </Button>
+    </div>
+  ),
+}
+
+export const AsLink: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Pass `href` to render a link that keeps the button layout, icon and sizes. It renders `next/link` by default, use `linkAs` for another router. A disabled link has no href and is announced as disabled.',
+      },
+    },
+  },
+  render: () => (
+    <div className="flex flex-wrap items-center gap-space-md">
+      <Button
+        href="#getting-started"
+        variant="outlineNeutral"
+        hoverFill="info"
+        size="lg"
+        rounded="full"
+        icon={<FiArrowRight />}
+        iconPosition="right"
+        iconTone="info"
+      >
+        Read the guide
+      </Button>
+      <Button href="#components" variant="primary">
+        Browse components
+      </Button>
+      <Button href="#archive" variant="outlineSecondary" disabled>
+        Archived docs
+      </Button>
+    </div>
+  ),
+}
+
 export const Loading: Story = {
   render: () => {
     const [isLoading, setIsLoading] = useState(false)
@@ -283,6 +437,9 @@ export const Disabled: Story = {
           </Button>
           <Button {...args} variant="outlineDestructive">
             Outline Destructive
+          </Button>
+          <Button {...args} variant="outlineNeutral" hoverFill="info">
+            Outline Neutral
           </Button>
         </div>
       </div>

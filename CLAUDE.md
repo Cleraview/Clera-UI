@@ -75,6 +75,8 @@ Every package imports its own source via `@/` (e.g. `@/utils`), and it must reso
 
 Do not use `@/` to reach into another package. Chart MDX imports doc components from `@clera/docs`.
 
+Exception: `@clera/charts` uses `@charts/` instead of `@/` (tsconfig, its `jest.config.ts`, and static `@charts` aliases in Storybook and the site), so apps that type-check charts source next to docs and ui do not mix up their `@/` paths. Source files under `packages/ui/src/hooks/` import each other and `src/utils` with relative paths for the same reason, because charts type-checks `@clera/ui/hooks` from source.
+
 ### Theming and tokens
 
 Tokens compile to CSS custom properties in `packages/tokens/dist` (e.g. `--text-color-ds-default`, `--chart-ds-*`). `packages/ui/src/styles/globals.css` imports Tailwind and scans all packages' `src` for classes, so `ds-*` utility classes (`bg-ds-primary-bold`, `text-ds-subtle`) work in any package. Dark mode is `[data-theme="dark"]` (or `.dark`) on `<html>`, toggled by `ThemeContext` in `packages/ui/src/theme`.

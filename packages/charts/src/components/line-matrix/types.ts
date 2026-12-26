@@ -1,4 +1,4 @@
-import type { BaseChartProps } from '@/utils'
+import type { BaseChartProps } from '@charts/utils'
 import type { LineVariant, LineCurve, LinePoint } from '../line/types'
 
 export type { LineVariant, LineCurve, LinePoint }

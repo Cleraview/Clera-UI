@@ -24,6 +24,13 @@ export const INITIAL_DEMO_STATE: DemoState = {
   published: false,
 }
 
+export const FINAL_DEMO_STATE: DemoState = {
+  notify: true,
+  created: false,
+  storage: 92,
+  published: true,
+}
+
 export const FRAME_EDGES: Array<[string, string]> = [
   ['signup', 'team'],
   ['signup', 'usage'],
@@ -45,12 +52,7 @@ export const DemoFrames: React.FC<{
       className="top-16 left-0"
     >
       <div className="flex flex-col gap-space-md">
-        <Input
-          label="Work email"
-          value="ada@clera.dev"
-          readOnly
-          fullWidth
-        />
+        <Input label="Work email" value="ada@clera.dev" readOnly fullWidth />
         <div data-demo-target="notify" className="w-fit">
           <Switch label="Product updates" checked={state.notify} />
         </div>

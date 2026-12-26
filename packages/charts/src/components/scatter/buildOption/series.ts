@@ -1,4 +1,4 @@
-import { buildItemHighlight } from '@/utils'
+import { buildItemHighlight } from '@charts/utils'
 import type { ScatterSeries } from '../types'
 import type { ScatterContext } from './context'
 

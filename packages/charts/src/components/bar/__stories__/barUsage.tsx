@@ -1,5 +1,5 @@
-import { Bar } from '@/components/bar'
-import { ChartCard } from '@/components/_core/__stories__/ChartCard'
+import { Bar } from '@charts/components/bar'
+import { ChartCard } from '@charts/components/_core/__stories__/ChartCard'
 
 const regions = [
   { label: 'North', value: 48 },

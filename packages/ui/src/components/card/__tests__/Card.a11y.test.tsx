@@ -36,4 +36,28 @@ describe('components/card accessibility', () => {
     await settleLinks()
     expect(await axe(container)).toHaveNoViolations()
   })
+
+  it('has no violations for a linked card with decorative media', async () => {
+    const { container } = render(
+      <ul>
+        <li>
+          <Card
+            bordered
+            title="Color"
+            description="Tokens that switch with the theme."
+            link="/foundations/colors/"
+          >
+            <Card.Media decorative>
+              <div>
+                <button type="button">Preview control</button>
+                <img src="/chart.png" alt="Bar chart" />
+              </div>
+            </Card.Media>
+          </Card>
+        </li>
+      </ul>
+    )
+    await settleLinks()
+    expect(await axe(container)).toHaveNoViolations()
+  })
 })

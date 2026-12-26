@@ -1,5 +1,5 @@
-import { LineMatrix } from '@/components/line-matrix'
-import { ChartCard, wave } from '@/components/_core/__stories__/ChartCard'
+import { LineMatrix } from '@charts/components/line-matrix'
+import { ChartCard, wave } from '@charts/components/_core/__stories__/ChartCard'
 
 const regions = ['North', 'South', 'East']
 const metrics = ['Visitors', 'Sign ups', 'Revenue']
