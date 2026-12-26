@@ -77,6 +77,45 @@ const meta: Meta<typeof Alert> = {
         defaultValue: { summary: 'false' },
       },
     },
+    align: {
+      control: { type: 'inline-radio' },
+      options: ['start', 'center'],
+      description:
+        'Horizontal position of the icon, text and action as a group. <code>center</code> suits a full width banner like a site announcement.',
+      table: {
+        type: { summary: "'start' | 'center'" },
+        defaultValue: { summary: 'start' },
+      },
+    },
+    layout: {
+      control: { type: 'inline-radio' },
+      options: ['stacked', 'inline'],
+      description:
+        'How the title and description sit. <code>inline</code> puts them on one row and wraps on narrow screens.',
+      table: {
+        type: { summary: "'stacked' | 'inline'" },
+        defaultValue: { summary: 'stacked' },
+      },
+    },
+    role: {
+      control: { type: 'inline-radio' },
+      options: ['alert', 'status', 'region', 'note'],
+      description:
+        'How screen readers treat the alert. <code>alert</code> is read out at once, so keep it for urgent messages. Use <code>status</code> for quiet updates, and <code>region</code> with <code>aria-label</code> for a notice that is always on the page.',
+      table: {
+        type: { summary: "'alert' | 'status' | 'region' | 'note'" },
+        defaultValue: { summary: 'alert' },
+      },
+    },
+    'aria-label': {
+      control: 'text',
+      description:
+        'Names the alert. Required with <code>role="region"</code>, for example <code>Announcement</code>.',
+      table: {
+        type: { summary: 'string' },
+        defaultValue: { summary: 'undefined' },
+      },
+    },
     closable: {
       control: 'boolean',
       description:
@@ -291,6 +330,30 @@ export const Banner: Story = {
     banner: true,
     closable: true,
     variant: 'outlinePrimary',
+  },
+}
+
+export const Announcement: Story = {
+  args: {
+    banner: true,
+    variant: 'secondary',
+    rounded: 'none',
+    align: 'center',
+    layout: 'inline',
+    role: 'region',
+    'aria-label': 'Announcement',
+    icon: 'info' as never,
+    title: 'Under development',
+    description:
+      'Clera is still being built. Components and APIs may change before the first stable release.',
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'A site wide notice. <code>align="center"</code> and <code>layout="inline"</code> keep it to one centered row, and <code>role="region"</code> with <code>aria-label</code> stops screen readers from reading it out on every page.',
+      },
+    },
   },
 }
 

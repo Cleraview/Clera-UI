@@ -21,11 +21,16 @@ export const alertStyles = {
         true: 'w-full',
         false: 'min-w-64',
       },
+      align: {
+        start: '',
+        center: 'justify-center',
+      },
     },
     defaultVariants: {
       variant: 'primary',
       rounded: 'md',
       banner: false,
+      align: 'start',
     },
     compoundVariants: [
       {
@@ -46,7 +51,19 @@ export const alertStyles = {
     variants: { align: selfAlign },
     defaultVariants: { align: 'center' },
   }),
-  content: 'flex min-w-0 flex-1 flex-col gap-0.5',
+  content: cva('flex min-w-0', {
+    variants: {
+      layout: {
+        stacked: 'flex-col gap-0.5',
+        inline: 'flex-row flex-wrap items-baseline gap-x-1.5 gap-y-0.5',
+      },
+      align: {
+        start: 'flex-1',
+        center: 'flex-initial justify-center text-center',
+      },
+    },
+    defaultVariants: { layout: 'stacked', align: 'start' },
+  }),
   title: cva('font-semibold', {
     variants: {
       truncate: {

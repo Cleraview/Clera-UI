@@ -18,4 +18,4 @@ export {
   matchesAccept,
   type FileRejectionReason as UploadRejectionReason,
   type FileRules as UploadRules,
-} from '@/hooks/use-file-picker'
+} from '@/hooks/files/use-file-picker'

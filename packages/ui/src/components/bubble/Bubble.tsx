@@ -40,8 +40,8 @@ import {
   useReactionPicker,
   type BubbleReactionTrigger,
 } from './hooks/useReactionPicker'
-import { useBurst } from '@/hooks/use-burst'
-import { useControllableState } from '@/hooks/use-controllable-state'
+import { useBurst } from '@/hooks/motion/use-burst'
+import { useControllableState } from '@/hooks/utilities/use-controllable-state'
 import { toggleReaction, type BubbleReactionUser } from './reactionUtils'
 
 export type BubbleSide = 'start' | 'end'

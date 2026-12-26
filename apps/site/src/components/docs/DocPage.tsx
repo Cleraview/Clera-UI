@@ -1,0 +1,57 @@
+'use client'
+
+import { MDXProvider } from '@mdx-js/react'
+import type React from 'react'
+import type { MDXContent } from 'mdx/types'
+import {
+  NoticeHeading,
+  NoticesProvider,
+  NoticeTitle,
+  PageNotices,
+  SITE_NOTICES,
+} from '@clera/docs'
+import type { NoticeInput } from '@clera/docs/notices'
+import { DocsContextBridge } from '~/storybook/blocks'
+import {
+  DocsPageProvider,
+  useDocsPage,
+  type StoriesModule,
+} from '~/storybook/docsPage'
+
+const mdxComponents = {
+  h1: NoticeTitle,
+  h2: NoticeHeading,
+}
+
+const PageNoticesFrame: React.FC<{ children: React.ReactNode }> = ({
+  children,
+}) => {
+  const { meta } = useDocsPage()
+  const notices = Array.isArray(meta.parameters.notices)
+    ? (meta.parameters.notices as NoticeInput[])
+    : []
+  return (
+    <NoticesProvider notices={[...SITE_NOTICES, ...notices]} tags={meta.tags}>
+      <PageNotices />
+      {children}
+    </NoticesProvider>
+  )
+}
+
+export const docPage = (Content: MDXContent, loaded: unknown[]) => {
+  const modules = loaded as StoriesModule[]
+  const DocPage: React.FC = () => (
+    <DocsPageProvider modules={modules}>
+      <DocsContextBridge>
+        <PageNoticesFrame>
+          <MDXProvider components={mdxComponents}>
+            <div className="doc-content">
+              <Content />
+            </div>
+          </MDXProvider>
+        </PageNoticesFrame>
+      </DocsContextBridge>
+    </DocsPageProvider>
+  )
+  return DocPage
+}

@@ -10,6 +10,9 @@ import { alertStyles } from './styles'
 export type AlertAlign = 'auto' | 'start' | 'center' | 'end'
 export type AlertActionPlacement = 'side' | 'bottom'
 export type AlertActionDirection = 'horizontal' | 'vertical'
+export type AlertContentAlign = 'start' | 'center'
+export type AlertLayout = 'stacked' | 'inline'
+export type AlertRole = 'alert' | 'status' | 'region' | 'note'
 
 export interface AlertProps extends VariantProps<typeof alertStyles.root> {
   title?: React.ReactNode | string
@@ -24,6 +27,10 @@ export interface AlertProps extends VariantProps<typeof alertStyles.root> {
   truncate?: boolean
   variant?: ElementVariant
   banner?: boolean
+  align?: AlertContentAlign
+  layout?: AlertLayout
+  role?: AlertRole
+  'aria-label'?: string
   closable?: boolean
   onClose?: (e: React.MouseEvent<HTMLButtonElement>) => void
   afterClose?: () => void
@@ -47,6 +54,10 @@ export const Alert: React.FC<AlertProps> = ({
   variant = 'primary',
   rounded,
   banner = false,
+  align = 'start',
+  layout = 'stacked',
+  role = 'alert',
+  'aria-label': ariaLabel,
   closable = false,
   onClose,
   afterClose,
@@ -69,7 +80,7 @@ export const Alert: React.FC<AlertProps> = ({
   const hasAction = isFilled(action)
   const actionBelow = hasAction && actionPlacement === 'bottom'
   const multiRow =
-    (hasTitle && hasDescription) ||
+    (hasTitle && hasDescription && layout === 'stacked') ||
     actionBelow ||
     (hasAction && actionDirection === 'vertical')
   const resolve = (align: AlertAlign) =>
@@ -80,8 +91,12 @@ export const Alert: React.FC<AlertProps> = ({
 
   return (
     <div
-      role="alert"
-      className={cn(alertStyles.root({ variant, rounded, banner }), className)}
+      role={role}
+      aria-label={ariaLabel}
+      className={cn(
+        alertStyles.root({ variant, rounded, banner, align }),
+        className
+      )}
     >
       {isFilled(leading) ? (
         <div
@@ -102,7 +117,10 @@ export const Alert: React.FC<AlertProps> = ({
         )
       )}
 
-      <div data-slot="content" className={alertStyles.content}>
+      <div
+        data-slot="content"
+        className={alertStyles.content({ layout, align })}
+      >
         {hasTitle && (
           <div
             data-slot="title"

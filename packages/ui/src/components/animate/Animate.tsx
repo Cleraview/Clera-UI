@@ -3,7 +3,10 @@
 import { forwardRef } from 'react'
 import { Slot } from '@radix-ui/react-slot'
 import { cn } from '@/utils/tailwind/tailwind'
-import { DEFAULT_PRESENCE_TIMEOUT, usePresence } from '@/hooks/use-presence'
+import {
+  DEFAULT_PRESENCE_TIMEOUT,
+  usePresence,
+} from '@/hooks/motion/use-presence'
 import { ANIMATE_PRESETS, styles } from './styles'
 
 export type AnimatePreset = (typeof ANIMATE_PRESETS)[number]

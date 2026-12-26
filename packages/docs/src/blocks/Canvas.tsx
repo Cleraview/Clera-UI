@@ -1,10 +1,4 @@
-import React, {
-  isValidElement,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from 'react'
+import React, { isValidElement, useLayoutEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import {
   RiListSettingsLine,
@@ -19,6 +13,7 @@ import { Button } from '@ui/components/button'
 import { useTheme } from '@ui/theme'
 import { cn } from '@ui/utils/tailwind'
 import { dedent } from '@ui/utils/dedent'
+import { useCopyToClipboard } from '@ui/hooks/clipboard/use-copy-to-clipboard'
 
 export const COLLAPSED_HEIGHT = 230
 export const COLLAPSE_TOLERANCE = 48
@@ -37,10 +32,10 @@ export const Canvas = ({ children }: CanvasProps) => {
   const [canvasTheme, setCanvasTheme] = useState<
     'dark' | 'light' | 'system' | null
   >(null)
-  const [isCopied, setIsCopied] = useState(false)
-  const copyTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
-
-  useEffect(() => () => clearTimeout(copyTimer.current), [])
+  const { copy, copied: isCopied } = useCopyToClipboard({
+    timeout: COPY_RESET_MS,
+    copiedLabel: 'Copied!',
+  })
 
   const [isExpanded, setIsExpanded] = useState(false)
   const [isOverflowing, setIsOverflowing] = useState<boolean | null>(null)
@@ -80,14 +75,7 @@ export const Canvas = ({ children }: CanvasProps) => {
     const rawCode = sourceElement?.props?.children?.props?.code
     if (!rawCode) return
 
-    try {
-      await navigator.clipboard.writeText(dedent(rawCode))
-    } catch {
-      return
-    }
-    setIsCopied(true)
-    clearTimeout(copyTimer.current)
-    copyTimer.current = setTimeout(() => setIsCopied(false), COPY_RESET_MS)
+    await copy(dedent(rawCode))
   }
 
   const themeSelectionItem = (
@@ -218,9 +206,6 @@ export const Canvas = ({ children }: CanvasProps) => {
             <RiFileCopyLine aria-hidden="true" />
           )}
         </button>
-        <span role="status" className="sr-only">
-          {isCopied ? 'Copied!' : ''}
-        </span>
       </div>
 
       <div className="bg-ds-elevation-surface-sunken">

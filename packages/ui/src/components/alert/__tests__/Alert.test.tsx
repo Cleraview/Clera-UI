@@ -150,3 +150,33 @@ describe('components/Alert', () => {
     expect(screen.queryByRole('alert')).toBeNull()
   })
 })
+
+describe('Alert layout', () => {
+  it('puts the title and description on one row with layout inline', () => {
+    const { container } = render(
+      <Alert title="Heads up" description="Read this" layout="inline" />
+    )
+    expect(container.querySelector('[data-slot="content"]')).toHaveClass(
+      'flex-row'
+    )
+  })
+
+  it('centers the content with align center', () => {
+    const { container } = render(
+      <Alert title="Heads up" align="center" banner />
+    )
+    expect(container.firstChild).toHaveClass('justify-center')
+    expect(container.querySelector('[data-slot="content"]')).toHaveClass(
+      'text-center'
+    )
+  })
+
+  it('stacks the title and description by default', () => {
+    const { container } = render(
+      <Alert title="Heads up" description="Read this" />
+    )
+    expect(container.querySelector('[data-slot="content"]')).toHaveClass(
+      'flex-col'
+    )
+  })
+})

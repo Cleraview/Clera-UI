@@ -426,6 +426,41 @@ Displays an important, time-sensitive message to the user.
         `} />
       </Canvas.Source>
     </Canvas>
+
+    <br />
+
+    ## **Announcement**
+    A notice that stays on every page, like a site wide announcement. `align="center"` and `layout="inline"` keep it to one centered row. `role="region"` with `aria-label` lets people find it without screen readers reading it out on every page load.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AlertStories.Announcement} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
+          import { RiFlaskLine } from 'react-icons/ri'
+          import { Alert } from '@clera/ui'
+
+          export const SiteAnnouncement: FC = () => {
+            return (
+              <Alert
+                banner
+                variant="secondary"
+                rounded="none"
+                align="center"
+                layout="inline"
+                role="region"
+                aria-label="Announcement"
+                icon={<RiFlaskLine />}
+                title="Under development"
+                description="Clera is still being built. Components and APIs may change before the first stable release."
+              />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
   </div>
 
   <div>
@@ -443,7 +478,8 @@ Displays an important, time-sensitive message to the user.
         { id: "action-bottom", label: "Action Bottom" },
         { id: "action-vertical", label: "Action Vertical" },
         { id: "min-width", label: "Min Width" },
-        { id: "banner", label: "Banner" }
+        { id: "banner", label: "Banner" },
+        { id: "announcement", label: "Announcement" }
       ]}
     />
   </div>
@@ -512,7 +548,7 @@ Displays an important, time-sensitive message to the user.
     
     Additionally, the visual design of the alert ensures sufficient color contrast between text and background, making it readable for users with visual impairments. The use of icons alongside text can also help convey the message more effectively to a wider audience.
       -  **Keyboard Navigation**: If the alert is closable, the close button is focusable and can be activated using the keyboard (e.g., by pressing Enter or Space).
-      -  **Screen Reader Support**: The alert uses ARIA roles (e.g., `role="alert"`) to ensure that screen readers announce the alert message when it appears.
+      -  **Screen Reader Support**: By default the alert has `role="alert"`, so screen readers read it out as soon as it appears. Keep that for urgent messages. Pass `role="status"` for quiet updates, and `role="region"` with an `aria-label` for a notice that is always on the page, like a site announcement.
       -  **Focus Management**: When an alert appears, it can automatically receive focus to ensure that users of assistive technologies are immediately informed of the message.
       -  **Color Contrast**: The color scheme of the alert is designed to meet WCAG guidelines for color contrast, ensuring that text is readable against the background for users with visual impairments.
       -  **Icons**: If the alert includes an icon, it should have appropriate `aria-hidden="true"` attributes to prevent screen readers from announcing it redundantly.

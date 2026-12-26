@@ -1,0 +1,322 @@
+import { fireEvent, render, screen, within } from '@testing-library/react'
+import type React from 'react'
+import {
+  NavigationMenu,
+  NavigationMenuCard,
+  NavigationMenuContent,
+  NavigationMenuDrawer,
+  NavigationMenuGrid,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuTrigger,
+  type NavigationMenuLinkProps,
+} from '@/components/navigation/menu'
+import {
+  items,
+  megaItems,
+} from '@/components/navigation/menu/__stories__/navigationMenuItems'
+import { stubResizeObserver } from '@/test-utils/resizeObserver'
+
+stubResizeObserver()
+
+const RouterLink: React.FC<NavigationMenuLinkProps> = props => (
+  <a data-router="" {...props} />
+)
+
+const openSection = (name: string) => {
+  const trigger = screen.getByRole('button', { name: new RegExp(name) })
+  fireEvent.click(trigger)
+  return trigger
+}
+
+describe('NavigationMenu with items', () => {
+  it('renders plain links and triggers from data', () => {
+    render(<NavigationMenu aria-label="Main" items={items} />)
+    expect(screen.getByRole('navigation', { name: 'Main' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Foundations' })).toHaveAttribute(
+      'href',
+      '/foundations/'
+    )
+    expect(screen.getByRole('button', { name: /Components/ })).toHaveAttribute(
+      'aria-expanded',
+      'false'
+    )
+  })
+
+  it('opens a section with cards, previews and a footer', () => {
+    render(<NavigationMenu aria-label="Main" items={items} />)
+    const trigger = openSection('Components')
+    expect(trigger).toHaveAttribute('aria-expanded', 'true')
+    expect(screen.getByRole('link', { name: /Button/ })).toHaveAttribute(
+      'href',
+      '/components/button/'
+    )
+    expect(screen.getByTestId('button-preview').parentElement).toHaveAttribute(
+      'aria-hidden'
+    )
+    expect(
+      screen.getByRole('link', { name: 'Browse all components' })
+    ).toHaveAttribute('href', '/components/')
+  })
+
+  it('renders custom section content', () => {
+    render(<NavigationMenu aria-label="Main" items={items} />)
+    openSection('Showcases')
+    expect(screen.getByText('Custom showcase panel')).toBeInTheDocument()
+  })
+
+  it('uses the router link component', () => {
+    render(
+      <NavigationMenu aria-label="Main" items={items} linkAs={RouterLink} />
+    )
+    expect(screen.getByRole('link', { name: 'Foundations' })).toHaveAttribute(
+      'data-router'
+    )
+  })
+
+  it('marks the active link and section from activeHref', () => {
+    render(
+      <NavigationMenu
+        aria-label="Main"
+        items={items}
+        activeHref="/components/button/"
+      />
+    )
+    const trigger = screen.getByRole('button', { name: /Components/ })
+    expect(trigger).toHaveAttribute('data-active')
+    fireEvent.click(trigger)
+    expect(screen.getByRole('link', { name: /Button/ })).toHaveAttribute(
+      'aria-current',
+      'page'
+    )
+  })
+
+  it('lets isActive decide the active section', () => {
+    render(
+      <NavigationMenu
+        aria-label="Main"
+        items={items}
+        isActive={item => item.label === 'Foundations'}
+      />
+    )
+    expect(screen.getByRole('link', { name: 'Foundations' })).toHaveAttribute(
+      'aria-current',
+      'page'
+    )
+  })
+
+  it('renders cards with a custom renderItem per section', () => {
+    render(
+      <NavigationMenu
+        aria-label="Main"
+        items={[
+          {
+            ...items[1],
+            renderItem: card => (
+              <li key={card.href}>
+                <a href={card.href}>Custom {card.title}</a>
+              </li>
+            ),
+          },
+        ]}
+      />
+    )
+    openSection('Components')
+    expect(
+      screen.getByRole('link', { name: 'Custom Button' })
+    ).toBeInTheDocument()
+  })
+
+  it('applies classNames per section and globally', () => {
+    render(
+      <NavigationMenu
+        aria-label="Main"
+        items={[{ ...items[1], classNames: { trigger: 'own-trigger' } }]}
+        classNames={{ list: 'own-list' }}
+      />
+    )
+    expect(screen.getByRole('button', { name: /Components/ })).toHaveClass(
+      'own-trigger'
+    )
+    expect(screen.getByRole('list')).toHaveClass('own-list')
+  })
+
+  it('styles the panel with the variant', () => {
+    const { container, rerender } = render(
+      <NavigationMenu aria-label="Main" items={items} />
+    )
+    const viewport = () =>
+      container.querySelector('[class*="--radix-navigation-menu-viewport"]')
+    openSection('Components')
+    expect(viewport()).toHaveClass('border')
+    rerender(
+      <NavigationMenu aria-label="Main" items={items} variant="elevated" />
+    )
+    expect(viewport()).not.toHaveClass('border')
+    expect(viewport()).toHaveClass('bg-ds-elevation-surface-raised')
+  })
+
+  it('keeps the card title and description together', () => {
+    render(<NavigationMenu aria-label="Main" items={items} />)
+    openSection('Components')
+    const title = screen.getByText('Button')
+    const description = screen.getByText('Trigger an action.')
+    expect(title.parentElement?.parentElement).toBe(description.parentElement)
+  })
+
+  it('closes the open section with Escape', () => {
+    render(<NavigationMenu aria-label="Main" items={items} />)
+    const trigger = openSection('Components')
+    fireEvent.keyDown(screen.getByRole('link', { name: /Button/ }), {
+      key: 'Escape',
+    })
+    expect(trigger).toHaveAttribute('aria-expanded', 'false')
+  })
+})
+
+describe('NavigationMenu compound parts', () => {
+  it('composes the same menu by hand', () => {
+    render(
+      <NavigationMenu aria-label="Docs">
+        <NavigationMenuItem>
+          <NavigationMenuLink href="/guides/">Guides</NavigationMenuLink>
+        </NavigationMenuItem>
+        <NavigationMenuItem>
+          <NavigationMenuTrigger>Charts</NavigationMenuTrigger>
+          <NavigationMenuContent>
+            <NavigationMenuGrid columns={1}>
+              <NavigationMenuCard href="/charts/bar/" title="Bar" />
+            </NavigationMenuGrid>
+          </NavigationMenuContent>
+        </NavigationMenuItem>
+      </NavigationMenu>
+    )
+    expect(screen.getByRole('link', { name: 'Guides' })).toBeInTheDocument()
+    openSection('Charts')
+    expect(screen.getByRole('link', { name: 'Bar' })).toHaveAttribute(
+      'href',
+      '/charts/bar/'
+    )
+  })
+})
+
+describe('NavigationMenuDrawer', () => {
+  it('lists sections and their links without previews', () => {
+    const onClose = jest.fn()
+    render(
+      <NavigationMenuDrawer
+        open
+        onClose={onClose}
+        items={items}
+        activeHref="/components/switch/"
+        duration={0}
+      />
+    )
+    const nav = screen.getByRole('navigation', { name: 'Mobile' })
+    expect(
+      within(nav).getByRole('link', { name: 'Foundations' })
+    ).toBeInTheDocument()
+    expect(
+      within(nav).getByRole('list', { name: 'Components' })
+    ).toBeInTheDocument()
+    expect(within(nav).getByRole('link', { name: 'Switch' })).toHaveAttribute(
+      'aria-current',
+      'page'
+    )
+    expect(
+      within(nav).getByRole('link', { name: 'All showcases' })
+    ).toBeInTheDocument()
+    expect(screen.queryByTestId('button-preview')).not.toBeInTheDocument()
+  })
+
+  it('closes and reports the link after navigating', () => {
+    const onClose = jest.fn()
+    const onNavigate = jest.fn()
+    render(
+      <NavigationMenuDrawer
+        open
+        onClose={onClose}
+        onNavigate={onNavigate}
+        items={items}
+        duration={0}
+      />
+    )
+    fireEvent.click(screen.getByRole('link', { name: 'Button' }))
+    expect(onNavigate).toHaveBeenCalledWith('/components/button/')
+    expect(onClose).toHaveBeenCalled()
+  })
+})
+
+describe('NavigationMenu mega layout', () => {
+  it('marks the root with the layout', () => {
+    render(<NavigationMenu aria-label="Main" items={megaItems} layout="mega" />)
+    expect(screen.getByRole('navigation', { name: 'Main' })).toHaveAttribute(
+      'data-layout',
+      'mega'
+    )
+  })
+
+  it('lists grouped links under headings with View all last', () => {
+    render(<NavigationMenu aria-label="Main" items={megaItems} layout="mega" />)
+    openSection('Components')
+    const groups = screen.getByRole('region', { name: 'All components' })
+    const form = within(groups).getByRole('list', { name: 'Form' })
+    expect(
+      within(form)
+        .getAllByRole('link')
+        .map(link => link.textContent)
+    ).toEqual(['Input', 'Select'])
+    const links = within(groups).getAllByRole('link')
+    expect(links[links.length - 1]).toHaveTextContent('View all components')
+    expect(screen.getByRole('region', { name: 'Featured' })).toContainElement(
+      screen.getByTestId('mega-preview')
+    )
+  })
+
+  it('marks a section active when one of its group links matches', () => {
+    render(
+      <NavigationMenu
+        aria-label="Main"
+        items={megaItems}
+        layout="mega"
+        activeHref="/components/select/"
+      />
+    )
+    const trigger = screen.getByRole('button', { name: /Components/ })
+    expect(trigger).toHaveAttribute('data-active')
+    fireEvent.click(trigger)
+    expect(screen.getByRole('link', { name: 'Select' })).toHaveAttribute(
+      'aria-current',
+      'page'
+    )
+  })
+
+  it('wraps panels in the container and shows a section header', () => {
+    render(
+      <NavigationMenu
+        aria-label="Main"
+        items={megaItems}
+        layout="mega"
+        classNames={{ container: 'own-container' }}
+      />
+    )
+    openSection('Showcases')
+    const title = screen.getByText('Showcases', { selector: 'p' })
+    expect(title.closest('.own-container')).toBeInTheDocument()
+    expect(screen.getByText('Full pages built with Clera.')).toBeInTheDocument()
+  })
+
+  it('lists groups in the drawer without previews', () => {
+    render(
+      <NavigationMenuDrawer
+        open
+        onClose={jest.fn()}
+        items={megaItems}
+        duration={0}
+      />
+    )
+    expect(screen.getByRole('list', { name: 'Form' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Dialog' })).toBeInTheDocument()
+    expect(screen.queryByTestId('mega-preview')).not.toBeInTheDocument()
+  })
+})

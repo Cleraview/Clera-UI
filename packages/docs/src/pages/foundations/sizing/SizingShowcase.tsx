@@ -3,7 +3,7 @@ import { Avatar } from '@ui/components/avatar'
 import { Badge } from '@ui/components/badge'
 import { Button } from '@ui/components/button'
 import { Input, Select } from '@ui/components/form'
-import { Pagination } from '@ui/components/pagination'
+import { Pagination } from '@ui/components/navigation/pagination'
 import { type ControlSize, controlSizes } from '@ui/components/_core/sizes'
 
 const SIZES: ControlSize[] = ['xs', 'sm', 'md', 'lg', 'xl']

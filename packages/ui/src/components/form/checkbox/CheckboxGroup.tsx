@@ -5,7 +5,7 @@ import { Checkbox } from './Checkbox'
 import { cn } from '@/utils/tailwind'
 import { checkboxGroupVariants, CheckboxGroupVariantProps } from './styles'
 import type { ChoiceSize } from '@/components/_core/sizes'
-import { useControllableState } from '@/hooks/use-controllable-state'
+import { useControllableState } from '@/hooks/utilities/use-controllable-state'
 
 export type CheckboxOption = {
   id?: string

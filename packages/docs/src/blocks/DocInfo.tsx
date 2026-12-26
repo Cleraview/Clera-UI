@@ -1,7 +1,8 @@
-import React, { useState } from 'react'
+import React from 'react'
 import config from '@ui/config/site'
-import { FiGithub, FiCopy } from 'react-icons/fi'
-import { cn } from '@ui/utils/tailwind'
+import { FiGithub } from 'react-icons/fi'
+import { Button } from '@ui/components/button'
+import { useCopyToClipboard } from '@ui/hooks/clipboard/use-copy-to-clipboard'
 
 type DocInfoProps = {
   importStatement: string
@@ -14,18 +15,9 @@ export const DocInfo: React.FC<DocInfoProps> = ({
   sourcePath,
   extPath = 'ui',
 }) => {
-  const [importCopied, setImportCopied] = useState(false)
+  const copy = useCopyToClipboard()
   const githubRepoUrl =
     config.repoUrl + '/tree/main/packages/' + extPath + '/src'
-
-  const copyToClipboard = (
-    text: string,
-    setCopied: (copied: boolean) => void
-  ) => {
-    navigator.clipboard.writeText(text)
-    setCopied(true)
-    setTimeout(() => setCopied(false), 2000)
-  }
 
   return (
     <div className="flex flex-col gap-space-sm my-space-md! p-space-sm bg-ds-elevation-surface-sunken dark:bg-ds-elevation-surface-raised rounded-md">
@@ -36,20 +28,12 @@ export const DocInfo: React.FC<DocInfoProps> = ({
             {importStatement}
           </code>
         </div>
-        <button
-          className={cn(
-            'cursor-pointer',
-            !importCopied ? 'text-ds-default' : 'text-ds-success'
-          )}
-          onClick={() => copyToClipboard(importStatement, setImportCopied)}
+        <Button
+          variant="ghost"
+          size="sm"
           aria-label="Copy import statement"
-        >
-          {importCopied ? (
-            <span className="text-body-sm!">Copied!</span>
-          ) : FiCopy ? (
-            <FiCopy />
-          ) : null}
-        </button>
+          {...copy.getButtonProps({ value: importStatement })}
+        />
       </div>
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-space-md [&>*]:font-(family-name:--font-code)!">

@@ -2,7 +2,7 @@
 
 import { forwardRef, useState } from 'react'
 import { cn } from '@/utils/tailwind/tailwind'
-import { useReducedMotion } from '@/hooks/use-reduced-motion'
+import { useReducedMotion } from '@/hooks/motion/use-reduced-motion'
 import { styles } from './styles'
 
 export interface AnimatedNumberProps extends Omit<

@@ -4,4 +4,7 @@ export type {
   AlertAlign,
   AlertActionPlacement,
   AlertActionDirection,
+  AlertContentAlign,
+  AlertLayout,
+  AlertRole,
 } from './Alert'

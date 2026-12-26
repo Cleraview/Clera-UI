@@ -138,6 +138,11 @@ jobs:
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
         run: |
+          if [ -z "$(git tag --list 'v*')" ]; then
+            echo "No release tag yet, so changesets are not required until the first release."
+            exit 0
+          fi
+
           published=$(git diff --name-only "$BASE"...HEAD \
             | grep -E '^packages/(ui|charts)/src/|^packages/tokens/(src|tokens|dist)/' \
             | grep -vE '(__tests__|__stories__|__mocks__|/stories/|\.test\.|\.stories\.|\.mdx$)' || true)

@@ -1,0 +1,329 @@
+import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
+import * as BreadcrumbStories from "./Breadcrumb.stories"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { AllLinksPreview, CollapsedTrailPreview, CurrentPageLastPreview, FileBrowserScene, SettingsScene, WrappingTrailPreview } from "@/components/navigation/breadcrumb/__stories__/breadcrumbUsage"
+
+<Meta title="Components/Navigation/Breadcrumb" of={BreadcrumbStories} />
+
+<DocTabs>
+# Breadcrumb
+
+A trail of links that shows where the current page sits and lets people go back up.
+
+<DocTab id="examples" label="Examples">
+<DocsLayout>
+  <div>
+    ## **Default**
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={BreadcrumbStories.Default} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { Breadcrumb } from '@clera/ui'
+
+          <Breadcrumb
+            items={[
+              { label: 'Home', href: '/' },
+              { label: 'Projects', href: '/projects' },
+              { label: 'Clera Design System', href: '/projects/clera' },
+              { label: 'Settings', href: '/projects/clera/settings' },
+              { label: 'Members' },
+            ]}
+          />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **With Icons**
+
+    Add an `icon` to an item. Keep icons to the first item or to items whose type matters, like folders and files.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={BreadcrumbStories.WithIcons} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Breadcrumb
+            items={[
+              { label: 'Home', href: '/', icon: <FiHome /> },
+              { label: 'Documents', href: '/documents', icon: <FiFolder /> },
+              { label: 'Quarterly report.pdf' },
+            ]}
+          />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **Collapsed**
+
+    With more items than `maxItems`, the middle ones move into a menu behind a "more" button. `itemsBeforeCollapse` and `itemsAfterCollapse` set how many stay on each side.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={BreadcrumbStories.Collapsed} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Breadcrumb items={pages} maxItems={3} itemsAfterCollapse={2} />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **Separators**
+
+    The default is a chevron. Pass text or any icon as `separator`.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={BreadcrumbStories.Separators} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Breadcrumb items={pages} />
+          <Breadcrumb items={pages} separator="/" />
+          <Breadcrumb items={pages} separator={<FiSlash />} />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **Sizes**
+
+    `sm` is 12px for dense headers and `md` is 14px and the default.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={BreadcrumbStories.Sizes} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Breadcrumb size="sm" items={pages} />
+          <Breadcrumb size="md" items={pages} />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **Long Labels**
+
+    Labels longer than 240px end with an ellipsis, and the trail wraps when it runs out of room.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={BreadcrumbStories.LongLabels} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: folder.name, href: folder.url }, { label: file.name }]} />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **Router Links**
+
+    By default links are plain `a` elements. Pass `renderLink` to use your router, and spread the props it gets.
+
+    <CodeBlock code={`
+      import Link from 'next/link'
+
+      <Breadcrumb items={pages} renderLink={(item, props) => <Link {...props} />} />
+    `} />
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "default", label: "Default" },
+        { id: "with-icons", label: "With Icons" },
+        { id: "collapsed", label: "Collapsed" },
+        { id: "separators", label: "Separators" },
+        { id: "sizes", label: "Sizes" },
+        { id: "long-labels", label: "Long Labels" },
+        { id: "router-links", label: "Router Links" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    <br />
+
+    ## **Import**
+
+    <DocInfo
+      importStatement={`import { Breadcrumb } from '@clera/ui'`}
+      sourcePath={`components/navigation/breadcrumb`}
+    />
+
+    <br />
+
+    ## **API**
+
+    <PropsTable />
+
+    <br />
+
+    ## **Accessibility**
+
+    -   The trail is a `nav` labelled "Breadcrumb" with an ordered list inside. Change the label with `aria-label` when a page has more than one.
+    -   The last item has `aria-current="page"` and is plain text.
+    -   Separators are hidden from screen readers, so the list reads as links only.
+    -   The collapsed menu opens from a button named "Show hidden pages", and its items are reachable with the arrow keys.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
+        { id: "api", label: "API" },
+        { id: "accessibility", label: "Accessibility" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use a breadcrumb on pages that sit deep in a hierarchy, so people know where they are and can go back up.
+
+    -   Files inside folders.
+    -   Settings inside an organization or a project.
+    -   Products inside categories.
+
+    <br />
+
+    ## **Where it fits**
+
+    ### **File browser**
+
+    <UsageScene label="Drive" title="File browser" description="The trail above the page title shows every folder above the current one.">
+      <FileBrowserScene />
+    </UsageScene>
+
+    ### **Settings**
+
+    <UsageScene label="Settings" title="Settings" description="A small trail for settings that belong to an organization.">
+      <SettingsScene />
+    </UsageScene>
+
+    <br />
+
+    ## **When not to use**
+
+    -   On top level pages, where the trail has one item.
+    -   In flat apps with one or two levels. The main navigation already shows where people are.
+    -   For steps in a flow. Use a stepper.
+
+    <br />
+
+    ## **Do and Don't**
+
+    ### **End with the current page**
+
+    <DoDont>
+      <Do caption="Order the trail from the top level down and end with the current page, which is not a link.">
+        <CurrentPageLastPreview />
+      </Do>
+      <Dont caption="Reverse the order or link the current page. People lose track of where they are.">
+        <AllLinksPreview />
+      </Dont>
+    </DoDont>
+
+    ### **Collapse long trails**
+
+    <DoDont>
+      <Do caption="Set maxItems so the middle levels move into a menu and the trail stays on one line.">
+        <CollapsedTrailPreview />
+      </Do>
+      <Dont caption="Let a long trail wrap. It looks like two trails.">
+        <WrappingTrailPreview />
+      </Dont>
+    </DoDont>
+
+    <br />
+
+    ## **Guidelines**
+
+    -   Place the breadcrumb above the page title.
+    -   Use the same labels as the pages and the navigation.
+    -   Use `renderLink` with your router link, so going back does not reload the page.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "file-browser", label: "File browser" },
+            { id: "settings", label: "Settings" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "end-with-the-current-page", label: "End with the current page" },
+            { id: "collapse-long-trails", label: "Collapse long trails" }
+          ]
+        },
+        { id: "guidelines", label: "Guidelines" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={BreadcrumbStories.Default} />
+</DocTab>
+
+</DocTabs>

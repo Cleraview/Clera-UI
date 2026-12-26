@@ -1,0 +1,422 @@
+import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
+import * as NavigationMenuStories from "./NavigationMenu.stories"
+import { Canvas, CodeBlock, DocInfo, DocsLayout, DocTab, DocTabs, Playground, PropsTable, TableOfContents } from "@clera/docs"
+
+<Meta title="Components/Navigation/Menu" of={NavigationMenuStories} />
+
+<DocTabs>
+# Navigation Menu
+
+The main navigation of a site, with sections that open a panel of links on hover, click or keyboard.
+
+<DocTab id="examples" label="Examples">
+<DocsLayout>
+  <div>
+    ## **Default**
+
+    Pass the sections as `items`. A section with `href` is a plain link. A section with `items` opens a panel of cards with an optional preview and footer link. Pass your router link as `linkAs` and the current path as `activeHref`.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={NavigationMenuStories.Default} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
+          import Link from 'next/link'
+          import { usePathname } from 'next/navigation'
+          import { NavigationMenu, type NavigationMenuItemDef } from '@clera/ui'
+
+          const ITEMS: NavigationMenuItemDef[] = [
+            { label: 'Foundations', href: '/foundations/' },
+            {
+              label: 'Components',
+              items: [
+                {
+                  title: 'Button',
+                  description: 'Actions in every size, variant and state.',
+                  href: '/components/button/',
+                  preview: <img src="/previews/button.png" alt="" />,
+                },
+                {
+                  title: 'Switch',
+                  description: 'Instant on and off settings.',
+                  href: '/components/switch/',
+                },
+              ],
+              footer: { label: 'Browse all components', href: '/components/' },
+            },
+          ]
+
+          export const MainNav: FC = () => {
+            const pathname = usePathname()
+
+            return (
+              <NavigationMenu
+                aria-label="Main"
+                items={ITEMS}
+                linkAs={Link}
+                activeHref={pathname}
+              />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **Elevated**
+
+    `variant="elevated"` drops the border and lifts the panel with a shadow. The panel sits on the raised surface, so it still stands apart from the page in dark mode.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={NavigationMenuStories.Elevated} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
+          import Link from 'next/link'
+          import { NavigationMenu } from '@clera/ui'
+          import { ITEMS } from './navItems'
+
+          export const MainNav: FC = () => {
+            return <NavigationMenu aria-label="Main" items={ITEMS} linkAs={Link} variant="elevated" />
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **Mega**
+
+    `layout="mega"` opens each panel across the full width of the header. Its inner container takes `classNames.container`, so give it the same width and padding as your header and page. A section with `groups` lists its links in titled groups on the left, ends them with the footer link and shows its preview cards on the right. Name the two sides with `groupsTitle` and `itemsTitle`. A section without groups shows its `title` and `description` above its cards.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={NavigationMenuStories.Mega} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
+          import Link from 'next/link'
+          import { NavigationMenu, type NavigationMenuItemDef } from '@clera/ui'
+
+          const ITEMS: NavigationMenuItemDef[] = [
+            {
+              label: 'Components',
+              groupsTitle: 'Components',
+              itemsTitle: 'Featured',
+              groups: [
+                {
+                  title: 'Form',
+                  items: [
+                    { title: 'Input', href: '/components/input/' },
+                    { title: 'Select', href: '/components/select/' },
+                  ],
+                },
+              ],
+              items: [
+                {
+                  title: 'Button',
+                  description: 'Actions in every size, variant and state.',
+                  href: '/components/button/',
+                  preview: <img src="/previews/button.png" alt="" />,
+                },
+              ],
+              footer: { label: 'View all components', href: '/components/' },
+            },
+            {
+              label: 'Showcases',
+              title: 'Showcases',
+              description: 'Full pages built with Clera components, ready to copy.',
+              items: [{ title: 'Dashboard', href: '/showcases/dashboard/' }],
+            },
+          ]
+
+          export const MainNav: FC = () => {
+            return (
+              <NavigationMenu
+                aria-label="Main"
+                items={ITEMS}
+                linkAs={Link}
+                layout="mega"
+                variant="elevated"
+                classNames={{ container: 'max-w-6xl px-6' }}
+              />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **Section Options**
+
+    Every section can change its own layout. `columns` sets the grid, `badge` and `icon` decorate the trigger, `classNames` styles its parts, `renderItem` draws its cards and `content` replaces the whole panel.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={NavigationMenuStories.SectionOptions} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
+          import { NavigationMenu, NavigationMenuCard, type NavigationMenuItemDef } from '@clera/ui'
+          import { ShowcasesPanel } from './ShowcasesPanel'
+
+          const ITEMS: NavigationMenuItemDef[] = [
+            {
+              label: 'Charts',
+              columns: 2,
+              items: [
+                { title: 'Bar', description: 'Compare categories.', href: '/charts/bar/' },
+                { title: 'Line', description: 'Show trends.', href: '/charts/line/' },
+              ],
+            },
+            {
+              label: 'Clera AI',
+              badge: 'New',
+              items: [{ title: 'Chat', href: '/ai/chat/' }],
+              renderItem: card => (
+                <NavigationMenuCard key={card.href} {...card} classNames={{ card: 'bg-ds-neutral-subtle' }} />
+              ),
+            },
+            { label: 'Showcases', content: <ShowcasesPanel /> },
+          ]
+
+          export const MainNav: FC = () => {
+            return <NavigationMenu aria-label="Main" items={ITEMS} />
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **Compound**
+
+    Build the menu from its parts when the data shape does not fit. The parts are the same ones that `items` renders, so both look and behave the same.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={NavigationMenuStories.Compound} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
+          import {
+            NavigationMenu,
+            NavigationMenuCard,
+            NavigationMenuContent,
+            NavigationMenuFooterLink,
+            NavigationMenuGrid,
+            NavigationMenuItem,
+            NavigationMenuLink,
+            NavigationMenuTrigger,
+          } from '@clera/ui'
+
+          export const DocsNav: FC = () => {
+            return (
+              <NavigationMenu aria-label="Docs">
+                <NavigationMenuItem>
+                  <NavigationMenuLink href="/guides/" active>
+                    Guides
+                  </NavigationMenuLink>
+                </NavigationMenuItem>
+                <NavigationMenuItem>
+                  <NavigationMenuTrigger>Resources</NavigationMenuTrigger>
+                  <NavigationMenuContent
+                    footer={<NavigationMenuFooterLink href="/resources/">All resources</NavigationMenuFooterLink>}
+                  >
+                    <NavigationMenuGrid columns={2}>
+                      <NavigationMenuCard href="/changelog/" title="Changelog" description="What changed in each release." />
+                      <NavigationMenuCard href="/roadmap/" title="Roadmap" description="What we are building next." />
+                    </NavigationMenuGrid>
+                  </NavigationMenuContent>
+                </NavigationMenuItem>
+              </NavigationMenu>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    <br />
+
+    ## **Mobile Drawer**
+
+    `NavigationMenuDrawer` lists the same `items` in a `Drawer` with larger text and no previews. Show it from a menu button on small screens and hide `NavigationMenu` there.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={NavigationMenuStories.MobileDrawer} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { useState, type FC } from 'react'
+          import Link from 'next/link'
+          import { FiMenu } from 'react-icons/fi'
+          import { Button, NavigationMenuDrawer, type NavigationMenuItemDef } from '@clera/ui'
+
+          export const MobileNav: FC<{ items: NavigationMenuItemDef[]; pathname: string }> = ({ items, pathname }) => {
+            const [open, setOpen] = useState(false)
+
+            return (
+              <>
+                <Button
+                  variant="ghost"
+                  aria-label="Open menu"
+                  aria-expanded={open}
+                  icon={<FiMenu aria-hidden="true" />}
+                  onClick={() => setOpen(true)}
+                />
+                <NavigationMenuDrawer
+                  open={open}
+                  onClose={() => setOpen(false)}
+                  items={items}
+                  linkAs={Link}
+                  activeHref={pathname}
+                />
+              </>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "default", label: "Default" },
+        { id: "elevated", label: "Elevated" },
+        { id: "mega", label: "Mega" },
+        { id: "section-options", label: "Section Options" },
+        { id: "compound", label: "Compound" },
+        { id: "mobile-drawer", label: "Mobile Drawer" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    <br />
+
+    ## **Import**
+
+    <DocInfo
+      importStatement={`import { NavigationMenu, NavigationMenuDrawer } from '@clera/ui'`}
+      sourcePath={`components/navigation/menu`}
+    />
+
+    <br />
+
+    ## **API**
+
+    <PropsTable />
+
+    <br />
+
+    ## **Accessibility**
+
+    -   The menu is a `navigation` landmark. Name it with `aria-label`, and give each navigation on the page its own name.
+    -   Section triggers are buttons with `aria-expanded` that point at their panel with `aria-controls`.
+    -   Tab moves between sections. Enter, Space or the down arrow opens a panel and moves into it, the arrow keys move between its links, and Escape closes it and returns focus to the trigger.
+    -   Panels opened by hover stay open while the pointer moves into them and close with Escape, so they meet WCAG 1.4.13.
+    -   Clicking a trigger also opens its panel, so touch and keyboard users reach every link.
+    -   The link and card that match `activeHref` get `aria-current="page"`.
+    -   In the mega layout each side is a region named by its title, and each group is a list named by its group title.
+    -   Previews are hidden from screen readers. A card is named by its title and description, so write both as real text.
+    -   The panel and chevron motion turn off with the reduced motion setting.
+    -   `NavigationMenuDrawer` is a dialog named by its `title`, with its own navigation landmark named by `navLabel`.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
+        { id: "api", label: "API" },
+        { id: "accessibility", label: "Accessibility" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use a navigation menu for the top navigation of a site with a few large sections.
+
+    -   Product or docs sites where each section holds several pages.
+    -   Menus that show a preview of what each page holds.
+
+    <br />
+
+    ## **When not to use**
+
+    -   For a list of actions on an item. Use `Dropdown`.
+    -   For the pages inside one section. Use a sidebar.
+    -   For rich content that is not navigation. Use `Popover`.
+
+    <br />
+
+    ## **Guidelines**
+
+    -   Keep it to five or six sections with short labels.
+    -   Show up to six cards in a panel and link to the rest with a footer.
+    -   Keep previews decorative. Everything a card says must be in its title and description.
+    -   On small screens hide the menu and open `NavigationMenuDrawer` from a menu button.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        { id: "when-not-to-use", label: "When not to use" },
+        { id: "guidelines", label: "Guidelines" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={NavigationMenuStories.Default} />
+</DocTab>
+
+</DocTabs>

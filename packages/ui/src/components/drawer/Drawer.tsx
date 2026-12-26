@@ -5,7 +5,7 @@ import * as Portal from '@radix-ui/react-portal'
 import { FiX } from 'react-icons/fi'
 import { getPositionStyles, getTransformStyles } from './_utils/transform'
 import { cn } from '@/utils/tailwind'
-import { useReducedMotion } from '@/hooks/use-reduced-motion'
+import { useReducedMotion } from '@/hooks/motion/use-reduced-motion'
 import { styles } from './styles'
 
 export type DrawerProps = {

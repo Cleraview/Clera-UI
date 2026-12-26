@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
-import { useUploadQueue } from '@/hooks/use-upload-queue'
+import { useUploadQueue } from '@/hooks/files/use-upload-queue'
 import { Upload, matchesAccept, validateFiles, type UploadItem } from '..'
 import { describeItemChanges } from '@/components/upload/Upload'
 
