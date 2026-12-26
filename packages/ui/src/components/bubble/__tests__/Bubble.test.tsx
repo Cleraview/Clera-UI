@@ -568,10 +568,10 @@ describe('components/Bubble errors in a group', () => {
       expect(await screen.findByRole('tooltip')).toHaveTextContent('4 people')
     })
 
-    it('has no tooltip for reactions without users', async () => {
+    it('shows only the name for reactions without users', async () => {
       render(<Bubble reactions={[{ emoji: '👍', label: 'Like' }]}>Hi</Bubble>)
       await userEvent.hover(screen.getByRole('img', { name: 'Like' }))
-      expect(screen.queryByRole('tooltip')).not.toBeInTheDocument()
+      expect(await screen.findByRole('tooltip')).toHaveTextContent(/^Like$/)
     })
   })
 
