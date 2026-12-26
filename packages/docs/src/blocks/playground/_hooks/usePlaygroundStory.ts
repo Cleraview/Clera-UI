@@ -16,11 +16,12 @@ export const STORY_EVENTS = {
 
 export const PLAYGROUND_EVENT = 'clera/playground'
 
-type ComponentLike = { displayName?: string; name?: string }
+type ComponentLike = { displayName?: string }
 
-const componentName = (component: unknown, fallback: string) => {
+const componentName = (component: unknown, title: string) => {
   const target = component as ComponentLike | undefined
-  return target?.displayName || target?.name || fallback
+  const titleName = (title.split('/').pop() ?? '').replace(/\s+/g, '')
+  return target?.displayName || titleName
 }
 
 type Listener = (...args: never[]) => void
@@ -32,6 +33,7 @@ export interface PlaygroundChannel {
 }
 
 export interface PlaygroundStoryState {
+  id: string
   channel: PlaygroundChannel
   args: PlaygroundArgs
   initialArgs: PlaygroundArgs
@@ -89,13 +91,14 @@ export const usePlaygroundStory = (
   )
 
   return {
+    id: story.id,
     channel: context.channel as unknown as PlaygroundChannel,
     args,
     initialArgs: story.initialArgs as PlaygroundArgs,
     argTypes: story.argTypes as unknown as PlaygroundArgTypes,
     parameters: (story.parameters.playground ?? {}) as PlaygroundParameters,
     fill: (story.parameters.layout ?? 'centered') !== 'centered',
-    name: componentName(story.component, story.title.split('/').pop() ?? ''),
+    name: componentName(story.component, story.title),
     updateArgs,
     resetArgs,
   }

@@ -16,6 +16,7 @@ export interface PlaygroundFieldConfig {
   optionsFrom?: string
   readOnly?: boolean
   kind?: 'string' | 'multiline' | 'number' | 'boolean' | 'tags'
+  editor?: 'cubicBezier'
 }
 
 export type PlaygroundFieldsConfig = Record<string, PlaygroundFieldConfig> & {

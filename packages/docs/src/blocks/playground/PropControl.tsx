@@ -19,6 +19,7 @@ import {
   type PlaygroundFieldsConfig,
 } from '@/utils/playground/playgroundFields'
 import { ObjectControl } from './ObjectControl'
+import { CubicBezierControl } from '@/blocks/playground/CubicBezierControl'
 import { isListType } from '@/blocks/playground/_utils/isListType'
 import { controlId } from '@/blocks/playground/_utils/controlId'
 import { optionsOf } from '@/blocks/playground/_utils/optionsOf'
@@ -181,7 +182,7 @@ export const PropControl: React.FC<PropControlProps> = ({
           inputSize="sm"
           layout={options.length > 4 ? 'vertical' : 'horizontal'}
           gap="md"
-          className="flex-wrap"
+          className="flex-wrap gap-y-space-sm"
           options={options}
           value={value === undefined ? '' : String(value)}
           onChange={onChange}
@@ -262,6 +263,14 @@ export const PropControl: React.FC<PropControlProps> = ({
       return <JsonControl name={name} value={value} onChange={onChange} />
     }
     default:
+      if (fields?.$self?.editor === 'cubicBezier')
+        return (
+          <CubicBezierControl
+            name={name}
+            value={typeof value === 'string' ? value : ''}
+            onChange={onChange}
+          />
+        )
       return (
         <DraftInput
           name={name}
