@@ -121,6 +121,8 @@ When Storybook is skipped, the Chromatic job still runs with `skip: true`. Chrom
 
 A PR that changes published code in `packages/ui/src`, `packages/charts/src` or `packages/tokens` must add a file under `.changeset/`. Tests, stories and MDX do not count as published code. Run `pnpm changeset` to add one, or `pnpm changeset --empty` when the change needs no release.
 
+Until the first release there is no `v*` tag, so the check passes without a changeset. It turns on by itself once `publish.yaml` pushes the first release tag.
+
 ## Push to main
 
 ```mermaid
