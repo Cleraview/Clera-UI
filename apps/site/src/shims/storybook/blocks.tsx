@@ -44,7 +44,9 @@ export const Story: React.FC<{
   }
   return (
     <div className="sb-story sb-unstyled">
-      <StoryRenderer story={story} />
+      <div>
+        <StoryRenderer story={story} />
+      </div>
     </div>
   )
 }

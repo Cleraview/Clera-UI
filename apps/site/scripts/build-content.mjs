@@ -20,6 +20,7 @@ const PACKAGES_ROOT = path.join(WORKSPACE_ROOT, 'packages')
 const CONTENT_DIR = path.join(APP_ROOT, 'src/content')
 const PUBLIC_DIR = path.join(APP_ROOT, 'public')
 const ROUTES_DIR = path.join(APP_ROOT, 'src/app/(docs)/(pages)')
+const PREVIEW_ROUTES_DIR = path.join(APP_ROOT, 'src/app/preview')
 const ROUTE_FILES = ['page.tsx', 'content.tsx']
 const STORYBOOK_PREVIEW = path.join(
   WORKSPACE_ROOT,
@@ -41,20 +42,54 @@ const writeIfChanged = (file, content) => {
   fs.writeFileSync(file, content)
 }
 
-const routeContent = (page, dir) => {
-  const stories = page.stories.map((file, i) => ({
+const hasPlayground = page =>
+  page.stories.length > 0 &&
+  fs.readFileSync(page.file, 'utf8').includes('<Playground')
+
+const storyImports = (page, dir) =>
+  page.stories.map((file, i) => ({
     name: `stories${i}`,
     from: relativeImport(file, dir),
   }))
+
+const routeContent = (page, dir) => {
+  const stories = storyImports(page, dir)
+  const previewArgument = hasPlayground(page)
+    ? `, ${JSON.stringify(page.slug)}`
+    : ''
   return `'use client'
 
 import Content from ${JSON.stringify(relativeImport(page.file, dir))}
 ${stories.map(story => `import * as ${story.name} from ${JSON.stringify(story.from)}`).join('\n')}
 import { docPage } from '~/components/docs/DocPage'
 
-export default docPage(Content, [${stories.map(story => story.name).join(', ')}], ${JSON.stringify(page.title)})
+export default docPage(Content, [${stories.map(story => story.name).join(', ')}], ${JSON.stringify(page.title)}${previewArgument})
 `
 }
+
+const previewContent = (page, dir) => {
+  const stories = storyImports(page, dir)
+  return `'use client'
+
+${stories.map(story => `import * as ${story.name} from ${JSON.stringify(story.from)}`).join('\n')}
+import { previewPage } from '~/components/preview/PreviewPage'
+
+export default previewPage([${stories.map(story => story.name).join(', ')}])
+`
+}
+
+const previewRoutePage = `import type { Metadata } from 'next'
+import Content from './content'
+
+export const metadata: Metadata = {
+  title: 'Playground preview',
+  robots: { index: false, follow: false },
+}
+
+export default function Page() {
+  return <Content />
+}
+`
 
 const routePage =
   page => `import { docMetadata } from '~/components/docs/_utils/docMetadata'
@@ -93,6 +128,23 @@ const writeRoutes = pages => {
     }
   }
   removeStaleRoutes(ROUTES_DIR, keep)
+}
+
+const writePreviewRoutes = pages => {
+  const keep = new Set()
+  for (const page of pages.filter(hasPlayground)) {
+    const dir = path.join(PREVIEW_ROUTES_DIR, ...page.slug.split('/'))
+    const files = {
+      'content.tsx': previewContent(page, dir),
+      'page.tsx': previewRoutePage,
+    }
+    for (const name of ROUTE_FILES) {
+      const file = path.join(dir, name)
+      keep.add(file)
+      writeIfChanged(file, files[name])
+    }
+  }
+  removeStaleRoutes(PREVIEW_ROUTES_DIR, keep)
 }
 
 const copyDir = (from, to) => {
@@ -191,6 +243,7 @@ export const buildContent = async () => {
   await buildChangelog(path.join(CONTENT_DIR, 'changelog.generated.json'))
 
   writeRoutes(pages)
+  writePreviewRoutes(pages)
   const search = buildSearch({
     pages,
     landingPages: landingPages(pages),

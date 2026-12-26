@@ -4,11 +4,13 @@ import { MDXProvider } from '@mdx-js/react'
 import type React from 'react'
 import type { MDXContent } from 'mdx/types'
 import {
+  CanvasPreferencesProvider,
   DocPageProvider,
   NoticeHeading,
   NoticesProvider,
   NoticeTitle,
   PageNotices,
+  PlaygroundPreviewProvider,
   SITE_NOTICES,
 } from '@clera/docs'
 import type { NoticeInput } from '@clera/docs/notices'
@@ -18,6 +20,7 @@ import {
   useDocsPage,
 } from '~/contexts/docs-page/DocsPageContext'
 import type { StoriesModule } from '~/utils/storybook/types'
+import { playgroundPreviewUrl } from '~/utils/preview/previewRoute'
 import './doc-content.style.css'
 
 const mdxComponents = {
@@ -39,29 +42,46 @@ const PageNoticesFrame: React.FC<{
         title={meta.title || title}
         related={meta.parameters.related}
       >
-        <PageNotices />
-        {children}
+        <CanvasPreferencesProvider key={meta.title || title}>
+          <PageNotices />
+          {children}
+        </CanvasPreferencesProvider>
       </DocPageProvider>
     </NoticesProvider>
+  )
+}
+
+const PreviewRoutes: React.FC<{
+  previewSlug?: string
+  children: React.ReactNode
+}> = ({ previewSlug, children }) => {
+  if (!previewSlug) return children
+  return (
+    <PlaygroundPreviewProvider previewUrl={playgroundPreviewUrl(previewSlug)}>
+      {children}
+    </PlaygroundPreviewProvider>
   )
 }
 
 export const docPage = (
   Content: MDXContent,
   loaded: unknown[],
-  title?: string
+  title?: string,
+  previewSlug?: string
 ) => {
   const modules = loaded as StoriesModule[]
   const DocPage: React.FC = () => (
     <DocsPageProvider modules={modules}>
       <DocsContextBridge>
-        <PageNoticesFrame title={title}>
-          <MDXProvider components={mdxComponents}>
-            <div className="doc-content">
-              <Content />
-            </div>
-          </MDXProvider>
-        </PageNoticesFrame>
+        <PreviewRoutes previewSlug={previewSlug}>
+          <PageNoticesFrame title={title}>
+            <MDXProvider components={mdxComponents}>
+              <div className="doc-content">
+                <Content />
+              </div>
+            </MDXProvider>
+          </PageNoticesFrame>
+        </PreviewRoutes>
       </DocsContextBridge>
     </DocsPageProvider>
   )
