@@ -2,7 +2,7 @@
 
 import { forwardRef } from 'react'
 import { FiCheckCircle, FiRotateCw, FiX } from 'react-icons/fi'
-import { cn } from '@/utils/tailwind/tailwind'
+import { cn } from '@/utils/tailwind'
 import { Progress } from '@/components/progress'
 import { BorderTrace } from '@/components/progress/traces'
 import {

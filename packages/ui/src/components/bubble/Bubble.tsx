@@ -3,7 +3,7 @@
 import { forwardRef, useId } from 'react'
 import { FiAlertCircle, FiCheck, FiClock, FiSmile } from 'react-icons/fi'
 import { IoCheckmarkDone } from 'react-icons/io5'
-import { cn } from '@/utils/tailwind/tailwind'
+import { cn } from '@/utils/tailwind'
 import { BUBBLE_VARIANTS, styles } from './styles'
 import { useBubbleGroup } from './context'
 import { ProgressBorder, type ProgressVariant } from '@/components/progress'

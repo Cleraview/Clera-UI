@@ -13,8 +13,8 @@ const meta: Meta<typeof Badge> = {
   parameters: {
     related: [
       {
-        title: 'Components/Alert',
-        text: 'For a message with more detail, use an {alert}.',
+        title: 'Components/Banner',
+        text: 'For a message with more detail, use a {banner}.',
       },
       {
         title: 'Components/Avatar',

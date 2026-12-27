@@ -1,0 +1,284 @@
+'use client'
+
+import {
+  type ReactNode,
+  forwardRef,
+  useCallback,
+  useId,
+  useImperativeHandle,
+  useRef,
+} from 'react'
+import { RiArrowDownSLine, RiCloseLine } from 'react-icons/ri'
+import { BannerIconButton } from './BannerIconButton'
+import { cn } from '@/utils/tailwind'
+import { useControllableState } from '@/hooks/utilities/use-controllable-state'
+import {
+  defaultBannerIcon,
+  resolveBannerRole,
+  resolveCloseOptions,
+  resolveCollapseOptions,
+} from './_utils'
+import { useFocusAfterClose } from './_hooks/useFocusAfterClose'
+import type { BannerProps } from './types'
+import { bannerStyles, descriptionColor } from './styles'
+
+const isFilled = (node: ReactNode) =>
+  node !== null && node !== undefined && node !== false && node !== ''
+
+export const Banner = forwardRef<HTMLDivElement, BannerProps>(
+  (
+    {
+      title,
+      description,
+      details,
+      icon,
+      iconLabel,
+      action,
+      actionPlacement = 'side',
+      actionDirection = 'horizontal',
+      truncate = false,
+      variant = 'primary',
+      rounded,
+      fullWidth = false,
+      align = 'start',
+      layout = 'stacked',
+      role,
+      closable = false,
+      open,
+      defaultOpen = true,
+      onOpenChange,
+      collapsible = false,
+      expanded,
+      defaultExpanded = true,
+      onExpandedChange,
+      classNames = {},
+      className,
+      ...rootProps
+    },
+    forwardedRef
+  ) => {
+    const rootRef = useRef<HTMLDivElement>(null)
+    useImperativeHandle(forwardedRef, () => rootRef.current as HTMLDivElement)
+
+    const [isOpen, setOpen] = useControllableState({
+      value: open,
+      defaultValue: defaultOpen,
+      onChange: onOpenChange,
+    })
+    const [isExpanded, setExpanded] = useControllableState({
+      value: expanded,
+      defaultValue: defaultExpanded,
+      onChange: onExpandedChange,
+    })
+    const detailsId = useId()
+    const captureFocusTarget = useFocusAfterClose(rootRef, isOpen)
+
+    const handleClose = useCallback(() => {
+      captureFocusTarget()
+      setOpen(false)
+    }, [captureFocusTarget, setOpen])
+
+    if (!isOpen) return null
+
+    const close = resolveCloseOptions(closable)
+    const collapse = resolveCollapseOptions(collapsible)
+    const resolvedIcon = icon === undefined ? defaultBannerIcon(variant) : icon
+    const hasIcon = isFilled(resolvedIcon)
+    const hasTitle = isFilled(title)
+    const hasDescription = isFilled(description)
+    const hasAction = isFilled(action)
+    const isActionBelow = hasAction && actionPlacement === 'bottom'
+    const hasDetails = isFilled(details)
+    const canCollapse =
+      collapse !== null &&
+      layout === 'stacked' &&
+      (hasDetails
+        ? hasTitle || hasDescription
+        : hasTitle && (hasDescription || isActionBelow))
+    const isCollapsed = canCollapse && !isExpanded
+    const hasSeveralRows =
+      canCollapse ||
+      (hasTitle && hasDescription && layout === 'stacked') ||
+      isActionBelow ||
+      hasDetails ||
+      (hasAction && actionDirection === 'vertical')
+    const sideAlign = hasSeveralRows ? 'start' : 'center'
+
+    const descriptionNode = hasDescription && (
+      <div
+        data-slot="description"
+        className={cn(
+          bannerStyles.description,
+          descriptionColor(variant),
+          classNames.description
+        )}
+      >
+        {description}
+      </div>
+    )
+
+    const actionBelowNode = isActionBelow && (
+      <div
+        data-slot="action"
+        className={cn(
+          bannerStyles.actionBottom({ direction: actionDirection }),
+          classNames.action
+        )}
+      >
+        {action}
+      </div>
+    )
+
+    const renderFoldRegion = (children: ReactNode) => (
+      <div
+        id={detailsId}
+        data-slot="details"
+        aria-hidden={isCollapsed || undefined}
+        inert={isCollapsed || undefined}
+        className={cn(
+          bannerStyles.details({ expanded: !isCollapsed }),
+          classNames.details
+        )}
+      >
+        <div className={bannerStyles.detailsClip}>
+          <div
+            className={cn(
+              bannerStyles.detailsBody({
+                spacing: hasDetails ? 'loose' : 'tight',
+              }),
+              hasDetails && [
+                bannerStyles.description,
+                descriptionColor(variant),
+              ]
+            )}
+          >
+            {children}
+          </div>
+        </div>
+      </div>
+    )
+
+    const renderBody = () => {
+      if (hasDetails)
+        return (
+          <>
+            {descriptionNode}
+            {renderFoldRegion(details)}
+            {actionBelowNode}
+          </>
+        )
+      if (canCollapse)
+        return renderFoldRegion(
+          <>
+            {descriptionNode}
+            {actionBelowNode}
+          </>
+        )
+      return (
+        <>
+          {descriptionNode}
+          {actionBelowNode}
+        </>
+      )
+    }
+
+    return (
+      <div
+        {...rootProps}
+        ref={rootRef}
+        role={resolveBannerRole(variant, role)}
+        className={cn(
+          bannerStyles.root({ variant, rounded, fullWidth, align }),
+          className
+        )}
+      >
+        {hasIcon && (
+          <div
+            data-slot="icon"
+            role={iconLabel ? 'img' : undefined}
+            aria-label={iconLabel}
+            aria-hidden={iconLabel ? undefined : true}
+            className={cn(
+              bannerStyles.icon({ align: sideAlign }),
+              classNames.icon
+            )}
+          >
+            {resolvedIcon}
+          </div>
+        )}
+
+        <div
+          data-slot="content"
+          className={cn(
+            bannerStyles.content({ layout, align }),
+            classNames.content
+          )}
+        >
+          {hasTitle && (
+            <div
+              data-slot="title"
+              className={cn(bannerStyles.title({ truncate }), classNames.title)}
+              title={truncate && typeof title === 'string' ? title : undefined}
+            >
+              {title}
+            </div>
+          )}
+          {renderBody()}
+        </div>
+
+        {hasAction && !isActionBelow && (
+          <div
+            data-slot="action"
+            className={cn(
+              bannerStyles.action({
+                align: sideAlign,
+                direction: actionDirection,
+              }),
+              classNames.action
+            )}
+          >
+            {action}
+          </div>
+        )}
+
+        {canCollapse && collapse && (
+          <BannerIconButton
+            slot="toggle"
+            label={isCollapsed ? collapse.expandLabel : collapse.collapseLabel}
+            tooltip={
+              collapse.hasTooltip &&
+              (isCollapsed ? collapse.expandLabel : collapse.collapseLabel)
+            }
+            icon={collapse.icon ?? <RiArrowDownSLine aria-hidden />}
+            aria-expanded={!isCollapsed}
+            aria-controls={detailsId}
+            className={cn(
+              bannerStyles.toggle({
+                align: sideAlign,
+                expanded: !isCollapsed,
+              }),
+              classNames.toggle
+            )}
+            onClick={() => setExpanded(isCollapsed)}
+          />
+        )}
+
+        {close && (
+          <BannerIconButton
+            slot="close"
+            label={close.label}
+            tooltip={close.tooltip}
+            icon={close.icon ?? <RiCloseLine aria-hidden />}
+            className={cn(
+              bannerStyles.close({ align: sideAlign }),
+              classNames.close
+            )}
+            onClick={handleClose}
+          />
+        )}
+      </div>
+    )
+  }
+)
+
+Banner.displayName = 'Banner'

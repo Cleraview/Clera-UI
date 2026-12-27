@@ -4,7 +4,7 @@ import { forwardRef } from 'react'
 import { FiDownload } from 'react-icons/fi'
 import { fileKind, formatFileSize } from '@/components/attachment'
 import { KIND_ICONS } from '@/components/attachment/kindIcons'
-import { cn } from '@/utils/tailwind/tailwind'
+import { cn } from '@/utils/tailwind'
 import { partStyles as styles } from './styles'
 
 export interface BubbleFileIcons {

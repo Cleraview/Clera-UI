@@ -3,7 +3,7 @@
 import React, { useState } from 'react'
 import * as AlertDialogPrimitive from '@radix-ui/react-alert-dialog'
 import { FiX } from 'react-icons/fi'
-import { cn } from '@/utils/tailwind/tailwind'
+import { cn } from '@/utils/tailwind'
 import { Button, ButtonProps } from '@/components/button'
 import { alertDialogStyles } from './styles'
 

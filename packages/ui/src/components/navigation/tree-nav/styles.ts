@@ -1,4 +1,4 @@
-import { cn } from '@/utils/tailwind/tailwind'
+import { cn } from '@/utils/tailwind'
 import { cva } from 'class-variance-authority'
 
 const focus =

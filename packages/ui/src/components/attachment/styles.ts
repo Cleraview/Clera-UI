@@ -1,5 +1,5 @@
 import { cva } from 'class-variance-authority'
-import { cn } from '@/utils/tailwind/tailwind'
+import { cn } from '@/utils/tailwind'
 import { elementPaddings } from '../_core/element-config'
 
 type Radius = 'none' | 'sm' | 'md' | 'lg' | 'full'

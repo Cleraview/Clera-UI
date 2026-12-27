@@ -13,7 +13,7 @@ import {
   type PopoverSide,
 } from '@/components/popover'
 import { Tooltip } from '@/components/tooltip'
-import { cn } from '@/utils/tailwind/tailwind'
+import { cn } from '@/utils/tailwind'
 import {
   reactionEmojiVariants,
   reactionOptionVariants,

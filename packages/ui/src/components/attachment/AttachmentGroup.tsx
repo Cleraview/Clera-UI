@@ -19,7 +19,7 @@ import {
   FiChevronRight,
   FiChevronUp,
 } from 'react-icons/fi'
-import { cn } from '@/utils/tailwind/tailwind'
+import { cn } from '@/utils/tailwind'
 import { styles } from './styles'
 import { AttachmentGroupContext } from './groupContext'
 import { Attachment, type AttachmentProps } from './Attachment'

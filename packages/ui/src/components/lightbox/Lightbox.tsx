@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { FiChevronLeft, FiChevronRight, FiX } from 'react-icons/fi'
-import { cn } from '@/utils/tailwind/tailwind'
+import { cn } from '@/utils/tailwind'
 import Dialog from '@/components/dialog'
 import { Button } from '@/components/button'
 import { useControllableState } from '@/hooks/utilities/use-controllable-state'

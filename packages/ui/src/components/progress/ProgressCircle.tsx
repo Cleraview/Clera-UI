@@ -2,7 +2,7 @@
 
 import { forwardRef, useId } from 'react'
 import * as ProgressPrimitive from '@radix-ui/react-progress'
-import { cn } from '@/utils/tailwind/tailwind'
+import { cn } from '@/utils/tailwind'
 import { CircleTrace } from './traces'
 import { defaultFormat, resolveProgress } from './shared'
 import type { ProgressSize, ProgressVariant } from './Progress'

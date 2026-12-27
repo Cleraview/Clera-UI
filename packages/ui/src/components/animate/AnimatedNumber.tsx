@@ -1,7 +1,7 @@
 'use client'
 
 import { forwardRef, useState } from 'react'
-import { cn } from '@/utils/tailwind/tailwind'
+import { cn } from '@/utils/tailwind'
 import { useReducedMotion } from '@/hooks/motion/use-reduced-motion'
 import { styles } from './styles'
 

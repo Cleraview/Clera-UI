@@ -157,7 +157,7 @@ export const megaStoryItems: NavigationMenuItemDef[] = [
     groups: [
       { title: 'Form', items: groupLinks(['Input', 'Select', 'Checkbox']) },
       { title: 'Overlays', items: groupLinks(['Dialog', 'Drawer', 'Popover']) },
-      { title: 'Feedback', items: groupLinks(['Alert', 'Toast', 'Progress']) },
+      { title: 'Feedback', items: groupLinks(['Banner', 'Toast', 'Progress']) },
       {
         title: 'Navigation',
         items: groupLinks(['Breadcrumb', 'Pagination', 'Tabs']),

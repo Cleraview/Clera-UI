@@ -2,7 +2,7 @@
 
 import { forwardRef } from 'react'
 import { FiMaximize2 } from 'react-icons/fi'
-import { cn } from '@/utils/tailwind/tailwind'
+import { cn } from '@/utils/tailwind'
 import { partStyles as styles } from './styles'
 
 export interface BubbleImageItem {

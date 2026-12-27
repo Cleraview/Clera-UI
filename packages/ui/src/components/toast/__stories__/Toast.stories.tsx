@@ -32,8 +32,8 @@ const meta: Meta<ToastStoryArgs> = {
   parameters: {
     related: [
       {
-        title: 'Components/Alert',
-        text: 'For a message that stays on the page, use an {alert}.',
+        title: 'Components/Banner',
+        text: 'For a message that stays on the page, use a {banner}.',
       },
       {
         title: 'Components/Dialog/Alert Dialog',

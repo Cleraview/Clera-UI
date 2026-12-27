@@ -11,7 +11,7 @@ import {
 import { type VariantProps } from 'class-variance-authority'
 import Link from 'next/link'
 import { Slot, Slottable } from '@radix-ui/react-slot'
-import { cn } from '@/utils/tailwind/tailwind'
+import { cn } from '@/utils/tailwind'
 import { type ElementSize } from '@/components/_core/element-config'
 import {
   type ButtonIconTone,

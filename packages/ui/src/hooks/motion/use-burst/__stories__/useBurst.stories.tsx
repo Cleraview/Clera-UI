@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { Burst } from '@/components/animate'
-import { cn } from '@/utils/tailwind/tailwind'
+import { cn } from '@/utils/tailwind'
 import { useBurst } from '..'
 
 const BurstDemo = ({ duration = 700 }: { duration?: number }) => {

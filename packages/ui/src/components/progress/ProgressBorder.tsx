@@ -3,7 +3,7 @@
 import { forwardRef, useRef, useState } from 'react'
 import { observeResize, useIsomorphicLayoutEffect } from '@/hooks'
 import * as ProgressPrimitive from '@radix-ui/react-progress'
-import { cn } from '@/utils/tailwind/tailwind'
+import { cn } from '@/utils/tailwind'
 import { BorderTrace, type Corners, type TracePlacement } from './traces'
 import { resolveProgress } from './shared'
 import type { ProgressVariant } from './Progress'

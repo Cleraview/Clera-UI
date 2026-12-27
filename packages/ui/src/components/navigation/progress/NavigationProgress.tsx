@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { type VariantProps } from 'class-variance-authority'
 import { useReducedMotion } from '@/hooks'
-import { cn } from '@/utils/tailwind/tailwind'
+import { cn } from '@/utils/tailwind'
 import {
   Progress,
   ProgressCircle,

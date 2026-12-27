@@ -1,6 +1,6 @@
 'use client'
 
-import { cn } from '@/utils/tailwind/tailwind'
+import { cn } from '@/utils/tailwind'
 import { useAttachmentGroup } from './groupContext'
 import { BorderTrace, CircleTrace } from '@/components/progress/traces'
 import { styles } from './styles'
