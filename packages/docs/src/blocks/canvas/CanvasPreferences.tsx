@@ -7,7 +7,10 @@ import { Button } from '@ui/components/button'
 import { Drawer } from '@ui/components/drawer'
 import { Popover } from '@ui/components/popover'
 import { useMediaQuery } from '@ui/hooks/layout/use-media-query'
-import { PreferenceFields } from '@/blocks/canvas/PreferenceFields'
+import {
+  PreferenceFields,
+  type PreferenceFieldsProps,
+} from '@/blocks/canvas/PreferenceFields'
 import { preferencesTrigger } from '@/blocks/canvas/styles'
 
 export const COMPACT_QUERY = '(max-width: 639px)'
@@ -32,7 +35,7 @@ const PreferencesTrigger = forwardRef<
 ))
 PreferencesTrigger.displayName = 'PreferencesTrigger'
 
-const PreferencesSheet: React.FC<{ pageTheme?: string }> = ({ pageTheme }) => {
+const PreferencesSheet: React.FC<PreferenceFieldsProps> = fieldProps => {
   const [isOpen, setIsOpen] = useState(false)
   return (
     <>
@@ -50,18 +53,18 @@ const PreferencesSheet: React.FC<{ pageTheme?: string }> = ({ pageTheme }) => {
         showCloseButton
       >
         <Drawer.Content position="bottom">
-          <PreferenceFields pageTheme={pageTheme} />
+          <PreferenceFields {...fieldProps} />
         </Drawer.Content>
       </Drawer>
     </>
   )
 }
 
-export const CanvasPreferences: React.FC<{ pageTheme?: string }> = ({
-  pageTheme,
-}) => {
+export const CanvasPreferences: React.FC<
+  PreferenceFieldsProps
+> = fieldProps => {
   const isCompact = useMediaQuery(COMPACT_QUERY)
-  if (isCompact) return <PreferencesSheet pageTheme={pageTheme} />
+  if (isCompact) return <PreferencesSheet {...fieldProps} />
   return (
     <Popover
       align="start"
@@ -69,7 +72,7 @@ export const CanvasPreferences: React.FC<{ pageTheme?: string }> = ({
       className="w-[360px] max-w-[calc(100vw-2rem)]"
       trigger={<PreferencesTrigger />}
     >
-      <PreferenceFields pageTheme={pageTheme} />
+      <PreferenceFields {...fieldProps} />
     </Popover>
   )
 }

@@ -3,7 +3,7 @@ import type {
   CanvasDirection,
   CanvasPadding,
   CanvasTheme,
-} from '@/contexts/canvas-preferences/CanvasPreferencesContext'
+} from '@/utils/canvas-preferences/types'
 
 export interface CanvasOption<Value extends string> {
   value: Value
