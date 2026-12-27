@@ -118,6 +118,16 @@ const meta: Meta<typeof Calendar> = {
         defaultValue: { summary: 'md' },
       },
     },
+    rounded: {
+      control: 'select',
+      options: ['none', 'sm', 'md', 'full'],
+      description:
+        'Corner radius of the calendar input. Use `full` for a pill shape.',
+      table: {
+        type: { summary: 'none | sm | md | full' },
+        defaultValue: { summary: 'sm' },
+      },
+    },
     fullWidth: {
       control: 'boolean',
       description: 'Determines if the input should take up the full width',
@@ -287,6 +297,26 @@ export const ControlledExample: Story = {
         </p>
       </div>
     )
+  },
+}
+
+export const Rounded: Story = {
+  args: { mode: 'single' },
+  render: args => (
+    <div className="flex w-64 flex-col gap-space-sm">
+      <Calendar {...args} rounded="none" label="No radius" />
+      <Calendar {...args} rounded="sm" label="Small radius" />
+      <Calendar {...args} rounded="md" label="Medium radius" />
+      <Calendar {...args} rounded="full" label="Pill" />
+    </div>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Set `rounded` to match the shape of nearby controls, for example `full` inside a pill toolbar.',
+      },
+    },
   },
 }
 

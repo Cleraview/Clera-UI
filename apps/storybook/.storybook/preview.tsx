@@ -3,6 +3,7 @@ import type { Decorator } from '@storybook/nextjs'
 import { ThemeProvider } from '@clera/ui/theme'
 import { chartLayoutDecorator, NoticeHeading, NoticeTitle } from '@clera/docs'
 import { withThemeProvider } from './decorator/withThemeProvider'
+import { withPlaygroundPreview } from './decorator/withPlaygroundPreview'
 import { DocsContainerArgs, DocWrapper } from './components/DocWrapper'
 import { SITE_NOTICES } from './siteNotices'
 import '@clera/ui/styles/satoshi.css'
@@ -18,7 +19,7 @@ type PreviewConfig = {
 }
 
 const preview: PreviewConfig = {
-  decorators: [withThemeProvider, chartLayoutDecorator],
+  decorators: [withThemeProvider, chartLayoutDecorator, withPlaygroundPreview],
   parameters: {
     backgrounds: {
       disable: true,
@@ -76,12 +77,13 @@ const preview: PreviewConfig = {
         h1: NoticeTitle,
         h2: NoticeHeading,
       },
-      container: ({ children, context }: DocsContainerArgs): React.ReactElement => {
+      container: ({
+        children,
+        context,
+      }: DocsContainerArgs): React.ReactElement => {
         return (
           <ThemeProvider>
-            <DocWrapper context={context}>
-              {children}
-            </DocWrapper>
+            <DocWrapper context={context}>{children}</DocWrapper>
           </ThemeProvider>
         )
       },

@@ -44,4 +44,10 @@ describe('components/form/calendar accessibility', () => {
     expect(field).toHaveAttribute('aria-invalid', 'true')
     expect(field).toHaveAttribute('aria-describedby', 'due-error')
   })
+
+  it('has no violations as a pill and rounds its border', async () => {
+    const { container } = render(<Calendar label="Due date" rounded="full" />)
+    expect(container.querySelector('fieldset')).toHaveClass('rounded-full')
+    expect(await axe(container)).toHaveNoViolations()
+  })
 })

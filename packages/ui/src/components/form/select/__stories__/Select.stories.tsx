@@ -71,6 +71,15 @@ const meta: Meta<typeof Select> = {
         defaultValue: { summary: 'md' },
       },
     },
+    rounded: {
+      control: 'select',
+      options: ['none', 'sm', 'md', 'full'],
+      description: 'Corner radius of the select. Use `full` for a pill shape.',
+      table: {
+        type: { summary: 'none | sm | md | full' },
+        defaultValue: { summary: 'sm' },
+      },
+    },
     disabled: {
       control: 'boolean',
       description: 'Determines if the select is disabled',
@@ -191,6 +200,25 @@ export const Default: Story = {}
 export const FullWidth: Story = {
   args: {
     fullWidth: true,
+  },
+}
+
+export const Rounded: Story = {
+  render: args => (
+    <div className="flex flex-col gap-space-sm">
+      <Select {...args} rounded="none" label="No radius" />
+      <Select {...args} rounded="sm" label="Small radius" />
+      <Select {...args} rounded="md" label="Medium radius" />
+      <Select {...args} rounded="full" label="Pill" />
+    </div>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Set `rounded` to match the shape of nearby controls, for example `full` inside a pill toolbar.',
+      },
+    },
   },
 }
 

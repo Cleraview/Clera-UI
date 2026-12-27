@@ -102,7 +102,7 @@ export const whenInteracted = () => interaction
 
 let queue: Promise<unknown> = Promise.resolve()
 
-const runAxe = (element: HTMLElement) => {
+export const runAxe = (element: HTMLElement) => {
   const next = queue.then(async () => {
     const { default: axe } = await import('axe-core')
     return axe.run(element, {
@@ -113,8 +113,19 @@ const runAxe = (element: HTMLElement) => {
   return next
 }
 
+export type AccessibilityTarget =
+  | RefObject<HTMLElement | null>
+  | (() => Promise<AccessibilityReport>)
+
+const checkOf = (target: AccessibilityTarget) => {
+  if (typeof target === 'function') return target
+  const element = target.current
+  if (!element) return null
+  return () => runAxe(element).then(toReport)
+}
+
 export const useAccessibilityCheck = (
-  target: RefObject<HTMLElement | null>,
+  target: AccessibilityTarget,
   enabled: boolean,
   trigger: unknown
 ): AccessibilityCheck => {
@@ -140,16 +151,16 @@ export const useAccessibilityCheck = (
         setState(current => ({ ...current, status: 'running' }))
       )
       timer = setTimeout(() => {
-        const element = target.current
-        if (!element) {
+        const check = checkOf(target)
+        if (!check) {
           setState(current => ({
             ...current,
             status: current.report ? 'done' : 'idle',
           }))
           return
         }
-        runAxe(element).then(
-          results => finish({ status: 'done', report: toReport(results) }),
+        check().then(
+          report => finish({ status: 'done', report }),
           error => finish({ status: 'error', error: String(error) })
         )
       }, ACCESSIBILITY_DELAY_MS)

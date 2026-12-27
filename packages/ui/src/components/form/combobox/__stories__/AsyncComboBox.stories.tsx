@@ -471,6 +471,16 @@ const meta: Meta<typeof AsyncComboBox> = {
         defaultValue: { summary: 'false' },
       },
     },
+    rounded: {
+      control: 'select',
+      options: ['none', 'sm', 'md', 'full'],
+      description:
+        'Corner radius of the async combobox. Use `full` for a pill shape.',
+      table: {
+        type: { summary: 'none | sm | md | full' },
+        defaultValue: { summary: 'sm' },
+      },
+    },
     debounceMs: {
       control: 'number',
       description: 'The debounce time in milliseconds for the async search.',

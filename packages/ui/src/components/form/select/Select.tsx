@@ -6,6 +6,7 @@ import { FormInputWrapper } from '../FormInputWrapper'
 import { GoChevronDown } from 'react-icons/go'
 import { IoCheckmark } from 'react-icons/io5'
 import { type FieldSize } from '@/components/_core/field-config'
+import type { ElementRadius } from '@/components/_core/element-config'
 import { styles, triggerClass, valueClass, itemClass } from './styles'
 
 export type SelectOption = {
@@ -23,6 +24,7 @@ export type SelectProps = {
   disabled?: boolean
   required?: boolean
   inputSize?: FieldSize
+  rounded?: ElementRadius
   value?: string
   defaultValue?: string
   hasError?: boolean
@@ -43,6 +45,7 @@ export const Select: FC<SelectProps> = ({
   readOnly,
   className,
   inputSize = 'md',
+  rounded = 'sm',
   value,
   hasError = false,
   defaultValue,
@@ -85,6 +88,7 @@ export const Select: FC<SelectProps> = ({
       focused={focused || hasFocus}
       filled={filled}
       fullWidth={fullWidth}
+      rounded={rounded}
       icon={GoChevronDown ? <GoChevronDown /> : undefined}
       iconPosition="right"
       inputType="select"

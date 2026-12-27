@@ -1,6 +1,7 @@
 'use client'
 
 import type React from 'react'
+import { usePathname } from 'next/navigation'
 import { ThemeProvider } from '@clera/ui/theme'
 import {
   Analytics,
@@ -10,10 +11,13 @@ import {
 import { ConsentProvider } from '~/contexts/consent/ConsentContext'
 import { SiteChromeProvider } from '~/contexts/site-chrome/SiteChromeContext'
 import { SiteFrame } from '~/components/layout/SiteFrame'
+import { isPreviewRoute } from '~/utils/preview/previewRoute'
 
 export const SiteChrome: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
+  const pathname = usePathname()
+  if (isPreviewRoute(pathname)) return <ThemeProvider>{children}</ThemeProvider>
   return (
     <ThemeProvider>
       <ConsentProvider>

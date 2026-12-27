@@ -222,6 +222,29 @@ A component for accepting user input.
       </Canvas.Source>
     </Canvas>
 
+    ## **Rounded**
+
+    Set `rounded` to change the corner radius. Use `full` for a pill that matches pill shaped toolbars and buttons.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={InputStories.Rounded} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
+          import { Input } from '@clera/ui'
+
+          const InputRoundedExample: FC = () => {
+            return <Input rounded="full" label="Search" />
+          }
+
+          export default InputRoundedExample
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
     ## **Read Only**
 
     A read-only input that cannot be edited.

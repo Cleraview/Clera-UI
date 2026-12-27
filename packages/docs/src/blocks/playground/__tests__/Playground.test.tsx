@@ -1,5 +1,12 @@
 import React from 'react'
-import { act, fireEvent, render, screen, within } from '@testing-library/react'
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react'
 import { Playground } from '../Playground'
 import { STORY_EVENTS } from '@/blocks/playground/_hooks/usePlaygroundStory'
 
@@ -85,6 +92,18 @@ jest.mock('axe-core', () => ({
 
 const of = {} as React.ComponentProps<typeof Playground>['of']
 
+beforeAll(() => {
+  global.ResizeObserver = class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  } as unknown as typeof ResizeObserver
+})
+
+afterAll(() => {
+  delete (global as { ResizeObserver?: unknown }).ResizeObserver
+})
+
 beforeEach(() => {
   mockTabActive = true
   listeners.clear()
@@ -131,28 +150,84 @@ describe('Playground', () => {
     )
   })
 
-  it('centers centered stories and lets other layouts fill the width', () => {
+  it('centers every story and only shrinks full width blocks in centered stories', () => {
     const { unmount } = render(<Playground of={of} />)
     const centered = screen.getByTestId('story').parentElement as HTMLElement
     expect(centered.className).toContain('items-center')
+    expect(centered.className).toContain('w-fit')
     unmount()
 
     const parameters = mockStory.parameters as Record<string, unknown>
     parameters.layout = 'fullscreen'
     render(<Playground of={of} />)
     const filled = screen.getByTestId('story').parentElement as HTMLElement
-    expect(filled.className).toContain('[&_.sb-story>div]:w-full')
-    expect(filled.className).not.toContain('items-center')
+    expect(filled.className).toContain('[&_.sb-story>div]:items-center')
+    expect(filled.className).not.toContain('w-fit')
     delete parameters.layout
   })
 
-  it('switches the viewport width', async () => {
+  it('opens device mode with a responsive viewport', () => {
     render(<Playground of={of} />)
     const frame = screen.getByTestId('playground-frame')
     expect(frame).toHaveStyle({ width: '100%' })
-    fireEvent.click(screen.getByRole('button', { name: 'Mobile 375px' }))
-    expect(frame).toHaveStyle({ width: '375px' })
-    expect(screen.getByText('375px')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Device mode' }))
+    expect(frame).toHaveStyle({ width: '400px', height: '640px' })
+    expect(screen.getByRole('group', { name: 'Viewport size' })).toBeVisible()
+    fireEvent.click(screen.getByRole('button', { name: 'Device mode' }))
+    expect(frame).toHaveStyle({ width: '100%' })
+  })
+
+  it('offers zoom to fit only while a viewport is sized', () => {
+    render(<Playground of={of} />)
+    expect(
+      screen.queryByRole('button', { name: 'Zoom to fit' })
+    ).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Device mode' }))
+    expect(screen.getByRole('button', { name: 'Zoom to fit' })).toBeVisible()
+  })
+
+  it('zooms with a trackpad pinch on the stage', async () => {
+    render(<Playground of={of} />)
+    const stage = screen.getByTestId('playground-stage')
+    const reset = screen.getByRole('button', { name: /zoom, reset/ })
+    fireEvent.wheel(stage, { deltaY: 40 })
+    expect(reset).toHaveTextContent('100%')
+    fireEvent.wheel(stage, { deltaY: -40, ctrlKey: true })
+    await waitFor(() => expect(reset).toHaveTextContent('149%'))
+  })
+
+  it('types a viewport size and rotates it', () => {
+    render(<Playground of={of} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Device mode' }))
+    const frame = screen.getByTestId('playground-frame')
+    const width = screen.getByLabelText('Viewport width in pixels')
+    fireEvent.change(width, { target: { value: '500' } })
+    fireEvent.keyDown(width, { key: 'Enter' })
+    expect(frame).toHaveStyle({ width: '500px', height: '640px' })
+    fireEvent.change(width, { target: { value: '20' } })
+    fireEvent.blur(width)
+    expect(frame).toHaveStyle({ width: '240px' })
+    fireEvent.click(screen.getByRole('button', { name: 'Rotate viewport' }))
+    expect(frame).toHaveStyle({ width: '640px', height: '240px' })
+  })
+
+  it('resizes the viewport from the keyboard handles', () => {
+    render(<Playground of={of} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Device mode' }))
+    const frame = screen.getByTestId('playground-frame')
+    const widthHandle = screen.getByRole('separator', {
+      name: 'Resize viewport width',
+    })
+    fireEvent.keyDown(widthHandle, { key: 'ArrowRight' })
+    expect(frame).toHaveStyle({ width: '410px' })
+    fireEvent.keyDown(widthHandle, { key: 'ArrowLeft', shiftKey: true })
+    expect(frame).toHaveStyle({ width: '360px' })
+    const heightHandle = screen.getByRole('separator', {
+      name: 'Resize viewport height',
+    })
+    fireEvent.keyDown(heightHandle, { key: 'ArrowDown' })
+    expect(frame).toHaveStyle({ height: '650px' })
+    expect(heightHandle).toHaveAttribute('aria-valuenow', '650')
   })
 
   it('zooms in, out and resets', () => {
@@ -297,15 +372,152 @@ describe('Playground', () => {
     ).toBeInTheDocument()
   })
 
-  it('marks active tools with the shared active style', async () => {
+  it('marks the active viewport and open panel as pressed', () => {
     render(<Playground of={of} />)
-    expect(screen.getByRole('button', { name: 'Fill' })).toHaveClass(
-      'text-ds-accent-violet!'
+    expect(screen.getByRole('button', { name: 'Device mode' })).toHaveAttribute(
+      'aria-pressed',
+      'false'
     )
     const toolbar = screen.getByRole('toolbar', { name: 'Playground tools' })
-    expect(within(toolbar).getByRole('button', { name: /Props/ })).toHaveClass(
-      'bg-ds-selected!',
-      'text-ds-accent-violet!'
+    expect(
+      within(toolbar).getByRole('button', { name: /Props/ })
+    ).toHaveAttribute('aria-pressed', 'true')
+  })
+
+  it('applies the background, direction and outlines to the preview', () => {
+    render(<Playground of={of} />)
+    const frame = screen.getByTestId('playground-frame')
+    fireEvent.click(screen.getByRole('button', { name: 'Right to left' }))
+    expect(frame).toHaveAttribute('dir', 'rtl')
+    fireEvent.click(screen.getByRole('button', { name: 'Outline elements' }))
+    expect(screen.getByTestId('story').parentElement).toHaveClass(
+      '**:outline-1'
     )
+  })
+
+  it('moves the preview toolbar between the bottom and the top', () => {
+    render(<Playground of={of} />)
+    const toolbar = screen.getByRole('toolbar', { name: 'Preview tools' })
+    expect(toolbar).toHaveClass('bottom-space-md')
+    fireEvent.click(screen.getByRole('button', { name: 'Move toolbar to top' }))
+    expect(toolbar).toHaveClass('top-space-md', 'right-space-md')
+    expect(
+      screen.getByRole('button', { name: 'Move toolbar to bottom' })
+    ).toBeInTheDocument()
+  })
+
+  it('opens fullscreen with the panel docked and exits back', async () => {
+    render(<Playground of={of} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Enter fullscreen' }))
+    const fullscreen = screen.getByRole('dialog', {
+      name: 'Alert playground, fullscreen',
+    })
+    expect(within(fullscreen).getByTestId('story')).toBeInTheDocument()
+    expect(screen.getAllByTestId('story')).toHaveLength(1)
+    expect(
+      within(fullscreen).getByRole('complementary', { name: 'Alert panels' })
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText('The preview is open in fullscreen.')
+    ).toBeInTheDocument()
+    fireEvent.click(
+      within(fullscreen).getByRole('button', { name: 'Show panel' })
+    )
+    expect(
+      within(fullscreen).queryByRole('complementary')
+    ).not.toBeInTheDocument()
+    fireEvent.click(
+      within(fullscreen).getByRole('button', { name: 'Exit fullscreen' })
+    )
+    expect(
+      screen.queryByRole('dialog', { name: 'Alert playground, fullscreen' })
+    ).not.toBeInTheDocument()
+    await waitFor(() =>
+      expect(
+        screen.getByRole('button', { name: 'Enter fullscreen' })
+      ).toHaveFocus()
+    )
+  })
+
+  it('toggles fullscreen with F and the panel with backslash', () => {
+    render(<Playground of={of} />)
+    const zoomIn = screen.getByRole('button', { name: 'Zoom in' })
+    fireEvent.keyDown(zoomIn, { key: 'f' })
+    const fullscreen = screen.getByRole('dialog', {
+      name: 'Alert playground, fullscreen',
+    })
+    const exit = within(fullscreen).getByRole('button', {
+      name: 'Exit fullscreen',
+    })
+    fireEvent.keyDown(exit, { key: '\\' })
+    expect(
+      within(fullscreen).queryByRole('complementary')
+    ).not.toBeInTheDocument()
+    fireEvent.keyDown(exit, { key: 'f' })
+    expect(
+      screen.queryByRole('dialog', { name: 'Alert playground, fullscreen' })
+    ).not.toBeInTheDocument()
+  })
+
+  it('measures through a capture layer so the story gets no hover or click', async () => {
+    render(<Playground of={of} />)
+    expect(screen.queryByTestId('inspect-capture')).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Measure' }))
+    const overlay = screen.getByTestId('inspect-overlay')
+    expect(overlay).toHaveAttribute('aria-hidden', 'true')
+    expect(overlay).toHaveClass('pointer-events-none')
+    const capture = screen.getByTestId('inspect-capture')
+    const story = screen.getByTestId('story')
+    const onStoryClick = jest.fn()
+    story.addEventListener('click', onStoryClick)
+    jest.spyOn(story, 'getBoundingClientRect').mockReturnValue({
+      x: 0,
+      y: 0,
+      left: 0,
+      top: 0,
+      right: 100,
+      bottom: 40,
+      width: 100,
+      height: 40,
+      toJSON: () => ({}),
+    })
+    fireEvent.pointerMove(capture, { clientX: 10, clientY: 10 })
+    fireEvent.click(capture, { clientX: 10, clientY: 10 })
+    expect(onStoryClick).not.toHaveBeenCalled()
+    expect(await screen.findByTestId('inspect-selected')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Measure' }))
+    expect(screen.queryByTestId('inspect-capture')).not.toBeInTheDocument()
+    fireEvent.click(story)
+    expect(onStoryClick).toHaveBeenCalledTimes(1)
+  })
+
+  it('blocks story hover while outlines are on', () => {
+    render(<Playground of={of} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Outline elements' }))
+    expect(screen.getByTestId('inspect-capture')).not.toHaveClass(
+      'cursor-crosshair'
+    )
+  })
+
+  it('shows rulers with R and measuring with M', () => {
+    render(<Playground of={of} />)
+    const zoomIn = screen.getByRole('button', { name: 'Zoom in' })
+    fireEvent.keyDown(zoomIn, { key: 'r' })
+    expect(
+      screen.getByRole('button', { name: 'Rulers in pixels' })
+    ).toHaveAttribute('aria-pressed', 'true')
+    fireEvent.keyDown(zoomIn, { key: 'm' })
+    expect(screen.getByRole('button', { name: 'Measure' })).toHaveAttribute(
+      'aria-pressed',
+      'true'
+    )
+  })
+
+  it('ignores shortcuts typed into a field', () => {
+    render(<Playground of={of} />)
+    fireEvent.keyDown(screen.getByLabelText('title'), { key: 'f' })
+    expect(
+      screen.queryByRole('dialog', { name: 'Alert playground, fullscreen' })
+    ).not.toBeInTheDocument()
   })
 })

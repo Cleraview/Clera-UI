@@ -3,6 +3,7 @@
 import { InputHTMLAttributes, useId, useState, ReactNode } from 'react'
 import { FiEye, FiEyeOff } from 'react-icons/fi'
 import { type FieldSize } from '@/components/_core/field-config'
+import type { ElementRadius } from '@/components/_core/element-config'
 import { inputClasses } from './../styles'
 import { FormInputWrapper } from '../FormInputWrapper'
 import { usePasswordMask } from './_hooks/usePasswordMask'
@@ -17,6 +18,7 @@ export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   fullWidth?: boolean
   defaultValue?: string
   inputSize?: FieldSize
+  rounded?: ElementRadius
   hasError?: boolean
   onBlur?: () => void
   icon?: ReactNode
@@ -40,6 +42,7 @@ export const Input: React.FC<Omit<InputProps, 'placeholder'>> = ({
   onBlur,
   type = 'text',
   inputSize = 'md',
+  rounded = 'sm',
   hasError = false,
   icon,
   iconPosition = 'right',
@@ -244,6 +247,7 @@ export const Input: React.FC<Omit<InputProps, 'placeholder'>> = ({
       iconPosition={resolvedIconPosition}
       iconClickable={isPassword}
       fullWidth={fullWidth}
+      rounded={rounded}
     >
       <input
         id={inputId}

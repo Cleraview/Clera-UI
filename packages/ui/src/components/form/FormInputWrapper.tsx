@@ -2,6 +2,7 @@
 
 import { Fragment, ReactNode, useId } from 'react'
 import type { FieldSize } from '@/components/_core/field-config'
+import type { ElementRadius } from '@/components/_core/element-config'
 import { cn } from '@/utils/tailwind'
 import {
   root as formRoot,
@@ -32,6 +33,7 @@ export type FormInputWrapperProps = {
   filled?: boolean
   focused?: boolean
   fullWidth?: boolean
+  rounded?: ElementRadius
   children: ReactNode
   className?: string
 }
@@ -48,6 +50,7 @@ export const FormInputWrapper = ({
   focused,
   filled,
   fullWidth,
+  rounded = 'sm',
   children,
   className,
   hasIcon,
@@ -69,7 +72,7 @@ export const FormInputWrapper = ({
   )
 
   return (
-    <div className={cn(formRoot(fullWidth, disabled), className)}>
+    <div className={cn(formRoot(fullWidth, disabled, rounded), className)}>
       <div className={cn(inputContentWrapper(fullWidth, disabled))}>
         <div
           className={cn(sizingShim(inputSize, icon ? iconPosition : undefined))}
@@ -117,7 +120,7 @@ export const FormInputWrapper = ({
 
           <fieldset
             aria-hidden
-            className={fieldsetClass(state, isActive, inputSize)}
+            className={fieldsetClass(state, isActive, inputSize, rounded)}
           >
             <legend className={legendClass(inputSize, isActive)}>
               {displayLabel}

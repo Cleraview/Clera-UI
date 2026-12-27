@@ -24,6 +24,7 @@ import {
   CommandLoading,
 } from 'cmdk'
 import { FormInputWrapper } from '../FormInputWrapper'
+import type { ElementRadius } from '@/components/_core/element-config'
 import { FiChevronDown } from 'react-icons/fi'
 import {
   type FieldSize,
@@ -48,6 +49,7 @@ export type BaseComboBoxProps = {
   shouldFilter?: boolean
 
   inputSize?: FieldSize
+  rounded?: ElementRadius
   fullWidth?: boolean
   readOnly?: boolean
   disabled?: boolean
@@ -81,6 +83,7 @@ export const BaseComboBox = forwardRef<HTMLButtonElement, BaseComboBoxProps>(
       shouldFilter = true,
 
       inputSize = 'md',
+      rounded = 'sm',
       fullWidth,
       readOnly,
       disabled,
@@ -174,6 +177,7 @@ export const BaseComboBox = forwardRef<HTMLButtonElement, BaseComboBoxProps>(
         focused={open || hasFocus}
         filled={filled}
         fullWidth={fullWidth}
+        rounded={rounded}
         className={className}
       >
         <Popover.Root open={open} onOpenChange={onOpenChange}>

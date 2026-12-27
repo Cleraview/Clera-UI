@@ -6,6 +6,11 @@ import type {
   PlaygroundCodeConfig,
 } from '@/utils/playground/playground'
 import type { PlaygroundFieldsConfig } from '@/utils/playground/playgroundFields'
+import type { CanvasBackground } from '@/contexts/canvas-preferences/CanvasPreferencesContext'
+import type {
+  PreviewTheme,
+  PreviewToolbarSpot,
+} from '@/blocks/playground/_utils/playgroundOptions'
 
 export type PlaygroundStoryExport = React.ComponentProps<typeof Story>['of']
 
@@ -39,3 +44,20 @@ export interface PlaygroundActionEntry {
 }
 
 export type PlaygroundArgTypes = Record<string, PlaygroundArgType>
+
+export type PreviewDirection = 'ltr' | 'rtl'
+
+export interface PreviewSettings {
+  viewport: string
+  responsiveSize: { width: number; height: number }
+  isLandscape: boolean
+  showDeviceFrame: boolean
+  zoom: number
+  theme: PreviewTheme | null
+  background: CanvasBackground
+  direction: PreviewDirection
+  outlines: boolean
+  isMeasuring: boolean
+  showRulers: boolean
+  toolbarSpot: PreviewToolbarSpot
+}

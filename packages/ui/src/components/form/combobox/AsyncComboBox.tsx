@@ -19,6 +19,7 @@ import {
 } from './BaseComboBox'
 import { styles } from './styles'
 import { type FieldSize } from '@/components/_core/field-config'
+import type { ElementRadius } from '@/components/_core/element-config'
 
 export type AsyncComboBoxOption = {
   value: string
@@ -40,6 +41,7 @@ export type AsyncComboBoxProps = {
   disabled?: boolean
   required?: boolean
   inputSize?: FieldSize
+  rounded?: ElementRadius
   value?: string
   hasError?: boolean
   'aria-describedby'?: string
@@ -69,6 +71,7 @@ export const AsyncComboBox = forwardRef<HTMLButtonElement, AsyncComboBoxProps>(
       readOnly,
       className,
       inputSize = 'md',
+      rounded = 'sm',
       value,
       hasError,
       'aria-describedby': ariaDescribedBy,
@@ -185,6 +188,7 @@ export const AsyncComboBox = forwardRef<HTMLButtonElement, AsyncComboBoxProps>(
         searchValue={search}
         onSearchChange={handleSearchChange}
         inputSize={inputSize}
+        rounded={rounded}
         fullWidth={fullWidth}
         readOnly={readOnly}
         disabled={disabled}

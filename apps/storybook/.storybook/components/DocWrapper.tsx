@@ -4,14 +4,19 @@ import type React from 'react'
 import { DocsContainer } from '@storybook/addon-docs/blocks'
 import { useTheme, getInitialTheme, THEME_STORAGE_KEY } from '@clera/ui/theme'
 import {
+  CanvasPreferencesProvider,
   DocPageProvider,
   NoticesProvider,
   PageNotices,
+  PlaygroundPreviewProvider,
   readDocNotices,
   readDocPage,
 } from '@clera/docs'
 
 export type DocsContext = Record<string, unknown>
+
+const playgroundPreviewUrl = (storyId: string) =>
+  `iframe.html?id=${encodeURIComponent(storyId)}&viewMode=story&clera-playground`
 
 export type DocsContainerArgs = {
   children: React.ReactNode
@@ -23,7 +28,10 @@ export type DocWrapperProps = {
   children: React.ReactNode
 }
 
-export const DocWrapper: React.FC<DocWrapperProps> = ({ context, children }) => {
+export const DocWrapper: React.FC<DocWrapperProps> = ({
+  context,
+  children,
+}) => {
   const { handleSetTheme } = useTheme()
   const currentId = new URLSearchParams(window.location.search).get('id')
   const source = useMemo(
@@ -36,8 +44,11 @@ export const DocWrapper: React.FC<DocWrapperProps> = ({ context, children }) => 
   )
   const navigate = useCallback(
     (storyId: string) =>
-      (context as { channel?: { emit: (event: string, payload: unknown) => void } })
-        .channel?.emit(SELECT_STORY, { storyId }),
+      (
+        context as {
+          channel?: { emit: (event: string, payload: unknown) => void }
+        }
+      ).channel?.emit(SELECT_STORY, { storyId }),
     [context]
   )
 
@@ -55,8 +66,12 @@ export const DocWrapper: React.FC<DocWrapperProps> = ({ context, children }) => 
   }, [handleSetTheme])
 
   return (
-    <DocsContainer 
-      context={context as unknown as React.ComponentProps<typeof DocsContainer>['context']}
+    <DocsContainer
+      context={
+        context as unknown as React.ComponentProps<
+          typeof DocsContainer
+        >['context']
+      }
     >
       <NoticesProvider
         notices={source.notices}
@@ -64,8 +79,12 @@ export const DocWrapper: React.FC<DocWrapperProps> = ({ context, children }) => 
         navigate={navigate}
       >
         <DocPageProvider title={page.title} related={page.related}>
-          <PageNotices />
-          {children}
+          <PlaygroundPreviewProvider previewUrl={playgroundPreviewUrl}>
+            <CanvasPreferencesProvider key={page.title}>
+              <PageNotices />
+              {children}
+            </CanvasPreferencesProvider>
+          </PlaygroundPreviewProvider>
         </DocPageProvider>
       </NoticesProvider>
     </DocsContainer>

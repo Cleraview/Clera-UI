@@ -20,6 +20,7 @@ import { FiCalendar } from 'react-icons/fi'
 import { cn } from '@/utils/tailwind'
 import { FormInputWrapper } from '@/components/form/FormInputWrapper'
 import { type FieldSize } from '@/components/_core/field-config'
+import type { ElementRadius } from '@/components/_core/element-config'
 import {
   triggerWrapper,
   inputText,
@@ -62,6 +63,7 @@ export type CalendarProps = {
   readOnly?: boolean
   hasError?: boolean
   inputSize?: FieldSize
+  rounded?: ElementRadius
   fullWidth?: boolean
   className?: string
   options?: Partial<DayPickerProps>
@@ -160,6 +162,7 @@ const Calendar: React.FC<CalendarProps> = ({
   required,
   readOnly,
   inputSize = 'md',
+  rounded = 'sm',
   hasError,
   fullWidth,
   className,
@@ -308,6 +311,7 @@ const Calendar: React.FC<CalendarProps> = ({
       focused={focused || hasFocus}
       filled={filled}
       fullWidth={fullWidth}
+      rounded={rounded}
       icon={<FiCalendar />}
       iconPosition="right"
       hasIcon
