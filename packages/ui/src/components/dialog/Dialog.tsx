@@ -100,11 +100,18 @@ const Dialog: React.FC<DialogProps> & DialogSubcomponents = ({
               className={cn(styles.header, headerClassName)}
               style={headerStyle}
             >
-              {title && !hideTitle && (
-                <DialogPrimitive.Title className={styles.title}>
-                  {title}
-                </DialogPrimitive.Title>
-              )}
+              <div className={styles.headerText}>
+                {title && !hideTitle && (
+                  <DialogPrimitive.Title className={styles.title}>
+                    {title}
+                  </DialogPrimitive.Title>
+                )}
+                {description && (
+                  <DialogPrimitive.Description className={styles.description}>
+                    {description}
+                  </DialogPrimitive.Description>
+                )}
+              </div>
               {showCloseButton && (
                 <DialogPrimitive.Close asChild>
                   <button
@@ -118,8 +125,10 @@ const Dialog: React.FC<DialogProps> & DialogSubcomponents = ({
               )}
             </div>
           )}
-          {description && (
-            <DialogPrimitive.Description className={styles.description}>
+          {description && !showHeader && (
+            <DialogPrimitive.Description
+              className={cn(styles.description, styles.standaloneDescription)}
+            >
               {description}
             </DialogPrimitive.Description>
           )}

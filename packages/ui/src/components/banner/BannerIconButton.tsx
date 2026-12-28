@@ -6,7 +6,12 @@ import { Tooltip } from '@/components/tooltip'
 
 interface BannerIconButtonProps extends Pick<
   ButtonHTMLAttributes<HTMLButtonElement>,
-  'aria-expanded' | 'aria-controls' | 'className' | 'onClick'
+  | 'aria-expanded'
+  | 'aria-controls'
+  | 'className'
+  | 'disabled'
+  | 'id'
+  | 'onClick'
 > {
   label: string
   icon: ReactNode

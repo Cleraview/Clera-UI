@@ -1,0 +1,520 @@
+import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
+import * as CollapsibleStories from "./Collapsible.stories"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { OptionalContentPreview, RequiredContentPreview, SettingsFormScene } from "@/components/accordion/__stories__/accordionUsage"
+
+<Meta title="Components/Collapsible" of={CollapsibleStories} />
+
+<DocTabs>
+# Collapsible
+
+One section that opens and closes, for content most people can skip, like advanced settings.
+
+<DocTab id="examples" label="Examples">
+<DocsLayout>
+  <div>
+    ## **Basic**
+    A trigger that shows and hides content below it. It starts closed and has no box, so it fits inside forms and cards.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={CollapsibleStories.Basic} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { Collapsible, Input, Switch } from '@clera/ui'
+
+          export const AdvancedSettings: FC = () => {
+            return (
+              <Collapsible title="Advanced settings">
+                <div className="flex flex-col gap-space-md">
+                  <Input label="Proxy address" />
+                  <Switch label="Cache responses for 5 minutes" />
+                </div>
+              </Collapsible>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Outline**
+    Set `variant="outline"` to draw a box around the trigger and the content.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={CollapsibleStories.Outline} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { Collapsible } from '@clera/ui'
+          import { AdvancedFields } from './AdvancedFields'
+
+          export const OutlineCollapsible: FC = () => {
+            return (
+              <Collapsible variant="outline" title="Advanced settings" defaultOpen>
+                <AdvancedFields />
+              </Collapsible>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Filled**
+    Set `variant="filled"` for a soft box without borders. It lifts onto a raised surface while open.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={CollapsibleStories.Filled} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { Collapsible } from '@clera/ui'
+          import { AdvancedFields } from './AdvancedFields'
+
+          export const SoftCollapsible: FC = () => {
+            return (
+              <Collapsible variant="filled" indicator="plus" title="Advanced settings" defaultOpen>
+                <AdvancedFields />
+              </Collapsible>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **With Progress**
+    An onboarding checklist. A `Progress` bar sits in the `action`, and the step in progress shows a spinner that stops when reduced motion is on. Each step also tells screen readers its status.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={CollapsibleStories.WithProgress} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { RiCheckboxCircleFill, RiLoader4Line } from 'react-icons/ri'
+          import { Collapsible, Progress } from '@clera/ui'
+
+          const STEPS = [
+            { label: 'Set up your first company', isDone: true },
+            { label: 'Connect your Twilio account', isDone: false },
+          ]
+
+          export const GettingStarted: FC = () => {
+            const doneCount = STEPS.filter(step => step.isDone).length
+
+            return (
+              <Collapsible
+                title="Getting started"
+                variant="filled"
+                indicatorPosition="start"
+                defaultOpen
+                action={
+                  <Progress
+                    value={doneCount}
+                    max={STEPS.length}
+                    size="sm"
+                    aria-label="Setup progress"
+                    className="w-24"
+                  />
+                }
+              >
+                <ul className="flex flex-col gap-space-sm">
+                  {STEPS.map(step => (
+                    <li key={step.label} className="flex items-center gap-space-sm">
+                      {step.isDone ? (
+                        <RiCheckboxCircleFill aria-hidden className="size-5 text-ds-success" />
+                      ) : (
+                        <RiLoader4Line aria-hidden className="size-5 motion-safe:animate-spin" />
+                      )}
+                      {step.label}
+                      <span className="sr-only">{step.isDone ? ', Done' : ', In progress'}</span>
+                    </li>
+                  ))}
+                </ul>
+              </Collapsible>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **With Description and Icon**
+    Add a `description` and an `icon` to say what is inside before people open it. The icon, the action and the indicator line up with the title. Set `iconAlign="center"` to center them on the whole header instead.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={CollapsibleStories.WithDescriptionAndIcon} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { RiSettings3Line } from 'react-icons/ri'
+          import { Collapsible } from '@clera/ui'
+          import { AdvancedFields } from './AdvancedFields'
+
+          export const DescribedCollapsible: FC = () => {
+            return (
+              <Collapsible
+                variant="outline"
+                title="Advanced settings"
+                description="Proxy and cache"
+                icon={<RiSettings3Line />}
+              >
+                <AdvancedFields />
+              </Collapsible>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **With Action**
+    An `action` sits next to the trigger, so it stays a separate button.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={CollapsibleStories.WithAction} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { Button, Collapsible } from '@clera/ui'
+          import { AdvancedFields } from './AdvancedFields'
+
+          export const ResettableSettings: FC = () => {
+            return (
+              <Collapsible
+                variant="outline"
+                title="Advanced settings"
+                action={
+                  <Button size="xs" variant="outlineSecondary">
+                    Reset
+                  </Button>
+                }
+              >
+                <AdvancedFields />
+              </Collapsible>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Custom Indicator**
+    Pass your own icon, `img` or `svg` to `indicator`. It is sized to match and turns like the chevron when it opens. Pass a function that gets `{ isOpen }` to draw each state yourself.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={CollapsibleStories.CustomIndicator} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { RiArrowDownCircleLine } from 'react-icons/ri'
+          import { Collapsible } from '@clera/ui'
+
+          export const AdvancedSettings: FC = () => {
+            return (
+              <Collapsible
+                title="Advanced settings"
+                variant="outline"
+                indicator={<RiArrowDownCircleLine />}
+              >
+                Proxy, timeouts and retry rules.
+              </Collapsible>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Disabled**
+    Set `disabled` to keep it closed, and use the `description` to say why.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={CollapsibleStories.Disabled} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { Collapsible } from '@clera/ui'
+          import { AdvancedFields } from './AdvancedFields'
+
+          export const LockedSettings: FC = () => {
+            return (
+              <Collapsible title="Advanced settings" description="Available on the Pro plan" disabled>
+                <AdvancedFields />
+              </Collapsible>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Controlled**
+    Control it with `open` and `onOpenChange`, for example to open it when a field inside has an error.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={CollapsibleStories.Controlled} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import { useState, type FC } from 'react'
+          import { Button, Collapsible } from '@clera/ui'
+          import { AdvancedFields } from './AdvancedFields'
+
+          export const ControlledCollapsible: FC = () => {
+            const [isOpen, setIsOpen] = useState(false)
+
+            return (
+              <div className="flex flex-col gap-space-md">
+                <Button size="sm" variant="outlineSecondary" onClick={() => setIsOpen(previous => !previous)}>
+                  {isOpen ? 'Hide' : 'Show'} advanced settings
+                </Button>
+                <Collapsible title="Advanced settings" open={isOpen} onOpenChange={setIsOpen}>
+                  <AdvancedFields />
+                </Collapsible>
+              </div>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "basic", label: "Basic" },
+        { id: "outline", label: "Outline" },
+        { id: "filled", label: "Filled" },
+        { id: "with-progress", label: "With Progress" },
+        { id: "with-description-and-icon", label: "With Description and Icon" },
+        { id: "with-action", label: "With Action" },
+        { id: "custom-indicator", label: "Custom Indicator" },
+        { id: "disabled", label: "Disabled" },
+        { id: "controlled", label: "Controlled" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    ## **Import**
+
+    <DocInfo importStatement={`import { Collapsible } from '@clera/ui'`} sourcePath={`components/collapsible`} />
+
+    ## **API**
+
+    Every prop of the Collapsible component, with its type, default value and description. Other HTML attributes, like `id` and `data-*`, and a `ref` go to the root element.
+    <PropsTable />
+
+    #### **CollapsibleSlot**
+    <CodeBlock language="ts" lineNumbers={false} code={`
+      type CollapsibleSlot =
+        | 'header'
+        | 'trigger'
+        | 'icon'
+        | 'title'
+        | 'description'
+        | 'indicator'
+        | 'action'
+        | 'content'
+    `} />
+
+    ## **Accessibility**
+
+    The collapsible meets WCAG 2.2 AA in light and dark. Here is what it does for you and what you need to provide.
+
+    -  **Heading**: The trigger is a button inside a heading. Set `headingLevel` to the level that fits your page.
+    -  **State**: The trigger has `aria-expanded` and `aria-controls`, and the content is a region named by the trigger.
+    -  **Keyboard**: Enter or Space opens and closes it. A disabled trigger is skipped.
+    -  **Closed content**: Content that is closed is removed from the tab order and from screen readers.
+    -  **Indicator**: The indicator is hidden from screen readers, because the trigger already says whether it is open. Give a custom indicator image `alt=""`.
+    -  **Motion**: It folds with a short height and fade animation, which is turned off when reduced motion is on.
+    -  **Required fields**: Do not hide required fields inside it. If a field inside has an error, open it with `open` so people can see the message.
+
+    ## **FAQ**
+
+    #### **How do I change the header?**
+
+    Every part of the header takes your own content. `title`, `description`, `icon` and `action` accept any node, so you can add a badge next to the title or a progress ring as the icon. Layout props do the rest: `size`, `iconAlign`, `indicatorPosition` and `indicator`.
+
+    To restyle a part, pass a class to its slot in `classNames`. The slots are `header`, `trigger`, `icon`, `title`, `description`, `indicator`, `action` and `content`. Your class wins over the default one, so spacing such as `py-2` or `px-space-lg` replaces the built in padding.
+
+    <CodeBlock language="tsx" code={`
+        <Collapsible
+          title={
+            <span className="flex items-center gap-2">
+              Billing
+              <Badge variant="warning">Action needed</Badge>
+            </span>
+          }
+          description="Card ending in 4242 expires soon"
+          classNames={{ header: 'py-2', title: 'text-heading-sm' }}
+        >
+          Update the card before the next invoice.
+        </Collapsible>
+      `} />
+
+    If you need a header with a completely different structure, build it with `useCollapsible` instead.
+
+    #### **Can I use my own indicator?**
+
+    Yes. Pass your own icon, `img` or `svg` and it turns like the chevron when it opens. To show something different per state, pass a function that gets `{ isOpen }`.
+
+    <CodeBlock language="tsx" code={`
+        <Collapsible
+          title="Advanced settings"
+          indicator={({ isOpen }) => (isOpen ? <RiSubtractLine /> : <RiAddLine />)}
+        >
+          Proxy, timeouts and retry rules.
+        </Collapsible>
+      `} />
+
+    #### **Can I build my own show and hide pattern?**
+
+    Yes. Use the `useCollapsible` hook from `@clera/ui/hooks`. It gives you the open state plus `triggerProps` and `regionProps`, so your own button and area get the same accessible wiring as this component.
+
+    <CodeBlock language="tsx" code={`
+        const { triggerProps, regionProps } = useCollapsible()
+
+        <Button variant="ghost" {...triggerProps}>Order details</Button>
+        <div {...regionProps} className="data-[state=closed]:hidden">...</div>
+      `} />
+
+    #### **Can I use it inside an Accordion?**
+
+    No. For several sections, use one `Accordion`. Sections inside sections are hard to follow.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
+        {
+          id: "api",
+          label: "API",
+          children: [
+            { id: "collapsibleslot", label: "CollapsibleSlot" }
+          ]
+        },
+        { id: "accessibility", label: "Accessibility" },
+        { id: "faq", label: "FAQ" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use a collapsible for one block of content that most people can skip.
+
+    -   Advanced or rarely used settings in a form.
+    -   Extra details under a summary, like the full error log.
+
+    ## **Where it fits**
+
+    ### **Optional settings**
+
+    <UsageScene label="Settings" title="Optional settings" description="Rarely used fields stay out of the way until someone needs them.">
+      <SettingsFormScene />
+    </UsageScene>
+
+    ## **When not to use**
+
+    -   Several related sections. Use `Accordion`.
+    -   Content everyone needs, like required fields. Show it on the page.
+
+    ## **Accordion or Collapsible?**
+
+    Both show and hide content. Pick by how many sections you have and whether they belong together.
+
+    | | Accordion | Collapsible | Collapsible Group |
+    | --- | --- | --- | --- |
+    | **What it is** | A group of related sections built from an `items` array | One section on its own | Several sections with your own markup, sharing one state |
+    | **Open state** | One at a time with `type="single"`, or several with `type="multiple"` | Open or closed | Same as Accordion |
+    | **Keyboard** | Arrow keys move between triggers, Home and End jump to the ends | Enter or Space opens and closes it | Tab between triggers, Enter or Space |
+    | **Good for** | FAQs, settings grouped by topic, setup checklists, filter groups | Advanced settings, long details, a progress card people can fold away | Cards in a grid, side panels, a mix of collapsibles and your own cards |
+
+    If you are about to stack several Collapsibles, use one Accordion instead. People get arrow key navigation and the sections stay in sync. When the sections need your own markup or sit apart in a layout, wrap them in a `CollapsibleGroup`.
+
+    ## **Do and Don't**
+
+    ### **Only hide what is optional**
+
+    <DoDont>
+      <Do caption="Fold away fields that most people can skip.">
+        <OptionalContentPreview />
+      </Do>
+      <Dont caption="Hide required fields. People miss them and the form fails.">
+        <RequiredContentPreview />
+      </Dont>
+    </DoDont>
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "optional-settings", label: "Optional settings" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        { id: "accordion-or-collapsible", label: "Accordion or Collapsible?" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "only-hide-what-is-optional", label: "Only hide what is optional" }
+          ]
+        }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={CollapsibleStories.Basic} />
+</DocTab>
+
+</DocTabs>

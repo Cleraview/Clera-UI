@@ -84,6 +84,28 @@ describe('components/Banner', () => {
   })
 
   describe('actions', () => {
+    it('lets a side action wrap below the text instead of squeezing it', () => {
+      const { container } = render(
+        <Banner
+          title="Storage almost full"
+          action={
+            <>
+              <button>Upgrade</button>
+              <button>Manage files</button>
+            </>
+          }
+        />
+      )
+      const action = slot(container, 'action')
+      expect(action).toHaveClass('flex-wrap', 'min-w-0')
+      expect(action).not.toHaveClass('shrink-0')
+      expect(slot(container, 'content')).toHaveClass('grow', 'basis-40')
+      expect(action?.parentElement).toBe(
+        slot(container, 'content')?.parentElement
+      )
+      expect(action?.parentElement).toHaveClass('flex-wrap')
+    })
+
     it('places the action below the text and aligns the sides to the start', () => {
       const { container } = render(
         <Banner

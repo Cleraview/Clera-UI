@@ -4,6 +4,7 @@ import {
   elementRadius,
   elementVariants,
 } from '@/components/_core/element-config'
+import { collapseClip, collapseRegion } from '@/components/_core/collapse'
 import { controlTextSizes } from '@/components/_core/sizes'
 import { cn } from '@/utils/tailwind'
 
@@ -73,6 +74,15 @@ export const bannerStyles = {
     variants: { align: selfAlign },
     defaultVariants: { align: 'center' },
   }),
+  main: cva('flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1.5', {
+    variants: {
+      align: {
+        start: 'flex-1',
+        center: 'flex-initial justify-center',
+      },
+    },
+    defaultVariants: { align: 'start' },
+  }),
   content: cva('flex min-w-0', {
     variants: {
       layout: {
@@ -80,7 +90,7 @@ export const bannerStyles = {
         inline: 'flex-row flex-wrap items-baseline gap-x-1.5 gap-y-0.5',
       },
       align: {
-        start: 'flex-1',
+        start: 'grow basis-40',
         center: 'flex-initial justify-center text-center',
       },
     },
@@ -96,11 +106,11 @@ export const bannerStyles = {
     defaultVariants: { truncate: false },
   }),
   description: 'font-normal wrap-break-word',
-  action: cva('flex shrink-0 gap-2', {
+  action: cva('flex min-w-0 gap-2', {
     variants: {
       align: selfAlign,
       direction: {
-        horizontal: 'flex-row items-center',
+        horizontal: 'flex-row flex-wrap items-center',
         vertical: 'flex-col items-stretch',
       },
     },
@@ -115,19 +125,8 @@ export const bannerStyles = {
     },
     defaultVariants: { direction: 'horizontal' },
   }),
-  details: cva(
-    '-mt-0.5 grid motion-safe:transition-[grid-template-rows,opacity] motion-safe:duration-(--duration-ds-normal) motion-safe:ease-(--ease-ds-standard)',
-    {
-      variants: {
-        expanded: {
-          true: 'grid-rows-[1fr] opacity-100',
-          false: 'grid-rows-[0fr] opacity-0',
-        },
-      },
-      defaultVariants: { expanded: true },
-    }
-  ),
-  detailsClip: 'min-h-0 overflow-hidden',
+  details: (expanded: boolean) => cn('-mt-0.5', collapseRegion({ expanded })),
+  detailsClip: collapseClip,
   detailsBody: cva('flex flex-col gap-0.5', {
     variants: {
       spacing: {

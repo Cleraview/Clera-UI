@@ -478,7 +478,7 @@ export const DefaultIcons: Story = {
     },
   },
   render: args => (
-    <div className="grid w-[640px] grid-cols-2 gap-3">
+    <div className="grid w-full max-w-[640px] grid-cols-1 gap-3 sm:grid-cols-2">
       {VARIANT_SAMPLES.map(sample => (
         <Banner
           {...args}
@@ -504,7 +504,7 @@ export const CustomIcon: Story = {
     },
   },
   render: args => (
-    <div className="flex w-[480px] flex-col gap-3">
+    <div className="flex w-full max-w-[480px] flex-col gap-3">
       <Banner
         {...args}
         icon={<Avatar name="Maya Chen" size="sm" />}
@@ -548,7 +548,7 @@ export const Truncation: Story = {
     },
   },
   render: args => (
-    <div className="flex w-[360px] flex-col gap-3">
+    <div className="flex w-full max-w-[360px] flex-col gap-3">
       <Banner
         {...args}
         title="Your subscription renews on 12 January with the annual plan"
@@ -592,7 +592,42 @@ export const ActionBottom: Story = {
     },
   },
   render: args => (
-    <div className="w-[480px]">
+    <div className="w-full max-w-[480px]">
+      <Banner {...args} />
+    </div>
+  ),
+}
+
+export const WithManyActions: Story = {
+  args: {
+    variant: 'outlineWarning',
+    title: 'Storage almost full',
+    description: 'You have used 95% of your plan.',
+    closable: true,
+    action: (
+      <>
+        <Button size="sm" variant="warning">
+          Upgrade
+        </Button>
+        <Button size="sm" variant="outlineWarning">
+          Manage files
+        </Button>
+        <Button size="sm" variant="outlineWarning">
+          View usage
+        </Button>
+      </>
+    ),
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'When the text and the side `action` do not fit on one line, the action moves below the text and its buttons wrap. Keep it to one or two buttons when you can.',
+      },
+    },
+  },
+  render: args => (
+    <div className="w-full max-w-[560px]">
       <Banner {...args} />
     </div>
   ),
@@ -608,7 +643,7 @@ export const ActionVertical: Story = {
     },
   },
   render: args => (
-    <div className="flex w-[480px] flex-col gap-3">
+    <div className="flex w-full max-w-[480px] flex-col gap-3">
       <Banner
         {...args}
         variant="outlineDestructive"
@@ -746,7 +781,7 @@ export const Collapsible: Story = {
     },
   },
   render: args => (
-    <div className="w-[480px]">
+    <div className="w-full max-w-[480px]">
       <Banner {...args} />
     </div>
   ),
@@ -784,7 +819,7 @@ export const CollapsibleDetails: Story = {
     },
   },
   render: args => (
-    <div className="w-[480px]">
+    <div className="w-full max-w-[480px]">
       <Banner {...args} />
     </div>
   ),
@@ -862,7 +897,7 @@ export const CustomSections: Story = {
     },
   },
   render: args => (
-    <div className="w-[480px]">
+    <div className="w-full max-w-[480px]">
       <Banner {...args} />
     </div>
   ),

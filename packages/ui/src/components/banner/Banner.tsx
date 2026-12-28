@@ -4,13 +4,13 @@ import {
   type ReactNode,
   forwardRef,
   useCallback,
-  useId,
   useImperativeHandle,
   useRef,
 } from 'react'
 import { RiArrowDownSLine, RiCloseLine } from 'react-icons/ri'
 import { BannerIconButton } from './BannerIconButton'
 import { cn } from '@/utils/tailwind'
+import { useCollapsible } from '@/hooks/utilities/use-collapsible'
 import { useControllableState } from '@/hooks/utilities/use-controllable-state'
 import {
   defaultBannerIcon,
@@ -65,12 +65,11 @@ export const Banner = forwardRef<HTMLDivElement, BannerProps>(
       defaultValue: defaultOpen,
       onChange: onOpenChange,
     })
-    const [isExpanded, setExpanded] = useControllableState({
-      value: expanded,
-      defaultValue: defaultExpanded,
-      onChange: onExpandedChange,
+    const fold = useCollapsible({
+      open: expanded,
+      defaultOpen: defaultExpanded,
+      onOpenChange: onExpandedChange,
     })
-    const detailsId = useId()
     const captureFocusTarget = useFocusAfterClose(rootRef, isOpen)
 
     const handleClose = useCallback(() => {
@@ -95,7 +94,7 @@ export const Banner = forwardRef<HTMLDivElement, BannerProps>(
       (hasDetails
         ? hasTitle || hasDescription
         : hasTitle && (hasDescription || isActionBelow))
-    const isCollapsed = canCollapse && !isExpanded
+    const isCollapsed = canCollapse && !fold.isOpen
     const hasSeveralRows =
       canCollapse ||
       (hasTitle && hasDescription && layout === 'stacked') ||
@@ -131,14 +130,11 @@ export const Banner = forwardRef<HTMLDivElement, BannerProps>(
 
     const renderFoldRegion = (children: ReactNode) => (
       <div
-        id={detailsId}
+        id={fold.regionId}
         data-slot="details"
         aria-hidden={isCollapsed || undefined}
         inert={isCollapsed || undefined}
-        className={cn(
-          bannerStyles.details({ expanded: !isCollapsed }),
-          classNames.details
-        )}
+        className={cn(bannerStyles.details(!isCollapsed), classNames.details)}
       >
         <div className={bannerStyles.detailsClip}>
           <div
@@ -207,39 +203,46 @@ export const Banner = forwardRef<HTMLDivElement, BannerProps>(
           </div>
         )}
 
-        <div
-          data-slot="content"
-          className={cn(
-            bannerStyles.content({ layout, align }),
-            classNames.content
-          )}
-        >
-          {hasTitle && (
-            <div
-              data-slot="title"
-              className={cn(bannerStyles.title({ truncate }), classNames.title)}
-              title={truncate && typeof title === 'string' ? title : undefined}
-            >
-              {title}
-            </div>
-          )}
-          {renderBody()}
-        </div>
-
-        {hasAction && !isActionBelow && (
+        <div className={bannerStyles.main({ align })}>
           <div
-            data-slot="action"
+            data-slot="content"
             className={cn(
-              bannerStyles.action({
-                align: sideAlign,
-                direction: actionDirection,
-              }),
-              classNames.action
+              bannerStyles.content({ layout, align }),
+              classNames.content
             )}
           >
-            {action}
+            {hasTitle && (
+              <div
+                data-slot="title"
+                className={cn(
+                  bannerStyles.title({ truncate }),
+                  classNames.title
+                )}
+                title={
+                  truncate && typeof title === 'string' ? title : undefined
+                }
+              >
+                {title}
+              </div>
+            )}
+            {renderBody()}
           </div>
-        )}
+
+          {hasAction && !isActionBelow && (
+            <div
+              data-slot="action"
+              className={cn(
+                bannerStyles.action({
+                  align: sideAlign,
+                  direction: actionDirection,
+                }),
+                classNames.action
+              )}
+            >
+              {action}
+            </div>
+          )}
+        </div>
 
         {canCollapse && collapse && (
           <BannerIconButton
@@ -250,8 +253,7 @@ export const Banner = forwardRef<HTMLDivElement, BannerProps>(
               (isCollapsed ? collapse.expandLabel : collapse.collapseLabel)
             }
             icon={collapse.icon ?? <RiArrowDownSLine aria-hidden />}
-            aria-expanded={!isCollapsed}
-            aria-controls={detailsId}
+            {...fold.triggerProps}
             className={cn(
               bannerStyles.toggle({
                 align: sideAlign,
@@ -259,7 +261,6 @@ export const Banner = forwardRef<HTMLDivElement, BannerProps>(
               }),
               classNames.toggle
             )}
-            onClick={() => setExpanded(isCollapsed)}
           />
         )}
 

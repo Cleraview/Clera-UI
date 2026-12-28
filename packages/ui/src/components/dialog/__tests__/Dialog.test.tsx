@@ -30,6 +30,35 @@ describe('components/Dialog', () => {
     )
   })
 
+  it('shows the description under the title inside the header', () => {
+    render(
+      <Dialog open onOpenChange={jest.fn()} title="Title" description="Details">
+        Body
+      </Dialog>
+    )
+    const description = screen.getByText('Details')
+    const header = screen.getByText('Title').parentElement?.parentElement
+    expect(header).toContainElement(description)
+    expect(description).not.toHaveClass('border-b')
+    expect(screen.getByRole('dialog')).toHaveAccessibleDescription('Details')
+  })
+
+  it('gives the description its own border when there is no header', () => {
+    render(
+      <Dialog
+        open
+        onOpenChange={jest.fn()}
+        title="Title"
+        hideTitle
+        showCloseButton={false}
+        description="Details"
+      >
+        Body
+      </Dialog>
+    )
+    expect(screen.getByText('Details')).toHaveClass('border-b', 'px-space-md')
+  })
+
   it('keeps a hidden title as the accessible name', () => {
     render(
       <Dialog

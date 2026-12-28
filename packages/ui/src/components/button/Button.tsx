@@ -118,8 +118,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         {loading && (
           <div
             className={cn(
-              styles.loadingWrapper,
               childContentStyles,
+              styles.loadingWrapper,
               innerClassName
             )}
           >

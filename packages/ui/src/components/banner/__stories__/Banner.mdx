@@ -278,6 +278,39 @@ Shows an important message on the page, like a problem to fix, a result or a not
       </Canvas.Source>
     </Canvas>
 
+    ## **With Many Actions**
+    When the text and the side `action` do not fit on one line, the action moves below the text and its buttons wrap. Keep it to one or two buttons when you can, or set `actionPlacement` to `bottom`.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={BannerStories.WithManyActions} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { Banner, Button } from '@clera/ui'
+
+          export const StorageBanner: FC = () => {
+            return (
+              <Banner
+                variant="outlineWarning"
+                title="Storage almost full"
+                description="You have used 95% of your plan."
+                closable
+                action={
+                  <>
+                    <Button size="sm" variant="warning">Upgrade</Button>
+                    <Button size="sm" variant="outlineWarning">Manage files</Button>
+                    <Button size="sm" variant="outlineWarning">View usage</Button>
+                  </>
+                }
+              />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
     ## **Action Vertical**
     Set `actionDirection` to `vertical` to stack actions in a column. It works on the side and with `actionPlacement` set to `bottom`.
     <Canvas>
@@ -575,6 +608,7 @@ Shows an important message on the page, like a problem to fix, a result or a not
         { id: "custom-icon", label: "Custom Icon" },
         { id: "truncation", label: "Truncation" },
         { id: "action-bottom", label: "Action Bottom" },
+        { id: "with-many-actions", label: "With Many Actions" },
         { id: "action-vertical", label: "Action Vertical" },
         { id: "min-width", label: "Min Width" },
         { id: "full-width", label: "Full Width" },
