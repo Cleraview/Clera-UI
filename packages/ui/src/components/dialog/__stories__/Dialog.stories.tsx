@@ -92,9 +92,10 @@ const meta: Meta<typeof Dialog> = {
     },
     description: {
       control: 'text',
-      description: 'Description text under the title',
+      description:
+        'Description under the title. Pass a node to mark up parts of it, like a type in `code`.',
       table: {
-        type: { summary: 'string' },
+        type: { summary: 'ReactNode' },
         defaultValue: { summary: '' },
       },
     },

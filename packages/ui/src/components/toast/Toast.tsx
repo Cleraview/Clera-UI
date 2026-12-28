@@ -2,33 +2,57 @@
 
 import React, { useState } from 'react'
 import { AiOutlineClose } from 'react-icons/ai'
-import { type VariantProps } from 'class-variance-authority'
+import { Button } from '@/components/button'
 import { cn } from '@/utils/tailwind'
+import { closeOptionsOf } from './_utils/closeOptions'
+import type { ToastButton, ToastClassNames, ToastProps } from './types'
 import { toastStyles } from './styles'
-import { type ElementVariant } from '@/components/_core/element-config'
 
-export type ToastActionPlacement = 'bottom' | 'left' | 'right'
+const CLOSE_DELAY_MS = 150
 
-export interface ToastProps extends VariantProps<typeof toastStyles.root> {
-  title?: React.ReactNode
-  description?: React.ReactNode
-  icon?: React.ReactNode
+interface ToastActionContentProps {
   action?: React.ReactNode
-  actionPlacement?: ToastActionPlacement
-  id?: string | number
-  button?: { label: string; onClick?: () => void }
-  variant?: ElementVariant
-  closable?: boolean
-  onClose?: (e: React.MouseEvent<HTMLButtonElement>) => void
-  afterClose?: () => void
-  className?: string
+  button?: ToastButton
 }
+
+const ToastActionContent = ({ action, button }: ToastActionContentProps) => {
+  if (!button) return <>{action}</>
+  return (
+    <div className={toastStyles.actionRow}>
+      {action}
+      <Button size="sm" variant="light" onClick={button.onClick}>
+        {button.label}
+      </Button>
+    </div>
+  )
+}
+
+interface SideActionProps {
+  placement: 'left' | 'right'
+  classNames: ToastClassNames
+  children: React.ReactNode
+}
+
+const SideAction = ({ placement, classNames, children }: SideActionProps) => (
+  <div
+    className={cn(
+      toastStyles.sideAction,
+      placement === 'left'
+        ? toastStyles.sideActionLeft
+        : toastStyles.sideActionRight,
+      classNames.action
+    )}
+  >
+    {children}
+  </div>
+)
 
 export const Toast: React.FC<ToastProps> = ({
   title,
   description,
   icon,
   action,
+  button,
   actionPlacement = 'bottom',
   variant = 'primary',
   rounded,
@@ -36,30 +60,23 @@ export const Toast: React.FC<ToastProps> = ({
   onClose,
   afterClose,
   className,
+  classNames = {},
 }) => {
   const [visible, setVisible] = useState(true)
+  const close = closeOptionsOf(closable)
 
-  const handleClose = (e: React.MouseEvent<HTMLButtonElement>) => {
+  const handleClose = (event: React.MouseEvent<HTMLButtonElement>) => {
     setVisible(false)
-    onClose?.(e)
-    setTimeout(() => {
-      afterClose?.()
-    }, 150)
+    onClose?.(event)
+    setTimeout(() => afterClose?.(), CLOSE_DELAY_MS)
   }
 
   if (!visible) return null
 
-  const isBottom = actionPlacement === 'bottom' || !action
-  const sideAction = action && !isBottom && (
-    <div
-      className={cn(
-        'flex items-center text-body-md border-ds-default/20',
-        actionPlacement === 'left' && 'border-r pr-space-sm',
-        actionPlacement === 'right' && 'border-l pl-space-sm'
-      )}
-    >
-      {action}
-    </div>
+  const hasAction = Boolean(action || button)
+  const isBottom = actionPlacement === 'bottom' || !hasAction
+  const actionContent = hasAction && (
+    <ToastActionContent action={action} button={button} />
   )
 
   return (
@@ -71,31 +88,54 @@ export const Toast: React.FC<ToastProps> = ({
         className
       )}
     >
-      {icon && <div className={toastStyles.icon}>{icon}</div>}
+      {icon && (
+        <div className={cn(toastStyles.icon, classNames.icon)}>{icon}</div>
+      )}
 
-      {actionPlacement === 'left' && sideAction}
+      {actionContent && actionPlacement === 'left' && (
+        <SideAction placement="left" classNames={classNames}>
+          {actionContent}
+        </SideAction>
+      )}
 
-      <div className={toastStyles.content}>
+      <div className={cn(toastStyles.content, classNames.content)}>
         {title && (
           <div
-            className={cn(toastStyles.title, description && 'font-semibold')}
+            className={cn(
+              toastStyles.title,
+              description && 'font-semibold',
+              classNames.title
+            )}
           >
             {title}
           </div>
         )}
         {description && (
-          <div className={toastStyles.description}>{description}</div>
+          <div className={cn(toastStyles.description, classNames.description)}>
+            {description}
+          </div>
         )}
-        {action && isBottom && (
-          <div className={toastStyles.action}>{action}</div>
+        {actionContent && isBottom && (
+          <div className={cn(toastStyles.action, classNames.action)}>
+            {actionContent}
+          </div>
         )}
       </div>
 
-      {actionPlacement === 'right' && sideAction}
+      {actionContent && actionPlacement === 'right' && (
+        <SideAction placement="right" classNames={classNames}>
+          {actionContent}
+        </SideAction>
+      )}
 
-      {closable && (
-        <button onClick={handleClose} className={toastStyles.close}>
-          {AiOutlineClose && <AiOutlineClose aria-label="Close" />}
+      {close && (
+        <button
+          type="button"
+          aria-label={close.label}
+          onClick={handleClose}
+          className={cn(toastStyles.closeButton, classNames.close)}
+        >
+          {close.icon ?? <AiOutlineClose aria-hidden />}
         </button>
       )}
     </div>
@@ -106,7 +146,7 @@ Toast.displayName = 'Toast'
 
 try {
   // eslint-disable-next-line @typescript-eslint/no-require-imports
-  const sonner = require('./sonner') as unknown as {
+  const sonner = require('./customToast') as unknown as {
     customToast?: (title: React.ReactNode, opts?: unknown) => unknown
     toast?: (title: React.ReactNode, opts?: unknown) => unknown
   }

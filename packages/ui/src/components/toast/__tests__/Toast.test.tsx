@@ -115,3 +115,74 @@ describe('components/Toast', () => {
     expect(screen.getByText('Only description')).toBeInTheDocument()
   })
 })
+
+describe('Toast.show', () => {
+  it('is the customToast helper', () => {
+    const { customToast } = jest.requireActual('../customToast')
+    expect((Toast as unknown as { show?: unknown }).show).toBe(customToast)
+  })
+})
+
+describe('Toast customization', () => {
+  it('renders the button prop and runs its click', () => {
+    const onClick = jest.fn()
+    render(<Toast title="Saved" button={{ label: 'Undo', onClick }} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Undo' }))
+    expect(onClick).toHaveBeenCalledTimes(1)
+  })
+
+  it('shows action and button side by side', () => {
+    render(
+      <Toast
+        title="Saved"
+        action={<a href="#details">Details</a>}
+        button={{ label: 'Undo' }}
+        actionPlacement="right"
+      />
+    )
+    expect(screen.getByRole('link', { name: 'Details' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Undo' })).toBeInTheDocument()
+  })
+
+  it('names the close button and lets it be customized', () => {
+    const { rerender } = render(<Toast title="Saved" closable />)
+    const close = screen.getByRole('button', { name: 'Close' })
+    expect(close).toHaveAttribute('type', 'button')
+
+    rerender(
+      <Toast
+        title="Saved"
+        closable={{ label: 'Dismiss message', icon: <svg data-testid="x" /> }}
+      />
+    )
+    expect(
+      screen.getByRole('button', { name: 'Dismiss message' })
+    ).toContainElement(screen.getByTestId('x'))
+  })
+
+  it('adds classes to each part', () => {
+    render(
+      <Toast
+        title="Saved"
+        description="All good"
+        icon={<FaInfoCircle />}
+        action={<span>More</span>}
+        closable
+        classNames={{
+          icon: 'icon-x',
+          content: 'content-x',
+          title: 'title-x',
+          description: 'description-x',
+          action: 'action-x',
+          close: 'close-x',
+        }}
+      />
+    )
+    expect(screen.getByText('Saved')).toHaveClass('title-x')
+    expect(screen.getByText('All good')).toHaveClass('description-x')
+    expect(screen.getByText('More').parentElement).toHaveClass('action-x')
+    expect(screen.getByRole('button', { name: 'Close' })).toHaveClass('close-x')
+    expect(screen.getByText('Saved').parentElement).toHaveClass('content-x')
+    expect(document.querySelector('.icon-x')).toBeInTheDocument()
+  })
+})

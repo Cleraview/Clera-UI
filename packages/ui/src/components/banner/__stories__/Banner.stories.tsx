@@ -4,7 +4,7 @@ import { AiOutlineInfoCircle, AiFillAccountBook } from 'react-icons/ai'
 import { MdDisabledByDefault } from 'react-icons/md'
 import { RiCloseCircleLine, RiFlaskLine } from 'react-icons/ri'
 import { Banner } from '@/components/banner'
-import type { BannerProps } from '@/components/banner'
+import type { BannerProps, BannerSlot } from '@/components/banner'
 import { Avatar } from '@/components/avatar'
 import { Button } from '@/components/button'
 import {
@@ -24,6 +24,17 @@ const VARIANT_SAMPLES: { variant: ElementVariant; title: string }[] = [
   { variant: 'outlineSuccess', title: 'Invite accepted' },
   { variant: 'outlineWarning', title: 'Storage almost full' },
   { variant: 'outlineDestructive', title: 'Upload rejected' },
+]
+
+const BANNER_SLOTS: BannerSlot[] = [
+  'icon',
+  'content',
+  'title',
+  'description',
+  'action',
+  'details',
+  'toggle',
+  'close',
 ]
 
 const meta: Meta<typeof Banner> = {
@@ -91,6 +102,9 @@ const meta: Meta<typeof Banner> = {
       ],
     },
     playground: {
+      fields: {
+        classNames: { $keys: { options: BANNER_SLOTS, strict: true } },
+      },
       code: {
         props: {
           icon: {

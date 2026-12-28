@@ -109,6 +109,14 @@ export const isActionArg = (name: string, argType: PlaygroundArgType) =>
 
 const stripQuotes = (value: string) => value.replace(/^(['"`])(.*)\1$/, '$2')
 
+const parseJsonDefault = (summary: string): unknown => {
+  try {
+    return JSON.parse(summary)
+  } catch {
+    return summary
+  }
+}
+
 export const parseDefault = (summary?: string): unknown => {
   if (summary === undefined) return undefined
   const trimmed = summary.trim()
@@ -118,6 +126,7 @@ export const parseDefault = (summary?: string): unknown => {
   if (trimmed === 'true') return true
   if (trimmed === 'false') return false
   if (/^-?\d+(\.\d+)?$/.test(trimmed)) return Number(trimmed)
+  if (/^[[{]/.test(trimmed)) return parseJsonDefault(trimmed)
   return stripQuotes(trimmed)
 }
 

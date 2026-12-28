@@ -1,6 +1,6 @@
 export * from './Playground'
 export * from './types'
-export { PropsPanel } from './PropsPanel'
+export { PropsPanel } from './panels'
 export {
   ACTION_MERGE_MS,
   PLAYGROUND_DRAWER_WIDTH,

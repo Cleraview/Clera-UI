@@ -130,6 +130,33 @@ A transient, non-blocking notification used to surface short status or feedback 
       </Canvas.Source>
     </Canvas>
 
+    ## **Custom Parts**
+    Name the close button for its context with `closable={{ label }}`, add a secondary `button`, and style single parts through `classNames`. Use `ds-*` token classes so light and dark keep working.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ToastStories.CustomParts} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import { MdCheckCircle } from 'react-icons/md'
+          import { customToast } from '@clera/ui'
+
+          customToast('Draft saved', {
+            description: 'Your changes are stored on this device.',
+            icon: <MdCheckCircle aria-hidden />,
+            variant: 'success',
+            button: { label: 'View draft' },
+            closable: { label: 'Dismiss draft message' },
+            classNames: {
+              title: 'text-heading-sm',
+              description: 'text-body-sm',
+            },
+          })
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
     ## **With Async Action**
     Wire the action button to an async task and let the toast swap itself through `loading` → `success`/`error` states without any extra plumbing. Provide a `Promise`-returning `onClick` plus state-specific content, and the toast updates in place and auto-dismisses after the result.
 
@@ -227,6 +254,7 @@ A transient, non-blocking notification used to surface short status or feedback 
         { id: "destructive", label: "Destructive" },
         { id: "with-icon", label: "With Icon" },
         { id: "with-action", label: "With Action" },
+        { id: "custom-parts", label: "Custom Parts" },
         { id: "with-async-action", label: "With Async Action" },
         { id: "stacked", label: "Stacked" }
       ]}
@@ -301,6 +329,7 @@ A transient, non-blocking notification used to surface short status or feedback 
 
     Additionally, the visual design ensures sufficient color contrast between text and background across all variants for users with visual impairments.
       -  **Keyboard Navigation**: When closable, the dismiss button is focusable and can be activated via Enter or Space.
+      -  **Close Button Name**: The close button is named "Close" by default. When several toasts can show at once, pass `closable={{ label }}` with a name that says what it dismisses.
       -  **Screen Reader Support**: The container uses `role="status"` (and aria-live polite semantics) so screen readers announce the toast as it appears.
       -  **Non-Blocking**: Toasts never trap focus or interrupt the user's primary flow. Critical confirmations should use a dialog instead.
       -  **Color Contrast**: Text on each variant background meets WCAG AA contrast guidance.

@@ -6,7 +6,10 @@ import { Collapsible } from '@/components/collapsible'
 import { Input, Switch } from '@/components/form'
 import { elementRadiusKeys } from '@/components/_core/element-config'
 import { OnboardingProgress, OnboardingSteps } from './onboardingChecklist'
-import type { CollapsibleProps } from '@/components/collapsible'
+import type {
+  CollapsibleProps,
+  CollapsibleSlot,
+} from '@/components/collapsible'
 
 const AdvancedFields = () => (
   <div className="flex flex-col gap-space-md">
@@ -15,10 +18,26 @@ const AdvancedFields = () => (
   </div>
 )
 
+const COLLAPSIBLE_SLOTS: CollapsibleSlot[] = [
+  'header',
+  'trigger',
+  'icon',
+  'title',
+  'description',
+  'indicator',
+  'action',
+  'content',
+]
+
 const meta: Meta<typeof Collapsible> = {
   title: 'Components/Collapsible',
   component: Collapsible,
   parameters: {
+    playground: {
+      fields: {
+        classNames: { $keys: { options: COLLAPSIBLE_SLOTS, strict: true } },
+      },
+    },
     related: [
       {
         title: 'Components/Accordion',

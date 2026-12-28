@@ -11,17 +11,31 @@ export type ValueKind =
 
 export type FieldOption = string | { value: string; label: string }
 
+export type JsonType = 'string' | 'number' | 'boolean' | 'array' | 'object'
+
 export interface PlaygroundFieldConfig {
   options?: readonly FieldOption[]
   optionsFrom?: string
   readOnly?: boolean
   kind?: 'string' | 'multiline' | 'number' | 'boolean' | 'tags'
   editor?: 'cubicBezier'
+  types?: readonly JsonType[]
+}
+
+export interface PlaygroundKeysConfig {
+  options: readonly string[]
+  strict?: boolean
+}
+
+export interface PlaygroundValuesConfig {
+  types: readonly JsonType[]
 }
 
 export type PlaygroundFieldsConfig = Record<string, PlaygroundFieldConfig> & {
   $template?: Record<string, unknown>
   $self?: PlaygroundFieldConfig
+  $keys?: PlaygroundKeysConfig
+  $values?: PlaygroundValuesConfig
 }
 
 export type Path = (string | number)[]

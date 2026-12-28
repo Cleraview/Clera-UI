@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import Dialog from '..'
 
 describe('components/Dialog', () => {
@@ -103,5 +103,43 @@ describe('components/Dialog', () => {
     )
     fireEvent.keyDown(screen.getByRole('dialog'), { key: 'ArrowRight' })
     expect(onKeyDown).toHaveBeenCalled()
+  })
+
+  it('stays open when a toast is clicked', async () => {
+    const onOpenChange = jest.fn()
+    render(
+      <>
+        <ol data-sonner-toaster="">
+          <li>
+            <button type="button">Dismiss toast</button>
+          </li>
+        </ol>
+        <Dialog open onOpenChange={onOpenChange} title="Title">
+          Body
+        </Dialog>
+      </>
+    )
+    await act(() => new Promise(resolve => setTimeout(resolve, 0)))
+    fireEvent.pointerDown(screen.getByText('Dismiss toast'))
+    expect(onOpenChange).not.toHaveBeenCalled()
+    fireEvent.pointerDown(document.body)
+    expect(onOpenChange).toHaveBeenCalledWith(false)
+  })
+
+  it('takes markup in the description', () => {
+    render(
+      <Dialog
+        open
+        onOpenChange={jest.fn()}
+        title="Title"
+        description={<code>Partial&lt;Slots&gt;</code>}
+      >
+        Body
+      </Dialog>
+    )
+    expect(screen.getByRole('dialog')).toHaveAccessibleDescription(
+      'Partial<Slots>'
+    )
+    expect(screen.getByText('Partial<Slots>').tagName).toBe('CODE')
   })
 })

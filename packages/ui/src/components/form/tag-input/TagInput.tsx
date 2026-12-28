@@ -34,6 +34,7 @@ export type TagInputProps = {
   id?: string
   name?: string
   label: string
+  hideLabel?: boolean
   value?: string[]
   defaultValue?: string[]
   onChange?: (tags: string[]) => void
@@ -69,6 +70,7 @@ export const TagInput = forwardRef<HTMLInputElement, TagInputProps>(
       id: idProp,
       name,
       label,
+      hideLabel = false,
       value,
       defaultValue,
       onChange,
@@ -318,7 +320,7 @@ export const TagInput = forwardRef<HTMLInputElement, TagInputProps>(
       autoComplete: 'off',
       'aria-invalid': hasError || Boolean(message) || undefined,
       'aria-describedby': message ? messageId : undefined,
-      className: styles.input(inputSize, hasError, focused),
+      className: styles.input(inputSize, hasError, focused || hideLabel),
       onKeyDown: handleKeyDown,
       onPaste: handlePaste,
       onFocus: () => {
@@ -357,23 +359,29 @@ export const TagInput = forwardRef<HTMLInputElement, TagInputProps>(
 
     const outline = (
       <fieldset aria-hidden className={fieldsetClass(state, active, inputSize)}>
-        <legend className={legendClass(inputSize, active)}>
-          {displayLabel}
-        </legend>
+        {hideLabel ? null : (
+          <legend className={legendClass(inputSize, active)}>
+            {displayLabel}
+          </legend>
+        )}
       </fieldset>
     )
 
     const labelNode = (
       <label
         htmlFor={inputId}
-        className={labelClass({
-          focused,
-          filled,
-          readOnly,
-          disabled,
-          inputSize,
-          state,
-        })}
+        className={
+          hideLabel
+            ? 'sr-only'
+            : labelClass({
+                focused,
+                filled,
+                readOnly,
+                disabled,
+                inputSize,
+                state,
+              })
+        }
       >
         {displayLabel}
       </label>

@@ -176,14 +176,16 @@ src/
 Group imports in this order, one group after another:
 
 1. Packages: `react`, third party libraries, icons.
-2. Components: `@/components/...` and same-folder components like `./BannerIconButton`.
-3. Hooks, utils and libs: `@/hooks/...`, `@/utils/...`, `./_hooks/...`, `./_utils`.
-4. Types: `import type { ... } from './types'`.
-5. Styles: `./styles`, always last.
+2. Configs: shared config and constants, like `@/components/_core/element-config` or a feature's `./config`.
+3. Components: `@/components/...` and same-folder components like `./BannerIconButton`.
+4. Hooks, utils and libs: `@/hooks/...`, `@/utils/...`, `./_hooks/...`, `./_utils`.
+5. Types: `import type { ... } from './types'`.
+6. Styles: `./styles` and any other styles module, always the very last import.
 
 ```ts
 import { forwardRef } from 'react'
 import { RiCloseLine } from 'react-icons/ri'
+import { elementVariants } from '@/components/_core/element-config'
 import { Button } from '@/components/button'
 import { BannerIconButton } from './BannerIconButton'
 import { cn } from '@/utils/tailwind'

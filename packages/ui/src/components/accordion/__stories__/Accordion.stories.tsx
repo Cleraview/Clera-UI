@@ -12,12 +12,29 @@ import {
   FAQ_ITEMS,
   MANY_ACTION_ITEMS,
 } from './accordionSamples'
-import type { AccordionProps } from '@/components/accordion'
+import type { AccordionProps, AccordionSlot } from '@/components/accordion'
+
+const ACCORDION_SLOTS: AccordionSlot[] = [
+  'item',
+  'header',
+  'trigger',
+  'icon',
+  'title',
+  'description',
+  'indicator',
+  'action',
+  'content',
+]
 
 const meta: Meta<typeof Accordion> = {
   title: 'Components/Accordion',
   component: Accordion,
   parameters: {
+    playground: {
+      fields: {
+        classNames: { $keys: { options: ACCORDION_SLOTS, strict: true } },
+      },
+    },
     related: [
       {
         title: 'Components/Collapsible',
@@ -74,7 +91,7 @@ const meta: Meta<typeof Accordion> = {
       table: {
         type: {
           summary:
-            '{ value: string, title: ReactNode, content: ReactNode, description?: ReactNode, icon?: ReactNode, action?: ReactNode, disabled?: boolean }[]',
+            '{ value: string, title: ReactNode, content: ReactNode, description?: ReactNode, icon?: ReactNode, action?: ReactNode, indicator?: AccordionIndicator, disabled?: boolean }[]',
         },
         defaultValue: { summary: 'required' },
       },

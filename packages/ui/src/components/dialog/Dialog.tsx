@@ -4,13 +4,14 @@ import React from 'react'
 import * as DialogPrimitive from '@radix-ui/react-dialog'
 import { FiX } from 'react-icons/fi'
 import { cn } from '@/utils/tailwind'
+import { isToastTarget } from './_utils'
 import * as styles from './styles'
 
 export type DialogProps = {
   open: boolean
   onOpenChange: (open: boolean) => void
   title?: string
-  description?: string
+  description?: React.ReactNode
   children: React.ReactNode
   size?: 'sm' | 'md' | 'lg' | 'xl' | 'full'
   position?: 'center' | 'top' | 'bottom'
@@ -75,8 +76,8 @@ const Dialog: React.FC<DialogProps> & DialogSubcomponents = ({
           onOpenAutoFocus={onOpenAutoFocus}
           onKeyDown={onKeyDown}
           {...(description ? {} : { 'aria-describedby': undefined })}
-          onInteractOutside={e => {
-            if (loading) e.preventDefault()
+          onInteractOutside={event => {
+            if (loading || isToastTarget(event.target)) event.preventDefault()
           }}
           onEscapeKeyDown={e => {
             if (loading) e.preventDefault()

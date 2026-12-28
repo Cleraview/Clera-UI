@@ -59,6 +59,12 @@ describe('parseDefault and isDefaultValue', () => {
     expect(parseDefault('undefined')).toBeUndefined()
   })
 
+  it('parses object and array summaries into values', () => {
+    expect(parseDefault('{}')).toEqual({})
+    expect(parseDefault('[1, 2]')).toEqual([1, 2])
+    expect(parseDefault('{ a: 1 }')).toBe('{ a: 1 }')
+  })
+
   it('treats empty values and matching defaults as default', () => {
     const argType = { table: { defaultValue: { summary: 'primary' } } }
     expect(isDefaultValue('primary', argType)).toBe(true)

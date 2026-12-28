@@ -1,14 +1,12 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Drawer } from '@ui/components/drawer'
 import { useTheme } from '@ui/theme'
+import { PlaygroundHeader } from '@/blocks/playground/PlaygroundHeader'
+import { PlaygroundPanels } from './panels'
+import { PlaygroundStage } from './stage'
 import { buildPlaygroundCode, isActionArg } from '@/utils/playground/playground'
 import { useDocTabActive } from '@/contexts/doc-tabs/DocTabActiveContext'
 import { usePlaygroundPreviewUrl } from '@/contexts/playground-preview/PlaygroundPreviewContext'
-import { PlaygroundHeader } from '@/blocks/playground/PlaygroundHeader'
-import { PlaygroundPanels } from '@/blocks/playground/PlaygroundPanels'
-import { PlaygroundStage } from '@/blocks/playground/PlaygroundStage'
-import type { PlaygroundActionCode } from '@/utils/playground/playground'
-import type { PlaygroundStoryExport } from '@/blocks/playground/types'
 import {
   PLAYGROUND_EVENT,
   usePlaygroundStory,
@@ -27,6 +25,8 @@ import {
   PLAYGROUND_PANEL_WIDTH,
   type PanelTab,
 } from '@/blocks/playground/_utils/playgroundOptions'
+import type { PlaygroundActionCode } from '@/utils/playground/playground'
+import type { PlaygroundStoryExport } from '@/blocks/playground/types'
 
 export interface PlaygroundProps {
   of: PlaygroundStoryExport
