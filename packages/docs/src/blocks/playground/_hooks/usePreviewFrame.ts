@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { STORY_EVENTS } from '@/blocks/playground/_hooks/usePlaygroundStory'
 import type { PlaygroundChannel } from '@/blocks/playground/_hooks/usePlaygroundStory'
+import { toFrameArgs } from '@/blocks/playground/_utils/frameArgs'
 import { isSameArgs } from '@/blocks/playground/_utils/isSameArgs'
 import {
   PREVIEW_READY_EVENT,
@@ -62,7 +63,7 @@ export const usePreviewFrame = (
     if (!isReady || !preview) return
     if (sentArgs.current && isSameArgs(sentArgs.current, args)) return
     sentArgs.current = args
-    preview.setArgs(args)
+    preview.setArgs(toFrameArgs(args))
   }, [api, args, isReady, readyCount])
 
   const { theme, direction, background, outlines } = appearance

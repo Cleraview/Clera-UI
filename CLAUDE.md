@@ -168,7 +168,29 @@ src/
 - Contexts and providers live in `src/contexts/<group>/` (`~/contexts/...` in the site, `@/contexts/...` in packages). A module that only stands in for a third party API (for example `apps/site/src/shims/storybook/blocks.tsx`) may re-export a context but does not define it.
 - Illustrations and image assets shared by the site and docs live in `@clera/assets` (`packages/assets`), not in `apps/site` or `packages/docs`. Live component previews and animated page scenes are page content and stay with their page.
 - Generic UI built for the site or docs goes in `@clera/ui`. The site keeps only content and site wiring.
-- Import a package's own files through its alias (`@/`, `~/` in the site, `@charts/` in charts), never with `../` chains.
+- Import a package's own files through its alias (`@/`, `~/` in the site, `@charts/` in charts), never with `../` chains. Files in the same folder or its subfolders use `./` (`./styles`, `./_utils`, `./BannerIconButton`), not the alias.
+- Import a folder through its `index.ts`, not the file inside it (`@/utils/tailwind`, not `@/utils/tailwind/tailwind`). `_utils/` folders get an `index.ts` that re-exports every helper, so they import in one line.
+
+### Import order
+
+Group imports in this order, one group after another:
+
+1. Packages: `react`, third party libraries, icons.
+2. Components: `@/components/...` and same-folder components like `./BannerIconButton`.
+3. Hooks, utils and libs: `@/hooks/...`, `@/utils/...`, `./_hooks/...`, `./_utils`.
+4. Types: `import type { ... } from './types'`.
+5. Styles: `./styles`, always last.
+
+```ts
+import { forwardRef } from 'react'
+import { RiCloseLine } from 'react-icons/ri'
+import { Button } from '@/components/button'
+import { BannerIconButton } from './BannerIconButton'
+import { cn } from '@/utils/tailwind'
+import { resolveBannerRole } from './_utils'
+import type { BannerProps } from './types'
+import { bannerStyles } from './styles'
+```
 
 ### Naming
 
