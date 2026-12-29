@@ -47,6 +47,7 @@ pnpm --filter @clera/tokens build                                   # regenerate
 pnpm --filter @clera/ui bundle                                      # full UI library build (es, cjs, types, css, umd)
 pnpm --filter @clera/ui test:unit                                   # ui tests without the *.a11y.test files
 pnpm --filter @clera/ui test:changed                                # only tests related to uncommitted changes
+pnpm --filter @clera/docs generate                                  # rebuild docs data in packages/docs/.generated (landing, changelog, playground)
 pnpm test:visual --story Components/Card --skip-build              # visual check for some stories only
 ```
 
@@ -141,6 +142,21 @@ Accessibility is a requirement, not a follow-up. Every new component or feature,
 - its `*.a11y.test.tsx` covers the new parts and states (names, roles, error and disabled states),
 - its stories add nothing to `a11y-baseline.json`, and violations already listed for a component you touch get fixed in the same change,
 - its stories and MDX show accessible usage (real labels, named icon-only buttons) and the docs say what the consumer must provide.
+
+## Customization
+
+Every component in `@clera/ui` can be restyled by the consumer, part by part and in every state. Like accessibility, this is a requirement for new components and for changes to existing ones.
+
+- The root takes `className`. Every other visible part gets a `data-slot` and a key in a `classNames` prop typed `Partial<Record<<Name>Slot, string>>`.
+- Put a part's class on the element that draws the whole part, padding included, never on an inner wrapper.
+- Merge the consumer's class last with `cn` from `@/utils/tailwind`, so tailwind-merge drops the built-in class it replaces.
+- Never use `!important` (the `!` suffix) in component classes, it cannot be overridden.
+- Set inherited defaults such as text color and font once on the root and let parts inherit them. A part sets its own value only when it differs on purpose, like a subtle description or a disabled state.
+- Built-in state styles with compound selectors (`has-[…]`, `group-*`, `peer-*`, `[&…]`) go inside `:where()`, for example `[&:where(:has([data-slot=x]:hover))]:bg-…`, so a consumer's `hover:`, `focus-visible:` or `active:` class beats them. Plain variants like `hover:bg-…` need nothing, tailwind-merge replaces them.
+- Separators between repeated parts come from the parent (`divide-y`, `gap`), not from `first:` or `last:` on the part, so a border set on the part wins.
+- A component is only done when a test checks that every `classNames` key lands on its `data-slot` element, and that a consumer class wins over each built-in state style it adds.
+
+The docs playground compiles typed classes in the browser, so any Tailwind or token class works there. It fetches two generated files at runtime: `classCatalog.json` (autocomplete list) and `tailwindSource.json` (compiler input). They are never committed. Storybook writes them to `packages/docs/.generated` through `generate`, the site writes them to `apps/site/public/playground` in its content build, and docs Jest rebuilds them when `globals.css`, tokens or the scripts change.
 
 ## Code structure and readability
 
