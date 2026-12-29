@@ -10,9 +10,11 @@ export const useClassCatalog = () => {
   useEffect(() => {
     if (catalog) return
     let isActive = true
-    loadClassCatalog().then(loaded => {
-      if (isActive) setCatalog(loaded)
-    })
+    loadClassCatalog()
+      .then(loaded => {
+        if (isActive) setCatalog(loaded)
+      })
+      .catch(() => undefined)
     return () => {
       isActive = false
     }

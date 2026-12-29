@@ -1,3 +1,5 @@
+import { loadPlaygroundData } from '@/utils/playground/playgroundData'
+
 export type ClassKind =
   | 'color'
   | 'spacing'
@@ -71,15 +73,16 @@ let pendingCatalog: Promise<ClassCatalog> | null = null
 
 export const readClassCatalog = () => loadedCatalog
 
+const fetchClassCatalog = async () => {
+  const raw = await loadPlaygroundData<RawClassCatalog>('classCatalog.json')
+  loadedCatalog = toClassCatalog(raw)
+  return loadedCatalog
+}
+
 export const loadClassCatalog = () => {
-  pendingCatalog ??=
-    import('@/blocks/playground/class-input/_data/classCatalog.json').then(
-      module => {
-        loadedCatalog = toClassCatalog(
-          (module.default ?? module) as unknown as RawClassCatalog
-        )
-        return loadedCatalog
-      }
-    )
+  pendingCatalog ??= fetchClassCatalog().catch(error => {
+    pendingCatalog = null
+    throw error
+  })
   return pendingCatalog
 }

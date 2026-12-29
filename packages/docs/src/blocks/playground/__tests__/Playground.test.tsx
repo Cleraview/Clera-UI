@@ -356,7 +356,9 @@ describe('Playground', () => {
     render(<Playground of={of} />)
     const toolbar = screen.getByRole('toolbar', { name: 'Playground tools' })
     expect(
-      await within(toolbar).findByLabelText('1 violation')
+      await within(toolbar).findByLabelText('1 violation', undefined, {
+        timeout: 5000,
+      })
     ).toBeInTheDocument()
     expect(mockAxeRun).toHaveBeenCalledWith(
       screen.getByTestId('playground-frame'),

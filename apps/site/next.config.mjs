@@ -82,6 +82,8 @@ export default {
         shim('docsLinks.ts'),
       [`${fromRoot('packages/docs/src/utils/changelog/changelogData')}$`]:
         shim('changelogData.ts'),
+      [`${fromRoot('packages/docs/src/utils/playground/playgroundDataUrl')}$`]:
+        shim('playgroundDataUrl.ts'),
     }
 
     const imageRule = config.module.rules.find(

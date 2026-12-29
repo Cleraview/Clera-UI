@@ -1,4 +1,4 @@
-import { readFile, readdir, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, utimes, readdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { __unstable__loadDesignSystem as loadDesignSystem } from '@tailwindcss/node'
@@ -6,9 +6,9 @@ import { __unstable__loadDesignSystem as loadDesignSystem } from '@tailwindcss/n
 const here = path.dirname(fileURLToPath(import.meta.url))
 const stylesDir = path.resolve(here, '../../ui/src/styles')
 const tokensDist = path.resolve(here, '../../tokens/dist')
-const out = path.resolve(
+export const CLASS_CATALOG_FILE = path.resolve(
   here,
-  '../src/blocks/playground/class-input/_data/classCatalog.json'
+  '../.generated/classCatalog.json'
 )
 
 const SKIPPED_ROOTS = /^(-|mask-)/
@@ -45,12 +45,30 @@ const COLOR_PROPERTIES = new Set([
 ])
 
 const KIND_RULES = [
-  ['spacing', /^(padding|margin|gap|row-gap|column-gap|scroll-(margin|padding))|^--tw-space-/],
-  ['sizing', /^(width|height|min-width|min-height|max-width|max-height|inline-size|block-size|flex-basis)$/],
-  ['typography', /^(font|line-height|letter-spacing|text-|white-space|word-break|overflow-wrap|hyphens|vertical-align|list-style|--tw-font|--tw-leading|--tw-tracking|font-size)/],
-  ['border', /^(border|outline|--tw-border|--tw-outline|--tw-ring|--tw-divide)/],
-  ['effect', /^(box-shadow|opacity|filter|backdrop-filter|mix-blend|background-blend|--tw-shadow|--tw-inset|--tw-blur|--tw-backdrop|--tw-drop|--tw-brightness|--tw-contrast|--tw-grayscale|--tw-hue|--tw-invert|--tw-saturate|--tw-sepia|--tw-opacity)/],
-  ['motion', /^(transition|animation|--tw-duration|--tw-ease|transform|translate|rotate|scale|--tw-translate|--tw-rotate|--tw-scale|--tw-skew|--tw-enter|--tw-exit|--tw-animation)/],
+  [
+    'spacing',
+    /^(padding|margin|gap|row-gap|column-gap|scroll-(margin|padding))|^--tw-space-/,
+  ],
+  [
+    'sizing',
+    /^(width|height|min-width|min-height|max-width|max-height|inline-size|block-size|flex-basis)$/,
+  ],
+  [
+    'typography',
+    /^(font|line-height|letter-spacing|text-|white-space|word-break|overflow-wrap|hyphens|vertical-align|list-style|--tw-font|--tw-leading|--tw-tracking|font-size)/,
+  ],
+  [
+    'border',
+    /^(border|outline|--tw-border|--tw-outline|--tw-ring|--tw-divide)/,
+  ],
+  [
+    'effect',
+    /^(box-shadow|opacity|filter|backdrop-filter|mix-blend|background-blend|--tw-shadow|--tw-inset|--tw-blur|--tw-backdrop|--tw-drop|--tw-brightness|--tw-contrast|--tw-grayscale|--tw-hue|--tw-invert|--tw-saturate|--tw-sepia|--tw-opacity)/,
+  ],
+  [
+    'motion',
+    /^(transition|animation|--tw-duration|--tw-ease|transform|translate|rotate|scale|--tw-translate|--tw-rotate|--tw-scale|--tw-skew|--tw-enter|--tw-exit|--tw-animation)/,
+  ],
 ]
 
 const COMPOUND_VARIANTS = ['group', 'peer', 'not', 'has', 'in']
@@ -102,7 +120,9 @@ const declarationsOf = css =>
   )
 
 const visibleDeclarations = declarations => {
-  const plain = declarations.filter(({ property }) => !property.startsWith('--tw-'))
+  const plain = declarations.filter(
+    ({ property }) => !property.startsWith('--tw-')
+  )
   return plain.length ? plain : declarations
 }
 
@@ -143,7 +163,14 @@ const TOKEN_NAMESPACES = [
 ]
 
 const VARIABLE_FORMS = {
-  'border-color': ['ring', 'ring-offset', 'inset-ring', 'outline', 'stroke', 'decoration'],
+  'border-color': [
+    'ring',
+    'ring-offset',
+    'inset-ring',
+    'outline',
+    'stroke',
+    'decoration',
+  ],
   'background-color': ['stroke', 'from', 'via', 'to'],
   'text-color': ['caret', 'accent', 'decoration'],
   duration: ['duration'],
@@ -151,13 +178,17 @@ const VARIABLE_FORMS = {
 }
 
 const namespaceOf = variable =>
-  TOKEN_NAMESPACES.filter(namespace => variable.startsWith(`--${namespace}-`)).sort(
-    (left, right) => right.length - left.length
-  )[0]
+  TOKEN_NAMESPACES.filter(namespace =>
+    variable.startsWith(`--${namespace}-`)
+  ).sort((left, right) => right.length - left.length)[0]
 
 const tokenOf = variable => {
   const namespace = namespaceOf(variable)
-  if (!namespace || variable.endsWith('-line-height') || variable.includes('--', 2))
+  if (
+    !namespace ||
+    variable.endsWith('-line-height') ||
+    variable.includes('--', 2)
+  )
     return null
   return { variable, namespace, key: variable.slice(namespace.length + 3) }
 }
@@ -239,57 +270,70 @@ const detailOf = (className, source, variable, declarations) => {
 
 const loadSystem = async css => loadDesignSystem(css, { base: stylesDir })
 
-const globalsCss = await readFile(path.join(stylesDir, 'globals.css'), 'utf8')
-const [designSystem, vanillaSystem, pluginSystem, tokens] = await Promise.all([
-  loadSystem(globalsCss),
-  loadSystem("@import 'tailwindcss';"),
-  loadSystem("@import 'tailwindcss';\n@import 'tw-animate-css';"),
-  loadTokens(),
-])
+export const buildClassCatalog = async (file = CLASS_CATALOG_FILE) => {
+  const globalsCss = await readFile(path.join(stylesDir, 'globals.css'), 'utf8')
+  const [designSystem, vanillaSystem, pluginSystem, tokens] = await Promise.all(
+    [
+      loadSystem(globalsCss),
+      loadSystem("@import 'tailwindcss';"),
+      loadSystem("@import 'tailwindcss';\n@import 'tw-animate-css';"),
+      loadTokens(),
+    ]
+  )
 
-const systems = {
-  vanilla: new Set(classNamesOf(vanillaSystem)),
-  plugin: new Set(classNamesOf(pluginSystem)),
-}
-const aliases = new Map(
-  variableForms(tokens)
-    .filter(form => form.alias)
-    .map(form => [form.className, form.alias])
-)
-const classNames = [
-  ...new Set([
-    ...classNamesOf(designSystem),
-    ...variableForms(tokens).map(form => form.className),
-  ]),
-]
-const cssList = designSystem.candidatesToCss(classNames)
-
-const classes = classNames.flatMap((className, index) => {
-  const css = cssList[index]
-  if (!css) return []
-  const declarations = declarationsOf(css)
-  const isTypography = tokens.utilities.has(className)
-  const color = isTypography ? undefined : colorOf(declarations)
-  const variable = isTypography ? undefined : tokenVariableOf(className, css, tokens)
-  const source = sourceOf(className, variable, systems, tokens)
-  const entry = [
-    className,
-    isTypography ? 'typography' : kindOf(declarations, color),
-    source,
-    detailOf(className, source, variable, declarations),
+  const systems = {
+    vanilla: new Set(classNamesOf(vanillaSystem)),
+    plugin: new Set(classNamesOf(pluginSystem)),
+  }
+  const aliases = new Map(
+    variableForms(tokens)
+      .filter(form => form.alias)
+      .map(form => [form.className, form.alias])
+  )
+  const classNames = [
+    ...new Set([
+      ...classNamesOf(designSystem),
+      ...variableForms(tokens).map(form => form.className),
+    ]),
   ]
-  const alias = aliases.get(className)
-  if (alias) return [[...entry, color ?? '', alias]]
-  return color ? [[...entry, color]] : [entry]
-})
+  const cssList = designSystem.candidatesToCss(classNames)
 
-const variants = [...new Set(variantNamesOf(designSystem))]
+  const classes = classNames.flatMap((className, index) => {
+    const css = cssList[index]
+    if (!css) return []
+    const declarations = declarationsOf(css)
+    const isTypography = tokens.utilities.has(className)
+    const color = isTypography ? undefined : colorOf(declarations)
+    const variable = isTypography
+      ? undefined
+      : tokenVariableOf(className, css, tokens)
+    const source = sourceOf(className, variable, systems, tokens)
+    const entry = [
+      className,
+      isTypography ? 'typography' : kindOf(declarations, color),
+      source,
+      detailOf(className, source, variable, declarations),
+    ]
+    const alias = aliases.get(className)
+    if (alias) return [[...entry, color ?? '', alias]]
+    return color ? [[...entry, color]] : [entry]
+  })
 
-await writeFile(out, `${JSON.stringify({ classes, variants })}\n`)
-const counts = classes.reduce(
-  (total, [, , source]) => ({ ...total, [source]: (total[source] ?? 0) + 1 }),
-  {}
-)
-console.log(
-  `Wrote ${classes.length} classes (${JSON.stringify(counts)}) and ${variants.length} variants to ${path.relative(process.cwd(), out)}`
-)
+  const variants = [...new Set(variantNamesOf(designSystem))]
+
+  const content = `${JSON.stringify({ classes, variants })}\n`
+  await mkdir(path.dirname(file), { recursive: true })
+  const previous = await readFile(file, 'utf8').catch(() => null)
+  if (previous !== content) await writeFile(file, content)
+  else await utimes(file, new Date(), new Date())
+  const counts = classes.reduce(
+    (total, [, , source]) => ({ ...total, [source]: (total[source] ?? 0) + 1 }),
+    {}
+  )
+  console.log(
+    `Wrote ${classes.length} classes (${JSON.stringify(counts)}) and ${variants.length} variants to ${path.relative(process.cwd(), file)}`
+  )
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url))
+  await buildClassCatalog()

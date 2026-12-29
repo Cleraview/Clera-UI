@@ -3,6 +3,11 @@ import { baseConfig } from '@clera/config-jest'
 
 const config: Config = {
   ...baseConfig,
+  globalSetup: '<rootDir>/jest.globalSetup.mjs',
+  setupFilesAfterEnv: [
+    ...(baseConfig.setupFilesAfterEnv ?? []),
+    '<rootDir>/jest.playgroundData.ts',
+  ],
   moduleNameMapper: {
     ...baseConfig.moduleNameMapper,
     '^@/(.*)$': ['<rootDir>/src/$1', '<rootDir>/../ui/src/$1'],

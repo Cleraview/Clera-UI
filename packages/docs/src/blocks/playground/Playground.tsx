@@ -16,6 +16,7 @@ import { usePlaygroundActions } from '@/blocks/playground/_hooks/usePlaygroundAc
 import { usePlaygroundShortcuts } from '@/blocks/playground/_hooks/usePlaygroundShortcuts'
 import { usePreviewSettings } from '@/blocks/playground/_hooks/usePreviewSettings'
 import { usePreviewFrame } from '@/blocks/playground/_hooks/usePreviewFrame'
+import { useClassStyles } from '@/blocks/playground/_hooks/useClassStyles'
 import { useFullscreenShell } from '@/blocks/playground/_hooks/useFullscreenShell'
 import { prefersDark } from '@/blocks/playground/_utils/prefersDark'
 import {
@@ -89,6 +90,7 @@ export const Playground: React.FC<PlaygroundProps> = ({
     channel,
     onArgs: story.updateArgs,
   })
+  useClassStyles({ args, iframeRef, frameReadyCount: frame.readyCount })
 
   const [previewChanges, setPreviewChanges] = useState(0)
   useEffect(() => {
