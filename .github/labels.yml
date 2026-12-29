@@ -12,6 +12,14 @@
   color: '0d9488'
   description: 'Changes in packages/docs'
 
+- name: 'package:editor'
+  color: 'ea580c'
+  description: 'Changes in packages/editor'
+
+- name: 'package:assets'
+  color: '0891b2'
+  description: 'Changes in packages/assets'
+
 - name: 'package:tokens'
   from_name: 'tokens'
   color: 'db2777'
@@ -26,25 +34,13 @@
   color: 'ff4785'
   description: 'Changes in apps/storybook'
 
-- name: 'utils'
-  color: '0891b2'
-  description: 'Shared utilities in packages/*/src/utils'
-
-- name: 'style'
-  color: 'f472b6'
-  description: 'CSS, styles or design tokens'
-
-- name: 'tests'
+- name: 'app:site'
   color: '16a34a'
-  description: 'Tests added or changed'
+  description: 'Changes in apps/site'
 
 - name: 'config'
   color: 'a16207'
   description: 'Tooling and project configuration'
-
-- name: 'build'
-  color: 'ea580c'
-  description: 'Build scripts'
 
 - name: 'docs'
   color: '0075ca'

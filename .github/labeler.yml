@@ -18,6 +18,11 @@ package:editor:
     - any-glob-to-any-file:
       - 'packages/editor/**'
 
+package:assets:
+  - changed-files:
+    - any-glob-to-any-file:
+      - 'packages/assets/**'
+
 package:tokens:
   - changed-files:
     - any-glob-to-any-file:
@@ -50,11 +55,6 @@ config:
       - 'packages/configs/**'
       - 'turbo.json'
       - 'pnpm-workspace.yaml'
-
-build:
-  - changed-files:
-    - any-glob-to-any-file:
-      - 'packages/*/scripts/**'
 
 docs:
   - changed-files:
