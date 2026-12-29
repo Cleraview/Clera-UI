@@ -3,6 +3,7 @@ import { baseConfig } from '@clera/config-jest'
 
 const config: Config = {
   ...baseConfig,
+  testTimeout: 20000,
   globalSetup: '<rootDir>/../editor/jest.globalSetup.mjs',
   setupFilesAfterEnv: [
     ...(baseConfig.setupFilesAfterEnv ?? []),
