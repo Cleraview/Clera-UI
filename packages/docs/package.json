@@ -11,8 +11,6 @@
     "./notice-icons": "./src/utils/notices/noticeIcons.tsx",
     "./config/siteNotices": "./src/config/siteNotices.ts",
     "./scripts/build-changelog": "./scripts/build-changelog.mjs",
-    "./scripts/generate-class-catalog": "./scripts/generate-class-catalog.mjs",
-    "./scripts/generate-tailwind-source": "./scripts/generate-tailwind-source.mjs",
     "./scripts/*": "./scripts/_utils/*.mjs",
     "./styles/*": "./src/styles/*"
   },
@@ -32,22 +30,19 @@
     "color-data": "node scripts/generate-color-data.mjs",
     "landing": "node scripts/build-landing.mjs",
     "changelog": "node scripts/build-changelog.mjs",
-    "generate": "node scripts/build-landing.mjs && node scripts/build-changelog.mjs && node scripts/generate-class-catalog.mjs && node scripts/generate-tailwind-source.mjs",
-    "class-catalog": "node scripts/generate-class-catalog.mjs",
-    "tailwind-source": "node scripts/generate-tailwind-source.mjs"
+    "generate": "node scripts/build-landing.mjs && node scripts/build-changelog.mjs"
   },
   "dependencies": {
     "@clera/assets": "workspace:*",
+    "@clera/editor": "workspace:*",
     "@clera/tokens": "workspace:*",
     "@clera/ui": "workspace:*",
     "axe-core": "~4.14.1",
     "mdast-util-from-markdown": "^2.0.2",
-    "react-icons": "^5.5.0",
-    "zod": "^4.6.7"
+    "react-icons": "^5.5.0"
   },
   "peerDependencies": {
     "@storybook/addon-docs": "^10.1.8",
-    "@tailwindcss/node": "^4.1.18",
     "@storybook/nextjs": "^10.1.8",
     "react": "^19.2.3",
     "react-dom": "^19.2.3",

@@ -109,6 +109,7 @@ The `changes` job reads the files the PR changes compared with its base.
 | `packages/ui` stories, MDX or tests only | runs | runs | skipped | not required |
 | `packages/charts` | runs | runs | skipped | required for `src` |
 | `packages/docs` | runs | runs | skipped | not required |
+| `packages/editor` | runs | runs | skipped | not required |
 | `packages/tokens` | runs | runs | runs | required |
 | `apps/playground-next` | runs | runs | runs | not required |
 | Root `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `turbo.json` | runs | runs | runs | not required |
@@ -143,7 +144,7 @@ Runs on `main` are never cancelled. Their concurrency groups include the commit 
 
 ## Docs site (apps/site)
 
-`site.yaml` is separate from `merge checks` and only runs when a change can affect the docs site: `apps/site`, the source of `ui`, `charts` and `docs`, the built tokens, the lockfile or the workflow itself. Other packages never wait on it.
+`site.yaml` is separate from `merge checks` and only runs when a change can affect the docs site: `apps/site`, the source of `ui`, `charts`, `docs` and `editor` (plus the editor scripts), the built tokens, the lockfile or the workflow itself. Other packages never wait on it.
 
 ```mermaid
 flowchart LR

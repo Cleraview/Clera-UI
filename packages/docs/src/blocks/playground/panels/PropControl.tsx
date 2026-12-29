@@ -6,24 +6,22 @@ import {
   Switch,
   TagInput,
 } from '@ui/components/form'
-import { ObjectControl } from '@/blocks/playground/json-editor'
-import { ClassPropInput } from '@/blocks/playground/class-input'
-import { CubicBezierControl } from './CubicBezierControl'
-import { cn } from '@ui/utils/tailwind'
-import { parseDefault } from '@/utils/playground/playground'
 import {
+  ClassPropInput,
+  ObjectControl,
+  classNameErrors,
+  isClassProp,
+  isListType,
   isPrimitiveList,
   kindOf,
   resolveOptions,
   type PlaygroundFieldsConfig,
-} from '@/utils/playground/playgroundFields'
-import { isListType } from '@/blocks/playground/_utils/isListType'
+} from '@clera/editor'
+import { CubicBezierControl } from './CubicBezierControl'
+import { cn } from '@ui/utils/tailwind'
+import { parseDefault } from '@/utils/playground/playground'
 import { controlId } from '@/blocks/playground/_utils/controlId'
 import { draftDelay } from '@/blocks/playground/_utils/draftDelay'
-import {
-  classNameErrors,
-  isClassProp,
-} from '@/blocks/playground/class-input/_utils/classes'
 import { optionsOf } from '@/blocks/playground/_utils/optionsOf'
 import { toJson, toText } from '@/blocks/playground/_utils/valueText'
 import type {

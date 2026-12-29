@@ -3,10 +3,10 @@ import { baseConfig } from '@clera/config-jest'
 
 const config: Config = {
   ...baseConfig,
-  globalSetup: '<rootDir>/jest.globalSetup.mjs',
+  globalSetup: '<rootDir>/../editor/jest.globalSetup.mjs',
   setupFilesAfterEnv: [
     ...(baseConfig.setupFilesAfterEnv ?? []),
-    '<rootDir>/jest.playgroundData.ts',
+    '<rootDir>/../editor/jest.playgroundData.ts',
   ],
   moduleNameMapper: {
     ...baseConfig.moduleNameMapper,
@@ -15,6 +15,8 @@ const config: Config = {
     '^@tokens/(.*)$': '<rootDir>/../tokens/src/$1',
     '^@clera/assets/(.*)$': '<rootDir>/../assets/src/$1',
     '^@assets/(.*)$': '<rootDir>/../assets/src/$1',
+    '^@clera/editor$': '<rootDir>/../editor/src/index.ts',
+    '^@editor/(.*)$': '<rootDir>/../editor/src/$1',
   },
 }
 

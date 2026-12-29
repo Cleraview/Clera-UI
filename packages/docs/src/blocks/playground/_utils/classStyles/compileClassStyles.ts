@@ -1,4 +1,4 @@
-import { loadPlaygroundData } from '@/utils/playground/playgroundData'
+import { loadPlaygroundData } from '@clera/editor'
 
 interface ClassCompiler {
   build: (candidates: string[]) => string

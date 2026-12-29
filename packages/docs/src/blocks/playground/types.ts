@@ -5,7 +5,7 @@ import type {
   PlaygroundArgType,
   PlaygroundCodeConfig,
 } from '@/utils/playground/playground'
-import type { PlaygroundFieldsConfig } from '@/utils/playground/playgroundFields'
+import type { PlaygroundFieldsConfig } from '@clera/editor'
 import type { CanvasBackground } from '@/contexts/canvas-preferences/CanvasPreferencesContext'
 import type {
   PreviewTheme,

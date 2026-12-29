@@ -56,6 +56,7 @@ export default {
     '@clera/charts',
     '@clera/docs',
     '@clera/assets',
+    '@clera/editor',
     '@clera/tokens',
   ],
   outputFileTracingRoot: WORKSPACE_ROOT,
@@ -72,6 +73,8 @@ export default {
       '@clera/docs': fromRoot('packages/docs/src'),
       '@clera/assets': fromRoot('packages/assets/src'),
       '@assets': fromRoot('packages/assets/src'),
+      '@clera/editor': fromRoot('packages/editor/src'),
+      '@editor': fromRoot('packages/editor/src'),
       'next/link$': path.join(__dirname, 'src/shims/next/link.tsx'),
       '@mdx-js/react$': require.resolve('@mdx-js/react'),
       '@storybook/addon-docs/blocks$': shim('blocks.tsx'),
@@ -82,7 +85,7 @@ export default {
         shim('docsLinks.ts'),
       [`${fromRoot('packages/docs/src/utils/changelog/changelogData')}$`]:
         shim('changelogData.ts'),
-      [`${fromRoot('packages/docs/src/utils/playground/playgroundDataUrl')}$`]:
+      [`${fromRoot('packages/editor/src/utils/playground/playgroundDataUrl')}$`]:
         shim('playgroundDataUrl.ts'),
     }
 

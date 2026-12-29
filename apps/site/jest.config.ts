@@ -14,5 +14,7 @@ export default {
     '^~/(.*)$': '<rootDir>/src/$1',
     '^@clera/assets/(.*)$': '<rootDir>/../../packages/assets/src/$1',
     '^@assets/(.*)$': '<rootDir>/../../packages/assets/src/$1',
+    '^@clera/editor$': '<rootDir>/../../packages/editor/src/index.ts',
+    '^@editor/(.*)$': '<rootDir>/../../packages/editor/src/$1',
   },
 }

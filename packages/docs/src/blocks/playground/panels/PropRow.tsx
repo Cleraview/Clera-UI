@@ -12,7 +12,7 @@ import type {
   PlaygroundArgType,
   PlaygroundControlKind,
 } from '@/utils/playground/playground'
-import type { PlaygroundFieldsConfig } from '@/utils/playground/playgroundFields'
+import type { PlaygroundFieldsConfig } from '@clera/editor'
 import type { PlaygroundArgs } from '@/blocks/playground/types'
 
 export interface PropRowProps {

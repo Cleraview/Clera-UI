@@ -7,7 +7,10 @@
       "@ui/*": ["../ui/src/*"],
       "@tokens/*": ["../tokens/src/*"],
       "@clera/assets/*": ["../assets/src/*"],
-      "@assets/*": ["../assets/src/*"]
+      "@assets/*": ["../assets/src/*"],
+      "@clera/editor": ["../editor/src/index.ts"],
+      "@clera/editor/*": ["../editor/src/*"],
+      "@editor/*": ["../editor/src/*"]
     }
   },
   "include": ["src"],

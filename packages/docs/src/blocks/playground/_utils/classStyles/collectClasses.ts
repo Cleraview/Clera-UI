@@ -1,4 +1,4 @@
-import { holdsClasses } from '@/blocks/playground/class-input/_utils/classes'
+import { holdsClasses } from '@clera/editor'
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value)

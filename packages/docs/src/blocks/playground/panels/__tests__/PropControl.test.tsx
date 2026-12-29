@@ -3,7 +3,7 @@ import {
   DRAFT_DELAY_MS,
   UNFINISHED_CLASS_DELAY_MS,
 } from '@/blocks/playground/_utils/draftDelay'
-import { loadClassCatalog } from '@/blocks/playground/class-input/_utils/classes'
+import { loadClassCatalog } from '@clera/editor'
 import { PropControl } from '../PropControl'
 
 describe('PropControl', () => {

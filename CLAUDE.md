@@ -10,6 +10,7 @@ Clera is a pnpm + Turborepo monorepo for a React design system. Workspaces (`pnp
 - `@clera/charts` (`packages/charts`): chart components built on tree-shaken Apache ECharts.
 - `@clera/tokens` (`packages/tokens`): design tokens. JSON sources in `tokens/`, generated CSS in `dist/` (committed on purpose).
 - `@clera/assets` (`packages/assets`): private package with the illustrations shared by docs and the site (`src/illustrations/landing`, `src/illustrations/menu`, shared `_parts`). Consumed from source, imported as `@clera/assets/...`.
+- `@clera/editor` (`packages/editor`): private package with the docs playground editors (class name autocomplete in `src/components/class-input`, JSON editor in `src/components/json-editor`, their contexts and field helpers) plus the scripts that generate the playground data. Consumed from source. Docs imports it only through `@clera/editor` (`src/index.ts`), which exports just what docs uses.
 - `@clera/docs` (`packages/docs`): all Storybook documentation. Exported MDX building blocks (`DocsLayout`, `Canvas`, `DocInfo`, `PropsTable`, `TableOfContents`) plus the site pages (Overview, Components, Getting Started, Changelog, Foundations).
 - `@clera/config-jest` (`packages/configs/jest`): shared Jest base config.
 - `@clera/storybook` (`apps/storybook`): one Storybook that loads `packages/*/src/**/*.mdx` and `*.stories.*` from every package.
@@ -47,7 +48,8 @@ pnpm --filter @clera/tokens build                                   # regenerate
 pnpm --filter @clera/ui bundle                                      # full UI library build (es, cjs, types, css, umd)
 pnpm --filter @clera/ui test:unit                                   # ui tests without the *.a11y.test files
 pnpm --filter @clera/ui test:changed                                # only tests related to uncommitted changes
-pnpm --filter @clera/docs generate                                  # rebuild docs data in packages/docs/.generated (landing, changelog, playground)
+pnpm --filter @clera/docs generate                                  # rebuild docs data in packages/docs/.generated (landing, changelog)
+pnpm --filter @clera/editor generate                                # rebuild playground data in packages/editor/.generated (class catalog, tailwind source)
 pnpm test:visual --story Components/Card --skip-build              # visual check for some stories only
 ```
 
@@ -77,7 +79,7 @@ Every package imports its own source via `@/` (e.g. `@/utils`), and it must reso
 
 Do not use `@/` to reach into another package. Chart MDX imports doc components from `@clera/docs`.
 
-Like `@clera/charts` below, `@clera/assets` uses its own `@assets/` alias instead of `@/` (tsconfig, its `jest.config.ts`, and `@assets` plus `@clera/assets` aliases in Storybook, the site and the docs and site Jest configs).
+Like `@clera/charts` below, `@clera/assets` uses its own `@assets/` alias instead of `@/` (tsconfig, its `jest.config.ts`, and `@assets` plus `@clera/assets` aliases in Storybook, the site and the docs and site Jest configs). `@clera/editor` does the same with `@editor/` (tsconfig and `jest.config.ts`, `@editor` plus `@clera/editor` aliases in Storybook, the site `next.config.mjs`, and the docs and site tsconfig and Jest configs). It reaches UI source through `@ui/`, and its `@/` points at `packages/ui/src` only so UI internals resolve.
 
 Exception: `@clera/charts` uses `@charts/` instead of `@/` (tsconfig, its `jest.config.ts`, and static `@charts` aliases in Storybook and the site), so apps that type-check charts source next to docs and ui do not mix up their `@/` paths. Source files under `packages/ui/src/hooks/` import each other and `src/utils` with relative paths for the same reason, because charts type-checks `@clera/ui/hooks` from source.
 
@@ -156,7 +158,7 @@ Every component in `@clera/ui` can be restyled by the consumer, part by part and
 - Separators between repeated parts come from the parent (`divide-y`, `gap`), not from `first:` or `last:` on the part, so a border set on the part wins.
 - A component is only done when a test checks that every `classNames` key lands on its `data-slot` element, and that a consumer class wins over each built-in state style it adds.
 
-The docs playground compiles typed classes in the browser, so any Tailwind or token class works there. It fetches two generated files at runtime: `classCatalog.json` (autocomplete list) and `tailwindSource.json` (compiler input). They are never committed. Storybook writes them to `packages/docs/.generated` through `generate`, the site writes them to `apps/site/public/playground` in its content build, and docs Jest rebuilds them when `globals.css`, tokens or the scripts change.
+The docs playground compiles typed classes in the browser, so any Tailwind or token class works there. It fetches two generated files at runtime: `classCatalog.json` (autocomplete list) and `tailwindSource.json` (compiler input). They are never committed. The scripts live in `packages/editor/scripts`. Storybook writes the files to `packages/editor/.generated` through `@clera/editor generate`, the site writes them to `apps/site/public/playground` in its content build, and the editor and docs Jest runs rebuild them (`packages/editor/jest.globalSetup.mjs`) when `globals.css`, tokens or the scripts change.
 
 ## Code structure and readability
 

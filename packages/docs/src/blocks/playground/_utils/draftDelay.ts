@@ -1,7 +1,4 @@
-import {
-  isKnownClass,
-  readClassCatalog,
-} from '@/blocks/playground/class-input/_utils/classes'
+import { isKnownClass, readClassCatalog } from '@clera/editor'
 
 export const DRAFT_DELAY_MS = 150
 

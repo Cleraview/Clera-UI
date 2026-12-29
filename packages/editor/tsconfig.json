@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "target": "ES2018",
+    "paths": {
+      "@editor/*": ["./src/*"],
+      "@ui/*": ["../ui/src/*"],
+      "@/*": ["../ui/src/*"],
+      "@tokens/*": ["../tokens/src/*"]
+    }
+  },
+  "include": ["src"],
+  "exclude": ["node_modules", "dist", "**/__tests__"]
+}
