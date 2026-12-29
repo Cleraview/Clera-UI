@@ -1,5 +1,10 @@
 import { act, fireEvent, render, screen } from '@testing-library/react'
-import { DRAFT_DELAY_MS, PropControl } from '../PropControl'
+import {
+  DRAFT_DELAY_MS,
+  UNFINISHED_CLASS_DELAY_MS,
+} from '@/blocks/playground/_utils/draftDelay'
+import { loadClassCatalog } from '@/blocks/playground/class-input/_utils/classes'
+import { PropControl } from '../PropControl'
 
 describe('PropControl', () => {
   it('toggles booleans with our Switch', async () => {
@@ -106,6 +111,37 @@ describe('PropControl', () => {
     jest.useRealTimers()
   })
 
+  it('keeps newer typing when an older value comes back late', () => {
+    jest.useFakeTimers()
+    const onChange = jest.fn()
+    const renderTitle = (value: string) => (
+      <PropControl
+        name="title"
+        kind="text"
+        argType={{}}
+        value={value}
+        onChange={onChange}
+      />
+    )
+    const { container, rerender } = render(renderTitle(''))
+    const input = container.querySelector('input') as HTMLInputElement
+    fireEvent.change(input, { target: { value: 'p-2' } })
+    act(() => jest.advanceTimersByTime(DRAFT_DELAY_MS))
+    fireEvent.change(input, { target: { value: 'p-2 bg-ds' } })
+    act(() => jest.advanceTimersByTime(DRAFT_DELAY_MS))
+    fireEvent.change(input, { target: { value: 'p-2 bg-ds-br' } })
+
+    rerender(renderTitle('p-2'))
+    expect(input).toHaveValue('p-2 bg-ds-br')
+
+    rerender(renderTitle('p-2 bg-ds'))
+    expect(input).toHaveValue('p-2 bg-ds-br')
+
+    rerender(renderTitle(''))
+    expect(input).toHaveValue('')
+    jest.useRealTimers()
+  })
+
   it('sends pending text on blur', () => {
     const onChange = jest.fn()
     const { container } = render(
@@ -141,5 +177,57 @@ describe('PropControl', () => {
     fireEvent.change(field, { target: { value: '{oops' } })
     fireEvent.blur(field)
     expect(screen.getByRole('alert')).toHaveTextContent('Not valid JSON')
+  })
+
+  describe('class text', () => {
+    beforeAll(async () => {
+      await loadClassCatalog()
+    })
+
+    const renderClassName = (onChange: jest.Mock) =>
+      render(
+        <PropControl
+          name="className"
+          kind="text"
+          argType={{}}
+          value=""
+          onChange={onChange}
+        />
+      )
+
+    it('sends a finished class after the short pause', () => {
+      jest.useFakeTimers()
+      const onChange = jest.fn()
+      renderClassName(onChange)
+      const input = screen.getByRole('combobox')
+      fireEvent.change(input, { target: { value: 'p-2' } })
+      act(() => jest.advanceTimersByTime(DRAFT_DELAY_MS))
+      expect(onChange).toHaveBeenLastCalledWith('p-2')
+      jest.useRealTimers()
+    })
+
+    it('waits longer while a class is still being typed', () => {
+      jest.useFakeTimers()
+      const onChange = jest.fn()
+      renderClassName(onChange)
+      const input = screen.getByRole('combobox')
+      fireEvent.change(input, { target: { value: 'p-2 bg-re' } })
+      act(() => jest.advanceTimersByTime(DRAFT_DELAY_MS))
+      expect(onChange).not.toHaveBeenCalled()
+      act(() =>
+        jest.advanceTimersByTime(UNFINISHED_CLASS_DELAY_MS - DRAFT_DELAY_MS)
+      )
+      expect(onChange).toHaveBeenLastCalledWith('p-2 bg-re')
+      jest.useRealTimers()
+    })
+
+    it('sends an unfinished class right away on blur', () => {
+      const onChange = jest.fn()
+      renderClassName(onChange)
+      const input = screen.getByRole('combobox')
+      fireEvent.change(input, { target: { value: 'my-card' } })
+      fireEvent.blur(input)
+      expect(onChange).toHaveBeenLastCalledWith('my-card')
+    })
   })
 })

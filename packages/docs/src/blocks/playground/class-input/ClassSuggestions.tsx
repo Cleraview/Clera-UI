@@ -1,9 +1,8 @@
-import { useEffect } from 'react'
-import { Badge } from '@ui/components/badge'
+import { useCallback, useEffect, useLayoutEffect, useRef } from 'react'
 import { Popover } from '@ui/components/popover'
-import { ClassSwatch } from './ClassSwatch'
-import { cn } from '@ui/utils/tailwind'
-import { SOURCE_BADGES, SOURCE_LABELS, matchSummary } from './_utils'
+import { ClassSuggestionOption } from './ClassSuggestionOption'
+import { useScrollThroughLock } from './_hooks/useScrollThroughLock'
+import { matchSummary } from './_utils'
 import type { ClassAutocomplete } from './_hooks/useClassAutocomplete'
 import { classInputStyles as styles } from './styles'
 
@@ -33,6 +32,12 @@ export const ClassSuggestions = ({
   getElement,
 }: ClassSuggestionsProps) => {
   useActiveOptionInView(autocomplete)
+  useScrollThroughLock(autocomplete.listId, autocomplete.isOpen)
+  const acceptRef = useRef(autocomplete.accept)
+  useLayoutEffect(() => {
+    acceptRef.current = autocomplete.accept
+  })
+  const accept = useCallback((index: number) => acceptRef.current(index), [])
   const summaryId = `${autocomplete.listId}-summary`
 
   return (
@@ -58,71 +63,48 @@ export const ClassSuggestions = ({
       }}
     >
       <div className={styles.panel}>
-        <ul
-          id={autocomplete.listId}
-          role="listbox"
-          aria-label="Class suggestions"
-          aria-describedby={summaryId}
-          className={styles.suggestions}
-          onMouseDown={event => event.preventDefault()}
-          onScroll={event => {
-            if (autocomplete.hasMore && isNearEnd(event.currentTarget))
-              autocomplete.showMore()
-          }}
-        >
-          {autocomplete.suggestions.map((suggestion, index) => {
-            const isActive = index === autocomplete.activeIndex
-            const optionId = autocomplete.optionId(index)
-            return (
-              <li
-                key={suggestion.value}
-                id={optionId}
-                role="option"
-                aria-selected={isActive}
-                aria-label={suggestion.value}
-                aria-describedby={`${optionId}-meta`}
-                className={cn(
-                  styles.suggestion,
-                  isActive && styles.suggestionActive
-                )}
-                onMouseDown={event => event.preventDefault()}
-                onClick={() => autocomplete.accept(index)}
-              >
-                <ClassSwatch suggestion={suggestion} />
-                <span className={styles.suggestionBody}>
-                  <span className={styles.suggestionName}>
-                    {suggestion.value}
-                  </span>
-                  {suggestion.detail ? (
-                    <span
-                      className={cn(
-                        styles.suggestionDetail,
-                        isActive && styles.suggestionDetailActive
-                      )}
-                    >
-                      {suggestion.detail}
-                    </span>
-                  ) : null}
-                </span>
-                <span id={`${optionId}-meta`} className={styles.suggestionMeta}>
-                  <Badge
-                    size="xs"
-                    variant={SOURCE_BADGES[suggestion.source]}
-                    className={styles.sourceBadge}
-                  >
-                    {SOURCE_LABELS[suggestion.source]}
-                  </Badge>
-                  {suggestion.detail ? (
-                    <span className="sr-only">{suggestion.detail}</span>
-                  ) : null}
-                </span>
-              </li>
-            )
-          })}
-        </ul>
-        <p id={summaryId} className={styles.summary}>
-          {matchSummary(autocomplete.suggestions.length, autocomplete.total)}
-        </p>
+        {!autocomplete.hasSuggestions && (
+          <p role="status" className={styles.noSuggestions}>
+            No suggestions
+          </p>
+        )}
+        {autocomplete.hasSuggestions && (
+          <>
+            <ul
+              id={autocomplete.listId}
+              role="listbox"
+              aria-label="Class suggestions"
+              aria-describedby={summaryId}
+              className={styles.suggestions}
+              onMouseDown={event => event.preventDefault()}
+              onScroll={event => {
+                if (autocomplete.hasMore && isNearEnd(event.currentTarget))
+                  autocomplete.showMore()
+              }}
+            >
+              {autocomplete.suggestions.map((suggestion, index) => {
+                const optionId = autocomplete.optionId(index)
+                return (
+                  <ClassSuggestionOption
+                    key={suggestion.value}
+                    suggestion={suggestion}
+                    index={index}
+                    optionId={optionId}
+                    isActive={index === autocomplete.activeIndex}
+                    onAccept={accept}
+                  />
+                )
+              })}
+            </ul>
+            <p id={summaryId} className={styles.summary}>
+              {matchSummary(
+                autocomplete.suggestions.length,
+                autocomplete.total,
+                autocomplete.isFuzzy ? autocomplete.query : undefined
+              )}
+            </p>
+          </>
+        )}
       </div>
     </Popover>
   )

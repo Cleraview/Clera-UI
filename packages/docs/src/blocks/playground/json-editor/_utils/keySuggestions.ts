@@ -1,3 +1,4 @@
+import { matchPositions } from '@/blocks/playground/class-input/_utils/classes'
 import type {
   ClassSuggestion,
   SuggestionInsert,
@@ -28,10 +29,12 @@ const matchRank = (key: string, typed: string) => {
 
 const toSuggestion = (
   option: KeyOption,
-  insertsKeyOnly: boolean
+  insertsKeyOnly: boolean,
+  typed: string
 ): ClassSuggestion => ({
   className: option.key,
   value: option.key,
+  matchedIndexes: typed ? matchPositions(option.key.toLowerCase(), typed) : [],
   kind: 'key',
   source: 'key',
   detail: option.types.map(type => JSON_TYPE_LABELS[type]).join(' or '),
@@ -92,6 +95,6 @@ export const keySuggestions = (
     total: matches.length,
     items: matches
       .slice(0, limit)
-      .map(({ option }) => toSuggestion(option, insertsKeyOnly)),
+      .map(({ option }) => toSuggestion(option, insertsKeyOnly, typed)),
   }
 }

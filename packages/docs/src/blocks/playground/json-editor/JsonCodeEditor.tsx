@@ -17,6 +17,7 @@ import {
   type SuggestionRequest,
 } from '@/blocks/playground/class-input/_utils/classes'
 import { textareaCaretRect } from '@/blocks/playground/class-input/_utils'
+import { isCaretInView } from './_utils/caretInView'
 import { jsonCursorAt } from './_utils/json'
 import { keySuggestions, keySurroundings } from './_utils/keySuggestions'
 import type { Path } from '@/utils/playground/playgroundFields'
@@ -33,6 +34,7 @@ interface JsonCodeEditorProps {
   issues: JsonIssue[]
   isClassKey?: (key?: string) => boolean
   keysAt?: (path: Path, currentKey?: string) => KeyOption[]
+  fillHeight?: boolean
   onChange: (value: string) => void
 }
 
@@ -65,6 +67,7 @@ export const JsonCodeEditor = ({
   issues,
   isClassKey,
   keysAt,
+  fillHeight = false,
   onChange,
 }: JsonCodeEditorProps) => {
   const issuesId = useId()
@@ -138,6 +141,22 @@ export const JsonCodeEditor = ({
     folding.reveal(offsetOf(value, issue))
   }
 
+  const describedBy = [
+    issuesId,
+    autocomplete.isEnabled && suggestHintId,
+    tabHintId,
+    hintId,
+  ]
+    .filter(Boolean)
+    .join(' ')
+
+  const closeWhenCaretScrollsAway = () => {
+    const textarea = textareaRef.current
+    const frame = frameRef.current
+    if (!autocomplete.isOpen || !textarea || !frame) return
+    if (!isCaretInView(textarea, frame)) autocomplete.close()
+  }
+
   const handleKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (folding.onKeyDown(event)) return
     if (autocomplete.onKeyDown(event)) return
@@ -148,8 +167,12 @@ export const JsonCodeEditor = ({
     <div className="flex min-h-0 flex-1 flex-col gap-space-sm">
       <div
         ref={frameRef}
-        className={cn(styles.codeFrame, hasIssues && styles.codeFrameInvalid)}
-        onScroll={autocomplete.close}
+        className={cn(
+          styles.codeFrame,
+          hasIssues && styles.codeFrameInvalid,
+          fillHeight && styles.codeFrameFill
+        )}
+        onScroll={closeWhenCaretScrollsAway}
       >
         <div className={styles.codeGrid}>
           <div className={styles.gutter}>
@@ -212,7 +235,7 @@ export const JsonCodeEditor = ({
               ref={textareaRef}
               aria-label={label}
               aria-invalid={hasIssues || undefined}
-              aria-describedby={`${issuesId} ${suggestHintId} ${tabHintId} ${hintId}`}
+              aria-describedby={describedBy}
               {...autocomplete.ariaProps}
               aria-keyshortcuts="Control+Space Control+M Control+Shift+[ Control+Shift+] Meta+Shift+[ Meta+Shift+]"
               spellCheck={false}
@@ -224,7 +247,7 @@ export const JsonCodeEditor = ({
               onChange={event => folding.editVisible(event.target.value)}
               onKeyDown={handleKeyDown}
               onKeyUp={autocomplete.onKeyUp}
-              onClick={() => autocomplete.refresh()}
+              onClick={autocomplete.followCaret}
               onBlur={autocomplete.close}
               className={styles.textarea}
             />
@@ -233,10 +256,12 @@ export const JsonCodeEditor = ({
       </div>
       <ClassSuggestions autocomplete={autocomplete} getElement={getElement} />
       <div className={styles.keyHints}>
-        <p id={suggestHintId} className={styles.keyHint}>
-          <kbd className={styles.key}>Ctrl</kbd>
-          <kbd className={styles.key}>Space</kbd> suggests keys and classes.
-        </p>
+        {autocomplete.isEnabled ? (
+          <p id={suggestHintId} className={styles.keyHint}>
+            <kbd className={styles.key}>Ctrl</kbd>
+            <kbd className={styles.key}>Space</kbd> suggests keys and classes.
+          </p>
+        ) : null}
         <p id={tabHintId} aria-live="polite" className={styles.keyHint}>
           {editing.tabMovesFocus ? (
             <>

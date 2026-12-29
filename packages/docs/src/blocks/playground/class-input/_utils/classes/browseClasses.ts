@@ -21,13 +21,16 @@ const sortedClasses = (catalog: ClassCatalog) => {
 export const browseClasses = (
   catalog: ClassCatalog | null,
   variant = '',
-  limit = MAX_SUGGESTIONS
+  limit = MAX_SUGGESTIONS,
+  used: ReadonlySet<string> = new Set()
 ): ClassSuggestions => {
   if (!catalog) return { items: [], total: 0 }
-  const sorted = sortedClasses(catalog)
+  const available = sortedClasses(catalog).filter(
+    entry => !used.has(`${variant}${entry.className}`)
+  )
   return {
-    total: sorted.length,
-    items: sorted
+    total: available.length,
+    items: available
       .slice(0, limit)
       .map(entry => ({ ...entry, value: `${variant}${entry.className}` })),
   }

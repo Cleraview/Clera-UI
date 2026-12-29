@@ -47,6 +47,10 @@ export const jsonEditorStyles = {
   layout: 'grid gap-space-md md:grid-cols-2 md:items-start',
   pane: 'flex min-w-0 flex-col gap-space-sm md:max-h-[65vh]',
   codePane: 'flex min-w-0 flex-col gap-space-sm md:max-h-[65vh]',
+  codePaneMaximized: 'flex min-h-0 min-w-0 flex-1 flex-col gap-space-sm',
+  paneActions: 'flex items-center gap-space-sm',
+  maximizedDialog: 'flex flex-col',
+  maximizedContent: 'flex min-h-0 flex-1 flex-col overflow-hidden',
   paneScroll:
     'scrollbar-thin -mx-1 min-h-0 overflow-y-auto px-1 pt-2 pb-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--border-color-ds-focused) md:flex-1',
   wideContent: 'overflow-hidden',
@@ -59,6 +63,7 @@ export const jsonEditorStyles = {
   codeFrame:
     'scrollbar-thin flex max-h-[50vh] min-h-40 flex-col md:max-h-none md:min-h-40 md:flex-1 overflow-auto rounded-md border border-ds-default bg-ds-elevation-surface-sunken focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-(--border-color-ds-focused)',
   codeFrameInvalid: 'border-ds-destructive',
+  codeFrameFill: 'max-h-none flex-1',
   codeGrid:
     'relative flex min-w-max shrink-0 grow font-mono text-mono leading-6',
   gutter:

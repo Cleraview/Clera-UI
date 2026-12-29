@@ -20,6 +20,7 @@ export const classInputStyles = {
   suggestionActive: 'bg-ds-selected text-ds-selected',
   suggestionBody: 'flex min-w-0 flex-1 flex-col',
   suggestionName: 'truncate font-mono text-label-sm!',
+  suggestionMatch: 'font-bold text-ds-accent-blue',
   suggestionDetail: 'truncate font-mono text-label-xs! text-ds-subtle',
   suggestionDetailActive: 'text-ds-selected',
   suggestionMeta: 'flex shrink-0 items-center',
@@ -28,6 +29,7 @@ export const classInputStyles = {
   textSwatch:
     'flex size-5 shrink-0 items-center justify-center rounded-sm border border-ds-default bg-ds-elevation-surface-overlay text-label-xs! font-bold',
   kindIcon: 'flex size-5 shrink-0 items-center justify-center text-ds-subtle',
+  noSuggestions: 'm-0! px-space-sm py-2 text-label-sm! text-ds-subtle',
   summary:
     'm-0! border-t border-ds-default px-space-sm py-1.5 text-label-xs! text-ds-subtle',
   propErrors:

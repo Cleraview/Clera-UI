@@ -1,3 +1,4 @@
+import { memo } from 'react'
 import { cn } from '@ui/utils/tailwind'
 import {
   indentGuideColumns,
@@ -6,6 +7,7 @@ import {
   type MarkerToken,
 } from './_utils/folding'
 import { jsonTokenTone } from './_utils/json'
+import { sameColumns, sameLineTokens } from './_utils/sameLineTokens'
 import { tokenTones } from '@ui/components/code-block/styles'
 import { jsonEditorStyles as styles } from './styles'
 
@@ -21,7 +23,13 @@ const pieceClass = (piece: LinePiece) =>
     ? styles.foldMarker
     : tokenTones[jsonTokenTone(piece.types)]
 
-export const CodeLine = ({
+const isSameLine = (previous: CodeLineProps, next: CodeLineProps) =>
+  previous.text === next.text &&
+  previous.hasError === next.hasError &&
+  sameColumns(previous.markerColumns, next.markerColumns) &&
+  sameLineTokens(previous.tokens, next.tokens)
+
+const CodeLineView = ({
   text,
   tokens,
   markerColumns,
@@ -44,3 +52,5 @@ export const CodeLine = ({
     ))}
   </div>
 )
+
+export const CodeLine = memo(CodeLineView, isSameLine)

@@ -1,8 +1,16 @@
-import React, { useCallback, useId, useMemo, useState } from 'react'
-import { FiEdit2 } from 'react-icons/fi'
+import React, {
+  useCallback,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
+import { FiEdit2, FiMaximize2, FiMinimize2 } from 'react-icons/fi'
 import { MdErrorOutline } from 'react-icons/md'
 import { Button } from '@ui/components/button'
 import { Dialog } from '@ui/components/dialog'
+import { Switch } from '@ui/components/form'
 import { Tabs } from '@ui/components/tabs'
 import { customToast } from '@ui/components/toast'
 import { JsonCodeEditor } from './JsonCodeEditor'
@@ -17,6 +25,7 @@ import {
   type Path,
   type PlaygroundFieldsConfig,
 } from '@/utils/playground/playgroundFields'
+import { ClassAutocompleteProvider } from '@/contexts/class-autocomplete/ClassAutocompleteContext'
 import { EditorProvider } from '@/contexts/playground-editor/EditorContext'
 import { isListType } from '@/blocks/playground/_utils/isListType'
 import { buildJsonRules } from './_utils/json'
@@ -40,6 +49,11 @@ export interface ObjectControlProps {
   onChange: (value: unknown) => void
 }
 
+const contentClassName = (isMaximized: boolean, isWide: boolean) => {
+  if (isMaximized) return styles.maximizedContent
+  return isWide ? styles.wideContent : styles.narrowContent
+}
+
 export const ObjectControl: React.FC<ObjectControlProps> = ({
   name,
   value,
@@ -50,6 +64,21 @@ export const ObjectControl: React.FC<ObjectControlProps> = ({
 }) => {
   const [open, setOpen] = useState(false)
   const [view, setView] = useState('fields')
+  const [isAutocompleteOn, setIsAutocompleteOn] = useState(true)
+  const [isMaximized, setIsMaximized] = useState(false)
+  const maximizeRef = useRef<HTMLButtonElement>(null)
+  const shouldFocusMaximize = useRef(false)
+
+  useEffect(() => {
+    if (!shouldFocusMaximize.current) return
+    shouldFocusMaximize.current = false
+    maximizeRef.current?.focus()
+  }, [isMaximized])
+
+  const toggleMaximized = () => {
+    shouldFocusMaximize.current = true
+    setIsMaximized(current => !current)
+  }
   const isWide = useMediaQuery(WIDE_QUERY)
   const fieldsHeadingId = useId()
   const codeHeadingId = useId()
@@ -152,26 +181,50 @@ export const ObjectControl: React.FC<ObjectControlProps> = ({
     </div>
   )
 
+  const MaximizeIcon = isMaximized ? FiMinimize2 : FiMaximize2
+
   const codePane = (
-    <section aria-labelledby={codeHeadingId} className={styles.codePane}>
+    <section
+      aria-labelledby={codeHeadingId}
+      className={isMaximized ? styles.codePaneMaximized : styles.codePane}
+    >
       <div className={styles.paneHeader}>
         <h3
           id={codeHeadingId}
-          className={cn(styles.paneTitle, !isWide && 'sr-only')}
+          className={cn(styles.paneTitle, !isWide && !isMaximized && 'sr-only')}
         >
           Code
         </h3>
-        <Button
-          type="button"
-          size="xs"
-          variant="ghost"
-          disabled={hasSyntaxError}
-          onClick={editor.format}
-        >
-          Format
-        </Button>
+        <div className={styles.paneActions}>
+          <Switch
+            size="sm"
+            label="Autocomplete"
+            checked={isAutocompleteOn}
+            onChange={setIsAutocompleteOn}
+          />
+          <Button
+            type="button"
+            size="xs"
+            variant="ghost"
+            disabled={hasSyntaxError}
+            onClick={editor.format}
+          >
+            Format
+          </Button>
+          <Button
+            type="button"
+            size="xs"
+            variant="ghost"
+            ref={maximizeRef}
+            aria-label="Maximize editor"
+            aria-pressed={isMaximized}
+            icon={<MaximizeIcon className="size-4" />}
+            onClick={toggleMaximized}
+          />
+        </div>
       </div>
       <JsonCodeEditor
+        fillHeight={isMaximized}
         label={`${name} as JSON`}
         isClassKey={isClassKey}
         keysAt={keysAt}
@@ -214,45 +267,49 @@ export const ObjectControl: React.FC<ObjectControlProps> = ({
       <Dialog
         open={open}
         onOpenChange={setOpen}
+        blur={false}
         title={`Edit ${name}`}
         description={
           typeSummary ? (
             <code className={styles.typeSummary}>{typeSummary}</code>
           ) : undefined
         }
-        size="xl"
+        size={isMaximized ? 'full' : 'xl'}
+        className={cn(isMaximized && styles.maximizedDialog)}
         overlayClassName="z-[9999]"
       >
-        <Dialog.Content
-          className={isWide ? styles.wideContent : styles.narrowContent}
-        >
-          {isWide ? (
-            <div className={styles.layout}>
-              {codePane}
-              {fieldsPane}
-            </div>
-          ) : (
-            <Tabs value={view} onValueChange={setView}>
-              <Tabs.List
-                aria-label="Editor view"
-                variant="segmented"
-                size="sm"
-                fullWidth
-              >
-                <Tabs.Tab value="fields">Fields</Tabs.Tab>
-                <Tabs.Tab value="code">
-                  {hasIssues ? `Code (${editor.issues.length})` : 'Code'}
-                </Tabs.Tab>
-              </Tabs.List>
-              <Tabs.Panel value="fields" className="pt-space-sm">
-                {fieldsPane}
-              </Tabs.Panel>
-              <Tabs.Panel value="code" className="pt-space-sm">
+        <ClassAutocompleteProvider value={isAutocompleteOn}>
+          <Dialog.Content className={contentClassName(isMaximized, isWide)}>
+            {isMaximized ? (
+              codePane
+            ) : isWide ? (
+              <div className={styles.layout}>
                 {codePane}
-              </Tabs.Panel>
-            </Tabs>
-          )}
-        </Dialog.Content>
+                {fieldsPane}
+              </div>
+            ) : (
+              <Tabs value={view} onValueChange={setView}>
+                <Tabs.List
+                  aria-label="Editor view"
+                  variant="segmented"
+                  size="sm"
+                  fullWidth
+                >
+                  <Tabs.Tab value="fields">Fields</Tabs.Tab>
+                  <Tabs.Tab value="code">
+                    {hasIssues ? `Code (${editor.issues.length})` : 'Code'}
+                  </Tabs.Tab>
+                </Tabs.List>
+                <Tabs.Panel value="fields" className="pt-space-sm">
+                  {fieldsPane}
+                </Tabs.Panel>
+                <Tabs.Panel value="code" className="pt-space-sm">
+                  {codePane}
+                </Tabs.Panel>
+              </Tabs>
+            )}
+          </Dialog.Content>
+        </ClassAutocompleteProvider>
         <Dialog.Footer>
           <Button type="button" variant="ghost" onClick={() => setOpen(false)}>
             Cancel

@@ -1,5 +1,5 @@
 import React from 'react'
-import { fireEvent, render, screen, within } from '@testing-library/react'
+import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import userEventLib from '@testing-library/user-event'
 import { PropControl } from '@/blocks/playground/panels/PropControl'
 import { ObjectControl } from '../ObjectControl'
@@ -58,6 +58,14 @@ const openDialog = async () => {
 }
 
 describe('ObjectControl', () => {
+  it('dims the page without blurring it, so typing repaints stay cheap', async () => {
+    renderPages()
+    await openDialog()
+    expect(
+      document.querySelector('.backdrop-blur-ds-overlay')
+    ).not.toBeInTheDocument()
+  })
+
   it('summarizes the current value', () => {
     renderPages()
     expect(screen.getByText('3 items')).toBeInTheDocument()
@@ -289,6 +297,101 @@ describe('ObjectControl code editing keys', () => {
     await screen.findByRole('listbox', { name: 'Class suggestions' })
     await userEvent.keyboard('{Enter}')
     expect(code.value).toBe('{\n  "header": "py-2",\n  "title": "p-4"')
+  })
+
+  it('keeps suggestions closed after a class is picked', async () => {
+    renderSlots()
+    const code = (await openCode(await openSlots())) as HTMLTextAreaElement
+
+    const text = '{ "header": "" }'
+    fireEvent.change(code, { target: { value: text } })
+    code.focus()
+    const caret = text.indexOf('""') + 1
+    code.setSelectionRange(caret, caret)
+    await userEvent.keyboard('bg-ds-')
+    const listbox = await screen.findByRole('listbox', {
+      name: 'Class suggestions',
+    })
+    const labels = within(listbox)
+      .getAllByRole('option')
+      .map(option => option.getAttribute('aria-label'))
+    const brandIndex = labels.indexOf('bg-ds-brand')
+    for (let step = 0; step < brandIndex; step++)
+      await userEvent.keyboard('{ArrowDown}')
+    await userEvent.keyboard('{Enter}')
+
+    expect(code.value).toBe('{ "header": "bg-ds-brand" }')
+    await act(() => new Promise(resolve => setTimeout(resolve, 400)))
+    expect(screen.queryByRole('listbox')).toBeNull()
+  })
+
+  const pickWithShortcut = async (
+    code: HTMLTextAreaElement,
+    caret: number,
+    className: string
+  ) => {
+    code.focus()
+    code.setSelectionRange(caret, caret)
+    await userEvent.keyboard('{Control>}[Space]{/Control}')
+    const listbox = await screen.findByRole(
+      'listbox',
+      { name: 'Class suggestions' },
+      { timeout: 5000 }
+    )
+    const labels = within(listbox)
+      .getAllByRole('option')
+      .map(option => option.getAttribute('aria-label'))
+    for (let step = 0; step < labels.indexOf(className); step++)
+      await userEvent.keyboard('{ArrowDown}')
+    await userEvent.keyboard('{Enter}')
+  }
+
+  it('puts the caret after a picked class that was already written', async () => {
+    renderSlots()
+    const code = (await openCode(await openSlots())) as HTMLTextAreaElement
+    const text = '{ "header": "justify-self-auto flex" }'
+    fireEvent.change(code, { target: { value: text } })
+
+    await pickWithShortcut(code, text.indexOf('flex') + 2, 'flex')
+
+    expect(code.value).toBe(text)
+    expect(code.selectionStart).toBe(text.indexOf('flex') + 4)
+  })
+
+  it('keeps the caret in place when editing after picking the same class', async () => {
+    renderSlots()
+    const code = (await openCode(await openSlots())) as HTMLTextAreaElement
+    const text = '{ "header": "justify-self-auto flex" }'
+    fireEvent.change(code, { target: { value: text } })
+
+    await pickWithShortcut(code, text.indexOf('flex') + 3, 'flex')
+    code.setSelectionRange(text.indexOf('flex') + 3, text.indexOf('flex') + 3)
+    await userEvent.keyboard('{Backspace}')
+
+    expect(code.value).toBe('{ "header": "justify-self-auto flx" }')
+    expect(code.selectionStart).toBe(text.indexOf('flex') + 2)
+  })
+
+  it('leaves out the class already written before the caret', async () => {
+    renderSlots()
+    const code = (await openCode(await openSlots())) as HTMLTextAreaElement
+    const text = '{ "header": "flex" }'
+    fireEvent.change(code, { target: { value: text } })
+    code.focus()
+    const caret = text.indexOf('flex') + 4
+    code.setSelectionRange(caret, caret)
+    await userEvent.keyboard('{Control>}[Space]{/Control}')
+
+    const listbox = await screen.findByRole(
+      'listbox',
+      { name: 'Class suggestions' },
+      { timeout: 5000 }
+    )
+    const labels = within(listbox)
+      .getAllByRole('option')
+      .map(option => option.getAttribute('aria-label'))
+    expect(labels).toContain('flex-col')
+    expect(labels).not.toContain('flex')
   })
 
   it('lists classes from A on Ctrl Space in an empty class value', async () => {
@@ -717,5 +820,52 @@ describe('class name format', () => {
     ).toHaveAccessibleDescription(
       '"p-4," uses a comma. Separate classes with spaces'
     )
+  })
+})
+
+describe('ObjectControl editor tools', () => {
+  it('turns autocomplete off for the dialog', async () => {
+    renderSlots()
+    const dialog = await openSlots()
+    const code = (await openCode(dialog)) as HTMLTextAreaElement
+    await userEvent.click(
+      within(dialog).getByRole('switch', { name: 'Autocomplete' })
+    )
+    expect(
+      within(dialog).queryByText(/suggests keys and classes/)
+    ).not.toBeInTheDocument()
+
+    const text = '{ "header": "" }'
+    fireEvent.change(code, { target: { value: text } })
+    code.focus()
+    const caret = text.indexOf('""') + 1
+    code.setSelectionRange(caret, caret)
+    await userEvent.keyboard('bg-ds-')
+    await userEvent.keyboard('{Control>}[Space]{/Control}')
+    await act(() => new Promise(resolve => setTimeout(resolve, 50)))
+    expect(screen.queryByRole('listbox')).toBeNull()
+  })
+
+  it('maximizes the code editor and restores it', async () => {
+    renderSlots()
+    const dialog = await openSlots()
+    await openCode(dialog)
+    const maximizeButton = () =>
+      within(dialog).getByRole('button', { name: 'Maximize editor' })
+    expect(maximizeButton()).toHaveAttribute('aria-pressed', 'false')
+
+    await userEvent.click(maximizeButton())
+    expect(maximizeButton()).toHaveAttribute('aria-pressed', 'true')
+    expect(maximizeButton()).toHaveFocus()
+    expect(
+      within(dialog).getByRole('textbox', { name: /as JSON$/ })
+    ).toBeInTheDocument()
+    expect(
+      within(dialog).queryByRole('heading', { name: 'Fields' })
+    ).not.toBeInTheDocument()
+
+    await userEvent.click(maximizeButton())
+    expect(maximizeButton()).toHaveAttribute('aria-pressed', 'false')
+    expect(maximizeButton()).toHaveFocus()
   })
 })

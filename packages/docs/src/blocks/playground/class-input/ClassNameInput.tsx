@@ -47,7 +47,7 @@ export const ClassNameInput = ({
           aria-describedby={describedBy}
           aria-invalid={errorId ? true : undefined}
           hasError={errorId !== undefined}
-          aria-expanded={autocomplete.isOpen}
+          aria-expanded={autocomplete.hasSuggestions}
           {...autocomplete.ariaProps}
           spellCheck={false}
           value={value}
@@ -58,7 +58,7 @@ export const ClassNameInput = ({
           onFocus={tokens.trackCaret}
           onKeyDown={autocomplete.onKeyDown}
           onKeyUp={autocomplete.onKeyUp}
-          onClick={() => autocomplete.refresh()}
+          onClick={autocomplete.followCaret}
           onSelect={tokens.trackCaret}
           onBlur={() => {
             autocomplete.close()

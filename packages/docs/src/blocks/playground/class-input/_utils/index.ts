@@ -5,3 +5,4 @@ export {
   isTextSwatch,
   matchSummary,
 } from './suggestionLook'
+export { highlightParts, type HighlightPart } from './highlightParts'

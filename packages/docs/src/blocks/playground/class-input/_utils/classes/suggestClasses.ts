@@ -1,4 +1,9 @@
-import type { ClassCatalog, ClassEntry, ClassSource } from './classCatalog'
+import { closeMatchSteps, needsCloseMatches } from './closeMatches'
+import { valuePositions } from './matchPositions'
+import { runInSlices, runToEnd } from './searchSteps'
+import { findStrictMatches } from './strictMatches'
+import type { ClassCatalog, ClassEntry } from './classCatalog'
+import type { RankedEntry, SearchRequest } from './searchRequest'
 
 export interface SuggestionInsert {
   text: string
@@ -8,23 +13,21 @@ export interface SuggestionInsert {
 export interface ClassSuggestion extends ClassEntry {
   value: string
   insert?: SuggestionInsert
+  matchedIndexes?: number[]
 }
 
 export interface ClassSuggestions {
   items: ClassSuggestion[]
   total: number
+  isFuzzy?: boolean
+  closeMatchesLater?: (signal: AbortSignal) => Promise<ClassSuggestions>
+}
+
+export interface SuggestOptions {
+  defersCloseMatches?: boolean
 }
 
 export const MAX_SUGGESTIONS = 40
-
-const SOURCE_ORDER: Record<ClassSource, number> = {
-  token: 0,
-  variant: 1,
-  tailwind: 2,
-  custom: 3,
-  plugin: 4,
-  key: 5,
-}
 
 const EMPTY: ClassSuggestions = { items: [], total: 0 }
 
@@ -36,30 +39,9 @@ const splitVariant = (fragment: string) => {
   }
 }
 
-const matchScore = (name: string, base: string) => {
-  if (name === base) return 0
-  if (name.startsWith(base)) return 1
-  if (name.includes(`-${base}`)) return 2
-  if (name.includes(base)) return 3
-  return Infinity
-}
-
-const bestMatch = (entry: ClassEntry, base: string) =>
-  Math.min(
-    matchScore(entry.className, base),
-    entry.alias ? matchScore(entry.alias, base) : Infinity
-  )
-
-const rank = (entry: ClassEntry, base: string) =>
-  bestMatch(entry, base) * 10 + SOURCE_ORDER[entry.source]
-
-interface RankedEntry {
-  entry: ClassEntry
-  score: number
-}
-
 const byRank = (left: RankedEntry, right: RankedEntry) =>
   left.score - right.score ||
+  right.quality - left.quality ||
   left.entry.className.length - right.entry.className.length ||
   left.entry.className.localeCompare(right.entry.className)
 
@@ -76,22 +58,57 @@ const balance = (matches: RankedEntry[], limit: number) => {
   ].sort(byRank)
 }
 
+const toSuggestion = (
+  { entry, query }: RankedEntry,
+  { variant }: SearchRequest
+): ClassSuggestion => ({
+  ...entry,
+  value: `${variant}${entry.className}`,
+  matchedIndexes: valuePositions(variant, entry.className, query),
+})
+
+const toSuggestions = (
+  matches: RankedEntry[],
+  request: SearchRequest,
+  limit: number,
+  isClose: boolean
+): ClassSuggestions => {
+  matches.sort(byRank)
+  return {
+    total: matches.length,
+    isFuzzy: isClose && matches.length > 0,
+    items: balance(matches, limit).map(match => toSuggestion(match, request)),
+  }
+}
+
+const deferredCloseMatches = (
+  request: SearchRequest,
+  limit: number
+): ClassSuggestions => ({
+  ...EMPTY,
+  closeMatchesLater: async signal =>
+    toSuggestions(
+      await runInSlices(closeMatchSteps(request), signal),
+      request,
+      limit,
+      true
+    ),
+})
+
 export const suggestClasses = (
   fragment: string,
   catalog: ClassCatalog | null,
-  limit = MAX_SUGGESTIONS
+  limit = MAX_SUGGESTIONS,
+  used: ReadonlySet<string> = new Set(),
+  { defersCloseMatches = false }: SuggestOptions = {}
 ): ClassSuggestions => {
-  const { variant, base } = splitVariant(fragment)
+  const { variant, base } = splitVariant(fragment.toLowerCase())
   if (!base || !catalog) return EMPTY
-  const matches = [...catalog.classes, ...catalog.variants]
-    .map(entry => ({ entry, score: rank(entry, base) }))
-    .filter(({ score }) => score !== Infinity)
-    .sort(byRank)
-  return {
-    total: matches.length,
-    items: balance(matches, limit).map(({ entry }) => ({
-      ...entry,
-      value: `${variant}${entry.className}`,
-    })),
-  }
+  const request = { catalog, variant, base, used }
+  const strictMatches = findStrictMatches(request)
+  if (strictMatches.length > 0)
+    return toSuggestions(strictMatches, request, limit, false)
+  if (defersCloseMatches && needsCloseMatches(request))
+    return deferredCloseMatches(request, limit)
+  return toSuggestions(runToEnd(closeMatchSteps(request)), request, limit, true)
 }

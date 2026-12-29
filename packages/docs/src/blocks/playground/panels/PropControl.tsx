@@ -19,6 +19,7 @@ import {
 } from '@/utils/playground/playgroundFields'
 import { isListType } from '@/blocks/playground/_utils/isListType'
 import { controlId } from '@/blocks/playground/_utils/controlId'
+import { draftDelay } from '@/blocks/playground/_utils/draftDelay'
 import {
   classNameErrors,
   isClassProp,
@@ -93,8 +94,6 @@ const JsonControl = ({
   )
 }
 
-export const DRAFT_DELAY_MS = 150
-
 const DraftInput = ({
   name,
   type,
@@ -108,10 +107,17 @@ const DraftInput = ({
   const external = toText(value)
   const [draft, setDraft] = useState(external)
   const sent = useRef(external)
+  const inFlight = useRef<string[]>([])
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
 
   useEffect(() => {
-    if (external === sent.current) return
+    if (external === sent.current) {
+      inFlight.current = []
+      return
+    }
+    if (inFlight.current.includes(external)) return
+    clearTimeout(timer.current)
+    inFlight.current = []
     sent.current = external
     setDraft(external)
   }, [external])
@@ -124,6 +130,7 @@ const DraftInput = ({
     clearTimeout(timer.current)
     if (text === sent.current) return
     if (isClassText && classNameErrors(text).length) return
+    inFlight.current = [...inFlight.current, text]
     sent.current = text
     onChange(parse(text))
   }
@@ -131,7 +138,7 @@ const DraftInput = ({
   const update = (text: string) => {
     setDraft(text)
     clearTimeout(timer.current)
-    timer.current = setTimeout(() => flush(text), DRAFT_DELAY_MS)
+    timer.current = setTimeout(() => flush(text), draftDelay(text, isClassText))
   }
 
   if (isClassText)
