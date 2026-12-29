@@ -10,7 +10,10 @@ import {
 } from '..'
 
 const caretOf = (marked: string) => marked.indexOf('|')
-const strip = (marked: string) => marked.replace('|', '')
+const strip = (marked: string) => {
+  const caret = caretOf(marked)
+  return marked.slice(0, caret) + marked.slice(caret + 1)
+}
 
 const run = (
   edit: (

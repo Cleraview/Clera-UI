@@ -2,7 +2,10 @@ import { jsonCursorAt } from '..'
 
 const at = (marked: string) => {
   const offset = marked.indexOf('|')
-  return jsonCursorAt(marked.replace('|', ''), offset)
+  return jsonCursorAt(
+    marked.slice(0, offset) + marked.slice(offset + 1),
+    offset
+  )
 }
 
 describe('jsonCursorAt', () => {

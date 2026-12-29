@@ -322,6 +322,8 @@ describe('ClassNameInput with nothing to suggest', () => {
     act(() => new Promise(resolve => setTimeout(resolve, 300)))
   const openWithShortcut = (input: HTMLInputElement) =>
     fireEvent.keyDown(input, { key: ' ', ctrlKey: true })
+  const findNoSuggestions = () =>
+    screen.findByRole('status', {}, { timeout: SEARCH_WAIT_MS })
   const moveCaret = (input: HTMLInputElement, caret: number, key: string) => {
     input.setSelectionRange(caret, caret)
     fireEvent.keyUp(input, { key })
@@ -341,8 +343,7 @@ describe('ClassNameInput with nothing to suggest', () => {
     fireEvent.change(input, { target: { value: 'zzqqzz' } })
     await settle()
     openWithShortcut(input)
-    await settle()
-    expect(screen.getByRole('status')).toHaveTextContent('No suggestions')
+    expect(await findNoSuggestions()).toHaveTextContent('No suggestions')
     expect(screen.queryByRole('listbox')).not.toBeInTheDocument()
     expect(input).toHaveAttribute('aria-expanded', 'false')
   })
@@ -355,8 +356,7 @@ describe('ClassNameInput with nothing to suggest', () => {
     openWithShortcut(input)
     await screen.findByRole('listbox', { name: 'Class suggestions' })
     moveCaret(input, 6, 'ArrowRight')
-    await settle()
-    expect(screen.getByRole('status')).toHaveTextContent('No suggestions')
+    expect(await findNoSuggestions()).toHaveTextContent('No suggestions')
     moveCaret(input, 4, 'ArrowLeft')
     expect(
       await screen.findByRole('listbox', { name: 'Class suggestions' })
@@ -368,7 +368,7 @@ describe('ClassNameInput with nothing to suggest', () => {
     fireEvent.change(input, { target: { value: 'zzqqzz' } })
     await settle()
     openWithShortcut(input)
-    await settle()
+    await findNoSuggestions()
     expect(fireEvent.keyDown(input, { key: 'Enter' })).toBe(true)
     expect(fireEvent.keyDown(input, { key: 'Escape' })).toBe(false)
     expect(screen.queryByRole('status')).not.toBeInTheDocument()
@@ -380,8 +380,7 @@ describe('ClassNameInput with nothing to suggest', () => {
     await settle()
     input.setSelectionRange(6, 6)
     openWithShortcut(input)
-    await settle()
-    expect(screen.getByRole('status')).toBeInTheDocument()
+    await findNoSuggestions()
     moveCaret(input, 7, 'ArrowRight')
     await settle()
     expect(screen.queryByRole('status')).not.toBeInTheDocument()
