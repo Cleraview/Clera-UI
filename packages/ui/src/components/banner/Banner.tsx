@@ -134,19 +134,17 @@ export const Banner = forwardRef<HTMLDivElement, BannerProps>(
         data-slot="details"
         aria-hidden={isCollapsed || undefined}
         inert={isCollapsed || undefined}
-        className={cn(bannerStyles.details(!isCollapsed), classNames.details)}
+        className={cn(
+          bannerStyles.details(!isCollapsed),
+          hasDetails && [bannerStyles.description, descriptionColor(variant)],
+          classNames.details
+        )}
       >
         <div className={bannerStyles.detailsClip}>
           <div
-            className={cn(
-              bannerStyles.detailsBody({
-                spacing: hasDetails ? 'loose' : 'tight',
-              }),
-              hasDetails && [
-                bannerStyles.description,
-                descriptionColor(variant),
-              ]
-            )}
+            className={bannerStyles.detailsBody({
+              spacing: hasDetails ? 'loose' : 'tight',
+            })}
           >
             {children}
           </div>

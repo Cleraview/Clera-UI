@@ -48,15 +48,13 @@ export const DisclosurePanel = ({
         <div
           className={cn(
             disclosureStyles.body({ boxed, size }),
-            bodyBlock(size, density, boxed)
+            bodyBlock(size, density, boxed),
+            className
           )}
         >
           <div
             style={{ marginInlineStart: contentIndent(size, leadingCount) }}
-            className={cn(
-              isInset && disclosureStyles.inset({ size }),
-              className
-            )}
+            className={cn(isInset && disclosureStyles.inset({ size }))}
           >
             {children}
           </div>

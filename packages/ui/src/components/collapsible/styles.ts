@@ -12,7 +12,7 @@ export const collapsibleGroupStyles = cva('flex flex-col', {
 })
 
 export const collapsibleStyles = {
-  root: cva('', {
+  root: cva('text-ds-default', {
     variants: {
       variant: {
         outline: 'overflow-hidden border border-ds-default',

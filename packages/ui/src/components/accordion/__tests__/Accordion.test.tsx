@@ -272,7 +272,6 @@ describe('components/Accordion', () => {
 
   describe('styling', () => {
     it.each([
-      ['outline', 'border', 'border-t'],
       ['separated', 'gap-space-sm', 'border'],
       ['ghost', 'flex', 'border-b'],
     ] as const)('styles the %s variant', (variant, rootClass, itemClass) => {
@@ -283,6 +282,25 @@ describe('components/Accordion', () => {
       expect(container.querySelector('[data-slot="item"]')).toHaveClass(
         itemClass
       )
+    })
+
+    it('draws outline dividers from the root so item borders can be replaced', () => {
+      const { container } = render(
+        <Accordion items={ITEMS} variant="outline" />
+      )
+      expect(container.firstChild).toHaveClass('border', 'divide-y')
+      expect(container.querySelector('[data-slot="item"]')).not.toHaveClass(
+        'border-t'
+      )
+    })
+
+    it('keeps the built-in header hover weak so a hover class can replace it', () => {
+      const { container } = render(<Accordion items={ITEMS} />)
+      const headerClasses = (
+        container.querySelector('[data-slot="header"]')?.className ?? ''
+      ).split(' ')
+      const hoverFill = headerClasses.find(name => name.includes(':bg-'))
+      expect(hoverFill).toMatch(/^\[&:where\(/)
     })
 
     it('fills each item and raises the open one for filled', () => {
@@ -507,7 +525,14 @@ describe('components/Accordion', () => {
           `custom-${slot}`
         )
       }
-      expect(screen.getByText('Billed monthly.')).toHaveClass('custom-content')
+      const body = container.querySelector(
+        '[data-slot="content"] .custom-content'
+      )
+      expect(body).toHaveTextContent('Billed monthly.')
+      expect(body).toHaveClass('pb-space-md')
+      expect(screen.getByText('Billed monthly.')).not.toHaveClass(
+        'custom-content'
+      )
     })
   })
 })

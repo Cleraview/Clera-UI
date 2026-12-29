@@ -14,7 +14,7 @@ const selfAlign = {
 }
 
 const ICON_BUTTON =
-  'min-h-6 min-w-6 shrink-0 border-transparent text-current! hover:bg-current/10 active:bg-current/15 focus-visible:outline-current [&_svg]:size-4'
+  'min-h-6 min-w-6 shrink-0 border-transparent text-current hover:bg-current/10 active:bg-current/15 focus-visible:outline-current [&_svg]:size-4'
 
 const INVERSE_TEXT_VARIANTS: ElementVariant[] = [
   'primary',

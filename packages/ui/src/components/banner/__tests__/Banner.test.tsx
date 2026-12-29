@@ -319,6 +319,20 @@ describe('components/Banner', () => {
       expect(slot(container, 'description')).not.toHaveClass('text-ds-subtle')
     })
 
+    it('lets a text color class replace the close button color', () => {
+      const { container } = render(
+        <Banner
+          title="Storage"
+          closable
+          classNames={{ close: 'text-ds-danger' }}
+        />
+      )
+      const close = slot(container, 'close')
+      expect(close).toHaveClass('text-ds-danger')
+      expect(close).not.toHaveClass('text-current')
+      expect(close).not.toHaveClass('text-current!')
+    })
+
     it('forwards the ref and extra attributes to the root', () => {
       const ref = createRef<HTMLDivElement>()
       render(

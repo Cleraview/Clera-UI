@@ -86,12 +86,13 @@ export const bodyBlock = (
 }
 
 export const accordionStyles = {
-  root: cva('flex flex-col', {
+  root: cva('flex flex-col text-ds-default', {
     variants: {
       variant: {
         separated: 'gap-space-sm',
         filled: 'gap-space-sm',
-        outline: 'overflow-hidden border border-ds-default',
+        outline:
+          'divide-y divide-ds-default overflow-hidden border border-ds-default',
         ghost: '',
       },
     },
@@ -102,7 +103,7 @@ export const accordionStyles = {
       variant: {
         separated: 'overflow-hidden border border-ds-default',
         filled: FILLED_SURFACE,
-        outline: 'border-t border-ds-default first:border-t-0',
+        outline: '',
         ghost: 'border-b border-ds-default',
       },
     },
@@ -121,7 +122,7 @@ export const disclosureStyles = {
     {
       variants: {
         boxed: {
-          true: 'has-[[data-slot=trigger]:hover:not(:disabled)]:bg-ds-neutral-subtle-hovered',
+          true: '[&:where(:has([data-slot=trigger]:hover:not(:disabled)))]:bg-ds-neutral-subtle-hovered',
           false:
             '[&:has([data-slot=trigger]:hover:not(:disabled))_[data-slot=title]]:underline [&:has([data-slot=trigger]:hover:not(:disabled))_[data-slot=title]]:underline-offset-2',
         },
@@ -154,7 +155,7 @@ export const disclosureStyles = {
   heading: 'flex min-w-0 flex-1',
   trigger: cva(
     [
-      'group/trigger flex min-w-0 flex-1 cursor-pointer items-center text-start text-ds-default outline-none',
+      'group/trigger flex min-w-0 flex-1 cursor-pointer items-center text-start outline-none',
       'after:absolute after:inset-0 after:content-[""]',
       'disabled:cursor-not-allowed disabled:text-ds-disabled',
     ],
@@ -223,7 +224,7 @@ export const disclosureStyles = {
     },
     defaultVariants: { size: 'md' },
   }),
-  body: cva('text-ds-default', {
+  body: cva('', {
     variants: {
       boxed: boxedVariants,
       size: {
