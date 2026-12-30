@@ -1,0 +1,36 @@
+title Clera packages
+direction down
+colorMode pastel
+styleMode plain
+typeface clean
+
+Published [color: green] {
+  tokens [label: "@clera/tokens"]
+  ui [label: "@clera/ui"]
+  charts [label: "@clera/charts"]
+}
+
+Docs [color: purple] {
+  editor [label: "@clera/editor"]
+  assets [label: "@clera/assets"]
+  docs [label: "@clera/docs"]
+}
+
+Apps [color: blue] {
+  storybook [label: "apps/storybook"]
+  site [label: "apps/site"]
+  playground [label: "apps/playground-next"]
+}
+
+tokens > ui
+tokens > charts
+ui > charts
+ui > editor
+ui > docs
+editor > docs
+assets > docs
+docs > storybook
+docs > site
+charts > storybook
+charts > site
+ui > playground

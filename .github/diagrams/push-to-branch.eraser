@@ -1,0 +1,16 @@
+title Push to a work branch
+direction right
+colorMode pastel
+styleMode plain
+typeface clean
+
+push [label: "push to a branch", color: blue]
+find [label: "open PR to main?", shape: diamond]
+stop [label: "stops, the PR runs everything"]
+test [label: "wc-test.yaml"]
+package [label: "wc-package-check.yaml"]
+
+push > find
+find > stop: yes
+find > test: no
+find > package: no

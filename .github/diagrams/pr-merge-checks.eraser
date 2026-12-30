@@ -1,0 +1,38 @@
+title PR merge checks
+direction right
+colorMode pastel
+styleMode plain
+typeface clean
+
+pr [label: "Open or update PR", color: blue]
+changes [label: "changes: which jobs are needed", color: purple]
+test [label: "test: every test, see below"]
+changeset [label: "changeset: required for published code"]
+storybook [label: "storybook build, uploaded once"]
+e2e [label: "e2e: playground-next, source and packed"]
+bundle [label: "bundle size: compare with main, PR comment"]
+package [label: "package check: the built package, see below"]
+a11y [label: "a11y: axe on every story, light and dark"]
+chromatic [label: "chromatic: snapshots with TurboSnap and PR comment"]
+skip [label: "chromatic: marked as passing, no snapshots"]
+done [label: "done", color: green]
+
+pr > changes
+pr > test
+pr > changeset
+changes > storybook: Storybook needed
+changes > e2e: e2e needed
+changes > bundle: ui, charts or the size tool changed
+changes > package: ui or tokens changed
+changes > skip: Storybook not needed
+storybook > a11y
+storybook > chromatic
+storybook > done
+test > done
+changeset > done
+a11y > done
+chromatic > done
+skip > done
+e2e > done
+bundle > done
+package > done

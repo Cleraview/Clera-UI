@@ -24,27 +24,20 @@ The published packages (`@clera/ui`, `@clera/charts`, `@clera/tokens`) have not 
 | [`@clera/editor`](./packages/editor) | `packages/editor` | no | Class name autocomplete and JSON editor for the docs playground |
 | [`@clera/assets`](./packages/assets) | `packages/assets` | no | Illustrations shared by the docs and the site |
 | [`@clera/config-jest`](./packages/configs/jest) | `packages/configs/jest` | no | Shared Jest base config |
+| [`@clera/bundle-size`](./packages/configs/bundle-size) | `packages/configs/bundle-size` | no | Measures every component and chart for the bundle size comment on PRs |
+| [`@clera/package-check`](./packages/configs/package-check) | `packages/configs/package-check` | no | Packs `@clera/ui` like npm would and checks that it installs and works |
 | [`@clera/storybook`](./apps/storybook) | `apps/storybook` | no | One Storybook for every package, plus a11y and visual tests |
 | [`@clera/site`](./apps/site) | `apps/site` | no | Public docs site on Next.js, built from the same MDX |
 | [`@clera/playground-next`](./apps/playground-next) | `apps/playground-next` | no | Next.js fixture for Playwright end to end tests |
 
 Packages depend on each other with `workspace:*`. The private packages are consumed from source, so they have no build step.
 
-```mermaid
-graph LR
-  tokens["@clera/tokens"] --> ui["@clera/ui"]
-  tokens --> charts["@clera/charts"]
-  ui --> charts
-  ui --> editor["@clera/editor"]
-  ui --> docs["@clera/docs"]
-  editor --> docs
-  assets["@clera/assets"] --> docs
-  docs --> storybook["apps/storybook"]
-  docs --> site["apps/site"]
-  charts --> storybook
-  charts --> site
-  ui --> playground["apps/playground-next"]
-```
+An arrow points from a package to the packages and apps that use it.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./.github/diagrams/packages-dark.png">
+  <img src="./.github/diagrams/packages-light.png" width="534" alt="Package diagram. @clera/tokens is used by @clera/ui and @clera/charts. @clera/ui is used by @clera/charts, @clera/editor, @clera/docs and apps/playground-next. @clera/editor and @clera/assets are used by @clera/docs. @clera/docs and @clera/charts are used by apps/storybook and apps/site.">
+</picture>
 
 ## Project structure
 
@@ -57,7 +50,10 @@ graph LR
 ├── packages/
 │   ├── assets/            shared illustrations
 │   ├── charts/            @clera/charts
-│   ├── configs/jest/      shared Jest config
+│   ├── configs/
+│   │   ├── bundle-size/   bundle size report and limits
+│   │   ├── jest/          shared Jest config
+│   │   └── package-check/ checks of the packed @clera/ui
 │   ├── docs/              MDX blocks and docs pages
 │   ├── editor/            playground editors and data scripts
 │   ├── tokens/            @clera/tokens

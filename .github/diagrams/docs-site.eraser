@@ -1,0 +1,22 @@
+title Docs site
+direction down
+colorMode pastel
+styleMode plain
+typeface clean
+
+change [label: "site change in a PR, or started by hand", color: blue]
+build [label: "build apps/site"]
+mobile [label: "Lighthouse mobile"]
+desktop [label: "Lighthouse desktop"]
+report [label: "report only"]
+deploy [label: "chosen environment"]
+preview [label: "Vercel preview", color: green]
+production [label: "Vercel production", color: green]
+
+change > build
+build > mobile
+mobile > desktop
+desktop > report: PR
+desktop > deploy: started by hand on main, all scores pass
+deploy > preview
+deploy > production
