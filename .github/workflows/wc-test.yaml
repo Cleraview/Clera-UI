@@ -86,7 +86,7 @@ jobs:
           installed=$(pnpm --filter @clera/${{ matrix.package }} exec node -p "require('react').version")
           echo "Newest React 19: $newest, installed: $installed"
           test "$installed" = "$newest"
-          copies=$(find node_modules/.pnpm -maxdepth 1 -name 'react@*' | wc -l)
+          copies=$(grep -cE '^  react@[^(]+:$' pnpm-lock.yaml)
           test "$copies" -eq 1
 
       - name: Test
