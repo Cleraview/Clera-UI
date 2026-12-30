@@ -1,55 +1,34 @@
-- name: 'package:ui'
-  from_name: 'shared-ui'
-  color: '2563eb'
-  description: 'Changes in packages/ui'
-
-- name: 'package:charts'
-  from_name: 'charts'
-  color: '7c3aed'
-  description: 'Changes in packages/charts'
-
-- name: 'package:docs'
-  color: '0d9488'
-  description: 'Changes in packages/docs'
-
-- name: 'package:editor'
-  color: 'ea580c'
-  description: 'Changes in packages/editor'
-
-- name: 'package:assets'
-  color: '0891b2'
-  description: 'Changes in packages/assets'
-
-- name: 'package:tokens'
-  from_name: 'tokens'
-  color: 'db2777'
-  description: 'Changes in packages/tokens'
-
-- name: 'package:configs'
-  color: '64748b'
-  description: 'Changes in packages/configs'
-
-- name: 'app:storybook'
-  from_name: 'storybook'
-  color: 'ff4785'
-  description: 'Changes in apps/storybook'
-
-- name: 'app:site'
+- name: 'feature'
   color: '16a34a'
-  description: 'Changes in apps/site'
+  description: 'New feature'
 
-- name: 'config'
-  color: 'a16207'
-  description: 'Tooling and project configuration'
+- name: 'fix'
+  color: 'dc2626'
+  description: 'Bug fix or performance fix'
+
+- name: 'refactor'
+  color: 'ca8a04'
+  description: 'Code change without new behavior'
 
 - name: 'docs'
   color: '0075ca'
-  description: 'Markdown and MDX documentation'
+  description: 'Documentation only'
 
-- name: 'ci'
-  color: '1f2937'
-  description: 'GitHub Actions and CI'
+- name: 'maintenance'
+  color: '64748b'
+  description: 'CI, build, tests and chores'
 
-- name: 'deps'
-  color: '0366d6'
-  description: 'Dependency updates'
+- name: 'ui'
+  from_name: 'package:ui'
+  color: '2563eb'
+  description: 'Changes @clera/ui'
+
+- name: 'charts'
+  from_name: 'package:charts'
+  color: '7c3aed'
+  description: 'Changes @clera/charts'
+
+- name: 'tokens'
+  from_name: 'package:tokens'
+  color: 'db2777'
+  description: 'Changes @clera/tokens'
