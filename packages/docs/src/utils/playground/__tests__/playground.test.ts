@@ -59,6 +59,12 @@ describe('parseDefault and isDefaultValue', () => {
     expect(parseDefault('undefined')).toBeUndefined()
   })
 
+  it('parses object and array summaries into values', () => {
+    expect(parseDefault('{}')).toEqual({})
+    expect(parseDefault('[1, 2]')).toEqual([1, 2])
+    expect(parseDefault('{ a: 1 }')).toBe('{ a: 1 }')
+  })
+
   it('treats empty values and matching defaults as default', () => {
     const argType = { table: { defaultValue: { summary: 'primary' } } }
     expect(isDefaultValue('primary', argType)).toBe(true)
@@ -84,6 +90,18 @@ describe('splitDescription', () => {
 
   it('marks single sentences as not truncated', () => {
     expect(splitDescription('The main title.').truncated).toBe(false)
+  })
+
+  it('removes tags hidden inside other tags', () => {
+    expect(splitDescription('Safe <scr<script>ipt>text.').full).toBe(
+      'Safe text.'
+    )
+  })
+
+  it('keeps escaped angle brackets as plain text', () => {
+    expect(splitDescription('Wraps &lt;Button&gt; children.').full).toBe(
+      'Wraps <Button> children.'
+    )
   })
 })
 

@@ -1,5 +1,5 @@
 import React from 'react'
-import { Alert } from '@ui/components/alert'
+import { Banner } from '@ui/components/banner'
 import { Button } from '@ui/components/button'
 import type { ElementVariant } from '@ui/components/_core/element-config'
 import { cn } from '@ui/utils/tailwind'
@@ -103,17 +103,19 @@ export const DocNotice: React.FC<DocNoticeProps> = ({
         className
       )}
     >
-      <Alert
+      <Banner
         variant={toneVariant(notice.tone, notice.variant)}
-        banner={notice.layout === 'banner'}
-        icon={renderNoticeIcon(notice.icon)}
+        fullWidth={notice.layout === 'banner'}
+        icon={renderNoticeIcon(notice.icon) ?? false}
         title={renderText(notice.title)}
         description={renderMessage(notice)}
         truncate={notice.layout === 'compact'}
         action={renderActions(notice)}
         actionPlacement={notice.actionPlacement}
         closable={notice.closable}
-        onClose={() => onDismiss?.(notice.id)}
+        onOpenChange={isOpen => {
+          if (!isOpen) onDismiss?.(notice.id)
+        }}
       />
     </div>
   )

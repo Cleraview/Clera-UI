@@ -53,7 +53,7 @@ pnpm test:visual    # screenshots of every story, compared with main
 
 ## Push to a work branch
 
-`test.yaml` runs on every push to `main`, `feat/**`, `fix/**` and `hotfix/**`. It calls the shared ci-toolbox test workflow.
+`test.yaml` runs on every push to `main`, `feat/**`, `fix/**` and `hotfix/**`. It calls the shared ci-toolbox test workflow (`v1.2.0`) with `codecov-upload: always`, so coverage reaches Codecov from every branch push, not only from `main`. `codecov.yml` splits that one upload into a component per package (ui, charts, docs, editor) by path, so the PR comment shows coverage for each package. The per-package checks are informational and never block a merge.
 
 ```mermaid
 flowchart TD
@@ -109,6 +109,7 @@ The `changes` job reads the files the PR changes compared with its base.
 | `packages/ui` stories, MDX or tests only | runs | runs | skipped | not required |
 | `packages/charts` | runs | runs | skipped | required for `src` |
 | `packages/docs` | runs | runs | skipped | not required |
+| `packages/editor` | runs | runs | skipped | not required |
 | `packages/tokens` | runs | runs | runs | required |
 | `apps/playground-next` | runs | runs | runs | not required |
 | Root `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `turbo.json` | runs | runs | runs | not required |
@@ -143,7 +144,7 @@ Runs on `main` are never cancelled. Their concurrency groups include the commit 
 
 ## Docs site (apps/site)
 
-`site.yaml` is separate from `merge checks` and only runs when a change can affect the docs site: `apps/site`, the source of `ui`, `charts` and `docs`, the built tokens, the lockfile or the workflow itself. Other packages never wait on it.
+`site.yaml` is separate from `merge checks` and only runs when a change can affect the docs site: `apps/site`, the source of `ui`, `charts`, `docs` and `editor` (plus the editor scripts), the built tokens, the lockfile or the workflow itself. Other packages never wait on it.
 
 ```mermaid
 flowchart LR

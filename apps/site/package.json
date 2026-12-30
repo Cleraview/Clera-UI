@@ -20,6 +20,7 @@
     "@clera/assets": "workspace:*",
     "@clera/charts": "workspace:*",
     "@clera/docs": "workspace:*",
+    "@clera/editor": "workspace:*",
     "@clera/tokens": "workspace:*",
     "@clera/ui": "workspace:*",
     "@gsap/react": "^2.1.2",

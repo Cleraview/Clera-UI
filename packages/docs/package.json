@@ -34,6 +34,7 @@
   },
   "dependencies": {
     "@clera/assets": "workspace:*",
+    "@clera/editor": "workspace:*",
     "@clera/tokens": "workspace:*",
     "@clera/ui": "workspace:*",
     "axe-core": "~4.14.1",
@@ -63,6 +64,7 @@
     "playwright": "^1.57.0",
     "react": "^19.2.3",
     "react-dom": "^19.2.3",
+    "tailwindcss": "^4.1.18",
     "ts-jest": "^29.4.6",
     "typescript": "^5.9.3"
   }

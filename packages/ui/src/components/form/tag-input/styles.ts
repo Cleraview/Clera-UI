@@ -42,7 +42,7 @@ export const styles = {
       disabled
         ? 'bg-ds-disabled text-ds-disabled pr-1.5'
         : highlighted
-          ? 'bg-ds-selected text-ds-selected ring-2 ring-ds-focused'
+          ? 'bg-ds-selected text-ds-selected ring-2 ring-(--border-color-ds-focused)'
           : 'bg-ds-neutral text-ds-default'
     ),
 
@@ -52,7 +52,7 @@ export const styles = {
 
   remove: (inputSize: FieldSize) =>
     cn(
-      'inline-flex shrink-0 cursor-pointer items-center justify-center rounded-xs text-ds-subtle outline-none hover:bg-ds-neutral-hovered hover:text-ds-default focus-visible:ring-2 focus-visible:ring-ds-focused',
+      'inline-flex shrink-0 cursor-pointer items-center justify-center rounded-xs text-ds-subtle outline-none hover:bg-ds-neutral-hovered hover:text-ds-default focus-visible:ring-2 focus-visible:ring-(--border-color-ds-focused)',
       removeSizes[inputSize]
     ),
 

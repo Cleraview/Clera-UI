@@ -8,6 +8,9 @@ const progressText = {
   lg: controlTextSizes.lg,
 }
 
+export const TRACK_FILL =
+  'bg-[color-mix(in_oklab,var(--text-color-ds-default)_15%,transparent)]'
+
 export const styles = {
   root: 'flex w-full flex-col gap-space-xs',
   circleRoot: cva('inline-flex items-center gap-space-sm', {
@@ -37,7 +40,7 @@ export const styles = {
   }),
   label: 'font-medium text-ds-default',
   value: 'tabular-nums text-ds-subtle',
-  track: cva('relative w-full overflow-hidden rounded-full bg-ds-neutral', {
+  track: cva(['relative w-full overflow-hidden rounded-full', TRACK_FILL], {
     variants: {
       size: {
         xs: 'h-1',

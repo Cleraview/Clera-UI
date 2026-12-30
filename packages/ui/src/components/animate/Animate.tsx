@@ -2,7 +2,7 @@
 
 import { forwardRef } from 'react'
 import { Slot } from '@radix-ui/react-slot'
-import { cn } from '@/utils/tailwind/tailwind'
+import { cn } from '@/utils/tailwind'
 import {
   DEFAULT_PRESENCE_TIMEOUT,
   usePresence,

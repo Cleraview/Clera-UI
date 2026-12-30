@@ -60,8 +60,18 @@ const meta: Meta<typeof TagInput> = {
   argTypes: {
     label: {
       control: 'text',
-      description: 'Floating label shown inside the field.',
+      description:
+        'Floating label shown inside the field. Always required, it names the field for screen readers.',
       table: { type: { summary: 'string' } },
+    },
+    hideLabel: {
+      control: 'boolean',
+      description:
+        'Keeps the label for screen readers only. Use it when a visible label already sits next to the field, and pass a placeholder so the empty field still has a hint.',
+      table: {
+        type: { summary: 'boolean' },
+        defaultValue: { summary: 'false' },
+      },
     },
     value: {
       control: 'object',

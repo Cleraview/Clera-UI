@@ -1,5 +1,9 @@
 # @clera/playground-next
 
+[![Private](https://img.shields.io/badge/app-private-64748b.svg)](#)
+[![Next.js 16](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)](https://nextjs.org/)
+[![Playwright](https://img.shields.io/badge/Playwright-2EAD33?logo=playwright&logoColor=white)](https://playwright.dev/)
+
 A Next.js app used only as a fixture for end to end tests of `@clera/ui`. It is never deployed and there is no need to run it by hand. Storybook stays the place for docs and demos.
 
 ## Run the tests
@@ -32,6 +36,14 @@ pnpm --filter @clera/playground-next debug
 ```
 
 Starts `next dev` on port 3100. While it runs, `pnpm test:e2e` reuses it instead of building.
+
+## Project structure
+
+```
+app/            App Router pages: slow, fast, push and stuck cases
+pages/legacy/   Pages Router pages with the same cases
+e2e/            Playwright tests
+```
 
 ## What is inside
 

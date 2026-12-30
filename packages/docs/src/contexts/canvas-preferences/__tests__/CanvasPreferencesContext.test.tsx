@@ -4,55 +4,94 @@ import {
   DEFAULT_CANVAS_PREFERENCES,
   useCanvasPreferences,
 } from '@/contexts/canvas-preferences/CanvasPreferencesContext'
+import { canvasStorageKey } from '@/utils/canvas-preferences/storageKey'
 
-const Reader = ({ name }: { name: string }) => {
-  const { preferences, update } = useCanvasPreferences()
+const STORAGE_KEY = canvasStorageKey()
+
+const Reader = ({ canvasId }: { canvasId: string }) => {
+  const { preferences, update, setAppliedToAll } =
+    useCanvasPreferences(canvasId)
   return (
-    <button type="button" onClick={() => update({ background: 'grid' })}>
-      {name}: {preferences.background}
-    </button>
+    <div>
+      <button type="button" onClick={() => update({ background: 'grid' })}>
+        {canvasId}: {preferences.background}
+      </button>
+      <button type="button" onClick={() => setAppliedToAll(true)}>
+        share {canvasId}
+      </button>
+    </div>
   )
 }
 
+const renderReaders = () =>
+  render(
+    <CanvasPreferencesProvider>
+      <Reader canvasId="first" />
+      <Reader canvasId="second" />
+    </CanvasPreferencesProvider>
+  )
+
+const click = (name: RegExp) =>
+  act(() => screen.getByRole('button', { name }).click())
+
 describe('contexts/CanvasPreferences', () => {
+  afterEach(() => window.localStorage.clear())
+
   it('starts with a plain surface and no forced theme', () => {
-    const { result } = renderHook(() => useCanvasPreferences())
+    const { result } = renderHook(() => useCanvasPreferences('canvas'))
     expect(result.current.preferences).toEqual(DEFAULT_CANVAS_PREFERENCES)
-    expect(result.current.preferences.background).toBe('surface')
-    expect(result.current.preferences.theme).toBeUndefined()
+    expect(result.current.isAppliedToAll).toBe(false)
   })
 
-  it('shares one set of preferences across the page', () => {
-    render(
-      <CanvasPreferencesProvider>
-        <Reader name="first" />
-        <Reader name="second" />
-      </CanvasPreferencesProvider>
-    )
-    act(() => screen.getByRole('button', { name: /first/ }).click())
-    expect(screen.getByRole('button', { name: /second/ })).toHaveTextContent(
-      'second: grid'
-    )
-  })
-
-  it('keeps preferences local without a provider', () => {
-    render(
-      <>
-        <Reader name="first" />
-        <Reader name="second" />
-      </>
-    )
-    act(() => screen.getByRole('button', { name: /first/ }).click())
-    expect(screen.getByRole('button', { name: /first/ })).toHaveTextContent(
+  it('keeps preferences for each canvas apart', () => {
+    renderReaders()
+    click(/^first:/)
+    expect(screen.getByRole('button', { name: /^first:/ })).toHaveTextContent(
       'first: grid'
     )
-    expect(screen.getByRole('button', { name: /second/ })).toHaveTextContent(
+    expect(screen.getByRole('button', { name: /^second:/ })).toHaveTextContent(
       'second: surface'
     )
   })
 
-  it('merges partial updates', () => {
-    const { result } = renderHook(() => useCanvasPreferences())
+  it('shares one canvas preferences with every canvas when applied to all', () => {
+    renderReaders()
+    click(/^first:/)
+    click(/share first/)
+    expect(screen.getByRole('button', { name: /^second:/ })).toHaveTextContent(
+      'second: grid'
+    )
+  })
+
+  it('saves changes under the environment key', () => {
+    renderReaders()
+    click(/^first:/)
+    expect(JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? '')).toEqual({
+      version: 1,
+      applyToAll: false,
+      shared: {},
+      canvases: { first: { preferences: { background: 'grid' } } },
+    })
+  })
+
+  it('reads saved preferences after mounting', () => {
+    window.localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        version: 1,
+        applyToAll: false,
+        shared: {},
+        canvases: { second: { preferences: { background: 'dots' } } },
+      })
+    )
+    renderReaders()
+    expect(screen.getByRole('button', { name: /^second:/ })).toHaveTextContent(
+      'second: dots'
+    )
+  })
+
+  it('keeps preferences in memory without a provider', () => {
+    const { result } = renderHook(() => useCanvasPreferences('canvas'))
     act(() => result.current.update({ direction: 'rtl' }))
     act(() => result.current.update({ outlines: true }))
     expect(result.current.preferences).toMatchObject({
@@ -60,5 +99,13 @@ describe('contexts/CanvasPreferences', () => {
       outlines: true,
       background: 'surface',
     })
+    expect(window.localStorage.getItem(STORAGE_KEY)).toBeNull()
+  })
+
+  it('resets the canvas back to the defaults', () => {
+    const { result } = renderHook(() => useCanvasPreferences('canvas'))
+    act(() => result.current.update({ padding: 'none' }))
+    act(() => result.current.reset())
+    expect(result.current.preferences).toEqual(DEFAULT_CANVAS_PREFERENCES)
   })
 })

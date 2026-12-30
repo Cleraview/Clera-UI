@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { Progress } from '..'
+import { TRACK_FILL } from '@/components/progress/styles'
 
 describe('components/Progress', () => {
   it('renders a determinate progressbar with aria values', () => {
@@ -85,7 +86,7 @@ describe('components/Progress', () => {
     )
     const track = screen.getByRole('progressbar')
     expect(track).toHaveClass('h-full', 'bg-transparent')
-    expect(track).not.toHaveClass('h-2', 'bg-ds-neutral')
+    expect(track).not.toHaveClass('h-2', TRACK_FILL)
     expect(screen.getByTestId('progress-indicator')).toHaveClass('rounded-none')
   })
 })

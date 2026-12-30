@@ -1,17 +1,45 @@
-codecov:
-  coverage:
-    status:
-      project:
-        default:
-          target: 80%
-          threshold: 1%
+coverage:
+  status:
+    project:
+      default:
+        target: 80%
+        threshold: 1%
 
-      patch:
-        default:
-          target: 90%
-          threshold: 0%
+    patch:
+      default:
+        target: 90%
+        threshold: 0%
 
-  comment:
-    layout: "reach,diff,flags,tree"
-    behavior: default
-    require_changes: false
+component_management:
+  default_rules:
+    statuses:
+      - type: project
+        target: auto
+        threshold: 1%
+        informational: true
+
+  individual_components:
+    - component_id: ui
+      name: ui
+      paths:
+        - packages/ui/src/**
+
+    - component_id: charts
+      name: charts
+      paths:
+        - packages/charts/src/**
+
+    - component_id: docs
+      name: docs
+      paths:
+        - packages/docs/src/**
+
+    - component_id: editor
+      name: editor
+      paths:
+        - packages/editor/src/**
+
+comment:
+  layout: "diff,components,tree"
+  behavior: default
+  require_changes: false

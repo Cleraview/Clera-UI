@@ -1,0 +1,176 @@
+import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import * as CollapsibleHookStories from "./useCollapsible.stories"
+import { Canvas, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera/docs"
+import { CodeBlock } from "@clera/docs"
+
+<Meta title="Hooks/Utilities/useCollapsible" of={CollapsibleHookStories} />
+
+<DocsLayout>
+  <div>
+    # useCollapsible
+
+    The open and closed state of a disclosure, with the props that connect a button to the area it shows and hides.
+    <DocInfo
+      importStatement={`import { useCollapsible } from '@clera/ui/hooks'`}
+      sourcePath={`hooks/utilities/use-collapsible`}
+    />
+
+    ## **Purpose and Context**
+
+    Use it to build your own show and hide pattern when `Collapsible` does not fit, like a row of totals with an "Order details" button or a "Filters" button in a toolbar that opens a panel further down the page. `Collapsible` and the fold in `Banner` are built on it.
+
+    -   **Accessible by default**: Spread `triggerProps` on the button and `regionProps` on the area. The button gets `aria-expanded` and `aria-controls`, and the area gets the matching `id`.
+    -   **Closed means unreachable**: A closed area gets `inert`, so nobody can tab into or read content they cannot see.
+    -   **You choose how it hides**: The area gets `data-state="open"` or `"closed"`. Hide it with a class like `data-[state=closed]:hidden`, or animate it.
+    -   **Controlled or not**: Pass `open` and `onOpenChange` to control it from a parent, or `defaultOpen` to let it keep its own state.
+    -   **Joins a group**: Pass a `value` inside a `CollapsibleGroup` and your disclosure shares one open state with the other sections.
+
+    ## **Usage**
+
+    <CodeBlock code={`
+      import type { FC } from 'react'
+      import { Button } from '@clera/ui'
+      import { useCollapsible } from '@clera/ui/hooks'
+
+      const OrderDetails: FC = () => {
+        const { triggerProps, regionProps } = useCollapsible()
+
+        return (
+          <div>
+            <Button variant="ghost" {...triggerProps}>
+              Order details
+            </Button>
+            <dl {...regionProps} className="data-[state=closed]:hidden">
+              <dt>Shipping</dt>
+              <dd>$6.00</dd>
+            </dl>
+          </div>
+        )
+      }
+    `} />
+
+    ## **Examples**
+
+    ### **Default**
+
+    A button with its own chevron that shows the order lines. Try `defaultOpen` and `disabled` in the controls.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={CollapsibleHookStories.Default} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          const { isOpen, triggerProps, regionProps } = useCollapsible()
+
+          <Button
+            variant="ghost"
+            icon={<RiArrowDownSLine aria-hidden className={isOpen ? 'rotate-180' : undefined} />}
+            iconPosition="right"
+            {...triggerProps}
+          >
+            Order details
+          </Button>
+          <dl {...regionProps} className="data-[state=closed]:hidden">...</dl>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ### **Trigger Elsewhere**
+
+    The button and the area do not have to sit next to each other. Here a Filters button in the header opens a panel below the result count. The Done button closes it with `setOpen(false)` and moves focus back to the button, so keyboard users do not lose their place.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={CollapsibleHookStories.TriggerElsewhere} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          const { triggerId, triggerProps, regionProps, setOpen } = useCollapsible()
+
+          const closePanel = () => {
+            setOpen(false)
+            document.getElementById(triggerId)?.focus()
+          }
+
+          <Button variant="outlineSecondary" {...triggerProps}>Filters</Button>
+          <p>24 results</p>
+          <div {...regionProps} role="region" aria-labelledby={triggerId} className="data-[state=closed]:hidden">
+            <Switch label="In stock only" />
+            <Button onClick={closePanel}>Done</Button>
+          </div>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Accessibility**
+
+    -   **Use a button**: Spread `triggerProps` on a real `button`, or on our `Button`, so it works with Enter and Space. Do not write `aria-expanded` or `aria-controls` yourself.
+    -   **Name the area when it is far away**: When the area does not sit right after the button, give it `role="region"` and `aria-labelledby={triggerId}` so screen reader users know what opened.
+    -   **Return focus**: When something inside the area closes it, move focus back to the button with `triggerId`.
+    -   **Hide icons**: A chevron on the button is decorative. Give it `aria-hidden`, because `aria-expanded` already says whether it is open.
+    -   **Motion**: If you animate the area, use `motion-safe` so the animation is off when reduced motion is on.
+
+    ## **API**
+
+    <CodeBlock code={`
+      useCollapsible(options?: UseCollapsibleOptions): UseCollapsibleResult
+    `} />
+
+    ### **Options**
+
+    <PropsTable
+      argTypes={{
+        "open": {"description": "Whether it is open. Pass it with `onOpenChange` to control it from a parent.", "table": {"type": {"summary": "boolean"}}},
+        "defaultOpen": {"description": "Whether it starts open when you do not pass `open`.", "table": {"type": {"summary": "boolean"}, "defaultValue": {"summary": "false"}}},
+        "onOpenChange": {"description": "Called with the new state when it opens or closes.", "table": {"type": {"summary": "(open: boolean) => void"}}},
+        "disabled": {"description": "Disables the trigger so people cannot open or close it. `setOpen` still works from code.", "table": {"type": {"summary": "boolean"}, "defaultValue": {"summary": "false"}}},
+        "value": {"description": "Ties it to a `CollapsibleGroup`. Inside a group the group decides whether it is open, and `open`, `defaultOpen` and `onOpenChange` are ignored. Outside a group it does nothing.", "table": {"type": {"summary": "string"}}},
+        "id": {"description": "Base for the ids, which become `{id}-trigger` and `{id}-region`. A unique id is made for you when you leave it out.", "table": {"type": {"summary": "string"}}},
+      }}
+    />
+
+    ### **Returns**
+
+    <PropsTable
+      argTypes={{
+        "isOpen": {"description": "Whether it is open right now.", "table": {"type": {"summary": "boolean"}}},
+        "state": {"description": "The same state as a word, handy for `data-state` and styles.", "table": {"type": {"summary": "'open' | 'closed'"}}},
+        "toggle": {"description": "Opens it when closed and closes it when open. Does nothing when `disabled`.", "table": {"type": {"summary": "() => void"}}},
+        "setOpen": {"description": "Opens or closes it from code, for example from a Done button inside the area.", "table": {"type": {"summary": "(open: boolean) => void"}}},
+        "triggerId": {"description": "The id of the trigger, for `aria-labelledby` and for moving focus back.", "table": {"type": {"summary": "string"}}},
+        "regionId": {"description": "The id of the area the trigger controls.", "table": {"type": {"summary": "string"}}},
+        "triggerProps": {"description": "Spread on the button that opens and closes the area.", "table": {"type": {"summary": "{ id, 'aria-expanded', 'aria-controls', onClick, disabled, 'data-collapsible-trigger' }"}}},
+        "regionProps": {"description": "Spread on the area that shows and hides. It does not hide the area itself, so add a class or an animation that reads `data-state`.", "table": {"type": {"summary": "{ id, inert, 'data-state' }"}}},
+      }}
+    />
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "purpose-and-context", label: "Purpose and Context" },
+        { id: "usage", label: "Usage" },
+        {
+          id: "examples",
+          label: "Examples",
+          children: [
+            { id: "default", label: "Default" },
+            { id: "trigger-elsewhere", label: "Trigger Elsewhere" }
+          ]
+        },
+        { id: "accessibility", label: "Accessibility" },
+        {
+          id: "api",
+          label: "API",
+          children: [
+            { id: "options", label: "Options" },
+            { id: "returns", label: "Returns" }
+          ]
+        }
+      ]}
+    />
+  </div>
+</DocsLayout>

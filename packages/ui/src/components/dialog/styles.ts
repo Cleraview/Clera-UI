@@ -57,7 +57,9 @@ export const content = cva(
 )
 
 export const header =
-  'flex items-center justify-between border-b border-ds-default py-space-sm p-space-md'
+  'flex items-start justify-between gap-space-sm border-b border-ds-default px-space-md py-space-sm'
+
+export const headerText = 'flex min-w-0 flex-1 flex-col gap-0.5 self-center'
 
 export const title = [
   'font-semibold text-ds-default',
@@ -74,8 +76,10 @@ export const closeButton = (loading?: boolean) =>
 
 export const closeIcon = 'w-5 h-5 text-(--fill-ds-icon-subtle)'
 
-export const description =
-  'px-space-md py-space-xs text-body-md text-ds-subtle border-b border-ds-default'
+export const description = 'text-body-md text-ds-subtle'
+
+export const standaloneDescription =
+  'border-b border-ds-default px-space-md py-space-sm'
 
 export const head = 'border-b p-space-sm text-heading-md font-medium'
 

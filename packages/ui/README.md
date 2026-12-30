@@ -1,114 +1,144 @@
-# Clera UI
+# @clera/ui
 
-[![React](https://img.shields.io/badge/React-20232a?logo=react&logoColor=61dafb)](https://reactjs.org/) [![Storybook](https://img.shields.io/badge/Storybook-FF4785?logo=storybook&logoColor=white)](https://storybook.js.org/) [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?logo=tailwind-css&logoColor=white)](https://tailwindcss.com/) [![tested with jest](https://img.shields.io/badge/tested%20with-jest-99424f.svg?logo=jest)](https://jestjs.io/) [![Playwright](https://img.shields.io/badge/Playwright-2EAD33?logo=playwright&logoColor=white)](https://playwright.dev/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/Cleraview/Clera-UI/blob/main/LICENSE)
+[![WCAG 2.2 AA](https://img.shields.io/badge/WCAG-2.2%20AA-0d9488.svg)](https://github.com/Cleraview/Clera-UI/blob/main/DESIGN.md)
+[![React 19](https://img.shields.io/badge/React-19-20232a?logo=react&logoColor=61dafb)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-4-38B2AC?logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
 
-The official design system and shared React component library for the **Cleraview** platform.
+Accessible React components for the Clera design system. They work in light and dark out of the box, and every part of every component can be restyled.
 
-This repository contains the core UI elements used across all Cleraview products. It is developed and documented in isolation using **Storybook**, built with **React (TypeScript)**, and styled with **Tailwind CSS**.
-
----
+Documentation: [clera-ui.com](https://clera-ui.com)
 
 ## Features
 
--   **React (TypeScript):** Fully-typed, reusable React components.
--   **Storybook:** Isolated component development, documentation, and testing.
--   **Tailwind CSS:** A utility-first CSS framework for rapid UI development.
--   **Testing (Jest & RTL):** Unit and integration testing for component logic.
--   **Testing (Playwright):** End-to-end and visual regression testing.
--   **CI/CD:** Automated testing (GitHub Actions) and deployment of Storybook to Vercel.
-
-## Tech Stack
-
-| Area | Stack |
-| --- | --- |
-| Core Framework | React (with Next.js for Storybook) |
-| Component Dev | Storybook |
-| Styling | Tailwind CSS |
-| Unit Testing | Jest, React Testing Library |
-| E2E Testing | Playwright |
-| Linting | ESLint, Prettier |
-| Deployment | Vercel (for Storybook) |
+- Accessible by default: WCAG 2.2 AA in light and dark, with keyboard support and screen reader names.
+- Light and dark themes from one `ThemeProvider`.
+- Restyle any part: the root takes `className`, and every other part has a `classNames` key.
+- ESM and CommonJS builds with TypeScript types.
+- Built on Radix primitives, styled with Tailwind CSS v4 and design tokens from `@clera/tokens`.
 
 ## Installation
-```bash
-npm install clera-ui
+
+```sh
+npm install @clera/ui
+# or
+pnpm add @clera/ui
+# or
+yarn add @clera/ui
 ```
 
-```bash
-pnpm add clera-ui
-```
-
-```bash
-yarn add clera-ui
-```
+Requires React 19.
 
 ## Usage
-```tsx
-import { Button } from "clera-ui/button"
 
-const ButtonSelectedExample = () => {
-  return <Button variant="outlinePrimary">Selected button</Button>
+Import the styles once at the root of your app, for example in `app/layout.tsx` or `src/main.tsx`. The font files are optional.
+
+```tsx
+import '@clera/ui/styles.css'
+import '@clera/ui/styles/satoshi.css'
+import '@clera/ui/styles/jetbrains-mono.css'
+```
+
+Wrap your app in `ThemeProvider` so components follow the light and dark theme.
+
+```tsx
+import type { FC, ReactNode } from 'react'
+import { ThemeProvider } from '@clera/ui'
+
+interface RootLayoutProps {
+  children: ReactNode
 }
 
-export default ButtonSelectedExample
+const RootLayout: FC<RootLayoutProps> = ({ children }) => {
+  return <ThemeProvider>{children}</ThemeProvider>
+}
+
+export default RootLayout
+```
+
+Import components by name.
+
+```tsx
+import { useState, type FC } from 'react'
+import { Button, Switch } from '@clera/ui'
+
+const Settings: FC = () => {
+  const [enabled, setEnabled] = useState(false)
+
+  return (
+    <div className="flex items-center gap-space-md">
+      <Switch label="Email updates" checked={enabled} onChange={setEnabled} />
+      <Button variant="primary">Save</Button>
+    </div>
+  )
+}
+
+export default Settings
+```
+
+### Restyling parts
+
+```tsx
+<Banner
+  variant="info"
+  title="Maintenance tonight"
+  description="Sign-in may be slow between 22:00 and 23:00."
+  className="rounded-lg"
+  classNames={{ title: 'text-heading-sm', description: 'text-ds-subtle' }}
+/>
+```
+
+Your classes are merged last, so they win over the built-in ones, including hover and focus states.
+
+## Entry points
+
+| Import | What it gives you |
+| --- | --- |
+| `@clera/ui` | Every component, the hooks and `ThemeProvider` |
+| `@clera/ui/hooks` | Hooks only |
+| `@clera/ui/theme` | `ThemeProvider` and the theme hook |
+| `@clera/ui/styles.css` | Compiled component styles |
+| `@clera/ui/styles/satoshi.css` | Satoshi font for text |
+| `@clera/ui/styles/jetbrains-mono.css` | JetBrains Mono font for code |
+
+## Components
+
+Accordion, Alert Dialog, Animate, Attachment, Avatar, Badge, Banner, Brand Logo, Bubble, Button, Card, Code Block, Collapsible, Command, Context Menu, Dialog, Drawer, Dropdown Menu, Form (Calendar, Checkbox, ComboBox, Input, Radio, Select, Switch, Tag Input), Lightbox, Navigation, Popover, Progress, Reaction Picker, Search Dialog, Skeleton, Tabs, Toast, Toolbar, Tooltip and Upload.
+
+## Project structure
+
+```
+src/
+  components/<name>/   one folder per component
+    <Name>.tsx
+    styles.ts          cva variants
+    __tests__/         unit and jest-axe tests
+    __stories__/       stories and MDX docs
+  components/_core/    shared sizing and padding scales
+  hooks/               clipboard, files, layout, motion, utilities
+  theme/               ThemeProvider and theme context
+  styles/              globals.css and fonts
+  utils/               shared helpers
+scripts/               build helpers for the published package.json
 ```
 
 ## Development
 
-#### 1. Clone & Install
-```bash
-git clone [https://github.com/Cleraview/Clera-UI.git](https://github.com/Cleraview/Clera-UI.git)
-cd Clera-UI
+This package lives in the [Clera monorepo](https://github.com/Cleraview/Clera-UI). From the repo root:
 
-# Install dependencies
+```sh
 pnpm install
+pnpm --filter @clera/storybook dev        # browse components on :6006
+pnpm --filter @clera/ui test              # jest
+pnpm --filter @clera/ui test:unit         # jest without the a11y tests
+pnpm --filter @clera/ui type-check
+pnpm --filter @clera/ui bundle            # build es, lib, types and css into dist/
+pnpm test:e2e:packed                      # test the packed tarball in a Next.js app
 ```
 
-#### 2. Run Dev Server
-To browse and develop components in isolation, run the dev server:
+The package is published from `dist/`. `scripts/generate-package.ts` writes the published `package.json`.
 
-```bash
-pnpm run dev
-```
-Then visit `http://localhost:6006` in your browser.
+## License
 
-## Testing
-This repository uses a hybrid testing strategy:
-
-#### 1. Jest (Unit & Integration Tests)
-Run all unit tests:
-```bash
-pnpm test
-```
-
-Run tests in watch mode:
-```bash
-pnpm run test:watch
-```
-
-Generate a coverage report:
-```bash
-pnpm run test:coverage
-```
-
-#### 2. Playwright (E2E & Visual Tests)
-#### Available Scripts
-
-| Script | Command |
-| --- | --- |
-| `pnpm install` | Enforces `pnpm` as the only package manager. |
-| `pnpm prepare` | Runs Husky to set up Git hooks. |
-| `pnpm clean-install` | Removes `node_modules`, caches, and lockfile, then reinstalls. |
-| `pnpm build` | Creates a static production build. |
-| `pnpm dev` | Starts the dev server on port 6006 without opening a browser. |
-| `pnpm doc:build` | Builds the project for Vercel production. |
-| `pnpm doc:deploy` | Builds and deploys the project to Vercel production. |
-| `pnpm lint` | Lints files in the `src` directory using ESLint/Next.js. |
-| `pnpm lint:fix` | Automatically fixes linting errors in the `src` directory. |
-| `pnpm test` | Runs all Jest unit tests. |
-| `pnpm test:watch` | Runs Jest in watch mode, re-running tests on file changes. |
-| `pnpm test:coverage` | Generates a test coverage report. |
-| `pnpm type-check` | Checks the project for TypeScript type errors without compiling. |
-
-## Deployment
-The Storybook static site is configured to be automatically deployed to Vercel. Any commits or pull requests pushed to the repository will trigger a new build and deployment via GitHub Actions.
+MIT

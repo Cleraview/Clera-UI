@@ -36,9 +36,9 @@
       "error": { "$value": "text-xs font-medium text-ds-destructive leading-4" }
     },
     "code": {
-      "lg": { "$value": "font-mono text-base text-ds-accent-violet bg-ds-neutral-subtle px-1.5 py-0.5 rounded-md" },
-      "md": { "$value": "font-mono text-sm text-ds-accent-violet bg-ds-neutral-subtle px-1 py-0.5 rounded-sm" },
-      "sm": { "$value": "font-mono text-xs text-ds-accent-violet bg-ds-neutral-subtle px-1 py-0 rounded-sm" }
+      "lg": { "$value": "font-mono text-base text-ds-accent-violet bg-ds-neutral px-1.5 py-0.5 rounded-md" },
+      "md": { "$value": "font-mono text-sm text-ds-accent-violet bg-ds-neutral px-1 py-0.5 rounded-sm" },
+      "sm": { "$value": "font-mono text-xs text-ds-accent-violet bg-ds-neutral px-1 py-0 rounded-sm" }
     },
     "link": {
       "default": { "$value": "font-medium text-ds-accent-blue underline-offset-4 hover:underline cursor-pointer" },

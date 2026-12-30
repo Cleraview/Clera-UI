@@ -3,7 +3,7 @@
 import { forwardRef, useId } from 'react'
 import * as ProgressPrimitive from '@radix-ui/react-progress'
 import { type VariantProps } from 'class-variance-authority'
-import { cn } from '@/utils/tailwind/tailwind'
+import { cn } from '@/utils/tailwind'
 import { styles } from './styles'
 import { defaultFormat, resolveProgress } from './shared'
 

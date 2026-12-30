@@ -47,7 +47,7 @@ export const docsSections: TreeNavSection[] = [
     label: 'Components',
     collapsible: true,
     items: [
-      { id: 'alert', label: 'Alert', href: '#alert' },
+      { id: 'banner', label: 'Banner', href: '#banner' },
       { id: 'button', label: 'Button', href: '#button' },
       {
         id: 'form',

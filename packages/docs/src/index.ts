@@ -17,6 +17,13 @@ export * from './blocks/changelog'
 export * from './blocks/landing'
 export * from './blocks/GuideSteps'
 export * from './contexts/canvas-preferences/CanvasPreferencesContext'
+export type {
+  CanvasOptionGroup,
+  CanvasParameters,
+  CanvasSelectOption,
+  CanvasStoryOption,
+  CanvasSwitchOption,
+} from './blocks/canvas/_utils/storyOptions'
 export * from './contexts/playground-preview/PlaygroundPreviewContext'
 export * from './contexts/doc-page/DocPageContext'
 export { readDocPage } from './utils/stories/docPage'

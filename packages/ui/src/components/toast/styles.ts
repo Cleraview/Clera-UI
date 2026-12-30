@@ -36,5 +36,13 @@ export const toastStyles = {
   title: 'text-body-md',
   description: 'text-body-md mt-space font-light',
   action: 'mt-2 text-body-md',
+  actionList: 'flex gap-space-xs',
+  actionListStacked: 'flex-col',
   close: 'p-0! ml-2 opacity-70 hover:opacity-100 transition cursor-pointer',
+  closeButton:
+    'ml-2 inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-current transition-colors hover:bg-current/10 active:bg-current/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current motion-reduce:transition-none [&_svg]:size-4',
+  sideAction: 'flex items-center text-body-md border-ds-default/20',
+  sideActionLeft: 'border-r pr-space-sm',
+  sideActionRight: 'border-l pl-space-sm',
+  actionRow: 'flex flex-wrap items-center gap-space-xs',
 }

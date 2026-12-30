@@ -5,7 +5,15 @@ import {
   CanvasPreferences,
   COMPACT_QUERY,
 } from '@/blocks/canvas/CanvasPreferences'
-import { CanvasPreferencesProvider } from '@/contexts/canvas-preferences/CanvasPreferencesContext'
+import {
+  CanvasPreferencesProvider,
+  useCanvasPreferences,
+} from '@/contexts/canvas-preferences/CanvasPreferencesContext'
+
+const Harness = () => {
+  const scope = useCanvasPreferences('canvas')
+  return <CanvasPreferences scope={scope} />
+}
 
 const mockScreen = (isCompact: boolean) => {
   window.matchMedia = jest.fn().mockImplementation((query: string) => ({
@@ -27,7 +35,7 @@ const flushFrames = () =>
 const renderPreferences = () =>
   render(
     <CanvasPreferencesProvider>
-      <CanvasPreferences />
+      <Harness />
     </CanvasPreferencesProvider>
   )
 

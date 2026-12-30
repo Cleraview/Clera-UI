@@ -8,7 +8,7 @@ import {
   RiCheckLine,
   RiFileCopyLine,
 } from 'react-icons/ri'
-import { cn } from '@/utils/tailwind/tailwind'
+import { cn } from '@/utils/tailwind'
 import { dedent } from '@/utils/dedent'
 import { useControllableState } from '@/hooks/utilities/use-controllable-state'
 import { useCopyToClipboard } from '@/hooks/clipboard/use-copy-to-clipboard'

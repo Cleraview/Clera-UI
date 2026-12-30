@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react'
 import { AnimatedNumber, Burst } from '@/components/animate'
 import { Tooltip } from '@/components/tooltip'
 import { useBurst } from '@/hooks/motion/use-burst'
-import { cn } from '@/utils/tailwind/tailwind'
+import { cn } from '@/utils/tailwind'
 import {
   usePresenceList,
   type PresenceProps,

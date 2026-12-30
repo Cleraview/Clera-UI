@@ -10,6 +10,8 @@ on:
       - packages/ui/public/**
       - packages/charts/src/**
       - packages/docs/src/**
+      - packages/editor/src/**
+      - packages/editor/scripts/**
       - packages/tokens/dist/**
       - pnpm-lock.yaml
       - .github/workflows/site.yaml
@@ -22,6 +24,8 @@ on:
       - packages/ui/public/**
       - packages/charts/src/**
       - packages/docs/src/**
+      - packages/editor/src/**
+      - packages/editor/scripts/**
       - packages/tokens/dist/**
       - pnpm-lock.yaml
       - .github/workflows/site.yaml

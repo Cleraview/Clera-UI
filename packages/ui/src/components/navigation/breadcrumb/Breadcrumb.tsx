@@ -2,7 +2,7 @@
 
 import { Fragment, forwardRef } from 'react'
 import { FiChevronRight, FiMoreHorizontal } from 'react-icons/fi'
-import { cn } from '@/utils/tailwind/tailwind'
+import { cn } from '@/utils/tailwind'
 import {
   Dropdown,
   DropdownMenuItem,

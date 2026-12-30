@@ -10,6 +10,7 @@ Clera is a pnpm + Turborepo monorepo for a React design system. Workspaces (`pnp
 - `@clera/charts` (`packages/charts`): chart components built on tree-shaken Apache ECharts.
 - `@clera/tokens` (`packages/tokens`): design tokens. JSON sources in `tokens/`, generated CSS in `dist/` (committed on purpose).
 - `@clera/assets` (`packages/assets`): private package with the illustrations shared by docs and the site (`src/illustrations/landing`, `src/illustrations/menu`, shared `_parts`). Consumed from source, imported as `@clera/assets/...`.
+- `@clera/editor` (`packages/editor`): private package with the docs playground editors (class name autocomplete in `src/components/class-input`, JSON editor in `src/components/json-editor`, their contexts and field helpers) plus the scripts that generate the playground data. Consumed from source. Docs imports it only through `@clera/editor` (`src/index.ts`), which exports just what docs uses.
 - `@clera/docs` (`packages/docs`): all Storybook documentation. Exported MDX building blocks (`DocsLayout`, `Canvas`, `DocInfo`, `PropsTable`, `TableOfContents`) plus the site pages (Overview, Components, Getting Started, Changelog, Foundations).
 - `@clera/config-jest` (`packages/configs/jest`): shared Jest base config.
 - `@clera/storybook` (`apps/storybook`): one Storybook that loads `packages/*/src/**/*.mdx` and `*.stories.*` from every package.
@@ -47,6 +48,8 @@ pnpm --filter @clera/tokens build                                   # regenerate
 pnpm --filter @clera/ui bundle                                      # full UI library build (es, cjs, types, css, umd)
 pnpm --filter @clera/ui test:unit                                   # ui tests without the *.a11y.test files
 pnpm --filter @clera/ui test:changed                                # only tests related to uncommitted changes
+pnpm --filter @clera/docs generate                                  # rebuild docs data in packages/docs/.generated (landing, changelog)
+pnpm --filter @clera/editor generate                                # rebuild playground data in packages/editor/.generated (class catalog, tailwind source)
 pnpm test:visual --story Components/Card --skip-build              # visual check for some stories only
 ```
 
@@ -76,7 +79,7 @@ Every package imports its own source via `@/` (e.g. `@/utils`), and it must reso
 
 Do not use `@/` to reach into another package. Chart MDX imports doc components from `@clera/docs`.
 
-Like `@clera/charts` below, `@clera/assets` uses its own `@assets/` alias instead of `@/` (tsconfig, its `jest.config.ts`, and `@assets` plus `@clera/assets` aliases in Storybook, the site and the docs and site Jest configs).
+Like `@clera/charts` below, `@clera/assets` uses its own `@assets/` alias instead of `@/` (tsconfig, its `jest.config.ts`, and `@assets` plus `@clera/assets` aliases in Storybook, the site and the docs and site Jest configs). `@clera/editor` does the same with `@editor/` (tsconfig and `jest.config.ts`, `@editor` plus `@clera/editor` aliases in Storybook, the site `next.config.mjs`, and the docs and site tsconfig and Jest configs). It reaches UI source through `@ui/`, and its `@/` points at `packages/ui/src` only so UI internals resolve.
 
 Exception: `@clera/charts` uses `@charts/` instead of `@/` (tsconfig, its `jest.config.ts`, and static `@charts` aliases in Storybook and the site), so apps that type-check charts source next to docs and ui do not mix up their `@/` paths. Source files under `packages/ui/src/hooks/` import each other and `src/utils` with relative paths for the same reason, because charts type-checks `@clera/ui/hooks` from source.
 
@@ -142,6 +145,21 @@ Accessibility is a requirement, not a follow-up. Every new component or feature,
 - its stories add nothing to `a11y-baseline.json`, and violations already listed for a component you touch get fixed in the same change,
 - its stories and MDX show accessible usage (real labels, named icon-only buttons) and the docs say what the consumer must provide.
 
+## Customization
+
+Every component in `@clera/ui` can be restyled by the consumer, part by part and in every state. Like accessibility, this is a requirement for new components and for changes to existing ones.
+
+- The root takes `className`. Every other visible part gets a `data-slot` and a key in a `classNames` prop typed `Partial<Record<<Name>Slot, string>>`.
+- Put a part's class on the element that draws the whole part, padding included, never on an inner wrapper.
+- Merge the consumer's class last with `cn` from `@/utils/tailwind`, so tailwind-merge drops the built-in class it replaces.
+- Never use `!important` (the `!` suffix) in component classes, it cannot be overridden.
+- Set inherited defaults such as text color and font once on the root and let parts inherit them. A part sets its own value only when it differs on purpose, like a subtle description or a disabled state.
+- Built-in state styles with compound selectors (`has-[…]`, `group-*`, `peer-*`, `[&…]`) go inside `:where()`, for example `[&:where(:has([data-slot=x]:hover))]:bg-…`, so a consumer's `hover:`, `focus-visible:` or `active:` class beats them. Plain variants like `hover:bg-…` need nothing, tailwind-merge replaces them.
+- Separators between repeated parts come from the parent (`divide-y`, `gap`), not from `first:` or `last:` on the part, so a border set on the part wins.
+- A component is only done when a test checks that every `classNames` key lands on its `data-slot` element, and that a consumer class wins over each built-in state style it adds.
+
+The docs playground compiles typed classes in the browser, so any Tailwind or token class works there. It fetches two generated files at runtime: `classCatalog.json` (autocomplete list) and `tailwindSource.json` (compiler input). They are never committed. The scripts live in `packages/editor/scripts`. Storybook writes the files to `packages/editor/.generated` through `@clera/editor generate`, the site writes them to `apps/site/public/playground` in its content build, and the editor and docs Jest runs rebuild them (`packages/editor/jest.globalSetup.mjs`) when `globals.css`, tokens or the scripts change.
+
 ## Code structure and readability
 
 Code must stay easy to read, maintain and find. These rules apply to every package and app, and to changes in existing files.
@@ -168,7 +186,31 @@ src/
 - Contexts and providers live in `src/contexts/<group>/` (`~/contexts/...` in the site, `@/contexts/...` in packages). A module that only stands in for a third party API (for example `apps/site/src/shims/storybook/blocks.tsx`) may re-export a context but does not define it.
 - Illustrations and image assets shared by the site and docs live in `@clera/assets` (`packages/assets`), not in `apps/site` or `packages/docs`. Live component previews and animated page scenes are page content and stay with their page.
 - Generic UI built for the site or docs goes in `@clera/ui`. The site keeps only content and site wiring.
-- Import a package's own files through its alias (`@/`, `~/` in the site, `@charts/` in charts), never with `../` chains.
+- Import a package's own files through its alias (`@/`, `~/` in the site, `@charts/` in charts), never with `../` chains. Files in the same folder or its subfolders use `./` (`./styles`, `./_utils`, `./BannerIconButton`), not the alias.
+- Import a folder through its `index.ts`, not the file inside it (`@/utils/tailwind`, not `@/utils/tailwind/tailwind`). `_utils/` folders get an `index.ts` that re-exports every helper, so they import in one line.
+
+### Import order
+
+Group imports in this order, one group after another:
+
+1. Packages: `react`, third party libraries, icons.
+2. Configs: shared config and constants, like `@/components/_core/element-config` or a feature's `./config`.
+3. Components: `@/components/...` and same-folder components like `./BannerIconButton`.
+4. Hooks, utils and libs: `@/hooks/...`, `@/utils/...`, `./_hooks/...`, `./_utils`.
+5. Types: `import type { ... } from './types'`.
+6. Styles: `./styles` and any other styles module, always the very last import.
+
+```ts
+import { forwardRef } from 'react'
+import { RiCloseLine } from 'react-icons/ri'
+import { elementVariants } from '@/components/_core/element-config'
+import { Button } from '@/components/button'
+import { BannerIconButton } from './BannerIconButton'
+import { cn } from '@/utils/tailwind'
+import { resolveBannerRole } from './_utils'
+import type { BannerProps } from './types'
+import { bannerStyles } from './styles'
+```
 
 ### Naming
 

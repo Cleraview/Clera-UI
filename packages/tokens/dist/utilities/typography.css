@@ -74,13 +74,13 @@
   @apply text-xs font-medium text-ds-destructive leading-4;
 }
 @utility text-code-lg {
-  @apply font-mono text-base text-ds-accent-violet bg-ds-neutral-subtle px-1.5 py-0.5 rounded-md;
+  @apply font-mono text-base text-ds-accent-violet bg-ds-neutral px-1.5 py-0.5 rounded-md;
 }
 @utility text-code-md {
-  @apply font-mono text-sm text-ds-accent-violet bg-ds-neutral-subtle px-1 py-0.5 rounded-sm;
+  @apply font-mono text-sm text-ds-accent-violet bg-ds-neutral px-1 py-0.5 rounded-sm;
 }
 @utility text-code-sm {
-  @apply font-mono text-xs text-ds-accent-violet bg-ds-neutral-subtle px-1 py-0 rounded-sm;
+  @apply font-mono text-xs text-ds-accent-violet bg-ds-neutral px-1 py-0 rounded-sm;
 }
 @utility text-link-default {
   @apply font-medium text-ds-accent-blue underline-offset-4 hover:underline cursor-pointer;

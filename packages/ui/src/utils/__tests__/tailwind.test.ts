@@ -115,4 +115,25 @@ describe('utils/tailwind (cn)', () => {
     const result2 = cn('dark:text-ds-default', 'dark:text-ds-default')
     expect((result2.match(/dark:text-ds-default/g) || []).length).toBe(1)
   })
+
+  describe('spacing tokens', () => {
+    it('lets a later padding replace a padding token', () => {
+      expect(cn('py-space-md', 'py-2')).toBe('py-2')
+      expect(cn('py-space-sm', 'py-space-lg')).toBe('py-space-lg')
+      expect(cn('px-space-md', 'px-0')).toBe('px-0')
+    })
+
+    it('lets a later margin or gap replace a spacing token', () => {
+      expect(cn('mt-space-sm', 'mt-4')).toBe('mt-4')
+      expect(cn('gap-space-sm', 'gap-gap-lg')).toBe('gap-gap-lg')
+    })
+
+    it('keeps padding on different sides', () => {
+      expect(cn('pt-space-sm', 'pb-space-md')).toBe('pt-space-sm pb-space-md')
+    })
+
+    it('leaves unknown values alone', () => {
+      expect(cn('p-space-huge', 'p-2')).toBe('p-space-huge p-2')
+    })
+  })
 })

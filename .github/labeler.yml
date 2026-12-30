@@ -13,6 +13,16 @@ package:docs:
     - any-glob-to-any-file:
       - 'packages/docs/**'
 
+package:editor:
+  - changed-files:
+    - any-glob-to-any-file:
+      - 'packages/editor/**'
+
+package:assets:
+  - changed-files:
+    - any-glob-to-any-file:
+      - 'packages/assets/**'
+
 package:tokens:
   - changed-files:
     - any-glob-to-any-file:
@@ -28,25 +38,10 @@ app:storybook:
     - any-glob-to-any-file:
       - 'apps/storybook/**'
 
-utils:
+app:site:
   - changed-files:
     - any-glob-to-any-file:
-      - 'packages/*/src/utils/**'
-
-style:
-  - changed-files:
-    - any-glob-to-any-file:
-      - '**/*.css'
-      - '**/*.scss'
-      - '**/*.sass'
-      - 'packages/*/src/styles/**'
-      - 'packages/tokens/**'
-
-tests:
-  - changed-files:
-    - any-glob-to-any-file:
-      - '**/__tests__/**'
-      - '**/*.test.{ts,tsx}'
+      - 'apps/site/**'
 
 config:
   - changed-files:
@@ -60,11 +55,6 @@ config:
       - 'packages/configs/**'
       - 'turbo.json'
       - 'pnpm-workspace.yaml'
-
-build:
-  - changed-files:
-    - any-glob-to-any-file:
-      - 'packages/*/scripts/**'
 
 docs:
   - changed-files:

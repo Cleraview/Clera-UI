@@ -1,0 +1,1 @@
+export { isToastTarget } from './isToastTarget'

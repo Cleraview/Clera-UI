@@ -1,0 +1,308 @@
+import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
+import * as CollapsibleGroupStories from "./CollapsibleGroup.stories"
+import { Canvas, CodeBlock, DocInfo, DocsLayout, DocTab, DocTabs, Playground, PropsTable, TableOfContents } from "@clera/docs"
+
+<Meta title="Components/Collapsible/Collapsible Group" of={CollapsibleGroupStories} />
+
+<DocTabs>
+# Collapsible Group
+
+Ties several collapsibles together so they share one open state, while you keep full control of the markup.
+
+<DocTab id="examples" label="Examples">
+<DocsLayout>
+  <div>
+    ## **Basic**
+    Give each `Collapsible` a unique `value` and wrap them in a group. Opening one section closes the others, and `dividers` draws a line between sections. Other children, like a toolbar, get no line.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={CollapsibleGroupStories.Basic} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { Collapsible, CollapsibleGroup } from '@clera/ui'
+
+          const SECTIONS = [
+            { value: 'region', title: 'Region', body: 'Where your data is stored and processed.' },
+            { value: 'retention', title: 'Retention', body: 'How long deleted items can be restored.' },
+            { value: 'audit', title: 'Audit log', body: 'Who can read the log, and how far back it goes.' },
+          ]
+
+          export const DataSettings: FC = () => {
+            return (
+              <CollapsibleGroup defaultValue="region" dividers>
+                {SECTIONS.map(section => (
+                  <Collapsible key={section.value} value={section.value} title={section.title} size="sm">
+                    <p className="text-ds-subtle">{section.body}</p>
+                  </Collapsible>
+                ))}
+              </CollapsibleGroup>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Density**
+    `density` sets the padding above and below every row at once, so the list fits the surface it sits on. Use `compact` in side panels and long lists, `balanced` on most pages and `spacious` for a short list that is the main thing on the page.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={CollapsibleGroupStories.Density} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          <CollapsibleGroup dividers density="compact">...</CollapsibleGroup>
+          <CollapsibleGroup dividers density="balanced">...</CollapsibleGroup>
+          <CollapsibleGroup dividers density="spacious">...</CollapsibleGroup>
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Expand All**
+    With `type="multiple"` several sections stay open. Call `useCollapsibleGroup` in any component inside the group to get `openAll` and `closeAll`.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={CollapsibleGroupStories.ExpandAll} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { Button, Collapsible, CollapsibleGroup, useCollapsibleGroup } from '@clera/ui'
+
+          const GroupToolbar: FC = () => {
+            const { openAll, closeAll } = useCollapsibleGroup()
+            return (
+              <div className="flex justify-end gap-space-xs">
+                <Button size="xs" variant="ghost" onClick={openAll}>Expand all</Button>
+                <Button size="xs" variant="ghost" onClick={closeAll}>Collapse all</Button>
+              </div>
+            )
+          }
+
+          export const DataSettings: FC = () => {
+            return (
+              <CollapsibleGroup type="multiple" dividers defaultValue={['region']}>
+                <GroupToolbar />
+                <Collapsible value="region" title="Region" size="sm">...</Collapsible>
+                <Collapsible value="retention" title="Retention" size="sm">...</Collapsible>
+              </CollapsibleGroup>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Custom Items**
+    Build your own disclosure with `useCollapsible({ value })` and it joins the group. Here a plan card with its own Details button shares one open state with two outlined collapsibles.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={CollapsibleGroupStories.CustomItems} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { Button, Collapsible, CollapsibleGroup } from '@clera/ui'
+          import { useCollapsible } from '@clera/ui/hooks'
+
+          const PlanCard: FC = () => {
+            const { isOpen, triggerProps, regionProps } = useCollapsible({ value: 'plan' })
+            return (
+              <div className="rounded-md border border-ds-default p-space-sm">
+                <Button size="xs" variant="outlineSecondary" {...triggerProps}>
+                  {isOpen ? 'Hide' : 'Details'}
+                </Button>
+                <p {...regionProps} className="data-[state=closed]:hidden">20 seats, 1 TB storage.</p>
+              </div>
+            )
+          }
+
+          export const Workspace: FC = () => {
+            return (
+              <CollapsibleGroup defaultValue="plan" className="gap-space-sm">
+                <PlanCard />
+                <Collapsible value="billing" title="Billing" variant="outline" size="sm">...</Collapsible>
+                <Collapsible value="members" title="Members" variant="outline" size="sm">...</Collapsible>
+              </CollapsibleGroup>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "basic", label: "Basic" },
+        { id: "density", label: "Density" },
+        { id: "expand-all", label: "Expand All" },
+        { id: "custom-items", label: "Custom Items" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    ## **Import**
+
+    <DocInfo importStatement={`import { CollapsibleGroup, useCollapsibleGroup } from '@clera/ui'`} sourcePath={`components/collapsible`} />
+
+    ## **API**
+
+    Every prop of the CollapsibleGroup component, with its type, default value and description. Other HTML attributes, like `id` and `aria-label`, and a `ref` go to the root `div`.
+    <PropsTable />
+
+    #### **useCollapsibleGroup**
+
+    Call it in any component inside a group. It throws outside one.
+
+    <CodeBlock language="ts" lineNumbers={false} code={`
+      const { value, isOpen, setOpen, openAll, closeAll } = useCollapsibleGroup()
+
+      value: string[]
+      isOpen: (value: string) => boolean
+      setOpen: (value: string, open: boolean) => void
+      openAll: () => void
+      closeAll: () => void
+    `} />
+
+    `value` lists the open sections. `openAll` only works with `type="multiple"`.
+
+    ## **Accessibility**
+
+    The group meets WCAG 2.2 AA in light and dark. Here is what it does for you and what you need to provide.
+
+    -   **Same as Collapsible**: Each trigger keeps its own heading, `aria-expanded` and `aria-controls`, and closed content is removed from the tab order and from screen readers.
+    -   **Regions**: With six sections or fewer, each content area is a region named by its trigger. With more, the regions are left out so the page does not fill up with landmarks.
+    -   **Keyboard**: Tab moves between triggers. There is no arrow key navigation, because the triggers can sit anywhere on the page. Use `Accordion` when people expect arrow keys in a stacked list.
+    -   **Custom items**: Spread `triggerProps` from `useCollapsible` on a real button, and give icon only buttons an `aria-label`.
+    -   **Name the group**: When there are several groups on a page, give each an `aria-label` so screen reader users can tell them apart.
+
+    ## **FAQ**
+
+    #### **How do I change the header?**
+
+    Every part of the header takes your own content. `title`, `description`, `icon` and `action` accept any node, so you can add a badge next to the title or a progress ring as the icon. Layout props do the rest: `size`, `iconAlign`, `indicatorPosition` and `indicator`.
+
+    To restyle a part, pass a class to its slot in `classNames`. The slots are `header`, `trigger`, `icon`, `title`, `description`, `indicator`, `action` and `content`. Your class wins over the default one, so spacing such as `py-2` or `px-space-lg` replaces the built in padding.
+
+    <CodeBlock language="tsx" code={`
+        <Collapsible
+          title={
+            <span className="flex items-center gap-2">
+              Billing
+              <Badge variant="warning">Action needed</Badge>
+            </span>
+          }
+          description="Card ending in 4242 expires soon"
+          classNames={{ header: 'py-2', title: 'text-heading-sm' }}
+        >
+          Update the card before the next invoice.
+        </Collapsible>
+      `} />
+
+    Each `Collapsible` in a group keeps these props. If you need a header with a completely different structure, build the section with `useCollapsible` and pass the same `value` so it still joins the group.
+
+    #### **What happens to `open` and `defaultOpen` on a section inside a group?**
+
+    They are ignored when the section has a `value`, because the group decides what is open. Set `value` or `defaultValue` on the group instead. A section without a `value` keeps its own state.
+
+    #### **Why does Expand all do nothing?**
+
+    `openAll` only works with `type="multiple"`, because a single group can only have one section open.
+
+    #### **When should I use Accordion instead?**
+
+    Use `Accordion` for a standard stacked list built from data, with arrow key navigation. Use a group when you need your own markup, a mix of components, or sections spread across a layout.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
+        {
+          id: "api",
+          label: "API",
+          children: [
+            { id: "usecollapsiblegroup", label: "useCollapsibleGroup" }
+          ]
+        },
+        { id: "accessibility", label: "Accessibility" },
+        { id: "faq", label: "FAQ" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use a group when several sections should open and close together but the markup is yours.
+
+    -   Settings cards spread across a grid where only one card is open at a time.
+    -   A side panel with sections that use `density="compact"`.
+    -   A mix of `Collapsible` sections and your own cards built with `useCollapsible`.
+
+    ## **When not to use**
+
+    -   A standard list of sections from data. Use `Accordion`, which also adds arrow key navigation.
+    -   One section on its own. Use `Collapsible`.
+    -   Content everyone needs to read. Show it on the page.
+
+    ## **Accordion, Collapsible or Group?**
+
+    | | Accordion | Collapsible | Collapsible Group |
+    | --- | --- | --- | --- |
+    | **What it is** | A list of sections built from an `items` array | One section on its own | Several sections with your own markup, sharing one state |
+    | **Open state** | `type="single"` or `"multiple"` | Open or closed | `type="single"` or `"multiple"` |
+    | **Keyboard** | Arrow keys, Home and End | Enter or Space | Tab between triggers, Enter or Space |
+    | **Good for** | FAQs, settings by topic, checklists | Advanced settings, long details | Cards in a grid, side panels, mixed content |
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        { id: "when-not-to-use", label: "When not to use" },
+        { id: "accordion-collapsible-or-group", label: "Accordion, Collapsible or Group?" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={CollapsibleGroupStories.Basic} />
+</DocTab>
+
+</DocTabs>

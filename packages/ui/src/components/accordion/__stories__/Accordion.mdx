@@ -1,0 +1,754 @@
+import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
+import * as AccordionStories from "./Accordion.stories"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { FewActionsPreview, HelpCenterScene, LongTitlesPreview, ManyActionsPreview, OptionalContentPreview, RequiredContentPreview, SettingsFormScene, ShortTitlesPreview } from "@/components/accordion/__stories__/accordionUsage"
+
+<Meta title="Components/Accordion" of={AccordionStories} />
+
+<DocTabs>
+# Accordion
+
+A stack of sections that open and close, so people can scan the titles and only read what they need.
+
+<DocTab id="examples" label="Examples">
+<DocsLayout>
+  <div>
+    ## **Basic**
+    A group of questions where one answer is open at a time. Each title is a heading and each answer is tied to its trigger.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AccordionStories.Basic} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { Accordion } from '@clera/ui'
+
+          const QUESTIONS = [
+            {
+              value: 'billing',
+              title: 'How does billing work?',
+              content: 'You are billed on the first day of each month for every active member.',
+            },
+            {
+              value: 'security',
+              title: 'Is my data safe?',
+              content: 'Data is encrypted in transit and at rest.',
+            },
+            {
+              value: 'cancel',
+              title: 'Can I cancel at any time?',
+              content: 'Yes. Your plan stays active until the end of the billing period.',
+            },
+          ]
+
+          export const FaqAccordion: FC = () => {
+            return <Accordion items={QUESTIONS} defaultValue="billing" />
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Multiple**
+    Set `type="multiple"` to let several sections stay open, for example when people compare answers.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AccordionStories.Multiple} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { Accordion } from '@clera/ui'
+          import { QUESTIONS } from './questions'
+
+          export const CompareAccordion: FC = () => {
+            return (
+              <Accordion
+                type="multiple"
+                items={QUESTIONS}
+                defaultValue={['billing', 'security']}
+              />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Variants**
+    `outline` groups sections in one box, `separated` gives each section its own box, `filled` uses soft fills with no borders and `ghost` only draws lines, so it fits inside cards and side panels.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AccordionStories.Variants} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { Accordion } from '@clera/ui'
+          import { QUESTIONS } from './questions'
+
+          export const AccordionVariants: FC = () => {
+            return (
+              <div className="flex flex-col gap-space-xl">
+                <Accordion variant="outline" items={QUESTIONS} />
+                <Accordion variant="separated" items={QUESTIONS} />
+                <Accordion variant="filled" items={QUESTIONS} />
+                <Accordion variant="ghost" items={QUESTIONS} />
+              </div>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Filled**
+    Combine `variant="filled"`, `contentStyle="inset"` and `indicator="plus"` for soft cards. Closed sections sit on a muted fill and the open one lifts onto a raised surface, with the answer in its own panel.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AccordionStories.Filled} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { Accordion } from '@clera/ui'
+          import { QUESTIONS } from './questions'
+
+          export const SoftAccordion: FC = () => {
+            return (
+              <Accordion
+                variant="filled"
+                contentStyle="inset"
+                indicator="plus"
+                items={QUESTIONS}
+                defaultValue="billing"
+              />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Checklist**
+    A setup checklist with a status `icon` on each step and a `Badge` as the `action`. The content lines up with the title, not the icon.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AccordionStories.Checklist} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { RiCheckboxCircleFill, RiLoader2Line } from 'react-icons/ri'
+          import { Accordion, Badge } from '@clera/ui'
+
+          export const SetupChecklist: FC = () => {
+            return (
+              <Accordion
+                size="sm"
+                defaultValue="app"
+                items={[
+                  {
+                    value: 'products',
+                    title: 'Add products',
+                    icon: <RiCheckboxCircleFill className="text-ds-success" />,
+                    content: 'Your first 12 products are live in the store.',
+                    action: <Badge variant="success" size="sm">Ready</Badge>,
+                  },
+                  {
+                    value: 'app',
+                    title: 'Get the point of sale app',
+                    icon: <RiLoader2Line />,
+                    content: 'Scan the QR code or send yourself a link to get the app.',
+                  },
+                ]}
+              />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Sizes**
+    Use `sm` in dense panels and `lg` for a help page where the questions are the main content.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AccordionStories.Sizes} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { Accordion } from '@clera/ui'
+          import { QUESTIONS } from './questions'
+
+          export const AccordionSizes: FC = () => {
+            return (
+              <div className="flex flex-col gap-space-xl">
+                <Accordion size="sm" items={QUESTIONS} />
+                <Accordion size="md" items={QUESTIONS} />
+                <Accordion size="lg" items={QUESTIONS} />
+              </div>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **With Description and Icon**
+    Add a `description` and an `icon` to an item to help people find the right section before they open it. The icon, the action and the indicator line up with the title. Set `iconAlign="center"` to center them on the whole header instead.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AccordionStories.WithDescriptionAndIcon} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { RiBankCardLine, RiLockLine, RiTeamLine } from 'react-icons/ri'
+          import { Accordion } from '@clera/ui'
+
+          export const SettingsAccordion: FC = () => {
+            return (
+              <Accordion
+                variant="separated"
+                items={[
+                  {
+                    value: 'billing',
+                    title: 'Billing',
+                    description: 'Plans, invoices and refunds',
+                    icon: <RiBankCardLine />,
+                    content: 'Billed monthly for every active member.',
+                  },
+                  {
+                    value: 'members',
+                    title: 'Members',
+                    description: 'Invites, roles and seats',
+                    icon: <RiTeamLine />,
+                    content: 'Admins can invite people and change roles.',
+                  },
+                  {
+                    value: 'security',
+                    title: 'Security',
+                    description: 'Sign-in and data protection',
+                    icon: <RiLockLine />,
+                    content: 'Turn on single sign-on and two-step verification.',
+                  },
+                ]}
+              />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **With Action**
+    An `action` sits next to the trigger, not inside it, so it stays a separate button for keyboard and screen reader users.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AccordionStories.WithAction} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { RiTimeLine } from 'react-icons/ri'
+          import { Accordion, Button } from '@clera/ui'
+
+          export const BackupAccordion: FC = () => {
+            return (
+              <Accordion
+                items={[
+                  {
+                    value: 'schedule',
+                    title: 'Backup schedule',
+                    description: 'Every day at 23:00',
+                    icon: <RiTimeLine />,
+                    content: 'Backups keep the last 30 days.',
+                    action: (
+                      <Button size="xs" variant="outlineSecondary">
+                        Edit
+                      </Button>
+                    ),
+                  },
+                ]}
+              />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **With Many Actions**
+    When the title and the `action` do not fit on one line, the action moves below the title and lines up with it. Buttons inside it wrap onto more lines instead of squeezing the title.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AccordionStories.WithManyActions} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { RiCloudLine } from 'react-icons/ri'
+          import { Accordion, Button } from '@clera/ui'
+
+          const DEPLOY_ACTIONS = ['Logs', 'Redeploy', 'Roll back', 'Promote']
+
+          export const DeploysAccordion: FC = () => {
+            return (
+              <Accordion
+                defaultValue="production"
+                items={[
+                  {
+                    value: 'production',
+                    title: 'Production',
+                    description: 'Deployed 2 hours ago from main',
+                    icon: <RiCloudLine />,
+                    content: 'Build 1482 is live on every region.',
+                    action: DEPLOY_ACTIONS.map(label => (
+                      <Button key={label} size="xs" variant="outlineSecondary">
+                        {label}
+                      </Button>
+                    )),
+                  },
+                ]}
+              />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Chevron Start**
+    Set `indicatorPosition="start"` to put the chevron before the title, like a tree. It points right when closed and down when open.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AccordionStories.ChevronStart} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { Accordion } from '@clera/ui'
+          import { QUESTIONS } from './questions'
+
+          export const TreeStyleAccordion: FC = () => {
+            return <Accordion variant="ghost" indicatorPosition="start" items={QUESTIONS} />
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Custom Indicator**
+    Pass a function to `indicator` to draw each state yourself, here a plus that becomes a minus. A node like your own icon, an `img` or an `svg` turns like the chevron instead.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AccordionStories.CustomIndicator} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { RiAddLine, RiSubtractLine } from 'react-icons/ri'
+          import { Accordion } from '@clera/ui'
+          import { QUESTIONS } from './questions'
+
+          export const PlusMinusAccordion: FC = () => {
+            return (
+              <Accordion
+                variant="separated"
+                defaultValue="billing"
+                items={QUESTIONS}
+                indicator={({ isOpen }) => (isOpen ? <RiSubtractLine /> : <RiAddLine />)}
+              />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Disabled**
+    Set `disabled` on an item to keep it closed and skip it with the keyboard, or on the accordion to disable every section.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AccordionStories.Disabled} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { Accordion } from '@clera/ui'
+
+          export const PlansAccordion: FC = () => {
+            return (
+              <Accordion
+                items={[
+                  { value: 'billing', title: 'How does billing work?', content: 'Billed monthly.' },
+                  { value: 'legacy', title: 'Legacy plans', content: 'Retired in 2025.', disabled: true },
+                ]}
+              />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Controlled**
+    Control the open section with `value` and `onValueChange`, for example to open an answer from a link or to remember it in the URL.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AccordionStories.Controlled} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import { useState, type FC } from 'react'
+          import { Accordion, Button } from '@clera/ui'
+          import { QUESTIONS } from './questions'
+
+          export const ControlledAccordion: FC = () => {
+            const [value, setValue] = useState('billing')
+
+            return (
+              <div className="flex flex-col gap-space-md">
+                <Button size="sm" variant="outlineSecondary" onClick={() => setValue('cancel')}>
+                  Open cancellation
+                </Button>
+                <Accordion items={QUESTIONS} value={value} onValueChange={setValue} />
+              </div>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Custom Sections**
+    Use `classNames` to style one part without touching the rest. Here each section has a sunken surface, the title uses a heading size and the content is smaller and lighter.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AccordionStories.CustomSections} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { Accordion } from '@clera/ui'
+          import { SETTINGS } from './settings'
+
+          export const CustomAccordion: FC = () => {
+            return (
+              <Accordion
+                items={SETTINGS}
+                defaultValue="billing"
+                classNames={{
+                  item: 'bg-ds-elevation-surface-sunken',
+                  title: 'text-heading-xs',
+                  content: 'text-body-sm text-ds-subtle',
+                }}
+              />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "basic", label: "Basic" },
+        { id: "multiple", label: "Multiple" },
+        { id: "variants", label: "Variants" },
+        { id: "filled", label: "Filled" },
+        { id: "checklist", label: "Checklist" },
+        { id: "sizes", label: "Sizes" },
+        { id: "with-description-and-icon", label: "With Description and Icon" },
+        { id: "with-action", label: "With Action" },
+        { id: "with-many-actions", label: "With Many Actions" },
+        { id: "chevron-start", label: "Chevron Start" },
+        { id: "custom-indicator", label: "Custom Indicator" },
+        { id: "disabled", label: "Disabled" },
+        { id: "controlled", label: "Controlled" },
+        { id: "custom-sections", label: "Custom Sections" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    ## **Import**
+
+    <DocInfo importStatement={`import { Accordion } from '@clera/ui'`} sourcePath={`components/accordion`} />
+
+    ## **API**
+
+    Every prop of the Accordion component, with its type, default value and description. Other HTML attributes, like `id` and `data-*`, and a `ref` go to the root element.
+    <PropsTable />
+
+    #### **AccordionItem**
+    <CodeBlock language="ts" lineNumbers={false} code={`
+      interface AccordionItem {
+        value: string
+        title: ReactNode
+        content: ReactNode
+        description?: ReactNode
+        icon?: ReactNode
+        action?: ReactNode
+        indicator?: 'chevron' | 'plus' | ReactNode | ((state: { isOpen: boolean }) => ReactNode)
+        disabled?: boolean
+      }
+    `} />
+
+    #### **AccordionSlot**
+    <CodeBlock language="ts" lineNumbers={false} code={`
+      type AccordionSlot =
+        | 'item'
+        | 'header'
+        | 'trigger'
+        | 'icon'
+        | 'title'
+        | 'description'
+        | 'indicator'
+        | 'action'
+        | 'content'
+    `} />
+
+    ## **Accessibility**
+
+    The accordion meets WCAG 2.2 AA in light and dark. Here is what it does for you and what you need to provide.
+
+    -  **Headings**: Each trigger is a button inside a heading, so screen reader users can jump between sections. Set `headingLevel` to the level that fits your page, one below the heading above the accordion.
+    -  **State**: Each trigger has `aria-expanded` and `aria-controls` pointing at its content. With six sections or fewer, each content area is a region named by its trigger. With more, the regions are left out so the page does not fill up with landmarks.
+    -  **Keyboard**: Tab moves into the accordion, Enter or Space opens and closes a section, the arrow keys move between triggers and Home and End jump to the first and last one. Disabled sections are skipped.
+    -  **Closed content**: Content that is closed is removed from the tab order and from screen readers, so nobody lands on a link they cannot see.
+    -  **Motion**: Sections fold with a short height and fade animation, which is turned off when reduced motion is on.
+    -  **Actions**: An `action` sits next to the trigger, never inside it, because a button inside a button does not work for keyboard and screen reader users. Give icon-only actions an `aria-label`.
+    -  **Icons**: Item icons and the indicator are hidden from screen readers, because the title carries the meaning and the trigger already says whether it is open. Give a custom indicator image `alt=""`.
+    -  **Surfaces**: `filled` and `contentStyle="inset"` use elevation tokens, so text keeps at least 4.5:1 contrast on every fill in light and dark.
+
+    ## **FAQ**
+
+    #### **How do I open a section from a link?**
+
+    Control it with `value` and read the value from the URL, for example a hash like `#billing`.
+
+    <CodeBlock language="tsx" code={`
+        const [value, setValue] = useState(() => window.location.hash.slice(1))
+
+        <Accordion items={QUESTIONS} value={value} onValueChange={setValue} />
+      `} />
+
+    #### **How do I change the header?**
+
+    `title`, `description` and `icon` take any React node, and `action` takes anything that sits next to the trigger, like a badge or a progress bar. Style each part with `classNames`, and use `iconAlign` to line the icon, action and indicator up with the title or center them.
+
+    <CodeBlock language="tsx" code={`
+        <Accordion
+          items={ITEMS}
+          iconAlign="center"
+          classNames={{ title: 'text-heading-xs', description: 'text-body-md' }}
+        />
+      `} />
+
+    #### **Can I use my own indicator?**
+
+    Yes. Pass your own icon, `img` or `svg` and it is sized to match and turns like the chevron when a section opens. Draw it pointing right with `indicatorPosition="start"` and pointing down at the end. To show something different per state, pass a function that gets `{ isOpen }`. Set `indicator` on an item to change only that section.
+
+    <CodeBlock language="tsx" code={`
+        <Accordion items={ITEMS} indicator={<img src="/arrow.svg" alt="" />} />
+
+        <Accordion
+          items={ITEMS}
+          indicator={({ isOpen }) => (isOpen ? <RiSubtractLine /> : <RiAddLine />)}
+        />
+      `} />
+
+    #### **Can people close every section?**
+
+    Yes, by default. Set `collapsible={false}` with `type="single"` to keep one section open at all times.
+
+    #### **When should I use Collapsible instead?**
+
+    Use `Collapsible` for one section on its own, like advanced settings in a form. Use `Accordion` for a group of related sections.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
+        {
+          id: "api",
+          label: "API",
+          children: [
+            { id: "accordionitem", label: "AccordionItem" },
+            { id: "accordionslot", label: "AccordionSlot" }
+          ]
+        },
+        { id: "accessibility", label: "Accessibility" },
+        { id: "faq", label: "FAQ" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use an accordion when a page has several related sections and most people only need one or two of them.
+
+    -   Questions and answers on a help page.
+    -   Groups of settings that people change now and then.
+    -   Details that support a summary, like the line items of an invoice.
+
+    ## **Where it fits**
+
+    ### **Help page**
+
+    <UsageScene label="Help center" title="Help page" description="Questions as headings, with one answer open at a time.">
+      <HelpCenterScene />
+    </UsageScene>
+
+    ### **Optional settings**
+
+    <UsageScene label="Settings" title="Optional settings" description="A single Collapsible keeps rarely used fields out of the way until someone needs them.">
+      <SettingsFormScene />
+    </UsageScene>
+
+    ## **When not to use**
+
+    -   Content everyone needs to read. Show it on the page.
+    -   Views at the same level that people switch between. Use `Tabs`.
+    -   Steps that must happen in order. Use a stepper or separate pages.
+
+    ## **Accordion or Collapsible?**
+
+    Both show and hide content. Pick by how many sections you have and whether they belong together.
+
+    | | Accordion | Collapsible | Collapsible Group |
+    | --- | --- | --- | --- |
+    | **What it is** | A group of related sections built from an `items` array | One section on its own | Several sections with your own markup, sharing one state |
+    | **Open state** | One at a time with `type="single"`, or several with `type="multiple"` | Open or closed | Same as Accordion |
+    | **Keyboard** | Arrow keys move between triggers, Home and End jump to the ends | Enter or Space opens and closes it | Tab between triggers, Enter or Space |
+    | **Good for** | FAQs, settings grouped by topic, setup checklists, filter groups | Advanced settings, long details, a progress card people can fold away | Cards in a grid, side panels, a mix of collapsibles and your own cards |
+
+    If you are about to stack several Collapsibles, use one Accordion instead. People get arrow key navigation and the sections stay in sync. When the sections need your own markup or sit apart in a layout, wrap them in a `CollapsibleGroup`.
+
+    ## **Do and Don't**
+
+    ### **Keep titles short**
+
+    <DoDont>
+      <Do caption="Short titles that say what is inside, so people can scan them.">
+        <ShortTitlesPreview />
+      </Do>
+      <Dont caption="Long titles that read like the answer. People have to read every one to find what they need.">
+        <LongTitlesPreview />
+      </Dont>
+    </DoDont>
+
+    ### **Keep actions to one or two**
+
+    <DoDont>
+      <Do caption="One main action, with the rest in a More actions menu.">
+        <FewActionsPreview />
+      </Do>
+      <Dont caption="A row of buttons in every header. It is hard to scan and adds a stop for each button when people press Tab.">
+        <ManyActionsPreview />
+      </Dont>
+    </DoDont>
+
+    ### **Only hide what is optional**
+
+    <DoDont>
+      <Do caption="Fold away fields that most people can skip.">
+        <OptionalContentPreview />
+      </Do>
+      <Dont caption="Hide required fields. People miss them and the form fails.">
+        <RequiredContentPreview />
+      </Dont>
+    </DoDont>
+
+    ## **Guidelines**
+
+    ### **Content**
+
+    -   Write titles as short labels or questions people would ask.
+    -   Keep each section about one topic.
+    -   Open the most useful section by default when one stands out.
+
+    ### **Behavior**
+
+    -   Use `type="single"` for answers people read one at a time, and `type="multiple"` when they compare sections.
+    -   Keep sections closed when the page loads, unless one is clearly the most important.
+    -   Do not put an accordion inside another accordion.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "help-page", label: "Help page" },
+            { id: "optional-settings", label: "Optional settings" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        { id: "accordion-or-collapsible", label: "Accordion or Collapsible?" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "keep-titles-short", label: "Keep titles short" },
+            { id: "keep-actions-to-one-or-two", label: "Keep actions to one or two" },
+            { id: "only-hide-what-is-optional", label: "Only hide what is optional" }
+          ]
+        },
+        {
+          id: "guidelines",
+          label: "Guidelines",
+          children: [
+            { id: "content", label: "Content" },
+            { id: "behavior", label: "Behavior" }
+          ]
+        }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={AccordionStories.Basic} />
+</DocTab>
+
+</DocTabs>

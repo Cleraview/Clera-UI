@@ -9,7 +9,7 @@ import {
   useState,
 } from 'react'
 import { FiUploadCloud } from 'react-icons/fi'
-import { cn } from '@/utils/tailwind/tailwind'
+import { cn } from '@/utils/tailwind'
 import {
   AttachmentGroup,
   type AttachmentGroupItem,

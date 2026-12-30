@@ -1,7 +1,7 @@
 'use client'
 
 import { forwardRef } from 'react'
-import { cn } from '@/utils/tailwind/tailwind'
+import { cn } from '@/utils/tailwind'
 import { partStyles as styles } from './styles'
 
 export interface BubbleLinkPreviewProps extends Omit<

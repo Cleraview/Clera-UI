@@ -2,7 +2,7 @@
 
 import { forwardRef, useState } from 'react'
 import { FiUser } from 'react-icons/fi'
-import { cn } from '@/utils/tailwind/tailwind'
+import { cn } from '@/utils/tailwind'
 import { styles } from './styles'
 import { useAvatarGroup } from './context'
 import { colorFromName, getInitials, type AvatarColor } from './utils'

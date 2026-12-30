@@ -14,3 +14,12 @@ export const preferencesTrigger =
 
 export const preferenceHeading =
   'mb-space-xs text-label-md font-semibold text-ds-default'
+
+export const preferenceSection =
+  'flex flex-col gap-space-md border-t border-ds-default pt-space-md'
+
+export const canvasPreview =
+  'flex min-h-32 items-center justify-center overflow-x-auto text-ds-default'
+
+export const reloadSpin =
+  'motion-safe:animate-[spin_var(--duration-ds-slow)_ease-in-out_1]'

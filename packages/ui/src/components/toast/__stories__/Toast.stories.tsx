@@ -1,17 +1,27 @@
-import type { Meta, StoryObj } from '@storybook/nextjs'
-import { action } from 'storybook/actions'
+import { createElement, useState } from 'react'
 import { AiOutlineInfoCircle } from 'react-icons/ai'
 import { MdCheckCircle, MdErrorOutline } from 'react-icons/md'
-import { Toast } from '../Toast'
-import { Button } from '@/components/button'
+import { Toaster as SonnerRawToaster, toast as sonnerRawToast } from 'sonner'
+import { action } from 'storybook/actions'
 import { elementVariantKeys } from '@/components/_core/element-config'
+import { Button } from '@/components/button'
 import {
   customToast as toast,
   SonnerToaster,
+  Toast,
   type ToastPosition,
+  type ToastSlot,
 } from '@/components/toast'
-import { createElement, useState } from 'react'
-import { Toaster as SonnerRawToaster, toast as sonnerRawToast } from 'sonner'
+import type { Meta, StoryObj } from '@storybook/nextjs'
+
+const TOAST_SLOTS: ToastSlot[] = [
+  'icon',
+  'content',
+  'title',
+  'description',
+  'action',
+  'close',
+]
 
 const positionOptions: ToastPosition[] = [
   'top-left',
@@ -32,8 +42,8 @@ const meta: Meta<ToastStoryArgs> = {
   parameters: {
     related: [
       {
-        title: 'Components/Alert',
-        text: 'For a message that stays on the page, use an {alert}.',
+        title: 'Components/Banner',
+        text: 'For a message that stays on the page, use a {banner}.',
       },
       {
         title: 'Components/Dialog/Alert Dialog',
@@ -113,10 +123,37 @@ const meta: Meta<ToastStoryArgs> = {
     closable: {
       control: 'boolean',
       description:
-        'When true, renders a close button that dismisses the toast.',
+        'Shows a close button. Pass `true` for the default "Close" label, or `{ label, icon }` to name it for its context and swap the icon.',
       table: {
-        type: { summary: 'boolean' },
+        type: { summary: 'boolean | { label?: string; icon?: ReactNode }' },
         defaultValue: { summary: 'false' },
+      },
+    },
+    button: {
+      control: false,
+      description:
+        'A secondary button rendered next to `action`. It runs `onClick` and, inside `customToast`, closes the toast.',
+      table: {
+        type: { summary: '{ label: string; onClick?: () => void }' },
+        defaultValue: { summary: 'undefined' },
+      },
+    },
+    actionPlacement: {
+      control: { type: 'radio' },
+      options: ['bottom', 'left', 'right'],
+      description: 'Where the action and button sit relative to the message.',
+      table: {
+        type: { summary: "'bottom' | 'left' | 'right'" },
+        defaultValue: { summary: 'bottom' },
+      },
+    },
+    classNames: {
+      control: 'object',
+      description:
+        'Extra classes for each part: `icon`, `content`, `title`, `description`, `action` and `close`. Use `ds-*` token classes so light and dark keep working.',
+      table: {
+        type: { summary: 'Partial<Record<ToastSlot, string>>' },
+        defaultValue: { summary: '{}' },
       },
     },
     onClose: {
@@ -535,13 +572,47 @@ const toastCode = (args: Record<string, unknown>) => {
   ].join('\n')
 }
 
+export const CustomParts: Story = {
+  render: args => (
+    <div className="space-y-4">
+      <Button
+        variant="outlineLight"
+        onClick={() =>
+          toast('Draft saved', {
+            description: 'Your changes are stored on this device.',
+            icon: <MdCheckCircle aria-hidden />,
+            variant: 'success',
+            position: args.position,
+            button: { label: 'View draft' },
+            closable: { label: 'Dismiss draft message' },
+            classNames: {
+              title: 'text-heading-sm',
+              description: 'text-body-sm',
+            },
+          })
+        }
+      >
+        Show customized toast
+      </Button>
+      <SonnerToaster position={args.position} />
+    </div>
+  ),
+}
+
 export const Playground: Story = {
   parameters: {
-    playground: { code: { template: toastCode } },
+    playground: {
+      code: { template: toastCode },
+      fields: {
+        classNames: { $keys: { options: TOAST_SLOTS, strict: true } },
+      },
+    },
   },
   argTypes: {
     rounded: { table: { disable: true } },
     action: { table: { disable: true } },
+    button: { table: { disable: true } },
+    actionPlacement: { table: { disable: true } },
     onClose: { table: { disable: true } },
     afterClose: { table: { disable: true } },
     className: { table: { disable: true } },
@@ -557,6 +628,8 @@ export const Playground: Story = {
             icon: args.icon,
             variant: args.variant,
             closable: args.closable,
+            classNames: args.classNames,
+            actionPlacement: args.actionPlacement,
             position: args.position,
             duration: 5000,
           })

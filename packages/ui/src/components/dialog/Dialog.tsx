@@ -4,13 +4,14 @@ import React from 'react'
 import * as DialogPrimitive from '@radix-ui/react-dialog'
 import { FiX } from 'react-icons/fi'
 import { cn } from '@/utils/tailwind'
+import { isToastTarget } from './_utils'
 import * as styles from './styles'
 
 export type DialogProps = {
   open: boolean
   onOpenChange: (open: boolean) => void
   title?: string
-  description?: string
+  description?: React.ReactNode
   children: React.ReactNode
   size?: 'sm' | 'md' | 'lg' | 'xl' | 'full'
   position?: 'center' | 'top' | 'bottom'
@@ -75,8 +76,8 @@ const Dialog: React.FC<DialogProps> & DialogSubcomponents = ({
           onOpenAutoFocus={onOpenAutoFocus}
           onKeyDown={onKeyDown}
           {...(description ? {} : { 'aria-describedby': undefined })}
-          onInteractOutside={e => {
-            if (loading) e.preventDefault()
+          onInteractOutside={event => {
+            if (loading || isToastTarget(event.target)) event.preventDefault()
           }}
           onEscapeKeyDown={e => {
             if (loading) e.preventDefault()
@@ -100,11 +101,18 @@ const Dialog: React.FC<DialogProps> & DialogSubcomponents = ({
               className={cn(styles.header, headerClassName)}
               style={headerStyle}
             >
-              {title && !hideTitle && (
-                <DialogPrimitive.Title className={styles.title}>
-                  {title}
-                </DialogPrimitive.Title>
-              )}
+              <div className={styles.headerText}>
+                {title && !hideTitle && (
+                  <DialogPrimitive.Title className={styles.title}>
+                    {title}
+                  </DialogPrimitive.Title>
+                )}
+                {description && (
+                  <DialogPrimitive.Description className={styles.description}>
+                    {description}
+                  </DialogPrimitive.Description>
+                )}
+              </div>
               {showCloseButton && (
                 <DialogPrimitive.Close asChild>
                   <button
@@ -118,8 +126,10 @@ const Dialog: React.FC<DialogProps> & DialogSubcomponents = ({
               )}
             </div>
           )}
-          {description && (
-            <DialogPrimitive.Description className={styles.description}>
+          {description && !showHeader && (
+            <DialogPrimitive.Description
+              className={cn(styles.description, styles.standaloneDescription)}
+            >
               {description}
             </DialogPrimitive.Description>
           )}

@@ -2,7 +2,7 @@
 
 import { forwardRef, useState } from 'react'
 import { FiPlay } from 'react-icons/fi'
-import { cn } from '@/utils/tailwind/tailwind'
+import { cn } from '@/utils/tailwind'
 import { partStyles as styles } from './styles'
 import { formatDuration } from './utils'
 

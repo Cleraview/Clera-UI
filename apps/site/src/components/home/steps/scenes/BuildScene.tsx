@@ -229,7 +229,7 @@ const ProjectDialog: React.FC<{ state: BuildState }> = ({ state }) => (
           className={cn(
             'flex h-9 items-center rounded-md border px-space-sm text-body-sm text-ds-default',
             state.focus === 'name'
-              ? 'border-ds-focused ring-2 ring-ds-focused/30'
+              ? 'border-ds-focused ring-2 ring-(--border-color-ds-focused)/30'
               : 'border-ds-input'
           )}
         >

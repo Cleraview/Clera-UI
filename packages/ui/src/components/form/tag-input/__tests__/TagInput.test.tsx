@@ -24,6 +24,15 @@ const frameworks: TagInputOption[] = [
 ]
 
 describe('components/form/TagInput', () => {
+  it('hides the label from view but keeps it as the name', () => {
+    render(<TagInput label="Topics" hideLabel placeholder="Add a topic" />)
+    const input = screen.getByLabelText('Topics')
+    const [labelText, ...outlineTexts] = screen.getAllByText('Topics')
+    expect(labelText).toHaveClass('sr-only')
+    expect(outlineTexts).toHaveLength(0)
+    expect(input).toHaveClass('placeholder:text-ds-subtlest')
+  })
+
   it('adds a tag on Enter and on comma', async () => {
     const onChange = jest.fn()
     render(<TagInput label="Topics" onChange={onChange} />)

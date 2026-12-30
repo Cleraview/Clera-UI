@@ -10,6 +10,8 @@ import type { Config } from 'jest'
 export const baseConfig: Config = {
   preset: 'ts-jest/presets/default-esm',
   clearMocks: true,
+  maxWorkers: '50%',
+  testTimeout: 15000,
   collectCoverage: false,
   coverageDirectory: 'coverage',
   coverageProvider: 'v8',

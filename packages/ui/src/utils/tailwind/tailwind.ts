@@ -1,8 +1,15 @@
 import { clsx, type ClassValue } from 'clsx'
 import { extendTailwindMerge } from 'tailwind-merge'
 
+const SPACING_TOKEN = /^(space|gap)-(xs|sm|md|lg|xl|[2-4]xl)$/
+
+const isSpacingToken = (value: string) => SPACING_TOKEN.test(value)
+
 const twMerge = extendTailwindMerge<string, string>({
   extend: {
+    theme: {
+      spacing: [isSpacingToken],
+    },
     classGroups: {
       'text-color': [
         { text: [(value: string) => String(value).startsWith('ds-')] },

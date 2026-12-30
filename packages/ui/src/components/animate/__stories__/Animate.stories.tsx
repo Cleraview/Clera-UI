@@ -5,7 +5,7 @@ import { FiHeart } from 'react-icons/fi'
 import { MdRefresh } from 'react-icons/md'
 import { Button } from '@/components/button'
 import { useBurst } from '@/hooks/motion/use-burst'
-import { cn } from '@/utils/tailwind/tailwind'
+import { cn } from '@/utils/tailwind'
 import {
   ANIMATE_PRESETS,
   Animate,

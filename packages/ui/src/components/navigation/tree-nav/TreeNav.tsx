@@ -2,7 +2,7 @@
 
 import { forwardRef, useEffect, useId, useMemo } from 'react'
 import { FiChevronRight } from 'react-icons/fi'
-import { cn } from '@/utils/tailwind/tailwind'
+import { cn } from '@/utils/tailwind'
 import { useControllableState } from '@/hooks/utilities/use-controllable-state'
 import { styles } from './styles'
 import { findTrail, normalizeHref } from './utils'

@@ -1,7 +1,7 @@
 'use client'
 
 import { Children, forwardRef, isValidElement, useMemo } from 'react'
-import { cn } from '@/utils/tailwind/tailwind'
+import { cn } from '@/utils/tailwind'
 import type {
   BubbleAvatarAlign,
   BubblePosition,

@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import React from 'react'
 import { FiArrowRight } from 'react-icons/fi'
-import { Alert } from '@clera/ui'
+import { Banner } from '@clera/ui'
 import { SITE_NOTICES } from '@clera/docs/config/siteNotices'
 import {
   noticesForSlot,
@@ -79,8 +79,8 @@ export const AnnouncementBar: React.FC = () => {
     ) : undefined
 
   return (
-    <Alert
-      banner
+    <Banner
+      fullWidth
       variant="secondary"
       rounded="none"
       align="center"
@@ -88,7 +88,7 @@ export const AnnouncementBar: React.FC = () => {
       role="region"
       aria-label="Announcement"
       truncate={false}
-      icon={renderNoticeIcon(notice.icon, 'size-4')}
+      icon={renderNoticeIcon(notice.icon, 'size-4') ?? false}
       title={notice.title ? renderText(notice.title) : undefined}
       description={description}
       className="min-h-9 px-space-md py-space-xs text-body-sm"

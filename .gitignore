@@ -59,6 +59,7 @@ playwright-report
 
 # docs landing descriptions
 packages/docs/.generated
+packages/editor/.generated
 
 # site (apps/site)
 apps/site/out

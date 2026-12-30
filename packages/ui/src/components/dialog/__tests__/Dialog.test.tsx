@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import Dialog from '..'
 
 describe('components/Dialog', () => {
@@ -28,6 +28,35 @@ describe('components/Dialog', () => {
     expect(screen.getByTestId('dialog-overlay')).not.toHaveClass(
       'backdrop-blur-ds-overlay'
     )
+  })
+
+  it('shows the description under the title inside the header', () => {
+    render(
+      <Dialog open onOpenChange={jest.fn()} title="Title" description="Details">
+        Body
+      </Dialog>
+    )
+    const description = screen.getByText('Details')
+    const header = screen.getByText('Title').parentElement?.parentElement
+    expect(header).toContainElement(description)
+    expect(description).not.toHaveClass('border-b')
+    expect(screen.getByRole('dialog')).toHaveAccessibleDescription('Details')
+  })
+
+  it('gives the description its own border when there is no header', () => {
+    render(
+      <Dialog
+        open
+        onOpenChange={jest.fn()}
+        title="Title"
+        hideTitle
+        showCloseButton={false}
+        description="Details"
+      >
+        Body
+      </Dialog>
+    )
+    expect(screen.getByText('Details')).toHaveClass('border-b', 'px-space-md')
   })
 
   it('keeps a hidden title as the accessible name', () => {
@@ -74,5 +103,43 @@ describe('components/Dialog', () => {
     )
     fireEvent.keyDown(screen.getByRole('dialog'), { key: 'ArrowRight' })
     expect(onKeyDown).toHaveBeenCalled()
+  })
+
+  it('stays open when a toast is clicked', async () => {
+    const onOpenChange = jest.fn()
+    render(
+      <>
+        <ol data-sonner-toaster="">
+          <li>
+            <button type="button">Dismiss toast</button>
+          </li>
+        </ol>
+        <Dialog open onOpenChange={onOpenChange} title="Title">
+          Body
+        </Dialog>
+      </>
+    )
+    await act(() => new Promise(resolve => setTimeout(resolve, 0)))
+    fireEvent.pointerDown(screen.getByText('Dismiss toast'))
+    expect(onOpenChange).not.toHaveBeenCalled()
+    fireEvent.pointerDown(document.body)
+    expect(onOpenChange).toHaveBeenCalledWith(false)
+  })
+
+  it('takes markup in the description', () => {
+    render(
+      <Dialog
+        open
+        onOpenChange={jest.fn()}
+        title="Title"
+        description={<code>Partial&lt;Slots&gt;</code>}
+      >
+        Body
+      </Dialog>
+    )
+    expect(screen.getByRole('dialog')).toHaveAccessibleDescription(
+      'Partial<Slots>'
+    )
+    expect(screen.getByText('Partial<Slots>').tagName).toBe('CODE')
   })
 })

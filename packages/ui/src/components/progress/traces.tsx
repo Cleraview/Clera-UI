@@ -1,7 +1,7 @@
 'use client'
 
 import { useElementSize } from '@/hooks'
-import { cn } from '@/utils/tailwind/tailwind'
+import { cn } from '@/utils/tailwind'
 import { strokeVariants, type StrokeVariant } from './shared'
 
 export interface Corners {

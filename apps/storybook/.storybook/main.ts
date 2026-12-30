@@ -61,6 +61,10 @@ const config: StorybookConfig = {
       to: '/',
     },
     {
+      from: fromRoot('packages/editor/.generated'),
+      to: '/',
+    },
+    {
       from: fromRoot('packages/ui/src/assets/images/themes'),
       to: '/images/themes',
     },
@@ -94,6 +98,8 @@ const config: StorybookConfig = {
         '@clera/docs': fromRoot('packages/docs/src'),
         '@clera/assets': fromRoot('packages/assets/src'),
         '@assets': fromRoot('packages/assets/src'),
+        '@clera/editor': fromRoot('packages/editor/src'),
+        '@editor': fromRoot('packages/editor/src'),
       }
     }
 

@@ -15,7 +15,10 @@
       "@clera/docs/utils/*": ["../../packages/docs/src/utils/*"],
       "@tokens/*": ["../../packages/tokens/src/*"],
       "@clera/assets/*": ["../../packages/assets/src/*"],
-      "@assets/*": ["../../packages/assets/src/*"]
+      "@assets/*": ["../../packages/assets/src/*"],
+      "@clera/editor": ["../../packages/editor/src/index.ts"],
+      "@clera/editor/*": ["../../packages/editor/src/*"],
+      "@editor/*": ["../../packages/editor/src/*"]
     },
     "plugins": [{ "name": "next" }]
   },

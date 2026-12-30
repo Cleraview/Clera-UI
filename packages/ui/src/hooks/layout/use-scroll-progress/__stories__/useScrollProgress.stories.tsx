@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
-import { cn } from '@/utils/tailwind/tailwind'
+import { cn } from '@/utils/tailwind'
 import { useScrollProgress } from '..'
 
 const steps = ['Install', 'Theme', 'Build']

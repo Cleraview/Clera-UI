@@ -7,6 +7,8 @@ import { sortStoriesV7 } from 'storybook/internal/preview-api'
 import { buildSearch } from './build-search.mjs'
 import { buildNav, landingPages } from './nav.mjs'
 import { buildChangelog } from '@clera/docs/scripts/build-changelog'
+import { buildClassCatalog } from '@clera/editor/scripts/generate-class-catalog'
+import { buildTailwindSource } from '@clera/editor/scripts/generate-tailwind-source'
 import { readPage } from '@clera/docs/scripts/readPage'
 import { slugOf } from '@clera/docs/scripts/slugOf'
 import { mdxSources } from '@clera/docs/scripts/walk'
@@ -241,6 +243,12 @@ export const buildContent = async () => {
   )
 
   await buildChangelog(path.join(CONTENT_DIR, 'changelog.generated.json'))
+  await Promise.all([
+    buildClassCatalog(path.join(PUBLIC_DIR, 'playground/classCatalog.json')),
+    buildTailwindSource(
+      path.join(PUBLIC_DIR, 'playground/tailwindSource.json')
+    ),
+  ])
 
   writeRoutes(pages)
   writePreviewRoutes(pages)
