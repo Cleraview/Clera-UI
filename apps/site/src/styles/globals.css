@@ -4,6 +4,10 @@
 @import '@clera/tokens/native/color-light-scope.css';
 @import './motion.css';
 @source '../**/*.{ts,tsx}';
+@source '../../../../packages/charts/src/**/*.{ts,tsx,mdx}';
+@source '../../../../packages/docs/src/**/*.{ts,tsx,mdx}';
+@source '../../../../packages/editor/src/**/*.{ts,tsx}';
+@source '../../../../packages/assets/src/**/*.{ts,tsx}';
 
 :root {
   --font-sans: 'Satoshi', ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', sans-serif;

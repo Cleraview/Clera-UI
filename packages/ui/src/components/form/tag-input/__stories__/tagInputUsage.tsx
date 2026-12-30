@@ -15,7 +15,7 @@ const isEmail = (tag: string) =>
 export function InviteScene() {
   return (
     <div className="mx-auto flex max-w-sm flex-col gap-space-md rounded-md border border-ds-default p-space-lg">
-      <span className="text-heading-sm font-semibold text-ds-default">
+      <span className="text-ds-heading-sm font-semibold text-ds-default">
         Invite teammates
       </span>
       <TagInput
@@ -33,7 +33,7 @@ export function InviteScene() {
 export function IssueLabelsScene() {
   return (
     <div className="mx-auto flex max-w-sm flex-col gap-space-md rounded-md border border-ds-default p-space-lg">
-      <span className="text-heading-sm font-semibold text-ds-default">
+      <span className="text-ds-heading-sm font-semibold text-ds-default">
         Issue details
       </span>
       <TagInput

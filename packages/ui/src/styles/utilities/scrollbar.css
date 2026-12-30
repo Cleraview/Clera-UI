@@ -1,5 +1,5 @@
 @layer utilities {
-  .scrollbar {
+  .ds-scrollbar {
     &::-webkit-scrollbar {
       @apply w-2 h-2;
     }
@@ -13,17 +13,8 @@
     }
   }
 
-  .scrollbar-thin {
+  .ds-scrollbar-thin {
     scrollbar-width: thin;
     scrollbar-color: var(--background-color-ds-scrollbar) transparent;
-  }
-
-  .no-scrollbar {
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-  }
-
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
   }
 }

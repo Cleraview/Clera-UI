@@ -8,7 +8,7 @@ export const handleFill = 'text-(--background-color-ds-elevation-surface)'
 export const axisLabel =
   'text-[10px] font-semibold tracking-[0.2em] text-ds-subtle uppercase'
 export const sectionHeader =
-  'sticky top-0 z-10 bg-ds-elevation-surface-sunken px-space-sm py-space-xs text-label-sm! font-semibold text-ds-default'
+  'sticky top-0 z-10 bg-ds-elevation-surface-sunken px-space-sm py-space-xs text-ds-label-sm! font-semibold text-ds-default'
 export const presetTile =
   'size-11 rounded-md border border-ds-default p-0 aria-pressed:border-ds-selected aria-pressed:bg-ds-selected'
 

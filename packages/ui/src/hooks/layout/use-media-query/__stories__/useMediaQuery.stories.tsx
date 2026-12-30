@@ -7,12 +7,12 @@ const QueryDemo = ({ query, serverValue }: DemoProps) => {
   const matches = useMediaQuery(query, serverValue)
   return (
     <div className="flex w-80 flex-col gap-space-xs rounded-md border border-ds-input p-space-sm">
-      <code className="text-label-sm text-ds-subtle">{query}</code>
+      <code className="text-ds-label-sm text-ds-subtle">{query}</code>
       <span
         className={
           matches
-            ? 'text-label-lg font-semibold text-ds-success'
-            : 'text-label-lg font-semibold text-ds-subtle'
+            ? 'text-ds-label-lg font-semibold text-ds-success'
+            : 'text-ds-label-lg font-semibold text-ds-subtle'
         }
       >
         {matches ? 'Matches' : 'Does not match'}

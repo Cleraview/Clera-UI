@@ -6,7 +6,7 @@ export const POPOVER_PADDINGS = ['none', 'sm', 'md', 'lg'] as const
 export const POPOVER_RADII = ['md', 'lg', 'full'] as const
 
 export const popoverVariants = cva(
-  'z-[10000] max-w-(--radix-popover-content-available-width) border border-ds-default bg-ds-elevation-surface text-body-md text-ds-default shadow-(--shadow-ds-elevation-overlay) outline-none origin-(--radix-popover-content-transform-origin) data-[state=open]:animate-ds-pop-in data-[state=closed]:animate-ds-scale-out motion-reduce:animate-none!',
+  'z-[10000] max-w-(--radix-popover-content-available-width) border border-ds-default bg-ds-elevation-surface text-ds-body-md text-ds-default shadow-(--shadow-ds-elevation-overlay) outline-none origin-(--radix-popover-content-transform-origin) data-[state=open]:animate-ds-pop-in data-[state=closed]:animate-ds-scale-out motion-reduce:animate-none!',
   {
     variants: {
       padding: {
@@ -29,7 +29,7 @@ export const popoverVariants = cva(
 )
 
 export const styles = {
-  title: 'mb-space-sm block text-label-md font-semibold text-ds-default',
+  title: 'mb-space-sm block text-ds-label-md font-semibold text-ds-default',
   arrow: 'block -translate-y-px overflow-visible',
   arrowFill: 'fill-(--background-color-ds-elevation-surface)',
   arrowStroke: 'fill-none stroke-(--border-color-ds-default) [stroke-width:1]',

@@ -1,12 +1,14 @@
-@import 'tailwindcss';
-@source "../**/*.{ts,tsx,mdx}";
-@source "../../../*/src/**/*.{ts,tsx,mdx}";
+@import 'tailwindcss' source(none);
 @import './theme.css';
+@import './motion.css';
+@import './utilities/scrollbar.css';
+@import './utilities/keyframes.css';
+@import '@clera/tokens/utilities/typography.css';
+@import 'tw-animate-css';
 
-@theme {
-  --font-sans: 'Satoshi', ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Ubuntu, "Helvetica Neue", sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-}
+@source '../**/*.{ts,tsx,mdx}';
+
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *):not(:where([data-theme="light"] *)));
 
 @layer base {
   code, kbd, pre, samp {
@@ -18,10 +20,3 @@
     color: var(--text-color-ds-default);
   }
 }
-
-@import './utility.css';
-@import "tw-animate-css";
-@import './motion.css';
-@import "react-day-picker/style.css";
-
-@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *):not(:where([data-theme="light"] *)));

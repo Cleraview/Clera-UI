@@ -13,7 +13,7 @@ type ControlSizeSpec = Record<ControlSizePart, string>
 
 export const controlSizes = {
   xs: {
-    text: 'text-label-sm',
+    text: 'text-ds-label-sm',
     py: 'py-0.75',
     px: 'px-2',
     squarePx: 'px-0.75',
@@ -22,7 +22,7 @@ export const controlSizes = {
     square: 'size-6',
   },
   sm: {
-    text: 'text-label-sm',
+    text: 'text-ds-label-sm',
     py: 'py-1.25',
     px: 'px-2.5',
     squarePx: 'px-1.25',
@@ -31,7 +31,7 @@ export const controlSizes = {
     square: 'size-7',
   },
   md: {
-    text: 'text-label-md',
+    text: 'text-ds-label-md',
     py: 'py-1.25',
     px: 'px-3',
     squarePx: 'px-1.25',
@@ -40,7 +40,7 @@ export const controlSizes = {
     square: 'size-8',
   },
   lg: {
-    text: 'text-label-lg',
+    text: 'text-ds-label-lg',
     py: 'py-1.75',
     px: 'px-4',
     squarePx: 'px-1.75',
@@ -49,7 +49,7 @@ export const controlSizes = {
     square: 'size-10',
   },
   xl: {
-    text: 'text-label-xl',
+    text: 'text-ds-label-xl',
     py: 'py-2.25',
     px: 'px-5',
     squarePx: 'px-2.25',
@@ -69,11 +69,11 @@ export const controlWeights = {
 } as const
 
 export const compactSizes = {
-  xs: { text: 'text-label-xs', py: 'py-px', px: 'px-1.5', track: 'h-4' },
-  sm: { text: 'text-label-sm', py: 'py-px', px: 'px-1.5', track: 'h-5' },
-  md: { text: 'text-label-sm', py: 'py-0.75', px: 'px-2', track: 'h-6' },
-  lg: { text: 'text-label-md', py: 'py-0.75', px: 'px-2.5', track: 'h-7' },
-  xl: { text: 'text-label-md', py: 'py-1.25', px: 'px-3', track: 'h-8' },
+  xs: { text: 'text-ds-label-xs', py: 'py-px', px: 'px-1.5', track: 'h-4' },
+  sm: { text: 'text-ds-label-sm', py: 'py-px', px: 'px-1.5', track: 'h-5' },
+  md: { text: 'text-ds-label-sm', py: 'py-0.75', px: 'px-2', track: 'h-6' },
+  lg: { text: 'text-ds-label-md', py: 'py-0.75', px: 'px-2.5', track: 'h-7' },
+  xl: { text: 'text-ds-label-md', py: 'py-1.25', px: 'px-3', track: 'h-8' },
 } as const satisfies Record<
   ControlSize,
   { text: string; py: string; px: string; track: string }
@@ -83,21 +83,21 @@ export type ChoiceSize = 'sm' | 'md' | 'lg'
 
 export const choiceSizes = {
   sm: {
-    text: 'text-label-sm',
+    text: 'text-ds-label-sm',
     box: 'size-3.5',
     mark: 'size-2.5',
     dot: 'size-1.5',
     gap: 'gap-1.5',
   },
   md: {
-    text: 'text-label-md',
+    text: 'text-ds-label-md',
     box: 'size-4',
     mark: 'size-3',
     dot: 'size-2',
     gap: 'gap-2',
   },
   lg: {
-    text: 'text-label-lg',
+    text: 'text-ds-label-lg',
     box: 'size-5',
     mark: 'size-3.5',
     dot: 'size-2.5',

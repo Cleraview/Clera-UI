@@ -22,8 +22,8 @@ export const styles = {
   circleValue: cva('relative font-medium tabular-nums text-ds-default', {
     variants: {
       size: {
-        xs: 'text-label-xs',
-        sm: 'text-label-xs',
+        xs: 'text-ds-label-xs',
+        sm: 'text-ds-label-xs',
         md: controlTextSizes.md,
         lg: controlTextSizes.lg,
       },
@@ -64,7 +64,7 @@ export const styles = {
         neutral: 'bg-ds-neutral-bold',
       },
       indeterminate: {
-        true: 'w-2/5 animate-[progress-indeterminate_1.4s_ease-in-out_infinite] motion-reduce:w-full motion-reduce:animate-none motion-reduce:opacity-60',
+        true: 'w-2/5 animate-[ds-progress-indeterminate_1.4s_ease-in-out_infinite] motion-reduce:w-full motion-reduce:animate-none motion-reduce:opacity-60',
         false: 'w-full transition-transform duration-300 ease-out',
       },
     },

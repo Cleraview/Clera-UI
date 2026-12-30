@@ -127,9 +127,9 @@ export const disclosureStyles = {
             '[&:has([data-slot=trigger]:hover:not(:disabled))_[data-slot=title]]:underline [&:has([data-slot=trigger]:hover:not(:disabled))_[data-slot=title]]:underline-offset-2',
         },
         size: {
-          sm: 'gap-space-sm text-label-md',
-          md: 'gap-space-sm text-label-lg',
-          lg: 'gap-space-md text-label-xl',
+          sm: 'gap-space-sm text-ds-label-md',
+          md: 'gap-space-sm text-ds-label-lg',
+          lg: 'gap-space-md text-ds-label-xl',
         },
       },
       compoundVariants: [
@@ -173,7 +173,7 @@ export const disclosureStyles = {
   text: 'flex min-w-0 flex-1 flex-col gap-0.5',
   title: 'font-semibold wrap-break-word',
   description:
-    'text-body-sm font-normal wrap-break-word text-ds-subtle group-disabled/trigger:text-ds-disabled',
+    'text-ds-body-sm font-normal wrap-break-word text-ds-subtle group-disabled/trigger:text-ds-disabled',
   icon: cva(
     'inline-flex shrink-0 items-center text-ds-subtle group-disabled/trigger:text-ds-disabled',
     {
@@ -228,9 +228,9 @@ export const disclosureStyles = {
     variants: {
       boxed: boxedVariants,
       size: {
-        sm: 'text-body-sm',
-        md: 'text-body-md',
-        lg: 'text-body-lg',
+        sm: 'text-ds-body-sm',
+        md: 'text-ds-body-md',
+        lg: 'text-ds-body-lg',
       },
     },
     compoundVariants: [

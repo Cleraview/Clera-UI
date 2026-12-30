@@ -33,10 +33,10 @@ const Field: React.FC<{
   children,
 }) => (
   <div className={cn('flex flex-col gap-1.5', className)}>
-    <span className="text-label-sm text-ds-subtle">{label}</span>
+    <span className="text-ds-label-sm text-ds-subtle">{label}</span>
     <span
       className={cn(
-        'relative flex h-9 items-center rounded-md border bg-ds-input px-space-sm text-body-md',
+        'relative flex h-9 items-center rounded-md border bg-ds-input px-space-sm text-ds-body-md',
         error ? 'border-ds-destructive' : 'border-ds-input',
         focused && ring
       )}
@@ -45,7 +45,7 @@ const Field: React.FC<{
       {children}
     </span>
     {error ? (
-      <span className="flex items-center gap-1 text-helper-error">
+      <span className="flex items-center gap-1 text-ds-helper-error">
         {errorIcon ? (
           <MdError
             aria-hidden
@@ -61,7 +61,7 @@ const Field: React.FC<{
 export const FocusScene: React.FC = () => (
   <SceneCanvas height={300}>
     <div className="absolute top-[40px] left-[250px] flex w-[280px] flex-col gap-space-md rounded-lg border border-ds-default bg-ds-elevation-surface p-space-lg">
-      <span className="text-heading-sm">Invite a teammate</span>
+      <span className="text-ds-heading-sm">Invite a teammate</span>
       <Field label="Work email" value="sam@northwind.io" focused>
         <Marker
           side="right"
@@ -85,8 +85,10 @@ export const TargetScene: React.FC = () => (
   <SceneCanvas height={260}>
     <div className="absolute top-[70px] left-[180px] flex w-[420px] items-center justify-between rounded-lg border border-ds-default bg-ds-elevation-surface px-space-md py-space-sm">
       <span className="flex flex-col">
-        <span className="text-label-md">INV-204</span>
-        <span className="text-body-sm text-ds-subtle">Due May 2 · $1,200</span>
+        <span className="text-ds-label-md">INV-204</span>
+        <span className="text-ds-body-sm text-ds-subtle">
+          Due May 2 · $1,200
+        </span>
       </span>
       <span className="flex items-center gap-2">
         {targets.map((Icon, index) => (

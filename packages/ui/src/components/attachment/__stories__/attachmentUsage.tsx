@@ -4,10 +4,10 @@ import { Button } from '@/components/button'
 export function TicketScene() {
   return (
     <div className="mx-auto flex max-w-md flex-col gap-space-sm rounded-md border border-ds-default p-space-md">
-      <span className="text-label-md font-semibold text-ds-default">
+      <span className="text-ds-label-md font-semibold text-ds-default">
         Reply to ticket #4821
       </span>
-      <span className="rounded-md border border-ds-default px-space-sm py-2 text-body-md text-ds-subtle">
+      <span className="rounded-md border border-ds-default px-space-sm py-2 text-ds-body-md text-ds-subtle">
         Here are the screenshots and the log you asked for.
       </span>
       <div className="flex flex-col gap-space-xs">

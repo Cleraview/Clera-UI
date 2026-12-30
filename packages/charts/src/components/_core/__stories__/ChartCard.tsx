@@ -25,12 +25,12 @@ export function ChartCard({
     >
       <Card.Content>
         <div className="flex flex-col gap-space-xs p-space-md">
-          <span className="text-label-md text-ds-subtle">{title}</span>
+          <span className="text-ds-label-md text-ds-subtle">{title}</span>
           {value ? (
-            <span className="flex items-baseline gap-space-xs text-heading-lg text-ds-default">
+            <span className="flex items-baseline gap-space-xs text-ds-heading-lg text-ds-default">
               {value}
               {note ? (
-                <span className="text-body-sm text-ds-subtle">{note}</span>
+                <span className="text-ds-body-sm text-ds-subtle">{note}</span>
               ) : null}
             </span>
           ) : null}

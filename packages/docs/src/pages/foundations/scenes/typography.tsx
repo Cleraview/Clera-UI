@@ -7,28 +7,38 @@ export const HierarchyScene: React.FC = () => (
     <div className="absolute top-[28px] left-[200px] flex w-[380px] flex-col gap-space-md rounded-lg border border-ds-default bg-ds-elevation-surface p-space-lg">
       <div className="flex flex-col gap-1">
         <Anchor className="self-start">
-          <span className="text-heading-2xl">Q3 revenue</span>
-          <Marker side="left" length={40} gap={28} label="text-heading-2xl" />
+          <span className="text-ds-heading-2xl">Q3 revenue</span>
+          <Marker
+            side="left"
+            length={40}
+            gap={28}
+            label="text-ds-heading-2xl"
+          />
         </Anchor>
         <Anchor className="self-start">
-          <span className="text-body-md text-ds-subtle">
+          <span className="text-ds-body-md text-ds-subtle">
             July to September, all workspaces
           </span>
-          <Marker side="right" length={20} gap={8} label="text-body-md" />
+          <Marker side="right" length={20} gap={8} label="text-ds-body-md" />
         </Anchor>
       </div>
       <div className="flex flex-col gap-space-sm rounded-lg border border-ds-default p-space-md">
         <Anchor className="self-start">
-          <span className="text-heading-md">Revenue by plan</span>
-          <Marker side="left" length={40} gap={44} label="text-heading-md" />
+          <span className="text-ds-heading-md">Revenue by plan</span>
+          <Marker side="left" length={40} gap={44} label="text-ds-heading-md" />
         </Anchor>
         <div className="flex flex-col">
           <div className="flex border-b border-ds-default pb-1">
             <Anchor className="flex-1">
-              <span className="text-label-sm text-ds-subtle">Plan</span>
-              <Marker side="left" length={40} gap={44} label="text-label-sm" />
+              <span className="text-ds-label-sm text-ds-subtle">Plan</span>
+              <Marker
+                side="left"
+                length={40}
+                gap={44}
+                label="text-ds-label-sm"
+              />
             </Anchor>
-            <span className="text-label-sm text-ds-subtle">MRR</span>
+            <span className="text-ds-label-sm text-ds-subtle">MRR</span>
           </div>
           {[
             ['Business', '$21,400'],
@@ -37,7 +47,7 @@ export const HierarchyScene: React.FC = () => (
           ].map(([plan, mrr], index) => (
             <div
               key={plan}
-              className="flex border-b border-ds-default py-1.5 text-body-md last:border-b-0"
+              className="flex border-b border-ds-default py-1.5 text-ds-body-md last:border-b-0"
             >
               <span className="flex-1">{plan}</span>
               {index === 1 ? (
@@ -47,7 +57,7 @@ export const HierarchyScene: React.FC = () => (
                     side="right"
                     length={52}
                     gap={30}
-                    label="text-body-md"
+                    label="text-ds-body-md"
                   />
                 </Anchor>
               ) : (
@@ -58,10 +68,10 @@ export const HierarchyScene: React.FC = () => (
         </div>
       </div>
       <Anchor className="self-start">
-        <span className="text-helper-text">
+        <span className="text-ds-helper-text">
           Amounts are in USD and exclude tax.
         </span>
-        <Marker side="right" length={40} gap={8} label="text-helper-text" />
+        <Marker side="right" length={40} gap={8} label="text-ds-helper-text" />
       </Anchor>
     </div>
   </SceneCanvas>
@@ -73,11 +83,11 @@ export const FontsScene: React.FC = () => (
       <div className="flex h-[236px] flex-col justify-between rounded-lg border border-ds-default bg-ds-elevation-surface p-space-lg">
         <span className="font-sans text-[72px] leading-none font-bold">Aa</span>
         <span className="flex flex-col gap-1">
-          <span className="text-heading-md">Satoshi</span>
-          <span className="text-body-sm text-ds-subtle">
+          <span className="text-ds-heading-md">Satoshi</span>
+          <span className="text-ds-body-sm text-ds-subtle">
             Interface, headings and body text
           </span>
-          <span className="flex gap-space-sm text-body-md">
+          <span className="flex gap-space-sm text-ds-body-md">
             <span className="font-normal">Regular</span>
             <span className="font-medium">Medium</span>
             <span className="font-semibold">Semibold</span>
@@ -89,8 +99,8 @@ export const FontsScene: React.FC = () => (
       <div className="flex h-[236px] flex-col justify-between rounded-lg border border-ds-default bg-ds-elevation-surface p-space-lg">
         <span className="font-mono text-[72px] leading-none font-bold">Aa</span>
         <span className="flex flex-col gap-1">
-          <span className="text-heading-md">JetBrains Mono</span>
-          <span className="text-body-sm text-ds-subtle">
+          <span className="text-ds-heading-md">JetBrains Mono</span>
+          <span className="text-ds-body-sm text-ds-subtle">
             Code, tokens, IDs and keys
           </span>
           <span className="font-mono text-[13px]">
@@ -143,11 +153,11 @@ export const TypeScaleScene: React.FC = () => (
 export const CodeScene: React.FC = () => (
   <SceneCanvas height={320}>
     <div className="absolute top-[36px] left-[170px] flex w-[440px] flex-col gap-space-md rounded-lg border border-ds-default bg-ds-elevation-surface p-space-lg">
-      <p className="m-0 text-body-md">
+      <p className="m-0 text-ds-body-md">
         Set{' '}
         <Anchor>
-          <code className="text-code-md">billingEmail</code>
-          <Marker side="top" length={28} gap={4} label="text-code-md" />
+          <code className="text-ds-code-md">billingEmail</code>
+          <Marker side="top" length={28} gap={4} label="text-ds-code-md" />
         </Anchor>{' '}
         on the workspace to send invoices somewhere other than the owner.
       </p>
@@ -182,14 +192,14 @@ export const CodeScene: React.FC = () => (
 const Outline: React.FC<{ skip: boolean }> = ({ skip }) => {
   const items = skip
     ? [
-        ['h1', 'Billing', 'text-heading-xl'],
-        ['h4', 'Payment method', 'text-label-md'],
-        ['h2', 'Invoices', 'text-heading-lg'],
+        ['h1', 'Billing', 'text-ds-heading-xl'],
+        ['h4', 'Payment method', 'text-ds-label-md'],
+        ['h2', 'Invoices', 'text-ds-heading-lg'],
       ]
     : [
-        ['h1', 'Billing', 'text-heading-xl'],
-        ['h2', 'Payment method', 'text-heading-lg'],
-        ['h3', 'Card on file', 'text-heading-sm'],
+        ['h1', 'Billing', 'text-ds-heading-xl'],
+        ['h2', 'Payment method', 'text-ds-heading-lg'],
+        ['h3', 'Card on file', 'text-ds-heading-sm'],
       ]
   return (
     <div className="flex w-[260px] flex-col gap-space-xs rounded-lg border border-ds-default bg-ds-elevation-surface p-space-md">
@@ -237,7 +247,7 @@ export const LineLengthDoScene: React.FC = () => (
   <DoTile>
     <div className="flex max-w-[30ch] flex-col gap-space-xs">
       <Measure label="14px · about 50 characters" />
-      <p className="m-0 text-body-md">{copy}</p>
+      <p className="m-0 text-ds-body-md">{copy}</p>
     </div>
   </DoTile>
 )

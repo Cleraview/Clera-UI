@@ -14,7 +14,7 @@ export const RadiusOverviewScene: React.FC = () => (
       <div className="flex items-center gap-space-sm">
         <Anchor>
           <span
-            className="inline-flex size-10 items-center justify-center bg-ds-accent-violet-subtler text-label-md text-ds-accent-violet-bolder"
+            className="inline-flex size-10 items-center justify-center bg-ds-accent-violet-subtler text-ds-label-md text-ds-accent-violet-bolder"
             style={radiusOf('full')}
           >
             NW
@@ -22,12 +22,12 @@ export const RadiusOverviewScene: React.FC = () => (
           <Marker side="bottom" length={150} gap={4} label="rounded-ds-full" />
         </Anchor>
         <span className="flex flex-col">
-          <span className="text-heading-sm">Northwind</span>
-          <span className="text-body-sm text-ds-subtle">Team plan</span>
+          <span className="text-ds-heading-sm">Northwind</span>
+          <span className="text-ds-body-sm text-ds-subtle">Team plan</span>
         </span>
         <Anchor className="ml-auto">
           <span
-            className="inline-flex h-6 items-center bg-ds-success px-2 text-label-sm text-ds-success"
+            className="inline-flex h-6 items-center bg-ds-success px-2 text-ds-label-sm text-ds-success"
             style={radiusOf('sm')}
           >
             Active
@@ -38,7 +38,7 @@ export const RadiusOverviewScene: React.FC = () => (
       <div className="flex justify-end">
         <Anchor>
           <span
-            className="inline-flex h-8 items-center bg-ds-primary-bold px-3 text-label-md font-bold text-ds-inverse"
+            className="inline-flex h-8 items-center bg-ds-primary-bold px-3 text-ds-label-md font-bold text-ds-inverse"
             style={radiusOf('md')}
           >
             Manage plan
@@ -62,7 +62,7 @@ export const RadiusScaleScene: React.FC = () => (
             className="block size-[64px] border-t-2 border-l-2 border-ds-bold bg-ds-elevation-surface"
             style={radiusOf(step)}
           />
-          <span className="text-label-md">{step}</span>
+          <span className="text-ds-label-md">{step}</span>
           <span className="font-mono text-[11px] text-ds-subtle">
             {px[index]}px
           </span>
@@ -84,7 +84,7 @@ const Segmented: React.FC<{ nested: boolean; wide?: boolean }> = ({
       <span
         key={label}
         className={cn(
-          'inline-flex h-8 items-center px-space-sm text-label-md',
+          'inline-flex h-8 items-center px-space-sm text-ds-label-md',
           index === 0 && 'bg-ds-elevation-surface shadow-ds-elevation-raised'
         )}
         style={nested ? radiusOf('lg') : radiusOf(wide ? '2xl' : 'xl')}
@@ -130,15 +130,15 @@ export const ShapesScene: React.FC = () => (
           {['Finance', 'Q3'].map(tag => (
             <span
               key={tag}
-              className="inline-flex h-6 items-center bg-ds-accent-blue-subtler px-2.5 text-label-sm text-ds-accent-blue-bolder"
+              className="inline-flex h-6 items-center bg-ds-accent-blue-subtler px-2.5 text-ds-label-sm text-ds-accent-blue-bolder"
               style={radiusOf('full')}
             >
               {tag}
             </span>
           ))}
         </span>
-        <span className="text-label-md">Pill</span>
-        <span className="text-center text-body-sm text-ds-subtle">
+        <span className="text-ds-label-md">Pill</span>
+        <span className="text-center text-ds-body-sm text-ds-subtle">
           Badges and filters
         </span>
       </div>
@@ -148,7 +148,7 @@ export const ShapesScene: React.FC = () => (
             <span
               key={initials}
               className={cn(
-                'inline-flex size-10 items-center justify-center border-2 border-(--background-color-ds-elevation-surface-sunken) text-label-sm',
+                'inline-flex size-10 items-center justify-center border-2 border-(--background-color-ds-elevation-surface-sunken) text-ds-label-sm',
                 [
                   'bg-ds-accent-violet-subtler',
                   'bg-ds-accent-teal-subtler',
@@ -161,8 +161,8 @@ export const ShapesScene: React.FC = () => (
             </span>
           ))}
         </span>
-        <span className="text-label-md">Circle</span>
-        <span className="text-center text-body-sm text-ds-subtle">
+        <span className="text-ds-label-md">Circle</span>
+        <span className="text-center text-ds-body-sm text-ds-subtle">
           Avatars and status dots
         </span>
       </div>
@@ -178,8 +178,8 @@ export const ShapesScene: React.FC = () => (
             </span>
           ))}
         </span>
-        <span className="text-label-md">Rounded square</span>
-        <span className="text-center text-body-sm text-ds-subtle">
+        <span className="text-ds-label-md">Rounded square</span>
+        <span className="text-center text-ds-body-sm text-ds-subtle">
           Icon buttons in toolbars
         </span>
       </div>
@@ -195,8 +195,8 @@ export const ShapesScene: React.FC = () => (
             />
           </span>
         </span>
-        <span className="text-label-md">Track</span>
-        <span className="text-center text-body-sm text-ds-subtle">
+        <span className="text-ds-label-md">Track</span>
+        <span className="text-center text-ds-body-sm text-ds-subtle">
           Switches and progress
         </span>
       </div>
@@ -207,19 +207,19 @@ export const ShapesScene: React.FC = () => (
 const Group: React.FC<{ mixed: boolean }> = ({ mixed }) => (
   <div className="flex items-center gap-space-xs">
     <span
-      className="inline-flex h-9 w-[150px] items-center border border-ds-input bg-ds-input px-space-sm text-body-md"
+      className="inline-flex h-9 w-[150px] items-center border border-ds-input bg-ds-input px-space-sm text-ds-body-md"
       style={radiusOf(mixed ? 'none' : 'md')}
     >
       Search reports
     </span>
     <span
-      className="inline-flex h-9 items-center border border-ds-input bg-ds-input px-space-sm text-body-md"
+      className="inline-flex h-9 items-center border border-ds-input bg-ds-input px-space-sm text-ds-body-md"
       style={radiusOf(mixed ? 'xl' : 'md')}
     >
       This month
     </span>
     <span
-      className="inline-flex h-9 items-center bg-ds-primary-bold px-3 text-label-md font-bold text-ds-inverse"
+      className="inline-flex h-9 items-center bg-ds-primary-bold px-3 text-ds-label-md font-bold text-ds-inverse"
       style={radiusOf(mixed ? 'full' : 'md')}
     >
       Export

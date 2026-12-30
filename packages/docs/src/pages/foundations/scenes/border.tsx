@@ -18,7 +18,7 @@ const Plan: React.FC<{
         : 'border-ds-thin border-ds-default'
     )}
   >
-    <span className="flex items-center justify-between text-label-md">
+    <span className="flex items-center justify-between text-ds-label-md">
       {name}
       {selected ? (
         <span className="inline-flex size-4 items-center justify-center rounded-full bg-ds-selected-bold text-ds-inverse">
@@ -26,8 +26,8 @@ const Plan: React.FC<{
         </span>
       ) : null}
     </span>
-    <span className="text-heading-md">{price}</span>
-    <span className="text-body-sm text-ds-subtle">per seat, monthly</span>
+    <span className="text-ds-heading-md">{price}</span>
+    <span className="text-ds-body-sm text-ds-subtle">per seat, monthly</span>
     {children}
   </div>
 )
@@ -43,8 +43,8 @@ export const BorderAnatomyScene: React.FC = () => (
         label="border-ds-default"
         swatch={cssVar('border-color-ds-default')}
       />
-      <span className="text-heading-sm">Workspace name</span>
-      <span className="relative flex h-9 items-center rounded-md border-ds-thin border-ds-input bg-ds-input px-space-sm text-body-md">
+      <span className="text-ds-heading-sm">Workspace name</span>
+      <span className="relative flex h-9 items-center rounded-md border-ds-thin border-ds-input bg-ds-input px-space-sm text-ds-body-md">
         Northwind Finance
         <Marker
           side="right"
@@ -54,7 +54,7 @@ export const BorderAnatomyScene: React.FC = () => (
           swatch={cssVar('border-color-ds-input')}
         />
       </span>
-      <span className="relative flex h-9 items-center rounded-md border-ds-thin border-ds-destructive bg-ds-input px-space-sm text-body-md">
+      <span className="relative flex h-9 items-center rounded-md border-ds-thin border-ds-destructive bg-ds-input px-space-sm text-ds-body-md">
         north wind
         <Marker
           side="left"
@@ -64,7 +64,7 @@ export const BorderAnatomyScene: React.FC = () => (
           swatch={cssVar('border-color-ds-destructive')}
         />
       </span>
-      <span className="text-helper-error">
+      <span className="text-ds-helper-error">
         Use letters, numbers and dashes only
       </span>
     </div>
@@ -95,8 +95,8 @@ export const DividersScene: React.FC = () => (
   <SceneCanvas height={320}>
     <div className="absolute top-[36px] left-[200px] flex w-[380px] flex-col rounded-lg border border-ds-default bg-ds-elevation-surface">
       <div className="flex items-center justify-between p-space-md">
-        <span className="text-heading-sm">Invoices</span>
-        <span className="text-body-sm text-ds-subtle">May 2025</span>
+        <span className="text-ds-heading-sm">Invoices</span>
+        <span className="text-ds-body-sm text-ds-subtle">May 2025</span>
       </div>
       <div className="relative border-t border-ds-default">
         <Marker side="left" length={36} gap={0} label="Section divider" />
@@ -105,11 +105,11 @@ export const DividersScene: React.FC = () => (
         <div
           key={id}
           className={cn(
-            'relative mx-space-md flex h-11 items-center text-body-md',
+            'relative mx-space-md flex h-11 items-center text-ds-body-md',
             index < rows.length - 1 && 'border-b border-ds-default'
           )}
         >
-          <span className="w-24 text-label-md">{id}</span>
+          <span className="w-24 text-ds-label-md">{id}</span>
           <span className="flex-1 text-ds-subtle">{status}</span>
           <span>{amount}</span>
           {index === 0 ? (
@@ -126,7 +126,7 @@ export const DividersScene: React.FC = () => (
           ) : null}
         </div>
       ))}
-      <div className="border-t border-ds-default p-space-md text-label-md text-ds-link">
+      <div className="border-t border-ds-default p-space-md text-ds-label-md text-ds-link">
         View all invoices
       </div>
     </div>
@@ -135,13 +135,13 @@ export const DividersScene: React.FC = () => (
 
 const Table: React.FC<{ boxed: boolean }> = ({ boxed }) => (
   <div className="w-full rounded-lg border border-ds-default bg-ds-elevation-surface p-space-sm">
-    <span className="block px-1 pb-1 text-label-md">Seats</span>
+    <span className="block px-1 pb-1 text-ds-label-md">Seats</span>
     <div className={cn(boxed && 'border border-ds-default')}>
       {['Ana Ortiz', 'Ben Okafor', 'Chen Wu'].map((name, index) => (
         <div
           key={name}
           className={cn(
-            'flex h-8 items-center text-body-sm',
+            'flex h-8 items-center text-ds-body-sm',
             boxed
               ? 'border-b border-ds-default last:border-b-0'
               : index < 2 && 'border-b border-ds-default'
@@ -194,7 +194,7 @@ const Settings: React.FC<{ dividers: 'groups' | 'all' }> = ({ dividers }) => {
         <div
           key={label}
           className={cn(
-            'flex items-center justify-between py-1.5 text-body-sm',
+            'flex items-center justify-between py-1.5 text-ds-body-sm',
             dividers === 'all' &&
               index < items.length - 1 &&
               'border-b border-ds-bold',

@@ -10,11 +10,11 @@ function FilterPanel() {
   return (
     <div className="flex h-full w-64 flex-col gap-space-md border-l border-ds-default bg-ds-elevation-surface p-space-md text-ds-default shadow-ds-elevation-overlay">
       <div className="flex items-center justify-between">
-        <span className="text-heading-sm font-semibold">Filters</span>
+        <span className="text-ds-heading-sm font-semibold">Filters</span>
         <FiX aria-hidden className="text-ds-subtle" />
       </div>
       <div className="flex flex-col gap-space-xs">
-        <span className="text-label-md">Status</span>
+        <span className="text-ds-label-md">Status</span>
         <div className="flex flex-wrap gap-space-xs">
           <Badge variant="info" size="sm">
             In review
@@ -28,8 +28,8 @@ function FilterPanel() {
         </div>
       </div>
       <div className="flex flex-col gap-space-xs">
-        <span className="text-label-md">Owner</span>
-        <span className="rounded-md border border-ds-default px-space-sm py-2 text-body-md">
+        <span className="text-ds-label-md">Owner</span>
+        <span className="rounded-md border border-ds-default px-space-sm py-2 text-ds-body-md">
           Anyone
         </span>
       </div>
@@ -59,7 +59,7 @@ export function SupportingTaskPreview() {
   return (
     <MockPage className="min-h-56 w-full">
       <MockScrim align="end">
-        <div className="flex h-full w-36 flex-col gap-space-xs border-l border-ds-default bg-ds-elevation-surface p-space-sm text-body-sm text-ds-default">
+        <div className="flex h-full w-36 flex-col gap-space-xs border-l border-ds-default bg-ds-elevation-surface p-space-sm text-ds-body-sm text-ds-default">
           <span className="font-semibold">Task details</span>
           <span className="text-ds-subtle">Owner, due date and comments</span>
         </div>
@@ -72,7 +72,7 @@ export function MainFlowPreview() {
   return (
     <MockPage className="min-h-56 w-full">
       <MockScrim align="end">
-        <div className="flex h-full w-36 flex-col gap-space-xs border-l border-ds-default bg-ds-elevation-surface p-space-sm text-body-sm text-ds-default">
+        <div className="flex h-full w-36 flex-col gap-space-xs border-l border-ds-default bg-ds-elevation-surface p-space-sm text-ds-body-sm text-ds-default">
           <span className="font-semibold">Checkout, step 2 of 5</span>
           <span className="text-ds-subtle">
             Shipping, payment, review and confirm

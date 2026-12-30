@@ -23,9 +23,9 @@ const options = [
 ]
 
 export const SizeScaleTable = () => (
-  <table className="sb-unstyled w-full border-collapse text-body-md">
+  <table className="sb-unstyled w-full border-collapse text-ds-body-md">
     <thead>
-      <tr className="border-b border-ds-default text-left text-label-sm text-ds-subtle">
+      <tr className="border-b border-ds-default text-left text-ds-label-sm text-ds-subtle">
         {[
           'Size',
           'Height',
@@ -77,7 +77,7 @@ const SizeRow = ({ size }: { size: ControlSize }) => {
 
   return (
     <div className="flex flex-wrap items-center gap-space-sm border-b border-ds-default py-space-md last:border-b-0">
-      <span className="w-8 shrink-0 text-label-sm font-semibold text-ds-subtle">
+      <span className="w-8 shrink-0 text-ds-label-sm font-semibold text-ds-subtle">
         {size}
       </span>
       <Avatar name="Sam Lee" size={size} />

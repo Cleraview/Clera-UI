@@ -352,7 +352,7 @@ export const Placement: Story = {
     <div className="flex max-w-xl flex-col gap-space-xl">
       {TIME_PLACEMENTS.map(placement => (
         <div key={placement} className="flex flex-col gap-space-sm">
-          <code className="text-label-xs text-ds-subtle">{placement}</code>
+          <code className="text-ds-label-xs text-ds-subtle">{placement}</code>
           <ReactionsDemo
             {...args}
             timePlacement={placement}

@@ -212,7 +212,7 @@ export const MobileDocsNav: React.FC = () => {
           />
           <h2
             id={titleId}
-            className="text-heading-md font-semibold text-ds-default"
+            className="text-ds-heading-md font-semibold text-ds-default"
           >
             Documentation
           </h2>

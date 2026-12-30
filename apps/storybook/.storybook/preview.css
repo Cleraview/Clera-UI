@@ -1,0 +1,6 @@
+@import '@clera/ui/styles/globals.css';
+@source './**/*.{ts,tsx}';
+@source '../../../packages/charts/src/**/*.{ts,tsx,mdx}';
+@source '../../../packages/docs/src/**/*.{ts,tsx,mdx}';
+@source '../../../packages/editor/src/**/*.{ts,tsx}';
+@source '../../../packages/assets/src/**/*.{ts,tsx}';

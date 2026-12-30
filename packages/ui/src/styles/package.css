@@ -1,0 +1,5 @@
+@import './globals.css';
+@source not "../**/__stories__";
+@source not "../**/__tests__";
+@source not "../**/__mocks__";
+@source not "../config";

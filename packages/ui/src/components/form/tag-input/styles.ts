@@ -10,9 +10,9 @@ import {
 } from '@/components/_core/element-config'
 
 const tagSizes: Record<FieldSize, string> = {
-  sm: 'h-4 text-label-xs gap-0.5 pl-1.5 pr-0.5',
-  md: 'h-5 text-label-sm gap-0.5 pl-1.5 pr-0.5',
-  lg: 'h-6 text-label-md gap-1 pl-2 pr-1',
+  sm: 'h-4 text-ds-label-xs gap-0.5 pl-1.5 pr-0.5',
+  md: 'h-5 text-ds-label-sm gap-0.5 pl-1.5 pr-0.5',
+  lg: 'h-6 text-ds-label-md gap-1 pl-2 pr-1',
 }
 
 const removeSizes: Record<FieldSize, string> = {
@@ -70,7 +70,7 @@ export const styles = {
   popoverContent:
     'w-(--radix-popover-trigger-width) z-[10000] rounded-md border border-ds-default bg-ds-elevation-surface shadow-md animate-in fade-in-0 zoom-in-95 motion-reduce:animate-none',
 
-  list: 'max-h-60 overflow-y-auto scrollbar p-space-xs',
+  list: 'max-h-60 overflow-y-auto ds-scrollbar p-space-xs',
 
   option: cn(
     'relative flex cursor-pointer select-none items-center rounded-sm text-ds-default outline-none transition-colors aria-selected:bg-ds-neutral-subtle-hovered',
@@ -81,9 +81,9 @@ export const styles = {
 
   optionLabel: 'flex-1 truncate',
 
-  empty: 'py-4 text-center text-body-md text-ds-subtle',
+  empty: 'py-4 text-center text-ds-body-md text-ds-subtle',
 
-  message: 'mt-1 text-label-md text-ds-destructive',
+  message: 'mt-1 text-ds-label-md text-ds-destructive',
 
   srOnly: 'sr-only',
 }

@@ -112,7 +112,7 @@ export const MANY_ACTION_ITEMS: AccordionItem[] = [
     icon: <RiGitBranchLine />,
     content: 'Share the preview link with reviewers before you merge.',
     action: (
-      <span className="text-body-sm text-ds-subtle">
+      <span className="text-ds-body-sm text-ds-subtle">
         Waiting for 2 of 3 required checks
       </span>
     ),

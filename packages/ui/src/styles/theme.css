@@ -7,3 +7,8 @@
 @import '@clera/tokens/themes/border-width.css';
 @import '@clera/tokens/themes/duration.css';
 @import '@clera/tokens/themes/ease.css';
+
+@theme {
+  --font-sans: 'Satoshi', ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+}

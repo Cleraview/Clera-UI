@@ -12,7 +12,7 @@ const ProgressDemo = () => {
 
   return (
     <div className="mx-auto w-80">
-      <p className="py-space-xl text-label-md text-ds-subtle">
+      <p className="py-space-xl text-ds-label-md text-ds-subtle">
         Scroll down. The card stays pinned while the progress runs from 0 to 1.
       </p>
       <div ref={ref} className="h-[300vh]">
@@ -29,7 +29,7 @@ const ProgressDemo = () => {
                 key={step}
                 aria-current={index === active ? 'step' : undefined}
                 className={cn(
-                  'rounded-md border px-space-md py-space-sm text-label-md transition-colors motion-reduce:transition-none',
+                  'rounded-md border px-space-md py-space-sm text-ds-label-md transition-colors motion-reduce:transition-none',
                   index === active
                     ? 'border-ds-primary bg-ds-primary text-ds-primary'
                     : 'border-ds-default text-ds-subtle'
@@ -39,7 +39,7 @@ const ProgressDemo = () => {
               </li>
             ))}
           </ol>
-          <span className="text-label-sm text-ds-subtle">
+          <span className="text-ds-label-sm text-ds-subtle">
             Progress: {progress.toFixed(2)}
           </span>
         </div>

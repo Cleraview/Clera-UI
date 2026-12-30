@@ -5,19 +5,19 @@
 }
 
 .doc-content :where(h1:not(.sb-unstyled *)) {
-  @apply text-heading-2xl mb-space-md;
+  @apply text-ds-heading-2xl mb-space-md;
 }
 
 .doc-content :where(h2:not(.sb-unstyled *)) {
-  @apply text-heading-xl mt-space-3xl mb-2;
+  @apply text-ds-heading-xl mt-space-3xl mb-2;
 }
 
 .doc-content :where(h3:not(.sb-unstyled *)) {
-  @apply text-heading-lg mt-space-xl mb-2;
+  @apply text-ds-heading-lg mt-space-xl mb-2;
 }
 
 .doc-content :where(h4:not(.sb-unstyled *)) {
-  @apply text-heading-md mt-space-lg mb-2;
+  @apply text-ds-heading-md mt-space-lg mb-2;
 }
 
 .doc-content :where(:is(h2, h3):not(.sb-unstyled *) + :is(h3, h4)) {
@@ -25,7 +25,7 @@
 }
 
 .doc-content :where(p:not(.sb-unstyled *)) {
-  @apply text-body-lg my-4;
+  @apply text-ds-body-lg my-4;
 }
 
 .doc-content :where(ul:not(.sb-unstyled *)) {
@@ -37,7 +37,7 @@
 }
 
 .doc-content :where(li:not(.sb-unstyled *)) {
-  @apply text-body-lg my-space-xs;
+  @apply text-ds-body-lg my-space-xs;
 }
 
 .doc-content :where(a:not(.sb-unstyled *, [class])) {
@@ -58,12 +58,12 @@
 }
 
 .doc-content :where(pre:not(.sb-unstyled *, [class])) {
-  @apply my-space-md overflow-x-auto rounded-lg p-space-md text-body-sm bg-ds-neutral text-ds-default;
+  @apply my-space-md overflow-x-auto rounded-lg p-space-md text-ds-body-sm bg-ds-neutral text-ds-default;
   font-family: var(--font-code);
 }
 
 .doc-content :where(table:not(.sb-unstyled *)) {
-  @apply w-full my-space-md text-body-md border-collapse;
+  @apply w-full my-space-md text-ds-body-md border-collapse;
 }
 
 .doc-content :where(th:not(.sb-unstyled *), td:not(.sb-unstyled *)) {

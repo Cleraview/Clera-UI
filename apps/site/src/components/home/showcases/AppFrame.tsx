@@ -51,14 +51,14 @@ const NAV: [string, IconType][] = [
 
 export const NavList: React.FC<{ active: string }> = ({ active }) => (
   <div className="flex w-52 shrink-0 flex-col gap-0.5 border-r border-ds-default p-space-sm">
-    <span className="px-space-sm pt-space-xs pb-space-sm text-heading-md text-ds-default">
+    <span className="px-space-sm pt-space-xs pb-space-sm text-ds-heading-md text-ds-default">
       Workspace
     </span>
     {NAV.map(([label, Icon]) => (
       <span
         key={label}
         className={cn(
-          'flex items-center gap-space-sm rounded-md px-space-sm py-1.5 text-label-md text-ds-subtle',
+          'flex items-center gap-space-sm rounded-md px-space-sm py-1.5 text-ds-label-md text-ds-subtle',
           label === active && 'bg-ds-discovery font-semibold text-ds-discovery'
         )}
       >
@@ -69,7 +69,7 @@ export const NavList: React.FC<{ active: string }> = ({ active }) => (
     <span className="my-space-xs border-t border-ds-default" />
     <span
       className={cn(
-        'flex items-center gap-space-sm rounded-md px-space-sm py-1.5 text-label-md text-ds-subtle',
+        'flex items-center gap-space-sm rounded-md px-space-sm py-1.5 text-ds-label-md text-ds-subtle',
         active === 'Settings' &&
           'bg-ds-discovery font-semibold text-ds-discovery'
       )}
@@ -87,14 +87,14 @@ export const AppFrame: React.FC<{
 }> = ({ page, sidebar, children }) => (
   <>
     <div className="flex h-12 shrink-0 items-center gap-space-sm border-b border-ds-default px-space-md">
-      <span className="text-heading-md font-extrabold tracking-tight text-ds-default">
+      <span className="text-ds-heading-md font-extrabold tracking-tight text-ds-default">
         Northwind
       </span>
-      <span className="text-label-md text-ds-subtle">/ {page}</span>
-      <span className="ml-auto flex w-56 items-center gap-space-xs rounded-md border border-ds-default px-space-sm py-1 text-label-sm text-ds-subtle">
+      <span className="text-ds-label-md text-ds-subtle">/ {page}</span>
+      <span className="ml-auto flex w-56 items-center gap-space-xs rounded-md border border-ds-default px-space-sm py-1 text-ds-label-sm text-ds-subtle">
         <FiSearch className="size-3.5" />
         Search
-        <span className="ml-auto rounded border border-ds-default px-1 text-label-xs">
+        <span className="ml-auto rounded border border-ds-default px-1 text-ds-label-xs">
           /
         </span>
       </span>

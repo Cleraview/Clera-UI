@@ -313,10 +313,10 @@ export const WithValidation: Story = {
 
           <Button size={args.inputSize}>Click Me</Button>
         </div>
-        <p className="mt-space-md text-label-sm text-ds-subtle">
+        <p className="mt-space-md text-ds-label-sm text-ds-subtle">
           Current value: &quot;{value}&quot;
         </p>
-        <p className="mt-space-sm text-label-sm text-ds-info">
+        <p className="mt-space-sm text-ds-label-sm text-ds-info">
           Format: Valid email address (e.g., user@example.com)
         </p>
       </div>
@@ -346,10 +346,10 @@ export const NumericValidation: Story = {
           value={value}
           onChange={e => setValue(e.target.value)}
         />
-        <p className="mt-space-md text-label-sm text-ds-subtle">
+        <p className="mt-space-md text-ds-label-sm text-ds-subtle">
           Current value: &quot;{value}&quot;
         </p>
-        <p className="mt-space-sm text-label-sm text-ds-info">
+        <p className="mt-space-sm text-ds-label-sm text-ds-info">
           Format: Numbers only (18-120) • Prevents non-numeric input
         </p>
       </div>
@@ -373,10 +373,10 @@ export const UsernameValidation: Story = {
           value={value}
           onChange={e => setValue(e.target.value)}
         />
-        <p className="mt-2 text-label-sm text-ds-subtle">
+        <p className="mt-2 text-ds-label-sm text-ds-subtle">
           Current value: &quot;{value}&quot;
         </p>
-        <p className="mt-space-sm text-label-sm text-ds-info">
+        <p className="mt-space-sm text-ds-label-sm text-ds-info">
           Format: 3-20 characters, letters, numbers, underscore, hyphen
         </p>
       </div>
@@ -412,10 +412,10 @@ export const CustomValidation: Story = {
           value={value}
           onChange={e => setValue(e.target.value)}
         />
-        <p className="mt-2 text-label-sm text-ds-subtle">
+        <p className="mt-2 text-ds-label-sm text-ds-subtle">
           Current value: &quot;{value}&quot;
         </p>
-        <p className="mt-space-sm text-label-sm text-ds-info">
+        <p className="mt-space-sm text-ds-label-sm text-ds-info">
           Format: 2 uppercase letters + 4 digits (e.g., AB1234) • Custom regex
           pattern
         </p>
@@ -459,10 +459,10 @@ export const AdvancedValidation: Story = {
           value={value}
           onChange={e => setValue(e.target.value)}
         />
-        <p className="mt-2 text-label-sm text-ds-subtle">
+        <p className="mt-2 text-ds-label-sm text-ds-subtle">
           Current value: &quot;{value}&quot;
         </p>
-        <p className="mt-space-sm text-label-sm text-ds-info">
+        <p className="mt-space-sm text-ds-label-sm text-ds-info">
           Format: Only phone chars allowed • Typing + paste validation •
           Validates complete format
         </p>

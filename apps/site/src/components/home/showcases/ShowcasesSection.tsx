@@ -63,7 +63,7 @@ const ArrowLink: React.FC<{ href?: string; children: React.ReactNode }> = ({
   href ? (
     <Link
       href={href}
-      className="group/arrow inline-flex items-center gap-space-xs rounded-sm text-body-lg font-semibold text-ds-default decoration-2 underline-offset-4 hover:underline focus-visible:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--border-color-ds-focused)"
+      className="group/arrow inline-flex items-center gap-space-xs rounded-sm text-ds-body-lg font-semibold text-ds-default decoration-2 underline-offset-4 hover:underline focus-visible:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--border-color-ds-focused)"
     >
       {children}
       <FiArrowRight
@@ -72,7 +72,7 @@ const ArrowLink: React.FC<{ href?: string; children: React.ReactNode }> = ({
       />
     </Link>
   ) : (
-    <span className="inline-flex items-center gap-space-sm text-body-lg font-semibold text-ds-default">
+    <span className="inline-flex items-center gap-space-sm text-ds-body-lg font-semibold text-ds-default">
       {children}
       <ComingSoonBadge />
     </span>
@@ -142,13 +142,13 @@ export const ShowcasesSection: React.FC = () => {
     >
       <Reveal className="flex flex-col gap-space-lg lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <p className="mp-anim mp-rise flex items-center gap-space-xs text-label-sm tracking-[0.12em] text-ds-subtle uppercase">
+          <p className="mp-anim mp-rise flex items-center gap-space-xs text-ds-label-sm tracking-[0.12em] text-ds-subtle uppercase">
             <span aria-hidden className="size-1.5 bg-ds-discovery-bold" />
             Showcases
           </p>
           <h2
             id={`${id}-title`}
-            className="mp-anim mp-rise mt-space-md max-w-[46rem] text-heading-4xl leading-[1.05] text-ds-default [--mp-delay:80ms]"
+            className="mp-anim mp-rise mt-space-md max-w-[46rem] text-ds-heading-4xl leading-[1.05] text-ds-default [--mp-delay:80ms]"
           >
             Full pages <span className="text-ds-subtle">ready to copy</span>
           </h2>
@@ -180,7 +180,7 @@ export const ShowcasesSection: React.FC = () => {
               tabIndex={selected ? 0 : -1}
               onClick={() => select(index)}
               className={cn(
-                'group/tab flex cursor-pointer flex-col gap-space-sm rounded-sm pb-space-xs text-left text-body-lg transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--border-color-ds-focused) motion-reduce:transition-none',
+                'group/tab flex cursor-pointer flex-col gap-space-sm rounded-sm pb-space-xs text-left text-ds-body-lg transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--border-color-ds-focused) motion-reduce:transition-none',
                 selected
                   ? 'font-semibold text-ds-default'
                   : 'text-ds-subtle hover:text-ds-default'
@@ -232,11 +232,11 @@ export const ShowcasesSection: React.FC = () => {
                 selected ? 'opacity-100' : 'opacity-0'
               )}
             >
-              <h3 className="text-heading-2xl text-ds-default">
+              <h3 className="text-ds-heading-2xl text-ds-default">
                 {showcase.title}
               </h3>
               <div>
-                <p className="text-body-lg text-ds-subtle">{showcase.body}</p>
+                <p className="text-ds-body-lg text-ds-subtle">{showcase.body}</p>
                 <div className="mt-space-sm">
                   <ArrowLink href={showcase.href}>{showcase.cta}</ArrowLink>
                 </div>

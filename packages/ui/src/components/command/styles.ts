@@ -31,7 +31,7 @@ export const styles = {
       'pointer-coarse:text-base'
     ),
   },
-  list: 'max-h-[300px] overflow-y-auto overflow-x-hidden p-space-xs outline-none scrollbar',
+  list: 'max-h-[300px] overflow-y-auto overflow-x-hidden p-space-xs outline-none ds-scrollbar',
   empty: cn('py-space-md text-center text-ds-subtle', elementTextSizes.md),
   group: cn(
     'overflow-hidden text-ds-default',
@@ -66,7 +66,7 @@ export const styles = {
     ),
     itemContent: 'ml-auto flex items-center gap-space-sm',
     shortcut:
-      'h-5 select-none items-center gap-1 rounded bg-ds-inverse-subtle px-space-xs font-mono text-label-sm text-ds-default sm:inline-flex',
+      'h-5 select-none items-center gap-1 rounded bg-ds-inverse-subtle px-space-xs font-mono text-ds-label-sm text-ds-default sm:inline-flex',
     checkIcon: cn('text-(--fill-ds-icon-selected)', elementIconSizes.md),
   },
 }

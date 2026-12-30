@@ -1,5 +1,6 @@
 import { clsx, type ClassValue } from 'clsx'
 import { extendTailwindMerge } from 'tailwind-merge'
+import { isTextColor, isTextSize, isTextStyleClass } from './textStyles'
 
 const SPACING_TOKEN = /^(space|gap)-(xs|sm|md|lg|xl|[2-4]xl)$/
 
@@ -11,26 +12,8 @@ const twMerge = extendTailwindMerge<string, string>({
       spacing: [isSpacingToken],
     },
     classGroups: {
-      'text-color': [
-        { text: [(value: string) => String(value).startsWith('ds-')] },
-      ],
-      'font-size': [
-        {
-          text: [
-            (value: string) => {
-              if (!value) return false
-              const formattedValue = String(value)
-              return (
-                formattedValue.startsWith('label-') ||
-                formattedValue.startsWith('body-') ||
-                formattedValue.startsWith('heading-') ||
-                formattedValue.startsWith('display-') ||
-                /^(2xs|xs|sm|mono|base|md|lg|xl|[2-9]xl)$/.test(formattedValue)
-              )
-            },
-          ],
-        },
-      ],
+      'text-color': [{ text: [isTextColor] }],
+      'font-size': [{ text: [isTextSize] }],
     },
     conflictingClassGroups: {
       'font-size': [],
@@ -40,24 +23,7 @@ const twMerge = extendTailwindMerge<string, string>({
   },
   override: {
     classGroups: {
-      text: [
-        {
-          text: [
-            (value: string) => {
-              if (!value) return false
-              const formattedValue = String(value)
-              return (
-                formattedValue.startsWith('ds-') ||
-                formattedValue.startsWith('label-') ||
-                formattedValue.startsWith('body-') ||
-                formattedValue.startsWith('heading-') ||
-                formattedValue.startsWith('display-') ||
-                /^(2xs|xs|sm|mono|base|md|lg|xl|[2-9]xl)$/.test(formattedValue)
-              )
-            },
-          ],
-        },
-      ],
+      text: [{ text: [isTextColor, isTextSize] }],
     },
   },
 })
@@ -68,7 +34,7 @@ export function cn(...inputs: ClassValue[]) {
   const dsMatches = [] as string[]
   let m: RegExpExecArray | null
   while ((m = dsRegex.exec(raw))) {
-    if (m[1]) dsMatches.push(m[1])
+    if (m[1] && !isTextStyleClass(m[1])) dsMatches.push(m[1])
   }
 
   let merged = twMerge(raw)
@@ -114,8 +80,13 @@ export function cn(...inputs: ClassValue[]) {
     }
   }
 
-  const hasDsInMerged =
-    /(?:^|\s)(?:[^\s:]+:)?(?:text|bg|border)-ds-[^\s]+/.test(merged)
+  const hasDsInMerged = merged
+    .split(/\s+/)
+    .some(
+      className =>
+        /^(?:[^\s:]+:)?(?:text|bg|border)-ds-[^\s]+/.test(className) &&
+        !isTextStyleClass(className)
+    )
 
   const missing = dsMatches.filter(ds => {
     const safe = escapeForRegExp(ds)
@@ -140,26 +111,4 @@ export function cn(...inputs: ClassValue[]) {
   }
 
   return dedupe(merged)
-}
-
-export function composeStyles<K extends string>(...objs: Record<K, string>[]) {
-  const result = {} as Record<K, string>
-
-  const keys = Object.keys(objs[0]) as K[]
-
-  keys.forEach(key => {
-    result[key] = cn(...objs.map(o => o[key]))
-  })
-
-  return result
-}
-
-export function mapTokenGroup(group: string, tokens: Record<string, string>) {
-  return Object.keys(tokens).reduce(
-    (acc, key) => {
-      acc[`${group}-${key}`] = `text-${group}-${key}`
-      return acc
-    },
-    {} as Record<string, string>
-  )
 }

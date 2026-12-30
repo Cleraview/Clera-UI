@@ -44,7 +44,7 @@ export const ErrorScreen: React.FC<ErrorScreenProps> = ({
         />
         {scene}
       </div>
-      <h1 className="mt-space-2xl text-heading-4xl leading-[1.05] text-ds-default">
+      <h1 className="mt-space-2xl text-ds-heading-4xl leading-[1.05] text-ds-default">
         <ErrorHeadline messages={messages} />
       </h1>
     </div>

@@ -44,7 +44,7 @@ export const BentoTile: React.FC<BentoTileProps> = ({
         </span>
         <h3
           className={cn(
-            'text-heading-xl text-ds-default',
+            'text-ds-heading-xl text-ds-default',
             href &&
               'decoration-2 underline-offset-4 group-hover/card:underline group-has-[>a:focus-visible]/card:underline'
           )}

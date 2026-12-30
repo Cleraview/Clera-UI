@@ -19,7 +19,7 @@ export const ContrastBadge: React.FC<ContrastBadgeProps> = ({
       <Tooltip content={exemption}>
         <span
           tabIndex={0}
-          className="inline-flex rounded-sm bg-ds-neutral px-1.5 text-label-xs text-ds-subtle"
+          className="inline-flex rounded-sm bg-ds-neutral px-1.5 text-ds-label-xs text-ds-subtle"
         >
           Exempt
         </span>
@@ -32,7 +32,7 @@ export const ContrastBadge: React.FC<ContrastBadgeProps> = ({
         tabIndex={0}
         aria-label={`${result.pass ? 'Passes' : 'Fails'}. ${describeResult(result)}`}
         className={cn(
-          'inline-flex items-center gap-1 rounded-sm px-1.5 text-label-xs font-semibold tabular-nums',
+          'inline-flex items-center gap-1 rounded-sm px-1.5 text-ds-label-xs font-semibold tabular-nums',
           result.pass
             ? 'bg-ds-success text-ds-success'
             : 'bg-ds-destructive text-ds-destructive'

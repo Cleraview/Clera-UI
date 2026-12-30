@@ -30,7 +30,7 @@ export const ColorRolesScene: React.FC = () => (
     <div className="absolute top-[40px] left-[230px] flex w-[320px] flex-col gap-space-md rounded-lg border border-ds-default bg-ds-elevation-surface p-space-lg">
       <div className="flex flex-col gap-3">
         <Anchor className="self-start">
-          <span className="text-heading-sm">Billing email</span>
+          <span className="text-ds-heading-sm">Billing email</span>
           <Marker
             side="left"
             length={40}
@@ -40,7 +40,7 @@ export const ColorRolesScene: React.FC = () => (
           />
         </Anchor>
         <Anchor className="self-start">
-          <span className="text-body-md text-ds-subtle">
+          <span className="text-ds-body-md text-ds-subtle">
             Invoices and receipts go here.
           </span>
           <Marker
@@ -54,7 +54,7 @@ export const ColorRolesScene: React.FC = () => (
       </div>
       <div className="relative flex h-10 items-center gap-space-sm rounded-md border border-ds-input bg-ds-input px-space-sm">
         <FiMail aria-hidden className="size-4 text-(--fill-ds-icon-subtle)" />
-        <span className="text-body-md">billing@northwind.io</span>
+        <span className="text-ds-body-md">billing@northwind.io</span>
         <Marker
           side="left"
           length={40}
@@ -65,7 +65,7 @@ export const ColorRolesScene: React.FC = () => (
       </div>
       <div className="flex items-center justify-between">
         <Anchor>
-          <span className="text-body-md text-ds-link underline underline-offset-2">
+          <span className="text-ds-body-md text-ds-link underline underline-offset-2">
             Add another email
           </span>
           <Marker
@@ -115,15 +115,15 @@ const Point: React.FC<{
 export const ColorSurfacesScene: React.FC = () => (
   <SceneCanvas height={400}>
     <div className="absolute top-[24px] left-[24px] h-[320px] w-[400px] rounded-lg border border-ds-default bg-ds-elevation-surface p-space-lg">
-      <span className="text-heading-sm">Reports</span>
-      <p className="m-0 mt-1 text-body-md text-ds-subtle">
+      <span className="text-ds-heading-sm">Reports</span>
+      <p className="m-0 mt-1 text-ds-body-md text-ds-subtle">
         Shared with Finance
       </p>
     </div>
     <div className="absolute top-[196px] left-[48px] flex w-[200px] flex-col gap-1 rounded-lg bg-ds-elevation-surface-raised p-space-md shadow-ds-elevation-raised">
-      <span className="text-label-sm text-ds-subtle">Monthly revenue</span>
-      <span className="text-heading-md">$48,200</span>
-      <span className="text-label-sm text-ds-success">Up 12% from May</span>
+      <span className="text-ds-label-sm text-ds-subtle">Monthly revenue</span>
+      <span className="text-ds-heading-md">$48,200</span>
+      <span className="text-ds-label-sm text-ds-success">Up 12% from May</span>
     </div>
     <div className="absolute top-[40px] left-[236px] flex w-[196px] flex-col rounded-lg border border-ds-default bg-ds-elevation-surface py-1 shadow-ds-elevation-overlay">
       {[
@@ -135,7 +135,7 @@ export const ColorSurfacesScene: React.FC = () => (
         <span
           key={label}
           className={cn(
-            'flex h-9 items-center gap-space-sm px-space-md text-body-md',
+            'flex h-9 items-center gap-space-sm px-space-md text-ds-body-md',
             index === 0 && 'bg-ds-neutral-subtle-hovered'
           )}
         >
@@ -234,8 +234,8 @@ export const ColorStatusScene: React.FC = () => (
             />
           </span>
           <span className="flex flex-col">
-            <span className="text-label-md">{title}</span>
-            <span className="text-body-sm text-ds-subtle">{body}</span>
+            <span className="text-ds-label-md">{title}</span>
+            <span className="text-ds-body-sm text-ds-subtle">{body}</span>
           </span>
           <Marker
             side="right"
@@ -272,7 +272,7 @@ const AccentTag: React.FC<{
   children?: React.ReactNode
 }> = ({ hue, label, children }) => (
   <span
-    className="relative inline-flex h-6 items-center rounded-sm px-2 text-label-sm"
+    className="relative inline-flex h-6 items-center rounded-sm px-2 text-ds-label-sm"
     style={{
       background: cssVar(`background-color-ds-accent-${hue}-subtler`),
       color: cssVar(`text-color-ds-accent-${hue}-bolder`),
@@ -295,8 +295,8 @@ export const ColorAccentsScene: React.FC = () => (
           )}
         >
           <span className="flex w-[200px] flex-col">
-            <span className="text-label-md">{name}</span>
-            <span className="text-body-sm text-ds-subtle">{email}</span>
+            <span className="text-ds-label-md">{name}</span>
+            <span className="text-ds-body-sm text-ds-subtle">{email}</span>
           </span>
           <span className="flex gap-space-xs">
             {teams.map(team => (
@@ -380,12 +380,12 @@ const InvoiceList: React.FC<{ withText: boolean }> = ({ withText }) => (
           index < invoices.length - 1 && 'border-b border-ds-default'
         )}
       >
-        <span className="w-20 text-label-md">{id}</span>
-        <span className="flex-1 text-body-md text-ds-subtle">{amount}</span>
+        <span className="w-20 text-ds-label-md">{id}</span>
+        <span className="flex-1 text-ds-body-md text-ds-subtle">{amount}</span>
         {withText ? (
           <span
             className={cn(
-              'inline-flex h-6 items-center gap-1 rounded-sm px-1.5 text-label-sm',
+              'inline-flex h-6 items-center gap-1 rounded-sm px-1.5 text-ds-label-sm',
               `bg-ds-${status}`,
               `text-ds-${status}`
             )}
@@ -436,11 +436,11 @@ const Promo: React.FC<{ role: 'discovery' | 'success' }> = ({ role }) => (
       />
     )}
     <div className="flex flex-col gap-1">
-      <span className="text-label-md">Try scheduled reports</span>
-      <span className="text-body-sm text-ds-subtle">
+      <span className="text-ds-label-md">Try scheduled reports</span>
+      <span className="text-ds-body-sm text-ds-subtle">
         Send a dashboard to your team every Monday.
       </span>
-      <span className="text-body-sm text-ds-link underline underline-offset-2">
+      <span className="text-ds-body-sm text-ds-link underline underline-offset-2">
         Start free trial
       </span>
     </div>
@@ -462,8 +462,8 @@ export const StatusMeaningDontScene: React.FC = () => (
 const InviteDialog: React.FC<{ bold: boolean }> = ({ bold }) => (
   <div className="flex flex-col gap-space-md rounded-lg border border-ds-default bg-ds-elevation-surface p-space-md shadow-ds-elevation-overlay">
     <div className="flex flex-col gap-1">
-      <span className="text-heading-xs">Invite to Finance</span>
-      <span className="text-body-sm text-ds-subtle">
+      <span className="text-ds-heading-sm">Invite to Finance</span>
+      <span className="text-ds-body-sm text-ds-subtle">
         New members can view every report in this workspace.
       </span>
     </div>
@@ -514,7 +514,7 @@ const UsageNotice: React.FC<{ mixed: boolean }> = ({ mixed }) => (
     <div className="flex flex-col gap-1">
       <span
         className={cn(
-          'text-label-md',
+          'text-ds-label-md',
           mixed ? 'text-ds-discovery' : 'text-ds-default'
         )}
       >
@@ -522,7 +522,7 @@ const UsageNotice: React.FC<{ mixed: boolean }> = ({ mixed }) => (
       </span>
       <span
         className={cn(
-          'text-body-sm',
+          'text-ds-body-sm',
           mixed ? 'text-ds-info' : 'text-ds-subtle'
         )}
       >

@@ -200,7 +200,7 @@ export const Single: Story = {
           selected={date}
           onSelect={val => setDate(val as Date)}
         />
-        <p className="text-body-md text-ds-subtle">
+        <p className="text-ds-body-md text-ds-subtle">
           Selected: {date ? formatDateFns(date, args.formatDate!) : 'None'}
         </p>
       </div>
@@ -221,7 +221,7 @@ export const Range: Story = {
           selected={range}
           onSelect={val => setRange(val as DateRange)}
         />
-        <p className="text-body-md text-ds-subtle">
+        <p className="text-ds-body-md text-ds-subtle">
           From: {range?.from ? formatDateFns(range.from, format) : '–'} | To:{' '}
           {range?.to ? formatDateFns(range.to, format) : '–'}
         </p>
@@ -249,7 +249,7 @@ export const Multiple: Story = {
             },
           }}
         />
-        <p className="text-body-md text-ds-subtle">
+        <p className="text-ds-body-md text-ds-subtle">
           Selected:{' '}
           {dates?.length
             ? dates.map(d => formatDateFns(d, format)).join(', ')
@@ -292,7 +292,7 @@ export const ControlledExample: Story = {
             formatDate="dd, MMM yyyy"
           />
         </div>
-        <p className="text-body-lg text-ds-subtle">
+        <p className="text-ds-body-lg text-ds-subtle">
           Current: {date ? formatDateFns(date, format) : 'None'}
         </p>
       </div>
@@ -325,7 +325,7 @@ export const Disabled: Story = {
   render: args => (
     <div className="flex flex-col items-center gap-space-md">
       <Calendar {...args} />
-      <p className="text-body-md text-ds-subtle">Calendar is disabled.</p>
+      <p className="text-ds-body-md text-ds-subtle">Calendar is disabled.</p>
     </div>
   ),
 }
@@ -346,7 +346,7 @@ export const CustomFormat: Story = {
           selected={date}
           onSelect={val => setDate(val as Date | undefined)}
         />
-        <p className="text-body-md text-ds-subtle">
+        <p className="text-ds-body-md text-ds-subtle">
           Selected: {date ? formatDateFns(date, args.formatDate!) : 'None'}
         </p>
       </div>
@@ -377,7 +377,7 @@ export const MinToday: Story = {
           selected={date}
           onSelect={val => setDate(val as Date | undefined)}
         />
-        <p className="text-body-md text-ds-subtle">
+        <p className="text-ds-body-md text-ds-subtle">
           Selected: {date ? formatDateFns(date, format) : 'None'}
         </p>
       </div>

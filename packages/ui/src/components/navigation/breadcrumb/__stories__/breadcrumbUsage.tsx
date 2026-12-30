@@ -11,10 +11,10 @@ export function FileBrowserScene() {
           { label: 'Spring launch' },
         ]}
       />
-      <span className="text-heading-sm font-semibold text-ds-default">
+      <span className="text-ds-heading-sm font-semibold text-ds-default">
         Spring launch
       </span>
-      <ul className="flex flex-col divide-y divide-ds-default rounded-md border border-ds-default text-body-md text-ds-default">
+      <ul className="flex flex-col divide-y divide-ds-default rounded-md border border-ds-default text-ds-body-md text-ds-default">
         <li className="px-space-md py-space-sm">Brief.pdf</li>
         <li className="px-space-md py-space-sm">Hero banner.png</li>
         <li className="px-space-md py-space-sm">Email copy.docx</li>
@@ -34,7 +34,7 @@ export function SettingsScene() {
           { label: 'Members' },
         ]}
       />
-      <span className="text-heading-sm font-semibold text-ds-default">
+      <span className="text-ds-heading-sm font-semibold text-ds-default">
         Members
       </span>
     </div>

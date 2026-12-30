@@ -586,8 +586,8 @@ export const CustomParts: Story = {
             button: { label: 'View draft' },
             closable: { label: 'Dismiss draft message' },
             classNames: {
-              title: 'text-heading-sm',
-              description: 'text-body-sm',
+              title: 'text-ds-heading-sm',
+              description: 'text-ds-body-sm',
             },
           })
         }

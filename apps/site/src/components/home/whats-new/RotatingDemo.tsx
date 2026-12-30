@@ -15,7 +15,7 @@ export const RotatingDemo: React.FC = () => {
       ref={ref}
       className="flex flex-col items-center gap-space-xl px-space-lg text-center"
     >
-      <p className="text-heading-2xl leading-tight text-ds-default sm:text-heading-3xl">
+      <p className="text-ds-heading-2xl leading-tight text-ds-default sm:text-ds-heading-3xl">
         Ship calmer
         <span className="block text-ds-discovery">
           <RotatingText
@@ -27,7 +27,7 @@ export const RotatingDemo: React.FC = () => {
           />
         </span>
       </p>
-      <code className="rounded-md border border-ds-default bg-ds-elevation-surface px-space-sm py-1 font-mono text-label-sm text-ds-subtle">
+      <code className="rounded-md border border-ds-default bg-ds-elevation-surface px-space-sm py-1 font-mono text-ds-label-sm text-ds-subtle">
         {'<RotatingText words={words} loop />'}
       </code>
     </div>

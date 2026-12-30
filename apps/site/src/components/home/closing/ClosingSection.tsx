@@ -20,11 +20,11 @@ export const ClosingSection: React.FC = () => {
       <Reveal className="mx-auto flex max-w-6xl flex-col items-center px-space-md py-space-xl text-center md:py-24 lg:py-32">
         <h2
           id="closing-title"
-          className="mp-anim mp-rise max-w-3xl text-heading-4xl leading-[1.05] text-ds-default"
+          className="mp-anim mp-rise max-w-3xl text-ds-heading-4xl leading-[1.05] text-ds-default"
         >
           Start building <span className="text-ds-primary">with Clera.</span>
         </h2>
-        <p className="mp-anim mp-rise mt-space-md max-w-[34rem] text-body-lg text-ds-subtle [--mp-delay:80ms]">
+        <p className="mp-anim mp-rise mt-space-md max-w-[34rem] text-ds-body-lg text-ds-subtle [--mp-delay:80ms]">
           One package for components, charts and design tokens that stay
           accessible in light and dark.
         </p>

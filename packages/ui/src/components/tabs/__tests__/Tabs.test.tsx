@@ -112,7 +112,7 @@ describe('components/Tabs with panels', () => {
     expect(screen.getByRole('tablist')).toHaveClass('border-b')
     expect(screen.getByRole('tab', { name: 'Usage' })).toHaveClass(
       'border-b-2',
-      'text-label-lg'
+      'text-ds-label-lg'
     )
   })
 })

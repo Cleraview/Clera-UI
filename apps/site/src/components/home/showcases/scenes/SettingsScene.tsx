@@ -101,11 +101,11 @@ const Field: React.FC<{
   children: React.ReactNode
 }> = ({ label, target, focus, error, valid, children }) => (
   <span className="flex flex-col gap-1">
-    <span className="text-label-sm text-ds-default">{label}</span>
+    <span className="text-ds-label-sm text-ds-default">{label}</span>
     <span
       data-demo-target={target}
       className={cn(
-        'flex h-9 items-center gap-space-xs rounded-md border bg-ds-elevation-surface px-space-sm text-label-md text-ds-default transition-[border-color,box-shadow] duration-200',
+        'flex h-9 items-center gap-space-xs rounded-md border bg-ds-elevation-surface px-space-sm text-ds-label-md text-ds-default transition-[border-color,box-shadow] duration-200',
         error
           ? 'border-(--border-color-ds-destructive) ring-2 ring-(--border-color-ds-destructive)/25'
           : focus
@@ -121,7 +121,7 @@ const Field: React.FC<{
     </span>
     <span
       className={cn(
-        'h-4 text-label-xs text-ds-destructive transition-opacity duration-200',
+        'h-4 text-ds-label-xs text-ds-destructive transition-opacity duration-200',
         error ? 'opacity-100' : 'opacity-0'
       )}
     >
@@ -145,8 +145,8 @@ export const SettingsScene: React.FC<SceneProps> = ({ running }) => {
       <AppFrame page="Settings" sidebar={<NavList active="Settings" />}>
         <div className="flex h-full flex-col gap-space-md p-space-lg">
           <div>
-            <span className="text-heading-xl text-ds-default">Settings</span>
-            <span className="mt-space-sm flex gap-space-lg border-b border-ds-default text-label-md">
+            <span className="text-ds-heading-xl text-ds-default">Settings</span>
+            <span className="mt-space-sm flex gap-space-lg border-b border-ds-default text-ds-label-md">
               <span className="border-b-2 border-(--border-color-ds-brand) pb-space-xs text-ds-default">
                 General
               </span>
@@ -160,8 +160,8 @@ export const SettingsScene: React.FC<SceneProps> = ({ running }) => {
               <span className="flex items-center gap-space-sm">
                 <Photo person="daniela" className="size-10" />
                 <span className="flex flex-col">
-                  <span className="text-label-md text-ds-default">Profile</span>
-                  <span className="text-label-xs text-ds-subtle">
+                  <span className="text-ds-label-md text-ds-default">Profile</span>
+                  <span className="text-ds-label-xs text-ds-subtle">
                     How others see you
                   </span>
                 </span>
@@ -183,10 +183,10 @@ export const SettingsScene: React.FC<SceneProps> = ({ running }) => {
             </Card>
             <Card target="notifications" className="flex flex-col gap-space-sm">
               <span className="flex flex-col">
-                <span className="text-label-md text-ds-default">
+                <span className="text-ds-label-md text-ds-default">
                   Notifications
                 </span>
-                <span className="text-label-xs text-ds-subtle">
+                <span className="text-ds-label-xs text-ds-subtle">
                   Choose what lands in your inbox
                 </span>
               </span>
@@ -196,10 +196,10 @@ export const SettingsScene: React.FC<SceneProps> = ({ running }) => {
                   className="flex items-center justify-between gap-space-sm border-t border-ds-default pt-space-sm"
                 >
                   <span className="flex flex-col">
-                    <span className="text-label-sm text-ds-default">
+                    <span className="text-ds-label-sm text-ds-default">
                       {label}
                     </span>
-                    <span className="text-label-xs text-ds-subtle">{hint}</span>
+                    <span className="text-ds-label-xs text-ds-subtle">{hint}</span>
                   </span>
                   <Toggle
                     on={label === 'Weekly summary' ? state.weekly : on}
@@ -210,12 +210,12 @@ export const SettingsScene: React.FC<SceneProps> = ({ running }) => {
             </Card>
           </div>
           <div className="mt-auto flex items-center justify-end gap-space-sm border-t border-ds-default pt-space-md">
-            <span className="rounded-md border border-ds-default bg-ds-elevation-surface px-space-md py-1.5 text-label-md text-ds-default">
+            <span className="rounded-md border border-ds-default bg-ds-elevation-surface px-space-md py-1.5 text-ds-label-md text-ds-default">
               Cancel
             </span>
             <span
               data-demo-target="save"
-              className="flex items-center gap-space-xs rounded-md bg-ds-primary-bold px-space-md py-1.5 text-label-md text-ds-inverse"
+              className="flex items-center gap-space-xs rounded-md bg-ds-primary-bold px-space-md py-1.5 text-ds-label-md text-ds-inverse"
             >
               {state.saving && (
                 <FiLoader className="size-3.5 motion-safe:animate-spin" />
@@ -226,7 +226,7 @@ export const SettingsScene: React.FC<SceneProps> = ({ running }) => {
         </div>
         <span
           className={cn(
-            'absolute right-space-lg bottom-20 flex items-center gap-space-sm rounded-lg border border-ds-default bg-ds-elevation-surface px-space-md py-space-sm text-label-md text-ds-default shadow-ds-elevation-overlay transition-[opacity,translate] duration-300',
+            'absolute right-space-lg bottom-20 flex items-center gap-space-sm rounded-lg border border-ds-default bg-ds-elevation-surface px-space-md py-space-sm text-ds-label-md text-ds-default shadow-ds-elevation-overlay transition-[opacity,translate] duration-300',
             state.saved ? 'opacity-100' : 'translate-y-2 opacity-0'
           )}
         >

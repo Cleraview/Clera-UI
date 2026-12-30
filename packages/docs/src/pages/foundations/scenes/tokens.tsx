@@ -11,11 +11,11 @@ export const TokensOverviewScene: React.FC = () => (
         <Marker side="top" x="60%" length={24} label="p-space-lg" />
       </div>
       <div className="flex flex-col gap-space-sm px-[28px] pb-[28px]">
-        <h3 className="relative m-0 self-start text-heading-md text-ds-default">
+        <h3 className="relative m-0 self-start text-ds-heading-md text-ds-default">
           Invite your team
-          <Marker side="left" length={36} label="text-heading-md" />
+          <Marker side="left" length={36} label="text-ds-heading-md" />
         </h3>
-        <p className="relative m-0 text-body-md text-ds-subtle">
+        <p className="relative m-0 text-ds-body-md text-ds-subtle">
           Teammates on your plan can view dashboards and share reports.
           <Marker side="left" length={36} label="text-ds-subtle" />
         </p>
@@ -84,11 +84,11 @@ const ThemeHalf: React.FC<{ theme: 'light' | 'dark'; label: string }> = ({
       theme === 'dark' && 'dark'
     )}
   >
-    <span className="absolute top-space-md left-space-md text-label-md font-semibold text-ds-subtle">
+    <span className="absolute top-space-md left-space-md text-ds-label-md font-semibold text-ds-subtle">
       {label}
     </span>
     <div className="flex w-[300px] items-center justify-between gap-space-sm rounded-lg bg-ds-elevation-surface-raised p-space-md shadow-ds-elevation-raised">
-      <span className="text-body-md font-medium">Ready to publish?</span>
+      <span className="text-ds-body-md font-medium">Ready to publish?</span>
       <span className="relative inline-flex">
         <Button variant="primary" size="md" tabIndex={-1}>
           Publish

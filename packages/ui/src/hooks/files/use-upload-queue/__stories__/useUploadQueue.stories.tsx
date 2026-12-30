@@ -90,7 +90,7 @@ const QueueDemo = ({ concurrency, autoRetry, preview }: DemoProps) => {
           Retry failed
         </Button>
       </div>
-      <output className="text-label-sm text-ds-subtle">
+      <output className="text-ds-label-sm text-ds-subtle">
         {queue.isUploading
           ? `Uploading, ${queue.progress}% done`
           : `${queue.results.length} uploaded`}

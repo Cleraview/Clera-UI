@@ -175,7 +175,7 @@ export const InstallScene: React.FC<SceneProps> = ({ running }) => {
         )}
       >
         <WindowBar title="Terminal" icon={FiTerminal} />
-        <div className="flex min-h-28 flex-col gap-1.5 p-space-md text-body-sm sm:min-h-36 sm:p-space-lg">
+        <div className="flex min-h-28 flex-col gap-1.5 p-space-md text-ds-body-sm sm:min-h-36 sm:p-space-lg">
           <p className="text-ds-default">
             <span className="text-ds-success">~/app</span>
             <span className="text-ds-subtle"> $ </span>
@@ -214,7 +214,7 @@ export const InstallScene: React.FC<SceneProps> = ({ running }) => {
             <span
               data-demo-target="copy"
               className={cn(
-                'mr-10 ml-auto inline-flex sm:mr-14 items-center gap-1 rounded-md border px-space-sm py-0.5 font-(family-name:--font-sans) text-label-sm transition-colors',
+                'mr-10 ml-auto inline-flex sm:mr-14 items-center gap-1 rounded-md border px-space-sm py-0.5 font-(family-name:--font-sans) text-ds-label-sm transition-colors',
                 state.copied
                   ? 'border-ds-success bg-ds-success text-ds-success'
                   : 'border-ds-default text-ds-subtle'
@@ -228,7 +228,7 @@ export const InstallScene: React.FC<SceneProps> = ({ running }) => {
               {state.copied ? 'Copied' : 'Copy'}
             </span>
           </WindowBar>
-          <div className="flex flex-col p-space-md text-body-sm leading-6 whitespace-pre sm:p-space-lg">
+          <div className="flex flex-col p-space-md text-ds-body-sm leading-6 whitespace-pre sm:p-space-lg">
             {CODE.slice(0, state.lines).map((line, index) => (
               <p
                 key={`line-${index + 1}`}

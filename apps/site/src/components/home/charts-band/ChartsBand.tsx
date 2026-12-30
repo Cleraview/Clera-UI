@@ -18,7 +18,7 @@ export const ChartsBand: React.FC = () => (
           <ChartsScenePanel className="size-full" />
         </div>
         <Reveal className="max-lg:row-start-1">
-          <p className="mp-anim mp-rise flex items-center gap-space-xs text-label-sm tracking-[0.12em] text-ds-subtle uppercase">
+          <p className="mp-anim mp-rise flex items-center gap-space-xs text-ds-label-sm tracking-[0.12em] text-ds-subtle uppercase">
             <span aria-hidden className="size-1.5 bg-ds-success-bold" />
             Clera Charts
           </p>
@@ -28,7 +28,7 @@ export const ChartsBand: React.FC = () => (
           >
             Charts in your colors
           </h2>
-          <p className="mp-anim mp-rise mt-space-md text-body-lg text-ds-default [--mp-delay:160ms]">
+          <p className="mp-anim mp-rise mt-space-md text-ds-body-lg text-ds-default [--mp-delay:160ms]">
             Bar, line, pie and more on Apache ECharts. They read the same tokens
             as your components, so light and dark just work.
           </p>

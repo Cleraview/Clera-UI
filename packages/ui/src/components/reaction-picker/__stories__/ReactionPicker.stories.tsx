@@ -124,7 +124,7 @@ export const Default: Story = {
         ref={node => {
           anchorBox.current = node
         }}
-        className="rounded-md border border-dashed border-ds-default px-space-md py-space-xs text-label-sm text-ds-subtle"
+        className="rounded-md border border-dashed border-ds-default px-space-md py-space-xs text-ds-label-sm text-ds-subtle"
       >
         Anchor box
       </div>

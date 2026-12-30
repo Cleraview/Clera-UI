@@ -5,7 +5,7 @@ import { MockPage } from '@/components/_core/__stories__/mockSurfaces'
 export function BillingNoticeScene() {
   return (
     <div className="mx-auto flex max-w-xl flex-col gap-space-md">
-      <span className="text-heading-sm font-semibold text-ds-default">
+      <span className="text-ds-heading-sm font-semibold text-ds-default">
         Billing
       </span>
       <Banner
@@ -19,10 +19,10 @@ export function BillingNoticeScene() {
         }
       />
       <div className="flex flex-col gap-space-xs rounded-md border border-ds-default p-space-md">
-        <span className="text-label-md font-semibold text-ds-default">
+        <span className="text-ds-label-md font-semibold text-ds-default">
           Pro plan
         </span>
-        <span className="text-body-md text-ds-subtle">
+        <span className="text-ds-body-md text-ds-subtle">
           $12 per member each month
         </span>
       </div>

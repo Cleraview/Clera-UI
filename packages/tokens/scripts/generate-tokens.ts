@@ -193,7 +193,7 @@ function generateUtilityCss(
       nameParts.push(...parts)
     }
     
-    const rawName = nameParts.join('-')
+    const rawName = nameParts.join('-').replace(/^text-/, '')
     
     let className = rawName
     if (override.prefix) {

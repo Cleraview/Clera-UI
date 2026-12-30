@@ -11,7 +11,7 @@ const plans = [
 export function PlanScene() {
   return (
     <div className="mx-auto flex max-w-sm flex-col gap-space-md rounded-md border border-ds-default p-space-lg">
-      <span className="text-heading-sm font-semibold text-ds-default">
+      <span className="text-ds-heading-sm font-semibold text-ds-default">
         Choose a plan
       </span>
       <RadioGroup defaultValue="pro" options={plans} />
@@ -45,7 +45,9 @@ export function CheckboxesForOnePreview() {
     <div className="flex flex-col gap-space-sm">
       <Checkbox label="Email" checked />
       <Checkbox label="Text message" checked />
-      <span className="text-body-sm text-ds-subtle">Only one can be used</span>
+      <span className="text-ds-body-sm text-ds-subtle">
+        Only one can be used
+      </span>
     </div>
   )
 }

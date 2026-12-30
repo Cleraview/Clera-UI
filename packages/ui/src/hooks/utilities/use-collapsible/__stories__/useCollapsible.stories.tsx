@@ -16,7 +16,7 @@ const OrderDetails = (options: UseCollapsibleOptions) => {
   return (
     <div className="flex w-[min(24rem,calc(100vw-2rem))] flex-col gap-space-xs rounded-md border border-ds-default p-space-sm">
       <div className="flex items-center justify-between">
-        <span className="text-label-lg font-semibold text-ds-default">
+        <span className="text-ds-label-lg font-semibold text-ds-default">
           Total $97.20
         </span>
         <Button
@@ -39,7 +39,7 @@ const OrderDetails = (options: UseCollapsibleOptions) => {
       </div>
       <dl
         {...regionProps}
-        className="flex flex-col gap-1 border-t border-ds-default pt-space-xs text-body-sm data-[state=closed]:hidden"
+        className="flex flex-col gap-1 border-t border-ds-default pt-space-xs text-ds-body-sm data-[state=closed]:hidden"
       >
         {ORDER_LINES.map(line => (
           <div key={line.label} className="flex justify-between">
@@ -63,7 +63,7 @@ const FilterPanel = () => {
   return (
     <div className="flex w-[min(28rem,calc(100vw-2rem))] flex-col gap-space-sm">
       <div className="flex items-center justify-between">
-        <span className="text-label-lg font-semibold text-ds-default">
+        <span className="text-ds-label-lg font-semibold text-ds-default">
           Desk lamps
         </span>
         <Button
@@ -75,7 +75,7 @@ const FilterPanel = () => {
           Filters
         </Button>
       </div>
-      <p className="text-body-sm text-ds-subtle">24 results</p>
+      <p className="text-ds-body-sm text-ds-subtle">24 results</p>
       <div
         {...regionProps}
         role="region"

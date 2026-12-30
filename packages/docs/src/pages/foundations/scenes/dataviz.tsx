@@ -40,8 +40,8 @@ export const AnatomyScene: React.FC = () => (
   <SceneCanvas height={400}>
     <div className="absolute top-[32px] left-[72px] h-[348px] w-[636px] rounded-lg border border-ds-default bg-ds-elevation-surface p-space-lg">
       <div className="flex flex-col">
-        <span className="text-heading-sm">Monthly recurring revenue</span>
-        <span className="text-body-sm text-ds-subtle">
+        <span className="text-ds-heading-sm">Monthly recurring revenue</span>
+        <span className="text-ds-body-sm text-ds-subtle">
           Paid plans, January to August
         </span>
       </div>
@@ -162,8 +162,8 @@ export const HoverStateScene: React.FC = () => {
         />
       </Region>
       <div className="absolute top-[150px] left-[214px] flex w-[150px] flex-col gap-1 rounded-md border border-ds-default bg-ds-elevation-surface p-space-sm shadow-ds-elevation-overlay">
-        <span className="text-label-sm text-ds-subtle">Q4</span>
-        <span className="flex items-center justify-between text-label-sm">
+        <span className="text-ds-label-sm text-ds-subtle">Q4</span>
+        <span className="flex items-center justify-between text-ds-label-sm">
           <span className="flex items-center gap-1.5">
             <span
               className="size-2.5 rounded-full"
@@ -277,7 +277,7 @@ const Card: React.FC<{
         className
       )}
     >
-      <span className="text-label-md">{title}</span>
+      <span className="text-ds-label-md">{title}</span>
       {children}
     </div>
   </SceneCanvas>

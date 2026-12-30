@@ -35,7 +35,7 @@ export const SpacingOverviewScene: React.FC = () => (
       <Space className="inset-y-0 right-0 w-5" />
       <Space className="inset-x-0 bottom-0 h-5" />
       <div className="flex flex-col p-space-md">
-        <span className="text-heading-sm">Upgrade to Business</span>
+        <span className="text-ds-heading-sm">Upgrade to Business</span>
         <span className="relative block h-1">
           <Space
             className="inset-0"
@@ -44,7 +44,7 @@ export const SpacingOverviewScene: React.FC = () => (
             length={60}
           />
         </span>
-        <span className="text-body-md text-ds-subtle">
+        <span className="text-ds-body-md text-ds-subtle">
           Unlimited reports and audit logs for every workspace.
         </span>
         <span className="relative block h-5">
@@ -94,7 +94,7 @@ export const SpacingScaleScene: React.FC = () => (
             className={cn('block', redline)}
             style={{ width: px, height: px }}
           />
-          <span className="text-label-md">{step}</span>
+          <span className="text-ds-label-md">{step}</span>
           <span className="font-mono text-[11px] text-ds-subtle">{px}px</span>
         </div>
       ))}
@@ -146,7 +146,7 @@ export const ComponentSpacingScene: React.FC = () => (
           length={48}
         />
         <div className="flex items-center p-space-sm">
-          <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-ds-accent-violet-subtler text-label-sm">
+          <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-ds-accent-violet-subtler text-ds-label-sm">
             AO
           </span>
           <Gap
@@ -157,8 +157,8 @@ export const ComponentSpacingScene: React.FC = () => (
             length={20}
           />
           <span className="flex flex-col">
-            <span className="text-label-md">Ana Ortiz</span>
-            <span className="text-body-sm text-ds-subtle">Admin</span>
+            <span className="text-ds-label-md">Ana Ortiz</span>
+            <span className="text-ds-body-sm text-ds-subtle">Admin</span>
           </span>
         </div>
       </div>
@@ -239,13 +239,13 @@ const Form: React.FC<{ grouped: boolean }> = ({ grouped }) => (
             length={16}
           />
         ) : null}
-        <span className="text-label-sm text-ds-subtle">{label}</span>
+        <span className="text-ds-label-sm text-ds-subtle">{label}</span>
         <Gap
           size={grouped ? 4 : 10}
           label={grouped ? '4px' : '10px'}
           length={16}
         />
-        <span className="flex h-8 items-center rounded-md border border-ds-input bg-ds-input px-space-sm text-body-sm">
+        <span className="flex h-8 items-center rounded-md border border-ds-input bg-ds-input px-space-sm text-ds-body-sm">
           {value}
         </span>
       </React.Fragment>
@@ -269,7 +269,7 @@ const Legend: React.FC<{ padding: string; gap: string }> = ({
   padding,
   gap,
 }) => (
-  <div className="flex items-center justify-center gap-space-md text-label-sm">
+  <div className="flex items-center justify-center gap-space-md text-ds-label-sm">
     <span className="flex items-center gap-1.5">
       <span className={cn('size-3 rounded-xs', redline)} />
       Padding {padding}
@@ -308,9 +308,9 @@ const Card: React.FC<{ onScale: boolean }> = ({ onScale }) => {
           side="right"
           length={16}
         />
-        <span className="text-heading-sm">Invite your team</span>
+        <span className="text-ds-heading-sm">Invite your team</span>
         <Gap size={gaps[0]} tone={gapline} />
-        <span className="text-body-sm text-ds-subtle">
+        <span className="text-ds-body-sm text-ds-subtle">
           Members can view and share every report.
         </span>
         <Gap size={gaps[1]} tone={gapline} />

@@ -199,7 +199,7 @@ export const Default: Story = {
     return (
       <div className="w-64">
         <ComboBox {...args} value={value} onChange={setValue} />
-        <p className="text-ds-subtle text-body-sm mt-2">
+        <p className="text-ds-subtle text-ds-body-sm mt-2">
           Selected Value: {value}
         </p>
       </div>
@@ -265,7 +265,7 @@ export const WithError: Story = {
     return (
       <div className="w-64">
         <ComboBox {...args} value={value} onChange={setValue} />
-        <p className="text-ds-subtle text-body-sm mt-space-md">
+        <p className="text-ds-subtle text-ds-body-sm mt-space-md">
           Selected Value: {value}
         </p>
       </div>
@@ -308,7 +308,7 @@ export const Grouped: Story = {
           options={optionsFromGroups}
           groupBy="group"
         />
-        <p className="text-ds-subtle text-body-sm mt-space-md">
+        <p className="text-ds-subtle text-ds-body-sm mt-space-md">
           Selected Value: {value}
         </p>
       </div>
@@ -339,7 +339,7 @@ export const WithDisabledItems: Story = {
           onChange={setValue}
           options={optionsWithDisabled}
         />
-        <p className="text-ds-subtle text-body-sm mt-2">
+        <p className="text-ds-subtle text-ds-body-sm mt-2">
           Selected Value: {value}
         </p>
       </div>

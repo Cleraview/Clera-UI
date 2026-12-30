@@ -239,13 +239,13 @@ export const ObjectControl: React.FC<ObjectControlProps> = ({
     <>
       <div className="flex items-center gap-space-sm rounded-md border border-ds-default bg-ds-elevation-surface px-space-sm py-space-xs">
         <div className="flex min-w-0 flex-1 flex-col">
-          <span className="text-label-sm! font-semibold text-ds-default">
+          <span className="text-ds-label-sm! font-semibold text-ds-default">
             {summary.count}
           </span>
           {summary.preview && (
             <span
               title={summary.preview}
-              className="truncate text-label-sm! text-ds-subtle"
+              className="truncate text-ds-label-sm! text-ds-subtle"
             >
               {summary.preview}
             </span>

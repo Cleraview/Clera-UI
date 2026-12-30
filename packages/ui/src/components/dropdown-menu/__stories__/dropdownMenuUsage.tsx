@@ -16,7 +16,7 @@ import { people } from '@/components/_core/__stories__/samplePeople'
 export function RowActionsScene() {
   return (
     <div className="mx-auto flex max-w-lg flex-col items-end gap-space-xs">
-      <div className="flex w-full items-center justify-between rounded-md border border-ds-default px-space-md py-space-sm text-body-md text-ds-default">
+      <div className="flex w-full items-center justify-between rounded-md border border-ds-default px-space-md py-space-sm text-ds-body-md text-ds-default">
         Website refresh
         <span className="rounded-sm bg-ds-neutral-subtle-hovered p-1">
           <FiMoreHorizontal aria-hidden />

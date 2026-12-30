@@ -20,7 +20,7 @@ describe('components/ProgressCircle', () => {
     expect(value?.getAttribute('class')).toContain(
       'stroke-(--background-color-ds-success-bold)'
     )
-    expect(screen.getByText('64%')).toHaveClass('text-label-lg')
+    expect(screen.getByText('64%')).toHaveClass('text-ds-label-lg')
   })
 
   it('spins a short arc while indeterminate and hides the value', () => {
@@ -126,7 +126,7 @@ describe('components/ProgressBorder', () => {
     const shapes = trace.querySelectorAll('rect, path')
     expect(shapes).toHaveLength(1)
     expect(shapes[0]).toHaveAttribute('stroke-dasharray', '20 80')
-    expect(shapes[0].getAttribute('class')).toContain('progress-trace')
+    expect(shapes[0].getAttribute('class')).toContain('ds-progress-trace')
   })
 
   it('updates the radius when the content resizes', () => {

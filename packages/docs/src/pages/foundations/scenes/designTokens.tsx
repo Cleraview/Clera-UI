@@ -62,11 +62,11 @@ export const IconTokenScene: React.FC = () => (
         />
       </span>
       <div className="flex flex-col gap-1">
-        <span className="text-heading-sm">Payment received</span>
-        <span className="text-body-md">
+        <span className="text-ds-heading-sm">Payment received</span>
+        <span className="text-ds-body-md">
           Invoice INV-204 is paid. A receipt is on its way to your inbox.
         </span>
-        <span className="mt-1 text-body-md text-ds-link">View receipt</span>
+        <span className="mt-1 text-ds-body-md text-ds-link">View receipt</span>
       </div>
     </div>
   </SceneCanvas>
@@ -84,9 +84,9 @@ const IconChoice: React.FC<{ token: string }> = ({ token }) => (
         <Marker side="top" length={28} label={token} swatch={cssVar(token)} />
       </span>
       <div className="flex flex-col gap-1">
-        <span className="text-heading-sm">Plan renews soon</span>
-        <span className="text-body-md">Pro renews on May 2.</span>
-        <span className="text-body-md text-ds-link">Manage billing</span>
+        <span className="text-ds-heading-sm">Plan renews soon</span>
+        <span className="text-ds-body-md">Pro renews on May 2.</span>
+        <span className="text-ds-body-md text-ds-link">Manage billing</span>
       </div>
     </div>
   </SceneCanvas>
@@ -209,7 +209,7 @@ export const EnvironmentsScene: React.FC = () => (
 export const ColorExampleScene: React.FC = () => (
   <SceneCanvas height={280}>
     <div className="absolute top-[-24px] left-[-24px] flex w-[620px] flex-col gap-space-lg rounded-lg bg-ds-elevation-surface p-space-lg pt-[64px] pl-[64px] shadow-ds-elevation-overlay">
-      <p className="relative m-0 text-body-lg text-ds-default">
+      <p className="relative m-0 text-ds-body-lg text-ds-default">
         Deleting this workspace removes its 3 dashboards and every saved report.
         Shared links will stop working.
         <Marker side="bottom" x="28%" length={96} label="text-ds-default" />
@@ -219,7 +219,7 @@ export const ColorExampleScene: React.FC = () => (
           Cancel
         </Button>
         <span className="relative inline-flex">
-          <span className="inline-flex h-9 items-center rounded-md bg-ds-destructive-bold-hovered px-space-md text-label-md font-semibold text-ds-inverse">
+          <span className="inline-flex h-9 items-center rounded-md bg-ds-destructive-bold-hovered px-space-md text-ds-label-md font-semibold text-ds-inverse">
             Delete
           </span>
           <Marker
@@ -258,8 +258,8 @@ export const ElevationExampleScene: React.FC = () => (
         className="size-6 shrink-0 text-(--fill-ds-icon-success)"
       />
       <div className="flex flex-col gap-space-xs">
-        <span className="text-heading-sm">Revenue report is ready</span>
-        <span className="flex items-center gap-2 text-body-md text-ds-link">
+        <span className="text-ds-heading-sm">Revenue report is ready</span>
+        <span className="flex items-center gap-2 text-ds-body-md text-ds-link">
           Download CSV
           <span className="text-ds-subtle">·</span>
           Share link
@@ -278,10 +278,10 @@ export const SpacingExampleScene: React.FC = () => (
       <span className={cn(band, 'top-0 right-0 left-0 h-[28px]')} />
       <span className={cn(band, 'top-0 bottom-0 left-0 w-[28px]')} />
       <span className={cn(band, 'top-[64px] right-0 left-[28px] h-[12px]')} />
-      <span className="absolute top-[28px] left-[28px] text-heading-xl leading-9">
+      <span className="absolute top-[28px] left-[28px] text-ds-heading-xl leading-9">
         Upgrade to Pro
       </span>
-      <span className="absolute top-[76px] left-[28px] w-[520px] text-body-lg">
+      <span className="absolute top-[76px] left-[28px] w-[520px] text-ds-body-lg">
         Get unlimited seats, audit logs and priority support. Your data stays
         where it is.
       </span>
@@ -297,11 +297,13 @@ const mentions = ['@Ana', '@Malik', '@Yuki', '@Sam']
 export const TypographyExampleScene: React.FC = () => (
   <SceneCanvas height={330}>
     <div className="absolute top-[36px] left-[300px] h-[340px] w-[440px] rounded-lg bg-ds-elevation-surface-raised p-[28px] shadow-ds-elevation-raised">
-      <div className="flex h-10 items-center text-heading-2xl">
+      <div className="flex h-10 items-center text-ds-heading-2xl">
         Q3 growth review
       </div>
-      <div className="mt-4 flex h-7 items-center text-heading-md">Owners</div>
-      <div className="mt-2 flex h-8 items-center gap-2 text-body-md">
+      <div className="mt-4 flex h-7 items-center text-ds-heading-md">
+        Owners
+      </div>
+      <div className="mt-2 flex h-8 items-center gap-2 text-ds-body-md">
         {mentions.map((name, index) => (
           <span
             key={name}
@@ -316,21 +318,21 @@ export const TypographyExampleScene: React.FC = () => (
           </span>
         ))}
       </div>
-      <div className="mt-5 flex h-7 items-center text-heading-md">
+      <div className="mt-5 flex h-7 items-center text-ds-heading-md">
         Highlights
       </div>
-      <ul className="mt-2 flex list-disc flex-col gap-1.5 pl-5 text-body-lg">
+      <ul className="mt-2 flex list-disc flex-col gap-1.5 pl-5 text-ds-body-lg">
         <li>Monthly recurring revenue up 18%</li>
         <li>Churn down to 2.1%</li>
       </ul>
     </div>
     <span className="absolute top-[70px] right-[502px]">
-      <TokenPill>text-heading-2xl</TokenPill>
+      <TokenPill>text-ds-heading-2xl</TokenPill>
     </span>
     <HLine x={280} y={84} width={34} />
     <Dot x={314} y={84} />
     <span className="absolute top-[120px] right-[516px]">
-      <TokenPill>text-heading-md</TokenPill>
+      <TokenPill>text-ds-heading-md</TokenPill>
     </span>
     <HLine x={266} y={134} width={48} />
     <VLine x={286} y={134} height={88} />

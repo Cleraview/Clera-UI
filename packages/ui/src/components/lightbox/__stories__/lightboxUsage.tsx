@@ -6,7 +6,7 @@ const gallery = [photos.collaboration, photos.teamSharing, photos.catchUp]
 function Viewer({ caption = true }: { caption?: boolean }) {
   return (
     <div className="flex w-full flex-col gap-space-sm rounded-md bg-ds-scrim-bold p-space-md text-ds-on-scrim">
-      <div className="flex items-center justify-between text-body-sm">
+      <div className="flex items-center justify-between text-ds-body-sm">
         <span>2 / 3</span>
         <span className="flex gap-space-md">
           <FiDownload aria-hidden />
@@ -23,7 +23,7 @@ function Viewer({ caption = true }: { caption?: boolean }) {
         <FiChevronRight aria-hidden className="shrink-0" />
       </div>
       {caption ? (
-        <span className="text-center text-body-sm">
+        <span className="text-center text-ds-body-sm">
           Planning day with the design team
         </span>
       ) : null}
@@ -76,7 +76,7 @@ export function OpenFromThumbnailPreview() {
 
 export function NewTabPreview() {
   return (
-    <div className="flex w-full flex-col gap-space-xs text-body-sm text-ds-default">
+    <div className="flex w-full flex-col gap-space-xs text-ds-body-sm text-ds-default">
       {['IMG_2041.jpg', 'IMG_2042.jpg', 'IMG_2043.jpg'].map(name => (
         <span key={name} className="text-ds-link underline">
           {name}

@@ -31,7 +31,7 @@ describe('isKnownClass', () => {
     'bg-(--chart-ds-categorical-1)',
     'mask-linear-0',
     'animate-in',
-    'text-code-sm',
+    'text-ds-code-sm',
   ])('knows %p', token => {
     expect(isKnownClass(token, catalog)).toBe(true)
   })

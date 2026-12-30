@@ -40,6 +40,34 @@ import '@clera/ui/styles/satoshi.css'
 import '@clera/ui/styles/jetbrains-mono.css'
 ```
 
+### Use your own font
+
+Skip the `satoshi.css` import and set `--font-sans` in your own CSS, after the Clera styles. Satoshi is never downloaded. Use `--font-mono` the same way for code.
+
+```css
+:root {
+  --font-sans: 'Inter', sans-serif;
+}
+```
+
+With `next/font`, put the font's variable on `<html>` and point `--font-sans` at it.
+
+```tsx
+import { Inter } from 'next/font/google'
+
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
+
+<html lang="en" className={inter.variable}>
+```
+
+```css
+:root {
+  --font-sans: var(--font-inter), sans-serif;
+}
+```
+
+### Add the theme
+
 Wrap your app in `ThemeProvider` so components follow the light and dark theme.
 
 ```tsx
@@ -85,7 +113,7 @@ export default Settings
   title="Maintenance tonight"
   description="Sign-in may be slow between 22:00 and 23:00."
   className="rounded-lg"
-  classNames={{ title: 'text-heading-sm', description: 'text-ds-subtle' }}
+  classNames={{ title: 'text-ds-heading-sm', description: 'text-ds-subtle' }}
 />
 ```
 
@@ -98,6 +126,7 @@ Your classes are merged last, so they win over the built-in ones, including hove
 | `@clera/ui` | Every component, the hooks and `ThemeProvider` |
 | `@clera/ui/hooks` | Hooks only |
 | `@clera/ui/theme` | `ThemeProvider` and the theme hook |
+| `@clera/ui/utils` | `cn`, which merges class names and knows the `ds-*` token classes |
 | `@clera/ui/styles.css` | Compiled component styles |
 | `@clera/ui/styles/satoshi.css` | Satoshi font for text |
 | `@clera/ui/styles/jetbrains-mono.css` | JetBrains Mono font for code |
@@ -118,7 +147,7 @@ src/
   components/_core/    shared sizing and padding scales
   hooks/               clipboard, files, layout, motion, utilities
   theme/               ThemeProvider and theme context
-  styles/              globals.css and fonts
+  styles/              globals.css, package.css (the published CSS) and fonts
   utils/               shared helpers
 scripts/               build helpers for the published package.json
 ```

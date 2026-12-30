@@ -58,13 +58,13 @@ export const CookiePreferences: React.FC = () => {
                 <div>
                   <h3
                     id={titleId}
-                    className="text-label-md font-semibold text-ds-default"
+                    className="text-ds-label-md font-semibold text-ds-default"
                   >
                     {category.title}
                   </h3>
                   <p
                     id={descriptionId}
-                    className="mt-1 text-body-sm text-ds-subtle"
+                    className="mt-1 text-ds-body-sm text-ds-subtle"
                   >
                     {category.description}
                   </p>

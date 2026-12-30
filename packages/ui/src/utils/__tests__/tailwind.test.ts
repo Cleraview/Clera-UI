@@ -54,16 +54,16 @@ describe('utils/tailwind (cn)', () => {
   })
 
   it('keeps text size and design-system color classes together', () => {
-    const classes = cn('text-ds-default text-label-md')
+    const classes = cn('text-ds-default text-ds-label-md')
 
-    expect(classes).toMatch(/text-label-md/)
+    expect(classes).toMatch(/text-ds-label-md/)
     expect(classes).toMatch(/text-ds-default/)
   })
 
   it('should remove duplication classes', () => {
-    const classes = cn('text-ds-default text-label-md text-ds-destructive')
+    const classes = cn('text-ds-default text-ds-label-md text-ds-destructive')
 
-    expect(classes).toMatch(/text-label-md/)
+    expect(classes).toMatch(/text-ds-label-md/)
     expect(classes).toMatch(/text-ds-destructive/)
     expect(classes).not.toMatch(/text-ds-default/)
   })
@@ -71,7 +71,7 @@ describe('utils/tailwind (cn)', () => {
   it('prefers state-prefixed `text-ds-*` tokens over base tokens', () => {
     const classes = cn([
       'relative flex items-center',
-      'text-label-md',
+      'text-ds-label-md',
       'text-ds-default',
       'text-ds-destructive',
       'hover:text-ds-destructive',
@@ -82,7 +82,7 @@ describe('utils/tailwind (cn)', () => {
     expect(classes).toMatch(/text-ds-destructive/)
     expect(classes).toMatch(/hover:text-ds-destructive/)
     expect(classes).not.toMatch(/(?:^|\s)text-ds-default(?:$|\s)/)
-    expect(classes).toMatch(/text-label-md/)
+    expect(classes).toMatch(/text-ds-label-md/)
     expect(classes).toMatch(/focus:bg-ds-destructive-subtle/)
   })
 
@@ -114,6 +114,25 @@ describe('utils/tailwind (cn)', () => {
 
     const result2 = cn('dark:text-ds-default', 'dark:text-ds-default')
     expect((result2.match(/dark:text-ds-default/g) || []).length).toBe(1)
+  })
+
+  describe('text styles', () => {
+    it.each([
+      ['text-ds-body-md', 'text-ds-subtle'],
+      ['text-ds-code', 'text-ds-code-md'],
+      ['text-ds-link', 'text-ds-strong'],
+    ])('keeps %s together with %s', (firstClass, secondClass) => {
+      expect(cn(firstClass, secondClass).split(' ').sort()).toEqual(
+        [firstClass, secondClass].sort()
+      )
+    })
+
+    it('lets a later size replace a text style', () => {
+      expect(cn('text-ds-body-md', 'text-ds-heading-lg')).toBe(
+        'text-ds-heading-lg'
+      )
+      expect(cn('text-ds-body-md', 'text-xl')).toBe('text-xl')
+    })
   })
 
   describe('spacing tokens', () => {

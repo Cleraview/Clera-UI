@@ -39,7 +39,7 @@ const Levels: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => (
               className
             )}
           >
-            <span className="text-label-sm text-ds-subtle">{level}</span>
+            <span className="text-ds-label-sm text-ds-subtle">{level}</span>
           </div>
           <TokenPill className="text-[12px]">{token}</TokenPill>
         </div>
@@ -61,14 +61,14 @@ const menu = [
 export const ShadowsScene: React.FC = () => (
   <SceneCanvas height={340}>
     <div className="absolute top-[28px] left-[40px] h-[284px] w-[360px] overflow-hidden rounded-lg border border-ds-default bg-ds-elevation-surface">
-      <div className="relative z-10 flex h-12 items-center bg-ds-elevation-surface px-space-md text-heading-sm shadow-ds-elevation-overflow">
+      <div className="relative z-10 flex h-12 items-center bg-ds-elevation-surface px-space-md text-ds-heading-sm shadow-ds-elevation-overflow">
         Reports
       </div>
       <div className="flex flex-col gap-space-sm p-space-md">
         {['Revenue', 'Churn', 'Seats'].map(name => (
           <div
             key={name}
-            className="flex h-14 items-center rounded-lg border border-ds-default px-space-sm text-body-md"
+            className="flex h-14 items-center rounded-lg border border-ds-default px-space-sm text-ds-body-md"
           >
             {name} by month
           </div>
@@ -86,11 +86,11 @@ export const ShadowsScene: React.FC = () => (
       />
     </span>
     <div className="absolute top-[130px] left-[200px] flex w-[200px] flex-col gap-1 rounded-lg bg-ds-elevation-surface-raised p-space-md shadow-ds-elevation-raised">
-      <span className="flex items-center justify-between text-label-sm text-ds-subtle">
+      <span className="flex items-center justify-between text-ds-label-sm text-ds-subtle">
         Monthly revenue
         <FiMove aria-hidden className="size-3.5" />
       </span>
-      <span className="text-heading-md">$48,200</span>
+      <span className="text-ds-heading-md">$48,200</span>
       <Marker
         side="right"
         length={40}
@@ -102,7 +102,7 @@ export const ShadowsScene: React.FC = () => (
       {menu.map(({ label, icon: Icon }) => (
         <span
           key={label}
-          className="flex h-8 items-center gap-space-sm px-space-sm text-body-sm"
+          className="flex h-8 items-center gap-space-sm px-space-sm text-ds-body-sm"
         >
           <Icon aria-hidden className="size-3.5 text-(--fill-ds-icon-subtle)" />
           {label}
@@ -121,7 +121,7 @@ export const ShadowsScene: React.FC = () => (
 export const LayeringScene: React.FC = () => (
   <SceneCanvas height={380}>
     <div className="absolute inset-[24px] overflow-hidden rounded-lg border border-ds-default bg-ds-elevation-surface">
-      <div className="relative flex h-11 items-center border-b border-ds-default px-space-md text-heading-sm">
+      <div className="relative flex h-11 items-center border-b border-ds-default px-space-md text-ds-heading-sm">
         Billing
         <Num step={2} className="top-2.5 right-3" />
       </div>
@@ -133,7 +133,7 @@ export const LayeringScene: React.FC = () => (
         {['Plan', 'Payment method', 'Invoices'].map(name => (
           <div
             key={name}
-            className="h-12 rounded-lg border border-ds-default px-space-sm py-space-xs text-body-sm text-ds-subtle"
+            className="h-12 rounded-lg border border-ds-default px-space-sm py-space-xs text-ds-body-sm text-ds-subtle"
           >
             {name}
           </div>
@@ -143,11 +143,11 @@ export const LayeringScene: React.FC = () => (
       <Num step={4} className="bottom-3 left-3" />
       <div className="absolute top-[86px] left-[150px] flex w-[380px] flex-col gap-space-sm rounded-xl border border-ds-default bg-ds-elevation-surface p-space-lg shadow-2xl">
         <Num step={5} className="-top-3 -left-3" />
-        <span className="flex items-center justify-between text-heading-sm">
+        <span className="flex items-center justify-between text-ds-heading-sm">
           Change plan
           <FiX aria-hidden className="size-4 text-(--fill-ds-icon-subtle)" />
         </span>
-        <span className="flex h-9 w-[200px] items-center rounded-md border border-ds-input bg-ds-input px-space-sm text-body-md">
+        <span className="flex h-9 w-[200px] items-center rounded-md border border-ds-input bg-ds-input px-space-sm text-ds-body-md">
           Team
         </span>
         <div className="flex justify-end gap-space-xs">
@@ -163,7 +163,7 @@ export const LayeringScene: React.FC = () => (
           <span
             key={plan}
             className={cn(
-              'flex h-8 items-center rounded-sm px-space-sm text-body-sm',
+              'flex h-8 items-center rounded-sm px-space-sm text-ds-body-sm',
               plan === 'Team' && 'bg-ds-selected text-ds-selected'
             )}
           >
@@ -171,7 +171,7 @@ export const LayeringScene: React.FC = () => (
           </span>
         ))}
       </div>
-      <div className="absolute right-[16px] bottom-[16px] flex w-[220px] items-center gap-space-sm rounded-md border border-ds-default bg-ds-elevation-surface p-space-sm text-body-sm shadow-md">
+      <div className="absolute right-[16px] bottom-[16px] flex w-[220px] items-center gap-space-sm rounded-md border border-ds-default bg-ds-elevation-surface p-space-sm text-ds-body-sm shadow-md">
         <Num step={7} className="-top-3 -left-3" />
         Plan saved
       </div>
@@ -181,7 +181,7 @@ export const LayeringScene: React.FC = () => (
 
 const Menu: React.FC<{ shadow: boolean }> = ({ shadow }) => (
   <div className="relative h-[150px] w-[280px] rounded-lg border border-ds-default bg-ds-elevation-surface p-space-sm">
-    <span className="text-label-md">Reports</span>
+    <span className="text-ds-label-md">Reports</span>
     <div
       className={cn(
         'absolute top-[44px] left-[60px] flex w-[170px] flex-col rounded-lg py-1',
@@ -193,7 +193,7 @@ const Menu: React.FC<{ shadow: boolean }> = ({ shadow }) => (
       {menu.map(({ label, icon: Icon }) => (
         <span
           key={label}
-          className="flex h-8 items-center gap-space-sm px-space-sm text-body-sm"
+          className="flex h-8 items-center gap-space-sm px-space-sm text-ds-body-sm"
         >
           <Icon aria-hidden className="size-3.5 text-(--fill-ds-icon-subtle)" />
           {label}
@@ -217,7 +217,7 @@ export const ShadowPairDontScene: React.FC = () => (
 
 const Dialog: React.FC<{ nested: boolean }> = ({ nested }) => (
   <div className="flex w-[280px] flex-col gap-space-sm rounded-xl border border-ds-default bg-ds-elevation-surface p-space-md shadow-ds-elevation-overlay">
-    <span className="text-heading-sm">Upgrade to Business</span>
+    <span className="text-ds-heading-sm">Upgrade to Business</span>
     <div
       className={cn(
         'flex flex-col gap-0.5 rounded-lg p-space-sm',
@@ -226,8 +226,8 @@ const Dialog: React.FC<{ nested: boolean }> = ({ nested }) => (
           : 'bg-ds-elevation-surface-sunken'
       )}
     >
-      <span className="text-label-md">$24 per seat</span>
-      <span className="text-body-sm text-ds-subtle">
+      <span className="text-ds-label-md">$24 per seat</span>
+      <span className="text-ds-body-sm text-ds-subtle">
         Billed monthly, cancel anytime
       </span>
     </div>

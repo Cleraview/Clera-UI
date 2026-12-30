@@ -102,10 +102,10 @@ export function DocsSiteScene() {
         />
       </div>
       <div className="flex flex-1 flex-col gap-space-sm p-space-xl">
-        <span className="text-heading-lg font-semibold text-ds-default">
+        <span className="text-ds-heading-lg font-semibold text-ds-default">
           Switch
         </span>
-        <p className="text-body-md text-ds-subtle">
+        <p className="text-ds-body-md text-ds-subtle">
           Turns a single setting on or off.
         </p>
       </div>
@@ -145,7 +145,7 @@ export function SettingsScene() {
           )}
         />
       </div>
-      <div className="flex-1 p-space-xl text-heading-md font-semibold text-ds-default">
+      <div className="flex-1 p-space-xl text-ds-heading-md font-semibold text-ds-default">
         Members
       </div>
     </div>

@@ -1254,7 +1254,7 @@ export const Drilldown: Story = {
       useBarDrilldown(drilldownTree)
     return (
       <div className="w-full">
-        <div className="mb-3 flex items-center gap-2 text-body-md">
+        <div className="mb-3 flex items-center gap-2 text-ds-body-md">
           {path.map((label, i) => {
             const isCurrent = i === path.length - 1
             return (

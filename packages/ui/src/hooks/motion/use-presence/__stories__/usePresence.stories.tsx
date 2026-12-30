@@ -20,7 +20,7 @@ const PresenceDemo = ({
       {presence.mounted && (
         <div
           {...presence.props}
-          className="w-full rounded-md border border-ds-default bg-ds-elevation-surface p-space-sm text-body-md text-ds-default shadow-(--shadow-ds-elevation-raised) data-[state=entering]:animate-ds-scale-in data-[state=exiting]:animate-ds-scale-out motion-reduce:animate-none!"
+          className="w-full rounded-md border border-ds-default bg-ds-elevation-surface p-space-sm text-ds-body-md text-ds-default shadow-(--shadow-ds-elevation-raised) data-[state=entering]:animate-ds-scale-in data-[state=exiting]:animate-ds-scale-out motion-reduce:animate-none!"
         >
           State is <strong>{presence.state}</strong>
         </div>
@@ -107,7 +107,7 @@ const ListDemo = ({
               onClick={() =>
                 setItems(items.filter(item => item !== entry.item))
               }
-              className="cursor-pointer rounded-full border border-ds-default px-space-sm py-0.5 text-label-sm text-ds-default hover:bg-ds-neutral-subtle-hovered"
+              className="cursor-pointer rounded-full border border-ds-default px-space-sm py-0.5 text-ds-label-sm text-ds-default hover:bg-ds-neutral-subtle-hovered"
             >
               {entry.item} ×
             </button>

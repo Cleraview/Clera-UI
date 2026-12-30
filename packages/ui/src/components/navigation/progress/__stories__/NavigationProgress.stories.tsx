@@ -32,7 +32,7 @@ const BrowserFrame = ({
       <span className="size-2.5 rounded-full bg-ds-neutral" />
       <span className="size-2.5 rounded-full bg-ds-neutral" />
       <span className="size-2.5 rounded-full bg-ds-neutral" />
-      <span className="ml-2 truncate text-label-sm text-ds-subtle">
+      <span className="ml-2 truncate text-ds-label-sm text-ds-subtle">
         {address}
       </span>
     </div>
@@ -223,7 +223,9 @@ const ApiDemo = (args: NavigationProgressProps) => {
   return (
     <BrowserFrame address={`example.com/${PAGES[page].toLowerCase()}`}>
       <NavigationProgress {...args} />
-      <p className="text-body-lg font-medium text-ds-default">{PAGES[page]}</p>
+      <p className="text-ds-body-lg font-medium text-ds-default">
+        {PAGES[page]}
+      </p>
       <div className="flex flex-wrap gap-2">
         <Button size="sm" onClick={() => navigate(1500)}>
           Slow navigation
@@ -286,8 +288,8 @@ const AutoDemo = (args: NavigationProgressProps) => {
   return (
     <BrowserFrame address={`example.com/${page.toLowerCase()}`}>
       <NavigationProgress {...args} />
-      <p className="text-body-lg font-medium text-ds-default">{page}</p>
-      <nav className="flex flex-wrap gap-4 text-body-md">
+      <p className="text-ds-body-lg font-medium text-ds-default">{page}</p>
+      <nav className="flex flex-wrap gap-4 text-ds-body-md">
         {PAGES.map(name => (
           <a
             key={name}
@@ -322,7 +324,7 @@ export const Controlled: Story = {
   render: args => (
     <BrowserFrame address="example.com/reports">
       <NavigationProgress {...args} />
-      <p className="text-body-md text-ds-subtle">
+      <p className="text-ds-body-md text-ds-subtle">
         Switch active in the controls to start and finish the bar.
       </p>
     </BrowserFrame>
@@ -346,7 +348,7 @@ export const Variants: Story = {
       {VARIANTS.map(variant => (
         <div
           key={variant}
-          className="relative h-10 overflow-hidden rounded-md border border-ds-default px-3 pt-3 text-label-sm text-ds-subtle"
+          className="relative h-10 overflow-hidden rounded-md border border-ds-default px-3 pt-3 text-ds-label-sm text-ds-subtle"
         >
           <NavigationProgress {...args} variant={variant} />
           {variant}
@@ -368,7 +370,7 @@ export const Sizes: Story = {
       {(['sm', 'md', 'lg'] as const).map(size => (
         <div
           key={size}
-          className="relative h-10 overflow-hidden rounded-md border border-ds-default px-3 pt-3 text-label-sm text-ds-subtle"
+          className="relative h-10 overflow-hidden rounded-md border border-ds-default px-3 pt-3 text-ds-label-sm text-ds-subtle"
         >
           <NavigationProgress {...args} size={size} />
           {size}
@@ -390,7 +392,7 @@ export const PlacementAndSpinner: Story = {
   render: args => (
     <BrowserFrame address="example.com/settings">
       <NavigationProgress {...args} />
-      <p className="text-body-md text-ds-subtle">
+      <p className="text-ds-body-md text-ds-subtle">
         Change placement, glow and spinner in the controls.
       </p>
     </BrowserFrame>

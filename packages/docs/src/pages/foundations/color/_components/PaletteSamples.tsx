@@ -55,9 +55,9 @@ export const ChartPanel: React.FC<ChartPanelProps> = ({
     )}
   >
     <figcaption className="flex flex-col">
-      <span className="text-label-md text-ds-default">{title}</span>
+      <span className="text-ds-label-md text-ds-default">{title}</span>
       {description ? (
-        <span className="text-body-sm text-ds-subtle">{description}</span>
+        <span className="text-ds-body-sm text-ds-subtle">{description}</span>
       ) : null}
     </figcaption>
     {children}
@@ -85,7 +85,7 @@ export const AccentGrid: React.FC<{ className?: string }> = ({ className }) => (
   <div className={cn('not-prose overflow-x-auto', className)}>
     <table className="m-0! w-full min-w-[560px] border-collapse text-left">
       <thead>
-        <tr className="text-label-sm text-ds-subtle">
+        <tr className="text-ds-label-sm text-ds-subtle">
           <th className="py-space-xs pr-space-sm font-medium">Hue</th>
           {ACCENT_LEVELS.map(level => (
             <th
@@ -101,7 +101,7 @@ export const AccentGrid: React.FC<{ className?: string }> = ({ className }) => (
       <tbody>
         {ACCENT_HUES.map(hue => (
           <tr key={hue}>
-            <td className="py-1 pr-space-sm text-label-sm text-ds-default capitalize">
+            <td className="py-1 pr-space-sm text-ds-label-sm text-ds-default capitalize">
               {hue}
             </td>
             {ACCENT_LEVELS.map(level => (
@@ -118,7 +118,7 @@ export const AccentGrid: React.FC<{ className?: string }> = ({ className }) => (
             ))}
             <td className="py-1 pl-space-sm">
               <span
-                className="inline-flex h-6 items-center rounded-sm px-2 text-label-sm whitespace-nowrap"
+                className="inline-flex h-6 items-center rounded-sm px-2 text-ds-label-sm whitespace-nowrap"
                 style={{
                   background: `var(--background-color-ds-accent-${hue}-subtler)`,
                   color: `var(--text-color-ds-accent-${hue}-bolder)`,

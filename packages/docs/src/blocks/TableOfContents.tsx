@@ -166,7 +166,7 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
       aria-label="Table of contents"
       className={cn(
         'sb-unstyled relative w-full max-h-[calc(100vh-5rem)] overflow-y-auto overscroll-contain ps-space-md pe-0 py-space-xs border-l border-ds-default bg-ds-surface rounded-none',
-        'scrollbar-thin',
+        'ds-scrollbar-thin',
         className
       )}
     >

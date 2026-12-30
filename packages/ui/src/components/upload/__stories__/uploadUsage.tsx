@@ -4,10 +4,10 @@ import { Button } from '@/components/button'
 export function SupportFormScene() {
   return (
     <div className="mx-auto flex max-w-md flex-col gap-space-md rounded-md border border-ds-default p-space-lg">
-      <span className="text-heading-sm font-semibold text-ds-default">
+      <span className="text-ds-heading-sm font-semibold text-ds-default">
         Contact support
       </span>
-      <span className="rounded-md border border-ds-default px-space-sm py-2 text-body-md text-ds-subtle">
+      <span className="rounded-md border border-ds-default px-space-sm py-2 text-ds-body-md text-ds-subtle">
         Describe the problem
       </span>
       <Upload

@@ -898,8 +898,8 @@ export const CustomSections: Story = {
     closable: true,
     classNames: {
       icon: 'text-2xl',
-      title: 'text-heading-sm',
-      description: 'text-body-sm text-ds-default',
+      title: 'text-ds-heading-sm',
+      description: 'text-ds-body-sm text-ds-default',
     },
   },
   parameters: {

@@ -57,7 +57,7 @@ describe('class catalog', () => {
     expect(entryOf('animate-in')?.source).toBe('plugin')
     expect(entryOf('blur-in-sm')?.source).toBe('plugin')
     expect(entryOf('animate-ds-fade-in')?.source).toBe('custom')
-    expect(entryOf('text-heading-md')?.source).toBe('token')
+    expect(entryOf('text-ds-heading-md')?.source).toBe('token')
   })
 
   it('keeps a swatch for color utilities', () => {
@@ -74,9 +74,14 @@ describe('suggestClasses', () => {
   })
 
   it('ranks tokens above Tailwind for the same prefix', () => {
-    const results = find('text-s')
+    const results = find('text-')
     expect(results[0].source).toBe('token')
-    expect(results.map(result => result.value)).toContain('text-sm')
+    expect(results.map(result => result.source)).toContain('tailwind')
+  })
+
+  it('finds our text styles without typing the ds prefix', () => {
+    expect(names('text-body')).toContain('text-ds-body-md')
+    expect(names('text-muted')[0]).toBe('text-ds-muted')
   })
 
   it('suggests spacing tokens and core utilities', () => {
@@ -150,7 +155,7 @@ describe('suggestClasses', () => {
   })
 
   it('includes typography utilities from the tokens', () => {
-    expect(names('text-heading-l')).toContain('text-heading-lg')
+    expect(names('text-ds-heading-l')).toContain('text-ds-heading-lg')
   })
 })
 

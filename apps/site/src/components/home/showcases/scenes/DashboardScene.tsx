@@ -127,7 +127,7 @@ const RangeMenu: React.FC<{ open: boolean; hover: boolean; week: boolean }> = ({
           key={range}
           data-demo-target={range === 'Last 7 days' ? 'range-7' : undefined}
           className={cn(
-            'flex items-center justify-between rounded-md px-space-sm py-1.5 text-label-sm transition-colors duration-150',
+            'flex items-center justify-between rounded-md px-space-sm py-1.5 text-ds-label-sm transition-colors duration-150',
             hovered ? 'bg-ds-primary text-ds-primary' : 'text-ds-default'
           )}
         >
@@ -149,8 +149,8 @@ export const DashboardScene: React.FC<SceneProps> = ({ running }) => {
         <div className="flex flex-col gap-space-md p-space-lg">
           <div className="flex items-end justify-between">
             <div>
-              <span className="text-label-sm text-ds-subtle">Analytics</span>
-              <span className="block text-heading-xl text-ds-default">
+              <span className="text-ds-label-sm text-ds-subtle">Analytics</span>
+              <span className="block text-ds-heading-xl text-ds-default">
                 Overview
               </span>
             </div>
@@ -166,14 +166,14 @@ export const DashboardScene: React.FC<SceneProps> = ({ running }) => {
                     className="-ml-2 size-7 border-2 border-(--background-color-ds-elevation-surface-sunken) first:ml-0"
                   />
                 ))}
-                <span className="-ml-2 flex size-7 items-center justify-center rounded-full border-2 border-(--background-color-ds-elevation-surface-sunken) bg-ds-neutral-subtle text-label-xs text-ds-subtle">
+                <span className="-ml-2 flex size-7 items-center justify-center rounded-full border-2 border-(--background-color-ds-elevation-surface-sunken) bg-ds-neutral-subtle text-ds-label-xs text-ds-subtle">
                   +4
                 </span>
               </span>
               <div className="relative">
                 <span
                   data-demo-target="range"
-                  className="flex items-center gap-space-xs rounded-md border border-ds-default bg-ds-elevation-surface px-space-sm py-1.5 text-label-sm text-ds-default"
+                  className="flex items-center gap-space-xs rounded-md border border-ds-default bg-ds-elevation-surface px-space-sm py-1.5 text-ds-label-sm text-ds-default"
                 >
                   <FiCalendar className="size-3.5 text-ds-subtle" />
                   {state.week ? 'Last 7 days' : 'Last 30 days'}
@@ -193,16 +193,16 @@ export const DashboardScene: React.FC<SceneProps> = ({ running }) => {
           >
             {STATS.map(stat => (
               <Card key={stat.label} padding="sm">
-                <span className="text-label-sm text-ds-subtle">
+                <span className="text-ds-label-sm text-ds-subtle">
                   {stat.label}
                 </span>
-                <span className="mt-1 block text-heading-lg text-ds-default tabular-nums">
+                <span className="mt-1 block text-ds-heading-lg text-ds-default tabular-nums">
                   <AnimatedNumber
                     value={state.week ? stat.week : stat.month}
                     format={stat.format}
                   />
                 </span>
-                <span className="mt-1 inline-block rounded-full bg-ds-success px-1.5 text-label-xs text-ds-success">
+                <span className="mt-1 inline-block rounded-full bg-ds-success px-1.5 text-ds-label-xs text-ds-success">
                   {stat.delta[state.week ? 1 : 0]}
                 </span>
               </Card>
@@ -211,8 +211,8 @@ export const DashboardScene: React.FC<SceneProps> = ({ running }) => {
           <div className="grid grid-cols-[1.6fr_1fr] gap-space-sm">
             <Card target="chart" className="flex flex-col">
               <span className="flex items-center justify-between">
-                <span className="text-label-md text-ds-default">Sessions</span>
-                <span className="text-label-xs text-ds-subtle">
+                <span className="text-ds-label-md text-ds-default">Sessions</span>
+                <span className="text-ds-label-xs text-ds-subtle">
                   {state.week ? 'By day' : 'By week'}
                 </span>
               </span>
@@ -232,7 +232,7 @@ export const DashboardScene: React.FC<SceneProps> = ({ running }) => {
                 ))}
                 <span
                   className={cn(
-                    'absolute bottom-[96%] -translate-x-1/2 rounded-md bg-ds-neutral-bold px-space-xs py-1 text-label-xs whitespace-nowrap text-ds-inverse shadow-ds-elevation-overlay transition-opacity duration-300',
+                    'absolute bottom-[96%] -translate-x-1/2 rounded-md bg-ds-neutral-bold px-space-xs py-1 text-ds-label-xs whitespace-nowrap text-ds-inverse shadow-ds-elevation-overlay transition-opacity duration-300',
                     state.tip ? 'opacity-100' : 'opacity-0'
                   )}
                   style={{
@@ -244,13 +244,13 @@ export const DashboardScene: React.FC<SceneProps> = ({ running }) => {
               </span>
             </Card>
             <Card>
-              <span className="text-label-md text-ds-default">
+              <span className="text-ds-label-md text-ds-default">
                 Top channels
               </span>
               <span className="mt-space-sm flex flex-col gap-space-sm">
                 {CHANNELS.map(([label, month, week]) => (
                   <span key={label} className="flex flex-col gap-1">
-                    <span className="flex justify-between text-label-xs">
+                    <span className="flex justify-between text-ds-label-xs">
                       <span className="text-ds-default">{label}</span>
                       <span className="text-ds-subtle tabular-nums">
                         {state.week ? week : month}%
@@ -268,19 +268,19 @@ export const DashboardScene: React.FC<SceneProps> = ({ running }) => {
             </Card>
           </div>
           <Card padding="none">
-            <span className="block border-b border-ds-default px-space-md py-space-sm text-label-md text-ds-default">
+            <span className="block border-b border-ds-default px-space-md py-space-sm text-ds-label-md text-ds-default">
               Recent invoices
             </span>
             {INVOICES.map(([name, amount, status, tone]) => (
               <span
                 key={name}
-                className="grid grid-cols-[1fr_6rem_5rem] items-center border-b border-ds-default px-space-md py-space-xs text-label-sm last:border-b-0"
+                className="grid grid-cols-[1fr_6rem_5rem] items-center border-b border-ds-default px-space-md py-space-xs text-ds-label-sm last:border-b-0"
               >
                 <span className="text-ds-default">{name}</span>
                 <span className="text-ds-subtle tabular-nums">{amount}</span>
                 <span
                   className={cn(
-                    'justify-self-end rounded-full px-1.5 text-label-xs',
+                    'justify-self-end rounded-full px-1.5 text-ds-label-xs',
                     tone
                   )}
                 >

@@ -22,7 +22,7 @@ export const overlay = cva(
 )
 
 export const content = cva(
-  'fixed z-[9999] bg-ds-elevation-surface text-body-md text-ds-default rounded-xl shadow-ds-elevation-overlay overflow-hidden transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none',
+  'fixed z-[9999] bg-ds-elevation-surface text-ds-body-md text-ds-default rounded-xl shadow-ds-elevation-overlay overflow-hidden transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none',
   {
     variants: {
       size: {
@@ -76,12 +76,12 @@ export const closeButton = (loading?: boolean) =>
 
 export const closeIcon = 'w-5 h-5 text-(--fill-ds-icon-subtle)'
 
-export const description = 'text-body-md text-ds-subtle'
+export const description = 'text-ds-body-md text-ds-subtle'
 
 export const standaloneDescription =
   'border-b border-ds-default px-space-md py-space-sm'
 
-export const head = 'border-b p-space-sm text-heading-md font-medium'
+export const head = 'border-b p-space-sm text-ds-heading-md font-medium'
 
 export const contentWrapper = 'px-space-md py-space-sm overflow-auto'
 

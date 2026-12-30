@@ -188,10 +188,13 @@ export const styles = {
       defaultVariants: { animate: false, longPress: false },
     }
   ),
-  name: cva('max-w-full truncate text-label-sm font-semibold text-ds-subtle', {
-    variants: { flush: { true: '', false: 'px-space-sm' } },
-    defaultVariants: { flush: false },
-  }),
+  name: cva(
+    'max-w-full truncate text-ds-label-sm font-semibold text-ds-subtle',
+    {
+      variants: { flush: { true: '', false: 'px-space-sm' } },
+      defaultVariants: { flush: false },
+    }
+  ),
   header: cva('flex min-w-0 items-center gap-space-xs self-stretch', {
     variants: {
       flush: { true: '', false: 'px-space-sm' },
@@ -202,12 +205,12 @@ export const styles = {
       },
     },
   }),
-  headerName: 'min-w-0 truncate text-label-sm font-semibold text-ds-subtle',
-  headerDot: 'shrink-0 text-label-xs text-ds-subtlest',
+  headerName: 'min-w-0 truncate text-ds-label-sm font-semibold text-ds-subtle',
+  headerDot: 'shrink-0 text-ds-label-xs text-ds-subtlest',
   headerTime:
-    'inline-flex shrink-0 items-center gap-space-xs whitespace-nowrap text-label-xs text-ds-subtlest',
+    'inline-flex shrink-0 items-center gap-space-xs whitespace-nowrap text-ds-label-xs text-ds-subtlest',
   insideMeta: cva(
-    'inline-flex items-center gap-1 whitespace-nowrap text-label-xs leading-5 text-(--bubble-fg-subtle)',
+    'inline-flex items-center gap-1 whitespace-nowrap text-ds-label-xs leading-5 text-(--bubble-fg-subtle)',
     {
       variants: {
         float: {
@@ -230,7 +233,7 @@ export const styles = {
     },
   }),
   body: cva(
-    'relative max-w-full whitespace-pre-wrap break-words rounded-2xl text-body-md',
+    'relative max-w-full whitespace-pre-wrap break-words rounded-2xl text-ds-body-md',
     {
       variants: {
         variant: {
@@ -376,20 +379,23 @@ export const styles = {
       { outline: true, side: 'end', className: '-right-[9px]' },
     ],
   }),
-  meta: cva('flex items-center gap-space-xs text-label-xs text-ds-subtlest', {
-    variants: {
-      flush: { true: '', false: 'px-space-xs' },
-      side: {
-        start: 'flex-row',
-        end: 'flex-row-reverse',
+  meta: cva(
+    'flex items-center gap-space-xs text-ds-label-xs text-ds-subtlest',
+    {
+      variants: {
+        flush: { true: '', false: 'px-space-xs' },
+        side: {
+          start: 'flex-row',
+          end: 'flex-row-reverse',
+        },
+        align: {
+          side: '',
+          left: 'self-start rtl:self-end',
+          right: 'self-end rtl:self-start',
+        },
       },
-      align: {
-        side: '',
-        left: 'self-start rtl:self-end',
-        right: 'self-end rtl:self-start',
-      },
-    },
-  }),
+    }
+  ),
   status: cva('inline-flex items-center gap-1', {
     variants: {
       status: {
@@ -455,7 +461,7 @@ export const styles = {
     defaultVariants: { align: 'side', edge: 'bottom' },
   }),
   reaction: cva(
-    'inline-flex h-5 items-center gap-0.5 rounded-full border px-1 text-label-xs font-semibold shadow-[0_0_0_2px_var(--background-color-ds-elevation-surface)] transition-colors duration-(--duration-ds-fast) data-[state=entering]:animate-ds-pop-in data-[state=exiting]:pointer-events-none data-[state=exiting]:animate-ds-scale-out motion-reduce:animate-none!',
+    'inline-flex h-5 items-center gap-0.5 rounded-full border px-1 text-ds-label-xs font-semibold shadow-[0_0_0_2px_var(--background-color-ds-elevation-surface)] transition-colors duration-(--duration-ds-fast) data-[state=entering]:animate-ds-pop-in data-[state=exiting]:pointer-events-none data-[state=exiting]:animate-ds-scale-out motion-reduce:animate-none!',
     {
       variants: {
         selected: {
@@ -487,7 +493,7 @@ export const styles = {
   detailsList: 'flex flex-col gap-space-xs',
   detailsGroup: 'flex flex-col gap-0.5',
   detailsHead: cva(
-    'flex w-full items-center gap-space-sm rounded-md px-space-xs py-1 text-start text-label-sm',
+    'flex w-full items-center gap-space-sm rounded-md px-space-xs py-1 text-start text-ds-label-sm',
     {
       variants: {
         selected: {
@@ -514,18 +520,18 @@ export const styles = {
     }
   ),
   detailsEmoji:
-    'inline-flex size-4 shrink-0 items-center justify-center text-body-md leading-none [&>img]:size-full [&>svg]:size-full',
+    'inline-flex size-4 shrink-0 items-center justify-center text-ds-body-md leading-none [&>img]:size-full [&>svg]:size-full',
   detailsName: 'flex-1 truncate font-semibold',
-  detailsCount: 'text-label-sm text-ds-subtle tabular-nums',
+  detailsCount: 'text-ds-label-sm text-ds-subtle tabular-nums',
   detailsUsers: 'flex flex-col gap-0.5 ps-space-sm',
   detailsUser:
-    'flex items-center gap-space-sm px-space-xs py-0.5 text-body-sm text-ds-default',
+    'flex items-center gap-space-sm px-space-xs py-0.5 text-ds-body-sm text-ds-default',
   detailsUserName: 'min-w-0 flex-1 truncate',
-  detailsTime: 'shrink-0 text-label-xs text-ds-subtle',
-  detailsOthers: 'px-space-xs py-0.5 text-label-xs text-ds-subtle',
+  detailsTime: 'shrink-0 text-ds-label-xs text-ds-subtle',
+  detailsOthers: 'px-space-xs py-0.5 text-ds-label-xs text-ds-subtle',
   summaryEmoji: 'inline-flex items-center -space-x-0.5',
   emoji:
-    'inline-flex size-3 items-center justify-center text-label-sm leading-none [&>img]:size-full [&>svg]:size-full',
+    'inline-flex size-3 items-center justify-center text-ds-label-sm leading-none [&>img]:size-full [&>svg]:size-full',
   emojiWrap: 'relative inline-flex',
   emojiMotion: cva('inline-flex items-center motion-reduce:animate-none', {
     variants: {
@@ -542,7 +548,7 @@ export const styles = {
   reactionChipButton:
     'inline-flex h-5 cursor-pointer items-center justify-center rounded-full border border-ds-default bg-ds-elevation-surface px-1.5 text-ds-subtle shadow-[0_0_0_2px_var(--background-color-ds-elevation-surface)] transition-colors duration-(--duration-ds-fast) hover:bg-ds-neutral-subtle-hovered hover:text-ds-default focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--border-color-ds-focused) aria-expanded:border-ds-selected aria-expanded:bg-ds-selected aria-expanded:text-ds-selected [&>img]:size-3 [&>svg]:size-3',
   heart:
-    'pointer-events-none absolute inset-0 z-10 flex items-center justify-center text-heading-3xl leading-none drop-shadow-md animate-ds-heart motion-reduce:hidden [&>img]:size-10 [&>svg]:size-10',
+    'pointer-events-none absolute inset-0 z-10 flex items-center justify-center text-ds-heading-3xl leading-none drop-shadow-md animate-ds-heart motion-reduce:hidden [&>img]:size-10 [&>svg]:size-10',
   retry:
     'cursor-pointer rounded-sm font-semibold text-ds-destructive underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--border-color-ds-focused)',
   actions: cva(
@@ -580,14 +586,14 @@ export const styles = {
   progressFill: cva('h-full rounded-full bg-(--bubble-surface)', {
     variants: {
       indeterminate: {
-        true: 'w-2/5 animate-[progress-indeterminate_1.4s_ease-in-out_infinite] motion-reduce:w-full motion-reduce:animate-none',
+        true: 'w-2/5 animate-[ds-progress-indeterminate_1.4s_ease-in-out_infinite] motion-reduce:w-full motion-reduce:animate-none',
         false: 'transition-[width] duration-300 ease-out',
       },
     },
   }),
   progressSkeleton:
     'absolute inset-0 flex items-center justify-center overflow-hidden rounded-[inherit]',
-  progressValue: 'relative text-label-sm font-semibold text-ds-default',
+  progressValue: 'relative text-ds-label-sm font-semibold text-ds-default',
   typing: 'flex h-5 items-center gap-1',
   dot: 'size-1.5 rounded-full bg-current opacity-60 motion-safe:animate-bounce',
 }

@@ -7,7 +7,7 @@ const SizeDemo = () => {
   return (
     <div
       ref={ref}
-      className="flex h-40 w-72 min-w-32 min-h-20 resize items-center justify-center overflow-auto rounded-md border border-dashed border-ds-input bg-ds-elevation-surface-sunken text-label-md text-ds-default"
+      className="flex h-40 w-72 min-w-32 min-h-20 resize items-center justify-center overflow-auto rounded-md border border-dashed border-ds-input bg-ds-elevation-surface-sunken text-ds-label-md text-ds-default"
     >
       {Math.round(size.width)} × {Math.round(size.height)}
     </div>
@@ -30,9 +30,9 @@ const ObserveDemo = () => {
         ref={ref}
         aria-label="Resizable note"
         defaultValue="Drag the corner to resize me."
-        className="min-h-20 resize rounded-md border border-ds-input bg-ds-elevation-surface p-space-sm text-label-md text-ds-default"
+        className="min-h-20 resize rounded-md border border-ds-input bg-ds-elevation-surface p-space-sm text-ds-label-md text-ds-default"
       />
-      <span className="text-label-sm text-ds-subtle">
+      <span className="text-ds-label-sm text-ds-subtle">
         Resize callbacks: {resizes}
       </span>
     </div>

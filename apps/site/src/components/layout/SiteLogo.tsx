@@ -8,7 +8,7 @@ export const SiteLogo: React.FC<{ className?: string }> = ({ className }) => (
     className={cn('flex items-center gap-1.5 text-ds-default', className)}
   >
     <LogoMark focusable="false" viewBox="4 4 37 37" className="size-7" />
-    <span className="text-heading-md leading-none font-bold tracking-tight">
+    <span className="text-ds-heading-md leading-none font-bold tracking-tight">
       Cleraview
     </span>
   </span>

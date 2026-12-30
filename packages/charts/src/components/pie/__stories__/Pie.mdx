@@ -370,9 +370,9 @@ To show a part-to-whole breakdown as slices of a circle.
 
           const TotalCard: FC<TotalCardProps> = ({ total, top }) => (
             <div className="rounded-xl border border-ds-default bg-ds-elevation-surface px-space-md py-space-sm text-center shadow-ds-elevation-overlay">
-              <div className="text-heading-xl text-ds-default">{total.toLocaleString()}</div>
-              <div className="text-label-xs uppercase tracking-wide text-ds-subtle">total sessions</div>
-              <div className="mt-space-xs text-label-sm font-medium text-ds-accent-violet">Top: {top}</div>
+              <div className="text-ds-heading-xl text-ds-default">{total.toLocaleString()}</div>
+              <div className="text-ds-label-xs uppercase tracking-wide text-ds-subtle">total sessions</div>
+              <div className="mt-space-xs text-ds-label-sm font-medium text-ds-accent-violet">Top: {top}</div>
             </div>
           )
 
@@ -449,7 +449,7 @@ To show a part-to-whole breakdown as slices of a circle.
               />
               <ul className="mt-space-md flex flex-wrap justify-center gap-space-md">
                 {outer.map(slice => (
-                  <li key={slice.label} className="text-body-sm text-ds-subtle">
+                  <li key={slice.label} className="text-ds-body-sm text-ds-subtle">
                     {slice.label}
                   </li>
                 ))}

@@ -72,22 +72,22 @@ Color tells people what they can click, what needs their attention and how the s
       <div className="flex flex-col gap-1">
         <span className="h-12 rounded-md bg-ds-info" />
         <code className="text-[12px]">bg-ds-info</code>
-        <span className="text-body-sm text-ds-subtle">Message backgrounds</span>
+        <span className="text-ds-body-sm text-ds-subtle">Message backgrounds</span>
       </div>
       <div className="flex flex-col gap-1">
         <span className="h-12 rounded-md bg-ds-info-hovered" />
         <code className="text-[12px]">bg-ds-info-hovered</code>
-        <span className="text-body-sm text-ds-subtle">Its hover state</span>
+        <span className="text-ds-body-sm text-ds-subtle">Its hover state</span>
       </div>
       <div className="flex flex-col gap-1">
         <span className="h-12 rounded-md bg-ds-info-bold" />
         <code className="text-[12px]">bg-ds-info-bold</code>
-        <span className="text-body-sm text-ds-subtle">Buttons and badges</span>
+        <span className="text-ds-body-sm text-ds-subtle">Buttons and badges</span>
       </div>
       <div className="flex flex-col gap-1">
         <span className="h-12 rounded-md bg-ds-info-bold-pressed" />
         <code className="text-[12px]">bg-ds-info-bold-pressed</code>
-        <span className="text-body-sm text-ds-subtle">Bold, while pressed</span>
+        <span className="text-ds-body-sm text-ds-subtle">Bold, while pressed</span>
       </div>
     </div>
 
@@ -177,7 +177,7 @@ Color tells people what they can click, what needs their attention and how the s
           <span className="absolute inset-0 m-auto flex size-12 items-center justify-center rounded-full bg-ds-scrim text-ds-on-scrim hover:bg-ds-scrim-hovered">
             <FiPlay aria-hidden="true" />
           </span>
-          <span className="absolute end-2 bottom-2 rounded-sm bg-ds-scrim px-1.5 text-label-xs text-ds-on-scrim">
+          <span className="absolute end-2 bottom-2 rounded-sm bg-ds-scrim px-1.5 text-ds-label-xs text-ds-on-scrim">
             {duration}
           </span>
         </button>
@@ -358,8 +358,8 @@ Color tells people what they can click, what needs their attention and how the s
         <div role="alert" className="flex gap-space-sm rounded-lg bg-ds-destructive p-space-md text-ds-default">
           <MdError aria-hidden className="size-5 text-(--fill-ds-icon-destructive)" />
           <div>
-            <p className="text-label-md">Payment failed</p>
-            <p className="text-body-sm text-ds-subtle">We could not charge the card ending {last4}.</p>
+            <p className="text-ds-label-md">Payment failed</p>
+            <p className="text-ds-body-sm text-ds-subtle">We could not charge the card ending {last4}.</p>
           </div>
         </div>
       )

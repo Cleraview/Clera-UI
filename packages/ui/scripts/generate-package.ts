@@ -90,6 +90,8 @@ const runtimePeersMeta = (
 
 const peerDependencies = runtimePeers(rootPackageJson.peerDependencies)
 
+const PUBLISHED_FILES = ['es', 'lib', 'umd/*.js']
+
 const entry = (subpath: string) => ({
   types: `./es/${subpath}.d.ts`,
   import: `./es/${subpath}.js`,
@@ -108,7 +110,7 @@ Object.entries(FORMATS).forEach(([format, type]) => {
 const distPackageJson = {
   ...rootPackageJson,
   type: undefined,
-  files: undefined,
+  files: PUBLISHED_FILES,
   main: './lib/index.js',
   module: './es/index.js',
   types: './es/index.d.ts',

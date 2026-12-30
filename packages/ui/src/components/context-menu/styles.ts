@@ -80,6 +80,6 @@ export const styles = {
   radioIconChecked: 'text-(--fill-ds-icon-accent-violet)',
   itemSelected:
     'data-[state=checked]:bg-ds-selected data-[state=checked]:text-ds-default data-[state=checked]:hover:bg-ds-selected data-[state=checked]:focus:bg-ds-selected',
-  shortcut: 'ml-auto text-label-sm tracking-widest opacity-60',
+  shortcut: 'ml-auto text-ds-label-sm tracking-widest opacity-60',
   contentPadding: 'p-space-xs',
 }

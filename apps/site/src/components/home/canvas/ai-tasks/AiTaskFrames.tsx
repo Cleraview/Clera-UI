@@ -99,7 +99,7 @@ const TaskCard: React.FC<{
     >
       <div className="flex items-center gap-space-sm">
         <StatusIcon status={status} />
-        <span className="min-w-0 truncate text-label-md text-ds-default">
+        <span className="min-w-0 truncate text-ds-label-md text-ds-default">
           {title}
         </span>
       </div>
@@ -110,7 +110,7 @@ const TaskCard: React.FC<{
           variant={status === 'done' ? 'success' : 'primary'}
           className="flex-1"
         />
-        <span className="w-16 text-right text-label-sm text-ds-subtle tabular-nums">
+        <span className="w-16 text-right text-ds-label-sm text-ds-subtle tabular-nums">
           {status === 'done'
             ? 'Done'
             : status === 'working'
@@ -132,7 +132,7 @@ export const AiTaskFrames: React.FC<{ state: AiState }> = ({ state }) => (
       <div className={cn(CARD, 'p-space-lg shadow-md')}>
         <p
           data-intro
-          className="flex items-center gap-space-xs text-label-md text-ds-default"
+          className="flex items-center gap-space-xs text-ds-label-md text-ds-default"
         >
           <FiZap className="size-4 text-ds-primary" />
           Ask Clera AI
@@ -141,7 +141,7 @@ export const AiTaskFrames: React.FC<{ state: AiState }> = ({ state }) => (
           data-demo-target="prompt"
           data-intro
           className={cn(
-            'mt-space-md min-h-16 rounded-lg border bg-ds-elevation-surface-sunken px-space-md py-space-sm text-body-md transition-[border-color,box-shadow] duration-200',
+            'mt-space-md min-h-16 rounded-lg border bg-ds-elevation-surface-sunken px-space-md py-space-sm text-ds-body-md transition-[border-color,box-shadow] duration-200',
             state.focused
               ? 'border-(--background-color-ds-primary-bold) ring-2 ring-(--background-color-ds-primary-bold)/25'
               : 'border-ds-default'
@@ -154,7 +154,7 @@ export const AiTaskFrames: React.FC<{ state: AiState }> = ({ state }) => (
           />
         </div>
         <div className="mt-space-md flex items-center justify-between">
-          <span data-intro className="text-label-sm text-ds-subtle">
+          <span data-intro className="text-ds-label-sm text-ds-subtle">
             Clera AI plans and runs the work
           </span>
           <div data-demo-target="generate" data-intro>
@@ -190,15 +190,15 @@ export const AiTaskFrames: React.FC<{ state: AiState }> = ({ state }) => (
             )}
           </span>
           <div className="min-w-0">
-            <p className="text-label-md text-ds-default">Clera AI</p>
-            <p className="text-label-sm text-ds-subtle">
+            <p className="text-ds-label-md text-ds-default">Clera AI</p>
+            <p className="text-ds-label-sm text-ds-subtle">
               {PHASE_TEXT[state.phase]}
             </p>
           </div>
         </div>
         <p
           data-demo-target="ai"
-          className="mt-space-sm truncate rounded-md bg-ds-elevation-surface-sunken px-space-sm py-space-xs text-label-sm text-ds-subtle"
+          className="mt-space-sm truncate rounded-md bg-ds-elevation-surface-sunken px-space-sm py-space-xs text-ds-label-sm text-ds-subtle"
         >
           {AI_PROMPT}
         </p>
@@ -232,13 +232,13 @@ export const AiTaskFrames: React.FC<{ state: AiState }> = ({ state }) => (
       className="absolute top-[3.5rem] right-0 w-52 opacity-0"
     >
       <div className={cn(CARD, 'p-space-md shadow-md')}>
-        <p className="flex items-center gap-space-xs text-label-md text-ds-default">
+        <p className="flex items-center gap-space-xs text-ds-label-md text-ds-default">
           <span className="flex size-5 items-center justify-center rounded-full bg-ds-success-bold text-ds-inverse">
             <FiCheck className="size-3" strokeWidth={3} />
           </span>
           4 tasks done
         </p>
-        <p className="mt-space-xs text-label-sm text-ds-subtle">
+        <p className="mt-space-xs text-ds-label-sm text-ds-subtle">
           {state.shipped ? 'Shipped to production' : 'Ready to ship'}
         </p>
         <div data-demo-target="ship" className="mt-space-sm">

@@ -31,7 +31,7 @@ export const HomeHero: React.FC<{ children?: React.ReactNode }> = ({
               <HeroRotatingLine />
             </span>
           </h1>
-          <p className="hero-in mt-space-lg max-w-2xl text-body-xl [--hero-delay:200ms] text-balance text-ds-subtle">
+          <p className="hero-in mt-space-lg max-w-2xl text-ds-body-xl [--hero-delay:200ms] text-balance text-ds-subtle">
             React components, charts and design tokens. Every component meets
             WCAG 2.2 AA in light and dark, so your users get the same experience
             you designed.

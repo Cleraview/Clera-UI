@@ -20,7 +20,7 @@ export const CursorGlyph: React.FC<{
         strokeLinejoin="round"
       />
     </svg>
-    <span className="absolute top-5 left-4 rounded-full bg-(--background-color-ds-primary-bold) px-2 py-0.5 text-label-sm whitespace-nowrap text-ds-inverse shadow-sm">
+    <span className="absolute top-5 left-4 rounded-full bg-(--background-color-ds-primary-bold) px-2 py-0.5 text-ds-label-sm whitespace-nowrap text-ds-inverse shadow-sm">
       {name}
     </span>
   </>

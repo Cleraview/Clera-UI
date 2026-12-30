@@ -99,7 +99,7 @@ export const PaletteRamp: React.FC<PaletteRampProps> = ({
               </span>
             </div>
             <div className="flex flex-col items-start gap-0.5 px-1 py-1.5">
-              <span className="px-1 text-label-sm font-semibold text-ds-default">
+              <span className="px-1 text-ds-label-sm font-semibold text-ds-default">
                 {step.step}
               </span>
               <CopyCode value={hex} compact className="px-0.5 text-[11px]" />

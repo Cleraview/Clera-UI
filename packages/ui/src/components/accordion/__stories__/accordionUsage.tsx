@@ -40,7 +40,7 @@ const SHORT_TITLE_ITEMS = [
 export function HelpCenterScene() {
   return (
     <div className="mx-auto flex max-w-xl flex-col gap-space-md">
-      <span className="text-heading-sm font-semibold text-ds-default">
+      <span className="text-ds-heading-sm font-semibold text-ds-default">
         Frequently asked questions
       </span>
       <Accordion items={FAQ_ITEMS} defaultValue="billing" headingLevel={3} />
@@ -51,7 +51,7 @@ export function HelpCenterScene() {
 export function SettingsFormScene() {
   return (
     <div className="mx-auto flex max-w-md flex-col gap-space-md rounded-md border border-ds-default p-space-lg">
-      <span className="text-heading-xs font-semibold text-ds-default">
+      <span className="text-ds-heading-sm font-semibold text-ds-default">
         Connection
       </span>
       <Input label="Server address" />

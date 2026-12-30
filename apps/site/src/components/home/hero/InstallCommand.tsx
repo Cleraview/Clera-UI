@@ -9,7 +9,7 @@ export const InstallCommand: React.FC = () => {
   const copy = useCopyToClipboard()
 
   return (
-    <div className="inline-flex items-center gap-space-sm rounded-full border border-ds-default bg-ds-elevation-surface py-space-xs pr-space-xs pl-space-lg font-(family-name:--font-code) text-body-md text-ds-default">
+    <div className="inline-flex items-center gap-space-sm rounded-full border border-ds-default bg-ds-elevation-surface py-space-xs pr-space-xs pl-space-lg font-(family-name:--font-code) text-ds-body-md text-ds-default">
       <span aria-hidden className="text-ds-subtle">
         $
       </span>

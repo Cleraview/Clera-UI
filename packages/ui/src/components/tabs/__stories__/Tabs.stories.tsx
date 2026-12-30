@@ -53,7 +53,7 @@ const ProjectTabs = ({
         <Tabs.Panel
           key={section.value}
           value={section.value}
-          className="text-body-md text-ds-default"
+          className="text-ds-body-md text-ds-default"
         >
           {section.body}
         </Tabs.Panel>
@@ -224,7 +224,7 @@ export const ListOnly: Story = {
           <Tabs.Tab value="dark">Dark</Tabs.Tab>
           <Tabs.Tab value="system">System</Tabs.Tab>
         </Tabs.List>
-        <p className="text-body-sm text-ds-subtle">Theme: {theme}</p>
+        <p className="text-ds-body-sm text-ds-subtle">Theme: {theme}</p>
       </div>
     )
   },

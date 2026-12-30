@@ -5,13 +5,13 @@ const focus =
   'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--border-color-ds-focused)'
 
 export const styles = {
-  root: 'flex flex-col gap-space-xs text-body-md',
+  root: 'flex flex-col gap-space-xs text-ds-body-md',
   section: 'flex flex-col',
   sectionHeading: 'm-0',
   sectionLabel:
-    'flex min-h-8 items-center pl-1.5 text-label-sm font-semibold text-ds-subtlest',
+    'flex min-h-8 items-center pl-1.5 text-ds-label-sm font-semibold text-ds-subtlest',
   sectionRow: cva(
-    'relative flex min-h-8 items-center gap-1 rounded-md pr-1 text-body-md transition-colors',
+    'relative flex min-h-8 items-center gap-1 rounded-md pr-1 text-ds-body-md transition-colors',
     {
       variants: {
         active: {
@@ -31,7 +31,7 @@ export const styles = {
     },
     defaultVariants: { active: false },
   }),
-  sectionLink: `flex min-h-8 items-center rounded-md py-1.5 pr-space-xs pl-1.5 text-body-md font-semibold no-underline text-inherit ${focus}`,
+  sectionLink: `flex min-h-8 items-center rounded-md py-1.5 pr-space-xs pl-1.5 text-ds-body-md font-semibold no-underline text-inherit ${focus}`,
   list: 'm-0 flex list-none flex-col p-0',
   branch: cn(
     '[&>li]:relative [&>li]:before:pointer-events-none [&>li]:before:absolute [&>li]:before:inset-y-0 [&>li]:before:left-(--tree-guide) [&>li]:before:w-px [&>li]:before:bg-(--border-color-ds-default)',

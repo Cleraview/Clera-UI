@@ -131,7 +131,7 @@ const TriggerArea = forwardRef<HTMLDivElement, ComponentProps<'div'>>(
     <div
       {...props}
       ref={ref}
-      className="flex h-[150px] w-[300px] items-center justify-center rounded-md border border-dashed border-ds-default bg-ds-neutral-subtle/20 text-body-md text-ds-subtle cursor-context-menu"
+      className="flex h-[150px] w-[300px] items-center justify-center rounded-md border border-dashed border-ds-default bg-ds-neutral-subtle/20 text-ds-body-md text-ds-subtle cursor-context-menu"
     >
       Right click here
     </div>
@@ -157,7 +157,7 @@ export const Default: Story = {
 
     return (
       <div className="flex flex-col items-center gap-4">
-        <div className="text-body-md text-ds-subtle">
+        <div className="text-ds-body-md text-ds-subtle">
           <strong>Selected:</strong> {selectedLabel}
         </div>
         <ContextMenu
@@ -206,7 +206,7 @@ export const WithIconsAndSubmenu: Story = {
         icon: FaTrash,
         value: 'delete',
         className:
-          'text-label-md text-ds-destructive hover:text-ds-destructive hover:bg-ds-destructive! focus:bg-ds-destructive! focus:text-ds-destructive',
+          'text-ds-label-md text-ds-destructive hover:text-ds-destructive hover:bg-ds-destructive! focus:bg-ds-destructive! focus:text-ds-destructive',
       },
     ] as const
 
@@ -216,7 +216,7 @@ export const WithIconsAndSubmenu: Story = {
 
     return (
       <div className="flex flex-col items-center gap-space-md">
-        <div className="text-body-md text-ds-subtle">
+        <div className="text-ds-body-md text-ds-subtle">
           <strong>Selected:</strong> {selectedLabel}
         </div>
         <ContextMenu
@@ -256,7 +256,7 @@ export const CheckboxesAndRadios: Story = {
 
     return (
       <div className="flex flex-col items-center gap-space-md">
-        <div className="text-body-md text-ds-subtle">
+        <div className="text-ds-body-md text-ds-subtle">
           <strong>Selected:</strong>{' '}
           {selectedItems.length > 0 ? selectedItems.join(', ') : 'none'}
           {' \u00b7 '}

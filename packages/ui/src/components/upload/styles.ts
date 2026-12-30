@@ -29,7 +29,7 @@ export const styles = {
     defaultVariants: { sideBySide: false },
   }),
   sources: 'flex flex-wrap items-center gap-space-xs',
-  sourcesLabel: 'text-label-sm text-ds-subtle',
+  sourcesLabel: 'text-ds-label-sm text-ds-subtle',
   sourceList: 'flex flex-wrap gap-space-xs',
   dropzone: cva(
     [
@@ -60,13 +60,13 @@ export const styles = {
       },
     }
   ),
-  icon: 'mb-space-xs flex size-10 items-center justify-center rounded-full bg-ds-neutral text-label-2xl text-ds-subtle',
+  icon: 'mb-space-xs flex size-10 items-center justify-center rounded-full bg-ds-neutral text-ds-label-2xl text-ds-subtle',
   title: cva('font-medium text-ds-default', {
     variants: {
       size: {
-        sm: 'text-label-sm',
-        md: 'text-label-md',
-        lg: 'text-label-lg',
+        sm: 'text-ds-label-sm',
+        md: 'text-ds-label-md',
+        lg: 'text-ds-label-lg',
       },
     },
     defaultVariants: { size: 'md' },
@@ -74,13 +74,13 @@ export const styles = {
   description: cva('text-ds-subtle', {
     variants: {
       size: {
-        sm: 'text-label-sm',
-        md: 'text-label-sm',
-        lg: 'text-label-md',
+        sm: 'text-ds-label-sm',
+        md: 'text-ds-label-sm',
+        lg: 'text-ds-label-md',
       },
     },
     defaultVariants: { size: 'md' },
   }),
   browse: 'font-medium text-ds-link underline-offset-4 hover:underline',
-  errors: 'flex shrink-0 flex-col gap-1 text-label-sm text-ds-destructive',
+  errors: 'flex shrink-0 flex-col gap-1 text-ds-label-sm text-ds-destructive',
 }

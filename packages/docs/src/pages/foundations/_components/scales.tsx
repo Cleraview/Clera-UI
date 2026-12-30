@@ -183,22 +183,27 @@ export const SpacingTable: React.FC = () => (
 )
 
 const icons: [string, string, string, string][] = [
-  ['size-3', '12px', 'text-label-xs', 'Extra small controls and dense tags'],
+  ['size-3', '12px', 'text-ds-label-xs', 'Extra small controls and dense tags'],
   [
     'size-3.5',
     '14px',
-    'text-label-sm',
+    'text-ds-label-sm',
     'Small buttons, badges and helper text',
   ],
   [
     'size-4',
     '16px',
-    'text-label-md',
+    'text-ds-label-md',
     'The default. Buttons, inputs, menus and body text',
   ],
-  ['size-4.5', '18px', 'text-label-lg', 'Large buttons and inputs'],
-  ['size-5', '20px', 'text-label-xl', 'Extra large controls and message icons'],
-  ['size-6', '24px', 'text-heading-md', 'Empty states and page headers'],
+  ['size-4.5', '18px', 'text-ds-label-lg', 'Large buttons and inputs'],
+  [
+    'size-5',
+    '20px',
+    'text-ds-label-xl',
+    'Extra large controls and message icons',
+  ],
+  ['size-6', '24px', 'text-ds-heading-md', 'Empty states and page headers'],
 ]
 
 export const ICON_ROWS: TokenRow[] = icons.map(([cls, px, text, use]) => ({
@@ -253,103 +258,107 @@ export interface TextStyle {
 export const TEXT_STYLES: Record<string, TextStyle[]> = {
   display: [
     {
-      token: 'text-display-2xl',
+      token: 'text-ds-display-2xl',
       value: '48 to 72px, black',
       use: 'Landing page heroes',
     },
     {
-      token: 'text-display-xl',
+      token: 'text-ds-display-xl',
       value: '36 to 60px, extra bold',
       use: 'Marketing headlines',
     },
     {
-      token: 'text-display-lg',
+      token: 'text-ds-display-lg',
       value: '30 to 48px, bold',
       use: 'Feature sections',
     },
     {
-      token: 'text-display-md',
+      token: 'text-ds-display-md',
       value: '24 to 36px, bold',
       use: 'Large numbers and stats',
     },
   ],
   heading: [
     {
-      token: 'text-heading-2xl',
+      token: 'text-ds-heading-2xl',
       value: '20 to 30px, bold',
       use: 'Page titles',
     },
     {
-      token: 'text-heading-xl',
+      token: 'text-ds-heading-xl',
       value: '18 to 24px, semibold',
       use: 'Large section titles',
     },
     {
-      token: 'text-heading-lg',
+      token: 'text-ds-heading-lg',
       value: '18 to 20px, semibold',
       use: 'Dialog and panel titles',
     },
-    { token: 'text-heading-md', value: '16px, semibold', use: 'Card titles' },
     {
-      token: 'text-heading-sm',
+      token: 'text-ds-heading-md',
+      value: '16px, semibold',
+      use: 'Card titles',
+    },
+    {
+      token: 'text-ds-heading-sm',
       value: '14px, semibold',
       use: 'Small headings inside components',
     },
   ],
   body: [
     {
-      token: 'text-body-xl',
+      token: 'text-ds-body-xl',
       value: '18px, relaxed',
       use: 'Intros and lead paragraphs',
     },
     {
-      token: 'text-body-lg',
+      token: 'text-ds-body-lg',
       value: '16px on 24px',
       use: 'Long reading, like articles and docs',
     },
     {
-      token: 'text-body-md',
+      token: 'text-ds-body-md',
       value: '14px on 20px',
       use: 'The default for content in components',
     },
     {
-      token: 'text-body-sm',
+      token: 'text-ds-body-sm',
       value: '12px on 16px',
       use: 'Fine print and secondary details',
     },
   ],
   label: [
     {
-      token: 'text-label-xl',
+      token: 'text-ds-label-xl',
       value: '18px on 28px',
       use: 'Extra large controls',
     },
-    { token: 'text-label-lg', value: '16px on 24px', use: 'Large controls' },
+    { token: 'text-ds-label-lg', value: '16px on 24px', use: 'Large controls' },
     {
-      token: 'text-label-md',
+      token: 'text-ds-label-md',
       value: '14px on 20px',
       use: 'Buttons, inputs, menus and tabs',
     },
     {
-      token: 'text-label-sm',
+      token: 'text-ds-label-sm',
       value: '12px on 16px',
       use: 'Small controls, badges and table headers',
     },
     {
-      token: 'text-label-xs',
+      token: 'text-ds-label-xs',
       value: '10px on 12px',
       use: 'Counters and tiny tags',
     },
   ],
   helper: [
     {
-      token: 'text-helper-text',
+      token: 'text-ds-helper-text',
       value: '12px, subtle',
       use: 'Hints under a field',
       sample: 'Use the email on your invoices',
     },
     {
-      token: 'text-helper-error',
+      token: 'text-ds-helper-error',
       value: '12px, medium, destructive',
       use: 'Errors under a field',
       sample: 'Enter a valid email address',
@@ -357,19 +366,19 @@ export const TEXT_STYLES: Record<string, TextStyle[]> = {
   ],
   code: [
     {
-      token: 'text-code-lg',
+      token: 'text-ds-code-lg',
       value: '16px mono',
       use: 'Code in large body text',
       sample: 'pnpm add @clera/ui',
     },
     {
-      token: 'text-code-md',
+      token: 'text-ds-code-md',
       value: '14px mono',
       use: 'Code in body text',
       sample: 'bg-ds-info',
     },
     {
-      token: 'text-code-sm',
+      token: 'text-ds-code-sm',
       value: '12px mono',
       use: 'Code in small text and tables',
       sample: '--space-md',

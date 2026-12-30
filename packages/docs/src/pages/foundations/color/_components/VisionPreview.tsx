@@ -70,12 +70,12 @@ export const VisionPreview: React.FC<VisionPreviewProps> = ({ className }) => {
           </Button>
         ))}
       </div>
-      <p role="status" className="m-0! text-body-sm text-ds-subtle">
+      <p role="status" className="m-0! text-ds-body-sm text-ds-subtle">
         {active?.note}
       </p>
       <div style={{ filter }} className="grid gap-space-lg md:grid-cols-2">
         <figure className="m-0! flex flex-col gap-space-sm">
-          <figcaption className="text-label-md text-ds-default">
+          <figcaption className="text-ds-label-md text-ds-default">
             Seats by plan
           </figcaption>
           <ColumnChart
@@ -89,7 +89,7 @@ export const VisionPreview: React.FC<VisionPreviewProps> = ({ className }) => {
           />
         </figure>
         <figure className="m-0! flex flex-col gap-space-sm">
-          <figcaption className="text-label-md text-ds-default">
+          <figcaption className="text-ds-label-md text-ds-default">
             Invoices by status
           </figcaption>
           <LineChart

@@ -17,7 +17,7 @@ const triggers = {
   text: (
     <button
       type="button"
-      className="cursor-pointer text-label-md text-ds-link underline underline-offset-2"
+      className="cursor-pointer text-ds-label-md text-ds-link underline underline-offset-2"
     >
       What is this?
     </button>
@@ -26,7 +26,7 @@ const triggers = {
 
 const contents = {
   text: (
-    <p className="max-w-60 text-body-sm text-ds-subtle">
+    <p className="max-w-60 text-ds-body-sm text-ds-subtle">
       Popovers hold short, related content next to the element that opened it.
       Click outside or press Escape to close.
     </p>
@@ -46,7 +46,7 @@ const contents = {
     </form>
   ),
   list: (
-    <ul className="flex w-48 flex-col text-body-sm">
+    <ul className="flex w-48 flex-col text-ds-body-sm">
       {['Newest first', 'Oldest first', 'Most liked'].map(item => (
         <li key={item}>
           <button
@@ -185,7 +185,7 @@ export const Default: Story = {
         ref={element => {
           anchorBox.current = element
         }}
-        className="flex h-16 w-32 items-center justify-center rounded-md border border-dashed border-ds-default text-label-sm text-ds-subtle"
+        className="flex h-16 w-32 items-center justify-center rounded-md border border-dashed border-ds-default text-ds-label-sm text-ds-subtle"
       >
         Anchor box
       </div>
@@ -285,7 +285,7 @@ const AnchoredList = (args: React.ComponentProps<typeof Popover>) => {
         <li key={name}>
           <button
             type="button"
-            className="w-full cursor-pointer rounded-md px-space-sm py-space-xs text-start text-label-md text-ds-default hover:bg-ds-neutral-subtle-hovered"
+            className="w-full cursor-pointer rounded-md px-space-sm py-space-xs text-start text-ds-label-md text-ds-default hover:bg-ds-neutral-subtle-hovered"
             onClick={event => {
               anchor.current = event.currentTarget
               setPerson(current => (current === name ? null : name))
@@ -312,7 +312,7 @@ const AnchoredList = (args: React.ComponentProps<typeof Popover>) => {
         }}
         title={person}
       >
-        <p className="text-body-sm text-ds-subtle">Product designer</p>
+        <p className="text-ds-body-sm text-ds-subtle">Product designer</p>
       </Popover>
     </ul>
   )
@@ -351,7 +351,7 @@ export const Hover: Story = {
     trigger: (
       <button
         type="button"
-        className="cursor-pointer text-label-md font-semibold text-ds-link hover:underline"
+        className="cursor-pointer text-ds-label-md font-semibold text-ds-link hover:underline"
       >
         @sarah
       </button>
@@ -360,10 +360,10 @@ export const Hover: Story = {
       <div className="flex w-56 items-center gap-space-sm">
         <Avatar size="md" src={sarahSrc} name="Sarah Corneli" />
         <div className="flex min-w-0 flex-col">
-          <span className="text-label-md font-semibold text-ds-default">
+          <span className="text-ds-label-md font-semibold text-ds-default">
             Sarah Corneli
           </span>
-          <span className="text-body-sm text-ds-subtle">Design lead</span>
+          <span className="text-ds-body-sm text-ds-subtle">Design lead</span>
         </div>
       </div>
     ) as never,
@@ -392,7 +392,7 @@ export const Toolbar: Story = {
             key={emoji}
             type="button"
             aria-label={emoji}
-            className="inline-flex size-8 cursor-pointer items-center justify-center rounded-full text-heading-lg hover:bg-ds-neutral-subtle-hovered"
+            className="inline-flex size-8 cursor-pointer items-center justify-center rounded-full text-ds-heading-lg hover:bg-ds-neutral-subtle-hovered"
             onClick={action(emoji)}
           >
             {emoji}

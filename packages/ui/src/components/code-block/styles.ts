@@ -12,7 +12,7 @@ export const styles = {
   start: 'flex min-w-0 items-center gap-space-xs',
   icon: 'flex shrink-0 items-center text-ds-subtle [&>svg]:size-4',
   title: 'truncate px-space-xs text-label-md font-semibold text-ds-default',
-  tabs: 'scrollbar-thin flex min-w-0 items-center gap-space-xs overflow-x-auto',
+  tabs: 'ds-scrollbar-thin flex min-w-0 items-center gap-space-xs overflow-x-auto',
   tab: cva(headerButton, {
     variants: {
       active: {
@@ -35,7 +35,7 @@ export const styles = {
   }),
   fade: 'pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-linear-to-t from-(--background-color-ds-elevation-surface-sunken) to-transparent',
   pre: cva(
-    'scrollbar-thin m-0 overflow-x-auto bg-transparent py-space-sm font-mono text-mono leading-5 text-ds-code',
+    'ds-scrollbar-thin m-0 overflow-x-auto bg-transparent py-space-sm font-mono text-mono leading-5 text-ds-code',
     {
       variants: {
         wrap: {

@@ -34,7 +34,7 @@ A floating panel of rich content, opened from a trigger and placed next to it.
                 title="About popovers"
                 trigger={<Button variant="outlinePrimary">Open popover</Button>}
               >
-                <p className="max-w-60 text-body-sm text-ds-subtle">
+                <p className="max-w-60 text-ds-body-sm text-ds-subtle">
                   Popovers hold short, related content next to the element that opened it.
                   Click outside or press Escape to close.
                 </p>
@@ -165,7 +165,7 @@ A floating panel of rich content, opened from a trigger and placed next to it.
                   </Button>
                 }
               >
-                <ul className="flex w-48 flex-col text-body-sm">
+                <ul className="flex w-48 flex-col text-ds-body-sm">
                   {SORT_OPTIONS.map(option => (
                     <li key={option}>
                       <button
@@ -280,10 +280,10 @@ A floating panel of rich content, opened from a trigger and placed next to it.
                 <div className="flex w-56 items-center gap-space-sm">
                   <Avatar size="md" src={person.avatar} name={person.name} />
                   <div className="flex min-w-0 flex-col">
-                    <span className="text-label-md font-semibold text-ds-default">
+                    <span className="text-ds-label-md font-semibold text-ds-default">
                       {person.name}
                     </span>
-                    <span className="text-body-sm text-ds-subtle">{person.role}</span>
+                    <span className="text-ds-body-sm text-ds-subtle">{person.role}</span>
                   </div>
                 </div>
               </Popover>
@@ -331,7 +331,7 @@ A floating panel of rich content, opened from a trigger and placed next to it.
                       key={emoji}
                       type="button"
                       aria-label={emoji}
-                      className="inline-flex size-8 items-center justify-center rounded-full text-heading-lg hover:bg-ds-neutral-subtle-hovered"
+                      className="inline-flex size-8 items-center justify-center rounded-full text-ds-heading-lg hover:bg-ds-neutral-subtle-hovered"
                       onClick={() => onReact(emoji)}
                     >
                       {emoji}

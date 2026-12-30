@@ -69,7 +69,7 @@ const PlanCard = () => {
   return (
     <div className="rounded-md border border-ds-default p-space-sm">
       <div className="flex items-center gap-space-sm">
-        <span className="flex-1 text-label-lg font-semibold text-ds-default">
+        <span className="flex-1 text-ds-label-lg font-semibold text-ds-default">
           Plan
         </span>
         <Badge variant="success">Pro</Badge>
@@ -93,7 +93,7 @@ const PlanCard = () => {
       </div>
       <p
         {...regionProps}
-        className="pt-space-xs text-body-sm text-ds-subtle data-[state=closed]:hidden"
+        className="pt-space-xs text-ds-body-sm text-ds-subtle data-[state=closed]:hidden"
       >
         20 seats, 1 TB storage, renews on 1 March.
       </p>
@@ -251,7 +251,7 @@ export const Density: Story = {
     <div className="flex flex-col gap-space-lg">
       {DENSITIES.map(({ density, label }) => (
         <div key={density} className="flex flex-col gap-space-xs">
-          <span className="text-body-sm text-ds-subtle">{label}</span>
+          <span className="text-ds-body-sm text-ds-subtle">{label}</span>
           <CollapsibleGroup
             dividers
             density={density}

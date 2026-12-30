@@ -97,13 +97,13 @@ export const ReaderScene: React.FC<SceneProps> = ({ running }) => {
         />
       ) : null}
       <div className="absolute inset-x-space-lg bottom-space-lg flex min-h-24 flex-col gap-space-xs rounded-xl border border-ds-default bg-ds-elevation-surface p-space-md text-ds-default shadow-ds-elevation-overlay @min-[40rem]:top-1/2 @min-[40rem]:right-auto @min-[40rem]:bottom-auto @min-[40rem]:left-space-xl @min-[40rem]:w-56 @min-[40rem]:-translate-y-1/2">
-        <span className="flex items-center gap-space-xs text-label-sm text-ds-subtle">
+        <span className="flex items-center gap-space-xs text-ds-label-sm text-ds-subtle">
           <FiVolume2 className="size-3.5" />
           Screen reader
         </span>
         <p
           key={state.at}
-          className="text-body-sm motion-safe:animate-ds-fade-in"
+          className="text-ds-body-sm motion-safe:animate-ds-fade-in"
         >
           {line ? line[1] : '…'}
         </p>

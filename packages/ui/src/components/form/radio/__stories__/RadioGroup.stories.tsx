@@ -182,7 +182,7 @@ export const GroupsWithTitles: Story = {
     return (
       <div className="flex flex-col gap-space-md">
         <div>
-          <h3 className="mb-space-sm text-heading-sm text-ds-default">
+          <h3 className="mb-space-sm text-ds-heading-sm text-ds-default">
             Payment Plan
           </h3>
           <RadioGroup
@@ -195,7 +195,7 @@ export const GroupsWithTitles: Story = {
           />
         </div>
         <div>
-          <h3 className="mb-space-sm text-heading-sm text-ds-default">
+          <h3 className="mb-space-sm text-ds-heading-sm text-ds-default">
             Shipping Method
           </h3>
           <RadioGroup
@@ -208,7 +208,7 @@ export const GroupsWithTitles: Story = {
           />
         </div>
         <div>
-          <h3 className="mb-space-sm text-heading-sm text-ds-default">
+          <h3 className="mb-space-sm text-ds-heading-sm text-ds-default">
             Promotions
           </h3>
           <RadioGroup
@@ -274,15 +274,15 @@ export const GroupsWithTitles: Story = {
             return (
               <div className="flex flex-col gap-space-md">
                 <div>
-                  <h3 className="mb-space-sm text-heading-sm text-ds-default">Payment Plan</h3>
+                  <h3 className="mb-space-sm text-ds-heading-sm text-ds-default">Payment Plan</h3>
                   <RadioGroup value={paymentPlan} onChange={setPaymentPlan} name="billingPlan" options={PAYMENT_OPTIONS} />
                 </div>
                 <div>
-                  <h3 className="mb-space-sm text-heading-sm text-ds-default">Shipping Method</h3>
+                  <h3 className="mb-space-sm text-ds-heading-sm text-ds-default">Shipping Method</h3>
                   <RadioGroup value={shippingMethod} onChange={setShippingMethod} name="shippingMethod" options={SHIPPING_OPTIONS} />
                 </div>
                 <div>
-                  <h3 className="mb-space-sm text-heading-sm text-ds-default">Promotions</h3>
+                  <h3 className="mb-space-sm text-ds-heading-sm text-ds-default">Promotions</h3>
                   <RadioGroup value={promotion} onChange={setPromotion} name="promotion" options={PROMO_OPTIONS} />
                 </div>
               </div>
