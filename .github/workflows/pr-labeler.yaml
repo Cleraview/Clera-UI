@@ -5,6 +5,7 @@ on:
       - opened
       - synchronize
       - reopened
+      - edited
     branches:
       - main
 
@@ -12,15 +13,16 @@ concurrency:
   group: auto-label-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
-permissions: write-all
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
 
 jobs:
   labeler:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       - uses: crazy-max/ghaction-github-labeler@v5
         with:
@@ -28,3 +30,30 @@ jobs:
           skip-delete: true
 
       - uses: actions/labeler@v5
+        with:
+          sync-labels: true
+
+      - name: Label the kind of change from the PR title
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: ${{ github.event.pull_request.title }}
+          LABELS_URL: repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/labels
+        run: |
+          type=$(echo "$TITLE" | sed -nE 's/^([a-z]+)(\([^)]*\))?!?:.*/\1/p')
+          case "$type" in
+            feat) kind=feature ;;
+            fix | perf) kind=fix ;;
+            refactor | style) kind=refactor ;;
+            docs) kind=docs ;;
+            ci | build | chore | test | revert | release) kind=maintenance ;;
+            *) kind= ;;
+          esac
+          current=$(gh api "$LABELS_URL" --jq '.[].name')
+          for label in feature fix refactor docs maintenance; do
+            if [ "$label" != "$kind" ] && echo "$current" | grep -qx "$label"; then
+              gh api -X DELETE "$LABELS_URL/$label" --silent
+            fi
+          done
+          if [ -n "$kind" ]; then
+            gh api -X POST "$LABELS_URL" -f "labels[]=$kind" --silent
+          fi

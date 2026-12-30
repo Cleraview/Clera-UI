@@ -73,7 +73,7 @@ These run next to `PR merge checks` as separate workflows:
 | --- | --- |
 | `pr-check-title.yaml` | PR title must follow Conventional Commits |
 | `codeql.yaml` | Security analysis |
-| `pr-labeler.yaml` | Adds labels from the changed paths. Informational |
+| `pr-labeler.yaml` | Adds one label for the kind of change, from the PR title, and `ui`, `charts` or `tokens` when that package changes. Informational |
 
 ### Tests and coverage
 

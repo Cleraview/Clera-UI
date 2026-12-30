@@ -1,76 +1,26 @@
-package:ui:
+ui:
   - changed-files:
-    - any-glob-to-any-file:
+    - all-globs-to-any-file:
       - 'packages/ui/**'
+      - '!**/__tests__/**'
+      - '!**/__stories__/**'
+      - '!**/__mocks__/**'
+      - '!**/*.mdx'
 
-package:charts:
+charts:
   - changed-files:
-    - any-glob-to-any-file:
+    - all-globs-to-any-file:
       - 'packages/charts/**'
+      - '!**/__tests__/**'
+      - '!**/__stories__/**'
+      - '!**/__mocks__/**'
+      - '!**/*.mdx'
 
-package:docs:
+tokens:
   - changed-files:
-    - any-glob-to-any-file:
-      - 'packages/docs/**'
-
-package:editor:
-  - changed-files:
-    - any-glob-to-any-file:
-      - 'packages/editor/**'
-
-package:assets:
-  - changed-files:
-    - any-glob-to-any-file:
-      - 'packages/assets/**'
-
-package:tokens:
-  - changed-files:
-    - any-glob-to-any-file:
+    - all-globs-to-any-file:
       - 'packages/tokens/**'
-
-package:configs:
-  - changed-files:
-    - any-glob-to-any-file:
-      - 'packages/configs/**'
-
-app:storybook:
-  - changed-files:
-    - any-glob-to-any-file:
-      - 'apps/storybook/**'
-
-app:site:
-  - changed-files:
-    - any-glob-to-any-file:
-      - 'apps/site/**'
-
-config:
-  - changed-files:
-    - any-glob-to-any-file:
-      - '**/.eslintrc*'
-      - '**/eslint.config.*'
-      - '**/.prettierrc*'
-      - '**/*.config.{js,ts,cjs,mjs}'
-      - '**/tsconfig*.json'
-      - '.lintstagedrc.*'
-      - 'packages/configs/**'
-      - 'turbo.json'
-      - 'pnpm-workspace.yaml'
-
-docs:
-  - changed-files:
-    - any-glob-to-any-file:
-      - 'docs/**'
-      - '**/*.md'
-      - '**/*.mdx'
-
-ci:
-  - changed-files:
-    - any-glob-to-any-file:
-      - '.github/workflows/**'
-      - '.github/actions/**'
-
-deps:
-  - changed-files:
-    - any-glob-to-any-file:
-      - '**/package.json'
-      - 'pnpm-lock.yaml'
+      - '!**/__tests__/**'
+      - '!**/__stories__/**'
+      - '!**/__mocks__/**'
+      - '!**/*.mdx'
