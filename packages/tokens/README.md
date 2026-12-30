@@ -40,7 +40,7 @@ Without Tailwind, use the custom properties directly:
 }
 ```
 
-`@clera/ui` already includes the tokens it needs, so apps using it only import `@clera/ui/styles.css`.
+`@clera/ui` already includes the tokens it needs, so apps using it only import `@clera/ui/styles.css`, or `@clera/ui/tailwind.css` when they use Tailwind CSS v4.
 
 ## Project structure
 

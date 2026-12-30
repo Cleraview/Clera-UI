@@ -61,6 +61,16 @@ try {
   pkg.devDependencies['@playwright/test'] = installedVersion('@playwright/test')
   writeJson(path.join(consumerDir, 'package.json'), pkg)
 
+  const layoutFile = path.join(consumerDir, 'app/layout.tsx')
+  const layout = fs.readFileSync(layoutFile, 'utf-8')
+  const tailwindLayout = layout.replace(
+    "import '@clera/ui/styles/globals.css'",
+    "import './tailwind.css'"
+  )
+  if (tailwindLayout === layout)
+    throw new Error('app/layout.tsx no longer imports the compiled styles')
+  fs.writeFileSync(layoutFile, tailwindLayout)
+
   const base = readJson(path.join(rootDir, 'tsconfig.base.json'))
   const app = readJson(path.join(consumerDir, 'tsconfig.json'))
   const { paths: _paths, ...appOptions } = app.compilerOptions

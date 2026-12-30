@@ -4,9 +4,12 @@ import { CodeBlock, GuideStep, GuideSteps } from '@clera/docs'
 import config from '@ui/config/site'
 import { GettingStartedIllustration, LandingHero, NextSteps } from '@clera/docs'
 
-export const STYLES_CODE = `import '@clera/ui/styles/globals.css'
+export const STYLES_CODE = `import '@clera/ui/styles.css'
 import '@clera/ui/styles/satoshi.css'
 import '@clera/ui/styles/jetbrains-mono.css'`
+
+export const TAILWIND_CODE = `@import 'tailwindcss';
+@import '@clera/ui/tailwind.css';`
 
 export const THEME_CODE = `import type { FC, ReactNode } from 'react'
 import { ThemeProvider } from '@clera/ui'
@@ -78,6 +81,10 @@ Add `@clera/ui` with the package manager your project uses.
 Import the global styles once at the root of your app, for example in `app/layout.tsx` or `src/main.tsx`. The font files are optional and load Satoshi for text and JetBrains Mono for code. To use your own font, see Foundations, Typography, Fonts.
 
 <CodeBlock language="ts" code={STYLES_CODE} />
+
+If your app already uses Tailwind CSS v4, leave out `styles.css` and import `tailwind.css` in your main stylesheet instead. Your Tailwind then generates every class once, and token classes such as `bg-ds-primary-bold` work anywhere in your app. Use one of the two, never both.
+
+<CodeBlock language="css" code={TAILWIND_CODE} />
 
 </GuideStep>
 
