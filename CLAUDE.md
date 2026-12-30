@@ -13,6 +13,7 @@ Clera is a pnpm + Turborepo monorepo for a React design system. Workspaces (`pnp
 - `@clera/editor` (`packages/editor`): private package with the docs playground editors (class name autocomplete in `src/components/class-input`, JSON editor in `src/components/json-editor`, their contexts and field helpers) plus the scripts that generate the playground data. Consumed from source. Docs imports it only through `@clera/editor` (`src/index.ts`), which exports just what docs uses.
 - `@clera/docs` (`packages/docs`): all Storybook documentation. Exported MDX building blocks (`DocsLayout`, `Canvas`, `DocInfo`, `PropsTable`, `TableOfContents`) plus the site pages (Overview, Components, Getting Started, Changelog, Foundations).
 - `@clera/config-jest` (`packages/configs/jest`): shared Jest base config.
+- `@clera/bundle-size` (`packages/configs/bundle-size`): private tool for the bundle size PR comment. It measures every exported component and chart. Limits are in `limits.json`, and a size over its limit or without one blocks the merge. A new component needs `pnpm --filter @clera/bundle-size limits` after `pnpm --filter @clera/ui bundle`.
 - `@clera/storybook` (`apps/storybook`): one Storybook that loads `packages/*/src/**/*.mdx` and `*.stories.*` from every package.
 - `@clera/playground-next` (`apps/playground-next`): Next.js fixture for Playwright end to end tests of `@clera/ui` (App Router and Pages Router). Not a docs site and never run by hand. It has no `build`, `dev`, `test` or `lint` scripts on purpose so root Turbo tasks skip it.
 

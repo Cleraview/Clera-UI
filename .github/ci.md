@@ -80,12 +80,13 @@ flowchart TD
 
   changes -->|Storybook needed| storybook[storybook build, uploaded once]
   changes -->|e2e needed| e2e[e2e: playground-next, source and packed]
+  changes -->|ui or charts changed| bundle[bundle size: compare with main, PR comment]
 
   storybook --> a11y[a11y: axe on every story, light and dark]
   storybook --> chromatic[chromatic: snapshots and PR comment]
   changes -->|Storybook not needed| skip[chromatic: marked as passing, no snapshots]
 
-  test & changeset & storybook & a11y & chromatic & skip & e2e --> ready{ready to merge}
+  test & changeset & storybook & a11y & chromatic & skip & e2e & bundle --> ready{ready to merge}
 ```
 
 `ready to merge` passes when every job above either passed or was skipped on purpose. A newer push to the PR cancels the older run.
@@ -96,28 +97,50 @@ These run next to `merge checks` as separate workflows:
 | --- | --- |
 | `check-pr-title.yaml` | PR title must follow Conventional Commits |
 | `codeql.yaml` | Security analysis |
-| `bundle-size.yaml` | Comments the bundle size change. Informational |
 | `pr-labeler.yaml` | Adds labels from the changed paths. Informational |
 
 ### Which jobs a PR needs
 
 The `changes` job reads the files the PR changes compared with its base.
 
-| The PR changes | test | Storybook, a11y, Chromatic | e2e | changeset |
-| --- | --- | --- | --- | --- |
-| `packages/ui/src` source | runs | runs | runs | required |
-| `packages/ui` stories, MDX or tests only | runs | runs | skipped | not required |
-| `packages/charts` | runs | runs | skipped | required for `src` |
-| `packages/docs` | runs | runs | skipped | not required |
-| `packages/editor` | runs | runs | skipped | not required |
-| `packages/tokens` | runs | runs | runs | required |
-| `apps/playground-next` | runs | runs | runs | not required |
-| Root `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `turbo.json` | runs | runs | runs | not required |
-| `.github/workflows` | runs | runs | runs | not required |
-| Only `.md` files, `.changeset` or other `.github` files | runs | skipped | skipped | not required |
-| The Version Packages PR (`changeset-release/main`) | runs | skipped | skipped | skipped |
+| The PR changes | test | Storybook, a11y, Chromatic | e2e | bundle size | changeset |
+| --- | --- | --- | --- | --- | --- |
+| `packages/ui/src` source | runs | runs | runs | runs | required |
+| `packages/ui` stories, MDX or tests only | runs | runs | skipped | skipped | not required |
+| `packages/charts` | runs | runs | skipped | runs | required for `src` |
+| `packages/docs` | runs | runs | skipped | skipped | not required |
+| `packages/editor` | runs | runs | skipped | skipped | not required |
+| `packages/tokens` | runs | runs | runs | skipped | required |
+| `apps/playground-next` | runs | runs | runs | skipped | not required |
+| Root `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `turbo.json` | runs | runs | runs | skipped | not required |
+| `.github/workflows` | runs | runs | runs | skipped | not required |
+| Only `.md` files, `.changeset` or other `.github` files | runs | skipped | skipped | skipped | not required |
+| The Version Packages PR (`changeset-release/main`) | runs | skipped | skipped | skipped | skipped |
 
 When Storybook is skipped, the Chromatic job still runs with `skip: true`. Chromatic then marks the commit as passing, so its required status never blocks a PR that cannot change any story.
+
+### Bundle size
+
+Runs only when a PR changes `packages/ui` or `packages/charts`. Tests, stories and docs do not count. It builds the PR and `main`, measures every component and chart in both with [size-limit](https://github.com/ai/size-limit) and writes one PR comment, which later pushes update.
+
+| Color | When | Merge |
+| --- | --- | --- |
+| Green | It got smaller, or nothing grew noticeably | Allowed |
+| Yellow | It grew more than 2% and 500 B, and still fits its limit | Allowed, with a warning |
+| Red | It is over its limit, or has no limit yet | Blocked, the job fails and so does `ready to merge` |
+
+The comment shows what changed by at least 1% first, then the totals, then a folded list of every component and chart. The list comes from what the packages export, so a new component is found by itself. Sizes are minified and gzipped, without React and Next.js. `@clera/charts` is measured from source because it has no build yet.
+
+Limits live in `packages/configs/bundle-size/limits.json`, about 10% above the size at the time. The thresholds are in `bundle-size.config.mjs` next to it. Build first, then:
+
+```sh
+pnpm --filter @clera/ui bundle
+pnpm --filter @clera/bundle-size measure        # print every size
+pnpm --filter @clera/bundle-size limits         # add limits for new components, drop removed ones
+pnpm --filter @clera/bundle-size limits Button  # recalculate the limit of Button
+```
+
+When growth is worth it, raise the limit in the same PR so reviewers see it.
 
 ### The changeset rule
 
@@ -183,7 +206,7 @@ Set these as required in the `main` ruleset:
 - `CodeQL`
 - `check-pr-title`
 
-Leave bundle size and the labeler informational. `test.yaml` does not need to be required, because `merge checks` runs the tests on every PR.
+Leave the labeler informational. Bundle size needs no entry of its own, because `ready to merge` waits for it. `test.yaml` does not need to be required, because `merge checks` runs the tests on every PR.
 
 ## Workflow files
 
@@ -196,7 +219,7 @@ Leave bundle size and the labeler informational. `test.yaml` does not need to be
 | `visual-regression.yaml` | push to `main` | `merge checks`, with the shared Storybook build or `skip` |
 | `codeql.yaml` | push and PR to `main`, weekly | |
 | `check-pr-title.yaml` | PR | |
-| `bundle-size.yaml` | PR to `main` | |
+| `bundle-size.yaml` | | `merge checks`, when ui or charts changed |
 | `pr-labeler.yaml` | PR to `main` | |
 | `versioning.yaml` | push to `main` | |
 | `publish.yaml` | manual | |

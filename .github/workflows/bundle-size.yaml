@@ -1,23 +1,67 @@
 name: bundle size
 
 on:
-  pull_request:
-    branches:
-      - main
-
-permissions:
-  pull-requests: write
-  contents: read
+  workflow_call:
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  group: bundle-size-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+  pull-requests: write
+
 jobs:
-  analyze:
-    name: analyze
-    uses: itsferdiardiansa/ci-toolbox/.github/workflows/bundle-size.yaml@v1.1.2
-    with:
-      issue-number: ${{ github.event.pull_request.number }}
-      build-command: 'pnpm --filter @clera/ui bundle'
-      artifact-dir: 'packages/ui/dist/umd'
+  bundle-size:
+    name: bundle size
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SIZES: ${{ github.workspace }}/packages/configs/bundle-size
+    steps:
+      - name: Checkout the PR merged into main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Setup
+        uses: itsferdiardiansa/ci-toolbox/actions/setup-node@v1.2.0
+
+      - name: Build the PR
+        run: pnpm --filter @clera/ui bundle
+
+      - name: Measure the PR
+        run: pnpm --filter @clera/bundle-size measure --out "$SIZES/head.json"
+
+      - name: Build main
+        run: |
+          git worktree add "$RUNNER_TEMP/main" HEAD^1
+          cd "$RUNNER_TEMP/main"
+          pnpm install --frozen-lockfile
+          pnpm --filter @clera/ui bundle
+
+      - name: Measure main
+        run: pnpm --filter @clera/bundle-size measure --root "$RUNNER_TEMP/main" --out "$SIZES/base.json"
+
+      - name: Compare
+        id: compare
+        run: pnpm --filter @clera/bundle-size report --base "$SIZES/base.json" --head "$SIZES/head.json"
+
+      - name: Create or update the PR comment
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        uses: itsferdiardiansa/ci-toolbox/actions/post-comment@v1.2.0
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          issue-number: ${{ github.event.pull_request.number }}
+          comment-id: bundle-size-report
+          body: ${{ steps.compare.outputs.body }}
+
+      - name: Warn when the size grew
+        if: steps.compare.outputs.status == 'warning'
+        run: echo "::warning title=Bundle size grew::Check the bundle size comment on this PR. It can still be merged."
+
+      - name: Block the merge when over the limit or without one
+        if: steps.compare.outputs.status == 'error'
+        run: |
+          echo "::error title=Bundle size limit::See the bundle size comment on this PR. Make it smaller, or update packages/configs/bundle-size/limits.json when the growth is worth it."
+          exit 1

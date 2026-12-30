@@ -21,6 +21,7 @@ jobs:
     outputs:
       storybook: ${{ steps.paths.outputs.storybook }}
       e2e: ${{ steps.paths.outputs.e2e }}
+      bundle: ${{ steps.paths.outputs.bundle }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -50,15 +51,23 @@ jobs:
             e2e=true
           fi
 
+          bundle=false
+          if echo "$files" | grep -vE '__tests__/|__stories__/|\.mdx?$|\.stories\.|\.test\.' | grep -qE '^packages/(ui|charts)/'; then
+            bundle=true
+          fi
+
           if [ "$HEAD_REF" = "changeset-release/main" ]; then
             storybook=false
             e2e=false
+            bundle=false
           fi
 
           echo "storybook=$storybook" >> "$GITHUB_OUTPUT"
           echo "e2e=$e2e" >> "$GITHUB_OUTPUT"
+          echo "bundle=$bundle" >> "$GITHUB_OUTPUT"
           echo "Storybook jobs: $storybook"
           echo "e2e: $e2e"
+          echo "Bundle size: $bundle"
 
   test:
     name: test
@@ -124,6 +133,12 @@ jobs:
     if: needs.changes.outputs.e2e == 'true'
     uses: ./.github/workflows/e2e.yaml
 
+  bundle-size:
+    name: bundle size
+    needs: changes
+    if: needs.changes.outputs.bundle == 'true'
+    uses: ./.github/workflows/bundle-size.yaml
+
   changeset:
     name: changeset
     runs-on: ubuntu-latest
@@ -168,7 +183,7 @@ jobs:
     name: ready to merge
     runs-on: ubuntu-latest
     if: always()
-    needs: [changes, test, storybook, a11y, chromatic, e2e, changeset]
+    needs: [changes, test, storybook, a11y, chromatic, e2e, bundle-size, changeset]
     steps:
       - name: Check every required job
         env:
