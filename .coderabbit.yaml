@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: en-US
+tone_instructions: Be short and direct. Report real problems first, use plain words and skip praise.
+
+reviews:
+  profile: chill
+  high_level_summary_in_walkthrough: true
+  sequence_diagrams: false
+  suggested_labels: false
+  suggested_reviewers: false
+  in_progress_fortune: false
+  auto_approvals:
+    enabled: false
+  auto_review:
+    enabled: true
+    drafts: false
+  pre_merge_checks:
+    title:
+      mode: 'off'
+    description:
+      mode: 'off'
+  path_filters:
+    - '!pnpm-lock.yaml'
+    - '!packages/tokens/dist/**'
+    - '!.github/diagrams/**'
+    - '!**/__snapshots__/**'
+  path_instructions:
+    - path: packages/ui/src/components/**
+      instructions: |
+        Follow the Accessibility and Customization sections of CLAUDE.md and the checklist in DESIGN.md.
+        Check names, roles, keyboard use and focus, in light and dark.
+        Every visible part needs a data-slot and a classNames key, and the consumer's class is merged last with cn.
+        Never use !important classes.
+    - path: packages/charts/src/**
+      instructions: |
+        Theme colors come from readThemeColors(), never hardcoded.
+        Every ECharts feature a chart uses must be registered with echarts.use.
+    - path: '**/*.mdx'
+      instructions: |
+        Prose must not use em dashes or semicolons.
+        Examples must show accessible usage and import from the published packages.
+    - path: .github/workflows/**
+      instructions: |
+        Check permissions, untrusted input in run steps, and concurrency groups that could cancel each other.
+        .github/ci.md must describe the change.
+
+knowledge_base:
+  code_guidelines:
+    enabled: true
+    filePatterns:
+      - CLAUDE.md
+      - DESIGN.md
