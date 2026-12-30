@@ -1,0 +1,16 @@
+title Package check
+direction right
+colorMode pastel
+styleMode plain
+typeface clean
+
+build [label: "build @clera/ui once", color: blue]
+es [label: "ui tests on the es files"]
+lib [label: "ui tests on the lib files"]
+pack [label: "pack like npm would"]
+checks [label: "exports and types, publish dry run, Node, Vite, umd"]
+
+build > es
+build > lib
+build > pack
+pack > checks

@@ -30,11 +30,16 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       comment-body: ${{ steps.format_comment.outputs.body }}
+    env:
+      CHROMATIC_BRANCH: ${{ github.event.pull_request.head.ref || github.ref_name }}
+      CHROMATIC_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      CHROMATIC_SLUG: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
 
       - name: Skip Chromatic
         if: inputs.skip
@@ -50,7 +55,7 @@ jobs:
 
       - name: Build Storybook
         if: ${{ !inputs.skip && inputs.storybook-artifact == '' }}
-        run: pnpm --filter @clera/storybook build:static --quiet
+        run: pnpm --filter @clera/storybook build:static --quiet --stats-json
 
       - name: Download Storybook
         if: ${{ !inputs.skip && inputs.storybook-artifact != '' }}
@@ -67,6 +72,15 @@ jobs:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
           workingDir: apps/storybook
           storybookBuildDir: storybook-static
+          storybookBaseDir: apps/storybook
+          onlyChanged: true
+          externals: |
+            packages/tokens/dist/**
+            packages/ui/src/styles/**
+            packages/ui/src/assets/fonts/**
+            packages/ui/src/assets/images/themes/**
+            packages/ui/public/**
+            packages/docs/src/assets/**
           exitZeroOnChanges: true
           autoAcceptChanges: main
 

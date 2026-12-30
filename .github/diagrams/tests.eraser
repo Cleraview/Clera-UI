@@ -1,0 +1,22 @@
+title Tests and coverage
+direction right
+colorMode pastel
+styleMode plain
+typeface clean
+
+start [label: "PR, main or a branch without a PR", color: blue]
+static [label: "type-check and lint"]
+coverage [label: "coverage: ui, charts, docs, editor"]
+react [label: "newest React: ui, charts"]
+server [label: "server rendering: every UI story"]
+others [label: "tests of the other packages"]
+windows [label: "every test on Windows"]
+codecov [label: "Codecov", color: green]
+
+start > static
+start > coverage
+start > react
+start > server
+start > others
+start > windows
+coverage > codecov: PR and main only

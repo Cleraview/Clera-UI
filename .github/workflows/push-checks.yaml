@@ -1,0 +1,50 @@
+name: push checks
+
+on:
+  push:
+    branches-ignore:
+      - main
+      - 'changeset-release/**'
+    paths-ignore:
+      - '**/*.md'
+
+concurrency:
+  group: push-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  find-pr:
+    name: find open PR
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      number: ${{ steps.find.outputs.number }}
+    steps:
+      - name: Look for an open PR to main
+        id: find
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          number=$(gh pr list --head "$BRANCH" --base main --state open --json number --jq '.[0].number // empty')
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+          if [ -n "$number" ]; then
+            echo "::notice::PR #$number already runs every test for this branch, so nothing runs here."
+          fi
+
+  test:
+    name: test
+    needs: find-pr
+    if: needs.find-pr.outputs.number == ''
+    uses: ./.github/workflows/wc-test.yaml
+
+  package-check:
+    name: package check
+    needs: find-pr
+    if: needs.find-pr.outputs.number == ''
+    uses: ./.github/workflows/wc-package-check.yaml

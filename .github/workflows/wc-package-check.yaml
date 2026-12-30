@@ -1,0 +1,104 @@
+name: package check
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_call:
+
+concurrency:
+  group: package-check-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup
+        uses: itsferdiardiansa/ci-toolbox/actions/setup-node@v1.1.2
+
+      - name: Build @clera/ui
+        run: pnpm --filter @clera/ui bundle
+
+      - name: Upload the build
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-dist
+          path: packages/ui/dist
+          retention-days: 3
+
+  built-tests:
+    name: ui tests (${{ matrix.format }})
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        format: [es, lib]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup
+        uses: itsferdiardiansa/ci-toolbox/actions/setup-node@v1.1.2
+
+      - name: Download the build
+        uses: actions/download-artifact@v4
+        with:
+          name: ui-dist
+          path: packages/ui/dist
+
+      - name: Test the built files
+        run: pnpm --filter @clera/ui test:built
+        env:
+          BUILT_FORMAT: ${{ matrix.format }}
+
+  package:
+    name: install and use
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup
+        uses: itsferdiardiansa/ci-toolbox/actions/setup-node@v1.1.2
+
+      - name: Download the build
+        uses: actions/download-artifact@v4
+        with:
+          name: ui-dist
+          path: packages/ui/dist
+
+      - name: Pack it like npm would
+        id: pack
+        run: pnpm --filter @clera/package-check run pack
+
+      - name: Check exports and types
+        if: ${{ !cancelled() && steps.pack.outcome == 'success' }}
+        run: pnpm --filter @clera/package-check check:exports
+
+      - name: Dry run npm publish
+        if: ${{ !cancelled() && steps.pack.outcome == 'success' }}
+        run: pnpm --filter @clera/package-check check:publish
+
+      - name: Load it in Node
+        if: ${{ !cancelled() && steps.pack.outcome == 'success' }}
+        run: pnpm --filter @clera/package-check check:node
+
+      - name: Use it in a Vite app and load the umd file
+        if: ${{ !cancelled() && steps.pack.outcome == 'success' }}
+        run: |
+          pnpm --filter @clera/package-check exec playwright install --with-deps chromium
+          pnpm --filter @clera/package-check check:vite

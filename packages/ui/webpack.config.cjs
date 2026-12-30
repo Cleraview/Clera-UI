@@ -1,4 +1,5 @@
 const path = require('path')
+const { DefinePlugin } = require('webpack')
 const { CleanWebpackPlugin } = require('clean-webpack-plugin')
 const MiniCssExtractPlugin = require('mini-css-extract-plugin')
 const TerserPlugin = require('terser-webpack-plugin')
@@ -43,7 +44,8 @@ const createConfig = (isProduction) => {
       },
     },
     plugins: [
-      new CleanWebpackPlugin(), 
+      new CleanWebpackPlugin(),
+      new DefinePlugin({ 'process.env': '({})' }),
       new MiniCssExtractPlugin({
         filename: `clera-ui${suffix}.css`,
       }),

@@ -1,4 +1,4 @@
-name: merge checks
+name: PR merge checks
 
 on:
   pull_request:
@@ -21,6 +21,8 @@ jobs:
     outputs:
       storybook: ${{ steps.paths.outputs.storybook }}
       e2e: ${{ steps.paths.outputs.e2e }}
+      bundle: ${{ steps.paths.outputs.bundle }}
+      package: ${{ steps.paths.outputs.package }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -50,34 +52,37 @@ jobs:
             e2e=true
           fi
 
+          bundle=false
+          if echo "$files" | grep -vE '__tests__/|__stories__/|\.mdx?$|\.stories\.|\.test\.' | grep -qE '^packages/(ui|charts)/|^packages/configs/bundle-size/|^\.github/workflows/wc-bundle-size\.yaml$'; then
+            bundle=true
+          fi
+
+          package=false
+          if echo "$files" | grep -vE '__tests__/|__stories__/|\.mdx$|\.stories\.|\.test\.' | grep -qE '^packages/(ui|tokens)/|^packages/configs/package-check/|^(pnpm-lock\.yaml|pnpm-workspace\.yaml)$|^\.github/workflows/wc-package-check\.yaml$'; then
+            package=true
+          fi
+
           if [ "$HEAD_REF" = "changeset-release/main" ]; then
             storybook=false
             e2e=false
+            bundle=false
+            package=false
           fi
 
           echo "storybook=$storybook" >> "$GITHUB_OUTPUT"
           echo "e2e=$e2e" >> "$GITHUB_OUTPUT"
+          echo "bundle=$bundle" >> "$GITHUB_OUTPUT"
+          echo "package=$package" >> "$GITHUB_OUTPUT"
           echo "Storybook jobs: $storybook"
           echo "e2e: $e2e"
+          echo "Bundle size: $bundle"
+          echo "Package check: $package"
 
   test:
     name: test
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup
-        uses: itsferdiardiansa/ci-toolbox/actions/setup-node@v1.1.2
-
-      - name: Type check
-        run: pnpm type-check
-
-      - name: Lint
-        run: pnpm lint
-
-      - name: Test
-        run: pnpm test
+    uses: ./.github/workflows/wc-test.yaml
+    secrets:
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
 
   storybook:
     name: storybook build
@@ -87,12 +92,14 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
 
       - name: Setup
         uses: itsferdiardiansa/ci-toolbox/actions/setup-node@v1.1.2
 
       - name: Build Storybook
-        run: pnpm --filter @clera/storybook build:static --quiet
+        run: pnpm --filter @clera/storybook build:static --quiet --stats-json
 
       - name: Upload Storybook
         uses: actions/upload-artifact@v4
@@ -104,7 +111,7 @@ jobs:
   a11y:
     name: a11y
     needs: storybook
-    uses: ./.github/workflows/a11y.yaml
+    uses: ./.github/workflows/wc-a11y.yaml
     with:
       storybook-artifact: storybook-static
 
@@ -112,7 +119,7 @@ jobs:
     name: chromatic
     needs: [changes, storybook]
     if: always() && needs.changes.result == 'success' && (needs.storybook.result == 'success' || needs.storybook.result == 'skipped')
-    uses: ./.github/workflows/visual-regression.yaml
+    uses: ./.github/workflows/wc-visual-regression.yaml
     secrets: inherit
     with:
       storybook-artifact: storybook-static
@@ -122,7 +129,19 @@ jobs:
     name: e2e
     needs: changes
     if: needs.changes.outputs.e2e == 'true'
-    uses: ./.github/workflows/e2e.yaml
+    uses: ./.github/workflows/wc-e2e.yaml
+
+  bundle-size:
+    name: bundle size
+    needs: changes
+    if: needs.changes.outputs.bundle == 'true'
+    uses: ./.github/workflows/wc-bundle-size.yaml
+
+  package-check:
+    name: package check
+    needs: changes
+    if: needs.changes.outputs.package == 'true'
+    uses: ./.github/workflows/wc-package-check.yaml
 
   changeset:
     name: changeset
@@ -164,11 +183,11 @@ jobs:
           echo "::error::This PR changes published code in @clera/ui, @clera/charts or @clera/tokens but adds no changeset. Run 'pnpm changeset', or 'pnpm changeset --empty' when the change needs no release."
           exit 1
 
-  ready-to-merge:
-    name: ready to merge
+  done:
+    name: done
     runs-on: ubuntu-latest
     if: always()
-    needs: [changes, test, storybook, a11y, chromatic, e2e, changeset]
+    needs: [changes, test, storybook, a11y, chromatic, e2e, bundle-size, package-check, changeset]
     steps:
       - name: Check every required job
         env:

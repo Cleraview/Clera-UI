@@ -68,3 +68,6 @@ apps/site/src/content/*.generated.*
 apps/site/src/app/(docs)/(pages)
 apps/site/src/app/preview
 apps/site/.lighthouseci
+
+# package check (packages/configs/package-check)
+packages/configs/package-check/.packed

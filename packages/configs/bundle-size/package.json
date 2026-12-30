@@ -1,0 +1,19 @@
+{
+  "name": "@clera/bundle-size",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Measures what importing @clera/ui and @clera/charts costs and compares a PR with main.",
+  "type": "module",
+  "scripts": {
+    "measure": "node bin/measure.mjs",
+    "limits": "node bin/limits.mjs",
+    "report": "node bin/report.mjs",
+    "test": "node --test \"src/__tests__/*.test.mjs\""
+  },
+  "devDependencies": {
+    "@size-limit/esbuild": "12.0.0",
+    "@size-limit/file": "12.0.0",
+    "esbuild": "^0.27.0",
+    "size-limit": "12.0.0"
+  }
+}
