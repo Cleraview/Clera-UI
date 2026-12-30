@@ -53,7 +53,7 @@ pnpm test:visual    # screenshots of every story, compared with main
 
 ## Push to a work branch
 
-`test.yaml` runs on every push to `main`, `feat/**`, `fix/**` and `hotfix/**`. It calls the shared ci-toolbox test workflow (`v1.2.0`) with `codecov-upload: always`, so coverage reaches Codecov from every branch push, not only from `main`.
+`test.yaml` runs on every push to `main`, `feat/**`, `fix/**` and `hotfix/**`. It calls the shared ci-toolbox test workflow (`v1.2.0`) with `codecov-upload: always`, so coverage reaches Codecov from every branch push, not only from `main`. `codecov.yml` splits that one upload into a component per package (ui, charts, docs, editor) by path, so the PR comment shows coverage for each package. The per-package checks are informational and never block a merge.
 
 ```mermaid
 flowchart TD
