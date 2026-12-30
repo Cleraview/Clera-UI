@@ -9,6 +9,7 @@ const distDir = path.join(rootDir, 'dist')
 const FORMATS = { es: 'module', lib: 'commonjs' } as const
 const SIDE_EFFECTS = ['**/*.css']
 const ALIAS_PATTERN = /(from\s+|import\(\s*)(['"])@\/([^'"]+)\2/g
+const RELATIVE_PATTERN = /(from\s+|import\(\s*|import\s+)(['"])(\.[^'"]*)\2/g
 
 const readJson = (file: string) => JSON.parse(fs.readFileSync(file, 'utf-8'))
 
@@ -28,16 +29,30 @@ const toRelative = (fromFile: string, formatRoot: string, target: string) => {
   return relative.startsWith('.') ? relative : `./${relative}`
 }
 
-const rewriteDeclarationAliases = (formatRoot: string) => {
+const withExtension = (fromFile: string, specifier: string) => {
+  const target = path.resolve(path.dirname(fromFile), specifier)
+  if (fs.existsSync(`${target}.d.ts`)) return `${specifier}.js`
+  if (fs.existsSync(path.join(target, 'index.d.ts')))
+    return `${specifier.replace(/\/$/, '')}/index.js`
+  return specifier
+}
+
+const rewriteDeclarationImports = (formatRoot: string) => {
   walk(formatRoot)
     .filter(file => file.endsWith('.d.ts'))
     .forEach(file => {
       const source = fs.readFileSync(file, 'utf-8')
-      const next = source.replace(
-        ALIAS_PATTERN,
-        (_, lead: string, quote: string, target: string) =>
-          `${lead}${quote}${toRelative(file, formatRoot, target)}${quote}`
-      )
+      const next = source
+        .replace(
+          ALIAS_PATTERN,
+          (_, lead: string, quote: string, target: string) =>
+            `${lead}${quote}${toRelative(file, formatRoot, target)}${quote}`
+        )
+        .replace(
+          RELATIVE_PATTERN,
+          (_, lead: string, quote: string, specifier: string) =>
+            `${lead}${quote}${withExtension(file, specifier)}${quote}`
+        )
       if (next !== source) fs.writeFileSync(file, next)
     })
 }
@@ -96,9 +111,14 @@ const peerDependencies = {
 const PUBLISHED_FILES = ['es', 'lib', 'umd/*.js']
 
 const entry = (subpath: string) => ({
-  types: `./es/${subpath}.d.ts`,
-  import: `./es/${subpath}.js`,
-  require: `./lib/${subpath}.js`,
+  import: {
+    types: `./es/${subpath}.d.ts`,
+    default: `./es/${subpath}.js`,
+  },
+  require: {
+    types: `./lib/${subpath}.d.ts`,
+    default: `./lib/${subpath}.js`,
+  },
 })
 
 Object.entries(FORMATS).forEach(([format, type]) => {
@@ -107,7 +127,7 @@ Object.entries(FORMATS).forEach(([format, type]) => {
     path.join(formatRoot, 'package.json'),
     JSON.stringify({ type, sideEffects: SIDE_EFFECTS }, null, 2)
   )
-  rewriteDeclarationAliases(formatRoot)
+  rewriteDeclarationImports(formatRoot)
 })
 
 const distPackageJson = {

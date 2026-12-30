@@ -1,0 +1,26 @@
+title Push to main
+direction right
+colorMode pastel
+styleMode plain
+typeface clean
+
+main [label: "PR merged, push to main", color: blue]
+test [label: "wc-test: every test, coverage to Codecov"]
+package [label: "wc-package-check"]
+a11y [label: "wc-a11y"]
+e2e [label: "wc-e2e"]
+chromatic [label: "wc-visual-regression: accepts new baseline"]
+codeql [label: "codeql"]
+versioning [label: "versioning"]
+vpr [label: "opens or updates the Version Packages PR"]
+publish [label: "publish: npm and GitHub release", color: green]
+
+main > test
+main > package
+main > a11y
+main > e2e
+main > chromatic
+main > codeql
+main > versioning
+versioning > vpr: changesets found
+vpr > publish: merged, then started by hand

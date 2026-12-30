@@ -1,0 +1,26 @@
+title CI overview
+direction down
+colorMode pastel
+styleMode plain
+typeface clean
+
+commit [label: "git commit", color: blue]
+hook [label: "pre-commit hook"]
+push [label: "push", color: blue]
+branch [label: "push checks"]
+pr [label: "PR to main", color: blue]
+merge [label: "PR merge checks"]
+done [label: "done", color: green]
+main [label: "push to main", color: blue]
+version [label: "versioning opens Version Packages PR"]
+publish [label: "publish, started by hand", color: green]
+
+commit > hook
+hook > push
+push > branch: branch without a PR
+push > pr
+pr > merge
+merge > done
+done > main: merged
+main > version
+version > publish: merged

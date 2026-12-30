@@ -1,32 +1,26 @@
 # CI and checks
 
-How Clera checks a change, from your machine to a published release. Each layer has one job, so nothing slow runs twice for the same commit.
+How Clera checks a change, from your machine to a published release. Each layer has one job, so a branch and its PR do not run the same tests twice.
 
 | When | What runs | Goal |
 | --- | --- | --- |
 | Commit | pre-commit hook on staged files | Catch mistakes in seconds |
 | Before you push | `pnpm test:all`, `pnpm test:visual` (optional) | Full check on your machine, free |
-| Push to `feat/**`, `fix/**`, `hotfix/**` | `test.yaml` | Fast feedback while you work |
-| Pull request to `main` | `merge checks` plus a few side checks | The gate. One required result |
-| Push to `main` | test, a11y, e2e, Chromatic, CodeQL, versioning | Confirm `main` and set new baselines |
+| Push to a branch without a PR | `push-checks.yaml` | Every test and the package check while you work |
+| Pull request to `main` | `PR merge checks` plus a few side checks | The gate. One required result |
+| Push to `main` | every test, package check, a11y, e2e, Chromatic, CodeQL, versioning | Confirm `main` and set new baselines |
 | Manual | `publish.yaml` | Publish to npm and tag a release |
-| Site changes (PR or push to `main`) | `site.yaml` | Lighthouse gate for `apps/site`, then deploy to Vercel from `main` |
+| Site changes in a PR | `site.yaml` | Lighthouse report for `apps/site` |
+| Manual, from `main` | `site.yaml` | Lighthouse gate, then deploy the site to Vercel preview or production |
+
+File names say how a workflow starts. `push-*` runs on pushes to work branches, `pr-*` runs on pull requests, and `wc-*` can be called by another workflow.
 
 ## Overview
 
-```mermaid
-flowchart LR
-  commit[git commit] --> hook[pre-commit hook]
-  hook --> push{push}
-  push -->|feat/ fix/ hotfix/| test[test.yaml]
-  push -->|other branches| none[nothing runs]
-  push --> pr[PR to main]
-  pr --> merge[merge checks]
-  merge --> ready{ready to merge}
-  ready -->|merged| main[push to main]
-  main --> version[versioning opens Version Packages PR]
-  version -->|merged| publish[publish, started by hand]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./diagrams/ci-overview-dark.png">
+  <img src="./diagrams/ci-overview-light.png" width="525" alt="A git commit runs the pre-commit hook, then you push. A branch without a PR runs push checks. A PR to main runs PR merge checks, which end in done. Merging pushes to main, where versioning opens the Version Packages PR. After that one is merged, publish is started by hand.">
+</picture>
 
 ## Local checks
 
@@ -53,71 +47,141 @@ pnpm test:visual    # screenshots of every story, compared with main
 
 ## Push to a work branch
 
-`test.yaml` runs on every push to `main`, `feat/**`, `fix/**` and `hotfix/**`. It calls the shared ci-toolbox test workflow (`v1.2.0`) with `codecov-upload: always`, so coverage reaches Codecov from every branch push, not only from `main`. `codecov.yml` splits that one upload into a component per package (ui, charts, docs, editor) by path, so the PR comment shows coverage for each package. The per-package checks are informational and never block a merge.
+`push-checks.yaml` runs on a push to every branch except `main` and `changeset-release/**`. A push that only changes `.md` files is skipped. It first looks for an open PR from that branch to `main`. When there is one it stops, because the PR already runs every test.
 
-```mermaid
-flowchart TD
-  push[push to feat/ fix/ hotfix/] --> pre[pre-test: type-check and lint]
-  pre --> matrix[unit tests]
-  matrix --> u22[ubuntu, node 22]
-  matrix --> u23[ubuntu, node 23]
-  matrix --> w22[windows, node 22]
-  matrix --> w23[windows, node 23]
-  u22 & u23 & w22 & w23 --> done[done]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./diagrams/push-to-branch-dark.png">
+  <img src="./diagrams/push-to-branch-light.png" width="567" alt="A push to a branch looks for an open PR to main. If there is one it stops, because the PR runs everything. If not, it runs wc-test.yaml and wc-package-check.yaml.">
+</picture>
 
-Each push runs to the end, because the concurrency group includes the commit SHA. Other branch prefixes (`chore/`, `docs/` and so on) run nothing on push. Their checks start when the PR opens.
+It calls the same files as the PR, so a branch gets the same tests. Coverage is measured but not sent to Codecov. Bundle size, e2e, a11y and Chromatic wait for the PR. A newer push cancels the older run. When you push and open the PR right after, both can run once, because the PR did not exist yet when the push started.
 
 ## Pull request to main
 
-Every PR to `main` runs `merge checks` (`merge-checks.yaml`). It decides which jobs the PR needs, builds Storybook once and shares that build, then reports one result: `ready to merge`.
+Every PR to `main` runs `PR merge checks` (`pr-merge-checks.yaml`). It decides which jobs the PR needs, builds Storybook once and shares that build, then reports one result: `done`.
 
-```mermaid
-flowchart TD
-  pr[open or update PR] --> changes[changes: which jobs are needed]
-  pr --> test[test: type-check, lint, jest]
-  pr --> changeset[changeset: required for published code]
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./diagrams/pr-merge-checks-dark.png">
+  <img src="./diagrams/pr-merge-checks-light.png" width="1128" alt="Opening or updating a PR starts test, changeset and changes. The changes job decides what else runs: the storybook build when Storybook is needed, e2e when e2e is needed, bundle size when ui, charts or the size tool changed, and package check when ui or tokens changed. The storybook build feeds a11y and chromatic. When Storybook is not needed, chromatic is marked as passing. Every job leads to done.">
+</picture>
 
-  changes -->|Storybook needed| storybook[storybook build, uploaded once]
-  changes -->|e2e needed| e2e[e2e: playground-next, source and packed]
+`done` passes when every job above either passed or was skipped on purpose. A newer push to the PR cancels the older run.
 
-  storybook --> a11y[a11y: axe on every story, light and dark]
-  storybook --> chromatic[chromatic: snapshots and PR comment]
-  changes -->|Storybook not needed| skip[chromatic: marked as passing, no snapshots]
-
-  test & changeset & storybook & a11y & chromatic & skip & e2e --> ready{ready to merge}
-```
-
-`ready to merge` passes when every job above either passed or was skipped on purpose. A newer push to the PR cancels the older run.
-
-These run next to `merge checks` as separate workflows:
+These run next to `PR merge checks` as separate workflows:
 
 | Workflow | Role |
 | --- | --- |
-| `check-pr-title.yaml` | PR title must follow Conventional Commits |
+| `pr-check-title.yaml` | PR title must follow Conventional Commits |
 | `codeql.yaml` | Security analysis |
-| `bundle-size.yaml` | Comments the bundle size change. Informational |
 | `pr-labeler.yaml` | Adds labels from the changed paths. Informational |
+
+### Tests and coverage
+
+`wc-test.yaml` runs these jobs at the same time, on PRs, on `main` and on branches without a PR:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./diagrams/tests-dark.png">
+  <img src="./diagrams/tests-light.png" width="654" alt="A PR, main or a branch without a PR starts six jobs at once: type-check and lint, coverage for ui, charts, docs and editor, newest React for ui and charts, server rendering of every UI story, tests of the other packages, and every test on Windows. Coverage goes to Codecov on PRs and main only.">
+</picture>
+
+| Job | What it runs |
+| --- | --- |
+| type-check and lint | Every package |
+| coverage | Jest with coverage for `ui`, `charts`, `docs` and `editor`, one job each |
+| newest react | Jest without coverage for `ui` and `charts` on the newest React 19, because the lockfile holds an older one |
+| server rendering | Renders every UI story in Node, without a browser, like Next.js does on the server |
+| tests (other packages) | Jest without coverage for every other package |
+| tests (windows) | Every test on Windows, without coverage |
+
+On PRs and `main`, each coverage job uploads its own report to Codecov. `codecov.yml` waits for all four before it comments or reports a status (`after_n_builds`), and splits coverage into a component per package. The per-package checks are informational and never block a merge. The run on `main` gives Codecov the numbers a PR is compared with.
+
+A new package runs in the other packages job by itself. To collect its coverage, add it to the `coverage` matrix, exclude it from the other packages job, and raise both `after_n_builds` values.
 
 ### Which jobs a PR needs
 
 The `changes` job reads the files the PR changes compared with its base.
 
-| The PR changes | test | Storybook, a11y, Chromatic | e2e | changeset |
-| --- | --- | --- | --- | --- |
-| `packages/ui/src` source | runs | runs | runs | required |
-| `packages/ui` stories, MDX or tests only | runs | runs | skipped | not required |
-| `packages/charts` | runs | runs | skipped | required for `src` |
-| `packages/docs` | runs | runs | skipped | not required |
-| `packages/editor` | runs | runs | skipped | not required |
-| `packages/tokens` | runs | runs | runs | required |
-| `apps/playground-next` | runs | runs | runs | not required |
-| Root `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `turbo.json` | runs | runs | runs | not required |
-| `.github/workflows` | runs | runs | runs | not required |
-| Only `.md` files, `.changeset` or other `.github` files | runs | skipped | skipped | not required |
-| The Version Packages PR (`changeset-release/main`) | runs | skipped | skipped | skipped |
+| The PR changes | test | Storybook, a11y, Chromatic | e2e | bundle size | package check | changeset |
+| --- | --- | --- | --- | --- | --- | --- |
+| `packages/ui/src` source | runs | runs | runs | runs | runs | required |
+| `packages/ui` stories, MDX or tests only | runs | runs | skipped | skipped | skipped | not required |
+| `packages/charts` | runs | runs | skipped | runs | skipped | required for `src` |
+| `packages/docs` | runs | runs | skipped | skipped | skipped | not required |
+| `packages/editor` | runs | runs | skipped | skipped | skipped | not required |
+| `packages/tokens` | runs | runs | runs | skipped | runs | required |
+| `apps/playground-next` | runs | runs | runs | skipped | skipped | not required |
+| Root `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `turbo.json` | runs | runs | runs | skipped | runs for the lockfile or `pnpm-workspace.yaml` | not required |
+| `packages/configs/bundle-size` | runs | runs | runs | runs | skipped | not required |
+| `packages/configs/package-check` | runs | runs | runs | skipped | runs | not required |
+| `.github/workflows` | runs | runs | runs | runs for `wc-bundle-size.yaml` | runs for `wc-package-check.yaml` | not required |
+| Only `.md` files, `.changeset` or other `.github` files | runs | skipped | skipped | skipped | skipped | not required |
+| The Version Packages PR (`changeset-release/main`) | runs | skipped | skipped | skipped | skipped | skipped |
 
 When Storybook is skipped, the Chromatic job still runs with `skip: true`. Chromatic then marks the commit as passing, so its required status never blocks a PR that cannot change any story.
+
+### Visual changes with TurboSnap
+
+Chromatic counts every snapshot against a monthly limit, so `wc-visual-regression.yaml` turns on TurboSnap. It takes new snapshots only of the stories a change can affect, and reuses the rest at a lower cost.
+
+- Storybook is built with `--stats-json`, which writes the file TurboSnap reads to follow imports.
+- The Storybook build and Chromatic check out the last commit of the PR, not the temporary merge commit GitHub creates, because TurboSnap compares real commits.
+- CSS, tokens, fonts and static images are not in that file. They are listed under `externals`, and changing one of them takes every snapshot again.
+- Components that the docs blocks use, such as `Button`, `Badge` and `Tabs`, also take every snapshot again, because the Storybook preview loads those blocks for every story.
+
+To see what a change affects, build Storybook with `--stats-json` and run `npx chromatic trace <file> --storybook-base-dir apps/storybook --storybook-config-dir apps/storybook/.storybook --stats-file <path to preview-stats.json>` from the root.
+
+### Package check
+
+`wc-package-check.yaml` builds `@clera/ui` once and shares the build with these jobs:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./diagrams/package-check-dark.png">
+  <img src="./diagrams/package-check-light.png" width="537" alt="@clera/ui is built once. The build feeds the ui tests on the es files, the ui tests on the lib files, and a pack step like npm would do. The packed package is then checked for exports and types, publish dry run, Node, Vite and umd.">
+</picture>
+
+The UI tests run against `dist/es` and `dist/lib` instead of the source, through `packages/ui/jest.config.built.ts`. The brand logo test is left out because its snapshot expects the fake SVG used in source tests. The packed checks use the package the way a consumer gets it:
+
+| Script | What it catches |
+| --- | --- |
+| `check:exports` | Wrong `exports`, missing files and types that do not resolve, with `publint` and `are-the-types-wrong` |
+| `check:publish` | A package npm would refuse, or workspace versions left in it. Nothing is published, and the npm login is not tested |
+| `check:node` | Entries that do not load with `import` or `require`, or export different names |
+| `check:vite` | An app without Next.js that does not build, render, get styles or open a dialog, and a umd file that does not load in a browser or exports different names |
+
+The Next.js app is covered by the packed run of `wc-e2e.yaml`. `@clera/charts` is not checked because it has no build yet. To run the checks locally:
+
+```sh
+pnpm --filter @clera/ui bundle
+BUILT_FORMAT=es pnpm --filter @clera/ui test:built
+pnpm --filter @clera/package-check run pack
+pnpm --filter @clera/package-check check:exports
+pnpm --filter @clera/package-check check:publish
+pnpm --filter @clera/package-check check:node
+pnpm --filter @clera/package-check check:vite
+```
+
+### Bundle size
+
+Runs only when a PR changes `packages/ui`, `packages/charts` or the size tool itself. Tests, stories and docs do not count. It builds the PR and `main`, measures every component and chart in both with [size-limit](https://github.com/ai/size-limit) and writes one PR comment, which later pushes update.
+
+| Color | When | Merge |
+| --- | --- | --- |
+| Green | It got smaller, or nothing grew noticeably | Allowed |
+| Yellow | It grew more than 2% and 500 B, and still fits its limit | Allowed, with a warning |
+| Red | It is over its limit, or has no limit yet | Blocked, the job fails and so does `done` |
+
+The comment shows what changed by at least 1% first, then the totals, then a folded list of every component and chart. The list comes from what the packages export, so a new component is found by itself. Sizes are minified and gzipped, without React and Next.js. `@clera/charts` is measured from source because it has no build yet.
+
+Limits live in `packages/configs/bundle-size/limits.json`, about 10% above the size at the time. The thresholds are in `bundle-size.config.mjs` next to it. Build first, then:
+
+```sh
+pnpm --filter @clera/ui bundle
+pnpm --filter @clera/bundle-size measure        # print every size
+pnpm --filter @clera/bundle-size limits         # add limits for new components, drop removed ones
+pnpm --filter @clera/bundle-size limits Button  # recalculate the limit of Button
+```
+
+When growth is worth it, raise the limit in the same PR so reviewers see it.
 
 ### The changeset rule
 
@@ -127,33 +191,21 @@ Until the first release there is no `v*` tag, so the check passes without a chan
 
 ## Push to main
 
-```mermaid
-flowchart TD
-  merge[PR merged] --> main[push to main]
-  main --> test[test.yaml: full matrix]
-  main --> a11y[a11y.yaml]
-  main --> e2e[e2e.yaml]
-  main --> chromatic[visual-regression.yaml: accepts new baseline]
-  main --> codeql[codeql.yaml]
-  main --> versioning[versioning.yaml]
-  versioning -->|changesets found| vpr[opens or updates the Version Packages PR]
-  vpr -->|merged, then started by hand| publish[publish.yaml: npm and GitHub release]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./diagrams/push-to-main-dark.png">
+  <img src="./diagrams/push-to-main-light.png" width="948" alt="A merged PR pushes to main and starts wc-test with coverage to Codecov, wc-package-check, wc-a11y, wc-e2e, wc-visual-regression which accepts the new baseline, codeql and versioning. When versioning finds changesets it opens or updates the Version Packages PR. After that is merged, publish is started by hand and releases to npm and GitHub.">
+</picture>
 
 Runs on `main` are never cancelled. Their concurrency groups include the commit SHA, so two quick merges each get a full result and Chromatic gets a baseline for every commit.
 
 ## Docs site (apps/site)
 
-`site.yaml` is separate from `merge checks` and only runs when a change can affect the docs site: `apps/site`, the source of `ui`, `charts`, `docs` and `editor` (plus the editor scripts), the built tokens, the lockfile or the workflow itself. Other packages never wait on it.
+`site.yaml` is separate from `PR merge checks`. On a PR it only runs when a change can affect the docs site: `apps/site`, the source of `ui`, `charts`, `docs` and `editor` (plus the editor scripts), the built tokens, the lockfile or the workflow itself. Other packages never wait on it. A push to `main` does not start it. To deploy, open Actions, pick `site`, choose Run workflow on `main` and select `preview` or `production`.
 
-```mermaid
-flowchart LR
-  change[site change] --> build[build apps/site]
-  build --> mobile[Lighthouse mobile]
-  mobile --> desktop[Lighthouse desktop]
-  desktop -->|PR| done[report only]
-  desktop -->|push to main, all scores pass| deploy[vercel build and deploy --prod]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./diagrams/docs-site-dark.png">
+  <img src="./diagrams/docs-site-light.png" width="412" alt="A site change in a PR, or a run started by hand, builds apps/site and runs Lighthouse for mobile, then desktop. On a PR it only reports. When started by hand on main and all scores pass, it deploys to the chosen environment, Vercel preview or Vercel production.">
+</picture>
 
 Lighthouse audits the home page and a doc page three times each and checks the median against these scores:
 
@@ -178,34 +230,37 @@ The Vercel project leaves its root directory empty, like the Storybook project, 
 
 Set these as required in the `main` ruleset:
 
-- `merge checks / ready to merge`
+- `done`
 - `UI Tests` (Chromatic)
 - `CodeQL`
 - `check-pr-title`
 
-Leave bundle size and the labeler informational. `test.yaml` does not need to be required, because `merge checks` runs the tests on every PR.
+Leave the labeler informational. Tests, bundle size and the package check need no entry of their own, because `done` waits for them.
 
 ## Workflow files
 
 | File | Triggers | Called by |
 | --- | --- | --- |
-| `merge-checks.yaml` | PR to `main` | |
-| `test.yaml` | push to `main`, `feat/**`, `fix/**`, `hotfix/**` | |
-| `a11y.yaml` | push to `main` | `merge checks`, with the shared Storybook build |
-| `e2e.yaml` | push to `main` | `merge checks` |
-| `visual-regression.yaml` | push to `main` | `merge checks`, with the shared Storybook build or `skip` |
+| `push-checks.yaml` | push to every branch except `main` and `changeset-release/**`, stops when the branch has a PR | |
+| `pr-merge-checks.yaml` | PR to `main` | |
+| `wc-test.yaml` | push to `main` | `PR merge checks`, `push checks` |
+| `wc-a11y.yaml` | push to `main` | `PR merge checks`, with the shared Storybook build |
+| `wc-e2e.yaml` | push to `main` | `PR merge checks` |
+| `wc-visual-regression.yaml` | push to `main` | `PR merge checks`, with the shared Storybook build or `skip` |
+| `wc-bundle-size.yaml` | | `PR merge checks`, when ui, charts or the size tool changed |
+| `wc-package-check.yaml` | push to `main` | `PR merge checks`, when ui or tokens changed, and `push checks` |
 | `codeql.yaml` | push and PR to `main`, weekly | |
-| `check-pr-title.yaml` | PR | |
-| `bundle-size.yaml` | PR to `main` | |
+| `pr-check-title.yaml` | PR | |
 | `pr-labeler.yaml` | PR to `main` | |
 | `versioning.yaml` | push to `main` | |
 | `publish.yaml` | manual | |
-| `site.yaml` | push and PR to `main` touching the site, manual | |
+| `site.yaml` | PR to `main` touching the site, manual for deploys | |
 
-`a11y.yaml` and `visual-regression.yaml` take a `storybook-artifact` input. With it they download the build from `merge checks`. Without it, as on a push to `main`, they build Storybook themselves.
+`wc-a11y.yaml` and `wc-visual-regression.yaml` take a `storybook-artifact` input. With it they download the build from `PR merge checks`. Without it, as on a push to `main`, they build Storybook themselves.
 
 ## Changing the rules
 
-- To make a path skip or run a job, edit the `Pick the jobs this PR needs` step in `merge-checks.yaml` and update the table above.
-- To add a job to the gate, add it to the `needs` list of `ready to merge`. It passes when the job passes or is skipped.
-- Inside a called workflow, `github.workflow` is the caller's name. Give every concurrency group its own prefix (`a11y-`, `e2e-`, `visual-regression-`) so they do not collide.
+- To make a path skip or run a job, edit the `Pick the jobs this PR needs` step in `pr-merge-checks.yaml` and update the table above.
+- To add a job to the gate, add it to the `needs` list of `done`. It passes when the job passes or is skipped.
+- Inside a called workflow, `github.workflow` is the caller's name. Give every concurrency group its own prefix (`test-`, `package-check-`, `a11y-`, `e2e-`) so they do not collide.
+- To change a diagram, edit its source in `.github/diagrams/*.eraser`, paste it into Eraser as a flowchart, and export the light and dark PNG at 2x without a background over the old files. Update the alt text in this file too.

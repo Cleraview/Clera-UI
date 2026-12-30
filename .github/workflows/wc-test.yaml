@@ -1,0 +1,135 @@
+name: test
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_call:
+    secrets:
+      CODECOV_TOKEN:
+        required: false
+
+concurrency:
+  group: test-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  static:
+    name: type-check and lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup
+        uses: itsferdiardiansa/ci-toolbox/actions/setup-node@v1.1.2
+
+      - name: Type check
+        run: pnpm type-check
+
+      - name: Lint
+        run: pnpm lint
+
+  coverage:
+    name: coverage (${{ matrix.package }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [ui, charts, docs, editor]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup
+        uses: itsferdiardiansa/ci-toolbox/actions/setup-node@v1.1.2
+
+      - name: Test with coverage
+        run: pnpm test:coverage --filter=@clera/${{ matrix.package }}
+
+      - name: Upload coverage to Codecov
+        if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
+        uses: codecov/codecov-action@v5
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          name: ${{ matrix.package }}
+          directory: packages/${{ matrix.package }}/coverage
+          fail_ci_if_error: false
+
+  react-newest:
+    name: newest react (${{ matrix.package }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [ui, charts]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup
+        uses: itsferdiardiansa/ci-toolbox/actions/setup-node@v1.1.2
+
+      - name: Install the newest React 19
+        run: |
+          newest=$(npm view react@19 version --json | jq -r '[.] | flatten | .[]' | sort -V | tail -1)
+          export newest
+          yq -i '.overrides.react = strenv(newest) | .overrides["react-dom"] = strenv(newest)' pnpm-workspace.yaml
+          pnpm install --no-frozen-lockfile
+          installed=$(pnpm --filter @clera/${{ matrix.package }} exec node -p "require('react').version")
+          echo "Newest React 19: $newest, installed: $installed"
+          test "$installed" = "$newest"
+          copies=$(grep -cE '^  react@[^(]+:$' pnpm-lock.yaml)
+          test "$copies" -eq 1
+
+      - name: Test
+        run: pnpm --filter @clera/${{ matrix.package }} test
+
+  server:
+    name: server rendering
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup
+        uses: itsferdiardiansa/ci-toolbox/actions/setup-node@v1.1.2
+
+      - name: Render every UI story without a browser
+        run: pnpm --filter @clera/ui test:server
+
+  other-packages:
+    name: tests (other packages)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup
+        uses: itsferdiardiansa/ci-toolbox/actions/setup-node@v1.1.2
+
+      - name: Test
+        run: pnpm test --filter='!@clera/ui' --filter='!@clera/charts' --filter='!@clera/docs' --filter='!@clera/editor'
+
+  windows:
+    name: tests (windows)
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup
+        uses: itsferdiardiansa/ci-toolbox/actions/setup-node@v1.1.2
+
+      - name: Test
+        run: pnpm test

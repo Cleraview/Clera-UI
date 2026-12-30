@@ -39,6 +39,8 @@
     "test:a11y": "jest --testPathPattern \"\\.a11y\\.test\\.\"",
     "test:changed": "jest --onlyChanged",
     "test:coverage": "jest --coverage",
+    "test:server": "jest --config jest.config.server.ts",
+    "test:built": "jest --config jest.config.built.ts",
     "type-check": "tsc --noEmit --incremental --tsBuildInfoFile node_modules/.cache/tsc/tsbuildinfo"
   },
   "files": [
@@ -159,11 +161,6 @@
     "tailwind-merge": "^3.2.0",
     "vercel": "^54.1.0",
     "zod": "^4.0.10"
-  },
-  "peerDependenciesMeta": {
-    "next": {
-      "optional": true
-    }
   },
   "dependencies": {
     "@clera/tokens": "workspace:*",

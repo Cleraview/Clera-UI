@@ -1,0 +1,19 @@
+{
+  "name": "@clera/package-check",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Packs @clera/ui like npm would and checks that the result installs, loads and type-checks for consumers.",
+  "type": "module",
+  "scripts": {
+    "pack": "node bin/pack.mjs",
+    "check:exports": "node bin/check-exports.mjs",
+    "check:publish": "node bin/check-publish.mjs",
+    "check:node": "node bin/check-node.mjs",
+    "check:vite": "node bin/check-vite.mjs"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.6",
+    "@playwright/test": "^1.65.2",
+    "publint": "^0.3.25"
+  }
+}
