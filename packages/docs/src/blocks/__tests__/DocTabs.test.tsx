@@ -13,6 +13,10 @@ jest.mock('../changelog/_hooks/useComponentChangelog', () => ({
   useComponentChangelog: () => mockPage,
 }))
 
+jest.mock('@/blocks/landing/_hooks/useDocsIndex', () => ({
+  useDocsIndex: () => ({ index: null, failed: true }),
+}))
+
 const bubbleChangelog: Changelog = {
   components: {
     'components-bubble--docs': {

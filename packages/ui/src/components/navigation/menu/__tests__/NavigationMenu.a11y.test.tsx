@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import {
   NavigationMenu,
   NavigationMenuDrawer,
@@ -15,6 +15,14 @@ import { stubResizeObserver } from '@test-utils/resizeObserver'
 stubResizeObserver()
 
 jest.setTimeout(20000)
+
+const settleDrawer = () =>
+  act(
+    () =>
+      new Promise(resolve =>
+        requestAnimationFrame(() => requestAnimationFrame(resolve))
+      )
+  )
 
 describe('components/navigation-menu accessibility', () => {
   it('has no violations when closed', async () => {
@@ -125,6 +133,7 @@ describe('components/navigation-menu accessibility', () => {
         duration={0}
       />
     )
+    await settleDrawer()
     expect(await axe(document.body)).toHaveNoViolations()
   })
 
@@ -137,6 +146,7 @@ describe('components/navigation-menu accessibility', () => {
         duration={0}
       />
     )
+    await settleDrawer()
     expect(await axe(document.body)).toHaveNoViolations()
   })
 
@@ -151,6 +161,7 @@ describe('components/navigation-menu accessibility', () => {
         footer={<a href="/start/">Get started</a>}
       />
     )
+    await settleDrawer()
     expect(await axe(document.body)).toHaveNoViolations()
   })
 

@@ -1,6 +1,11 @@
 import { useState } from 'react'
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import { ClassNameInput } from '../ClassNameInput'
+import { loadClassCatalog } from '@editor/components/class-input/_utils/classes'
+
+const CATALOG_LOAD_MS = 60000
+
+beforeAll(() => loadClassCatalog(), CATALOG_LOAD_MS)
 
 const renderInput = (value: string) =>
   render(
@@ -62,7 +67,7 @@ describe('ClassNameInput suggestions', () => {
     const onChange = jest.fn()
     render(<ControlledInput onChange={onChange} />)
     const input = screen.getByRole('combobox', { name: 'className' })
-    input.focus()
+    act(() => input.focus())
     fireEvent.change(input, { target: { value: 'decoration-ds-destr' } })
     fireEvent.keyUp(input, { key: 'r' })
     const option = await screen.findByRole('option', {
@@ -115,7 +120,7 @@ describe('ClassNameInput unknown classes', () => {
   it('shows no warning when every class is known', async () => {
     renderInput('p-4 hover:bg-ds-neutral')
     await screen.findByRole('combobox', { name: 'className' })
-    await new Promise(resolve => setTimeout(resolve, 0))
+    await act(() => new Promise(resolve => setTimeout(resolve, 0)))
     expect(screen.queryByText(/is not a known class/)).not.toBeInTheDocument()
   })
 })
@@ -124,10 +129,10 @@ describe('ClassNameInput typing an unknown class', () => {
   it('does not flash the warning while the last class is edited', async () => {
     render(<ControlledInput onChange={jest.fn()} />)
     const input = screen.getByRole('combobox', { name: 'className' })
-    input.focus()
+    act(() => input.focus())
     fireEvent.change(input, { target: { value: 'sddsd' } })
     fireEvent.change(input, { target: { value: 'sdds' } })
-    await new Promise(resolve => setTimeout(resolve, 0))
+    await act(() => new Promise(resolve => setTimeout(resolve, 0)))
     expect(screen.queryByText(/is not a known class/)).not.toBeInTheDocument()
 
     fireEvent.change(input, { target: { value: 'sdds ' } })
@@ -141,7 +146,7 @@ describe('ClassNameInput keyboard movement', () => {
   const openList = async (text: string) => {
     render(<ControlledInput onChange={jest.fn()} />)
     const input = screen.getByRole('combobox', { name: 'className' })
-    input.focus()
+    act(() => input.focus())
     fireEvent.change(input, { target: { value: text } })
     await screen.findByRole('listbox', { name: 'Class suggestions' })
     return input
@@ -173,13 +178,13 @@ describe('ClassNameInput deleting', () => {
   const typeThenDelete = async (typed: string, deleted: string) => {
     render(<ControlledInput onChange={jest.fn()} />)
     const input = screen.getByRole('combobox', { name: 'className' })
-    input.focus()
+    act(() => input.focus())
     await screen.findByRole('combobox', { name: 'className' })
-    await new Promise(resolve => setTimeout(resolve, 0))
+    await act(() => new Promise(resolve => setTimeout(resolve, 0)))
     fireEvent.change(input, { target: { value: typed } })
     fireEvent.keyDown(input, { key: 'Escape' })
     fireEvent.change(input, { target: { value: deleted } })
-    await new Promise(resolve => setTimeout(resolve, 0))
+    await act(() => new Promise(resolve => setTimeout(resolve, 0)))
   }
 
   it('keeps the list closed when the class left is complete', async () => {
@@ -197,7 +202,7 @@ describe('ClassNameInput deleting', () => {
   it('keeps filtering an open list while deleting', async () => {
     render(<ControlledInput onChange={jest.fn()} />)
     const input = screen.getByRole('combobox', { name: 'className' })
-    input.focus()
+    act(() => input.focus())
     fireEvent.change(input, { target: { value: 'p-2.' } })
     await screen.findByRole('listbox', { name: 'Class suggestions' })
     fireEvent.change(input, { target: { value: 'p-2' } })
@@ -213,14 +218,14 @@ describe('ClassNameInput moving the caret', () => {
     const input = screen.getByRole('combobox', {
       name: 'className',
     }) as HTMLInputElement
-    input.focus()
+    act(() => input.focus())
     fireEvent.change(input, { target: { value: 'flex bg-ds-brand' } })
     await screen.findByRole('listbox', { name: 'Class suggestions' })
     fireEvent.keyDown(input, { key: 'Escape' })
     return input
   }
   const moveCaret = (input: HTMLInputElement, caret: number, key: string) => {
-    input.setSelectionRange(caret, caret)
+    act(() => input.setSelectionRange(caret, caret))
     fireEvent.keyUp(input, { key })
   }
 
@@ -233,7 +238,7 @@ describe('ClassNameInput moving the caret', () => {
 
   it('keeps the list closed when clicking into a class', async () => {
     const input = await renderWritten()
-    input.setSelectionRange(8, 8)
+    act(() => input.setSelectionRange(8, 8))
     fireEvent.click(input)
     expect(screen.queryByRole('listbox')).not.toBeInTheDocument()
   })
@@ -243,7 +248,7 @@ describe('ClassNameInput moving the caret', () => {
     const input = screen.getByRole('combobox', {
       name: 'className',
     }) as HTMLInputElement
-    input.focus()
+    act(() => input.focus())
     fireEvent.change(input, { target: { value: 'flex bg-ds-br' } })
     await screen.findByRole('option', { name: 'bg-ds-brand-bold' })
 
@@ -263,7 +268,7 @@ describe('ClassNameInput matched letters', () => {
   it('bolds the typed part of each suggestion', async () => {
     render(<ControlledInput onChange={jest.fn()} />)
     const input = screen.getByRole('combobox', { name: 'className' })
-    input.focus()
+    act(() => input.focus())
     fireEvent.change(input, { target: { value: 'bg-ds-bra' } })
     const option = await screen.findByRole('option', { name: 'bg-ds-brand' })
     const bold = option.querySelector('b')
@@ -274,7 +279,7 @@ describe('ClassNameInput matched letters', () => {
   it('says when the list shows close matches', async () => {
     render(<ControlledInput onChange={jest.fn()} />)
     const input = screen.getByRole('combobox', { name: 'className' })
-    input.focus()
+    act(() => input.focus())
     fireEvent.change(input, { target: { value: 'txtyll' } })
     expect(
       await screen.findByText(/^Close matches for "txtyll"/, undefined, {
@@ -285,7 +290,7 @@ describe('ClassNameInput matched letters', () => {
   it('shows close matches only for the latest text when typing fast', async () => {
     render(<ControlledInput onChange={jest.fn()} />)
     const input = screen.getByRole('combobox', { name: 'className' })
-    input.focus()
+    act(() => input.focus())
     for (const typed of ['txt', 'txty', 'txtyl', 'txtyll'])
       fireEvent.change(input, { target: { value: typed } })
     expect(
@@ -301,10 +306,10 @@ describe('ClassNameInput matched letters', () => {
     const input = screen.getByRole<HTMLInputElement>('combobox', {
       name: 'className',
     })
-    input.focus()
+    act(() => input.focus())
     fireEvent.change(input, { target: { value: 'txtyll' } })
-    input.setSelectionRange(2, 2)
-    await new Promise(resolve => setTimeout(resolve, 200))
+    act(() => input.setSelectionRange(2, 2))
+    await act(() => new Promise(resolve => setTimeout(resolve, 200)))
     expect(screen.queryByRole('listbox')).not.toBeInTheDocument()
   })
 })
@@ -315,7 +320,7 @@ describe('ClassNameInput with nothing to suggest', () => {
     const input = screen.getByRole('combobox', {
       name: 'className',
     }) as HTMLInputElement
-    input.focus()
+    act(() => input.focus())
     return input
   }
   const settle = () =>
@@ -325,7 +330,7 @@ describe('ClassNameInput with nothing to suggest', () => {
   const findNoSuggestions = () =>
     screen.findByRole('status', {}, { timeout: SEARCH_WAIT_MS })
   const moveCaret = (input: HTMLInputElement, caret: number, key: string) => {
-    input.setSelectionRange(caret, caret)
+    act(() => input.setSelectionRange(caret, caret))
     fireEvent.keyUp(input, { key })
   }
 
@@ -352,7 +357,7 @@ describe('ClassNameInput with nothing to suggest', () => {
     const input = renderInput()
     fireEvent.change(input, { target: { value: 'flexzzqq' } })
     await settle()
-    input.setSelectionRange(4, 4)
+    act(() => input.setSelectionRange(4, 4))
     openWithShortcut(input)
     await screen.findByRole('listbox', { name: 'Class suggestions' })
     moveCaret(input, 6, 'ArrowRight')
@@ -378,7 +383,7 @@ describe('ClassNameInput with nothing to suggest', () => {
     const input = renderInput()
     fireEvent.change(input, { target: { value: 'zzqqzz ' } })
     await settle()
-    input.setSelectionRange(6, 6)
+    act(() => input.setSelectionRange(6, 6))
     openWithShortcut(input)
     await findNoSuggestions()
     moveCaret(input, 7, 'ArrowRight')

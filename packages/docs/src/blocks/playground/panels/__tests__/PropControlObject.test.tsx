@@ -1,10 +1,14 @@
 import React from 'react'
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import userEventLib from '@testing-library/user-event'
-import { ObjectControl } from '@clera/editor'
+import { ObjectControl, loadClassCatalog } from '@clera/editor'
 import { PropControl } from '@/blocks/playground/panels/PropControl'
 
 jest.setTimeout(20000)
+
+const CATALOG_LOAD_MS = 60000
+
+beforeAll(() => loadClassCatalog(), CATALOG_LOAD_MS)
 
 const userEvent = userEventLib.setup({ delay: null })
 
@@ -204,8 +208,8 @@ describe('ObjectControl code editing keys', () => {
     keys: string
   ) => {
     fireEvent.change(code, { target: { value } })
-    code.focus()
-    code.setSelectionRange(value.length, value.length)
+    act(() => code.focus())
+    act(() => code.setSelectionRange(value.length, value.length))
     await userEvent.keyboard(keys)
   }
 
@@ -290,9 +294,9 @@ describe('ObjectControl code editing keys', () => {
 
     const text = '{\n  "header": "py-2",\n  "t": "p-4"'
     fireEvent.change(code, { target: { value: text } })
-    code.focus()
+    act(() => code.focus())
     const caret = text.indexOf('"t"') + 2
-    code.setSelectionRange(caret, caret)
+    act(() => code.setSelectionRange(caret, caret))
     await userEvent.keyboard('{Control>}[Space]{/Control}')
     await screen.findByRole('listbox', { name: 'Class suggestions' })
     await userEvent.keyboard('{Enter}')
@@ -305,9 +309,9 @@ describe('ObjectControl code editing keys', () => {
 
     const text = '{ "header": "" }'
     fireEvent.change(code, { target: { value: text } })
-    code.focus()
+    act(() => code.focus())
     const caret = text.indexOf('""') + 1
-    code.setSelectionRange(caret, caret)
+    act(() => code.setSelectionRange(caret, caret))
     await userEvent.keyboard('bg-ds-')
     const listbox = await screen.findByRole('listbox', {
       name: 'Class suggestions',
@@ -330,8 +334,8 @@ describe('ObjectControl code editing keys', () => {
     caret: number,
     className: string
   ) => {
-    code.focus()
-    code.setSelectionRange(caret, caret)
+    act(() => code.focus())
+    act(() => code.setSelectionRange(caret, caret))
     await userEvent.keyboard('{Control>}[Space]{/Control}')
     const listbox = await screen.findByRole(
       'listbox',
@@ -377,9 +381,9 @@ describe('ObjectControl code editing keys', () => {
     const code = (await openCode(await openSlots())) as HTMLTextAreaElement
     const text = '{ "header": "flex" }'
     fireEvent.change(code, { target: { value: text } })
-    code.focus()
+    act(() => code.focus())
     const caret = text.indexOf('flex') + 4
-    code.setSelectionRange(caret, caret)
+    act(() => code.setSelectionRange(caret, caret))
     await userEvent.keyboard('{Control>}[Space]{/Control}')
 
     const listbox = await screen.findByRole(
@@ -646,7 +650,7 @@ describe('class name autocomplete', () => {
     const dialog = await openSlots()
     const code = (await openCode(dialog)) as HTMLTextAreaElement
 
-    code.focus()
+    act(() => code.focus())
     fireEvent.change(code, { target: { value: '{ "header": "gap-space-s' } })
     const listbox = await screen.findByRole('listbox', {
       name: 'Class suggestions',
@@ -671,7 +675,7 @@ describe('class name autocomplete', () => {
     const dialog = await openDialog()
     const code = (await openCode(dialog)) as HTMLTextAreaElement
 
-    code.focus()
+    act(() => code.focus())
     fireEvent.change(code, { target: { value: '[{ "label": "bg-ds-pri' } })
     fireEvent.change(code, { target: { value: '[{ "bg-ds-pri' } })
     expect(screen.queryByRole('listbox')).toBeNull()
@@ -837,9 +841,9 @@ describe('ObjectControl editor tools', () => {
 
     const text = '{ "header": "" }'
     fireEvent.change(code, { target: { value: text } })
-    code.focus()
+    act(() => code.focus())
     const caret = text.indexOf('""') + 1
-    code.setSelectionRange(caret, caret)
+    act(() => code.setSelectionRange(caret, caret))
     await userEvent.keyboard('bg-ds-')
     await userEvent.keyboard('{Control>}[Space]{/Control}')
     await act(() => new Promise(resolve => setTimeout(resolve, 50)))

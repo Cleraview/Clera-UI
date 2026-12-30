@@ -8,6 +8,10 @@ import { NoticeSlot } from '../NoticeSlot'
 
 const emit = jest.fn()
 
+jest.mock('@/blocks/changelog/_hooks/useComponentChangelog', () => ({
+  useComponentChangelog: () => ({ changelog: null }),
+}))
+
 jest.mock('@storybook/addon-docs/blocks', () => {
   return {
     HeadersMdx: {
