@@ -1,4 +1,4 @@
-name: check pr title
+name: pr check title
 
 on:
   pull_request:

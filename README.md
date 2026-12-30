@@ -1,6 +1,6 @@
 # Clera
 
-[![test & coverage](https://github.com/Cleraview/Clera-UI/actions/workflows/test.yaml/badge.svg)](https://github.com/Cleraview/Clera-UI/actions/workflows/test.yaml)
+[![test & coverage](https://github.com/Cleraview/Clera-UI/actions/workflows/wc-test.yaml/badge.svg)](https://github.com/Cleraview/Clera-UI/actions/workflows/wc-test.yaml)
 [![CodeQL](https://github.com/Cleraview/Clera-UI/actions/workflows/codeql.yaml/badge.svg)](https://github.com/Cleraview/Clera-UI/actions/workflows/codeql.yaml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 [![WCAG 2.2 AA](https://img.shields.io/badge/WCAG-2.2%20AA-0d9488.svg)](./DESIGN.md)

@@ -14,6 +14,7 @@ Clera is a pnpm + Turborepo monorepo for a React design system. Workspaces (`pnp
 - `@clera/docs` (`packages/docs`): all Storybook documentation. Exported MDX building blocks (`DocsLayout`, `Canvas`, `DocInfo`, `PropsTable`, `TableOfContents`) plus the site pages (Overview, Components, Getting Started, Changelog, Foundations).
 - `@clera/config-jest` (`packages/configs/jest`): shared Jest base config.
 - `@clera/bundle-size` (`packages/configs/bundle-size`): private tool for the bundle size PR comment. It measures every exported component and chart. Limits are in `limits.json`, and a size over its limit or without one blocks the merge. A new component needs `pnpm --filter @clera/bundle-size limits` after `pnpm --filter @clera/ui bundle`.
+- `@clera/package-check` (`packages/configs/package-check`): private tool that packs `@clera/ui` like npm would and checks its exports, types, publish dry run, Node loading, a Vite app and the umd file. Its workflow also runs the UI tests against `dist/es` and `dist/lib` (`test:built`). Runs on PRs that change ui or tokens. Fixture apps live in `fixtures/`.
 - `@clera/storybook` (`apps/storybook`): one Storybook that loads `packages/*/src/**/*.mdx` and `*.stories.*` from every package.
 - `@clera/playground-next` (`apps/playground-next`): Next.js fixture for Playwright end to end tests of `@clera/ui` (App Router and Pages Router). Not a docs site and never run by hand. It has no `build`, `dev`, `test` or `lint` scripts on purpose so root Turbo tasks skip it.
 
@@ -63,9 +64,10 @@ Releases use Changesets (`pnpm changeset`, `pnpm changeset:version`). `versionin
 - Commits must follow Conventional Commits (commitlint). PR titles are checked too.
 - Pre-commit lint-staged works on staged files only: staged `packages/*/src/**/*.{ts,tsx}` runs incremental `type-check` for that package and its dependents plus `jest --findRelatedTests`, and staged files under `src/` run `eslint --cache`.
 - `.github/ci.md` documents every workflow with diagrams. Keep it in sync when workflows change.
-- PRs to `main` run `merge-checks.yaml`: a `changes` job picks the needed jobs by path, Storybook is built once and shared with a11y and Chromatic, and `ready to merge` is the single gate result. a11y, e2e and visual regression are reusable workflows (`workflow_call`) that also run on push to `main`.
+- Workflow files are named by how they start: `push-*` on pushes to work branches, `pr-*` on pull requests, `wc-*` when another workflow can call them.
+- PRs to `main` run `pr-merge-checks.yaml`: a `changes` job picks the needed jobs by path, Storybook is built once and shared with a11y and Chromatic, and `done` is the single gate result. a11y, e2e and visual regression are reusable workflows (`workflow_call`) that also run on push to `main`.
 - PRs that change published code in `packages/ui/src`, `packages/charts/src` or `packages/tokens` must add a changeset written per `.changeset/README.md`: one user-facing change, first line starts with a verb (Fix, Add, Improve, Deprecate), component and prop names in backticks.
-- `test.yaml` (Node 22 and 23, Ubuntu and Windows) runs on push to `main`, `feat/**`, `fix/**` and `hotfix/**`, not on PRs.
+- `wc-test.yaml` runs type-check, lint, coverage per package, `ui` and `charts` on the newest React 19, server rendering of every UI story (`test:server`), the other packages' tests and a Windows run. PRs, pushes to `main` and `push-checks.yaml` all use it, and only PRs and `main` send coverage to Codecov. `push-checks.yaml` runs it with `wc-package-check.yaml` on every other branch and stops when the branch has an open PR. A new package with coverage needs an entry in its matrix and a higher `after_n_builds` in `codecov.yml`.
 
 ## Architecture
 
