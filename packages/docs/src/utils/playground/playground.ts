@@ -154,10 +154,18 @@ const decodeEntities = (text: string) =>
     .replace(/&#39;/g, "'")
     .replace(/&amp;/g, '&')
 
+const stripTags = (html: string) => {
+  let previous = ''
+  let current = html
+  while (current !== previous) {
+    previous = current
+    current = current.replace(/<[^<>]*>/g, '')
+  }
+  return current
+}
+
 const plainText = (html = '') =>
-  decodeEntities(html.replace(/<[^>]+>/g, ''))
-    .replace(/\s+/g, ' ')
-    .trim()
+  decodeEntities(stripTags(html)).replace(/\s+/g, ' ').trim()
 
 export const splitDescription = (html = '') => {
   const full = plainText(html)

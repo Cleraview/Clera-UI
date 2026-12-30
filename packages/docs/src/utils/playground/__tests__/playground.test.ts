@@ -91,6 +91,18 @@ describe('splitDescription', () => {
   it('marks single sentences as not truncated', () => {
     expect(splitDescription('The main title.').truncated).toBe(false)
   })
+
+  it('removes tags hidden inside other tags', () => {
+    expect(splitDescription('Safe <scr<script>ipt>text.').full).toBe(
+      'Safe text.'
+    )
+  })
+
+  it('keeps escaped angle brackets as plain text', () => {
+    expect(splitDescription('Wraps &lt;Button&gt; children.').full).toBe(
+      'Wraps <Button> children.'
+    )
+  })
 })
 
 describe('mergeImports', () => {
