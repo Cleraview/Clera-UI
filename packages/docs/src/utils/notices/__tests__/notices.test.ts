@@ -135,23 +135,22 @@ describe('resolveNotices', () => {
     expect(notice.actionPlacement).toBe('bottom')
   })
 
-  it('shows header notices as solid banners without a preset title', () => {
+  it('shows header notices as banners without a preset title', () => {
     const [notice] = resolveNotices([{ placement: 'header', message: 'Hi' }])
     expect(notice).toMatchObject({
       slot: 'header',
       layout: 'banner',
-      variant: 'solid',
       title: undefined,
     })
   })
 
-  it('lets a notice pick solid or outline on its own', () => {
-    const [inline, banner] = resolveNotices([
-      { message: 'A', variant: 'solid' },
-      { message: 'B', placement: 'page', variant: 'outline' },
+  it('tints notices unless they ask for an outline', () => {
+    const [tinted, outlined] = resolveNotices([
+      { message: 'A' },
+      { message: 'B', variant: 'outline' },
     ])
-    expect(inline.variant).toBe('solid')
-    expect(banner.variant).toBe('outline')
+    expect(tinted.variant).toBe('subtle')
+    expect(outlined.variant).toBe('outline')
   })
 
   it('uses the title line for compact notices', () => {

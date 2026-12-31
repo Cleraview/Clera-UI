@@ -14,7 +14,7 @@ const meta: Meta<typeof AlertDialog> = {
         text: 'For any content that is not a decision, use a {dialog}.',
       },
       {
-        title: 'Components/Toast',
+        title: 'Components/Message/Toast',
         text: 'To report the result afterwards, use a {toast}.',
       },
     ],

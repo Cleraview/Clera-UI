@@ -105,49 +105,6 @@ describe('components/Banner', () => {
       )
       expect(action?.parentElement).toHaveClass('flex-wrap')
     })
-
-    it('places the action below the text and aligns the sides to the start', () => {
-      const { container } = render(
-        <Banner
-          title="Update ready"
-          action={<button>Restart</button>}
-          actionPlacement="bottom"
-          closable
-        />
-      )
-      expect(slot(container, 'content')).toContainElement(
-        screen.getByRole('button', { name: 'Restart' })
-      )
-      expect(slot(container, 'icon')).toHaveClass('self-start')
-      expect(slot(container, 'close')).toHaveClass('self-start')
-    })
-
-    it('stacks side actions vertically and aligns the sides to the start', () => {
-      const { container } = render(
-        <Banner
-          title="Payment failed"
-          action={<button>Update</button>}
-          actionDirection="vertical"
-        />
-      )
-      expect(slot(container, 'action')).toHaveClass('flex-col')
-      expect(slot(container, 'icon')).toHaveClass('self-start')
-    })
-
-    it('stacks bottom actions vertically', () => {
-      const { container } = render(
-        <Banner
-          title="Invite"
-          action={<button>Send</button>}
-          actionPlacement="bottom"
-          actionDirection="vertical"
-        />
-      )
-      expect(slot(container, 'action')).toHaveClass('flex-col')
-      expect(slot(container, 'content')).toContainElement(
-        slot(container, 'action')
-      )
-    })
   })
 
   describe('title', () => {
@@ -173,12 +130,9 @@ describe('components/Banner', () => {
   describe('role', () => {
     it.each([
       ['destructive', 'alert'],
-      ['outlineDestructive', 'alert'],
       ['warning', 'alert'],
-      ['outlineWarning', 'alert'],
       ['primary', 'status'],
       ['success', 'status'],
-      ['outlineInfo', 'status'],
       ['light', 'status'],
     ] as const)('uses the %s variant to pick role %s', (variant, role) => {
       render(<Banner variant={variant} title="Message" />)
@@ -307,75 +261,14 @@ describe('components/Banner', () => {
       expect(slot(container, 'close')).toHaveClass('custom-close')
     })
 
-    it('lets a token class override the default description color', () => {
-      const { container } = render(
-        <Banner
-          variant="outlineInfo"
-          description="Detail"
-          classNames={{ description: 'text-ds-default' }}
-        />
-      )
-      expect(slot(container, 'description')).toHaveClass('text-ds-default')
-      expect(slot(container, 'description')).not.toHaveClass('text-ds-subtle')
-    })
-
     it.each([
       'primary',
+      'secondary',
       'success',
-      'warning',
       'info',
+      'warning',
       'destructive',
-      'outlineWarning',
       'light',
-    ] as const)(
-      'colors the close and collapse icons like the text in %s',
-      variant => {
-        const { container } = render(
-          <Banner
-            variant={variant}
-            title="Storage"
-            description="Almost full"
-            closable
-            collapsible
-          />
-        )
-        const buttons = [slot(container, 'close'), slot(container, 'toggle')]
-        buttons.forEach(button => {
-          expect(button).toHaveClass('text-current')
-          expect(button).not.toHaveClass('text-ds-default')
-        })
-      }
-    )
-
-    it.each([
-      ['subtleSuccess', 'bg-ds-success', 'text-(--fill-ds-icon-success)'],
-      ['subtleInfo', 'bg-ds-info', 'text-(--fill-ds-icon-info)'],
-      ['subtleWarning', 'bg-ds-warning', 'text-(--fill-ds-icon-warning)'],
-      [
-        'subtleDestructive',
-        'bg-ds-destructive',
-        'text-(--fill-ds-icon-destructive)',
-      ],
-    ] as const)(
-      'gives %s a tinted surface, a colored icon and default text',
-      (variant, surface, iconColor) => {
-        const { container } = render(
-          <Banner variant={variant} title="Storage" description="Almost full" />
-        )
-        expect(container.firstChild).toHaveClass(surface, 'text-ds-default')
-        expect(slot(container, 'icon')).toHaveClass(iconColor)
-        expect(slot(container, 'description')).toHaveClass('text-ds-default')
-      }
-    )
-
-    it.each([
-      'primary',
-      'outlineInfo',
-      'subtlePrimary',
-      'subtleSuccess',
-      'subtleInfo',
-      'subtleWarning',
-      'subtleDestructive',
     ] as const)(
       'lets classNames restyle every part of a %s banner',
       variant => {
@@ -384,33 +277,28 @@ describe('components/Banner', () => {
           ['main', 'gap-x-8', ['gap-x-2']],
           ['content', 'gap-6', ['gap-0.5']],
           ['title', 'font-normal', ['font-semibold']],
-          ['description', 'font-bold', ['font-normal']],
-          ['details', 'p-6 gap-4', ['pt-2', 'gap-0.5']],
-          ['action', 'gap-6 self-end', ['gap-2', 'self-start']],
           [
-            'toggle',
-            'text-ds-subtlest hover:bg-ds-neutral',
-            ['text-current', 'hover:bg-current/10'],
+            'description',
+            'font-bold text-ds-link',
+            ['font-normal', 'text-ds-inverse', 'text-ds-subtle'],
           ],
+          ['action', 'gap-6 self-end', ['gap-2', 'self-start']],
           [
             'close',
             'text-ds-subtlest hover:bg-ds-neutral',
             ['text-current', 'hover:bg-current/10'],
           ],
         ] as const
-        const classNames = Object.fromEntries(
-          parts.map(([name, className]) => [name, className])
-        )
         const { container } = render(
           <Banner
             variant={variant}
             title="Storage"
             description="Almost full"
-            details="Files"
             action={<button>Manage</button>}
-            collapsible
             closable
-            classNames={classNames}
+            classNames={Object.fromEntries(
+              parts.map(([name, className]) => [name, className])
+            )}
           />
         )
         parts.forEach(([name, className, replacedClasses]) => {
@@ -423,20 +311,15 @@ describe('components/Banner', () => {
       }
     )
 
-    it('lets consumer classes replace the subtle surface, spacing and icon color', () => {
+    it('lets consumer classes replace the surface, spacing and corners', () => {
       const { container } = render(
-        <Banner
-          variant="subtlePrimary"
-          title="Storage"
-          className="bg-ds-neutral p-2"
-          classNames={{ icon: 'text-ds-subtle' }}
-        />
+        <Banner title="Storage" className="rounded-xl bg-ds-neutral p-6" />
       )
-      const root = container.firstChild as HTMLElement
-      expect(root).toHaveClass('bg-ds-neutral', 'p-2')
-      expect(root.className).not.toMatch(/color-mix|p-4/)
-      expect(slot(container, 'icon')).toHaveClass('text-ds-subtle')
-      expect(slot(container, 'icon')?.className).not.toMatch(/fill-ds-icon/)
+      const root = container.firstChild
+      expect(root).toHaveClass('rounded-xl', 'bg-ds-neutral', 'p-6')
+      expect(root).not.toHaveClass('bg-ds-primary-bold')
+      expect(root).not.toHaveClass('p-2.5')
+      expect(root).not.toHaveClass('rounded-none')
     })
 
     it('lets a text color class replace the close button color', () => {
@@ -464,12 +347,14 @@ describe('components/Banner', () => {
   })
 
   describe('layout', () => {
-    it('sets a min width unless fullWidth is set', () => {
-      const { rerender } = render(<Banner title="Saved" />)
-      expect(screen.getByRole('status')).toHaveClass('min-w-64')
-      rerender(<Banner title="Saved" fullWidth />)
-      expect(screen.getByRole('status')).toHaveClass('w-full')
-      expect(screen.getByRole('status')).not.toHaveClass('min-w-64')
+    it('fills the row with square corners', () => {
+      render(<Banner title="Saved" />)
+      expect(screen.getByRole('status')).toHaveClass('w-full', 'rounded-none')
+    })
+    it('lets a consumer width class win', () => {
+      render(<Banner title="Saved" className="w-96" />)
+      expect(screen.getByRole('status')).toHaveClass('w-96')
+      expect(screen.getByRole('status')).not.toHaveClass('w-fit')
     })
 
     it('puts the title and description on one row with layout inline', () => {
@@ -487,9 +372,7 @@ describe('components/Banner', () => {
     })
 
     it('centers the content with align center', () => {
-      const { container } = render(
-        <Banner title="Heads up" align="center" fullWidth />
-      )
+      const { container } = render(<Banner title="Heads up" align="center" />)
       expect(container.firstChild).toHaveClass('justify-center')
       expect(slot(container, 'content')).toHaveClass('text-center')
     })
@@ -521,173 +404,6 @@ describe('components/Banner', () => {
       render(<Banner title="Saved" closable={{ tooltip: false }} />)
       await userEvent.hover(screen.getByRole('button', { name: 'Close' }))
       expect(screen.queryByRole('tooltip')).toBeNull()
-    })
-  })
-
-  describe('collapsing', () => {
-    const details = (container: HTMLElement) => slot(container, 'details')
-    const foldRegion = (container: HTMLElement) =>
-      details(container).closest('[id]') as HTMLElement
-
-    it('adds a toggle that hides and shows the details', async () => {
-      const { container } = render(
-        <Banner title="3 uploads failed" description="Retry" collapsible />
-      )
-      const toggle = screen.getByRole('button', { name: 'Hide details' })
-      expect(toggle).toHaveAttribute('aria-expanded', 'true')
-      expect(toggle).toHaveAttribute('aria-controls', foldRegion(container).id)
-      expect(foldRegion(container)).toHaveClass('grid-rows-[1fr]')
-
-      await userEvent.click(toggle)
-
-      const collapsedToggle = screen.getByRole('button', {
-        name: 'Show details',
-      })
-      expect(collapsedToggle).toHaveAttribute('aria-expanded', 'false')
-      expect(collapsedToggle).toHaveFocus()
-      expect(foldRegion(container)).toHaveClass('grid-rows-[0fr]')
-      expect(foldRegion(container)).toHaveAttribute('inert')
-      expect(foldRegion(container)).toHaveAttribute('aria-hidden', 'true')
-    })
-
-    it('starts collapsed with defaultExpanded false', () => {
-      const { container } = render(
-        <Banner
-          title="Update"
-          description="Notes"
-          collapsible
-          defaultExpanded={false}
-        />
-      )
-      expect(screen.getByRole('button', { name: 'Show details' })).toBeVisible()
-      expect(foldRegion(container)).toHaveAttribute('inert')
-      expect(slot(container, 'icon')).toHaveClass('self-start')
-    })
-
-    it('folds the bottom actions with the description', () => {
-      const { container } = render(
-        <Banner
-          title="Update"
-          description="Notes"
-          action={<button>Retry</button>}
-          actionPlacement="bottom"
-          collapsible
-        />
-      )
-      expect(details(container)).toContainElement(slot(container, 'action'))
-    })
-
-    it('reports changes and follows the expanded prop', async () => {
-      const onExpandedChange = jest.fn()
-      const { container } = render(
-        <Banner
-          title="Update"
-          description="Notes"
-          collapsible
-          expanded
-          onExpandedChange={onExpandedChange}
-        />
-      )
-      await userEvent.click(
-        screen.getByRole('button', { name: 'Hide details' })
-      )
-      expect(onExpandedChange).toHaveBeenCalledWith(false)
-      expect(foldRegion(container)).not.toHaveAttribute('inert')
-    })
-
-    it('uses labels, icon and tooltip setting from the collapsible object', async () => {
-      render(
-        <Banner
-          title="Update"
-          description="Notes"
-          collapsible={{
-            expandLabel: 'Show errors',
-            collapseLabel: 'Hide errors',
-            icon: <span data-testid="chevron" />,
-            tooltip: false,
-          }}
-        />
-      )
-      const toggle = screen.getByRole('button', { name: 'Hide errors' })
-      expect(screen.getByTestId('chevron')).toBeInTheDocument()
-      await userEvent.hover(toggle)
-      expect(screen.queryByRole('tooltip')).toBeNull()
-    })
-
-    it.each([
-      ['there is no description', { title: 'Saved' }],
-      [
-        'the layout is inline',
-        { title: 'Saved', description: 'Now', layout: 'inline' as const },
-      ],
-      ['there is no title', { description: 'Only text' }],
-    ])('shows no toggle when %s', (_case, props) => {
-      const { container } = render(<Banner {...props} collapsible />)
-      expect(slot(container, 'toggle')).toBeNull()
-      expect(slot(container, 'details')).toBeNull()
-    })
-
-    it('folds only the details and keeps the description visible', async () => {
-      const { container } = render(
-        <Banner
-          title="Configuration changes detected"
-          description="Review the changes before they take effect."
-          details={
-            <ul>
-              <li>Rate limits modified</li>
-            </ul>
-          }
-          action={<button>Review</button>}
-          actionPlacement="bottom"
-          collapsible
-        />
-      )
-      const region = details(container)
-      expect(region).toHaveTextContent('Rate limits modified')
-      expect(region).not.toContainElement(slot(container, 'description'))
-      expect(region).not.toContainElement(slot(container, 'action'))
-
-      await userEvent.click(
-        screen.getByRole('button', { name: 'Hide details' })
-      )
-
-      expect(foldRegion(container)).toHaveAttribute('inert')
-      expect(slot(container, 'description')).toBeVisible()
-      expect(screen.getByRole('button', { name: 'Review' })).toBeVisible()
-      expect(slot(container, 'icon')).toHaveClass('self-start')
-    })
-
-    it('shows the details without a toggle when not collapsible', () => {
-      const { container } = render(
-        <Banner title="Changes" details="Rate limits modified" />
-      )
-      expect(details(container)).toHaveTextContent('Rate limits modified')
-      expect(foldRegion(container)).not.toHaveAttribute('inert')
-      expect(slot(container, 'toggle')).toBeNull()
-    })
-
-    it('can fold details under a banner with only a description', () => {
-      const { container } = render(
-        <Banner
-          description="Two settings changed."
-          details="Rate limits"
-          collapsible
-        />
-      )
-      expect(slot(container, 'toggle')).toBeInTheDocument()
-    })
-
-    it('adds classNames to the toggle and details', () => {
-      const { container } = render(
-        <Banner
-          title="Update"
-          description="Notes"
-          collapsible
-          classNames={{ toggle: 'custom-toggle', details: 'custom-details' }}
-        />
-      )
-      expect(slot(container, 'toggle')).toHaveClass('custom-toggle')
-      expect(details(container)).toHaveClass('custom-details')
     })
   })
 })

@@ -98,15 +98,14 @@ export const AnnouncementBar = () => {
       role="region"
       aria-label="Announcement"
       data-tone={notice.tone}
-      data-variant={notice.variant}
     >
       <div className="clera-announcement-content">
         {renderNoticeIcon(notice.icon, 'clera-announcement-icon')}
         <p className="clera-announcement-text">
           {notice.title ? (
             <strong className="clera-announcement-title">{renderText(notice.title)}</strong>
-          ) : null}
-          {notice.message ? <span>{renderText(notice.message)}</span> : null}
+          ) : null}{' '}
+          {notice.message ? <span>{renderText(notice.message)}</span> : null}{' '}
           {notice.link ? (
             <AnnouncementLink target={notice.link.target} className="clera-announcement-link">
               {notice.link.label}

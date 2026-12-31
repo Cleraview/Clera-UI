@@ -3,7 +3,7 @@ import { FiInfo } from 'react-icons/fi'
 import { revealDelay } from '@/blocks/landing/_utils/revealDelay'
 import { Line, Stage } from '@/blocks/landing/previews/_parts/Stage'
 
-export const AlertPreview: React.FC = () => (
+export const CalloutPreview: React.FC = () => (
   <Stage>
     <span
       className="mp-anim mp-rise flex w-52 items-start gap-space-xs rounded-lg bg-ds-info p-space-sm"

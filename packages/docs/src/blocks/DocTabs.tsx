@@ -47,6 +47,9 @@ const headerText = cn(
   '[&_h1]:text-4xl! md:[&_h1]:text-[2.75rem]! [&_h1]:font-black! [&_h1]:leading-[1.1]! [&_h1]:tracking-tight!'
 )
 
+const headerIntro =
+  'has-[[data-notice-slot]]:w-fit has-[[data-notice-slot]]:min-w-[min(100%,24rem)] has-[[data-notice-slot]]:max-w-full'
+
 export const DocTab: React.FC<DocTabProps> = ({ children }) => <>{children}</>
 
 DocTab.displayName = 'DocTab'
@@ -212,8 +215,14 @@ export const DocTabs: React.FC<DocTabsProps> = ({
       >
         <div className={docsColumns.row}>
           <div className={wide ? docsColumns.wide : docsColumns.main}>
-            <div className={headerText}>{header}</div>
-            <NoticeSlot placement="subtitle" className="mt-space-lg" />
+            <div data-doc-intro="" className={headerIntro}>
+              <div className={headerText}>{header}</div>
+              <NoticeSlot
+                placement="subtitle"
+                fullWidth
+                className="mt-space-lg w-0 min-w-full"
+              />
+            </div>
             {pageId && changelog && !single && (
               <ComponentChangeSummary
                 id={pageId}

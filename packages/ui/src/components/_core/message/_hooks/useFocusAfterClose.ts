@@ -1,7 +1,7 @@
 'use client'
 
 import { type RefObject, useCallback, useEffect, useRef } from 'react'
-import { findFocusAfterRemoval } from '@/components/banner/_utils'
+import { findFocusAfterRemoval } from '@/components/_core/message/_utils'
 
 const hasLostFocus = (ownerDocument: Document) => {
   const active = ownerDocument.activeElement

@@ -2,20 +2,20 @@ import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
 import { MdTerminal } from "react-icons/md"
 import * as BannerStories from "./Banner.stories"
 import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
-import { BannerScene, BillingNoticeScene, MatchingVariantPreview, ShortBannerPreview, SingleBannerPreview, StackedBannersPreview, WordyBannerPreview, WrongVariantPreview } from "@/components/banner/__stories__/bannerUsage"
+import { MaintenanceScene, OfflineScene, OneFormPreview, ShortBannerPreview, SingleBannerPreview, StackedBannersPreview, WholeAppPreview, WordyBannerPreview } from "@/components/banner/__stories__/bannerUsage"
 
-<Meta title="Components/Banner" of={BannerStories} />
+<Meta title="Components/Message/Banner" of={BannerStories} />
 
 <DocTabs>
 # Banner
 
-Shows an important message on the page, like a problem to fix, a result or a notice for the whole app.
+Shows a message about the whole app at the top of the page, like planned maintenance or a lost connection.
 
 <DocTab id="examples" label="Examples">
 <DocsLayout>
   <div>
     ## **Basic**
-    A banner with a title, a description and a close button. The icon comes from the `variant`.
+    A banner always fills the row. Put it above everything else on the page. The icon comes from the `variant`.
     <Canvas>
       <Canvas.Story>
         <Story of={BannerStories.Solid} />
@@ -26,90 +26,12 @@ Shows an important message on the page, like a problem to fix, a result or a not
           import type { FC } from 'react'
           import { Banner } from '@clera/ui'
 
-          export const BasicBanner: FC = () => {
-            return (
-              <Banner
-                title="This is a banner"
-                description="Here is the description text for the banner."
-                closable
-              />
-            )
-          }
-        `} />
-      </Canvas.Source>
-    </Canvas>
-
-    ## **Success**
-    Confirms that something went as planned.
-    <Canvas>
-      <Canvas.Story>
-        <Story of={BannerStories.Success} />
-      </Canvas.Story>
-
-      <Canvas.Source>
-        <Source className="my-0!" dark code={`
-          import type { FC } from 'react'
-          import { Banner } from '@clera/ui'
-
-          export const SavedBanner: FC = () => {
-            return <Banner variant="success" title="Your data has been saved." closable />
-          }
-        `} />
-      </Canvas.Source>
-    </Canvas>
-
-    ## **Warning**
-    Points out a risk before it becomes a problem. Warning banners use `role="alert"` by default, so screen readers read them out at once.
-    <Canvas>
-      <Canvas.Story>
-        <Story of={BannerStories.Warning} />
-      </Canvas.Story>
-
-      <Canvas.Source>
-        <Source className="my-0!" dark code={`
-          import type { FC } from 'react'
-          import { Banner } from '@clera/ui'
-
-          export const ReviewBanner: FC = () => {
-            return (
-              <Banner
-                variant="warning"
-                title="Account under review"
-                description={
-                  <p>
-                    Your account is being reviewed by our <strong>Technical Support.</strong>
-                  </p>
-                }
-                closable
-              />
-            )
-          }
-        `} />
-      </Canvas.Source>
-    </Canvas>
-
-    ## **Info**
-    Shares news or context that does not need action right away.
-    <Canvas>
-      <Canvas.Story>
-        <Story of={BannerStories.Info} />
-      </Canvas.Story>
-
-      <Canvas.Source>
-        <Source className="my-0!" dark code={`
-          import type { FC } from 'react'
-          import { Banner } from '@clera/ui'
-
-          export const TermsBanner: FC = () => {
+          export const MaintenanceBanner: FC = () => {
             return (
               <Banner
                 variant="info"
-                description={
-                  <p>
-                    We just updated our terms and conditions.{' '}
-                    <a href="/terms" className="font-semibold underline">Learn more</a>
-                  </p>
-                }
+                title="Scheduled maintenance on Sunday"
+                description="Clera is read only from 02:00 to 03:00 UTC."
                 closable
               />
             )
@@ -118,88 +40,51 @@ Shows an important message on the page, like a problem to fix, a result or a not
       </Canvas.Source>
     </Canvas>
 
-    ## **Destructive**
-    Reports an error or a blocked state that needs attention. Like warnings, it uses `role="alert"` by default.
+    ## **Variants**
+    Pick the variant by what the message means. Pass `icon` to replace the icon, or `icon={false}` to show none.
     <Canvas>
       <Canvas.Story>
-        <Story of={BannerStories.Destructive} />
+        <Story of={BannerStories.Variants} />
       </Canvas.Story>
 
       <Canvas.Source>
-        <Source className="my-0!" dark code={`
+        <Source className="my-0!" dark language="tsx" code={`
           import type { FC } from 'react'
           import { Banner } from '@clera/ui'
 
-          export const DisabledAccountBanner: FC = () => {
-            return <Banner variant="destructive" title="Your account has been disabled" />
-          }
-        `} />
-      </Canvas.Source>
-    </Canvas>
-
-    ## **Subtle**
-    A soft tint with a colored icon and regular text. Use it for a message inside a page, a form or a card, where a solid banner would be too loud. `subtleWarning` and `subtleDestructive` use `role="alert"` by default, like the solid ones.
-    <Canvas>
-      <Canvas.Story>
-        <Story of={BannerStories.Subtle} />
-      </Canvas.Story>
-
-      <Canvas.Source>
-        <Source className="my-0!" dark code={`
-          import type { FC } from 'react'
-          import { Banner } from '@clera/ui'
-
-          export const RestrictedPageBanner: FC = () => {
+          export const TrialBanner: FC = () => {
             return (
-              <Banner
-                variant="subtleInfo"
-                title="Editing is restricted"
-                description="You can view this page, but only owners can change it."
-                actionPlacement="bottom"
-                action={
-                  <a href="/access" className="font-semibold underline">Request access</a>
-                }
-                fullWidth
-              />
+              <Banner variant="warning" title="Your trial ends in 3 days" />
             )
           }
         `} />
       </Canvas.Source>
     </Canvas>
 
-    ## **Custom Subtle**
-    Every part of a subtle banner can be restyled, hover color included. `className` sets the surface, border and padding, and `classNames` sets each part.
+    ## **Announcement**
+    A notice that stays on every page. `align="center"` and `layout="inline"` keep it to one centered row. `role="region"` with `aria-label` lets people find it without screen readers reading it out on every page load.
     <Canvas>
       <Canvas.Story>
-        <Story of={BannerStories.CustomSubtle} />
+        <Story of={BannerStories.Announcement} />
       </Canvas.Story>
 
       <Canvas.Source>
-        <Source className="my-0!" dark code={`
+        <Source className="my-0!" dark language="tsx" code={`
           import type { FC } from 'react'
-          import { Banner, Button } from '@clera/ui'
+          import { RiFlaskLine } from 'react-icons/ri'
+          import { Banner } from '@clera/ui'
 
-          export const EditorsBanner: FC = () => {
+          export const SiteAnnouncement: FC = () => {
             return (
               <Banner
-                variant="subtleInfo"
-                title="Two people are editing"
-                description="Changes are saved every few seconds."
-                details="Maya Chen and Sam Ortiz joined in the last hour."
-                action={<Button size="sm" variant="outlineInfo">See who</Button>}
-                className="rounded-xl border border-ds-info p-5"
-                classNames={{
-                  icon: 'text-2xl',
-                  main: 'gap-x-6',
-                  title: 'text-ds-heading-sm',
-                  description: 'text-ds-subtle',
-                  details: 'pt-4 text-ds-subtle',
-                  close: 'rounded-md hover:bg-ds-info-hovered',
-                  toggle: 'rounded-md hover:bg-ds-info-hovered',
-                }}
-                collapsible
-                closable
-                fullWidth
+                variant="secondary"
+                align="center"
+                layout="inline"
+                role="region"
+                aria-label="Announcement"
+                icon={<RiFlaskLine />}
+                title="Under development"
+                description="Clera is still being built. Components and APIs may change before the first stable release."
               />
             )
           }
@@ -215,71 +100,17 @@ Shows an important message on the page, like a problem to fix, a result or a not
       </Canvas.Story>
 
       <Canvas.Source>
-        <Source className="my-0!" dark code={`
+        <Source className="my-0!" dark language="tsx" code={`
           import type { FC } from 'react'
           import { Banner, Button } from '@clera/ui'
 
-          export const UploadPausedBanner: FC = () => {
+          export const UpgradeBanner: FC = () => {
             return (
               <Banner
-                variant="outlinePrimary"
-                title="Upload paused"
-                description="The connection dropped before the file finished."
-                action={<Button variant="primary" size="sm">Retry</Button>}
-                closable
-              />
-            )
-          }
-        `} />
-      </Canvas.Source>
-    </Canvas>
-
-    ## **Default Icons**
-    Each variant brings its own icon. Pass `icon` to replace it, or `icon={false}` to show none.
-    <Canvas>
-      <Canvas.Story>
-        <Story of={BannerStories.DefaultIcons} />
-      </Canvas.Story>
-
-      <Canvas.Source>
-        <Source className="my-0!" dark code={`
-          import type { FC } from 'react'
-          import { Banner } from '@clera/ui'
-
-          export const StatusBanners: FC = () => {
-            return (
-              <div className="grid grid-cols-2 gap-3">
-                <Banner variant="success" title="Payment received" />
-                <Banner variant="warning" title="Card expires soon" />
-                <Banner variant="destructive" title="Sync failed" />
-                <Banner variant="outlineInfo" title="Export started" icon={false} />
-              </div>
-            )
-          }
-        `} />
-      </Canvas.Source>
-    </Canvas>
-
-    ## **Custom Icon**
-    The icon slot takes any element, like an avatar or an image, and keeps its size. The slot is hidden from screen readers, so put what it shows in the text, or name it with `iconLabel`.
-    <Canvas>
-      <Canvas.Story>
-        <Story of={BannerStories.CustomIcon} />
-      </Canvas.Story>
-
-      <Canvas.Source>
-        <Source className="my-0!" dark code={`
-          import type { FC } from 'react'
-          import { Avatar, Banner, Button } from '@clera/ui'
-
-          export const MentionBanner: FC = () => {
-            return (
-              <Banner
-                variant="outlineSecondary"
-                icon={<Avatar name="Maya Chen" size="sm" />}
-                title="Maya Chen mentioned you"
-                description="Can you review the pricing copy before Friday?"
-                action={<Button size="sm" variant="secondary">Reply</Button>}
+                variant="warning"
+                title="Your trial ends in 3 days"
+                description="Add a payment method to keep your projects."
+                action={<Button size="sm" variant="light">Choose a plan</Button>}
                 closable
               />
             )
@@ -296,194 +127,16 @@ Shows an important message on the page, like a problem to fix, a result or a not
       </Canvas.Story>
 
       <Canvas.Source>
-        <Source className="my-0!" dark code={`
+        <Source className="my-0!" dark language="tsx" code={`
           import type { FC } from 'react'
           import { Banner } from '@clera/ui'
 
           export const RenewalBanner: FC = () => {
             return (
-              <div className="w-[360px]">
-                <Banner
-                  truncate
-                  title="Your subscription renews on 12 January with the annual plan"
-                  closable
-                />
-              </div>
-            )
-          }
-        `} />
-      </Canvas.Source>
-    </Canvas>
-
-    ## **Action Bottom**
-    Set `actionPlacement` to `bottom` to put actions under the description. This leaves more room for the text and fits several buttons.
-    <Canvas>
-      <Canvas.Story>
-        <Story of={BannerStories.ActionBottom} />
-      </Canvas.Story>
-
-      <Canvas.Source>
-        <Source className="my-0!" dark code={`
-          import type { FC } from 'react'
-          import { Banner, Button } from '@clera/ui'
-
-          export const UpdateBanner: FC = () => {
-            return (
               <Banner
-                variant="outlineInfo"
-                title="A new version is available"
-                description="Restart to get the latest fixes and features."
-                actionPlacement="bottom"
-                action={
-                  <>
-                    <Button size="sm" variant="info">Restart now</Button>
-                    <Button size="sm" variant="outlineInfo">Later</Button>
-                  </>
-                }
+                truncate
+                title="Your subscription renews on 12 January with the annual plan"
                 closable
-              />
-            )
-          }
-        `} />
-      </Canvas.Source>
-    </Canvas>
-
-    ## **With Many Actions**
-    When the text and the side `action` do not fit on one line, the action moves below the text and its buttons wrap. Keep it to one or two buttons when you can, or set `actionPlacement` to `bottom`.
-    <Canvas>
-      <Canvas.Story>
-        <Story of={BannerStories.WithManyActions} />
-      </Canvas.Story>
-
-      <Canvas.Source>
-        <Source className="my-0!" dark language="tsx" code={`
-          import type { FC } from 'react'
-          import { Banner, Button } from '@clera/ui'
-
-          export const StorageBanner: FC = () => {
-            return (
-              <Banner
-                variant="outlineWarning"
-                title="Storage almost full"
-                description="You have used 95% of your plan."
-                closable
-                action={
-                  <>
-                    <Button size="sm" variant="warning">Upgrade</Button>
-                    <Button size="sm" variant="outlineWarning">Manage files</Button>
-                    <Button size="sm" variant="outlineWarning">View usage</Button>
-                  </>
-                }
-              />
-            )
-          }
-        `} />
-      </Canvas.Source>
-    </Canvas>
-
-    ## **Action Vertical**
-    Set `actionDirection` to `vertical` to stack actions in a column. It works on the side and with `actionPlacement` set to `bottom`.
-    <Canvas>
-      <Canvas.Story>
-        <Story of={BannerStories.ActionVertical} />
-      </Canvas.Story>
-
-      <Canvas.Source>
-        <Source className="my-0!" dark code={`
-          import type { FC } from 'react'
-          import { Banner, Button } from '@clera/ui'
-
-          export const PaymentBanner: FC = () => {
-            return (
-              <Banner
-                variant="outlineDestructive"
-                title="Payment failed"
-                description="Your card was declined. Update it to keep your plan active."
-                actionDirection="vertical"
-                action={
-                  <>
-                    <Button size="sm" variant="destructive">Update card</Button>
-                    <Button size="sm" variant="outlineDestructive">Remind me later</Button>
-                  </>
-                }
-              />
-            )
-          }
-        `} />
-      </Canvas.Source>
-    </Canvas>
-
-    ## **Min Width**
-    A short banner keeps a minimum width of 256px so it does not shrink into a pill. Override it with `className`, for example `min-w-0`.
-    <Canvas>
-      <Canvas.Story>
-        <Story of={BannerStories.MinWidth} />
-      </Canvas.Story>
-
-      <Canvas.Source>
-        <Source className="my-0!" dark code={`
-          import type { FC } from 'react'
-          import { Banner } from '@clera/ui'
-
-          export const SavedBanner: FC = () => {
-            return <Banner variant="success" title="Saved" closable />
-          }
-        `} />
-      </Canvas.Source>
-    </Canvas>
-
-    ## **Full Width**
-    Set `fullWidth` to fill the container, for a message about the whole page or app.
-    <Canvas>
-      <Canvas.Story>
-        <Story of={BannerStories.FullWidth} />
-      </Canvas.Story>
-
-      <Canvas.Source>
-        <Source className="my-0!" dark code={`
-          import type { FC } from 'react'
-          import { Banner } from '@clera/ui'
-
-          export const MaintenanceBanner: FC = () => {
-            return (
-              <Banner
-                fullWidth
-                variant="outlinePrimary"
-                title="Scheduled maintenance on Sunday from 02:00 to 03:00 UTC"
-                closable
-              />
-            )
-          }
-        `} />
-      </Canvas.Source>
-    </Canvas>
-
-    ## **Announcement**
-    A notice that stays on every page, like a site wide announcement. `align="center"` and `layout="inline"` keep it to one centered row. `role="region"` with `aria-label` lets people find it without screen readers reading it out on every page load.
-    <Canvas>
-      <Canvas.Story>
-        <Story of={BannerStories.Announcement} />
-      </Canvas.Story>
-
-      <Canvas.Source>
-        <Source className="my-0!" dark code={`
-          import type { FC } from 'react'
-          import { RiFlaskLine } from 'react-icons/ri'
-          import { Banner } from '@clera/ui'
-
-          export const SiteAnnouncement: FC = () => {
-            return (
-              <Banner
-                fullWidth
-                variant="secondary"
-                rounded="none"
-                align="center"
-                layout="inline"
-                role="region"
-                aria-label="Announcement"
-                icon={<RiFlaskLine />}
-                title="Under development"
-                description="Clera is still being built. Components and APIs may change before the first stable release."
               />
             )
           }
@@ -499,7 +152,7 @@ Shows an important message on the page, like a problem to fix, a result or a not
       </Canvas.Story>
 
       <Canvas.Source>
-        <Source className="my-0!" dark code={`
+        <Source className="my-0!" dark language="tsx" code={`
           import type { FC } from 'react'
           import { RiCloseCircleLine } from 'react-icons/ri'
           import { Banner } from '@clera/ui'
@@ -507,7 +160,7 @@ Shows an important message on the page, like a problem to fix, a result or a not
           export const StorageBanner: FC = () => {
             return (
               <Banner
-                variant="outlineWarning"
+                variant="warning"
                 title="Storage almost full"
                 description="You have used 95% of your space."
                 closable={{
@@ -522,91 +175,15 @@ Shows an important message on the page, like a problem to fix, a result or a not
       </Canvas.Source>
     </Canvas>
 
-    ## **Collapsible**
-    Set `collapsible` to fold long text away. The title stays visible and the toggle folds the description and the bottom actions. Use `defaultExpanded` to start folded, or `expanded` and `onExpandedChange` to control it.
-    <Canvas>
-      <Canvas.Story>
-        <Story of={BannerStories.Collapsible} />
-      </Canvas.Story>
-
-      <Canvas.Source>
-        <Source className="my-0!" dark code={`
-          import type { FC } from 'react'
-          import { Banner, Button } from '@clera/ui'
-
-          export const UploadErrorsBanner: FC = () => {
-            return (
-              <Banner
-                variant="destructive"
-                title="3 files failed to upload"
-                description="report-q3.pdf is larger than 25 MB. team-photo.heic is not a supported format. notes.txt was removed before the upload finished."
-                action={
-                  <Button size="sm" variant="light">
-                    Try again
-                  </Button>
-                }
-                actionPlacement="bottom"
-                collapsible
-                defaultExpanded={false}
-                closable
-              />
-            )
-          }
-        `} />
-      </Canvas.Source>
-    </Canvas>
-
-    ## **Collapsible Details**
-    Pass `details` to keep the description on screen and fold only the extra content, like a list of what changed. The bottom actions stay visible too.
-    <Canvas>
-      <Canvas.Story>
-        <Story of={BannerStories.CollapsibleDetails} />
-      </Canvas.Story>
-
-      <Canvas.Source>
-        <Source className="my-0!" dark code={`
-          import type { FC } from 'react'
-          import { Banner, Button } from '@clera/ui'
-
-          export const ConfigChangesBanner: FC = () => {
-            return (
-              <Banner
-                variant="warning"
-                title="Configuration changes detected"
-                description="Review the changes before they take effect."
-                details={
-                  <ul className="list-disc ps-5">
-                    <li>Authentication method updated</li>
-                    <li>Rate limits modified</li>
-                  </ul>
-                }
-                action={
-                  <Button size="sm" variant="light">
-                    Review
-                  </Button>
-                }
-                actionPlacement="bottom"
-                collapsible={{
-                  expandLabel: 'Show changed settings',
-                  collapseLabel: 'Hide changed settings',
-                }}
-                closable
-              />
-            )
-          }
-        `} />
-      </Canvas.Source>
-    </Canvas>
-
     ## **Controlled**
-    Control the banner with `open` and `onOpenChange` to close it from your own button, or to remember that someone dismissed it. When it closes, focus moves to the next focusable element on the page.
+    Control the banner with `open` and `onOpenChange` to close it from your own button, or to remember that someone dismissed it.
     <Canvas>
       <Canvas.Story>
         <Story of={BannerStories.Controlled} />
       </Canvas.Story>
 
       <Canvas.Source>
-        <Source className="my-0!" dark code={`
+        <Source className="my-0!" dark language="tsx" code={`
           import { useState, type FC } from 'react'
           import { Banner, Button } from '@clera/ui'
 
@@ -615,13 +192,13 @@ Shows an important message on the page, like a problem to fix, a result or a not
 
             return (
               <Banner
-                variant="outlineInfo"
+                variant="info"
                 title="Shortcuts are here"
                 description="Press ? to see every keyboard shortcut."
                 open={isOpen}
                 onOpenChange={setIsOpen}
                 action={
-                  <Button size="sm" variant="outlineInfo" onClick={() => setIsOpen(false)}>
+                  <Button size="sm" variant="light" onClick={() => setIsOpen(false)}>
                     Got it
                   </Button>
                 }
@@ -633,28 +210,30 @@ Shows an important message on the page, like a problem to fix, a result or a not
       </Canvas.Source>
     </Canvas>
 
-    ## **Custom Sections**
-    Use `classNames` to style one part without touching the rest. The keys are `icon`, `main`, `content`, `title`, `description`, `details`, `action`, `toggle` and `close`. `main` wraps the text and the side action, so use it for the space between them. Use `ds-*` token classes, so the banner keeps its contrast in light and dark.
+    ## **Custom Style**
+    `className` sets the surface, radius and padding, and `classNames` sets each part. Your classes win over the built-in ones, hover included.
     <Canvas>
       <Canvas.Story>
-        <Story of={BannerStories.CustomSections} />
+        <Story of={BannerStories.CustomStyle} />
       </Canvas.Story>
 
       <Canvas.Source>
-        <Source className="my-0!" dark code={`
+        <Source className="my-0!" dark language="tsx" code={`
           import type { FC } from 'react'
-          import { Banner } from '@clera/ui'
+          import { Banner, Button } from '@clera/ui'
 
-          export const BackupBanner: FC = () => {
+          export const ConferenceBanner: FC = () => {
             return (
               <Banner
-                variant="outlineSuccess"
-                title="Backup complete"
-                description="All 1,204 files were copied to the archive."
+                variant="secondary"
+                title="Clera Conf tickets are on sale"
+                description="Two days of talks and workshops in Jakarta."
+                action={<Button size="sm" variant="light" rounded="full">Get a ticket</Button>}
+                className="rounded-xl bg-ds-discovery-bold px-6 py-4 text-ds-inverse"
                 classNames={{
                   icon: 'text-2xl',
                   title: 'text-ds-heading-sm',
-                  description: 'text-ds-body-sm text-ds-default',
+                  close: 'rounded-md hover:bg-ds-discovery-bold-hovered',
                 }}
                 closable
               />
@@ -669,27 +248,13 @@ Shows an important message on the page, like a problem to fix, a result or a not
     <TableOfContents
       items={[
         { id: "basic", label: "Basic" },
-        { id: "success", label: "Success" },
-        { id: "warning", label: "Warning" },
-        { id: "info", label: "Info" },
-        { id: "destructive", label: "Destructive" },
-        { id: "subtle", label: "Subtle" },
-        { id: "custom-subtle", label: "Custom Subtle" },
-        { id: "with-action", label: "With Action" },
-        { id: "default-icons", label: "Default Icons" },
-        { id: "custom-icon", label: "Custom Icon" },
-        { id: "truncation", label: "Truncation" },
-        { id: "action-bottom", label: "Action Bottom" },
-        { id: "with-many-actions", label: "With Many Actions" },
-        { id: "action-vertical", label: "Action Vertical" },
-        { id: "min-width", label: "Min Width" },
-        { id: "full-width", label: "Full Width" },
+        { id: "variants", label: "Variants" },
         { id: "announcement", label: "Announcement" },
+        { id: "with-action", label: "With Action" },
+        { id: "truncation", label: "Truncation" },
         { id: "custom-close", label: "Custom Close" },
-        { id: "collapsible", label: "Collapsible" },
-        { id: "collapsible-details", label: "Collapsible Details" },
         { id: "controlled", label: "Controlled" },
-        { id: "custom-sections", label: "Custom Sections" }
+        { id: "custom-style", label: "Custom Style" }
       ]}
     />
   </div>
@@ -729,25 +294,12 @@ Shows an important message on the page, like a problem to fix, a result or a not
     <CodeBlock language="ts" lineNumbers={false} code={`
       type BannerVariant =
         | 'primary'
-        | 'outlinePrimary'
         | 'secondary'
-        | 'outlineSecondary'
-        | 'success'
-        | 'outlineSuccess'
         | 'info'
-        | 'outlineInfo'
+        | 'success'
         | 'warning'
-        | 'outlineWarning'
         | 'destructive'
-        | 'outlineDestructive'
         | 'light'
-        | 'outlineLight'
-        | 'ghost'
-        | 'subtlePrimary'
-        | 'subtleSuccess'
-        | 'subtleInfo'
-        | 'subtleWarning'
-        | 'subtleDestructive'
     `} />
 
     #### **BannerSlot**
@@ -757,10 +309,8 @@ Shows an important message on the page, like a problem to fix, a result or a not
         | 'main'
         | 'content'
         | 'title'
-        | 'details'
         | 'description'
         | 'action'
-        | 'toggle'
         | 'close'
     `} />
 
@@ -770,71 +320,40 @@ Shows an important message on the page, like a problem to fix, a result or a not
 
     -  **Announcements**: `warning` and `destructive` banners use `role="alert"`, so screen readers read them out as soon as they appear. Every other variant uses `role="status"`, which waits until the screen reader is idle. Pass `role` to change it, and use `role="region"` with an `aria-label` for a notice that is always on the page.
     -  **Icons**: The icon is hidden from screen readers, because the text should carry the message. When the icon adds meaning the text does not, name it with `iconLabel`.
-    -  **Close button**: It is at least 24 by 24 pixels, shows a focus ring that follows the text color, and is named "Close". Pass `closable={{ label }}` with a label that says what it closes when a page has more than one banner. Its tooltip shows the label by default.
-    -  **Collapse toggle**: It is a button named "Hide details" or "Show details", with `aria-expanded` and `aria-controls` pointing at the details. Folded details are removed from the tab order and from screen readers, and the fold animation is turned off when reduced motion is on. Change the names with `collapsible={{ expandLabel, collapseLabel }}` so they say what they show.
-    -  **Focus**: When someone closes the banner, focus moves to the next focusable element after it, or the one before it at the end of the page, so keyboard users do not lose their place.
+    -  **Close button**: It is at least 24 by 24 pixels, shows a focus ring that follows the text color, and is named "Close". Pass `closable={{ label }}` with a label that says what it closes when a page has more than one message.
+    -  **Focus**: When someone closes it, focus moves to the next focusable element after it, or the one before it at the end of the page, so keyboard users do not lose their place.
     -  **Truncation**: Titles wrap by default. With `truncate`, the hidden part of a string title is only available on hover, so keep the important words first.
     -  **Custom styles**: Use `ds-*` token classes in `className` and `classNames`, so text keeps at least 4.5:1 contrast in light and dark.
 
     ## **FAQ**
 
-    #### **Is there an Alert component?**
+    #### **Should I use Banner or Callout?**
 
-    Use `Banner`. Pick a subtle `variant` for a message about one part of the page, and a solid one with `fullWidth` for a message about the whole app.
-
-    <CodeBlock language="tsx" code={`
-        <Banner variant="subtleDestructive" title="Your card was declined" />
-      `} />
-
-    #### **How do I hide the icon?**
-
-    Pass `icon={false}`. Leave `icon` out to get the icon for the `variant`.
+    Use `Banner` for a message about the whole app, at the top of the page. Use `Callout` for a message about one section, form or card, next to what it is about.
 
     <CodeBlock language="tsx" code={`
-        <Banner title="Export started" icon={false} />
-      `} />
-
-    #### **Can I show something other than an icon?**
-
-    Yes. Pass any element to `icon`, like an avatar or an image. It keeps its own size.
-
-    <CodeBlock language="tsx" code={`
-        <Banner icon={<Avatar name="Maya Chen" size="sm" />} title="Maya Chen mentioned you" />
+        <Banner variant="warning" title="Your trial ends in 3 days" />
+        <Callout variant="destructive" title="Your card was declined" />
       `} />
 
     #### **How do I know when the banner is closed?**
 
-    Pass `onOpenChange`. It runs with `false` when someone presses the close button. Add `open` to control the banner yourself.
-
-    <CodeBlock language="tsx" code={`
-        import { useState, type FC } from 'react'
-        import { Banner } from '@clera/ui'
-
-        export const DismissibleBanner: FC = () => {
-          const [isOpen, setIsOpen] = useState(true)
-
-          return (
-            <Banner
-              title="This banner remembers that it was closed."
-              open={isOpen}
-              onOpenChange={setIsOpen}
-              closable
-            />
-          )
-        }
-      `} />
-
-    #### **How do I change the colors or the font?**
-
-    For one banner, pass token classes to `className` for the root or to `classNames` for one part. For every banner, change the design tokens, so light and dark stay in sync. The description keeps the color of its variant, so set it through `classNames.description` when you change the background.
+    Pass `onOpenChange`. It runs with `false` when someone presses the close button.
 
     <CodeBlock language="tsx" code={`
         <Banner
-          title="Backup complete"
-          description="Your files were saved at 09:41."
-          className="bg-ds-accent-blue-subtlest text-ds-default"
-          classNames={{ title: 'text-ds-heading-sm', description: 'text-ds-subtle' }}
+          title="Your trial ends in 3 days"
+          onOpenChange={isOpen => saveDismissed(!isOpen)}
+          closable
         />
+      `} />
+
+    #### **How do I round the corners?**
+
+    Pass `rounded`. The corners are square by default, because a banner usually touches the edges of the page.
+
+    <CodeBlock language="tsx" code={`
+        <Banner rounded="md" title="Scheduled maintenance on Sunday" />
       `} />
   </div>
 
@@ -864,52 +383,52 @@ Shows an important message on the page, like a problem to fix, a result or a not
   <div>
     ## **When to use**
 
-    Use a banner for a message people need to see while they work on a page, and that stays until it no longer applies.
+    Use a banner for a message that matters on every page of the app.
 
-    -   A problem that blocks or changes what someone can do, like an expiring card.
-    -   The result of a form that failed and needs fixing.
-    -   A notice for the whole app, like planned maintenance, shown with `fullWidth`.
+    -   Planned maintenance or an outage.
+    -   A lost connection.
+    -   The state of the whole account, like a trial that ends soon.
 
     ## **Where it fits**
 
-    ### **Page notice**
+    ### **Maintenance notice**
 
-    <UsageScene label="Settings" title="Page notice" description="A warning above the content it is about, with an action that fixes the problem.">
-      <BillingNoticeScene />
+    <UsageScene label="Dashboard" title="Maintenance notice" description="A banner across the top of the app for news that applies to every page.">
+      <MaintenanceScene />
     </UsageScene>
 
-    ### **App banner**
+    ### **Lost connection**
 
-    <UsageScene label="Dashboard" title="App banner" description="A full width banner across the top of the app for news that applies to every page.">
-      <BannerScene />
+    <UsageScene label="Dashboard" title="Lost connection" description="A destructive banner that stays until the app works again.">
+      <OfflineScene />
     </UsageScene>
 
     ## **When not to use**
 
+    -   A message about one section, form or card. Use `Callout`.
     -   Quick feedback that goes away on its own, like "Saved". Use `Toast`.
     -   A choice people must make before going on. Use `AlertDialog`.
-    -   A hint for one field. Show it under the field.
 
     ## **Do and Don't**
 
-    ### **Match the variant to the meaning**
+    ### **Keep it for the whole app**
 
     <DoDont>
-      <Do caption="Use destructive for errors, warning for risks, success for good news and info for everything else.">
-        <MatchingVariantPreview />
+      <Do caption="Use a banner when the message is true on every page.">
+        <WholeAppPreview />
       </Do>
-      <Dont caption="Pick a variant for its color. A green error tells people the opposite of what happened.">
-        <WrongVariantPreview />
+      <Dont caption="Use a banner for one form. People cannot tell which field it is about.">
+        <OneFormPreview />
       </Dont>
     </DoDont>
 
-    ### **One banner per problem area**
+    ### **Show one at a time**
 
     <DoDont>
-      <Do caption="Sum up related problems in one banner and point to where they are.">
+      <Do caption="Show the most important message and keep the rest for later.">
         <SingleBannerPreview />
       </Do>
-      <Dont caption="Stack a banner for every small issue. People stop reading after the second one.">
+      <Dont caption="Stack banners. They push the page down and people stop reading.">
         <StackedBannersPreview />
       </Dont>
     </DoDont>
@@ -929,19 +448,13 @@ Shows an important message on the page, like a problem to fix, a result or a not
 
     ### **Placement**
 
-    -   Put the banner right above the content it is about, or at the top of the page for page wide messages.
-    -   Use a solid variant with `fullWidth` only for messages about the whole page or app.
-    -   Use a subtle variant inside a page, form or card. It can fill its container too.
-
-    ### **Content**
-
-    -   Say what happened and what to do next. Add an `action` when there is one clear fix.
-    -   Avoid blame and jargon. "Your bank declined the charge" beats "Error 402".
+    -   Put the banner at the very top, above the navigation or right under it.
+    -   Keep it in the same place on every page.
 
     ### **Dismissing**
 
     -   Make a banner `closable` when people can safely ignore it.
-    -   Keep errors that block the task on screen until they are fixed.
+    -   Keep a problem on screen until it is fixed.
   </div>
 
   <div>
@@ -952,8 +465,8 @@ Shows an important message on the page, like a problem to fix, a result or a not
           id: "where-it-fits",
           label: "Where it fits",
           children: [
-            { id: "page-notice", label: "Page notice" },
-            { id: "app-banner", label: "App banner" }
+            { id: "maintenance-notice", label: "Maintenance notice" },
+            { id: "lost-connection", label: "Lost connection" }
           ]
         },
         { id: "when-not-to-use", label: "When not to use" },
@@ -961,8 +474,8 @@ Shows an important message on the page, like a problem to fix, a result or a not
           id: "do-and-dont",
           label: "Do and Don't",
           children: [
-            { id: "match-the-variant-to-the-meaning", label: "Match the variant to the meaning" },
-            { id: "one-banner-per-problem-area", label: "One banner per problem area" },
+            { id: "keep-it-for-the-whole-app", label: "Keep it for the whole app" },
+            { id: "show-one-at-a-time", label: "Show one at a time" },
             { id: "keep-it-short", label: "Keep it short" }
           ]
         },
@@ -971,7 +484,6 @@ Shows an important message on the page, like a problem to fix, a result or a not
           label: "Guidelines",
           children: [
             { id: "placement", label: "Placement" },
-            { id: "content", label: "Content" },
             { id: "dismissing", label: "Dismissing" }
           ]
         }

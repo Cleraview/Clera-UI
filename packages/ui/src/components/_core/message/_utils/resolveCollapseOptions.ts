@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import type { BannerProps } from '@/components/banner/types'
+import type { MessageProps } from '@/components/_core/message/types'
 
 export const DEFAULT_EXPAND_LABEL = 'Show details'
 export const DEFAULT_COLLAPSE_LABEL = 'Hide details'
@@ -12,7 +12,7 @@ export interface ResolvedCollapseOptions {
 }
 
 export const resolveCollapseOptions = (
-  collapsible: BannerProps['collapsible']
+  collapsible: MessageProps['collapsible']
 ): ResolvedCollapseOptions | null => {
   if (!collapsible) return null
   const options = collapsible === true ? {} : collapsible

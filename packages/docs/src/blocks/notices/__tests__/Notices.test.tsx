@@ -55,6 +55,45 @@ const slot = (name: string) =>
   document.querySelector<HTMLElement>(`[data-notice-slot="${name}"]`)
 
 describe('notices', () => {
+  it('fits a notice to its text unless it sits under the subtitle or is a banner', () => {
+    renderPage([
+      { id: 'tab', placement: { tab: 'examples' }, message: 'Tab note' },
+      { id: 'subtitle', message: 'Subtitle note' },
+      { id: 'page', placement: 'page', message: 'Page note' },
+    ])
+    const root = (id: string) =>
+      document.querySelector(`[data-notice="${id}"]`)?.firstElementChild
+    expect(root('tab')).toHaveClass('w-fit')
+    expect(root('subtitle')).toHaveClass('w-full')
+    expect(root('page')).toHaveClass('w-full')
+  })
+
+  it('sizes the subtitle notice to the title and subtitle', () => {
+    renderPage([{ message: 'Subtitle note' }])
+    const intro = document.querySelector('[data-doc-intro]')
+    expect(intro).toContainElement(slot('subtitle'))
+    expect(intro).toHaveTextContent('Subtitle')
+    expect(slot('subtitle')).toHaveClass('w-0', 'min-w-full')
+  })
+
+  it.each([
+    ['info', 'bg-ds-info'],
+    ['warning', 'bg-ds-warning'],
+  ] as const)('tints a subtle %s notice', (tone, surface) => {
+    renderPage([
+      {
+        id: 'tinted',
+        placement: 'subtitle',
+        variant: 'subtle',
+        tone,
+        message: 'Tinted note',
+      },
+    ])
+    expect(
+      document.querySelector('[data-notice="tinted"]')?.firstElementChild
+    ).toHaveClass(surface)
+  })
+
   it('renders each placement in its slot', () => {
     renderPage([
       { placement: 'page', message: 'Page note' },

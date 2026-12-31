@@ -17,7 +17,7 @@ const meta: Meta<typeof Affix> = {
         text: 'To group the actions inside it, use a {toolbar}.',
       },
       {
-        title: 'Components/Banner',
+        title: 'Components/Message/Banner',
         text: 'For a message across the top of the app, use a {banner}.',
       },
     ],

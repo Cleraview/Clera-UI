@@ -41,11 +41,12 @@ export const MENU: NavigationMenuItemDef[] = [
         docLink('Components/Tooltip'),
       ]),
       linkGroup('Feedback', [
-        docLink('Components/Banner'),
-        docLink('Components/Toast'),
+        docLink('Components/Message/Banner'),
+        docLink('Components/Message/Callout'),
+        docLink('Components/Message/Toast'),
         docLink('Components/Progress/Progress Bar', 'Progress'),
         docLink('Components/Skeleton'),
-        docLink('Components/Status Hint'),
+        docLink('Components/Message/Status Hint'),
       ]),
       linkGroup('Navigation', [
         docLink('Components/Navigation/Breadcrumb'),
@@ -71,7 +72,7 @@ export const MENU: NavigationMenuItemDef[] = [
       {
         title: 'Toast',
         description: 'Short messages that confirm an action.',
-        href: docHref('Components/Toast'),
+        href: docHref('Components/Message/Toast'),
         preview: <ToastIllustration />,
       },
     ],

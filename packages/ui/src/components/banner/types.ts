@@ -1,63 +1,43 @@
-import type { HTMLAttributes, ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import type {
   ElementRadius,
   ElementVariant,
 } from '@/components/_core/element-config'
+import type {
+  MessageAlign,
+  MessageCloseOptions,
+  MessageLayout,
+  MessageRole,
+  MessageRootAttributes,
+  MessageSlot,
+} from '@/components/_core/message'
 
-export type BannerActionPlacement = 'side' | 'bottom'
-export type BannerActionDirection = 'horizontal' | 'vertical'
-export type BannerContentAlign = 'start' | 'center'
-export type BannerLayout = 'stacked' | 'inline'
-export type BannerSubtleVariant =
-  | 'subtlePrimary'
-  | 'subtleSuccess'
-  | 'subtleInfo'
-  | 'subtleWarning'
-  | 'subtleDestructive'
-export type BannerVariant = ElementVariant | BannerSubtleVariant
-export type BannerRole = 'alert' | 'status' | 'region' | 'note'
-export type BannerSlot =
-  | 'icon'
-  | 'main'
-  | 'content'
-  | 'title'
-  | 'description'
-  | 'action'
-  | 'details'
-  | 'toggle'
-  | 'close'
-
-export interface BannerCloseOptions {
-  label?: string
-  icon?: ReactNode
-  tooltip?: ReactNode | false
-}
-
-export interface BannerCollapseOptions {
-  expandLabel?: string
-  collapseLabel?: string
-  icon?: ReactNode
-  tooltip?: boolean
-}
-
+export type BannerVariant = Extract<
+  ElementVariant,
+  | 'primary'
+  | 'secondary'
+  | 'success'
+  | 'info'
+  | 'warning'
+  | 'destructive'
+  | 'light'
+>
+export type BannerContentAlign = MessageAlign
+export type BannerLayout = MessageLayout
+export type BannerRole = MessageRole
+export type BannerCloseOptions = MessageCloseOptions
+export type BannerSlot = Exclude<MessageSlot, 'details' | 'toggle'>
 export type BannerClassNames = Partial<Record<BannerSlot, string>>
 
-export interface BannerProps extends Omit<
-  HTMLAttributes<HTMLDivElement>,
-  'title' | 'role' | 'children'
-> {
+export interface BannerProps extends MessageRootAttributes {
   title?: ReactNode
   description?: ReactNode
-  details?: ReactNode
   icon?: ReactNode
   iconLabel?: string
   action?: ReactNode
-  actionPlacement?: BannerActionPlacement
-  actionDirection?: BannerActionDirection
   truncate?: boolean
   variant?: BannerVariant
   rounded?: ElementRadius
-  fullWidth?: boolean
   align?: BannerContentAlign
   layout?: BannerLayout
   role?: BannerRole
@@ -65,9 +45,5 @@ export interface BannerProps extends Omit<
   open?: boolean
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
-  collapsible?: boolean | BannerCollapseOptions
-  expanded?: boolean
-  defaultExpanded?: boolean
-  onExpandedChange?: (expanded: boolean) => void
   classNames?: BannerClassNames
 }

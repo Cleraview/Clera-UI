@@ -37,13 +37,13 @@ type ToastStoryArgs = React.ComponentProps<typeof Toast> & {
 }
 
 const meta: Meta<ToastStoryArgs> = {
-  title: 'Components/Toast',
+  title: 'Components/Message/Toast',
   component: Toast,
   parameters: {
     related: [
       {
-        title: 'Components/Banner',
-        text: 'For a message that stays on the page, use a {banner}.',
+        title: 'Components/Message/Callout',
+        text: 'For a message that stays on the page, use a {callout}.',
       },
       {
         title: 'Components/Dialog/Alert Dialog',

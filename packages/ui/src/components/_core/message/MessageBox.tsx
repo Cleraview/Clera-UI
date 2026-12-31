@@ -1,0 +1,274 @@
+'use client'
+
+import {
+  type ReactNode,
+  forwardRef,
+  useCallback,
+  useImperativeHandle,
+  useRef,
+} from 'react'
+import { RiArrowDownSLine, RiCloseLine } from 'react-icons/ri'
+import { MessageIconButton } from './MessageIconButton'
+import { cn } from '@/utils/tailwind'
+import { useCollapsible } from '@/hooks/utilities/use-collapsible'
+import { useControllableState } from '@/hooks/utilities/use-controllable-state'
+import { isFilled, resolveCloseOptions, resolveCollapseOptions } from './_utils'
+import { useFocusAfterClose } from './_hooks/useFocusAfterClose'
+import type { MessageProps } from './types'
+import { messageStyles } from './styles'
+
+export const MessageBox = forwardRef<HTMLDivElement, MessageProps>(
+  (
+    {
+      title,
+      description,
+      details,
+      icon,
+      iconLabel,
+      action,
+      actionPlacement = 'side',
+      actionDirection = 'horizontal',
+      truncate = false,
+      align = 'start',
+      layout = 'stacked',
+      role,
+      closable = false,
+      open,
+      defaultOpen = true,
+      onOpenChange,
+      collapsible = false,
+      expanded,
+      defaultExpanded = true,
+      onExpandedChange,
+      iconClassName,
+      descriptionClassName,
+      classNames = {},
+      className,
+      ...rootProps
+    },
+    forwardedRef
+  ) => {
+    const rootRef = useRef<HTMLDivElement>(null)
+    useImperativeHandle(forwardedRef, () => rootRef.current as HTMLDivElement)
+
+    const [isOpen, setOpen] = useControllableState({
+      value: open,
+      defaultValue: defaultOpen,
+      onChange: onOpenChange,
+    })
+    const fold = useCollapsible({
+      open: expanded,
+      defaultOpen: defaultExpanded,
+      onOpenChange: onExpandedChange,
+    })
+    const captureFocusTarget = useFocusAfterClose(rootRef, isOpen)
+
+    const handleClose = useCallback(() => {
+      captureFocusTarget()
+      setOpen(false)
+    }, [captureFocusTarget, setOpen])
+
+    if (!isOpen) return null
+
+    const close = resolveCloseOptions(closable)
+    const collapse = resolveCollapseOptions(collapsible)
+    const hasIcon = isFilled(icon)
+    const hasTitle = isFilled(title)
+    const hasDescription = isFilled(description)
+    const hasAction = isFilled(action)
+    const isActionBelow = hasAction && actionPlacement === 'bottom'
+    const hasDetails = isFilled(details)
+    const canCollapse =
+      collapse !== null &&
+      layout === 'stacked' &&
+      (hasDetails
+        ? hasTitle || hasDescription
+        : hasTitle && (hasDescription || isActionBelow))
+    const isCollapsed = canCollapse && !fold.isOpen
+    const hasSeveralRows =
+      canCollapse ||
+      (hasTitle && hasDescription && layout === 'stacked') ||
+      isActionBelow ||
+      hasDetails ||
+      (hasAction && actionDirection === 'vertical')
+    const sideAlign = hasSeveralRows ? 'start' : 'center'
+
+    const descriptionNode = hasDescription && (
+      <div
+        data-slot="description"
+        className={cn(
+          messageStyles.description,
+          descriptionClassName,
+          classNames.description
+        )}
+      >
+        {description}
+      </div>
+    )
+
+    const actionBelowNode = isActionBelow && (
+      <div
+        data-slot="action"
+        className={cn(
+          messageStyles.actionBottom({ direction: actionDirection }),
+          classNames.action
+        )}
+      >
+        {action}
+      </div>
+    )
+
+    const renderFoldRegion = (children: ReactNode) => (
+      <div
+        id={fold.regionId}
+        aria-hidden={isCollapsed || undefined}
+        inert={isCollapsed || undefined}
+        className={messageStyles.foldRegion(!isCollapsed)}
+      >
+        <div className={messageStyles.foldClip}>
+          <div
+            data-slot="details"
+            className={cn(
+              messageStyles.details({
+                spacing: hasDetails ? 'loose' : 'tight',
+              }),
+              hasDetails && [messageStyles.description, descriptionClassName],
+              classNames.details
+            )}
+          >
+            {children}
+          </div>
+        </div>
+      </div>
+    )
+
+    const renderBody = () => {
+      if (hasDetails)
+        return (
+          <>
+            {descriptionNode}
+            {renderFoldRegion(details)}
+            {actionBelowNode}
+          </>
+        )
+      if (canCollapse)
+        return renderFoldRegion(
+          <>
+            {descriptionNode}
+            {actionBelowNode}
+          </>
+        )
+      return (
+        <>
+          {descriptionNode}
+          {actionBelowNode}
+        </>
+      )
+    }
+
+    return (
+      <div
+        {...rootProps}
+        ref={rootRef}
+        role={role}
+        className={cn(messageStyles.root({ align }), className)}
+      >
+        {hasIcon && (
+          <div
+            data-slot="icon"
+            role={iconLabel ? 'img' : undefined}
+            aria-label={iconLabel}
+            aria-hidden={iconLabel ? undefined : true}
+            className={cn(
+              messageStyles.icon({ align: sideAlign }),
+              iconClassName,
+              classNames.icon
+            )}
+          >
+            {icon}
+          </div>
+        )}
+
+        <div
+          data-slot="main"
+          className={cn(messageStyles.main({ align }), classNames.main)}
+        >
+          <div
+            data-slot="content"
+            className={cn(
+              messageStyles.content({ layout, align }),
+              classNames.content
+            )}
+          >
+            {hasTitle && (
+              <div
+                data-slot="title"
+                className={cn(
+                  messageStyles.title({ truncate }),
+                  classNames.title
+                )}
+                title={
+                  truncate && typeof title === 'string' ? title : undefined
+                }
+              >
+                {title}
+              </div>
+            )}
+            {renderBody()}
+          </div>
+
+          {hasAction && !isActionBelow && (
+            <div
+              data-slot="action"
+              className={cn(
+                messageStyles.action({
+                  align: sideAlign,
+                  direction: actionDirection,
+                }),
+                classNames.action
+              )}
+            >
+              {action}
+            </div>
+          )}
+        </div>
+
+        {canCollapse && collapse && (
+          <MessageIconButton
+            slot="toggle"
+            label={isCollapsed ? collapse.expandLabel : collapse.collapseLabel}
+            tooltip={
+              collapse.hasTooltip &&
+              (isCollapsed ? collapse.expandLabel : collapse.collapseLabel)
+            }
+            icon={collapse.icon ?? <RiArrowDownSLine aria-hidden />}
+            {...fold.triggerProps}
+            className={cn(
+              messageStyles.toggle({
+                align: sideAlign,
+                expanded: !isCollapsed,
+              }),
+              classNames.toggle
+            )}
+          />
+        )}
+
+        {close && (
+          <MessageIconButton
+            slot="close"
+            label={close.label}
+            tooltip={close.tooltip}
+            icon={close.icon ?? <RiCloseLine aria-hidden />}
+            className={cn(
+              messageStyles.close({ align: sideAlign }),
+              classNames.close
+            )}
+            onClick={handleClose}
+          />
+        )}
+      </div>
+    )
+  }
+)
+
+MessageBox.displayName = 'MessageBox'

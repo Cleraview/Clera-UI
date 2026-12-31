@@ -1,4 +1,4 @@
-import { findFocusAfterRemoval } from '@/components/banner/_utils/findFocusAfterRemoval'
+import { findFocusAfterRemoval } from '@/components/_core/message/_utils/findFocusAfterRemoval'
 
 const mount = (markup: string) => {
   document.body.innerHTML = markup

@@ -7,36 +7,24 @@ import { Banner } from '@/components/banner'
 import type {
   BannerProps,
   BannerSlot,
-  BannerSubtleVariant,
   BannerVariant,
 } from '@/components/banner'
-import { Avatar } from '@/components/avatar'
 import { Button } from '@/components/button'
-import { elementVariantKeys } from '@/components/_core/element-config'
 
 const LONG_DESCRIPTION =
   'Your workspace will move to the new billing system on 1 March. Invoices, receipts and payment methods carry over, and nothing changes for your team until then.'
 
 const VARIANT_SAMPLES: { variant: BannerVariant; title: string }[] = [
-  { variant: 'primary', title: 'New workspace ready' },
-  { variant: 'success', title: 'Payment received' },
-  { variant: 'warning', title: 'Card expires soon' },
-  { variant: 'destructive', title: 'Sync failed' },
-  { variant: 'outlineInfo', title: 'Export started' },
-  { variant: 'outlineSuccess', title: 'Invite accepted' },
-  { variant: 'outlineWarning', title: 'Storage almost full' },
-  { variant: 'outlineDestructive', title: 'Upload rejected' },
+  { variant: 'primary', title: 'Clera 2 is here' },
+  { variant: 'secondary', title: 'You are viewing a demo workspace' },
+  { variant: 'info', title: 'Scheduled maintenance on Sunday' },
+  { variant: 'success', title: 'All systems are back to normal' },
+  { variant: 'warning', title: 'Your trial ends in 3 days' },
+  { variant: 'destructive', title: 'We cannot reach the server' },
+  { variant: 'light', title: 'You are working offline' },
 ]
 
-const SUBTLE_VARIANTS: BannerSubtleVariant[] = [
-  'subtlePrimary',
-  'subtleSuccess',
-  'subtleInfo',
-  'subtleWarning',
-  'subtleDestructive',
-]
-
-const BANNER_VARIANTS = [...elementVariantKeys, ...SUBTLE_VARIANTS]
+const BANNER_VARIANTS = VARIANT_SAMPLES.map(sample => sample.variant)
 
 const BANNER_SLOTS: BannerSlot[] = [
   'icon',
@@ -45,30 +33,28 @@ const BANNER_SLOTS: BannerSlot[] = [
   'title',
   'description',
   'action',
-  'details',
-  'toggle',
   'close',
 ]
 
 const meta: Meta<typeof Banner> = {
-  title: 'Components/Banner',
+  title: 'Components/Message/Banner',
   component: Banner,
   parameters: {
     related: [
       {
-        title: 'Components/Toast',
+        title: 'Components/Message/Callout',
+        text: 'For a message about one section, form or card, use a {callout}.',
+      },
+      {
+        title: 'Components/Message/Toast',
         text: 'For a brief message that disappears on its own, use a {toast}.',
       },
       {
         title: 'Components/Dialog/Alert Dialog',
         text: 'When people must make a decision before going on, use an {alert dialog}.',
       },
-      {
-        title: 'Components/Badge',
-        text: 'To show a short status label, use a {badge}.',
-      },
     ],
-    layout: 'centered',
+    layout: 'padded',
     canvas: {
       options: [
         {
@@ -101,14 +87,6 @@ const meta: Meta<typeof Banner> = {
               default: (args: Record<string, unknown>) =>
                 Boolean(args.closable),
               args: (isOn: boolean) => ({ closable: isOn }),
-            },
-            {
-              key: 'collapsible',
-              label: 'Collapsible',
-              type: 'switch',
-              default: (args: Record<string, unknown>) =>
-                Boolean(args.collapsible),
-              args: (isOn: boolean) => ({ collapsible: isOn }),
             },
           ],
         },
@@ -175,15 +153,6 @@ const meta: Meta<typeof Banner> = {
         defaultValue: { summary: 'undefined' },
       },
     },
-    details: {
-      control: false,
-      description:
-        'More content under the description, like a list. With `collapsible`, only this part folds and the description stays visible.',
-      table: {
-        type: { summary: 'ReactNode' },
-        defaultValue: { summary: 'undefined' },
-      },
-    },
     variant: {
       control: { type: 'select' },
       options: BANNER_VARIANTS,
@@ -229,30 +198,11 @@ const meta: Meta<typeof Banner> = {
     },
     action: {
       control: false,
-      description: 'Buttons or links that act on the message.',
+      description:
+        'Buttons or links that act on the message, on the right of the text.',
       table: {
         type: { summary: 'ReactNode' },
         defaultValue: { summary: 'undefined' },
-      },
-    },
-    actionPlacement: {
-      control: { type: 'inline-radio' },
-      options: ['side', 'bottom'],
-      description:
-        'Where the action sits. `side` puts it on the right and `bottom` puts it under the description, lined up with the text.',
-      table: {
-        type: { summary: "'side' | 'bottom'" },
-        defaultValue: { summary: 'side' },
-      },
-    },
-    actionDirection: {
-      control: { type: 'inline-radio' },
-      options: ['horizontal', 'vertical'],
-      description:
-        'How several actions are laid out. `vertical` stacks them in a column, on the side or under the description.',
-      table: {
-        type: { summary: "'horizontal' | 'vertical'" },
-        defaultValue: { summary: 'horizontal' },
       },
     },
     truncate: {
@@ -267,26 +217,18 @@ const meta: Meta<typeof Banner> = {
     rounded: {
       control: { type: 'select' },
       options: ['none', 'sm', 'md', 'full'],
-      description: 'Corner radius of the banner.',
+      description:
+        'Corner radius of the banner. Set it when the banner does not touch the edges of the page.',
       table: {
         type: { summary: "'none' | 'sm' | 'md' | 'full'" },
-        defaultValue: { summary: 'md' },
-      },
-    },
-    fullWidth: {
-      control: 'boolean',
-      description:
-        'Fills the width of its container instead of keeping a minimum width of 256px.',
-      table: {
-        type: { summary: 'boolean' },
-        defaultValue: { summary: 'false' },
+        defaultValue: { summary: 'none' },
       },
     },
     align: {
       control: { type: 'inline-radio' },
       options: ['start', 'center'],
       description:
-        'Horizontal position of the icon, text and action as a group. `center` suits a full width announcement.',
+        'Horizontal position of the icon, text and action as a group. `center` suits a site wide announcement.',
       table: {
         type: { summary: "'start' | 'center'" },
         defaultValue: { summary: 'start' },
@@ -359,47 +301,10 @@ const meta: Meta<typeof Banner> = {
         defaultValue: { summary: 'undefined' },
       },
     },
-    collapsible: {
-      control: 'boolean',
-      description:
-        'Shows a toggle that folds content away. With `details`, only the details fold. Without it, the description and the bottom actions fold and the title stays visible. Needs `layout="stacked"`. Pass an object to change `expandLabel`, `collapseLabel`, the `icon`, or set `tooltip` to `false`.',
-      table: {
-        type: {
-          summary:
-            'boolean | { expandLabel?: string, collapseLabel?: string, icon?: ReactNode, tooltip?: boolean }',
-        },
-        defaultValue: { summary: 'false' },
-      },
-    },
-    expanded: {
-      control: 'boolean',
-      description:
-        'Whether the details are shown, when you control it yourself. Pair it with `onExpandedChange`.',
-      table: {
-        type: { summary: 'boolean' },
-        defaultValue: { summary: 'undefined' },
-      },
-    },
-    defaultExpanded: {
-      control: 'boolean',
-      description: 'Whether the details start shown, when it controls itself.',
-      table: {
-        type: { summary: 'boolean' },
-        defaultValue: { summary: 'true' },
-      },
-    },
-    onExpandedChange: {
-      action: 'expanded changed',
-      description: 'Runs with the new state when someone uses the toggle.',
-      table: {
-        type: { summary: '(expanded: boolean) => void' },
-        defaultValue: { summary: 'undefined' },
-      },
-    },
     classNames: {
       control: 'object',
       description:
-        'Extra classes for each part: `icon`, `main`, `content`, `title`, `details`, `description`, `action`, `toggle` and `close`. Use `ds-*` token classes so light and dark keep working.',
+        'Extra classes for each part: `icon`, `main`, `content`, `title`, `description`, `action` and `close`. Use `ds-*` token classes so light and dark keep working.',
       table: {
         type: { summary: 'Partial<Record<BannerSlot, string>>' },
         defaultValue: { summary: '{}' },
@@ -421,177 +326,14 @@ type Story = StoryObj<typeof Banner>
 
 export const Solid: Story = {
   args: {
-    title: 'This is a banner',
-    description: 'Here is the description text for the banner.',
-    closable: true,
-  },
-}
-
-export const Success: Story = {
-  args: {
-    title: 'Your data has been saved.',
-    variant: 'success',
-    closable: true,
-  },
-}
-
-export const Warning: Story = {
-  args: {
-    title: 'Account under review',
-    variant: 'warning',
-    closable: true,
-  },
-  render: args => (
-    <Banner
-      description={
-        <p>
-          Your account is being reviewed by our{' '}
-          <strong className="font-bold underline">Technical Support.</strong>
-        </p>
-      }
-      {...args}
-    />
-  ),
-}
-
-export const Info: Story = {
-  args: {
     variant: 'info',
+    title: 'Scheduled maintenance on Sunday',
+    description: 'Clera is read only from 02:00 to 03:00 UTC.',
     closable: true,
   },
-  render: args => (
-    <Banner
-      description={
-        <p>
-          We just updated our terms and conditions.{' '}
-          <a href="#terms" className="font-semibold underline">
-            Learn more
-          </a>
-        </p>
-      }
-      {...args}
-    />
-  ),
 }
 
-export const Destructive: Story = {
-  args: {
-    title: 'Your account has been disabled',
-    variant: 'destructive',
-  },
-}
-
-export const Subtle: Story = {
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'A soft tint with a colored icon, for a message inside a page, form or card.',
-      },
-    },
-  },
-  render: args => (
-    <div className="flex w-full max-w-[600px] flex-col gap-space-sm">
-      <Banner
-        {...args}
-        fullWidth
-        variant="subtleInfo"
-        title="Editing is restricted"
-        description="You can view this page, but only owners can change it."
-        actionPlacement="bottom"
-        action={
-          <a href="#access" className="font-semibold underline">
-            Request access
-          </a>
-        }
-      />
-      <Banner
-        {...args}
-        fullWidth
-        variant="subtleSuccess"
-        title="Workspace created"
-        description="Invite your team to start working together."
-        closable
-      />
-      <Banner
-        {...args}
-        fullWidth
-        variant="subtleWarning"
-        title="Your trial ends in 3 days"
-        description="Add a payment method to keep your projects."
-      />
-      <Banner
-        {...args}
-        fullWidth
-        variant="subtleDestructive"
-        title="Your card was declined"
-        description="Check the card number or try another card."
-      />
-      <Banner
-        {...args}
-        fullWidth
-        variant="subtlePrimary"
-        title="Try the dashboard"
-        description="See all your reports in one place."
-      />
-    </div>
-  ),
-}
-
-export const CustomSubtle: Story = {
-  args: {
-    variant: 'subtleInfo',
-    title: 'Two people are editing',
-    description: 'Changes are saved every few seconds.',
-    details: 'Maya Chen and Sam Ortiz joined in the last hour.',
-    action: (
-      <Button size="sm" variant="outlineInfo">
-        See who
-      </Button>
-    ),
-    collapsible: true,
-    closable: true,
-    className: 'rounded-xl border border-ds-info p-5',
-    classNames: {
-      icon: 'text-2xl',
-      main: 'gap-x-6',
-      title: 'text-ds-heading-sm',
-      description: 'text-ds-subtle',
-      details: 'pt-4 text-ds-subtle',
-      close: 'rounded-md hover:bg-ds-info-hovered',
-      toggle: 'rounded-md hover:bg-ds-info-hovered',
-    },
-  },
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'A subtle banner with its own border, radius, spacing and hover color, set through `className` and `classNames`.',
-      },
-    },
-  },
-  render: args => (
-    <div className="w-full max-w-[600px]">
-      <Banner {...args} fullWidth />
-    </div>
-  ),
-}
-
-export const WithAction: Story = {
-  args: {
-    title: 'Upload paused',
-    description: 'The connection dropped before the file finished.',
-    variant: 'outlinePrimary',
-    closable: true,
-    action: (
-      <Button variant="primary" size="sm">
-        Retry
-      </Button>
-    ),
-  },
-}
-
-export const DefaultIcons: Story = {
+export const Variants: Story = {
   parameters: {
     docs: {
       description: {
@@ -601,7 +343,7 @@ export const DefaultIcons: Story = {
     },
   },
   render: args => (
-    <div className="grid w-full max-w-[640px] grid-cols-1 gap-3 sm:grid-cols-2">
+    <div className="flex w-full flex-col gap-3">
       {VARIANT_SAMPLES.map(sample => (
         <Banner
           {...args}
@@ -614,51 +356,40 @@ export const DefaultIcons: Story = {
   ),
 }
 
-export const CustomIcon: Story = {
+export const Announcement: Story = {
   args: {
-    variant: 'outlineSecondary',
+    variant: 'secondary',
+    align: 'center',
+    layout: 'inline',
+    role: 'region',
+    'aria-label': 'Announcement',
+    icon: (<RiFlaskLine />) as never,
+    title: 'Under development',
+    description:
+      'Clera is still being built. Components and APIs may change before the first stable release.',
   },
   parameters: {
     docs: {
       description: {
         story:
-          'The icon slot takes any element, like an avatar or an image. It keeps its own size.',
+          'A site wide notice. `align="center"` and `layout="inline"` keep it to one centered row, and `role="region"` with `aria-label` stops screen readers from reading it out on every page.',
       },
     },
   },
-  render: args => (
-    <div className="flex w-full max-w-[480px] flex-col gap-3">
-      <Banner
-        {...args}
-        icon={<Avatar name="Maya Chen" size="sm" />}
-        title="Maya Chen mentioned you"
-        description="Can you review the pricing copy before Friday?"
-        action={
-          <Button size="sm" variant="secondary">
-            Reply
-          </Button>
-        }
-        closable
-      />
-      <Banner
-        {...args}
-        icon={
-          <img
-            alt=""
-            src="/assets/color-illustration.jpg"
-            className="size-10 rounded-md object-cover"
-          />
-        }
-        title="New color guide is live"
-        description="See how to pick colors for status, surfaces and charts."
-        action={
-          <Button size="sm" variant="outlineSecondary">
-            Read
-          </Button>
-        }
-      />
-    </div>
-  ),
+}
+
+export const WithAction: Story = {
+  args: {
+    variant: 'warning',
+    title: 'Your trial ends in 3 days',
+    description: 'Add a payment method to keep your projects.',
+    action: (
+      <Button size="sm" variant="light">
+        Choose a plan
+      </Button>
+    ),
+    closable: true,
+  },
 }
 
 export const Truncation: Story = {
@@ -688,179 +419,9 @@ export const Truncation: Story = {
   ),
 }
 
-export const ActionBottom: Story = {
-  args: {
-    variant: 'outlineInfo',
-    title: 'A new version is available',
-    description: 'Restart to get the latest fixes and features.',
-    actionPlacement: 'bottom',
-    closable: true,
-    action: (
-      <>
-        <Button size="sm" variant="info">
-          Restart now
-        </Button>
-        <Button size="sm" variant="outlineInfo">
-          Later
-        </Button>
-      </>
-    ),
-  },
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'Set `actionPlacement` to bottom to put actions under the description. This leaves more room for the text and fits several buttons.',
-      },
-    },
-  },
-  render: args => (
-    <div className="w-full max-w-[480px]">
-      <Banner {...args} />
-    </div>
-  ),
-}
-
-export const WithManyActions: Story = {
-  args: {
-    variant: 'outlineWarning',
-    title: 'Storage almost full',
-    description: 'You have used 95% of your plan.',
-    closable: true,
-    action: (
-      <>
-        <Button size="sm" variant="warning">
-          Upgrade
-        </Button>
-        <Button size="sm" variant="outlineWarning">
-          Manage files
-        </Button>
-        <Button size="sm" variant="outlineWarning">
-          View usage
-        </Button>
-      </>
-    ),
-  },
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'When the text and the side `action` do not fit on one line, the action moves below the text and its buttons wrap. Keep it to one or two buttons when you can.',
-      },
-    },
-  },
-  render: args => (
-    <div className="w-full max-w-[560px]">
-      <Banner {...args} />
-    </div>
-  ),
-}
-
-export const ActionVertical: Story = {
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'Set `actionDirection` to vertical to stack actions in a column. It works on the side and with `actionPlacement` set to bottom.',
-      },
-    },
-  },
-  render: args => (
-    <div className="flex w-full max-w-[480px] flex-col gap-3">
-      <Banner
-        {...args}
-        variant="outlineDestructive"
-        title="Payment failed"
-        description="Your card was declined. Update it to keep your plan active."
-        actionDirection="vertical"
-        action={
-          <>
-            <Button size="sm" variant="destructive">
-              Update card
-            </Button>
-            <Button size="sm" variant="outlineDestructive">
-              Remind me later
-            </Button>
-          </>
-        }
-      />
-      <Banner
-        {...args}
-        variant="outlinePrimary"
-        title="Invite your team"
-        description="Projects move faster when everyone is in the same place."
-        actionPlacement="bottom"
-        actionDirection="vertical"
-        action={
-          <>
-            <Button size="sm" variant="primary">
-              Send invites
-            </Button>
-            <Button size="sm" variant="outlinePrimary">
-              Copy invite link
-            </Button>
-          </>
-        }
-        closable
-      />
-    </div>
-  ),
-}
-
-export const MinWidth: Story = {
-  args: {
-    title: 'Saved',
-    variant: 'success',
-    closable: true,
-  },
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'A short banner keeps a minimum width of 256px so it does not shrink into a pill. Set `fullWidth` to fill the container instead.',
-      },
-    },
-  },
-}
-
-export const FullWidth: Story = {
-  args: {
-    title: 'Scheduled maintenance on Sunday from 02:00 to 03:00 UTC',
-    fullWidth: true,
-    closable: true,
-    variant: 'outlinePrimary',
-  },
-  parameters: { layout: 'padded' },
-}
-
-export const Announcement: Story = {
-  args: {
-    fullWidth: true,
-    variant: 'secondary',
-    rounded: 'none',
-    align: 'center',
-    layout: 'inline',
-    role: 'region',
-    'aria-label': 'Announcement',
-    icon: (<RiFlaskLine />) as never,
-    title: 'Under development',
-    description:
-      'Clera is still being built. Components and APIs may change before the first stable release.',
-  },
-  parameters: {
-    layout: 'padded',
-    docs: {
-      description: {
-        story:
-          'A site wide notice. `align="center"` and `layout="inline"` keep it to one centered row, and `role="region"` with `aria-label` stops screen readers from reading it out on every page.',
-      },
-    },
-  },
-}
-
 export const CustomClose: Story = {
   args: {
-    variant: 'outlineWarning',
+    variant: 'warning',
     title: 'Storage almost full',
     description: 'You have used 95% of your space.',
     closable: {
@@ -877,75 +438,6 @@ export const CustomClose: Story = {
       },
     },
   },
-}
-
-export const Collapsible: Story = {
-  args: {
-    variant: 'destructive',
-    title: '3 files failed to upload',
-    description:
-      'report-q3.pdf is larger than 25 MB. team-photo.heic is not a supported format. notes.txt was removed before the upload finished.',
-    action: (
-      <Button size="sm" variant="light">
-        Try again
-      </Button>
-    ),
-    actionPlacement: 'bottom',
-    collapsible: true,
-    defaultExpanded: false,
-    closable: true,
-  },
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'Set `collapsible` to fold long details away. The title stays visible and the toggle folds the description and the bottom actions. Use `defaultExpanded` to start folded, or `expanded` and `onExpandedChange` to control it.',
-      },
-    },
-  },
-  render: args => (
-    <div className="w-full max-w-[480px]">
-      <Banner {...args} />
-    </div>
-  ),
-}
-
-export const CollapsibleDetails: Story = {
-  args: {
-    variant: 'warning',
-    title: 'Configuration changes detected',
-    description: 'Review the changes before they take effect.',
-    details: (
-      <ul className="list-disc ps-5">
-        <li>Authentication method updated</li>
-        <li>Rate limits modified</li>
-      </ul>
-    ),
-    action: (
-      <Button size="sm" variant="light">
-        Review
-      </Button>
-    ),
-    actionPlacement: 'bottom',
-    collapsible: {
-      expandLabel: 'Show changed settings',
-      collapseLabel: 'Hide changed settings',
-    },
-    closable: true,
-  },
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'Pass `details` to keep the description on screen and fold only the extra content, like a list of what changed. The bottom actions stay visible too.',
-      },
-    },
-  },
-  render: args => (
-    <div className="w-full max-w-[480px]">
-      <Banner {...args} />
-    </div>
-  ),
 }
 
 const ControlledBanner = (args: BannerProps) => {
@@ -968,11 +460,7 @@ const ControlledBanner = (args: BannerProps) => {
       open={isOpen}
       onOpenChange={setIsOpen}
       action={
-        <Button
-          size="sm"
-          variant="outlineInfo"
-          onClick={() => setIsOpen(false)}
-        >
+        <Button size="sm" variant="light" onClick={() => setIsOpen(false)}>
           Got it
         </Button>
       }
@@ -982,7 +470,7 @@ const ControlledBanner = (args: BannerProps) => {
 
 export const Controlled: Story = {
   args: {
-    variant: 'outlineInfo',
+    variant: 'info',
     title: 'Shortcuts are here',
     description: 'Press ? to see every keyboard shortcut.',
     closable: true,
@@ -998,30 +486,30 @@ export const Controlled: Story = {
   render: args => <ControlledBanner {...args} />,
 }
 
-export const CustomSections: Story = {
+export const CustomStyle: Story = {
   args: {
-    variant: 'outlineSuccess',
-    title: 'Backup complete',
-    description:
-      'All 1,204 files were copied to the archive. The next backup runs tonight at 23:00 and keeps the last 30 days.',
+    variant: 'secondary',
+    title: 'Clera Conf tickets are on sale',
+    description: 'Two days of talks and workshops in Jakarta.',
+    action: (
+      <Button size="sm" variant="light" rounded="full">
+        Get a ticket
+      </Button>
+    ),
     closable: true,
+    className: 'rounded-xl bg-ds-discovery-bold px-6 py-4 text-ds-inverse',
     classNames: {
       icon: 'text-2xl',
       title: 'text-ds-heading-sm',
-      description: 'text-ds-body-sm text-ds-default',
+      close: 'rounded-md hover:bg-ds-discovery-bold-hovered',
     },
   },
   parameters: {
     docs: {
       description: {
         story:
-          'Use `classNames` to style one part without touching the rest. Here the icon is larger, the title uses a heading size and the description is smaller and darker.',
+          'A banner with its own color, radius and spacing, set through `className` and `classNames`.',
       },
     },
   },
-  render: args => (
-    <div className="w-full max-w-[480px]">
-      <Banner {...args} />
-    </div>
-  ),
 }

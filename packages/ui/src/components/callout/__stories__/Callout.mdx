@@ -1,0 +1,754 @@
+import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
+import * as CalloutStories from "./Callout.stories"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { BillingScene, FormScene, MatchingVariantPreview, SingleCalloutPreview, StackedCalloutsPreview, WrongVariantPreview } from "@/components/callout/__stories__/calloutUsage"
+
+<Meta title="Components/Message/Callout" of={CalloutStories} />
+
+<DocTabs>
+# Callout
+
+Shows a message about one section, form or card, right next to what it is about.
+
+<DocTab id="examples" label="Examples">
+<DocsLayout>
+  <div>
+    ## **Basic**
+    A soft tint with a colored icon, a title and a description. It is as wide as its text.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={CalloutStories.Default} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { Callout } from '@clera/ui'
+
+          export const RestrictedCallout: FC = () => {
+            return (
+              <Callout
+                title="Editing is restricted"
+                description="You can view this page, but only owners can change it."
+              />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Variants**
+    Pick the variant by what the message means. Each one brings its own icon. Pass `icon` to replace it, or `icon={false}` to show none.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={CalloutStories.Variants} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { Callout } from '@clera/ui'
+
+          export const DeclinedCallout: FC = () => {
+            return (
+              <Callout
+                fullWidth
+                variant="destructive"
+                title="Your card was declined"
+                description="Check the card number or try another card."
+              />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Outline**
+    A border instead of a tint, for a page that already has a lot of color.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={CalloutStories.Outline} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { Callout } from '@clera/ui'
+
+          export const ExportCallout: FC = () => {
+            return (
+              <Callout variant="outlineInfo" title="Export started" />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Width**
+    A callout hugs its text, but is never narrower than 256px or wider than its container. Set `fullWidth` to fill the container, for example above a form. Any width class in `className` wins too.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={CalloutStories.Width} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { Callout } from '@clera/ui'
+
+          export const SavedCallout: FC = () => {
+            return (
+              <Callout fullWidth variant="success" title="Saved" />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **With Action**
+    Add an `action` when there is one clear next step.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={CalloutStories.WithAction} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { Button, Callout } from '@clera/ui'
+
+          export const UploadPausedCallout: FC = () => {
+            return (
+              <Callout
+                variant="warning"
+                title="Upload paused"
+                description="The connection dropped before the file finished."
+                action={<Button size="sm" variant="outlineSecondary">Retry</Button>}
+                closable
+              />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Action Bottom**
+    Set `actionPlacement` to `bottom` to put actions under the description. This leaves more room for the text and fits several buttons.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={CalloutStories.ActionBottom} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { Button, Callout } from '@clera/ui'
+
+          export const UpdateCallout: FC = () => {
+            return (
+              <Callout
+                title="A new version is available"
+                description="Restart to get the latest fixes and features."
+                actionPlacement="bottom"
+                action={
+                  <>
+                    <Button size="sm" variant="info">Restart now</Button>
+                    <Button size="sm" variant="outlineSecondary">Later</Button>
+                  </>
+                }
+                closable
+              />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **With Many Actions**
+    When the text and the side `action` do not fit on one line, the action moves below the text and its buttons wrap. Keep it to one or two buttons when you can.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={CalloutStories.WithManyActions} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { Button, Callout } from '@clera/ui'
+
+          export const StorageCallout: FC = () => {
+            return (
+              <Callout
+                variant="outlineWarning"
+                title="Storage almost full"
+                description="You have used 95% of your plan."
+                action={
+                  <>
+                    <Button size="sm" variant="warning">Upgrade</Button>
+                    <Button size="sm" variant="outlineWarning">Manage files</Button>
+                    <Button size="sm" variant="outlineWarning">View usage</Button>
+                  </>
+                }
+                closable
+              />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Action Vertical**
+    Set `actionDirection` to `vertical` to stack actions in a column. It works on the side and with `actionPlacement` set to `bottom`.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={CalloutStories.ActionVertical} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { Button, Callout } from '@clera/ui'
+
+          export const PaymentCallout: FC = () => {
+            return (
+              <Callout
+                variant="outlineDestructive"
+                title="Payment failed"
+                description="Your card was declined. Update it to keep your plan active."
+                actionDirection="vertical"
+                action={
+                  <>
+                    <Button size="sm" variant="destructive">Update card</Button>
+                    <Button size="sm" variant="outlineDestructive">Remind me later</Button>
+                  </>
+                }
+              />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Custom Icon**
+    The icon slot takes any element, like an avatar or an image, and keeps its size. The slot is hidden from screen readers, so put what it shows in the text, or name it with `iconLabel`.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={CalloutStories.CustomIcon} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { Avatar, Button, Callout } from '@clera/ui'
+
+          export const MentionCallout: FC = () => {
+            return (
+              <Callout
+                variant="outlineLight"
+                icon={<Avatar name="Maya Chen" size="sm" />}
+                title="Maya Chen mentioned you"
+                description="Can you review the pricing copy before Friday?"
+                action={<Button size="sm" variant="secondary">Reply</Button>}
+                closable
+              />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Truncation**
+    Titles wrap by default. Set `truncate` to cut a short label to one line. A string title shows its full text on hover, which keyboard and touch users cannot reach, so keep the important words first.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={CalloutStories.Truncation} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { Callout } from '@clera/ui'
+
+          export const RenewalCallout: FC = () => {
+            return (
+              <Callout
+                truncate
+                title="Your subscription renews on 12 January with the annual plan"
+                closable
+              />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Custom Close**
+    Pass an object to `closable` to give the close button a label that says what it closes, a different icon or its own tooltip. The tooltip shows the label unless you set `tooltip`, and `tooltip: false` hides it.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={CalloutStories.CustomClose} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { RiCloseCircleLine } from 'react-icons/ri'
+          import { Callout } from '@clera/ui'
+
+          export const StorageCallout: FC = () => {
+            return (
+              <Callout
+                variant="warning"
+                title="Storage almost full"
+                description="You have used 95% of your space."
+                closable={{
+                  label: 'Dismiss storage warning',
+                  icon: <RiCloseCircleLine aria-hidden />,
+                  tooltip: 'Hide until tomorrow',
+                }}
+              />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Collapsible**
+    Set `collapsible` to fold long text away. The title stays visible and the toggle folds the description and the bottom actions. Use `defaultExpanded` to start folded, or `expanded` and `onExpandedChange` to control it.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={CalloutStories.Collapsible} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { Button, Callout } from '@clera/ui'
+
+          export const UploadErrorsCallout: FC = () => {
+            return (
+              <Callout
+                variant="destructive"
+                title="3 files failed to upload"
+                description="report-q3.pdf is larger than 25 MB. team-photo.heic is not a supported format."
+                action={<Button size="sm" variant="outlineSecondary">Try again</Button>}
+                actionPlacement="bottom"
+                collapsible
+                defaultExpanded={false}
+                closable
+              />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Collapsible Details**
+    Pass `details` to keep the description on screen and fold only the extra content, like a list of what changed. The bottom actions stay visible too.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={CalloutStories.CollapsibleDetails} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { Callout } from '@clera/ui'
+
+          export const ConfigChangesCallout: FC = () => {
+            return (
+              <Callout
+                variant="warning"
+                title="Configuration changes detected"
+                description="Review the changes before they take effect."
+                details={
+                  <ul className="list-disc ps-5">
+                    <li>Authentication method updated</li>
+                    <li>Rate limits modified</li>
+                  </ul>
+                }
+                collapsible={{
+                  expandLabel: 'Show changed settings',
+                  collapseLabel: 'Hide changed settings',
+                }}
+                closable
+              />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Controlled**
+    Control the callout with `open` and `onOpenChange` to close it from your own button, or to remember that someone dismissed it.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={CalloutStories.Controlled} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import { useState, type FC } from 'react'
+          import { Button, Callout } from '@clera/ui'
+
+          export const ShortcutsCallout: FC = () => {
+            const [isOpen, setIsOpen] = useState(true)
+
+            return (
+              <Callout
+                title="Shortcuts are here"
+                description="Press ? to see every keyboard shortcut."
+                open={isOpen}
+                onOpenChange={setIsOpen}
+                action={
+                  <Button size="sm" variant="outlineInfo" onClick={() => setIsOpen(false)}>
+                    Got it
+                  </Button>
+                }
+                closable
+              />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Announced Error**
+    A callout is quiet for screen readers by default. Set `role="alert"` on an error that appears after someone does something, so it is read out at once.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={CalloutStories.AnnouncedError} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import { useState, type FC } from 'react'
+          import { Button, Callout } from '@clera/ui'
+
+          export const SaveSettings: FC = () => {
+            const [hasError, setHasError] = useState(false)
+
+            return (
+              <>
+                <Button size="sm" onClick={() => setHasError(true)}>Save changes</Button>
+                {hasError && (
+                  <Callout
+                    role="alert"
+                    variant="destructive"
+                    title="Changes not saved"
+                    description="The connection dropped. Check your network and save again."
+                  />
+                )}
+              </>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Custom Style**
+    `className` sets the surface, border and padding, and `classNames` sets each part. Your classes win over the built-in ones, hover included.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={CalloutStories.CustomStyle} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { Button, Callout } from '@clera/ui'
+
+          export const EditorsCallout: FC = () => {
+            return (
+              <Callout
+                fullWidth
+                title="Two people are editing"
+                description="Changes are saved every few seconds."
+                details="Maya Chen and Sam Ortiz joined in the last hour."
+                action={<Button size="sm" variant="outlineInfo">See who</Button>}
+                className="rounded-xl border border-ds-info p-5"
+                classNames={{
+                  icon: 'text-2xl',
+                  main: 'gap-x-6',
+                  title: 'text-ds-heading-sm',
+                  description: 'text-ds-subtle',
+                  details: 'pt-4 text-ds-subtle',
+                  close: 'rounded-md hover:bg-ds-info-hovered',
+                  toggle: 'rounded-md hover:bg-ds-info-hovered',
+                }}
+                collapsible
+                closable
+              />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "basic", label: "Basic" },
+        { id: "variants", label: "Variants" },
+        { id: "outline", label: "Outline" },
+        { id: "width", label: "Width" },
+        { id: "with-action", label: "With Action" },
+        { id: "action-bottom", label: "Action Bottom" },
+        { id: "with-many-actions", label: "With Many Actions" },
+        { id: "action-vertical", label: "Action Vertical" },
+        { id: "custom-icon", label: "Custom Icon" },
+        { id: "truncation", label: "Truncation" },
+        { id: "custom-close", label: "Custom Close" },
+        { id: "collapsible", label: "Collapsible" },
+        { id: "collapsible-details", label: "Collapsible Details" },
+        { id: "controlled", label: "Controlled" },
+        { id: "announced-error", label: "Announced Error" },
+        { id: "custom-style", label: "Custom Style" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    ## **Import**
+
+    <DocInfo importStatement={`import { Callout } from '@clera/ui'`} sourcePath={`components/callout`} />
+
+    ## **API**
+
+    Every prop of the Callout component, with its type, default value and description. Other HTML attributes, like `id` and `data-*`, and a `ref` go to the root element.
+    <PropsTable />
+
+    #### **CalloutVariant**
+    <CodeBlock language="ts" lineNumbers={false} code={`
+      type CalloutVariant =
+        | 'info'
+        | 'success'
+        | 'warning'
+        | 'destructive'
+        | 'primary'
+        | 'light'
+        | 'outlineInfo'
+        | 'outlineSuccess'
+        | 'outlineWarning'
+        | 'outlineDestructive'
+        | 'outlinePrimary'
+        | 'outlineLight'
+    `} />
+
+    #### **CalloutSlot**
+    <CodeBlock language="ts" lineNumbers={false} code={`
+      type CalloutSlot =
+        | 'icon'
+        | 'main'
+        | 'content'
+        | 'title'
+        | 'description'
+        | 'details'
+        | 'action'
+        | 'toggle'
+        | 'close'
+    `} />
+
+    ## **Accessibility**
+
+    The callout meets WCAG 2.2 AA in light and dark. Here is what it does for you and what you need to provide.
+
+    -  **Announcements**: It uses `role="note"`, which screen readers do not read out on their own. Pass `role="alert"` for an error that appears after the page has loaded, and `role="status"` for good news that appears later.
+    -  **Icons**: The icon is hidden from screen readers, because the text should carry the message. When the icon adds meaning the text does not, name it with `iconLabel`.
+    -  **Close button**: It is at least 24 by 24 pixels, shows a focus ring that follows the text color, and is named "Close". Pass `closable={{ label }}` with a label that says what it closes when a page has more than one message.
+    -  **Collapse toggle**: It is a button named "Hide details" or "Show details", with `aria-expanded` and `aria-controls` pointing at the details. Folded details are removed from the tab order and from screen readers, and the fold animation is turned off when reduced motion is on. Change the names with `collapsible={{ expandLabel, collapseLabel }}` so they say what they show.
+    -  **Focus**: When someone closes it, focus moves to the next focusable element after it, or the one before it at the end of the page, so keyboard users do not lose their place.
+    -  **Truncation**: Titles wrap by default. With `truncate`, the hidden part of a string title is only available on hover, so keep the important words first.
+    -  **Custom styles**: Use `ds-*` token classes in `className` and `classNames`, so text keeps at least 4.5:1 contrast in light and dark.
+
+    ## **FAQ**
+
+    #### **Should I use Callout or Banner?**
+
+    Use `Callout` for a message about one section, form or card. Use `Banner` for a message about the whole app, at the top of the page.
+
+    <CodeBlock language="tsx" code={`
+        <Callout variant="destructive" title="Your card was declined" />
+        <Banner variant="warning" title="Your trial ends in 3 days" />
+      `} />
+
+    #### **Is there an Alert component?**
+
+    Use `Callout`. Add `role="alert"` when it appears after the page has loaded.
+
+    <CodeBlock language="tsx" code={`
+        <Callout role="alert" variant="destructive" title="Changes not saved" />
+      `} />
+
+    #### **How do I know when the callout is closed?**
+
+    Pass `onOpenChange`. It runs with `false` when someone presses the close button.
+
+    <CodeBlock language="tsx" code={`
+        <Callout
+          title="Shortcuts are here"
+          onOpenChange={isOpen => saveDismissed(!isOpen)}
+          closable
+        />
+      `} />
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
+        {
+          id: "api",
+          label: "API",
+          children: [
+            { id: "calloutvariant", label: "CalloutVariant" },
+            { id: "calloutslot", label: "CalloutSlot" }
+          ]
+        },
+        { id: "accessibility", label: "Accessibility" },
+        { id: "faq", label: "FAQ" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use a callout for a message that belongs to one part of the page and stays until it no longer applies.
+
+    -   A problem with one thing, like a card that expires soon.
+    -   A form that failed and needs fixing.
+    -   Something to know before starting, like who can edit a page.
+
+    ## **Where it fits**
+
+    ### **Section notice**
+
+    <UsageScene label="Settings" title="Section notice" description="A warning above the content it is about, with an action that fixes the problem.">
+      <BillingScene />
+    </UsageScene>
+
+    ### **Form errors**
+
+    <UsageScene label="Members" title="Form errors" description="One callout above the form that sums up what needs fixing.">
+      <FormScene />
+    </UsageScene>
+
+    ## **When not to use**
+
+    -   A message about the whole app. Use `Banner`.
+    -   Quick feedback that goes away on its own, like "Saved". Use `Toast`.
+    -   A short status next to a name or a value. Use `StatusHint`.
+    -   A hint for one field. Show it under the field.
+
+    ## **Do and Don't**
+
+    ### **Match the variant to the meaning**
+
+    <DoDont>
+      <Do caption="Use destructive for errors, warning for risks, success for good news and info for everything else.">
+        <MatchingVariantPreview />
+      </Do>
+      <Dont caption="Pick a variant for its color. A green error tells people the opposite of what happened.">
+        <WrongVariantPreview />
+      </Dont>
+    </DoDont>
+
+    ### **One callout per problem area**
+
+    <DoDont>
+      <Do caption="Sum up related problems in one callout and point to where they are.">
+        <SingleCalloutPreview />
+      </Do>
+      <Dont caption="Stack a callout for every small issue. People stop reading after the second one.">
+        <StackedCalloutsPreview />
+      </Dont>
+    </DoDont>
+
+    ## **Guidelines**
+
+    ### **Placement**
+
+    -   Put the callout right above the content it is about.
+    -   Use `fullWidth` when it sits above a form, table or card, so the edges line up.
+
+    ### **Content**
+
+    -   Say what happened and what to do next. Add an `action` when there is one clear fix.
+    -   Avoid blame and jargon. "Your bank declined the charge" beats "Error 402".
+
+    ### **Dismissing**
+
+    -   Make a callout `closable` when people can safely ignore it.
+    -   Keep errors that block the task on screen until they are fixed.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "section-notice", label: "Section notice" },
+            { id: "form-errors", label: "Form errors" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "match-the-variant-to-the-meaning", label: "Match the variant to the meaning" },
+            { id: "one-callout-per-problem-area", label: "One callout per problem area" }
+          ]
+        },
+        {
+          id: "guidelines",
+          label: "Guidelines",
+          children: [
+            { id: "placement", label: "Placement" },
+            { id: "content", label: "Content" },
+            { id: "dismissing", label: "Dismissing" }
+          ]
+        }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={CalloutStories.Default} />
+</DocTab>
+
+</DocTabs>

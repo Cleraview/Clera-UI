@@ -28,7 +28,6 @@ describe('components/banner accessibility', () => {
   it('renders a standing notice as a named region', async () => {
     const { container } = render(
       <Banner
-        fullWidth
         role="region"
         aria-label="Announcement"
         variant="secondary"
@@ -76,70 +75,11 @@ describe('components/banner accessibility', () => {
     'info',
     'warning',
     'destructive',
-    'outlinePrimary',
-    'outlineDestructive',
     'light',
-    'ghost',
-    'subtlePrimary',
-    'subtleSuccess',
-    'subtleInfo',
-    'subtleWarning',
-    'subtleDestructive',
   ] as const)('has no violations for the %s variant', async variant => {
     const { container } = render(
       <Banner variant={variant} title="Message" description="Detail" closable />
     )
-    expect(await axe(container)).toHaveNoViolations()
-  })
-
-  it('names the collapse toggle and ties it to the details', async () => {
-    const { container } = render(
-      <Banner
-        title="3 uploads failed"
-        description="Check the files and try again."
-        collapsible
-        closable
-      />
-    )
-    const toggle = screen.getByRole('button', { name: 'Hide details' })
-    expect(toggle).toHaveAttribute('aria-expanded', 'true')
-    expect(toggle).toHaveClass('min-h-6', 'min-w-6')
-    expect(await axe(container)).toHaveNoViolations()
-  })
-
-  it('has no violations when collapsed', async () => {
-    const { container } = render(
-      <Banner
-        title="3 uploads failed"
-        description="Check the files and try again."
-        action={<button type="button">Retry</button>}
-        actionPlacement="bottom"
-        collapsible
-        defaultExpanded={false}
-      />
-    )
-    expect(screen.queryByRole('button', { name: 'Retry' })).toBeNull()
-    expect(await axe(container)).toHaveNoViolations()
-  })
-
-  it('has no violations with folded details', async () => {
-    const { container } = render(
-      <Banner
-        variant="outlineWarning"
-        title="Configuration changes detected"
-        description="Review the changes before they take effect."
-        details={
-          <ul>
-            <li>Rate limits modified</li>
-          </ul>
-        }
-        collapsible
-        defaultExpanded={false}
-      />
-    )
-    expect(
-      screen.getByRole('button', { name: 'Show details' })
-    ).toHaveAttribute('aria-expanded', 'false')
     expect(await axe(container)).toHaveNoViolations()
   })
 })

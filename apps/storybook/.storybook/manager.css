@@ -1072,38 +1072,32 @@ div:has(> div > button[aria-label="Dismiss notification"]) > div {
   line-height: var(--sb-leading-row);
   color: var(--announcement-text);
   background-color: var(--announcement-bg);
-  border-bottom: 1px solid var(--announcement-border, transparent);
+  border-bottom: 1px solid transparent;
 }
 
-.clera-announcement[data-variant='solid'][data-tone='primary'] {
+.clera-announcement[data-tone='primary'] {
   --announcement-bg: var(--background-color-ds-primary-bold);
   --announcement-text: var(--text-color-ds-inverse);
 }
-.clera-announcement[data-variant='solid'][data-tone='info'] {
+.clera-announcement[data-tone='info'] {
   --announcement-bg: var(--background-color-ds-info-bold);
   --announcement-text: var(--text-color-ds-inverse);
 }
-.clera-announcement[data-variant='solid'][data-tone='success'] {
+.clera-announcement[data-tone='success'] {
   --announcement-bg: var(--background-color-ds-success-bold);
   --announcement-text: var(--text-color-ds-inverse);
 }
-.clera-announcement[data-variant='solid'][data-tone='warning'] {
+.clera-announcement[data-tone='warning'] {
   --announcement-bg: var(--background-color-ds-warning-bold);
   --announcement-text: var(--text-color-ds-warning-inverse);
 }
-.clera-announcement[data-variant='solid'][data-tone='destructive'] {
+.clera-announcement[data-tone='destructive'] {
   --announcement-bg: var(--background-color-ds-destructive-bold);
   --announcement-text: var(--text-color-ds-inverse);
 }
-.clera-announcement[data-variant='solid'][data-tone='light'] {
+.clera-announcement[data-tone='light'] {
   --announcement-bg: var(--background-color-ds-neutral);
   --announcement-text: var(--text-color-ds-default);
-}
-
-.clera-announcement[data-variant='outline'] {
-  --announcement-bg: var(--background-color-ds-elevation-surface);
-  --announcement-text: var(--text-color-ds-default);
-  --announcement-border: var(--border-color-ds-default);
 }
 
 .clera-announcement-content {
@@ -1129,7 +1123,7 @@ div:has(> div > button[aria-label="Dismiss notification"]) > div {
 }
 
 .clera-announcement-text > * + * {
-  margin-left: 6px;
+  margin-left: 3px;
 }
 
 .clera-announcement-title {

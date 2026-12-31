@@ -80,9 +80,7 @@ export const AnnouncementBar: React.FC = () => {
 
   return (
     <Banner
-      fullWidth
       variant="secondary"
-      rounded="none"
       align="center"
       layout="inline"
       role="region"

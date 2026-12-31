@@ -1,86 +1,53 @@
 import { Banner } from '@/components/banner'
-import { Button } from '@/components/button'
 import { MockPage } from '@/components/_core/__stories__/mockSurfaces'
 
-export function BillingNoticeScene() {
-  return (
-    <div className="mx-auto flex max-w-xl flex-col gap-space-md">
-      <span className="text-ds-heading-sm font-semibold text-ds-default">
-        Billing
-      </span>
-      <Banner
-        variant="warning"
-        title="Your card expires next week"
-        description="Update your payment method to keep your team on the Pro plan."
-        action={
-          <Button size="sm" variant="outlineWarning">
-            Update card
-          </Button>
-        }
-      />
-      <div className="flex flex-col gap-space-xs rounded-md border border-ds-default p-space-md">
-        <span className="text-ds-label-md font-semibold text-ds-default">
-          Pro plan
-        </span>
-        <span className="text-ds-body-md text-ds-subtle">
-          $12 per member each month
-        </span>
-      </div>
-    </div>
-  )
-}
-
-export function BannerScene() {
+export function MaintenanceScene() {
   return (
     <MockPage
       className="min-h-56"
       banner={
         <Banner
-          fullWidth
           variant="info"
-          description="Scheduled maintenance on Sunday from 02:00 to 03:00 UTC."
+          title="Scheduled maintenance on Sunday from 02:00 to 03:00 UTC."
         />
       }
     />
   )
 }
 
-export function MatchingVariantPreview() {
+export function OfflineScene() {
   return (
-    <Banner
-      variant="destructive"
-      title="Payment failed"
-      description="Your bank declined the charge."
+    <MockPage
+      className="min-h-56"
+      banner={
+        <Banner
+          variant="destructive"
+          title="We cannot reach the server"
+          description="Your changes are kept here and sync when you are back online."
+        />
+      }
     />
   )
 }
 
-export function WrongVariantPreview() {
-  return (
-    <Banner
-      variant="success"
-      title="Payment failed"
-      description="Your bank declined the charge."
-    />
-  )
+export function WholeAppPreview() {
+  return <Banner variant="warning" title="Your trial ends in 3 days" />
+}
+
+export function OneFormPreview() {
+  return <Banner variant="destructive" title="The card number is not valid" />
 }
 
 export function SingleBannerPreview() {
-  return (
-    <Banner
-      variant="destructive"
-      title="3 fields need your attention"
-      description="Check the email, phone and postcode fields."
-    />
-  )
+  return <Banner variant="destructive" title="We cannot reach the server" />
 }
 
 export function StackedBannersPreview() {
   return (
-    <div className="flex w-full flex-col gap-space-xs">
-      <Banner variant="destructive" description="Email is not valid." />
-      <Banner variant="destructive" description="Phone is required." />
-      <Banner variant="destructive" description="Postcode is not valid." />
+    <div className="flex w-full flex-col">
+      <Banner variant="destructive" title="We cannot reach the server" />
+      <Banner variant="warning" title="Your trial ends in 3 days" />
+      <Banner variant="info" title="New export format" />
     </div>
   )
 }

@@ -1,6 +1,7 @@
 import React from 'react'
 import { Banner } from '@ui/components/banner'
 import { Button } from '@ui/components/button'
+import { Callout } from '@ui/components/callout'
 import type { ElementVariant } from '@ui/components/_core/element-config'
 import { cn } from '@ui/utils/tailwind'
 import {
@@ -10,15 +11,17 @@ import {
 } from '@/utils/notices/notices'
 import { renderNoticeIcon } from '@/utils/notices/noticeIcons'
 import { NoticeLink } from './NoticeLink'
-import { toneVariant } from '@/blocks/notices/_utils/toneVariant'
+import { calloutVariant } from '@/blocks/notices/_utils/calloutVariant'
 
 const ACTION_VARIANTS: Record<
-  'solid' | 'outline',
+  'solid' | 'soft',
   Record<ResolvedAction['variant'], ElementVariant>
 > = {
   solid: { primary: 'light', secondary: 'outlineLight', link: 'ghost' },
-  outline: { primary: 'primary', secondary: 'outlineSecondary', link: 'ghost' },
+  soft: { primary: 'primary', secondary: 'outlineSecondary', link: 'ghost' },
 }
+
+const isBanner = (notice: ResolvedNotice) => notice.layout === 'banner'
 
 const linkClass = 'font-semibold underline underline-offset-2'
 
@@ -55,12 +58,8 @@ const renderMessage = (notice: ResolvedNotice) => {
 
 const renderActions = (notice: ResolvedNotice) => {
   if (!notice.actions.length) return undefined
-  const variants =
-    ACTION_VARIANTS[
-      notice.variant === 'solid' && notice.tone !== 'light'
-        ? 'solid'
-        : 'outline'
-    ]
+  const surface = isBanner(notice) && notice.tone !== 'light' ? 'solid' : 'soft'
+  const variants = ACTION_VARIANTS[surface]
   return (
     <div className="flex flex-wrap items-center gap-space-xs">
       {notice.actions.map(action => (
@@ -79,12 +78,14 @@ const renderActions = (notice: ResolvedNotice) => {
 
 export interface DocNoticeProps {
   notice: ResolvedNotice
+  fullWidth?: boolean
   onDismiss?: (id: string) => void
   className?: string
 }
 
 export const DocNotice: React.FC<DocNoticeProps> = ({
   notice,
+  fullWidth = false,
   onDismiss,
   className,
 }) => {
@@ -95,6 +96,17 @@ export const DocNotice: React.FC<DocNoticeProps> = ({
       </div>
     )
 
+  const content = {
+    icon: renderNoticeIcon(notice.icon) ?? false,
+    title: renderText(notice.title),
+    description: renderMessage(notice),
+    action: renderActions(notice),
+    closable: notice.closable,
+    onOpenChange: (isOpen: boolean) => {
+      if (!isOpen) onDismiss?.(notice.id)
+    },
+  }
+
   return (
     <div
       data-notice={notice.id}
@@ -103,20 +115,17 @@ export const DocNotice: React.FC<DocNoticeProps> = ({
         className
       )}
     >
-      <Banner
-        variant={toneVariant(notice.tone, notice.variant)}
-        fullWidth={notice.layout === 'banner'}
-        icon={renderNoticeIcon(notice.icon) ?? false}
-        title={renderText(notice.title)}
-        description={renderMessage(notice)}
-        truncate={notice.layout === 'compact'}
-        action={renderActions(notice)}
-        actionPlacement={notice.actionPlacement}
-        closable={notice.closable}
-        onOpenChange={isOpen => {
-          if (!isOpen) onDismiss?.(notice.id)
-        }}
-      />
+      {isBanner(notice) ? (
+        <Banner {...content} variant={notice.tone} rounded="md" />
+      ) : (
+        <Callout
+          {...content}
+          variant={calloutVariant(notice.tone, notice.variant)}
+          fullWidth={fullWidth}
+          truncate={notice.layout === 'compact'}
+          actionPlacement={notice.actionPlacement}
+        />
+      )}
     </div>
   )
 }

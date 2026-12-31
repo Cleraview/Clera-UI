@@ -1,13 +1,13 @@
 import { FiHeart } from 'react-icons/fi'
 import { AnimatedNumber, Animate } from '@/components/animate'
-import { Banner } from '@/components/banner'
+import { Callout } from '@/components/callout'
 import { Badge } from '@/components/badge'
 
 export function SavedNoticeScene() {
   return (
     <div className="mx-auto flex max-w-md flex-col gap-space-md">
       <Animate show appear={false} preset="slide-down">
-        <Banner
+        <Callout
           variant="success"
           title="Changes saved"
           description="Your profile is up to date."
@@ -42,7 +42,7 @@ export function LiveCountScene() {
 export function PurposefulMotionPreview() {
   return (
     <Animate show appear={false} preset="fade">
-      <Banner variant="success" description="Invite sent to james@acme.com." />
+      <Callout variant="success" description="Invite sent to james@acme.com." />
     </Animate>
   )
 }
@@ -50,7 +50,7 @@ export function PurposefulMotionPreview() {
 export function DecorativeMotionPreview() {
   return (
     <div className="flex flex-col items-center gap-space-xs">
-      <Banner variant="success" description="Invite sent to james@acme.com." />
+      <Callout variant="success" description="Invite sent to james@acme.com." />
       <span className="text-ds-body-sm text-ds-subtle">
         Bounces, spins and wobbles on a loop
       </span>

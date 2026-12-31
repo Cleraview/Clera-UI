@@ -7,11 +7,13 @@ import { useNotices } from '@/contexts/notices/NoticesContext'
 
 export interface NoticeSlotProps {
   placement: NoticePlacement
+  fullWidth?: boolean
   className?: string
 }
 
 export const NoticeSlot: React.FC<NoticeSlotProps> = ({
   placement,
+  fullWidth,
   className,
 }) => {
   const { notices, dismiss } = useNotices(placement)
@@ -22,7 +24,12 @@ export const NoticeSlot: React.FC<NoticeSlotProps> = ({
       className={cn('flex flex-col gap-space-sm', className)}
     >
       {notices.map(notice => (
-        <DocNotice key={notice.id} notice={notice} onDismiss={dismiss} />
+        <DocNotice
+          key={notice.id}
+          notice={notice}
+          fullWidth={fullWidth}
+          onDismiss={dismiss}
+        />
       ))}
     </div>
   )

@@ -5,7 +5,7 @@ export const LANDING_NOTICES: Record<string, NoticeInput[]> = {
     {
       id: 'changelog-unreleased',
       type: 'info',
-      variant: 'solid',
+      layout: 'banner',
       title: 'Not on npm yet',
       message:
         'Clera has not had its first public release. Upcoming lists the changes that ship with it, and any version below was prepared before publishing.',
@@ -15,7 +15,7 @@ export const LANDING_NOTICES: Record<string, NoticeInput[]> = {
     {
       id: 'getting-started-unreleased',
       type: 'info',
-      variant: 'solid',
+      layout: 'banner',
       title: 'Not on npm yet',
       message:
         'Clera has not had its first release, so the install step works once the packages are published. Until then you can try every component here in the docs.',
@@ -25,7 +25,7 @@ export const LANDING_NOTICES: Record<string, NoticeInput[]> = {
     {
       id: 'foundations-growing',
       type: 'info',
-      variant: 'solid',
+      layout: 'banner',
       title: 'More topics on the way',
       message:
         'Motion, iconography and grid guidance are still being written. The topics below are ready to use today.',

@@ -4,7 +4,7 @@ import type { ButtonHTMLAttributes, ReactNode } from 'react'
 import { Button } from '@/components/button'
 import { Tooltip } from '@/components/tooltip'
 
-interface BannerIconButtonProps extends Pick<
+interface MessageIconButtonProps extends Pick<
   ButtonHTMLAttributes<HTMLButtonElement>,
   | 'aria-expanded'
   | 'aria-controls'
@@ -19,13 +19,13 @@ interface BannerIconButtonProps extends Pick<
   slot: 'close' | 'toggle'
 }
 
-export const BannerIconButton = ({
+export const MessageIconButton = ({
   label,
   icon,
   tooltip,
   slot,
   ...buttonProps
-}: BannerIconButtonProps) => {
+}: MessageIconButtonProps) => {
   const button = (
     <Button
       {...buttonProps}

@@ -189,7 +189,7 @@ src/
 - Contexts and providers live in `src/contexts/<group>/` (`~/contexts/...` in the site, `@/contexts/...` in packages). A module that only stands in for a third party API (for example `apps/site/src/shims/storybook/blocks.tsx`) may re-export a context but does not define it.
 - Illustrations and image assets shared by the site and docs live in `@clera/assets` (`packages/assets`), not in `apps/site` or `packages/docs`. Live component previews and animated page scenes are page content and stay with their page.
 - Generic UI built for the site or docs goes in `@clera/ui`. The site keeps only content and site wiring.
-- Import a package's own files through its alias (`@/`, `~/` in the site, `@charts/` in charts), never with `../` chains. Files in the same folder or its subfolders use `./` (`./styles`, `./_utils`, `./BannerIconButton`), not the alias.
+- Import a package's own files through its alias (`@/`, `~/` in the site, `@charts/` in charts), never with `../` chains. Files in the same folder or its subfolders use `./` (`./styles`, `./_utils`, `./BannerIcon`), not the alias.
 - Import a folder through its `index.ts`, not the file inside it (`@/utils/tailwind`, not `@/utils/tailwind/tailwind`). `_utils/` folders get an `index.ts` that re-exports every helper, so they import in one line.
 
 ### Import order
@@ -198,7 +198,7 @@ Group imports in this order, one group after another:
 
 1. Packages: `react`, third party libraries, icons.
 2. Configs: shared config and constants, like `@/components/_core/element-config` or a feature's `./config`.
-3. Components: `@/components/...` and same-folder components like `./BannerIconButton`.
+3. Components: `@/components/...` and same-folder components like `./BannerIcon`.
 4. Hooks, utils and libs: `@/hooks/...`, `@/utils/...`, `./_hooks/...`, `./_utils`.
 5. Types: `import type { ... } from './types'`.
 6. Styles: `./styles` and any other styles module, always the very last import.
@@ -208,7 +208,7 @@ import { forwardRef } from 'react'
 import { RiCloseLine } from 'react-icons/ri'
 import { elementVariants } from '@/components/_core/element-config'
 import { Button } from '@/components/button'
-import { BannerIconButton } from './BannerIconButton'
+import { BannerIcon } from './BannerIcon'
 import { cn } from '@/utils/tailwind'
 import { resolveBannerRole } from './_utils'
 import type { BannerProps } from './types'
@@ -229,4 +229,5 @@ import { bannerStyles } from './styles'
 
 ## Writing conventions
 - Badges and alerts added to docs or site pages use solid variants (for example `variant="info"`, not `outlineInfo`), unless a solid one fails contrast on its surface.
+- `Banner` is for a message about the whole app or page, `Callout` for a message about one section, form or card. Both are built on `packages/ui/src/components/_core/message`. Docs notices follow the same split: page wide ones are a `Banner`, the rest a tinted `Callout`.
 - Prose in MDX docs and story descriptions must not use em dashes or semicolons.

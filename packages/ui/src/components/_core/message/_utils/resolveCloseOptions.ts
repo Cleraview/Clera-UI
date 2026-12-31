@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import type { BannerProps } from '@/components/banner/types'
+import type { MessageProps } from '@/components/_core/message/types'
 
 export const DEFAULT_CLOSE_LABEL = 'Close'
 
@@ -10,7 +10,7 @@ export interface ResolvedCloseOptions {
 }
 
 export const resolveCloseOptions = (
-  closable: BannerProps['closable']
+  closable: MessageProps['closable']
 ): ResolvedCloseOptions | null => {
   if (!closable) return null
   const options = closable === true ? {} : closable

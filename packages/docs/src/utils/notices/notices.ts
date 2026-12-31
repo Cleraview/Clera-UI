@@ -33,7 +33,7 @@ export type NoticePlacement =
 
 export type NoticeLayout = 'inline' | 'banner' | 'compact'
 
-export type NoticeVariant = 'solid' | 'outline'
+export type NoticeVariant = 'subtle' | 'outline'
 
 export interface NoticeLink {
   label: string
@@ -263,7 +263,7 @@ export const resolveNotices = (
         type,
         slot,
         layout,
-        variant: notice.variant ?? (layout === 'banner' ? 'solid' : 'outline'),
+        variant: notice.variant ?? 'subtle',
         tone: notice.tone ?? preset.tone,
         icon: notice.icon ?? type,
         title:

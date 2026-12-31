@@ -33,7 +33,7 @@ const union = (values: readonly string[]) =>
   values.map(value => `'${value}'`).join(' | ')
 
 const meta: Meta<typeof StatusHint> = {
-  title: 'Components/Status Hint',
+  title: 'Components/Message/Status Hint',
   component: StatusHint,
   parameters: {
     related: [
@@ -42,8 +42,8 @@ const meta: Meta<typeof StatusHint> = {
         text: 'For a short label with nothing more to say, use a {badge}.',
       },
       {
-        title: 'Components/Banner',
-        text: 'For a message people must not miss, use a {banner}.',
+        title: 'Components/Message/Callout',
+        text: 'For a message people must not miss, use a {callout}.',
       },
       {
         title: 'Components/Tooltip',
