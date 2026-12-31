@@ -1,0 +1,349 @@
+import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
+import * as AffixStories from "./Affix.stories"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { SaveBarScene, SideSummaryScene, SlimBarPreview, TallBarPreview } from "@/components/affix/__stories__/affixUsage"
+
+<Meta title="Components/Affix" of={AffixStories} />
+
+<DocTabs>
+# Affix
+
+Keeps something in view while the page scrolls, like a save bar or a summary.
+
+<DocTab id="examples" label="Examples">
+<DocsLayout>
+  <div>
+    ## **Basic**
+    Scroll the panel. The bar stays when it reaches the top, and a shadow and a thin line fade in while it is stuck. The line matters in dark mode, where a shadow is hard to see.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AffixStories.Default} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { Affix, Button } from '@clera/ui'
+
+          export const SettingsBar: FC = () => {
+            return (
+              <Affix className="bg-ds-elevation-surface p-3 transition-shadow duration-200 motion-reduce:transition-none data-stuck:shadow-ds-elevation-overlay data-stuck:ring-1 data-stuck:ring-(--border-color-ds-default)">
+                <Button size="sm">Save</Button>
+              </Affix>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Bottom**
+    With `side="bottom"` it waits at the bottom edge until its own place scrolls into view. This fits the actions at the end of a long form.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AffixStories.Bottom} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { Affix, Button } from '@clera/ui'
+
+          export const FormActions: FC = () => {
+            return (
+              <Affix side="bottom" className="bg-ds-elevation-surface p-3">
+                <Button size="sm">Save</Button>
+              </Affix>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Offset**
+    Use `offset` to leave room for a header that is always there. The number is in pixels.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AffixStories.Offset} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { Affix, Button } from '@clera/ui'
+
+          export const BarBelowHeader: FC = () => {
+            return (
+              <Affix offset={44} className="bg-ds-elevation-surface p-3">
+                <Button size="sm">Save</Button>
+              </Affix>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Stuck State**
+    Style the stuck state with `data-stuck:` classes. When the content has to change too, use `onStuckChange`.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AffixStories.StuckState} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import { useState, type FC } from 'react'
+          import { Affix, Badge } from '@clera/ui'
+
+          export const StuckBadge: FC = () => {
+            const [isStuck, setIsStuck] = useState(false)
+
+            return (
+              <Affix onStuckChange={setIsStuck} className="bg-ds-elevation-surface p-3">
+                <Badge variant={isStuck ? 'info' : 'light'}>{isStuck ? 'Stuck' : 'In place'}</Badge>
+              </Affix>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Stacked**
+    Scroll to the bottom and the headings pile up under each other. Give each one an `offset` as tall as the ones before it, and keep them all in the same parent, so none of them leaves early.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AffixStories.Stacked} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import { Fragment, type FC } from 'react'
+          import { Affix } from '@clera/ui'
+
+          const HEADING_HEIGHT = 40
+
+          const CHAPTERS = [
+            { title: 'Plan', text: 'Write down the goal.' },
+            { title: 'Design', text: 'Sketch two options.' },
+            { title: 'Build', text: 'Split the work.' },
+            { title: 'Test', text: 'Cover the main paths.' },
+            { title: 'Release', text: 'Write the notes.' },
+            { title: 'Learn', text: 'Collect feedback.' },
+          ]
+
+          export const ProjectGuide: FC = () => {
+            return (
+              <section>
+                {CHAPTERS.map(({ title, text }, index) => (
+                  <Fragment key={title}>
+                    <Affix
+                      offset={index * HEADING_HEIGHT}
+                      className="flex h-10 items-center bg-ds-elevation-surface-sunken px-4"
+                    >
+                      <h3>{title}</h3>
+                    </Affix>
+                    <p className="p-4">{text}</p>
+                  </Fragment>
+                ))}
+              </section>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "basic", label: "Basic" },
+        { id: "bottom", label: "Bottom" },
+        { id: "offset", label: "Offset" },
+        { id: "stuck-state", label: "Stuck State" },
+        { id: "stacked", label: "Stacked" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    ## **Import**
+
+    <DocInfo importStatement={`import { Affix } from '@clera/ui'`} sourcePath={`components/affix`} />
+
+    ## **API**
+
+    Every prop of the Affix component, with its type, default value and description. Other HTML attributes, like `id` and `data-*`, and a `ref` go to the element.
+    <PropsTable />
+
+    ## **Accessibility**
+
+    Affix only changes where its content sits, so screen readers and the Tab order are not affected. Here is what you need to provide.
+
+    -  **Hidden focus**: A stuck bar can cover the field someone tabs to. Set `scroll-padding` on the element that scrolls, with the height of the bar, so the browser stops before it.
+    -  **Small screens**: At high zoom a stuck bar takes up a large part of the screen. Keep it to one line, or turn it off with `disabled` when there is little height.
+    -  **Background**: Give it a solid background, so text that scrolls behind it does not mix with its own.
+    -  **Names**: Name the content yourself, for example with `aria-label` on a `Toolbar`.
+
+    <CodeBlock language="css" lineNumbers={false} code={`
+        html {
+          scroll-padding-top: 56px;
+        }
+      `} />
+
+    ## **FAQ**
+
+    #### **Why does it not stick?**
+
+    Most of the time an element around it has `overflow: hidden` or `overflow: auto`. It then sticks inside that element and not to the page. Remove the overflow, or use `overflow: clip`, which hides the same content and does not catch it.
+
+    #### **Why does it scroll away too early?**
+
+    It stays inside its parent, so it leaves when the parent ends. Move it up to an element that is as tall as the content it belongs to.
+
+    #### **Why does it not stick in a grid or a flex row?**
+
+    The row stretches it to the full height, so there is no room left to move. Add `self-start`.
+
+    <CodeBlock language="tsx" code={`
+        <Affix className="self-start">
+          <OrderSummary />
+        </Affix>
+      `} />
+
+    #### **How do I use another offset on small screens?**
+
+    Pass the offset as classes. They win over `offset`, and `data-stuck` follows them.
+
+    <CodeBlock language="tsx" code={`
+        <Affix className="top-14 md:top-20">
+          <Button>Save</Button>
+        </Affix>
+      `} />
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
+        { id: "api", label: "API" },
+        { id: "accessibility", label: "Accessibility" },
+        { id: "faq", label: "FAQ" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use an affix for something people need at any point of a long page.
+
+    -   The save and cancel buttons of a long form.
+    -   The actions for a document or a table.
+    -   A short summary next to a long list, like an order total.
+
+    ## **Where it fits**
+
+    ### **Save bar**
+
+    <UsageScene label="Settings" title="Save bar" description="The actions wait at the bottom of a long form, so nobody has to scroll to the end to save.">
+      <SaveBarScene />
+    </UsageScene>
+
+    ### **Side summary**
+
+    <UsageScene label="Guide" title="Side summary" description="A short summary stays next to the steps while people read them.">
+      <SideSummaryScene />
+    </UsageScene>
+
+    ## **When not to use**
+
+    -   A page that fits on one screen. There is nothing to keep in view.
+    -   A message that goes away on its own. Use `Toast`.
+    -   A button that floats over the page from anywhere. Use `fixed` in your own layout.
+
+    ## **Do and Don't**
+
+    ### **Keep it slim**
+
+    <DoDont>
+      <Do caption="Keep one line with the title and the main action.">
+        <SlimBarPreview />
+      </Do>
+      <Dont caption="Stick a whole header. It leaves little room for the content people came for.">
+        <TallBarPreview />
+      </Dont>
+    </DoDont>
+
+    ## **Guidelines**
+
+    ### **Behavior**
+
+    -   Use one stuck element per edge. Two of them cover each other unless you give the second an `offset`.
+    -   Stack only a few, and keep them short. Each one takes room away from the content.
+    -   Affix has no look of its own. Give it a background that differs from the page, or a line or shadow while it is stuck, so people see that content scrolls behind it.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "save-bar", label: "Save bar" },
+            { id: "side-summary", label: "Side summary" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "keep-it-slim", label: "Keep it slim" }
+          ]
+        },
+        {
+          id: "guidelines",
+          label: "Guidelines",
+          children: [
+            { id: "behavior", label: "Behavior" }
+          ]
+        }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={AffixStories.Checkout} height={600} />
+</DocTab>
+
+</DocTabs>
