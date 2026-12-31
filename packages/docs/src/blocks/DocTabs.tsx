@@ -155,7 +155,7 @@ export const DocTabs: React.FC<DocTabsProps> = ({
       const link = (event.target as Element | null)?.closest<HTMLAnchorElement>(
         'a[href^="#"]'
       )
-      if (!link || link.closest('nav[aria-label="Table of contents"]')) return
+      if (!link || link.closest('[data-doc-contents]')) return
       const match = resolveTab(link.getAttribute('href') ?? '', entries)
       if (!match?.heading || match.tab === active) return
       event.preventDefault()

@@ -38,20 +38,12 @@ export interface SectionProgress {
   progress: number
 }
 
-export const readProgress = (
-  tops: number[],
-  line: number,
+export const arrivalProgress = (
+  distanceToNext: number | null,
   zone: number
-): SectionProgress => {
-  let index = 0
-  for (let position = 0; position < tops.length; position++) {
-    if (tops[position] <= line) index = position
-  }
-  const next = tops[index + 1]
-  if (next === undefined || zone <= 0) return { index, progress: 0 }
-  const distance = next - line
-  const progress = distance >= zone ? 0 : 1 - distance / zone
-  return { index, progress: Math.min(1, Math.max(0, progress)) }
+) => {
+  if (distanceToNext === null || zone <= 0) return 0
+  return Math.min(1, Math.max(0, 1 - distanceToNext / zone))
 }
 
 export interface IndicatorGeometry {

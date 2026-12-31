@@ -1,0 +1,763 @@
+import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
+import * as ScrollSpyStories from "./ScrollSpy.stories"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { GuideWithSpy, LongLabelsPreview, ShortLabelsPreview } from "@/components/scroll-spy/__stories__/scrollSpyUsage"
+
+<Meta title="Components/Navigation/Scroll Spy" of={ScrollSpyStories} />
+
+<DocTabs>
+# Scroll Spy
+
+Links to the sections of a page, with the one you are reading highlighted.
+
+<DocTab id="examples" label="Examples">
+<DocsLayout>
+  <div>
+    ## **Basic**
+    Scroll the panel or click a link. The marker follows the section you are reading. It does not stick by itself, so wrap it in an `Affix`.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ScrollSpyStories.Default} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { Affix, ScrollSpy } from '@clera/ui'
+
+          const ITEMS = [
+            { id: 'overview', label: 'Overview' },
+            {
+              id: 'install',
+              label: 'Install',
+              children: [{ id: 'npm', label: 'With npm' }],
+            },
+            { id: 'roles', label: 'Roles' },
+          ]
+
+          export const GuideNav: FC = () => {
+            return (
+              <Affix offset={24} className="self-start">
+                <ScrollSpy items={ITEMS} />
+              </Affix>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **With Title**
+    Set `title` to show a heading above the links. It also names the list for screen readers.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ScrollSpyStories.WithTitle} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { ScrollSpy } from '@clera/ui'
+
+          const ITEMS = [
+            { id: 'overview', label: 'Overview' },
+            {
+              id: 'install',
+              label: 'Install',
+              children: [{ id: 'npm', label: 'With npm' }],
+            },
+            { id: 'roles', label: 'Roles' },
+          ]
+
+          export const GuideNav: FC = () => {
+            return (
+              <ScrollSpy title="Contents" items={ITEMS} />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Plain**
+    With `plain` there is no line, and only the color of the link changes.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ScrollSpyStories.Plain} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { ScrollSpy } from '@clera/ui'
+
+          const ITEMS = [
+            { id: 'overview', label: 'Overview' },
+            {
+              id: 'install',
+              label: 'Install',
+              children: [{ id: 'npm', label: 'With npm' }],
+            },
+            { id: 'roles', label: 'Roles' },
+          ]
+
+          export const GuideNav: FC = () => {
+            return (
+              <ScrollSpy variant="plain" items={ITEMS} />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Pill**
+    With `pill` a soft background slides behind the current name.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ScrollSpyStories.Pill} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { ScrollSpy } from '@clera/ui'
+
+          const ITEMS = [
+            { id: 'overview', label: 'Overview' },
+            {
+              id: 'install',
+              label: 'Install',
+              children: [{ id: 'npm', label: 'With npm' }],
+            },
+            { id: 'roles', label: 'Roles' },
+          ]
+
+          export const GuideNav: FC = () => {
+            return (
+              <ScrollSpy variant="pill" items={ITEMS} />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Progress**
+    With `progress` the line fills as people read. It moves with the scroll, not only when the section changes.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ScrollSpyStories.Progress} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { ScrollSpy } from '@clera/ui'
+
+          const ITEMS = [
+            { id: 'overview', label: 'Overview' },
+            {
+              id: 'install',
+              label: 'Install',
+              children: [{ id: 'npm', label: 'With npm' }],
+            },
+            { id: 'roles', label: 'Roles' },
+          ]
+
+          export const GuideNav: FC = () => {
+            return (
+              <ScrollSpy variant="progress" items={ITEMS} />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Ticks**
+    With `ticks` the list folds into one short line per section. Move the pointer over it, or press Tab, to see the names. It opens over the page, so the content does not move.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ScrollSpyStories.Ticks} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { Affix, ScrollSpy } from '@clera/ui'
+
+          const ITEMS = [
+            { id: 'overview', label: 'Overview' },
+            {
+              id: 'install',
+              label: 'Install',
+              children: [{ id: 'npm', label: 'With npm' }],
+            },
+            { id: 'roles', label: 'Roles' },
+          ]
+
+          export const GuideNav: FC = () => {
+            return (
+              <Affix offset={24} className="self-start">
+                <ScrollSpy
+                  variant="ticks"
+                  title="On this page"
+                  items={ITEMS}
+                />
+              </Affix>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Ticks at Start**
+    Set `align` to `start` when the list sits on the left. The names then open to the right.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ScrollSpyStories.TicksAtStart} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { Affix, ScrollSpy } from '@clera/ui'
+
+          const ITEMS = [
+            { id: 'overview', label: 'Overview' },
+            {
+              id: 'install',
+              label: 'Install',
+              children: [{ id: 'npm', label: 'With npm' }],
+            },
+            { id: 'roles', label: 'Roles' },
+          ]
+
+          export const GuideNav: FC = () => {
+            return (
+              <Affix offset={24} className="self-start">
+                <ScrollSpy
+                  variant="ticks"
+                  align="start"
+                  title="On this page"
+                  items={ITEMS}
+                />
+              </Affix>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Dots**
+    With `dots` the current dot stretches to the next one as its section comes near. The name shows on hover and on keyboard focus. Give an item an `indicator` class to change the color for that section.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ScrollSpyStories.Dots} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { Affix, ScrollSpy } from '@clera/ui'
+
+          const ITEMS = [
+            {
+              id: 'overview',
+              label: 'Overview',
+              classNames: { indicator: 'bg-ds-info-bold' },
+            },
+            {
+              id: 'install',
+              label: 'Install',
+              classNames: { indicator: 'bg-ds-orange-bold' },
+            },
+            { id: 'roles', label: 'Roles' },
+          ]
+
+          export const GuideNav: FC = () => {
+            return (
+              <Affix offset={24} className="self-start">
+                <ScrollSpy variant="dots" items={ITEMS} />
+              </Affix>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Bar**
+    With `bar` the names sit in a row, which works well on a phone. The row scrolls sideways to keep the current name in view. Set `offset` to the height of the bar, so headings stop below it.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ScrollSpyStories.Bar} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { Affix, ScrollSpy } from '@clera/ui'
+
+          const ITEMS = [
+            { id: 'overview', label: 'Overview' },
+            {
+              id: 'install',
+              label: 'Install',
+              children: [{ id: 'npm', label: 'With npm' }],
+            },
+            { id: 'roles', label: 'Roles' },
+          ]
+
+          export const GuideNav: FC = () => {
+            return (
+              <Affix>
+                <ScrollSpy
+                  variant="bar"
+                  offset={44}
+                  items={ITEMS}
+                  className="bg-ds-elevation-surface"
+                />
+              </Affix>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Custom Style**
+    Every part takes your classes. For the current link, use `aria-[current=location]:` classes.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ScrollSpyStories.CustomStyle} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { ScrollSpy } from '@clera/ui'
+
+          const ITEMS = [
+            { id: 'overview', label: 'Overview' },
+            {
+              id: 'install',
+              label: 'Install',
+              children: [{ id: 'npm', label: 'With npm' }],
+            },
+            { id: 'roles', label: 'Roles' },
+          ]
+
+          export const GuideNav: FC = () => {
+            return (
+              <ScrollSpy
+                items={ITEMS}
+                className="border-s-2"
+                classNames={{
+                  link: 'aria-[current=location]:text-ds-info',
+                  indicator: 'w-1 bg-ds-info-bold',
+                }}
+              />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Button Column**
+    Pass your own elements as children in place of `items`. Wrap each one in a `ScrollSpy.Item`, set `target` to the `id` of its section, and add `asChild` to use your element as the link. A `Button` turns into a real link by itself.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ScrollSpyStories.ButtonColumn} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { Button, ScrollSpy } from '@clera/ui'
+
+          const SECTIONS = [
+            { id: 'section-1', title: 'Section 1' },
+            { id: 'section-2', title: 'Section 2' },
+            { id: 'section-3', title: 'Section 3' },
+          ]
+
+          export const SectionButtons: FC = () => {
+            return (
+              <div className="flex gap-6">
+                <ScrollSpy className="flex w-36 shrink-0 flex-col gap-2">
+                  {SECTIONS.map(({ id, title }) => (
+                    <ScrollSpy.Item key={id} target={id} asChild>
+                      <Button
+                        variant="outlineSecondary"
+                        size="sm"
+                        className="aria-[current=location]:border-transparent aria-[current=location]:bg-ds-primary-bold aria-[current=location]:text-ds-inverse"
+                      >
+                        {title}
+                      </Button>
+                    </ScrollSpy.Item>
+                  ))}
+                </ScrollSpy>
+
+                <div
+                  role="region"
+                  aria-label="Sections"
+                  tabIndex={0}
+                  className="h-80 grow overflow-y-auto"
+                >
+                  {SECTIONS.map(({ id, title }) => (
+                    <section key={id}>
+                      <h3 id={id}>{title}</h3>
+                      <p>Your content</p>
+                    </section>
+                  ))}
+                </div>
+              </div>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Button Row**
+    The layout is yours too. Here the same buttons wrap in a row above the sections. The panel that scrolls is found for you.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ScrollSpyStories.ButtonRow} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { Button, ScrollSpy } from '@clera/ui'
+
+          const SECTIONS = [
+            { id: 'section-1', title: 'Section 1' },
+            { id: 'section-2', title: 'Section 2' },
+            { id: 'section-3', title: 'Section 3' },
+          ]
+
+          export const SectionButtons: FC = () => {
+            return (
+              <div className="flex flex-col gap-6">
+                <ScrollSpy className="flex flex-wrap gap-2">
+                  {SECTIONS.map(({ id, title }) => (
+                    <ScrollSpy.Item key={id} target={id} asChild>
+                      <Button
+                        variant="outlineSecondary"
+                        size="sm"
+                        className="aria-[current=location]:border-transparent aria-[current=location]:bg-ds-primary-bold aria-[current=location]:text-ds-inverse"
+                      >
+                        {title}
+                      </Button>
+                    </ScrollSpy.Item>
+                  ))}
+                </ScrollSpy>
+
+                <div
+                  role="region"
+                  aria-label="Sections"
+                  tabIndex={0}
+                  className="h-80 grow overflow-y-auto"
+                >
+                  {SECTIONS.map(({ id, title }) => (
+                    <section key={id}>
+                      <h3 id={id}>{title}</h3>
+                      <p>Your content</p>
+                    </section>
+                  ))}
+                </div>
+              </div>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Section Colors**
+    Give an item its own `classNames` to style only that section. The marker takes the `indicator` classes of the current one. Change how it moves with transition classes in `classNames`.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ScrollSpyStories.SectionColors} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { ScrollSpy } from '@clera/ui'
+
+          const ITEMS = [
+            {
+              id: 'overview',
+              label: 'Overview',
+              classNames: {
+                link: 'aria-[current=location]:text-ds-info',
+                indicator: 'bg-ds-info-bold',
+              },
+            },
+            {
+              id: 'install',
+              label: 'Install',
+              classNames: {
+                link: 'aria-[current=location]:text-ds-success',
+                indicator: 'bg-ds-success-bold',
+              },
+            },
+          ]
+
+          export const GuideNav: FC = () => {
+            return (
+              <ScrollSpy
+                items={ITEMS}
+                classNames={{
+                  indicator:
+                    'transition-[top,height,background-color] duration-500 ease-(--ease-ds-spring)',
+                }}
+              />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Own Design**
+    The [useScrollSpy](?path=/docs/hooks-layout-usescrollspy--docs) hook gives you the current section and a function to scroll to one, so you can draw anything you like.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ScrollSpyStories.OwnDesign} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { useScrollSpy } from '@clera/ui/hooks'
+
+          const SECTIONS = [
+            { id: 'overview', title: 'Overview' },
+            { id: 'install', title: 'Install' },
+            { id: 'roles', title: 'Roles' },
+          ]
+          const SECTION_IDS = SECTIONS.map(section => section.id)
+
+          export const SectionDots: FC = () => {
+            const { activeId, scrollToSection } = useScrollSpy(SECTION_IDS)
+
+            return (
+              <nav aria-label="Sections" className="flex flex-col">
+                {SECTIONS.map(({ id, title }) => (
+                  <button
+                    key={id}
+                    type="button"
+                    aria-label={title}
+                    aria-current={id === activeId ? 'location' : undefined}
+                    onClick={() => scrollToSection(id)}
+                    className="group flex size-6 items-center justify-center"
+                  >
+                    <span className="size-2 rounded-full bg-ds-neutral-bold group-aria-[current=location]:bg-ds-selected-bold" />
+                  </button>
+                ))}
+              </nav>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "basic", label: "Basic" },
+        { id: "with-title", label: "With Title" },
+        { id: "plain", label: "Plain" },
+        { id: "pill", label: "Pill" },
+        { id: "progress", label: "Progress" },
+        { id: "ticks", label: "Ticks" },
+        { id: "ticks-at-start", label: "Ticks at Start" },
+        { id: "dots", label: "Dots" },
+        { id: "bar", label: "Bar" },
+        { id: "custom-style", label: "Custom Style" },
+        { id: "button-column", label: "Button Column" },
+        { id: "button-row", label: "Button Row" },
+        { id: "section-colors", label: "Section Colors" },
+        { id: "own-design", label: "Own Design" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    ## **Import**
+
+    <DocInfo importStatement={`import { ScrollSpy } from '@clera/ui'`} sourcePath={`components/scroll-spy`} />
+
+    ## **API**
+
+    Every prop of the ScrollSpy component, with its type, default value and description. Other HTML attributes, like `id` and `data-*`, and a `ref` go to the `nav`.
+    <PropsTable />
+
+    #### **ScrollSpy.Item**
+
+    Connects your own element to a section. Other link attributes and a `ref` go to the link.
+    <PropsTable
+      argTypes={{
+        "target": {"description": "The `id` of the section.", "table": {"type": {"summary": "string"}, "defaultValue": {"summary": "required"}}},
+        "asChild": {"description": "Uses the child as the link in place of the built-in one. The child must render a link, like `Button` or an `a`.", "table": {"type": {"summary": "boolean"}, "defaultValue": {"summary": "false"}}},
+        "className": {"description": "Extra classes for the link. For the current one, use `aria-[current=location]:` classes.", "table": {"type": {"summary": "string"}, "defaultValue": {"summary": "undefined"}}},
+      }}
+    />
+
+    ## **Accessibility**
+
+    -  **Real links**: The list is a `nav` with links, so people can open one in a new tab or jump to it from the list of links in a screen reader.
+    -  **Current section**: The link of the section has `aria-current="location"`, so it does not depend on color alone.
+    -  **Focus**: A click moves keyboard focus to the section, so the next Tab continues from there.
+    -  **Motion**: Scrolling and the marker are instant for people who asked for less motion.
+    -  **Dots**: Every dot is a link with a name for screen readers. The name shows on hover and keyboard focus, and Escape hides it. For people who asked for less motion the dot jumps instead of stretching.
+    -  **Folded list**: With `ticks`, screen readers can read the names while the list is folded. It opens on keyboard focus, and Escape closes it. On a touch screen the first tap opens it and the next one goes to the section.
+
+    Here is what you need to provide.
+
+    -  **Headings**: Put the `id` on the heading of the section, so screen readers read it after the jump.
+    -  **Names**: Change `label` or `title` when the page is not in English, or when it has more than one list.
+    -  **Small screens**: Hide the list, or use the `bar` variant above the content, when there is no room next to the text.
+
+    ## **FAQ**
+
+    #### **Does it stick to the top by itself?**
+
+    No. Wrap it in an `Affix`, or use your own sticky layout.
+
+    #### **Which variant should I use?**
+
+    Keep `line` when people need to see the names at a glance. Use `ticks` or `dots` when there is little room beside the text, and `bar` on small screens.
+
+    #### **Why does a heading hide under my header after a click?**
+
+    Set `offset` to the height of the header. You can also set `scroll-margin-top` on your headings, which ScrollSpy respects.
+
+    #### **How do I make the marker follow the scroll?**
+
+    Use `onProgress` of the [useScrollSpy](?path=/docs/hooks-layout-usescrollspy--docs) hook. It tells you how far people are on the way to the next section, so you can stretch, move or fill anything with it. See the [Stretching Dots](?path=/docs/hooks-layout-usescrollspy--docs#stretching-dots) example.
+
+    #### **Does it work inside a panel that scrolls?**
+
+    Yes. It looks for the closest element around the first section that scrolls, and uses the page when there is none.
+
+    #### **Why are the last sections highlighted before they reach the top?**
+
+    At the end of the page there is nothing left to scroll, so short last sections can never reach the top. Over the last screenful each one takes its turn, and the last is highlighted when you reach the end.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
+        { id: "api", label: "API" },
+        { id: "accessibility", label: "Accessibility" },
+        { id: "faq", label: "FAQ" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use a scroll spy on a long page that people scan for one part.
+
+    -   Guides, documentation and help articles.
+    -   Policies and other long texts with many headings.
+    -   A settings page with several groups.
+
+    ## **Where it fits**
+
+    ### **Next to a guide**
+
+    <UsageScene label="Guide" title="Next to a guide" description="The list stays beside the text and shows where you are.">
+      <GuideWithSpy title="Contents" />
+    </UsageScene>
+
+    ## **When not to use**
+
+    -   A page with two or three short sections. People can see them all.
+    -   Links to other pages. Use `TreeNav` or `NavigationMenu`.
+    -   Content where only one part shows at a time. Use `Tabs`.
+
+    ## **Do and Don't**
+
+    ### **Keep labels short**
+
+    <DoDont>
+      <Do caption="Use the heading, or a shorter version of it.">
+        <ShortLabelsPreview />
+      </Do>
+      <Dont caption="Put whole sentences in the list. They wrap and are hard to scan.">
+        <LongLabelsPreview />
+      </Dont>
+    </DoDont>
+
+    ## **Guidelines**
+
+    ### **Content**
+
+    -   List the sections in the order they have on the page.
+    -   Stop at two levels. A third one makes the list as long as the page.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "next-to-a-guide", label: "Next to a guide" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "keep-labels-short", label: "Keep labels short" }
+          ]
+        },
+        {
+          id: "guidelines",
+          label: "Guidelines",
+          children: [
+            { id: "content", label: "Content" }
+          ]
+        }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={ScrollSpyStories.Default} />
+</DocTab>
+
+</DocTabs>

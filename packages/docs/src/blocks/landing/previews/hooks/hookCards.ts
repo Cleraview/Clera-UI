@@ -95,6 +95,24 @@ export const HOOK_CARDS: HookCard[] = [
     to: 'true',
   },
   {
+    name: 'useScrollSpy',
+    lines: [
+      [
+        ['k', 'const '],
+        ['v', '{ activeId } '],
+        ['p', '='],
+      ],
+      [
+        ['f', '  useScrollSpy'],
+        ['p', '('],
+        ['v', 'ids'],
+        ['p', ')'],
+      ],
+    ],
+    from: 'intro',
+    to: 'usage',
+  },
+  {
     name: 'useMediaQuery',
     lines: [
       [

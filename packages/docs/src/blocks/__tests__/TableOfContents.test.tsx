@@ -1,4 +1,4 @@
-import { act, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import { TableOfContents } from '../TableOfContents'
 
 const IDS = Array.from({ length: 30 }, (_, index) => `section-${index}`)
@@ -29,7 +29,7 @@ const setup = () => {
 
   render(<TableOfContents items={IDS.map(id => ({ id, label: id }))} />)
 
-  const nav = screen.getByRole('navigation', { name: 'Table of contents' })
+  const nav = screen.getByRole('navigation', { name: 'Contents' })
   Object.defineProperty(nav, 'clientHeight', { value: 200 })
   Object.defineProperty(nav, 'scrollHeight', { value: 1000 })
   nav.scrollTop = 0
@@ -43,7 +43,7 @@ const setup = () => {
     const offset = headingTops.get(id) ?? 0
     headingTops.forEach((top, key) => headingTops.set(key, top - offset))
     act(() => {
-      window.dispatchEvent(new Event('scroll'))
+      document.dispatchEvent(new Event('scroll'))
     })
   }
 
@@ -71,12 +71,12 @@ describe('blocks/TableOfContents', () => {
 
     scrollPageTo('section-20')
 
-    expect(screen.getByRole('link', { name: 'section-20' })).toHaveClass(
-      'text-ds-selected!'
+    expect(screen.getByRole('link', { name: 'section-20' })).toHaveAttribute(
+      'aria-current',
+      'location'
     )
     expect(nav.scrollTo).toHaveBeenLastCalledWith({
       top: 40 + 20 * 30 - 100 + 10,
-      behavior: 'smooth',
     })
   })
 
@@ -85,9 +85,22 @@ describe('blocks/TableOfContents', () => {
 
     scrollPageTo('section-2')
 
-    expect(screen.getByRole('link', { name: 'section-2' })).toHaveClass(
-      'text-ds-selected!'
+    expect(screen.getByRole('link', { name: 'section-2' })).toHaveAttribute(
+      'aria-current',
+      'location'
     )
     expect(nav.scrollTo).not.toHaveBeenCalled()
+  })
+  it('shares the clicked heading in the address', () => {
+    window.scrollTo = jest.fn() as never
+    setup()
+
+    fireEvent.click(screen.getByRole('link', { name: 'section-4' }))
+
+    expect(window.location.hash).toBe('#section-4')
+    expect(screen.getByRole('link', { name: 'section-4' })).toHaveAttribute(
+      'aria-current',
+      'location'
+    )
   })
 })

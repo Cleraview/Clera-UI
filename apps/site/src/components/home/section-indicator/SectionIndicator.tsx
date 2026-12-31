@@ -1,13 +1,17 @@
 'use client'
 
-import { forwardRef, useEffect, useRef } from 'react'
-import { useReducedMotion } from '@clera/ui/hooks'
+import { forwardRef, useCallback, useEffect, useRef } from 'react'
+import {
+  useReducedMotion,
+  useScrollSpy,
+  type ScrollSpyProgress,
+} from '@clera/ui/hooks'
 import { cn } from '@clera/ui/utils'
 import {
   PALETTE,
+  arrivalProgress,
   colorValue,
   indicatorGeometry,
-  readProgress,
   type SectionIndicatorColor,
 } from './_utils/geometry'
 import { styles } from './styles'
@@ -43,50 +47,44 @@ export const SectionIndicator = forwardRef<
     const colors = sections.map(
       (section, index) => section.color ?? PALETTE[index % PALETTE.length]
     )
-    const key = sections.map(section => section.target).join('|')
     const palette = colors.join('|')
+    const lastReading = useRef<ScrollSpyProgress | null>(null)
 
-    useEffect(() => {
-      const mark = indicator.current
-      if (!mark) return
-      const targets = key.split('|')
-      const tones = palette.split('|') as SectionIndicatorColor[]
-      let frame = 0
-      let pending = false
-
-      const update = () => {
-        pending = false
-        const tops = targets.map(
-          id =>
-            document.getElementById(id)?.getBoundingClientRect().top ??
-            Number.POSITIVE_INFINITY
+    const draw = useCallback(
+      (reading: ScrollSpyProgress) => {
+        lastReading.current = reading
+        const mark = indicator.current
+        if (!mark) return
+        const tones = palette.split('|') as SectionIndicatorColor[]
+        const progress = arrivalProgress(
+          reading.distanceToNext,
+          window.innerHeight * zone
         )
-        const height = window.innerHeight
-        const progress = readProgress(tops, height * line, height * zone)
-        const geometry = indicatorGeometry(progress, PITCH, DOT, !reduced)
-        mark.style.top = `${geometry.top}px`
-        mark.style.height = `${geometry.height}px`
+        const { top, height, index } = indicatorGeometry(
+          { index: reading.index, progress },
+          PITCH,
+          DOT,
+          !reduced
+        )
+        mark.style.top = `${top}px`
+        mark.style.height = `${height}px`
         mark.style.setProperty(
           '--section-indicator-color',
-          colorValue(tones[geometry.index])
+          colorValue(tones[index])
         )
-        mark.dataset.index = String(geometry.index)
-      }
-      const schedule = () => {
-        if (pending) return
-        pending = true
-        frame = requestAnimationFrame(update)
-      }
+        mark.dataset.index = String(index)
+      },
+      [palette, zone, reduced]
+    )
 
-      update()
-      window.addEventListener('scroll', schedule, { passive: true })
-      window.addEventListener('resize', schedule)
-      return () => {
-        cancelAnimationFrame(frame)
-        window.removeEventListener('scroll', schedule)
-        window.removeEventListener('resize', schedule)
-      }
-    }, [key, palette, line, zone, reduced])
+    useScrollSpy(
+      sections.map(section => section.target),
+      { offset: `${line * 100}%`, onProgress: draw }
+    )
+
+    useEffect(() => {
+      if (lastReading.current) draw(lastReading.current)
+    }, [draw])
 
     return (
       <div

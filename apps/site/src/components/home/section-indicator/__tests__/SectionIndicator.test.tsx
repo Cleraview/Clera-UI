@@ -1,6 +1,6 @@
 import { act, render, screen } from '@testing-library/react'
 import { SectionIndicator } from '../SectionIndicator'
-import { indicatorGeometry, readProgress } from '../_utils/geometry'
+import { arrivalProgress, indicatorGeometry } from '../_utils/geometry'
 
 const setReducedMotion = (reduced: boolean) => {
   window.matchMedia = jest.fn((query: string) => ({
@@ -41,9 +41,13 @@ const mark = () => screen.getByTestId('section-indicator-mark')
 beforeEach(() => {
   setReducedMotion(false)
   window.innerHeight = 1000
+  Object.defineProperty(document.documentElement, 'clientHeight', {
+    configurable: true,
+    value: 1000,
+  })
   window.requestAnimationFrame = (callback: FrameRequestCallback) => {
     callback(0)
-    return 1
+    return 0
   }
 })
 
@@ -55,7 +59,7 @@ afterEach(() => {
 const scrollTo = (tops: number[]) => {
   placeSections(tops)
   act(() => {
-    window.dispatchEvent(new Event('scroll'))
+    document.dispatchEvent(new Event('scroll'))
   })
 }
 
@@ -101,19 +105,11 @@ describe('components/SectionIndicator', () => {
 })
 
 describe('components/SectionIndicator geometry', () => {
-  it('reads the active section and how far the next one has come', () => {
-    expect(readProgress([-500, 200, 900], 500, 300)).toEqual({
-      index: 1,
-      progress: 0,
-    })
-    expect(readProgress([-500, 200, 650], 500, 300)).toEqual({
-      index: 1,
-      progress: 0.5,
-    })
-    expect(readProgress([600, 1200], 500, 300)).toEqual({
-      index: 0,
-      progress: 0,
-    })
+  it('reads how far the next section has come', () => {
+    expect(arrivalProgress(700, 300)).toBe(0)
+    expect(arrivalProgress(150, 300)).toBe(0.5)
+    expect(arrivalProgress(0, 300)).toBe(1)
+    expect(arrivalProgress(null, 300)).toBe(0)
   })
 
   it('grows down to the next dot, then pulls the top along', () => {

@@ -1,0 +1,195 @@
+import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import * as ScrollSpyStories from "./useScrollSpy.stories"
+import { Canvas, CodeBlock, DocInfo, DocsLayout, PropsTable, TableOfContents } from "@clera/docs"
+
+<Meta title="Hooks/Layout/useScrollSpy" of={ScrollSpyStories} />
+
+<DocsLayout>
+  <div>
+    # useScrollSpy
+
+    Tells you which section of a page people are reading, and scrolls to one.
+    <DocInfo
+      importStatement={`import { useScrollSpy } from '@clera/ui/hooks'`}
+      sourcePath={`hooks/layout/use-scroll-spy`}
+    />
+
+    ## **Purpose and Context**
+
+    Use it when [Scroll Spy](?path=/docs/components-navigation-scroll-spy--docs) does not have the look you need, like dots at the side, tabs at the top or a progress list.
+
+    -   **Page or panel**: It finds the element that scrolls around the first section, and uses the page when there is none.
+    -   **Steady after a click**: The section you scroll to stays current until people scroll again.
+    -   **Short last sections**: Sections that cannot reach the top still take their turn over the last screenful, and the last one is current at the end.
+    -   **On the server**: `activeId` is `null` until the page is in the browser.
+
+    ## **Usage**
+
+    <CodeBlock code={`
+      import type { FC } from 'react'
+      import { useScrollSpy } from '@clera/ui/hooks'
+
+      const SECTION_IDS = ['overview', 'install', 'roles']
+
+      const SectionNav: FC = () => {
+        const { activeId, scrollToSection } = useScrollSpy(SECTION_IDS, { offset: 64 })
+
+        return (
+          <nav aria-label="Sections">
+            {SECTION_IDS.map(id => (
+              <button
+                key={id}
+                type="button"
+                aria-current={id === activeId ? 'location' : undefined}
+                onClick={() => scrollToSection(id)}
+              >
+                {id}
+              </button>
+            ))}
+          </nav>
+        )
+      }
+    `} />
+
+    ## **Examples**
+
+    ### **Default**
+
+    Scroll the panel or click a dot.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ScrollSpyStories.Default} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          const { activeId, scrollToSection } = useScrollSpy(['overview', 'install', 'roles'])
+
+          <button
+            type="button"
+            aria-label="Install"
+            aria-current={activeId === 'install' ? 'location' : undefined}
+            onClick={() => scrollToSection('install')}
+          />
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ### **Stretching Dots**
+
+    `onProgress` runs on each frame while people scroll and does not render your component again. Here the dot stretches to the next one, changes color, then lets go of the last one. It jumps instead for people who asked for less motion.
+
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ScrollSpyStories.StretchingDots} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import { useRef } from 'react'
+          import type { FC } from 'react'
+          import { useReducedMotion, useScrollSpy } from '@clera/ui/hooks'
+
+          const SECTIONS = [
+            { id: 'overview', title: 'Overview', color: 'info' },
+            { id: 'install', title: 'Install', color: 'orange' },
+            { id: 'roles', title: 'Roles', color: 'discovery' },
+          ]
+          const SECTION_IDS = SECTIONS.map(section => section.id)
+          const DOT_SIZE = 12
+          const DOT_STEP = 36
+          const STRETCH_START = 0.6
+
+          const readStretch = (progress: number, isReducedMotion: boolean) => {
+            const pull = Math.max(0, (progress - STRETCH_START) / (1 - STRETCH_START))
+            if (isReducedMotion) return { head: Math.round(pull), tail: Math.round(pull) }
+            return { head: Math.min(1, pull * 2), tail: Math.max(0, pull * 2 - 1) }
+          }
+
+          export const SectionDots: FC = () => {
+            const isReducedMotion = useReducedMotion()
+            const markerRef = useRef<HTMLSpanElement>(null)
+            const { activeId, scrollToSection } = useScrollSpy(SECTION_IDS, {
+              onProgress: ({ index, progress }) => {
+                const marker = markerRef.current
+                if (!marker) return
+                const { head, tail } = readStretch(progress, isReducedMotion)
+                const { color } = SECTIONS[head === 1 ? index + 1 : index]
+                marker.style.top = (index + tail) * DOT_STEP + 'px'
+                marker.style.height = DOT_SIZE + (head - tail) * DOT_STEP + 'px'
+                marker.style.backgroundColor = 'var(--background-color-ds-' + color + '-bold)'
+              },
+            })
+
+            return (
+              <nav aria-label="Sections" className="relative flex flex-col gap-3">
+                {SECTIONS.map(({ id, title }) => (
+                  <button
+                    key={id}
+                    type="button"
+                    aria-label={title}
+                    aria-current={id === activeId ? 'location' : undefined}
+                    onClick={() => scrollToSection(id)}
+                    className="flex size-6 items-center justify-center"
+                  >
+                    <span className="size-3 rounded-full bg-(--border-color-ds-input)" />
+                  </button>
+                ))}
+                <span aria-hidden className="pointer-events-none absolute inset-1.5">
+                  <span
+                    ref={markerRef}
+                    className="absolute w-3 rounded-full transition-colors duration-300"
+                  />
+                </span>
+              </nav>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **API**
+
+    <CodeBlock code={`
+      useScrollSpy(ids: string[], options?: UseScrollSpyOptions): UseScrollSpyResult
+    `} />
+
+    #### **Options**
+
+    <PropsTable
+      argTypes={{
+        "offset": {"description": "Height of a header that covers the top, in pixels or as a part of the height like `50%`. `scroll-margin-top` and `scroll-padding-top` in your CSS are respected without it.", "table": {"type": {"summary": "number | `${number}%`"}, "defaultValue": {"summary": "0"}}},
+        "onActiveChange": {"description": "Runs with the `id` of the section when it changes.", "table": {"type": {"summary": "(id: string) => void"}}},
+        "onProgress": {"description": "Runs on each scroll frame. `index` is the section people are in and `progress` goes from 0 to 1 on the way to the next one. `distanceToNext` is the same way in pixels, or `null` when there is no next section or right after a jump.", "table": {"type": {"summary": "(progress: ScrollSpyProgress) => void"}}},
+      }}
+    />
+
+    #### **Returns**
+
+    <PropsTable
+      argTypes={{
+        "activeId": {"description": "The `id` of the current section, or `null` when none of them is on the page.", "table": {"type": {"summary": "string | null"}}},
+        "scrollToSection": {"description": "Scrolls to a section and moves keyboard focus to it. The scroll is instant for people who asked for less motion.", "table": {"type": {"summary": "(id: string) => void"}}},
+      }}
+    />
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "purpose-and-context", label: "Purpose and Context" },
+        { id: "usage", label: "Usage" },
+        {
+          id: "examples",
+          label: "Examples",
+          children: [
+            { id: "default", label: "Default" },
+            { id: "stretching-dots", label: "Stretching Dots" }
+          ]
+        },
+        { id: "api", label: "API" }
+      ]}
+    />
+  </div>
+</DocsLayout>
