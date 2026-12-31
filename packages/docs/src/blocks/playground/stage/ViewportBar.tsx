@@ -74,7 +74,7 @@ export const ViewportBar: React.FC<ViewportBarProps> = ({
         value={viewport.width}
         onCommit={width => resize({ width })}
       />
-      <span aria-hidden="true" className="text-label-sm text-ds-subtle">
+      <span aria-hidden="true" className="text-ds-label-sm text-ds-subtle">
         ×
       </span>
       <ViewportSizeInput

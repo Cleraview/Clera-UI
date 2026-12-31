@@ -13,7 +13,7 @@ export const TabsPreview: React.FC = () => (
           <span
             key={tab}
             className={cn(
-              '-mb-px border-b-2 pb-1 text-label-xs font-semibold',
+              '-mb-px border-b-2 pb-1 text-ds-label-xs font-semibold',
               index === 0
                 ? 'border-(--border-color-ds-selected) text-ds-default'
                 : 'border-transparent text-ds-subtle'

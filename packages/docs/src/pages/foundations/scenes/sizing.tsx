@@ -26,7 +26,7 @@ export const ControlAnatomyScene: React.FC = () => (
           side="right"
           length={60}
           gap={6}
-          label="text-label-md · 20px line"
+          label="text-ds-label-md · 20px line"
         />
       </div>
       <div className={cn('relative h-[15px]', pad)}>
@@ -40,7 +40,7 @@ export const ControlAnatomyScene: React.FC = () => (
       <Button size="md" icon={<FiPlus aria-hidden />}>
         New
       </Button>
-      <span className="self-center text-body-sm text-ds-subtle">
+      <span className="self-center text-ds-body-sm text-ds-subtle">
         Actual size
       </span>
     </div>
@@ -56,7 +56,7 @@ export const SizeRowScene: React.FC = () => (
       {sizes.map((size, index) => (
         <div key={size} className="flex flex-col items-center gap-space-sm">
           <Button size={size}>Export</Button>
-          <span className="text-label-md">{size}</span>
+          <span className="text-ds-label-md">{size}</span>
           <span className="font-mono text-[11px] text-ds-subtle">
             {heights[index]}px
           </span>
@@ -81,7 +81,7 @@ export const IconSizesScene: React.FC = () => (
             </Button>
           </Anchor>
           <TokenPill>{['size-3.5', 'size-4', 'size-4.5'][index]}</TokenPill>
-          <span className="text-body-sm text-ds-subtle">
+          <span className="text-ds-body-sm text-ds-subtle">
             {
               [
                 '14px icon, 12px text',
@@ -102,14 +102,14 @@ const target =
 export const TargetSizeScene: React.FC = () => (
   <SceneCanvas height={280}>
     <div className="absolute top-[56px] left-[190px] flex w-[400px] flex-col gap-space-md rounded-lg border border-ds-default bg-ds-elevation-surface p-space-md">
-      <label className="relative flex items-center gap-space-sm text-body-md">
+      <label className="relative flex items-center gap-space-sm text-ds-body-md">
         <span className="size-4 rounded-sm border border-ds-input bg-ds-input" />
         Email me when an invoice is paid
         <span className={cn(target, '-inset-x-1 -inset-y-1')} />
         <Marker side="left" length={40} gap={10} label="Label is clickable" />
       </label>
       <div className="flex items-center justify-between border-t border-ds-default pt-space-sm">
-        <span className="text-body-md">Seats</span>
+        <span className="text-ds-body-md">Seats</span>
         <span className="flex items-center gap-2">
           {[FiFilter, FiTrash2].map((Icon, index) => (
             <span
@@ -147,7 +147,7 @@ const DenseTable: React.FC<{ dense: boolean; title: string }> = ({
           key={name}
           className={cn(
             'flex items-center justify-between px-space-sm',
-            dense ? 'h-8 text-body-sm' : 'h-12 text-body-md',
+            dense ? 'h-8 text-ds-body-sm' : 'h-12 text-ds-body-md',
             index < people.length - 1 && 'border-b border-ds-default'
           )}
         >

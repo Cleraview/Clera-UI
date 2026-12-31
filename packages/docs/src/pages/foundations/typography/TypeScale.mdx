@@ -25,7 +25,7 @@ The font sizes every text style is built from, and how to resize them all at onc
 
     ## **One base size**
 
-    Every font size and line height is calculated from one CSS variable, `--font-size-base`. It defaults to `0.875rem`, which is 14px. That is the size of `text-body-md` and `text-label-md`, the text most components use.
+    Every font size and line height is calculated from one CSS variable, `--font-size-base`. It defaults to `0.875rem`, which is 14px. That is the size of `text-ds-body-md` and `text-ds-label-md`, the text most components use.
 
     Every other step is a ratio of the base. When the base changes, the smallest and largest steps move together, so headings stay larger than body text at any base.
 
@@ -34,7 +34,7 @@ The font sizes every text style is built from, and how to resize them all at onc
     Set the variable after importing the styles to resize the whole app.
 
     <CodeBlock language="css" code={`
-    @import '@clera/ui/styles/globals.css';
+    @import '@clera/ui/styles.css';
 
     :root {
       --font-size-base: 1rem;

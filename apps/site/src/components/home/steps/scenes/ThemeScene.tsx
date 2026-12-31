@@ -112,7 +112,7 @@ const AppView: React.FC<{
     <AppSidebar active={3} />
     <div className="flex min-w-0 flex-1 flex-col">
       <div className="flex items-center justify-between gap-space-md border-b border-ds-default px-space-md py-space-sm sm:px-space-lg">
-        <p className="text-heading-md">Settings</p>
+        <p className="text-ds-heading-md">Settings</p>
         <span
           data-demo-target="theme"
           className="flex size-8 items-center justify-center rounded-full border border-ds-default text-ds-subtle sm:mr-10"
@@ -126,7 +126,7 @@ const AppView: React.FC<{
       </div>
       <div className="flex flex-col gap-space-sm p-space-md sm:gap-space-lg sm:p-space-lg">
         <div className="flex items-center justify-between gap-space-md sm:pr-10">
-          <p className="text-heading-sm">Notifications</p>
+          <p className="text-ds-heading-sm">Notifications</p>
           {state.saved && (
             <Badge
               variant="success"
@@ -150,7 +150,7 @@ const AppView: React.FC<{
           </div>
         </div>
         <div className="flex flex-col items-start gap-space-xs sm:flex-row sm:flex-wrap sm:items-center">
-          <span className="text-label-sm text-ds-subtle sm:mr-space-xs">
+          <span className="text-ds-label-sm text-ds-subtle sm:mr-space-xs">
             Accent
           </span>
           {TOKENS.map(token => (
@@ -164,7 +164,7 @@ const AppView: React.FC<{
                     : undefined
               }
               className={cn(
-                'flex items-center gap-space-xs rounded-full border px-space-sm py-1 font-(family-name:--font-code) text-label-sm transition-colors',
+                'flex items-center gap-space-xs rounded-full border px-space-sm py-1 font-(family-name:--font-code) text-ds-label-sm transition-colors',
                 state.accent && token.name === 'success'
                   ? 'border-ds-success bg-ds-success text-ds-success'
                   : 'border-ds-default text-ds-subtle'

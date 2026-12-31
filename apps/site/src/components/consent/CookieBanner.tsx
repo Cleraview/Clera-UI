@@ -18,11 +18,11 @@ export const CookieBanner: React.FC = () => {
         <div className="flex-1">
           <h2
             id="cookie-banner-title"
-            className="text-label-lg font-semibold text-ds-default"
+            className="text-ds-label-lg font-semibold text-ds-default"
           >
             Cookies on Clera UI
           </h2>
-          <p className="mt-space-xs text-body-sm text-ds-subtle">
+          <p className="mt-space-xs text-ds-body-sm text-ds-subtle">
             We use one necessary cookie to remember this choice. With your
             permission we also use Google Analytics to see which pages help
             people most. You can change this any time from Cookie settings in

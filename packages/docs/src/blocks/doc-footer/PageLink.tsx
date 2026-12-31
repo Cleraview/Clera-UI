@@ -28,10 +28,12 @@ export const PageLink: React.FC<PageLinkProps> = ({ direction, entry }) => {
         'max-sm:rounded-lg max-sm:border max-sm:border-ds-default max-sm:p-space-md max-sm:hover:bg-ds-neutral-subtle-hovered'
       )}
     >
-      <span className="text-label-sm text-ds-subtle">{LABELS[direction]}</span>
+      <span className="text-ds-label-sm text-ds-subtle">
+        {LABELS[direction]}
+      </span>
       <span
         className={cn(
-          'flex max-w-full items-start gap-space-xs text-label-lg font-semibold text-ds-default',
+          'flex max-w-full items-start gap-space-xs text-ds-label-lg font-semibold text-ds-default',
           isNext && 'flex-row-reverse'
         )}
       >

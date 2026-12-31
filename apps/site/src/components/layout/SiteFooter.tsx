@@ -62,7 +62,7 @@ const COLUMNS: FooterColumn[] = [
 ]
 
 const LINK = cn(
-  'rounded-sm text-body-md text-ds-subtle decoration-from-font underline-offset-4 transition-colors hover:text-ds-default hover:underline',
+  'rounded-sm text-ds-body-md text-ds-subtle decoration-from-font underline-offset-4 transition-colors hover:text-ds-default hover:underline',
   focusRing
 )
 
@@ -81,7 +81,7 @@ const Brand: React.FC<FooterProps> = ({ docs }) => (
     </Link>
     {!docs && (
       <>
-        <p className="max-w-xs text-body-md text-ds-subtle">
+        <p className="max-w-xs text-ds-body-md text-ds-subtle">
           Accessible React components, charts and design tokens for light and
           dark.
         </p>
@@ -111,7 +111,7 @@ const Columns: React.FC<FooterProps> = ({ docs }) => (
   >
     {COLUMNS.map(column => (
       <div key={column.title}>
-        <h2 className="text-label-md font-semibold whitespace-nowrap text-ds-default">
+        <h2 className="text-ds-label-md font-semibold whitespace-nowrap text-ds-default">
           {column.title}
         </h2>
         <ul className="mt-space-md flex list-none flex-col gap-space-sm">
@@ -122,7 +122,7 @@ const Columns: React.FC<FooterProps> = ({ docs }) => (
                   {link.label}
                 </Link>
               ) : (
-                <span className="inline-flex items-center gap-space-xs text-body-md text-ds-subtlest">
+                <span className="inline-flex items-center gap-space-xs text-ds-body-md text-ds-subtlest">
                   {link.label}
                   <ComingSoonBadge variant={docs ? 'info' : undefined} />
                 </span>
@@ -151,7 +151,7 @@ export const SiteFooter: React.FC<FooterProps> = ({ docs }) => (
       </div>
       <div
         className={cn(
-          'flex flex-col gap-space-xs border-t border-ds-default py-space-lg text-body-sm text-ds-subtle',
+          'flex flex-col gap-space-xs border-t border-ds-default py-space-lg text-ds-body-sm text-ds-subtle',
           docs
             ? 'sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-space-lg'
             : 'sm:flex-row sm:items-center sm:justify-between'
@@ -165,7 +165,7 @@ export const SiteFooter: React.FC<FooterProps> = ({ docs }) => (
           <CookieSettingsButton
             className={cn(
               LINK,
-              'cursor-pointer text-body-sm hover:no-underline'
+              'cursor-pointer text-ds-body-sm hover:no-underline'
             )}
           />
           <p>Released under the MIT License.</p>

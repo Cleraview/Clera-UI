@@ -292,7 +292,7 @@ export const Variants: Story = {
     <div className="flex flex-col gap-space-xl">
       {(['outline', 'separated', 'filled', 'ghost'] as const).map(variant => (
         <div key={variant} className="flex flex-col gap-space-sm">
-          <span className="text-label-md font-semibold text-ds-subtle">
+          <span className="text-ds-label-md font-semibold text-ds-subtle">
             {variant}
           </span>
           <Accordion
@@ -345,7 +345,7 @@ export const Sizes: Story = {
     <div className="flex flex-col gap-space-xl">
       {(['sm', 'md', 'lg'] as const).map(size => (
         <div key={size} className="flex flex-col gap-space-sm">
-          <span className="text-label-md font-semibold text-ds-subtle">
+          <span className="text-ds-label-md font-semibold text-ds-subtle">
             {size}
           </span>
           <Accordion {...args} size={size} items={FAQ_ITEMS.slice(0, 2)} />
@@ -480,8 +480,8 @@ export const CustomSections: Story = {
     defaultValue: 'billing',
     classNames: {
       item: 'bg-ds-elevation-surface-sunken',
-      title: 'text-heading-xs',
-      content: 'text-body-sm text-ds-subtle',
+      title: 'text-ds-heading-sm',
+      content: 'text-ds-body-sm text-ds-subtle',
     },
   },
   parameters: {

@@ -6,7 +6,7 @@ import { Switch } from '@/components/form/switch'
 export function TermsScene() {
   return (
     <div className="mx-auto flex max-w-sm flex-col gap-space-md rounded-md border border-ds-default p-space-lg">
-      <span className="text-heading-sm font-semibold text-ds-default">
+      <span className="text-ds-heading-sm font-semibold text-ds-default">
         Almost done
       </span>
       <Checkbox label="I agree to the terms of service" checked />
@@ -19,7 +19,7 @@ export function TermsScene() {
 export function NotificationsScene() {
   return (
     <div className="mx-auto flex max-w-sm flex-col gap-space-sm rounded-md border border-ds-default p-space-lg">
-      <span className="text-label-md font-semibold text-ds-default">
+      <span className="text-ds-label-md font-semibold text-ds-default">
         Email me when
       </span>
       <CheckboxGroup

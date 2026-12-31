@@ -24,7 +24,7 @@ export const ReleasesPanel: React.FC<ReleasesPanelProps> = ({
 
   if (!releases.length)
     return (
-      <p className="m-0 text-body-md text-ds-subtle">
+      <p className="m-0 text-ds-body-md text-ds-subtle">
         No releases have been published yet.
       </p>
     )
@@ -39,7 +39,7 @@ export const ReleasesPanel: React.FC<ReleasesPanelProps> = ({
         >
           <h2
             id={`changelog-${year}`}
-            className="m-0 text-heading-lg font-semibold text-ds-default"
+            className="m-0 text-ds-heading-lg font-semibold text-ds-default"
           >
             {year}
           </h2>

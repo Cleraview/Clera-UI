@@ -82,11 +82,11 @@ const Tooltip: React.FC<{
   rows: [string, string, string][]
 }> = ({ title, rows }) => (
   <div className="pointer-events-none rounded-md border border-ds-default bg-ds-elevation-surface px-space-sm py-space-xs whitespace-nowrap shadow-ds-elevation-overlay motion-safe:animate-ds-fade-in">
-    <p className="text-label-sm font-semibold text-ds-default">{title}</p>
+    <p className="text-ds-label-sm font-semibold text-ds-default">{title}</p>
     {rows.map(([name, value, color]) => (
       <p
         key={name}
-        className="flex items-center gap-space-xs text-label-sm text-ds-subtle"
+        className="flex items-center gap-space-xs text-ds-label-sm text-ds-subtle"
       >
         <span className="size-2 rounded-full" style={{ background: color }} />
         {name}
@@ -242,10 +242,10 @@ const DonutChart: React.FC<{ hover: number | null }> = ({ hover }) => {
           })}
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <p className="text-heading-lg text-ds-default">
+          <p className="text-ds-heading-lg text-ds-default">
             {hover !== null ? `${SHARE[hover].value}%` : '12.4k'}
           </p>
-          <p className="text-label-sm text-ds-subtle">
+          <p className="text-ds-label-sm text-ds-subtle">
             {hover !== null ? SHARE[hover].name : 'Visits'}
           </p>
         </div>
@@ -255,7 +255,7 @@ const DonutChart: React.FC<{ hover: number | null }> = ({ hover }) => {
           <li
             key={slice.name}
             className={cn(
-              'flex items-center gap-space-xs text-label-md transition-colors',
+              'flex items-center gap-space-xs text-ds-label-md transition-colors',
               hover === index ? 'text-ds-default' : 'text-ds-subtle'
             )}
           >
@@ -291,8 +291,8 @@ export const ChartsScene: React.FC<SceneProps> = ({ running }) => {
         <WindowBar title="Analytics" icon={FiBarChart2} />
         <div className="flex items-center justify-between gap-space-md px-space-md pt-space-md sm:px-space-lg">
           <div>
-            <p className="text-label-sm text-ds-subtle">{TITLES[state.type]}</p>
-            <p className="text-heading-xl text-ds-default">$482k</p>
+            <p className="text-ds-label-sm text-ds-subtle">{TITLES[state.type]}</p>
+            <p className="text-ds-heading-xl text-ds-default">$482k</p>
           </div>
           <div className="flex rounded-md bg-ds-elevation-surface-sunken p-0.5">
             {TABS.map(tab => (
@@ -300,7 +300,7 @@ export const ChartsScene: React.FC<SceneProps> = ({ running }) => {
                 key={tab.type}
                 data-demo-target={`tab-${tab.type}`}
                 className={cn(
-                  'flex items-center gap-1 rounded-sm px-space-sm py-1 text-label-sm transition-colors',
+                  'flex items-center gap-1 rounded-sm px-space-sm py-1 text-ds-label-sm transition-colors',
                   state.type === tab.type
                     ? 'bg-ds-elevation-surface text-ds-default shadow-sm'
                     : 'text-ds-subtle'
@@ -320,7 +320,7 @@ export const ChartsScene: React.FC<SceneProps> = ({ running }) => {
           </div>
         </div>
         {state.type !== 'donut' && (
-          <div className="flex justify-between border-t border-ds-default px-space-md py-space-xs text-label-sm text-ds-subtle sm:px-space-lg">
+          <div className="flex justify-between border-t border-ds-default px-space-md py-space-xs text-ds-label-sm text-ds-subtle sm:px-space-lg">
             {DAYS.map(day => (
               <span key={day}>{day}</span>
             ))}

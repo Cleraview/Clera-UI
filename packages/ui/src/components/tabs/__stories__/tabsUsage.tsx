@@ -18,7 +18,7 @@ export function SettingsSectionsScene() {
           <Tabs.Tab value="members">Members</Tabs.Tab>
           <Tabs.Tab value="billing">Billing</Tabs.Tab>
         </Tabs.List>
-        <Tabs.Panel value="general" className="text-body-md text-ds-default">
+        <Tabs.Panel value="general" className="text-ds-body-md text-ds-default">
           Rename the workspace or change its URL.
         </Tabs.Panel>
         <Tabs.Panel value="members">
@@ -26,7 +26,7 @@ export function SettingsSectionsScene() {
             {members.map(member => (
               <li
                 key={member.name}
-                className="flex items-center justify-between py-space-xs text-body-md"
+                className="flex items-center justify-between py-space-xs text-ds-body-md"
               >
                 <span className="text-ds-default">{member.name}</span>
                 <span className="text-ds-subtle">{member.role}</span>
@@ -34,7 +34,7 @@ export function SettingsSectionsScene() {
             ))}
           </ul>
         </Tabs.Panel>
-        <Tabs.Panel value="billing" className="text-body-md text-ds-default">
+        <Tabs.Panel value="billing" className="text-ds-body-md text-ds-default">
           You are on the Team plan and the next invoice is on March 1.
         </Tabs.Panel>
       </Tabs>
@@ -48,7 +48,7 @@ export function RangeSwitchScene() {
   const [range, setRange] = useState<keyof typeof ranges>('week')
   return (
     <div className="mx-auto flex w-full max-w-md items-center justify-between gap-space-md rounded-md border border-ds-default p-space-md">
-      <span className="text-label-md text-ds-default">{ranges[range]}</span>
+      <span className="text-ds-label-md text-ds-default">{ranges[range]}</span>
       <Tabs.List
         aria-label="Date range"
         variant="segmented"

@@ -38,7 +38,7 @@ export const UsageScene: React.FC<UsageSceneProps> = ({
           <span className="size-2.5 rounded-full bg-ds-neutral-bold opacity-40" />
         </span>
         {label ? (
-          <span className="text-body-sm text-ds-subtle">{label}</span>
+          <span className="text-ds-body-sm text-ds-subtle">{label}</span>
         ) : null}
       </div>
       <div inert className={cn('p-space-lg', contentClassName)}>
@@ -46,7 +46,7 @@ export const UsageScene: React.FC<UsageSceneProps> = ({
       </div>
     </div>
     {title || description ? (
-      <figcaption className="text-body-md text-ds-subtle">
+      <figcaption className="text-ds-body-md text-ds-subtle">
         {title ? (
           <span className="font-semibold text-ds-default">{title}. </span>
         ) : null}
@@ -133,14 +133,14 @@ const GuidanceCard: React.FC<
         >
           <span
             className={cn(
-              'flex items-center gap-space-xs text-label-md font-semibold',
+              'flex items-center gap-space-xs text-ds-label-md font-semibold',
               text
             )}
           >
             <Icon aria-hidden />
             {label}
           </span>
-          <p className="m-0 text-body-md text-ds-default">{caption}</p>
+          <p className="m-0 text-ds-body-md text-ds-default">{caption}</p>
         </div>
       </Card.Content>
     </Card>

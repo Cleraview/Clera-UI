@@ -165,9 +165,9 @@ export const styles = {
     },
     compoundVariants: [
       ...mediaRadius(),
-      { layout: 'row', size: 'sm', className: 'size-8 text-label-lg' },
-      { layout: 'row', size: 'md', className: 'size-10 text-label-xl' },
-      { layout: 'row', size: 'lg', className: 'size-12 text-label-2xl' },
+      { layout: 'row', size: 'sm', className: 'size-8 text-ds-label-lg' },
+      { layout: 'row', size: 'md', className: 'size-10 text-ds-label-xl' },
+      { layout: 'row', size: 'lg', className: 'size-12 text-ds-label-2xl' },
       {
         layout: 'card',
         orientation: 'vertical',
@@ -212,14 +212,14 @@ export const styles = {
         orientation: 'horizontal',
         size: 'sm',
         fluid: false,
-        className: 'w-12 min-h-12 text-label-xl',
+        className: 'w-12 min-h-12 text-ds-label-xl',
       },
       {
         layout: 'card',
         orientation: 'horizontal',
         size: 'md',
         fluid: false,
-        className: 'w-16 min-h-16 text-label-2xl',
+        className: 'w-16 min-h-16 text-ds-label-2xl',
       },
       {
         layout: 'card',
@@ -352,9 +352,9 @@ export const styles = {
   name: cva('truncate font-medium text-ds-default', {
     variants: {
       size: {
-        sm: 'text-label-sm',
-        md: 'text-label-md',
-        lg: 'text-label-lg',
+        sm: 'text-ds-label-sm',
+        md: 'text-ds-label-md',
+        lg: 'text-ds-label-lg',
       },
     },
     defaultVariants: { size: 'md' },
@@ -365,9 +365,9 @@ export const styles = {
     {
       variants: {
         size: {
-          sm: 'text-label-xs',
-          md: 'text-label-sm',
-          lg: 'text-label-md',
+          sm: 'text-ds-label-xs',
+          md: 'text-ds-label-sm',
+          lg: 'text-ds-label-md',
         },
       },
       defaultVariants: { size: 'md' },
@@ -379,9 +379,9 @@ export const styles = {
   error: cva('text-ds-destructive', {
     variants: {
       size: {
-        sm: 'text-label-xs',
-        md: 'text-label-sm',
-        lg: 'text-label-md',
+        sm: 'text-ds-label-xs',
+        md: 'text-ds-label-sm',
+        lg: 'text-ds-label-md',
       },
     },
     defaultVariants: { size: 'md' },
@@ -394,8 +394,8 @@ export const styles = {
     {
       variants: {
         layout: {
-          row: 'size-6 text-label-md text-ds-subtle hover:bg-ds-neutral-subtle-hovered hover:text-ds-default',
-          card: 'size-5 text-label-xs bg-ds-elevation-surface text-ds-default shadow-sm hover:bg-ds-elevation-surface-hovered',
+          row: 'size-6 text-ds-label-md text-ds-subtle hover:bg-ds-neutral-subtle-hovered hover:text-ds-default',
+          card: 'size-5 text-ds-label-xs bg-ds-elevation-surface text-ds-default shadow-sm hover:bg-ds-elevation-surface-hovered',
         },
       },
       defaultVariants: {

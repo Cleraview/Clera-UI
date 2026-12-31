@@ -29,7 +29,7 @@ export const BentoSection: React.FC = () => {
     >
       <h2
         id="bento-title"
-        className="mp-anim mp-rise mx-auto max-w-3xl text-center text-heading-4xl text-balance text-ds-default"
+        className="mp-anim mp-rise mx-auto max-w-3xl text-center text-ds-heading-4xl text-balance text-ds-default"
       >
         Discover the system behind every screen
       </h2>

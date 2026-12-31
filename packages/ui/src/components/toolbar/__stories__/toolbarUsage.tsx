@@ -64,7 +64,7 @@ export function EditorHeaderScene() {
   return (
     <div className="mx-auto w-full max-w-md overflow-hidden rounded-md border border-ds-default">
       <div className="flex items-center justify-between gap-space-sm border-b border-ds-default px-space-sm py-space-xs">
-        <span className="text-label-md font-semibold text-ds-default">
+        <span className="text-ds-label-md font-semibold text-ds-default">
           Release notes
         </span>
         <Toolbar aria-label="Formatting" variant="plain" size="sm">
@@ -85,7 +85,7 @@ export function EditorHeaderScene() {
           <Toolbar.Button icon={<FiLink />} label="Add link" />
         </Toolbar>
       </div>
-      <p className="p-space-sm text-body-md text-ds-default">
+      <p className="p-space-sm text-ds-body-md text-ds-default">
         Charts now follow the page theme without a reload.
       </p>
     </div>

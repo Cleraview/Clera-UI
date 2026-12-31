@@ -7,7 +7,7 @@ const TOOLS = ['minus', 'zoom', 'plus', 'separator', 'grid', 'expand']
 
 const ToolGlyph = ({ tool }: { tool: string }) => {
   if (tool === 'zoom') {
-    return <span className="text-label-xs text-ds-default">100%</span>
+    return <span className="text-ds-label-xs text-ds-default">100%</span>
   }
   if (tool === 'grid') {
     return (

@@ -108,14 +108,14 @@ export const CanvasShell: React.FC<CanvasShellProps> = ({
           <div className="relative">
             <Button
               className="hover:bg-ds-neutral-hovered/30! border-2 border-transparent focus:border-ds-selected rounded-tl-none rounded-tr-none"
-              innerClassName="py-space-xs [&>*]:text-body-md!"
+              innerClassName="py-space-xs [&>*]:text-ds-body-md!"
               onClick={() => setIsExpanded(!isExpanded)}
               variant="ghost"
               icon={
                 isExpanded ? (
-                  <RiArrowUpSLine className="text-body-xl" />
+                  <RiArrowUpSLine className="text-ds-body-xl" />
                 ) : (
-                  <RiArrowDownSLine className="text-body-xl" />
+                  <RiArrowDownSLine className="text-ds-body-xl" />
                 )
               }
               iconPosition="right"

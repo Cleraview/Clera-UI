@@ -104,7 +104,7 @@ export function MockMenu({
           <span
             key={item.label}
             className={cn(
-              'flex items-center gap-space-sm rounded-sm px-space-sm py-1.5 text-body-md',
+              'flex items-center gap-space-sm rounded-sm px-space-sm py-1.5 text-ds-body-md',
               item.active && 'bg-ds-neutral-subtle-hovered',
               item.danger ? 'text-ds-destructive' : 'text-ds-default'
             )}
@@ -112,7 +112,7 @@ export function MockMenu({
             {item.icon}
             <span className="flex-1">{item.label}</span>
             {item.shortcut ? (
-              <span className="text-body-sm text-ds-subtlest">
+              <span className="text-ds-body-sm text-ds-subtlest">
                 {item.shortcut}
               </span>
             ) : null}

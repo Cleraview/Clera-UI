@@ -93,7 +93,7 @@ export const KeyboardScene: React.FC<SceneProps> = ({ running }) => {
             <span
               key={key}
               className={cn(
-                'flex h-11 items-center justify-center rounded-lg border border-b-4 bg-ds-elevation-surface font-(family-name:--font-code) text-label-md text-ds-default transition-[translate,border-color,border-bottom-width,background-color] duration-150 px-space-md',
+                'flex h-11 items-center justify-center rounded-lg border border-b-4 bg-ds-elevation-surface font-(family-name:--font-code) text-ds-label-md text-ds-default transition-[translate,border-color,border-bottom-width,background-color] duration-150 px-space-md',
                 className,
                 pressed
                   ? 'translate-y-[3px] border-b border-(--border-color-ds-focused) bg-ds-primary text-ds-primary'

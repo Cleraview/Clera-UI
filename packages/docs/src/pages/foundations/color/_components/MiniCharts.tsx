@@ -507,7 +507,7 @@ export const ChartLegend: React.FC<ChartLegendProps> = ({
 }) => (
   <ul
     className={cn(
-      'm-0! flex list-none! flex-wrap gap-x-space-md gap-y-space-xs p-0! text-label-sm text-ds-subtle',
+      'm-0! flex list-none! flex-wrap gap-x-space-md gap-y-space-xs p-0! text-ds-label-sm text-ds-subtle',
       className
     )}
   >

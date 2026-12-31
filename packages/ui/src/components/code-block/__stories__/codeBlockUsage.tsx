@@ -3,10 +3,10 @@ import { CodeBlock } from '@/components/code-block'
 export function InstallGuideScene() {
   return (
     <div className="mx-auto flex max-w-xl flex-col gap-space-sm">
-      <span className="text-heading-sm font-semibold text-ds-default">
+      <span className="text-ds-heading-sm font-semibold text-ds-default">
         Install
       </span>
-      <span className="text-body-md text-ds-subtle">
+      <span className="text-ds-body-md text-ds-subtle">
         Add the package with your package manager.
       </span>
       <CodeBlock
@@ -24,10 +24,10 @@ export function InstallGuideScene() {
 export function ApiSnippetScene() {
   return (
     <div className="mx-auto flex max-w-xl flex-col gap-space-sm">
-      <span className="text-heading-sm font-semibold text-ds-default">
+      <span className="text-ds-heading-sm font-semibold text-ds-default">
         Webhooks
       </span>
-      <span className="text-body-md text-ds-subtle">
+      <span className="text-ds-body-md text-ds-subtle">
         Check the signature of every request.
       </span>
       <CodeBlock

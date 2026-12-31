@@ -8,7 +8,7 @@ export const styles = {
   content: 'flex flex-col bg-transparent text-ds-on-scrim outline-none',
   toolbar:
     'flex shrink-0 items-center justify-between gap-space-sm px-space-md py-space-sm',
-  counter: 'text-label-md tabular-nums text-ds-on-scrim',
+  counter: 'text-ds-label-md tabular-nums text-ds-on-scrim',
   toolbarEnd: 'ms-auto flex items-center gap-space-xs',
   control,
   stage:
@@ -23,7 +23,7 @@ export const styles = {
     }
   ),
   caption:
-    'mt-space-sm max-w-2xl shrink-0 text-center text-body-md text-ds-on-scrim',
+    'mt-space-sm max-w-2xl shrink-0 text-center text-ds-body-md text-ds-on-scrim',
   nav: cva('absolute top-1/2 z-[1] -translate-y-1/2', {
     variants: {
       direction: {

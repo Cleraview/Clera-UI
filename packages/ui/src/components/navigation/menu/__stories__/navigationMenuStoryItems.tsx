@@ -17,7 +17,7 @@ const Bars: React.FC = () => (
 
 const Pill: React.FC<{ label: string; tone: string }> = ({ label, tone }) => (
   <span
-    className={`rounded-full px-space-sm py-1 text-label-sm text-ds-inverse ${tone}`}
+    className={`rounded-full px-space-sm py-1 text-ds-label-sm text-ds-inverse ${tone}`}
   >
     {label}
   </span>
@@ -76,7 +76,7 @@ export const storyItems: NavigationMenuItemDef[] = [
         href: '#toast',
         preview: (
           <Centered>
-            <span className="rounded-md border border-ds-default bg-ds-elevation-surface px-space-sm py-space-xs text-label-sm text-ds-default shadow-sm">
+            <span className="rounded-md border border-ds-default bg-ds-elevation-surface px-space-sm py-space-xs text-ds-label-sm text-ds-default shadow-sm">
               Changes saved
             </span>
           </Centered>
@@ -124,8 +124,8 @@ export const storyItems: NavigationMenuItemDef[] = [
     icon: <FiLayout aria-hidden />,
     content: (
       <div className="flex w-80 flex-col gap-space-xs p-space-xs">
-        <p className="text-label-md text-ds-default">Showcases</p>
-        <p className="text-body-sm text-ds-subtle">
+        <p className="text-ds-label-md text-ds-default">Showcases</p>
+        <p className="text-ds-body-sm text-ds-subtle">
           Full pages built from Clera components. Any content fits here when a
           section passes its own panel.
         </p>
@@ -134,7 +134,7 @@ export const storyItems: NavigationMenuItemDef[] = [
     drawerContent: (
       <a
         href="#showcases"
-        className="block rounded-md px-space-sm py-space-xs text-heading-xl text-ds-default hover:bg-ds-neutral-subtle-hovered"
+        className="block rounded-md px-space-sm py-space-xs text-ds-heading-xl text-ds-default hover:bg-ds-neutral-subtle-hovered"
       >
         Showcases
       </a>

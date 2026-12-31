@@ -86,7 +86,7 @@ export const BezierEditor: React.FC<BezierEditorProps> = ({
               onClick={playback.play}
               className="rounded-full"
             />
-            <span className="truncate text-heading-xs! font-semibold text-ds-default">
+            <span className="truncate text-ds-heading-sm! font-semibold text-ds-default">
               {selectedPreset?.label ?? CUSTOM_LABEL}
             </span>
           </div>

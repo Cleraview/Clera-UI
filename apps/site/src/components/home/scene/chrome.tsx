@@ -18,7 +18,7 @@ export const WindowBar: React.FC<{
       <span className="size-2.5 rounded-full bg-ds-warning-bold" />
       <span className="size-2.5 rounded-full bg-ds-success-bold" />
     </span>
-    <span className="ml-space-xs flex min-w-0 items-center gap-space-xs text-label-sm text-ds-subtle">
+    <span className="ml-space-xs flex min-w-0 items-center gap-space-xs text-ds-label-sm text-ds-subtle">
       <Icon className="size-3.5 shrink-0" />
       <span className="truncate">{title}</span>
     </span>

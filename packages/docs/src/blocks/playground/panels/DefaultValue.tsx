@@ -19,13 +19,13 @@ export const DefaultValue = ({
   const flat = text.replace(/\s+/g, ' ')
 
   return (
-    <span className="flex min-w-0 max-w-[55%] items-center gap-1 text-label-xs! text-ds-subtle">
+    <span className="flex min-w-0 max-w-[55%] items-center gap-1 text-ds-label-xs! text-ds-subtle">
       <span className="shrink-0">Default</span>
       {long ? (
         <Tooltip
           side="left"
           content={
-            <pre className="m-0! max-h-64 max-w-80 overflow-auto font-mono text-label-xs! break-words whitespace-pre-wrap">
+            <pre className="m-0! max-h-64 max-w-80 overflow-auto font-mono text-ds-label-xs! break-words whitespace-pre-wrap">
               {text}
             </pre>
           }

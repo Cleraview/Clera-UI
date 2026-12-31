@@ -25,6 +25,8 @@ pnpm test:e2e:packed
 
 Builds `@clera/ui` with `bundle`, packs `packages/ui/dist` with `npm pack` exactly as it would be published, installs the tarball into a temporary copy of this app outside the workspace and runs the same tests with `CLERA_UI_PACKED=1`. This catches problems only real consumers see, like broken `exports`, a missing `'use client'` or CSS imported from JavaScript.
 
+In this mode the App Router uses `@clera/ui/tailwind.css` through `app/tailwind.css`, like an app with its own Tailwind, and the Pages Router uses the compiled styles. `e2e/tailwind-entry.spec.ts` runs only here.
+
 - `SKIP_BUNDLE=1` reuses the current `packages/ui/dist`.
 - `KEEP_PACKED=1` keeps the temporary app and prints its path.
 - Arguments are passed to Playwright, for example `pnpm test:e2e:packed -g "Pages Router"`.
@@ -47,6 +49,6 @@ e2e/            Playwright tests
 
 ## What is inside
 
-- `app/`: App Router pages. `/slow` waits 1.5 seconds on the server, `/fast` is static, `/push` navigates with `router.push`, `/stuck` has a link that never navigates.
+- `app/`: App Router pages. `/slow` waits 1.5 seconds on the server, `/fast` is static, `/push` navigates with `router.push`, `/stuck` has a link that never navigates, `/tailwind` mixes the app's own classes with ours.
 - `pages/legacy/`: Pages Router pages with the same slow, link and push cases.
 - `@clera/ui` is used from source through `transpilePackages`, with the same per package `@/` alias rewrite as Storybook. The build uses webpack (`--webpack`) because that rewrite is a webpack plugin.

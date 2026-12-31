@@ -79,12 +79,12 @@ const JsonControl = ({
         onChange={event => setText(event.target.value)}
         onBlur={commit}
         className={cn(
-          'w-full resize-y rounded-md border bg-ds-elevation-surface px-space-sm py-space-xs font-mono text-label-sm! text-ds-default outline-none focus:border-ds-selected',
+          'w-full resize-y rounded-md border bg-ds-elevation-surface px-space-sm py-space-xs font-mono text-ds-label-sm! text-ds-default outline-none focus:border-ds-selected',
           error ? 'border-ds-danger' : 'border-ds-default'
         )}
       />
       {error && (
-        <span role="alert" className="text-label-xs! text-ds-destructive">
+        <span role="alert" className="text-ds-label-xs! text-ds-destructive">
           Not valid JSON
         </span>
       )}
@@ -233,7 +233,7 @@ export const PropControl: React.FC<PropControlProps> = ({
             onChange={event => onChange(event.target.value)}
             className="h-8 w-10 cursor-pointer rounded border border-ds-default bg-transparent"
           />
-          <code className="text-label-sm! text-ds-subtle">
+          <code className="text-ds-label-sm! text-ds-subtle">
             {typeof value === 'string' ? value : 'unset'}
           </code>
         </div>

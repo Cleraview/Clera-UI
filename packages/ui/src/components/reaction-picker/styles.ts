@@ -27,9 +27,9 @@ export const reactionOptionVariants = cva(
   {
     variants: {
       size: {
-        sm: 'size-7 text-body-lg',
-        md: 'size-8 text-heading-lg',
-        lg: 'size-11 text-heading-2xl',
+        sm: 'size-7 text-ds-body-lg',
+        md: 'size-8 text-ds-heading-lg',
+        lg: 'size-11 text-ds-heading-2xl',
       },
       selected: {
         true: 'bg-ds-selected',

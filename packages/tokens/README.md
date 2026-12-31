@@ -15,7 +15,7 @@ Design tokens for the Clera design system: color, spacing, typography, radius, b
 | `tokens/*.json` | Token sources |
 | `dist/themes/*.css` | Tailwind v4 `@theme` blocks, so tokens become utilities like `bg-ds-primary-bold` and `text-ds-subtle` |
 | `dist/native/*.css` | The same tokens as plain CSS custom properties |
-| `dist/utilities/typography.css` | Typography utilities such as `text-heading-sm` and `text-label-md` |
+| `dist/utilities/typography.css` | Typography utilities such as `text-ds-heading-sm` and `text-ds-label-md` |
 
 Dark mode values apply under `[data-theme="dark"]` on `<html>`.
 
@@ -40,14 +40,14 @@ Without Tailwind, use the custom properties directly:
 }
 ```
 
-`@clera/ui` already includes the tokens it needs, so apps using it only import `@clera/ui/styles.css`.
+`@clera/ui` already includes the tokens it needs, so apps using it only import `@clera/ui/styles.css`, or `@clera/ui/tailwind.css` when they use Tailwind CSS v4.
 
 ## Project structure
 
 ```
 tokens/        JSON sources, one file per token group
 config/        token-gen.json, generator settings
-scripts/       generate-tokens.ts and generate-typography.ts
+scripts/       generate-tokens.ts
 src/contrast/  contrast checks for the color pairs
 dist/          generated CSS (committed)
 ```

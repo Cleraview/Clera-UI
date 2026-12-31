@@ -33,7 +33,7 @@ export const SwatchSearch: React.FC = () => {
         value={state.query}
         onChange={event => state.setQuery(event.target.value)}
       />
-      <span role="status" className="text-label-sm text-ds-subtle">
+      <span role="status" className="text-ds-label-sm text-ds-subtle">
         {state.tokens.ready
           ? `${count} ${count === 1 ? 'token' : 'tokens'}`
           : 'Loading tokens'}
@@ -51,7 +51,7 @@ const Sample: React.FC<{ name: string; theme: Theme }> = ({ name, theme }) => {
   const color = `var(${name})`
   if (FOREGROUND.includes(group))
     return (
-      <span className="text-heading-xs font-semibold" style={{ color }}>
+      <span className="text-ds-heading-sm font-semibold" style={{ color }}>
         Aa
       </span>
     )
@@ -122,10 +122,10 @@ const Table: React.FC<SwatchTableProps & { state: SwatchState }> = ({
     name => !group || groupOf(name) === group
   )
   if (!state.tokens.ready)
-    return <p className="text-body-md text-ds-subtle">Loading tokens</p>
+    return <p className="text-ds-body-md text-ds-subtle">Loading tokens</p>
   if (!names.length)
     return (
-      <p className="text-body-md text-ds-subtle">
+      <p className="text-ds-body-md text-ds-subtle">
         No tokens match your search.
       </p>
     )
@@ -133,7 +133,7 @@ const Table: React.FC<SwatchTableProps & { state: SwatchState }> = ({
     <div className={cn('not-prose overflow-x-auto', className)}>
       <table className="m-0! w-full min-w-[640px] border-collapse text-left">
         <thead>
-          <tr className="border-b border-ds-default text-label-sm text-ds-subtle">
+          <tr className="border-b border-ds-default text-ds-label-sm text-ds-subtle">
             <th className="py-space-sm pr-space-sm font-medium">Token</th>
             <th className="w-44 px-space-xs py-space-sm font-medium">Light</th>
             <th className="w-44 py-space-sm pl-space-xs font-medium">Dark</th>

@@ -65,18 +65,18 @@ const ScenePanelDark: React.FC<{
 
 const Header: React.FC = () => (
   <div>
-    <p className="mp-anim mp-rise flex items-center gap-space-xs text-label-sm tracking-[0.12em] text-ds-subtle uppercase">
+    <p className="mp-anim mp-rise flex items-center gap-space-xs text-ds-label-sm tracking-[0.12em] text-ds-subtle uppercase">
       <span aria-hidden className="size-1.5 bg-ds-info-bold" />
       Accessibility
     </p>
     <h2
       id="a11y-band-title"
-      className="mp-anim mp-rise mt-space-md text-heading-4xl leading-[1.05] text-ds-default [--mp-delay:80ms]"
+      className="mp-anim mp-rise mt-space-md text-ds-heading-4xl leading-[1.05] text-ds-default [--mp-delay:80ms]"
     >
       Accessible
       <span className="block text-ds-info">by default</span>
     </h2>
-    <p className="mp-anim mp-rise mt-space-md max-w-[30rem] text-body-lg text-ds-default [--mp-delay:160ms]">
+    <p className="mp-anim mp-rise mt-space-md max-w-[30rem] text-ds-body-lg text-ds-default [--mp-delay:160ms]">
       Every component ships with the hard parts done, so everyone using your
       product can get their work done.
     </p>
@@ -87,7 +87,7 @@ const GuideLink: React.FC<{ className?: string }> = ({ className }) => (
   <li className={cn('border-t border-ds-default pt-space-md', className)}>
     <Link
       href={docHref('Foundations/Accessibility')}
-      className="group/guide inline-flex items-center gap-space-xs rounded-sm text-body-lg font-semibold text-ds-default decoration-2 underline-offset-4 hover:underline focus-visible:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--border-color-ds-focused)"
+      className="group/guide inline-flex items-center gap-space-xs rounded-sm text-ds-body-lg font-semibold text-ds-default decoration-2 underline-offset-4 hover:underline focus-visible:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--border-color-ds-focused)"
     >
       Read the accessibility guide
       <FiArrowRight
@@ -124,7 +124,7 @@ const PinnedPoints: React.FC = () => {
                         aria-controls={body}
                         onClick={() => show(index)}
                         className={cn(
-                          'w-full cursor-pointer rounded-sm text-left text-heading-xl transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--border-color-ds-focused) motion-reduce:transition-none',
+                          'w-full cursor-pointer rounded-sm text-left text-ds-heading-xl transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--border-color-ds-focused) motion-reduce:transition-none',
                           current
                             ? 'text-ds-default'
                             : 'text-ds-subtle hover:text-ds-default'
@@ -143,7 +143,7 @@ const PinnedPoints: React.FC = () => {
                           : 'translate-y-2 grid-rows-[0fr] opacity-0'
                       )}
                     >
-                      <p className="min-h-0 overflow-hidden pt-space-xs text-body-md text-ds-subtle">
+                      <p className="min-h-0 overflow-hidden pt-space-xs text-ds-body-md text-ds-subtle">
                         {point.body}
                       </p>
                     </div>
@@ -192,8 +192,8 @@ const StackedPoints: React.FC = () => (
       {POINTS.map(point => (
         <Reveal key={point.title} as="li">
           <div className="mp-anim mp-rise border-t border-ds-default pt-space-md">
-            <h3 className="text-heading-xl text-ds-default">{point.title}</h3>
-            <p className="mt-space-xs text-body-md text-ds-subtle">
+            <h3 className="text-ds-heading-xl text-ds-default">{point.title}</h3>
+            <p className="mt-space-xs text-ds-body-md text-ds-subtle">
               {point.body}
             </p>
           </div>

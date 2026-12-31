@@ -52,7 +52,7 @@ export const ComponentRelease: React.FC<ComponentReleaseProps> = ({
           tabIndex={-1}
           className={cn(
             'm-0 mt-0! font-bold text-ds-default outline-none',
-            collapsible ? 'text-heading-sm' : 'text-heading-md'
+            collapsible ? 'text-ds-heading-sm' : 'text-ds-heading-md'
           )}
         >
           <span className="sr-only">{label} </span>
@@ -66,7 +66,10 @@ export const ComponentRelease: React.FC<ComponentReleaseProps> = ({
           </Badge>
         )}
         {release.date && (
-          <time dateTime={release.date} className="text-body-sm text-ds-subtle">
+          <time
+            dateTime={release.date}
+            className="text-ds-body-sm text-ds-subtle"
+          >
             {formatDate(release.date)}
           </time>
         )}
@@ -79,7 +82,7 @@ export const ComponentRelease: React.FC<ComponentReleaseProps> = ({
                 release.version
               )}
               label={`View diff between ${label} ${release.previous} and ${release.version} on GitHub`}
-              className="text-label-sm font-semibold"
+              className="text-ds-label-sm font-semibold"
             >
               View diff
             </ExternalLink>
@@ -90,7 +93,7 @@ export const ComponentRelease: React.FC<ComponentReleaseProps> = ({
               aria-expanded={open}
               aria-controls={bodyId}
               onClick={onToggle}
-              className="inline-flex cursor-pointer items-center gap-1 rounded-md px-space-xs py-1 text-label-sm font-semibold text-ds-default hover:bg-ds-neutral-subtle-hovered focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--border-color-ds-focused)"
+              className="inline-flex cursor-pointer items-center gap-1 rounded-md px-space-xs py-1 text-ds-label-sm font-semibold text-ds-default hover:bg-ds-neutral-subtle-hovered focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--border-color-ds-focused)"
             >
               {open ? 'Hide changes' : 'Show changes'}
               <span className="sr-only">
@@ -108,7 +111,7 @@ export const ComponentRelease: React.FC<ComponentReleaseProps> = ({
           )}
         </span>
         {!expanded && (
-          <p className="m-0 basis-full text-body-sm text-ds-subtle">
+          <p className="m-0 basis-full text-ds-body-sm text-ds-subtle">
             {changeCounts(release.entries)}
           </p>
         )}

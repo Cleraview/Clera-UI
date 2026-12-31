@@ -88,7 +88,7 @@ Exception: `@clera/charts` uses `@charts/` instead of `@/` (tsconfig, its `jest.
 
 ### Theming and tokens
 
-Tokens compile to CSS custom properties in `packages/tokens/dist` (e.g. `--text-color-ds-default`, `--chart-ds-*`). `packages/ui/src/styles/globals.css` imports Tailwind and scans all packages' `src` for classes, so `ds-*` utility classes (`bg-ds-primary-bold`, `text-ds-subtle`) work in any package. Dark mode is `[data-theme="dark"]` (or `.dark`) on `<html>`, toggled by `ThemeContext` in `packages/ui/src/theme`.
+Tokens compile to CSS custom properties in `packages/tokens/dist` (e.g. `--text-color-ds-default`, `--chart-ds-*`). `packages/ui/src/styles/clera.css` holds our theme, tokens, custom utilities, animations and base styles, without Tailwind itself. `globals.css` imports Tailwind plus `clera.css` and scans only `packages/ui/src`. Storybook (`apps/storybook/.storybook/preview.css`) and the site (`apps/site/src/styles/globals.css`) import it and add an `@source` for charts, docs, editor and assets, so `ds-*` utility classes (`bg-ds-primary-bold`, `text-ds-subtle`) work in any package. A new package with classes needs an `@source` line in both. `package.css` is the entry for the published CSS and leaves out stories, tests, mocks and config. The published CSS is minified in `packages/ui/postcss.config.mjs`. Custom classes and `@keyframes` we write ourselves start with `ds-` (`ds-scrollbar`, `ds-progress-trace`) so they never clash with a consumer's own. Text styles are `text-ds-*` (prefix set in `packages/tokens/config/token-gen.json`). `src/styles/__tests__/classPrefix.test.ts` fails on a name without it, and on an old unprefixed text style (`text-body-md`) used in any package or app. Apps with their own Tailwind v4 import `@clera/ui/tailwind.css` instead of `styles.css`, built from `clera.css` by `scripts/bundle-tailwind.ts`, so add shared styles to `clera.css` or a file it imports, never to `globals.css`. Dark mode is `[data-theme="dark"]` (or `.dark`) on `<html>`, toggled by `ThemeContext` in `packages/ui/src/theme`.
 
 ### Charts (`packages/charts`)
 
@@ -117,7 +117,7 @@ Chart conventions:
 
 ### UI components (`packages/ui`)
 
-The package is published from `dist/`. `scripts/generate-package.ts` writes its `package.json` (`exports` for `es` ESM and `lib` CommonJS, runtime-only peers) and `scripts/babel-plugin-fully-specified.cjs` adds `.js` extensions to the ESM build. Keep CSS imports out of component JS (put them in `src/styles/globals.css`) so Node can load the package.
+The package is published from `dist/`. `scripts/generate-package.ts` writes its `package.json` (`exports` for `es` ESM and `lib` CommonJS, runtime-only peers) and `scripts/babel-plugin-fully-specified.cjs` adds `.js` extensions to the ESM build. Keep CSS imports out of component JS so Node can load the package. Style third party parts with Tailwind classes in the component's `styles.ts` (see Calendar) instead of importing their stylesheet in `globals.css`. The root index exports only components, hooks and theme, and `@clera/ui/utils` exports only `cn`.
 
 Each component lives in `src/components/<name>/` with `styles.ts` (`cva` variants composed with `@/utils/tailwind`), `index.ts`, `__tests__`, `__stories__`. Shared sizing and padding scales live in `src/components/_core/`. Docs pages do not live here, they belong in `packages/docs`.
 

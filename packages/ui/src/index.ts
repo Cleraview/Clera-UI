@@ -30,9 +30,6 @@ export * from './components/toast'
 export * from './components/tooltip'
 export * from './components/upload'
 
-// Utils
 export * from './hooks'
-export * from './utils'
 
-// Theme
 export * from './theme'

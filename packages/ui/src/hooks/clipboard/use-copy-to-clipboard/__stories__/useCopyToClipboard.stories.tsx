@@ -8,7 +8,7 @@ const LINK = 'https://clera.dev/components/button/'
 const IconButtonDemo = () => {
   const copy = useCopyToClipboard()
   return (
-    <div className="inline-flex items-center gap-space-sm rounded-full border border-ds-default bg-ds-elevation-surface py-space-xs pr-space-xs pl-space-lg font-(family-name:--font-code) text-body-md text-ds-default">
+    <div className="inline-flex items-center gap-space-sm rounded-full border border-ds-default bg-ds-elevation-surface py-space-xs pr-space-xs pl-space-lg font-(family-name:--font-code) text-ds-body-md text-ds-default">
       <span aria-hidden className="text-ds-subtle">
         $
       </span>
@@ -46,7 +46,7 @@ const CustomControlDemo = () => {
       type="button"
       aria-label="Copy bg-ds-primary-bold"
       onClick={() => copy('bg-ds-primary-bold')}
-      className="inline-flex cursor-pointer items-center gap-space-xs rounded-md border border-ds-default px-space-sm py-space-xs font-(family-name:--font-code) text-body-sm text-ds-default hover:bg-ds-neutral-subtle-hovered focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--border-color-ds-focused)"
+      className="inline-flex cursor-pointer items-center gap-space-xs rounded-md border border-ds-default px-space-sm py-space-xs font-(family-name:--font-code) text-ds-body-sm text-ds-default hover:bg-ds-neutral-subtle-hovered focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--border-color-ds-focused)"
     >
       <span aria-hidden className="size-3 rounded-sm bg-ds-primary-bold" />
       {copied ? 'Copied' : 'bg-ds-primary-bold'}

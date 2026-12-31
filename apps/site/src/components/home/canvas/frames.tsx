@@ -108,7 +108,7 @@ export const DemoFrames: React.FC<{
     >
       <div className="flex flex-col gap-space-md">
         <div className="flex items-center justify-between">
-          <span className="text-label-md text-ds-default">v1.4.0</span>
+          <span className="text-ds-label-md text-ds-default">v1.4.0</span>
           <Badge
             variant={state.published ? 'success' : 'outlineSecondary'}
             size="sm"

@@ -40,7 +40,7 @@ const PickerDemo = (options: UseFilePickerOptions) => {
       </div>
 
       {files.length > 0 && (
-        <ul className="flex flex-col gap-1 text-label-md text-ds-default">
+        <ul className="flex flex-col gap-1 text-ds-label-md text-ds-default">
           {files.map((file, i) => (
             <li key={`${file.name}-${i}`}>
               {file.name}{' '}
@@ -53,7 +53,7 @@ const PickerDemo = (options: UseFilePickerOptions) => {
       )}
 
       {picker.rejections.length > 0 && (
-        <ul role="alert" className="text-label-sm text-ds-destructive">
+        <ul role="alert" className="text-ds-label-sm text-ds-destructive">
           {picker.rejections.map((rejection, i) => (
             <li key={`${rejection.file.name}-${i}`}>
               {rejection.file.name} was rejected ({rejection.reason})
@@ -78,7 +78,7 @@ const PasteDemo = (options: UseFilePickerOptions) => {
       <textarea
         aria-label="Message"
         placeholder="Paste an image or file here, or attach one"
-        className="min-h-24 rounded-md border border-ds-input bg-ds-elevation-surface p-space-sm text-label-md text-ds-default"
+        className="min-h-24 rounded-md border border-ds-input bg-ds-elevation-surface p-space-sm text-ds-label-md text-ds-default"
         onPaste={event => {
           if (event.clipboardData.files.length === 0) return
           event.preventDefault()
@@ -93,7 +93,7 @@ const PasteDemo = (options: UseFilePickerOptions) => {
           aria-label="Attach files"
           onClick={picker.open}
         />
-        <span className="text-label-sm text-ds-subtle">
+        <span className="text-ds-label-sm text-ds-subtle">
           {names.length > 0 ? names.join(', ') : 'Nothing attached yet'}
         </span>
         <input {...picker.inputProps} />

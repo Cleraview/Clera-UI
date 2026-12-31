@@ -28,11 +28,11 @@ export function CommentThreadScene() {
         <li key={person.name} className="flex gap-space-sm">
           <Avatar {...person} size="sm" />
           <div className="flex flex-col">
-            <span className="text-label-md font-semibold text-ds-default">
+            <span className="text-ds-label-md font-semibold text-ds-default">
               {person.name}{' '}
               <span className="font-normal text-ds-subtlest">{time}</span>
             </span>
-            <span className="text-body-md text-ds-default">{text}</span>
+            <span className="text-ds-body-md text-ds-default">{text}</span>
           </div>
         </li>
       ))}
@@ -44,10 +44,10 @@ export function ProjectHeaderScene() {
   return (
     <div className="mx-auto flex max-w-lg items-center justify-between gap-space-md rounded-md border border-ds-default p-space-md">
       <div className="flex flex-col">
-        <span className="text-label-md font-semibold text-ds-default">
+        <span className="text-ds-label-md font-semibold text-ds-default">
           Website refresh
         </span>
-        <span className="text-body-sm text-ds-subtle">Updated today</span>
+        <span className="text-ds-body-sm text-ds-subtle">Updated today</span>
       </div>
       <AvatarGroup
         size="sm"
@@ -117,7 +117,7 @@ export function SameSizePreview() {
       {[daniela, james, sarah].map(person => (
         <div key={person.name} className="flex items-center gap-space-sm">
           <Avatar {...person} size="sm" />
-          <span className="text-body-md text-ds-default">{person.name}</span>
+          <span className="text-ds-body-md text-ds-default">{person.name}</span>
         </div>
       ))}
     </div>
@@ -129,15 +129,15 @@ export function MixedSizePreview() {
     <div className="flex flex-col gap-space-sm">
       <div className="flex items-center gap-space-sm">
         <Avatar {...daniela} size="lg" />
-        <span className="text-body-md text-ds-default">{daniela.name}</span>
+        <span className="text-ds-body-md text-ds-default">{daniela.name}</span>
       </div>
       <div className="flex items-center gap-space-sm">
         <Avatar {...james} size="xs" />
-        <span className="text-body-md text-ds-default">{james.name}</span>
+        <span className="text-ds-body-md text-ds-default">{james.name}</span>
       </div>
       <div className="flex items-center gap-space-sm">
         <Avatar {...sarah} size="md" />
-        <span className="text-body-md text-ds-default">{sarah.name}</span>
+        <span className="text-ds-body-md text-ds-default">{sarah.name}</span>
       </div>
     </div>
   )

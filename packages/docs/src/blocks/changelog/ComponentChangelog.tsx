@@ -25,7 +25,7 @@ import { VersionJump } from '@/blocks/changelog/VersionJump'
 
 const CHANGELOG_PAGE = docIdOf('Changelog')
 
-const SECTION_TITLE = 'm-0 mt-0! text-heading-md font-bold text-ds-default'
+const SECTION_TITLE = 'm-0 mt-0! text-ds-heading-md font-bold text-ds-default'
 
 export interface ComponentChangelogProps {
   id: string
@@ -82,7 +82,7 @@ export const ComponentChangelog: React.FC<ComponentChangelogProps> = ({
           />
         )}
         {empty && (
-          <p className="m-0 text-body-md text-ds-subtle">
+          <p className="m-0 text-ds-body-md text-ds-subtle">
             No changes recorded for {label} yet.
           </p>
         )}
@@ -100,7 +100,7 @@ export const ComponentChangelog: React.FC<ComponentChangelogProps> = ({
             >
               Unreleased
             </h2>
-            <p className="m-0 text-body-sm text-ds-subtle">
+            <p className="m-0 text-ds-body-sm text-ds-subtle">
               Merged changes that go out with the next release.
             </p>
             <ChangeList entries={sortByType(changes.upcoming)} expanded />
@@ -150,7 +150,7 @@ export const ComponentChangelog: React.FC<ComponentChangelogProps> = ({
             id
           )}
           target="_top"
-          className="inline-flex w-fit items-center gap-space-xs rounded-sm text-label-md font-semibold text-ds-link hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--border-color-ds-focused)"
+          className="inline-flex w-fit items-center gap-space-xs rounded-sm text-ds-label-md font-semibold text-ds-link hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--border-color-ds-focused)"
         >
           View all changes in the changelog
           <FiArrowRight aria-hidden className="size-4" />

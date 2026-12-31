@@ -13,15 +13,15 @@ export const NotFound = () => (
     <NotFoundIllustration className="mb-space-md h-auto w-full max-w-80" />
     <h1
       id="not-found-title"
-      className="m-0! text-heading-2xl font-semibold text-ds-default"
+      className="m-0! text-ds-heading-2xl font-semibold text-ds-default"
     >
       You’ve travelled too far
     </h1>
-    <p className="m-0! max-w-md text-body-lg text-ds-subtle">
+    <p className="m-0! max-w-md text-ds-body-lg text-ds-subtle">
       We couldn’t find the page you’re looking for. It may have moved, or the
       link might be wrong.
     </p>
-    <p className="m-0! text-body-lg text-ds-default">
+    <p className="m-0! text-ds-body-lg text-ds-default">
       Go{' '}
       <a
         href={HOME_HREF}

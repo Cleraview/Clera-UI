@@ -6,8 +6,8 @@ export const styles = {
   list: cva('flex min-w-0 flex-wrap items-center', {
     variants: {
       size: {
-        sm: 'gap-space-xs text-label-sm',
-        md: 'gap-space-xs text-label-md',
+        sm: 'gap-space-xs text-ds-label-sm',
+        md: 'gap-space-xs text-ds-label-md',
       },
     },
     defaultVariants: { size: 'md' },

@@ -21,13 +21,13 @@ import {
 } from './animateArgTypes'
 
 const card =
-  'flex h-20 w-40 items-center justify-center rounded-md border border-ds-default bg-ds-elevation-surface text-label-md text-ds-default shadow-(--shadow-ds-elevation-raised)'
+  'flex h-20 w-40 items-center justify-center rounded-md border border-ds-default bg-ds-elevation-surface text-ds-label-md text-ds-default shadow-(--shadow-ds-elevation-raised)'
 
 const childOptions = {
   text: 'Hello there',
   card: <div className={card}>Hello there</div>,
   badge: (
-    <span className="rounded-full bg-ds-primary-bold px-space-sm py-0.5 text-label-sm font-semibold text-ds-inverse">
+    <span className="rounded-full bg-ds-primary-bold px-space-sm py-0.5 text-ds-label-sm font-semibold text-ds-inverse">
       New
     </span>
   ),
@@ -320,7 +320,7 @@ const StaggerDemo = ({
               duration={duration}
               delay={index * 60}
             >
-              <li className="rounded-md border border-ds-default px-space-sm py-space-xs text-body-md text-ds-default">
+              <li className="rounded-md border border-ds-default px-space-sm py-space-xs text-ds-body-md text-ds-default">
                 {item}
               </li>
             </Animate>
@@ -379,7 +379,7 @@ const CounterDemo = ({
         value={value}
         format={format}
         className={cn(
-          'min-w-20 justify-center text-heading-lg font-semibold text-ds-default',
+          'min-w-20 justify-center text-ds-heading-lg font-semibold text-ds-default',
           className
         )}
       />
@@ -423,7 +423,7 @@ const RotatingDemo = (args: React.ComponentProps<typeof RotatingText>) => {
   const [run, setRun] = useState(0)
   return (
     <div className="flex flex-col items-start gap-space-lg">
-      <h2 className="text-heading-2xl text-ds-default">
+      <h2 className="text-ds-heading-2xl text-ds-default">
         Ship it <RotatingText key={run} {...args} className="text-ds-primary" />
       </h2>
       <Button
@@ -500,7 +500,7 @@ const LikeDemo = (burstProps: React.ComponentProps<typeof Burst>) => {
       aria-label={`Like, ${count}`}
       onClick={toggle}
       className={cn(
-        'inline-flex cursor-pointer items-center gap-space-xs rounded-full px-space-sm py-space-xs text-label-md font-semibold',
+        'inline-flex cursor-pointer items-center gap-space-xs rounded-full px-space-sm py-space-xs text-ds-label-md font-semibold',
         liked ? 'text-ds-destructive' : 'text-ds-subtle'
       )}
     >

@@ -17,7 +17,7 @@ function FileRows({
   showMore?: boolean
 }) {
   return (
-    <ul className="relative flex w-full flex-col divide-y divide-ds-default rounded-md border border-ds-default text-body-md text-ds-default">
+    <ul className="relative flex w-full flex-col divide-y divide-ds-default rounded-md border border-ds-default text-ds-body-md text-ds-default">
       {files.map((file, index) => (
         <li
           key={file}
@@ -63,7 +63,7 @@ export function HiddenOnlyPreview() {
   return (
     <div className="relative w-full">
       <FileRows showMore={false} />
-      <span className="mt-space-sm block text-center text-body-sm text-ds-subtle">
+      <span className="mt-space-sm block text-center text-ds-body-sm text-ds-subtle">
         Rename, download and delete only on right click
       </span>
     </div>

@@ -21,11 +21,11 @@ export const DesignForAiSection: React.FC = () => (
           >
             Design for AI
           </h2>
-          <p className="mp-anim mp-rise mt-space-md text-body-lg text-ds-default [--mp-delay:120ms]">
+          <p className="mp-anim mp-rise mt-space-md text-ds-body-lg text-ds-default [--mp-delay:120ms]">
             Chat bubbles, prompts, streaming states and feedback patterns that
             help people understand and trust AI features.
           </p>
-          <p className="mp-anim mp-rise mt-space-lg flex items-center gap-space-sm text-body-lg text-ds-default [--mp-delay:240ms]">
+          <p className="mp-anim mp-rise mt-space-lg flex items-center gap-space-sm text-ds-body-lg text-ds-default [--mp-delay:240ms]">
             <ComingSoonBadge />
             Clera AI components are on the way.
           </p>

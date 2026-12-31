@@ -106,4 +106,17 @@ describe('components/Dropdown', () => {
     ).toBeInTheDocument()
     expect(screen.getByRole('menu')).toBeInTheDocument()
   })
+
+  it('colors shortcuts with the subtle text token instead of opacity', async () => {
+    render(
+      <Dropdown
+        trigger={<button type="button">Open</button>}
+        items={[{ label: 'Save', shortcut: '⌘S' }]}
+      />
+    )
+    await userEvent.click(screen.getByRole('button', { name: 'Open' }))
+    const shortcut = await screen.findByText('⌘S')
+    expect(shortcut).toHaveClass('text-ds-subtle')
+    expect(shortcut.className).not.toMatch(/opacity-/)
+  })
 })

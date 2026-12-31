@@ -9,7 +9,7 @@ export const Contributors: React.FC<{ contributors: Contributor[] }> = ({
 }) => {
   if (contributors.length === 0) return null
   return (
-    <span className="inline-flex flex-wrap items-center gap-1 text-label-sm text-ds-subtle">
+    <span className="inline-flex flex-wrap items-center gap-1 text-ds-label-sm text-ds-subtle">
       {contributors.map((contributor, index) => (
         <React.Fragment key={contributorLabel(contributor)}>
           {index > 0 && <span aria-hidden>,</span>}

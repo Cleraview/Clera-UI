@@ -43,7 +43,7 @@ const headerBand = cn(
 )
 
 const headerText = cn(
-  '[&>p]:text-body-xl! [&>p]:font-medium!',
+  '[&>p]:text-ds-body-xl! [&>p]:font-medium!',
   '[&_h1]:text-4xl! md:[&_h1]:text-[2.75rem]! [&_h1]:font-black! [&_h1]:leading-[1.1]! [&_h1]:tracking-tight!'
 )
 
@@ -242,7 +242,7 @@ export const DocTabs: React.FC<DocTabsProps> = ({
                       onClick={() => select(tab.props.id)}
                       onKeyDown={event => onKeyDown(event, index)}
                       className={cn(
-                        '-mb-px cursor-pointer border-b-2 border-transparent px-0 pb-space-sm text-label-md font-semibold text-ds-subtle transition-colors hover:text-ds-default focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--border-color-ds-focused)',
+                        '-mb-px cursor-pointer border-b-2 border-transparent px-0 pb-space-sm text-ds-label-md font-semibold text-ds-subtle transition-colors hover:text-ds-default focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--border-color-ds-focused)',
                         selected && 'border-ds-selected text-ds-default'
                       )}
                     >

@@ -66,7 +66,7 @@ export const ColorPreview: React.FC = () => {
         {STATUSES.map(status => (
           <li
             key={status.name}
-            className="flex items-center gap-space-xs text-body-sm text-ds-default"
+            className="flex items-center gap-space-xs text-ds-body-sm text-ds-default"
           >
             <span className={`size-3 rounded-xs ${status.swatch}`} />
             <span className="flex-1">{status.name}</span>

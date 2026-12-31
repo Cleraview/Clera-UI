@@ -12,9 +12,8 @@ export const TAILWIND_SOURCE_FILE = path.resolve(
   '../.generated/tailwindSource.json'
 )
 
-const IMPORT = /^@import\s+['"]([^'"]+)['"]\s*;?\s*$/gm
+const IMPORT = /^@import\s+['"]([^'"]+)['"][^;\n]*(?:;[ \t]*)?$/gm
 const SOURCE = /^@source\s+[^;]+;\s*$/gm
-const SKIPPED_IMPORTS = new Set(['react-day-picker/style.css'])
 
 const packageDir = name => path.join(uiRoot, 'node_modules', name)
 
@@ -52,7 +51,6 @@ const inlineFile = async (file, seen) => {
 }
 
 const inlineImport = async (target, fromDir, seen) => {
-  if (SKIPPED_IMPORTS.has(target)) return ''
   if (target === 'tailwindcss') return tailwindEntry()
   if (target.endsWith('.css'))
     return inlineFile(resolveImport(target, fromDir), seen)

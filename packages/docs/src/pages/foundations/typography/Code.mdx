@@ -16,13 +16,13 @@ How to show code, tokens and IDs, inline in a sentence or as a block.
 
     <Figure
       src="/assets/foundations/typography/code.png"
-      alt="A help note. The field name billingEmail sits inline in the sentence with text-code-md. Below it, a Code Block shows an updateWorkspace call with syntax colors."
+      alt="A help note. The field name billingEmail sits inline in the sentence with text-ds-code-md. Below it, a Code Block shows an updateWorkspace call with syntax colors."
       caption="Inline code for names in a sentence. A Code Block for anything longer than a line."
     />
 
     ## **Inline code**
 
-    Use the `text-code-*` styles for names, values and short commands in a sentence. They set the mono font, a tint and a little padding so the code stands apart from the text around it. Match the size to the text.
+    Use the `text-ds-code-*` styles for names, values and short commands in a sentence. They set the mono font, a tint and a little padding so the code stands apart from the text around it. Match the size to the text.
 
     <TextStyleTable group="code" />
 
@@ -31,8 +31,8 @@ How to show code, tokens and IDs, inline in a sentence or as a block.
 
     const BillingEmailHint: FC = () => {
       return (
-        <p className="text-body-md">
-          Set <code className="text-code-md">billingEmail</code> to send invoices somewhere other than the owner.
+        <p className="text-ds-body-md">
+          Set <code className="text-ds-code-md">billingEmail</code> to send invoices somewhere other than the owner.
         </p>
       )
     }
@@ -51,7 +51,7 @@ How to show code, tokens and IDs, inline in a sentence or as a block.
     ## **Keep code readable**
 
     - Don't put long code inline. If it wraps onto a second line, move it to a block.
-    - Don't use inline code styles for emphasis. Use `text-strong`.
+    - Don't use inline code styles for emphasis. Use `text-ds-strong`.
     - Keep code in its real case, even in headings and buttons.
   </div>
 

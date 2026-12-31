@@ -7,7 +7,7 @@ export const MenuPreview: React.FC = () => (
   <Stage className="flex-col items-stretch justify-start gap-1 px-space-lg pt-space-md">
     <span className="flex items-center gap-space-sm rounded-md border border-ds-default bg-ds-elevation-surface px-space-sm py-1.5">
       <span className="size-3 rounded-sm bg-ds-primary-bold" />
-      <span className="flex items-center gap-0.5 text-label-xs font-semibold text-ds-default">
+      <span className="flex items-center gap-0.5 text-ds-label-xs font-semibold text-ds-default">
         Product
         <FiChevronDown className="size-3" />
       </span>

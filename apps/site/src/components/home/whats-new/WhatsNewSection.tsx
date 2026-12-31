@@ -99,7 +99,7 @@ const Featured: React.FC = () => (
     >
       <RotatingDemo />
     </div>
-    <h3 className="mt-space-xl text-heading-2xl text-ds-default">
+    <h3 className="mt-space-xl text-ds-heading-2xl text-ds-default">
       {FEATURED.href ? (
         <Link
           href={FEATURED.href}
@@ -111,14 +111,14 @@ const Featured: React.FC = () => (
         FEATURED.title
       )}
     </h3>
-    <p className="mt-space-sm text-body-lg text-ds-subtle">{FEATURED.body}</p>
+    <p className="mt-space-sm text-ds-body-lg text-ds-subtle">{FEATURED.body}</p>
     <div className="mt-auto flex items-center gap-space-sm pt-space-lg">
       <StatusBadge status="Added" />
       {FEATURED.href ? null : <ComingSoonBadge variant="light" />}
       <span aria-hidden className="size-1 rounded-full bg-ds-neutral-bold" />
       <time
         dateTime={FEATURED.dateTime}
-        className="font-mono text-label-sm text-ds-subtle"
+        className="font-mono text-ds-label-sm text-ds-subtle"
       >
         {FEATURED.date}
       </time>
@@ -137,7 +137,7 @@ const Ledger: React.FC = () => (
       >
         <time
           dateTime={update.dateTime}
-          className="mp-anim mp-rise pt-0.5 font-mono text-label-sm text-ds-subtle max-sm:hidden"
+          className="mp-anim mp-rise pt-0.5 font-mono text-ds-label-sm text-ds-subtle max-sm:hidden"
           style={{ '--mp-delay': `${index * 80}ms` } as React.CSSProperties}
         >
           {update.date}
@@ -149,7 +149,7 @@ const Ledger: React.FC = () => (
           }
         >
           <StatusBadge status={update.status} className="self-start" />
-          <h3 className="text-heading-lg text-ds-default">
+          <h3 className="text-ds-heading-lg text-ds-default">
             <Link
               href={update.href}
               className={cn(LINK, STRETCH, 'group-hover/row:underline')}
@@ -158,7 +158,7 @@ const Ledger: React.FC = () => (
             </Link>
           </h3>
           <div className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out group-focus-within/row:grid-rows-[1fr] group-hover/row:grid-rows-[1fr] motion-reduce:transition-none [@media(hover:none)]:grid-rows-[1fr]">
-            <p className="-translate-y-1 overflow-hidden text-body-md text-ds-subtle opacity-0 transition-[opacity,translate] duration-300 ease-out group-focus-within/row:translate-y-0 group-focus-within/row:opacity-100 group-hover/row:translate-y-0 group-hover/row:opacity-100 motion-reduce:transition-none [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100">
+            <p className="-translate-y-1 overflow-hidden text-ds-body-md text-ds-subtle opacity-0 transition-[opacity,translate] duration-300 ease-out group-focus-within/row:translate-y-0 group-focus-within/row:opacity-100 group-hover/row:translate-y-0 group-hover/row:opacity-100 motion-reduce:transition-none [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100">
               {update.body}
             </p>
           </div>
@@ -166,7 +166,7 @@ const Ledger: React.FC = () => (
             <span aria-hidden className="w-6 border-t border-ds-default" />
             <time
               dateTime={update.dateTime}
-              className="font-mono text-label-sm text-ds-subtle"
+              className="font-mono text-ds-label-sm text-ds-subtle"
             >
               {update.date}
             </time>
@@ -188,13 +188,13 @@ export const WhatsNewSection: React.FC = () => (
     <div className="mx-auto max-w-6xl px-space-md py-space-xl md:py-24 lg:py-32">
       <Reveal className="flex flex-col gap-space-lg lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <p className="mp-anim mp-rise flex items-center gap-space-xs text-label-sm tracking-[0.12em] text-ds-subtle uppercase">
+          <p className="mp-anim mp-rise flex items-center gap-space-xs text-ds-label-sm tracking-[0.12em] text-ds-subtle uppercase">
             <span aria-hidden className="size-1.5 bg-ds-neutral-bold" />
             What&apos;s new
           </p>
           <h2
             id="whats-new-title"
-            className="mp-anim mp-rise mt-space-md text-heading-4xl leading-[1.05] text-ds-default [--mp-delay:80ms]"
+            className="mp-anim mp-rise mt-space-md text-ds-heading-4xl leading-[1.05] text-ds-default [--mp-delay:80ms]"
           >
             What shipped <span className="text-ds-subtle">in December</span>
           </h2>
@@ -203,7 +203,7 @@ export const WhatsNewSection: React.FC = () => (
           <Link
             href={docHref('Changelog')}
             className={cn(
-              'group/all inline-flex items-center gap-space-xs text-body-lg font-semibold text-ds-default',
+              'group/all inline-flex items-center gap-space-xs text-ds-body-lg font-semibold text-ds-default',
               LINK
             )}
           >

@@ -24,7 +24,7 @@ const TextHighlightDemo = ({ initialQuery = 'button size' }) => {
       />
       <div
         ref={ref}
-        className="flex flex-col gap-space-sm text-body-md text-ds-default"
+        className="flex flex-col gap-space-sm text-ds-body-md text-ds-default"
       >
         {ARTICLE.map(paragraph => (
           <p key={paragraph}>{paragraph}</p>

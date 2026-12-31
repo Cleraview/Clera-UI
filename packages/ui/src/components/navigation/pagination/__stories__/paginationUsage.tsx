@@ -10,7 +10,7 @@ const rows = ['INV-1042', 'INV-1041', 'INV-1040', 'INV-1039', 'INV-1038']
 export function TableFooterScene() {
   return (
     <div className="mx-auto flex max-w-xl flex-col gap-space-sm">
-      <ul className="flex flex-col divide-y divide-ds-default rounded-md border border-ds-default text-body-md text-ds-default">
+      <ul className="flex flex-col divide-y divide-ds-default rounded-md border border-ds-default text-ds-body-md text-ds-default">
         {rows.map(row => (
           <li
             key={row}
@@ -45,7 +45,7 @@ export function CompactRangePreview() {
 
 export function EveryPagePreview() {
   return (
-    <div className="flex flex-wrap justify-center gap-space-xs text-body-sm text-ds-default">
+    <div className="flex flex-wrap justify-center gap-space-xs text-ds-body-sm text-ds-default">
       {Array.from({ length: 24 }, (_, index) => (
         <span
           key={index}

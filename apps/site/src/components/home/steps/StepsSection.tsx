@@ -69,7 +69,7 @@ const StepNumber: React.FC<{ index: number; active?: boolean }> = ({
 }) => (
   <span
     className={cn(
-      'relative z-10 flex size-7 shrink-0 items-center justify-center rounded-full border font-(family-name:--font-code) text-label-sm transition-colors duration-300 motion-reduce:transition-none',
+      'relative z-10 flex size-7 shrink-0 items-center justify-center rounded-full border font-(family-name:--font-code) text-ds-label-sm transition-colors duration-300 motion-reduce:transition-none',
       active
         ? 'border-ds-primary bg-ds-primary text-ds-primary'
         : 'border-ds-default bg-ds-elevation-surface text-ds-subtle'
@@ -88,7 +88,7 @@ const StepDetails: React.FC<{ step: Step }> = ({ step }) => (
             aria-hidden
             className="mt-2.5 size-1.5 shrink-0 bg-ds-primary-bold"
           />
-          <p className="text-body-md text-ds-subtle">
+          <p className="text-ds-body-md text-ds-subtle">
             <strong className="font-semibold text-ds-default">{lead}</strong>
             {rest}
           </p>
@@ -196,7 +196,7 @@ const SlidingSteps: React.FC = () => {
                   aria-label={step.title}
                   onClick={() => show(index)}
                   className={cn(
-                    'flex cursor-pointer items-center gap-space-sm rounded-full text-label-md transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--border-color-ds-focused) motion-reduce:transition-none',
+                    'flex cursor-pointer items-center gap-space-sm rounded-full text-ds-label-md transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--border-color-ds-focused) motion-reduce:transition-none',
                     index === active
                       ? 'text-ds-default'
                       : 'text-ds-subtle hover:text-ds-default'
@@ -233,7 +233,7 @@ const SlidingSteps: React.FC = () => {
                 )}
               >
                 <div>
-                  <h3 className="text-heading-xl text-ds-default">
+                  <h3 className="text-ds-heading-xl text-ds-default">
                     {step.title}
                   </h3>
                   <StepDetails step={step} />
@@ -283,7 +283,7 @@ const PinnedSteps: React.FC = () => {
                 <div>
                   <h3
                     className={cn(
-                      'text-heading-xl transition-colors duration-300 motion-reduce:transition-none',
+                      'text-ds-heading-xl transition-colors duration-300 motion-reduce:transition-none',
                       current ? 'text-ds-default' : 'text-ds-subtle'
                     )}
                   >
@@ -348,18 +348,18 @@ export const StepsSection: React.FC = () => {
       className="overflow-x-clip"
     >
       <div className="mx-auto max-w-6xl px-space-md py-space-xl md:py-24 lg:pt-40 lg:pb-16">
-        <p className="mp-anim mp-rise flex items-center gap-space-xs text-label-sm tracking-[0.12em] text-ds-subtle uppercase">
+        <p className="mp-anim mp-rise flex items-center gap-space-xs text-ds-label-sm tracking-[0.12em] text-ds-subtle uppercase">
           <span aria-hidden className="size-1.5 bg-ds-primary-bold" />
           Getting started
         </p>
         <h2
           id="steps-title"
-          className="mp-anim mp-rise mt-space-md text-heading-4xl leading-[1.05] text-ds-default [--mp-delay:80ms]"
+          className="mp-anim mp-rise mt-space-md text-ds-heading-4xl leading-[1.05] text-ds-default [--mp-delay:80ms]"
         >
           From install to first screen
           <span className="block text-ds-primary">in three steps</span>
         </h2>
-        <p className="mp-anim mp-rise mt-space-md max-w-[34rem] text-body-lg text-ds-default [--mp-delay:160ms]">
+        <p className="mp-anim mp-rise mt-space-md max-w-[34rem] text-ds-body-lg text-ds-default [--mp-delay:160ms]">
           Add the package, wrap your app in the theme and start building with
           components, charts and AI patterns.
         </p>

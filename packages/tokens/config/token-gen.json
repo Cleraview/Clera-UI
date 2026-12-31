@@ -28,7 +28,7 @@
   "overrides": {
     "typography": {
       "mode": "utility",
-      "prefix": "text-",
+      "prefix": "text-ds-",
       "outPath": "dist/utilities/typography.css"
     }
   },

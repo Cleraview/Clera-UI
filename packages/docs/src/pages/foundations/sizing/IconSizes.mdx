@@ -26,7 +26,7 @@ Icons are sized to the text next to them, so a row of icon and label reads as on
 
     ## **Icons on their own**
 
-    When an icon stands alone in body text or a list, pick the size from the table that matches the text. A 14px line of `text-body-md` takes a `size-4` icon.
+    When an icon stands alone in body text or a list, pick the size from the table that matches the text. A 14px line of `text-ds-body-md` takes a `size-4` icon.
 
     <CodeBlock code={`
     import { FiAlertCircle } from 'react-icons/fi'
@@ -34,7 +34,7 @@ Icons are sized to the text next to them, so a row of icon and label reads as on
 
     const OverdueNotice: FC<{ count: number }> = ({ count }) => {
       return (
-        <p className="flex items-center gap-1.5 text-body-md text-ds-destructive">
+        <p className="flex items-center gap-1.5 text-ds-body-md text-ds-destructive">
           <FiAlertCircle aria-hidden className="size-4 shrink-0" />
           {count} invoices are overdue
         </p>

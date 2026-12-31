@@ -1,18 +1,18 @@
 import { cva } from 'class-variance-authority'
 
 export const textHeadingSizeMap = {
-  md: 'text-heading-md',
-  lg: 'text-heading-lg',
-  xl: 'text-heading-xl',
-  '2xl': 'text-heading-2xl',
-  '3xl': 'text-heading-3xl',
-  '4xl': 'text-heading-4xl',
+  md: 'text-ds-heading-md',
+  lg: 'text-ds-heading-lg',
+  xl: 'text-ds-heading-xl',
+  '2xl': 'text-ds-heading-2xl',
+  '3xl': 'text-ds-heading-3xl',
+  '4xl': 'text-ds-heading-4xl',
 }
 
 export const textSizeMap = {
-  sm: 'text-body-sm',
-  md: 'text-body-md',
-  lg: 'text-body-lg',
+  sm: 'text-ds-body-sm',
+  md: 'text-ds-body-md',
+  lg: 'text-ds-body-lg',
 }
 
 export const styles = {
@@ -114,9 +114,9 @@ export const styles = {
   contentWrapper: 'transition-all space-y-gap-md',
   contentInner: 'flex flex-col',
   titleDescriptionContainer: 'space-y-gap-xs',
-  title: 'text-ds-default clamp-2',
-  description: 'text-ds-subtle clamp-3',
-  extended: 'text-ds-subtle clamp-3',
+  title: 'text-ds-default line-clamp-2',
+  description: 'text-ds-subtle line-clamp-3',
+  extended: 'text-ds-subtle line-clamp-3',
   badgeInline: 'inline-flex items-center self-start',
   footerContainer: 'overflow-hidden',
   metaItemsContainer: 'flex gap-space-sm text-ds-subtlest',

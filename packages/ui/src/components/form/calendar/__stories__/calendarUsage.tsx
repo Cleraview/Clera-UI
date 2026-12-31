@@ -5,7 +5,7 @@ import { Input } from '@/components/form/input'
 export function BookingScene() {
   return (
     <div className="mx-auto flex max-w-sm flex-col gap-space-md rounded-md border border-ds-default p-space-lg">
-      <span className="text-heading-sm font-semibold text-ds-default">
+      <span className="text-ds-heading-sm font-semibold text-ds-default">
         Book a demo
       </span>
       <Calendar label="Date" selected={new Date(2026, 5, 12)} fullWidth />

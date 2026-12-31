@@ -32,7 +32,7 @@ export const BrandTile: React.FC<{ href: string }> = ({ href }) => (
           className={`pointer-events-none absolute size-5 opacity-80 ${position}`}
         />
       ))}
-      <h3 className="relative text-center text-heading-3xl text-balance decoration-2 underline-offset-4 group-hover/card:underline group-has-[>a:focus-visible]/card:underline">
+      <h3 className="relative text-center text-ds-heading-3xl text-balance decoration-2 underline-offset-4 group-hover/card:underline group-has-[>a:focus-visible]/card:underline">
         The Clera Design System
       </h3>
     </Card.Content>

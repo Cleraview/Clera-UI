@@ -163,8 +163,8 @@ export const SectionOptions: Story = {
               href={card.href}
               className="flex flex-col rounded-md border border-dashed border-ds-bold p-space-md text-ds-default"
             >
-              <span className="text-label-md">{card.title}</span>
-              <span className="text-body-sm text-ds-subtle">
+              <span className="text-ds-label-md">{card.title}</span>
+              <span className="text-ds-body-sm text-ds-subtle">
                 {card.description}
               </span>
             </a>
@@ -263,7 +263,7 @@ export const MobileHeader: Story = {
     return (
       <>
         <div className="flex h-16 items-center justify-between border-b border-ds-default px-space-md">
-          <span className="text-heading-md text-ds-default">Clera</span>
+          <span className="text-ds-heading-md text-ds-default">Clera</span>
           <NavigationMenuToggle
             open={open}
             aria-controls="mobile-header-menu"

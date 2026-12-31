@@ -10,13 +10,13 @@ export const ButtonPreview: React.FC = () => (
         style={revealDelay(400)}
       />
       <span
-        className="mp-anim mp-press relative block rounded-full bg-ds-primary-bold px-space-md py-1.5 text-label-sm text-ds-inverse"
+        className="mp-anim mp-press relative block rounded-full bg-ds-primary-bold px-space-md py-1.5 text-ds-label-sm text-ds-inverse"
         style={revealDelay(400)}
       >
         Save
       </span>
     </span>
-    <span className="rounded-full border border-ds-bold px-space-md py-1.5 text-label-sm text-ds-default">
+    <span className="rounded-full border border-ds-bold px-space-md py-1.5 text-ds-label-sm text-ds-default">
       Cancel
     </span>
   </Stage>

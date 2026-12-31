@@ -145,7 +145,7 @@ export const legendClass = (inputSize: FieldSize, active?: boolean) =>
       : 'max-w-[0.01px] h-0 p-0'
   )
 
-export const errorText = 'text-label-md text-ds-destructive'
+export const errorText = 'text-ds-label-md text-ds-destructive'
 
 export const itemRoot = (className?: string) => cn('space-y-1', className)
 

@@ -11,7 +11,7 @@ const timezones = [
 export function TimezoneScene() {
   return (
     <div className="mx-auto flex max-w-sm flex-col gap-space-md rounded-md border border-ds-default p-space-lg">
-      <span className="text-heading-sm font-semibold text-ds-default">
+      <span className="text-ds-heading-sm font-semibold text-ds-default">
         Regional settings
       </span>
       <ComboBox
@@ -27,7 +27,7 @@ export function TimezoneScene() {
 export function AssigneeScene() {
   return (
     <div className="mx-auto flex max-w-sm flex-col gap-space-md rounded-md border border-ds-default p-space-lg">
-      <span className="text-heading-sm font-semibold text-ds-default">
+      <span className="text-ds-heading-sm font-semibold text-ds-default">
         New task
       </span>
       <ComboBox

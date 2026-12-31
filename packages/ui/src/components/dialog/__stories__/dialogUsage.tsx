@@ -9,8 +9,8 @@ import {
 function Field({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex flex-col gap-space-xs">
-      <span className="text-label-md text-ds-default">{label}</span>
-      <span className="rounded-md border border-ds-default px-space-sm py-2 text-body-md text-ds-default">
+      <span className="text-ds-label-md text-ds-default">{label}</span>
+      <span className="rounded-md border border-ds-default px-space-sm py-2 text-ds-body-md text-ds-default">
         {value}
       </span>
     </div>
@@ -22,7 +22,7 @@ function EditPanel({ title = true }: { title?: boolean }) {
     <MockPanel className="flex w-full max-w-sm flex-col gap-space-md p-space-lg">
       {title ? (
         <div className="flex items-center justify-between">
-          <span className="text-heading-sm font-semibold">Edit profile</span>
+          <span className="text-ds-heading-sm font-semibold">Edit profile</span>
           <FiX aria-hidden className="text-ds-subtle" />
         </div>
       ) : null}
@@ -59,8 +59,8 @@ export function UntitledDialogPreview() {
 export function SingleDialogPreview() {
   return (
     <MockPanel className="flex w-full max-w-xs flex-col gap-space-sm">
-      <span className="text-label-md font-semibold">Add payment method</span>
-      <span className="text-body-sm text-ds-subtle">
+      <span className="text-ds-label-md font-semibold">Add payment method</span>
+      <span className="text-ds-body-sm text-ds-subtle">
         Card details and billing address in one form.
       </span>
       <div className="flex justify-end">
@@ -74,13 +74,15 @@ export function StackedDialogsPreview() {
   return (
     <div className="relative h-44 w-full max-w-xs">
       <MockPanel className="absolute inset-x-0 top-0 h-36">
-        <span className="text-label-md font-semibold">Billing</span>
+        <span className="text-ds-label-md font-semibold">Billing</span>
       </MockPanel>
       <MockPanel className="absolute inset-x-4 top-8 h-32">
-        <span className="text-label-md font-semibold">Add payment method</span>
+        <span className="text-ds-label-md font-semibold">
+          Add payment method
+        </span>
       </MockPanel>
       <MockPanel className="absolute inset-x-8 top-16">
-        <span className="text-label-md font-semibold">Confirm address</span>
+        <span className="text-ds-label-md font-semibold">Confirm address</span>
       </MockPanel>
     </div>
   )

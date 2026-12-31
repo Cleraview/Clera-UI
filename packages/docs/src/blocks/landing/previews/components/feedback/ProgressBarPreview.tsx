@@ -6,7 +6,7 @@ export const ProgressBarPreview: React.FC = () => (
   <Stage className="flex-col gap-space-xs">
     <span className="flex w-48 justify-between">
       <Line width="35%" />
-      <span className="text-label-xs text-ds-subtle">64%</span>
+      <span className="text-ds-label-xs text-ds-subtle">64%</span>
     </span>
     <span className="h-2 w-48 overflow-hidden rounded-full bg-ds-neutral">
       <span

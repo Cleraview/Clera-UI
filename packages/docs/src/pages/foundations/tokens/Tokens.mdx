@@ -99,7 +99,7 @@ Tokens are the named values behind every color, space, type size and motion in C
     | Color | `text-ds-subtle` | Text, links, icons, borders, backgrounds and charts |
     | Elevation | `bg-ds-elevation-surface-raised` | Surfaces and their shadows |
     | Spacing | `p-space-md` | Padding, margins and gaps |
-    | Typography | `text-heading-md` | Size, weight, line height and tracking in one class |
+    | Typography | `text-ds-heading-md` | Size, weight, line height and tracking in one class |
     | Motion | `duration-(--duration-ds-fast)` | Durations and easing curves |
     | Blur | `backdrop-blur-ds-overlay` | The blurred blanket behind dialogs and drawers |
 
@@ -148,8 +148,8 @@ Tokens are the named values behind every color, space, type size and motion in C
     const UploadNotice: FC = () => {
       return (
         <div className="rounded-lg bg-ds-info p-space-md text-ds-default">
-          <p className="text-label-md">Upload finished</p>
-          <p className="text-body-md text-ds-subtle">3 files are ready to share.</p>
+          <p className="text-ds-label-md">Upload finished</p>
+          <p className="text-ds-body-md text-ds-subtle">3 files are ready to share.</p>
         </div>
       )
     }
@@ -189,7 +189,7 @@ Tokens are the named values behind every color, space, type size and motion in C
       </Do>
       <Dont caption="Use a Tailwind palette color. It skips the dark theme and every later token change.">
         <div className="flex flex-col items-center gap-space-sm">
-          <span className="inline-flex h-9 items-center rounded-md bg-red-600 px-space-md text-label-md text-white">Delete project</span>
+          <span className="inline-flex h-9 items-center rounded-md bg-red-600 px-space-md text-ds-label-md text-white">Delete project</span>
           <TokenPill>bg-red-600</TokenPill>
         </div>
       </Dont>
@@ -200,13 +200,13 @@ Tokens are the named values behind every color, space, type size and motion in C
     <DoDont>
       <Do caption="Put inverse text on bold backgrounds. The pair is checked for contrast in both themes.">
         <div className="flex flex-col items-center gap-space-sm">
-          <span className="inline-flex h-9 items-center rounded-md bg-ds-primary-bold px-space-md text-label-md text-ds-inverse">Continue</span>
+          <span className="inline-flex h-9 items-center rounded-md bg-ds-primary-bold px-space-md text-ds-label-md text-ds-inverse">Continue</span>
           <TokenPill>text-ds-inverse</TokenPill>
         </div>
       </Do>
       <Dont caption="Mix text and backgrounds from different roles. Subtle text on a bold background is hard to read.">
         <div className="flex flex-col items-center gap-space-sm">
-          <span className="inline-flex h-9 items-center rounded-md bg-ds-primary-bold px-space-md text-label-md text-ds-subtle">Continue</span>
+          <span className="inline-flex h-9 items-center rounded-md bg-ds-primary-bold px-space-md text-ds-label-md text-ds-subtle">Continue</span>
           <TokenPill>text-ds-subtle</TokenPill>
         </div>
       </Dont>

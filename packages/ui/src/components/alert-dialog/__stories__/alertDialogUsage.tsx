@@ -20,8 +20,8 @@ function ConfirmPanel({
 }) {
   return (
     <MockPanel className="flex w-full max-w-sm flex-col gap-space-sm p-space-lg">
-      <span className="text-heading-sm font-semibold">{title}</span>
-      <span className="text-body-md text-ds-subtle">{message}</span>
+      <span className="text-ds-heading-sm font-semibold">{title}</span>
+      <span className="text-ds-body-md text-ds-subtle">{message}</span>
       <div className="mt-space-sm flex justify-end gap-space-sm">
         <Button size="sm" variant="ghost">
           {cancel}

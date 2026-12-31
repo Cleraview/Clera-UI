@@ -5,7 +5,7 @@ import { revealDelay } from '@/blocks/landing/_utils/revealDelay'
 import { Stage } from '@/blocks/landing/previews/_parts/Stage'
 
 export const BreadcrumbPreview: React.FC = () => (
-  <Stage className="gap-1 text-label-sm">
+  <Stage className="gap-1 text-ds-label-sm">
     {['Home', 'Docs', 'Button'].map((crumb, index, all) => (
       <span
         key={crumb}

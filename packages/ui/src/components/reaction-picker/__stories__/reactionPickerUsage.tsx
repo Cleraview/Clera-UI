@@ -10,7 +10,7 @@ function Strip({
   emoji?: React.ReactNode[]
 }) {
   return (
-    <MockPanel className="flex w-max gap-space-xs rounded-full px-space-sm py-space-xs text-heading-sm">
+    <MockPanel className="flex w-max gap-space-xs rounded-full px-space-sm py-space-xs text-ds-heading-sm">
       {emoji.map((item, index) => (
         <span key={index}>{item}</span>
       ))}
@@ -21,13 +21,13 @@ function Strip({
 export function FeedPostScene() {
   return (
     <div className="mx-auto flex max-w-md flex-col gap-space-sm rounded-md border border-ds-default p-space-md">
-      <span className="text-label-md font-semibold text-ds-default">
+      <span className="text-ds-label-md font-semibold text-ds-default">
         Daniela Moore
       </span>
-      <span className="text-body-md text-ds-default">
+      <span className="text-ds-body-md text-ds-default">
         We shipped the new onboarding today. Thanks everyone!
       </span>
-      <div className="relative mt-space-3xl flex gap-space-lg text-label-md text-ds-subtle">
+      <div className="relative mt-space-3xl flex gap-space-lg text-ds-label-md text-ds-subtle">
         <div className="absolute -top-14 left-0">
           <Strip />
         </div>

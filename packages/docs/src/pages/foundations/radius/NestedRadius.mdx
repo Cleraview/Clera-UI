@@ -50,7 +50,7 @@ When one rounded shape sits inside another, the inner corners need to be smaller
     }
 
     const BillingToggle: FC<BillingToggleProps> = ({ yearly, onChange }) => {
-      const item = 'h-8 rounded-ds-lg px-space-sm text-label-md'
+      const item = 'h-8 rounded-ds-lg px-space-sm text-ds-label-md'
       return (
         <div role="group" aria-label="Billing period" className="inline-flex gap-1 rounded-ds-xl bg-ds-neutral p-1">
           <button type="button" aria-pressed={!yearly} className={!yearly ? \`\${item} bg-ds-elevation-surface\` : item} onClick={() => onChange(false)}>

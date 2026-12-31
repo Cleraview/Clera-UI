@@ -7,8 +7,8 @@ import { people } from '@/components/_core/__stories__/samplePeople'
 function Field({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex flex-col gap-space-xs">
-      <span className="text-label-sm text-ds-default">{label}</span>
-      <span className="rounded-md border border-ds-default px-space-sm py-1.5 text-body-md text-ds-default">
+      <span className="text-ds-label-sm text-ds-default">{label}</span>
+      <span className="rounded-md border border-ds-default px-space-sm py-1.5 text-ds-body-md text-ds-default">
         {value}
       </span>
     </div>
@@ -18,7 +18,7 @@ function Field({ label, value }: { label: string; value: string }) {
 export function DueDateScene() {
   return (
     <div className="relative mx-auto flex max-w-md flex-col gap-space-sm pb-48">
-      <div className="flex items-center justify-between rounded-md border border-ds-default px-space-md py-space-sm text-body-md text-ds-default">
+      <div className="flex items-center justify-between rounded-md border border-ds-default px-space-md py-space-sm text-ds-body-md text-ds-default">
         Update onboarding copy
         <Button size="xs" variant="outlineSecondary" icon={<FiCalendar />}>
           Due date
@@ -41,15 +41,15 @@ export function DueDateScene() {
 export function ProfileCardScene() {
   return (
     <div className="relative mx-auto max-w-md pb-32">
-      <span className="text-body-md text-ds-default">
+      <span className="text-ds-body-md text-ds-default">
         Reviewed by{' '}
         <span className="font-semibold text-ds-link">Daniela Moore</span>
       </span>
       <MockPanel className="absolute left-16 top-8 flex w-64 items-center gap-space-sm">
         <Avatar {...people.daniela} />
         <div className="flex flex-col">
-          <span className="text-label-md font-semibold">Daniela Moore</span>
-          <span className="text-body-sm text-ds-subtle">
+          <span className="text-ds-label-md font-semibold">Daniela Moore</span>
+          <span className="text-ds-body-sm text-ds-subtle">
             Product designer, Berlin
           </span>
         </div>

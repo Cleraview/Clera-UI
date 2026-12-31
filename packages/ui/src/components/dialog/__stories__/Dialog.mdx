@@ -35,7 +35,7 @@ A modal component for displaying structured content, forms, or confirmation flow
                 <Button onClick={() => setOpen(true)}>Open Dialog</Button>
                 <Dialog open={open} onOpenChange={setOpen} title="Dialog Title">
                   <Dialog.Content>
-                    <p className="text-body-lg text-subtle">This is dialog content.</p>
+                    <p className="text-ds-body-lg text-subtle">This is dialog content.</p>
                   </Dialog.Content>
                 </Dialog>
               </>
@@ -148,8 +148,8 @@ A modal component for displaying structured content, forms, or confirmation flow
                   onKeyDown={event => setLastKey(event.key)}
                 >
                   <Dialog.Content className="flex flex-1 flex-col items-center justify-center gap-space-sm">
-                    <p className="text-heading-md text-ds-default">Release notes for 2.4</p>
-                    <p className="text-body-md text-ds-subtle">Last key pressed: {lastKey}</p>
+                    <p className="text-ds-heading-md text-ds-default">Release notes for 2.4</p>
+                    <p className="text-ds-body-md text-ds-subtle">Last key pressed: {lastKey}</p>
                   </Dialog.Content>
                 </Dialog>
               </>

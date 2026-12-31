@@ -9,7 +9,7 @@ export const TagInputPreview: React.FC = () => (
       {['design', 'react', 'a11y'].map((tag, index) => (
         <span
           key={tag}
-          className="mp-anim mp-rise flex items-center gap-0.5 rounded bg-ds-neutral px-1.5 text-label-xs text-ds-default"
+          className="mp-anim mp-rise flex items-center gap-0.5 rounded bg-ds-neutral px-1.5 text-ds-label-xs text-ds-default"
           style={revealDelay(index * 250)}
         >
           {tag}

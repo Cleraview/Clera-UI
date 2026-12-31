@@ -59,22 +59,22 @@ export const styles = {
         {
           variant: 'underline',
           size: 'sm',
-          className: 'pb-space-xs text-label-md',
+          className: 'pb-space-xs text-ds-label-md',
         },
         {
           variant: 'underline',
           size: 'md',
-          className: 'pb-space-sm text-label-lg',
+          className: 'pb-space-sm text-ds-label-lg',
         },
         {
           variant: 'segmented',
           size: 'sm',
-          className: 'h-7 px-space-sm text-label-sm',
+          className: 'h-7 px-space-sm text-ds-label-sm',
         },
         {
           variant: 'segmented',
           size: 'md',
-          className: 'h-8 px-space-md text-label-md',
+          className: 'h-8 px-space-md text-ds-label-md',
         },
       ],
       defaultVariants: { variant: 'underline', size: 'md', fullWidth: false },

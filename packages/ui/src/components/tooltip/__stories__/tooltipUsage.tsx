@@ -10,7 +10,7 @@ function Tip({
 }) {
   return (
     <span
-      className={`whitespace-nowrap rounded-md bg-ds-neutral-bold px-space-sm py-1 text-body-sm text-ds-inverse ${className}`}
+      className={`whitespace-nowrap rounded-md bg-ds-neutral-bold px-space-sm py-1 text-ds-body-sm text-ds-inverse ${className}`}
     >
       {children}
     </span>
@@ -49,7 +49,7 @@ export function IconLabelPreview() {
 export function EssentialInfoPreview() {
   return (
     <div className="flex flex-col-reverse items-center gap-space-xs">
-      <span className="text-label-md text-ds-default underline decoration-dotted">
+      <span className="text-ds-label-md text-ds-default underline decoration-dotted">
         Password
       </span>
       <Tip>At least 12 characters and a number</Tip>
@@ -60,7 +60,7 @@ export function EssentialInfoPreview() {
 export function ShortTipPreview() {
   return (
     <div className="flex flex-col-reverse items-center gap-space-xs">
-      <span className="text-body-md text-ds-default underline decoration-dotted">
+      <span className="text-ds-body-md text-ds-default underline decoration-dotted">
         ETA
       </span>
       <Tip>Estimated arrival</Tip>
@@ -70,7 +70,7 @@ export function ShortTipPreview() {
 
 export function RichTipPreview() {
   return (
-    <MockPanel className="max-w-56 text-body-sm">
+    <MockPanel className="max-w-56 text-ds-body-sm">
       A tooltip with a heading, a list of steps and a Learn more link that
       people can never reach with the mouse.
     </MockPanel>

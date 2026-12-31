@@ -176,7 +176,7 @@ export const Advanced: Story = {
       },
       { type: 'separator' },
       // eslint-disable-next-line react/jsx-key
-      <div className="p-space-sm text-label-sm text-ds-subtle bg-ds-neutral-subtle rounded m-space-xs text-center">
+      <div className="p-space-sm text-ds-label-sm text-ds-subtle bg-ds-neutral-subtle rounded m-space-xs text-center">
         Version 2.0.1
       </div>,
       { type: 'separator' },
@@ -324,19 +324,19 @@ export const Controls = () => {
       />
 
       <div className="space-y-gap-xs">
-        <div className="text-label-sm text-ds-subtle">
+        <div className="text-ds-label-sm text-ds-subtle">
           <strong>General:</strong> Show Status Bar: {statusBar ? 'On' : 'Off'}{' '}
           · Full Path: {fullPath ? 'On' : 'Off'}
         </div>
-        <div className="text-label-sm text-ds-subtle">
+        <div className="text-ds-label-sm text-ds-subtle">
           <strong>Notifications:</strong> Email {notifEmail ? 'On' : 'Off'},
           Push {notifPush ? 'On' : 'Off'}, SMS {notifSMS ? 'On' : 'Off'}
         </div>
-        <div className="text-label-sm text-ds-subtle">
+        <div className="text-ds-label-sm text-ds-subtle">
           <strong>Layout:</strong> Grid {layoutGrid ? 'On' : 'Off'}, Rulers{' '}
           {layoutRulers ? 'On' : 'Off'}, Guides {layoutGuides ? 'On' : 'Off'}
         </div>
-        <div className="text-label-sm text-ds-subtle">
+        <div className="text-ds-label-sm text-ds-subtle">
           <strong>Selected theme:</strong> {theme}
         </div>
       </div>
@@ -419,7 +419,7 @@ export const DrillDownNavigation = () => {
         trigger={<Button variant="primary">Open Settings</Button>}
       />
 
-      <div className="text-center text-ds-default text-label-md rounded w-full">
+      <div className="text-center text-ds-default text-ds-label-md rounded w-full">
         <strong>Selected:</strong> {selectedLabel ?? 'None'}
       </div>
     </div>

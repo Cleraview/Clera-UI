@@ -118,10 +118,10 @@ const RuleList = ({
             )}
           >
             <span className="flex min-w-0 flex-1 flex-col">
-              <span className="text-label-sm! font-semibold text-ds-default">
+              <span className="text-ds-label-sm! font-semibold text-ds-default">
                 {rule.help}
               </span>
-              <code className="font-mono text-label-xs! text-ds-subtle">
+              <code className="font-mono text-ds-label-xs! text-ds-subtle">
                 {rule.id}
               </code>
             </span>
@@ -135,7 +135,7 @@ const RuleList = ({
             )}
             <span
               aria-label={plural(rule.nodes.length, 'element')}
-              className="text-label-sm! text-ds-subtle tabular-nums"
+              className="text-ds-label-sm! text-ds-subtle tabular-nums"
             >
               {rule.nodes.length}
             </span>
@@ -160,14 +160,14 @@ const RuleList = ({
                       })
                     }
                     className={cn(
-                      'block w-full cursor-pointer truncate rounded-sm bg-ds-neutral px-space-xs py-0.5 text-left font-mono text-label-xs! text-ds-default hover:bg-ds-neutral-hovered',
+                      'block w-full cursor-pointer truncate rounded-sm bg-ds-neutral px-space-xs py-0.5 text-left font-mono text-ds-label-xs! text-ds-default hover:bg-ds-neutral-hovered',
                       focusRingClass
                     )}
                   >
                     {node.html}
                   </button>
                   {node.summary && (
-                    <p className="m-0! whitespace-pre-line text-label-xs! text-ds-subtle">
+                    <p className="m-0! whitespace-pre-line text-ds-label-xs! text-ds-subtle">
                       {node.summary}
                     </p>
                   )}
@@ -179,7 +179,7 @@ const RuleList = ({
               target="_blank"
               rel="noreferrer"
               className={cn(
-                'inline-flex items-center gap-1 self-start rounded-sm text-label-xs! text-ds-link',
+                'inline-flex items-center gap-1 self-start rounded-sm text-ds-label-xs! text-ds-link',
                 focusRingClass
               )}
             >
@@ -251,7 +251,7 @@ export const AccessibilityPanel: React.FC<AccessibilityPanelProps> = ({
                 onClick={() => setTab(item.id)}
                 onKeyDown={event => onTabKeyDown(event, index)}
                 className={cn(
-                  'flex min-h-6 cursor-pointer items-center gap-1 rounded-sm px-space-sm text-label-sm! font-semibold text-ds-subtle hover:text-ds-default',
+                  'flex min-h-6 cursor-pointer items-center gap-1 rounded-sm px-space-sm text-ds-label-sm! font-semibold text-ds-subtle hover:text-ds-default',
                   focusRingClass,
                   selected &&
                     'bg-ds-elevation-surface text-ds-default shadow-ds-elevation-raised'
@@ -309,20 +309,22 @@ export const AccessibilityPanel: React.FC<AccessibilityPanelProps> = ({
         )}
       >
         {status === 'error' && (
-          <p className="m-0! text-label-sm! text-ds-destructive">{error}</p>
+          <p className="m-0! text-ds-label-sm! text-ds-destructive">{error}</p>
         )}
         {!report && status !== 'error' && (
-          <p className="m-0! text-label-sm! text-ds-subtle">
+          <p className="m-0! text-ds-label-sm! text-ds-subtle">
             Checking the preview
           </p>
         )}
         {report && rules.length === 0 && (
           <div className="flex flex-col items-center gap-space-xs rounded-md border border-dashed border-ds-default px-space-md py-space-lg text-center">
             {active.icon}
-            <p className="m-0! text-label-sm! font-semibold text-ds-default">
+            <p className="m-0! text-ds-label-sm! font-semibold text-ds-default">
               {active.empty}
             </p>
-            <p className="m-0! text-label-xs! text-ds-subtle">{active.hint}</p>
+            <p className="m-0! text-ds-label-xs! text-ds-subtle">
+              {active.hint}
+            </p>
           </div>
         )}
         {rules.length > 0 && <RuleList rules={rules} highlight={highlight} />}

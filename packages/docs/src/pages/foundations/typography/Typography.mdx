@@ -17,7 +17,7 @@ Type carries most of what an interface says. A small set of text styles gives ev
 
     <Figure
       src="/assets/foundations/typography/hierarchy.png"
-      alt="A Q3 revenue report labeled with its text styles. The title uses text-heading-2xl, the card title text-heading-md, the table header text-label-sm, the rows text-body-md and the footnote text-helper-text."
+      alt="A Q3 revenue report labeled with its text styles. The title uses text-ds-heading-2xl, the card title text-ds-heading-md, the table header text-ds-label-sm, the rows text-ds-body-md and the footnote text-ds-helper-text."
       caption="Five text styles build the whole report."
     />
 
@@ -31,7 +31,7 @@ Type carries most of what an interface says. A small set of text styles gives ev
 
     ## **Text styles**
 
-    Text styles combine a size, line height and weight into one class, like `text-heading-md` or `text-body-md`. [Text Styles](?path=/docs/foundations-typography-text-styles--docs) lists every one.
+    Text styles combine a size, line height and weight into one class, like `text-ds-heading-md` or `text-ds-body-md`. [Text Styles](?path=/docs/foundations-typography-text-styles--docs) lists every one.
 
     ## **Code**
 
@@ -57,7 +57,7 @@ Type carries most of what an interface says. A small set of text styles gives ev
   <div>
     ## **Use text styles, not sizes**
 
-    Reach for a text style like `text-body-md` before a raw size like `text-sm`. Styles set the line height and weight too, so text stays consistent and the type scale can change without touching your code.
+    Reach for a text style like `text-ds-body-md` before a raw size like `text-sm`. Styles set the line height and weight too, so text stays consistent and the type scale can change without touching your code.
 
     ## **Headings are structure**
 
@@ -89,7 +89,7 @@ Type carries most of what an interface says. A small set of text styles gives ev
 
     ## **Secondary text**
 
-    Use `text-ds-subtle` for supporting text and `text-helper-text` under fields. Don't lower opacity to make text quieter, because it drops contrast below WCAG AA. See [Accessibility](?path=/docs/foundations-accessibility--docs).
+    Use `text-ds-subtle` for supporting text and `text-ds-helper-text` under fields. Don't lower opacity to make text quieter, because it drops contrast below WCAG AA. See [Accessibility](?path=/docs/foundations-accessibility--docs).
 
     ## **In code**
 
@@ -105,9 +105,9 @@ Type carries most of what an interface says. A small set of text styles gives ev
     const PlanSummary: FC<PlanSummaryProps> = ({ plan, seats, renewsOn }) => {
       return (
         <section className="flex flex-col gap-space-xs">
-          <h2 className="text-heading-lg">{plan} plan</h2>
-          <p className="text-body-md">{seats} seats in use</p>
-          <p className="text-body-sm text-ds-subtle">Renews on {renewsOn}</p>
+          <h2 className="text-ds-heading-lg">{plan} plan</h2>
+          <p className="text-ds-body-md">{seats} seats in use</p>
+          <p className="text-ds-body-sm text-ds-subtle">Renews on {renewsOn}</p>
         </section>
       )
     }

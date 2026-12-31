@@ -998,7 +998,7 @@ const ItemsPreview = ({
           ? (item, props) => (
               <div className="flex flex-col gap-space-xs">
                 <Attachment {...props} />
-                <span className="text-label-xs text-ds-subtle">
+                <span className="text-ds-label-xs text-ds-subtle">
                   Shared by Dana
                 </span>
               </div>

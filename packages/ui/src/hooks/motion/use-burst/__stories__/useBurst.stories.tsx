@@ -22,7 +22,7 @@ const BurstDemo = ({ duration = 700 }: { duration?: number }) => {
         <span className="sr-only">Celebrate</span>
         {burst.playing && <Burst key={`burst-${burst.count}`} distance={24} />}
       </button>
-      <span className="text-label-sm text-ds-subtle">
+      <span className="text-ds-label-sm text-ds-subtle">
         Fired {burst.count} {burst.count === 1 ? 'time' : 'times'}
       </span>
     </div>

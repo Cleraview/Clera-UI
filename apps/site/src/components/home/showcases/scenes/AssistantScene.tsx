@@ -97,20 +97,20 @@ const WEEK = [
 
 const Sidebar: React.FC = () => (
   <div className="flex w-52 shrink-0 flex-col gap-space-sm border-r border-ds-default p-space-sm">
-    <span className="flex items-center justify-center gap-space-xs rounded-md bg-ds-primary-bold py-1.5 text-label-md text-ds-inverse">
+    <span className="flex items-center justify-center gap-space-xs rounded-md bg-ds-primary-bold py-1.5 text-ds-label-md text-ds-inverse">
       <FiEdit className="size-3.5" />
       New chat
     </span>
     {HISTORY.map(([day, chats]) => (
       <span key={day} className="flex flex-col gap-0.5">
-        <span className="px-space-sm pt-space-xs text-label-xs text-ds-subtle">
+        <span className="px-space-sm pt-space-xs text-ds-label-xs text-ds-subtle">
           {day}
         </span>
         {chats.map(chat => (
           <span
             key={chat}
             className={cn(
-              'truncate rounded-md px-space-sm py-1.5 text-label-sm text-ds-default',
+              'truncate rounded-md px-space-sm py-1.5 text-ds-label-sm text-ds-default',
               chat === 'Signup trends' && 'bg-ds-discovery text-ds-discovery'
             )}
           >
@@ -128,7 +128,7 @@ const Bubble: React.FC<{ children: React.ReactNode; className?: string }> = ({
 }) => (
   <span
     className={cn(
-      'max-w-[70%] self-end rounded-2xl rounded-br-sm bg-ds-primary-bold px-space-md py-space-sm text-label-md text-ds-inverse',
+      'max-w-[70%] self-end rounded-2xl rounded-br-sm bg-ds-primary-bold px-space-md py-space-sm text-ds-label-md text-ds-inverse',
       className
     )}
   >
@@ -145,8 +145,8 @@ export const AssistantScene: React.FC<SceneProps> = ({ running }) => {
       <AppFrame page="Assistant" sidebar={<Sidebar />}>
         <div className="flex h-full flex-col bg-ds-elevation-surface">
           <div className="flex items-center gap-space-xs border-b border-ds-default px-space-lg py-space-sm">
-            <span className="text-label-md text-ds-default">Signup trends</span>
-            <span className="ml-auto flex items-center gap-1 rounded-md border border-ds-default px-space-xs py-0.5 text-label-xs text-ds-subtle">
+            <span className="text-ds-label-md text-ds-default">Signup trends</span>
+            <span className="ml-auto flex items-center gap-1 rounded-md border border-ds-default px-space-xs py-0.5 text-ds-label-xs text-ds-subtle">
               Clera AI
               <FiChevronDown className="size-3" />
             </span>
@@ -156,8 +156,8 @@ export const AssistantScene: React.FC<SceneProps> = ({ running }) => {
             className="flex min-h-0 flex-1 flex-col justify-end gap-space-md overflow-hidden px-space-xl py-space-md [mask-image:linear-gradient(to_bottom,transparent,black_4rem)]"
           >
             <Bubble>How did signups do last month?</Bubble>
-            <span className="flex max-w-[80%] flex-col gap-1 text-label-md text-ds-default">
-              <span className="flex items-center gap-1 text-label-xs text-ds-subtle">
+            <span className="flex max-w-[80%] flex-col gap-1 text-ds-label-md text-ds-default">
+              <span className="flex items-center gap-1 text-ds-label-xs text-ds-subtle">
                 <FiZap className="size-3 text-ds-discovery" />
                 Clera AI
               </span>
@@ -170,8 +170,8 @@ export const AssistantScene: React.FC<SceneProps> = ({ running }) => {
               </Bubble>
             )}
             {state.sent && (
-              <span className="flex max-w-[80%] flex-col gap-space-sm text-label-md text-ds-default">
-                <span className="flex items-center gap-1 text-label-xs text-ds-subtle">
+              <span className="flex max-w-[80%] flex-col gap-space-sm text-ds-label-md text-ds-default">
+                <span className="flex items-center gap-1 text-ds-label-xs text-ds-subtle">
                   <FiZap className="size-3 text-ds-discovery" />
                   {state.thinking ? 'Thinking' : 'Thought for 2s'}
                   {state.thinking && (
@@ -193,7 +193,7 @@ export const AssistantScene: React.FC<SceneProps> = ({ running }) => {
                     state.chart ? 'opacity-100' : 'hidden opacity-0'
                   )}
                 >
-                  <span className="flex items-center gap-space-md text-label-xs text-ds-subtle">
+                  <span className="flex items-center gap-space-md text-ds-label-xs text-ds-subtle">
                     <span className="flex items-center gap-1">
                       <span className="size-2 rounded-sm bg-ds-neutral-subtle-pressed" />
                       Last week
@@ -233,7 +233,7 @@ export const AssistantScene: React.FC<SceneProps> = ({ running }) => {
                   {['Break down by channel', 'Export as CSV'].map(chip => (
                     <span
                       key={chip}
-                      className="rounded-full border border-ds-default px-space-sm py-0.5 text-label-xs text-ds-default"
+                      className="rounded-full border border-ds-default px-space-sm py-0.5 text-ds-label-xs text-ds-default"
                     >
                       {chip}
                     </span>
@@ -256,7 +256,7 @@ export const AssistantScene: React.FC<SceneProps> = ({ running }) => {
                 value={state.prompt}
                 placeholder="Ask anything"
                 focused={state.focus}
-                className="min-h-5 text-label-md"
+                className="min-h-5 text-ds-label-md"
               />
               <span className="flex items-center justify-between text-ds-subtle">
                 <FiPaperclip className="size-4" />

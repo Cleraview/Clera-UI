@@ -64,8 +64,8 @@ export const styles = {
     {
       variants: {
         size: {
-          sm: 'h-7 min-w-7 px-1.5 text-label-sm',
-          md: 'h-8 min-w-8 px-2 text-label-md',
+          sm: 'h-7 min-w-7 px-1.5 text-ds-label-sm',
+          md: 'h-8 min-w-8 px-2 text-ds-label-md',
         },
         radius: {
           none: 'rounded-none',
@@ -99,6 +99,6 @@ export const styles = {
   chevron: 'inline-flex shrink-0 [&_svg]:size-3',
   tooltip: 'flex items-center gap-space-sm',
   shortcut: cn(
-    'rounded-sm border border-current px-1 font-sans text-label-xs leading-4'
+    'rounded-sm border border-current px-1 font-sans text-ds-label-xs leading-4'
   ),
 }

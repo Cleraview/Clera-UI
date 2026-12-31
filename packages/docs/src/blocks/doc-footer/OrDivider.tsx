@@ -6,7 +6,7 @@ export const OrDivider: React.FC = () => (
   <div
     aria-hidden="true"
     data-or-divider=""
-    className="flex items-center gap-space-sm text-label-sm text-ds-subtle sm:hidden"
+    className="flex items-center gap-space-sm text-ds-label-sm text-ds-subtle sm:hidden"
   >
     <span className={line} />
     or

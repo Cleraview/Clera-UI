@@ -19,7 +19,7 @@ const traceStyles = {
   value:
     '[stroke-linecap:round] transition-[stroke-dasharray] duration-300 ease-out',
   spin: 'animate-spin motion-reduce:animate-none',
-  run: 'animate-[progress-trace_1.6s_linear_infinite] motion-reduce:animate-none',
+  run: 'animate-[ds-progress-trace_1.6s_linear_infinite] motion-reduce:animate-none',
 }
 
 const toCorners = (radius: number | Corners): Corners =>

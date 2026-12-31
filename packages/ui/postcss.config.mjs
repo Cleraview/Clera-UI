@@ -8,7 +8,7 @@ if (
   ['dev', 'build'].includes(eventName) ||
   eventName?.startsWith('bundle')
 ) {
-  plugins.push(tailwindcss(), autoprefixer())
+  plugins.push(tailwindcss({ optimize: { minify: true } }), autoprefixer())
 } else {
   plugins.push("@tailwindcss/postcss")
 }

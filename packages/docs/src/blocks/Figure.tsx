@@ -28,7 +28,9 @@ export const Figure: React.FC<FigureProps> = ({
       className="block h-auto w-full rounded-xl border border-ds-default"
     />
     {caption ? (
-      <figcaption className="text-body-md text-ds-subtle">{caption}</figcaption>
+      <figcaption className="text-ds-body-md text-ds-subtle">
+        {caption}
+      </figcaption>
     ) : null}
   </figure>
 )

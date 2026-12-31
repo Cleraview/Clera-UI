@@ -12,7 +12,7 @@ export const GithubRefs: React.FC<Pick<ChangeEntry, 'commit' | 'pr'>> = ({
 }) => {
   if (!commit && !pr) return null
   return (
-    <span className="inline-flex flex-wrap items-center gap-space-sm text-label-sm">
+    <span className="inline-flex flex-wrap items-center gap-space-sm text-ds-label-sm">
       {pr && (
         <ExternalLink
           href={pullUrl(pr)}

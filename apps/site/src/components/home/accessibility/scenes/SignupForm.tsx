@@ -20,13 +20,13 @@ export interface SignupFormProps {
 }
 
 const FIELD =
-  'flex h-10 items-center rounded-md border bg-ds-elevation-surface px-space-sm text-body-sm text-ds-default transition-[box-shadow,border-color] duration-200'
+  'flex h-10 items-center rounded-md border bg-ds-elevation-surface px-space-sm text-ds-body-sm text-ds-default transition-[box-shadow,border-color] duration-200'
 
 const RING =
   'ring-2 ring-(--border-color-ds-focused) ring-offset-2 ring-offset-(--background-color-ds-elevation-surface)'
 
 const Label: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <span className="text-label-sm font-semibold text-ds-default">
+  <span className="text-ds-label-sm font-semibold text-ds-default">
     {children}
     <span className="text-ds-destructive"> *</span>
   </span>
@@ -58,7 +58,7 @@ export const SignupForm: React.FC<SignupFormProps> = ({
       <p
         data-demo-target="heading"
         data-contrast-text
-        className="w-fit text-heading-md text-ds-default"
+        className="w-fit text-ds-heading-md text-ds-default"
       >
         Create your account
       </p>
@@ -86,7 +86,7 @@ export const SignupForm: React.FC<SignupFormProps> = ({
           {email}
         </span>
         {invalid ? (
-          <span className="flex items-start gap-1 text-label-sm text-ds-destructive">
+          <span className="flex items-start gap-1 text-ds-label-sm text-ds-destructive">
             <FiAlertCircle className="mt-px size-3.5 shrink-0" />
             Enter a valid email, like name@example.com
           </span>
@@ -95,7 +95,7 @@ export const SignupForm: React.FC<SignupFormProps> = ({
       <span
         data-demo-target="updates"
         className={cn(
-          'flex w-fit items-center gap-space-xs rounded-sm text-body-sm text-ds-default transition-shadow duration-200',
+          'flex w-fit items-center gap-space-xs rounded-sm text-ds-body-sm text-ds-default transition-shadow duration-200',
           focus === 'updates' && RING
         )}
       >
@@ -114,7 +114,7 @@ export const SignupForm: React.FC<SignupFormProps> = ({
       <span
         data-demo-target="submit"
         className={cn(
-          'flex h-10 items-center justify-center gap-space-xs rounded-md text-label-md font-semibold transition-[background-color,box-shadow] duration-200',
+          'flex h-10 items-center justify-center gap-space-xs rounded-md text-ds-label-md font-semibold transition-[background-color,box-shadow] duration-200',
           submitted
             ? 'bg-ds-success-bold text-ds-inverse'
             : 'bg-ds-primary-bold text-ds-inverse',

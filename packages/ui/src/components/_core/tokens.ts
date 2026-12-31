@@ -1,9 +1,9 @@
 export const tokenHeadingSizes = {
-  xl: 'text-heading-xl',
-  lg: 'text-heading-lg',
-  md: 'text-heading-md',
-  sm: 'text-heading-sm',
-  xs: 'text-heading-sm',
+  xl: 'text-ds-heading-xl',
+  lg: 'text-ds-heading-lg',
+  md: 'text-ds-heading-md',
+  sm: 'text-ds-heading-sm',
+  xs: 'text-ds-heading-sm',
 }
 
 export const tokenRadii = {

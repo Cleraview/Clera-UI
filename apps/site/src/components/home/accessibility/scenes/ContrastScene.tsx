@@ -66,7 +66,7 @@ const ThemeToggle: React.FC<{ light: boolean }> = ({ light }) => (
 const Check: React.FC<{ label: string; pass: boolean }> = ({ label, pass }) => (
   <span
     className={cn(
-      'flex items-center gap-1 rounded-full px-space-sm py-0.5 text-label-sm font-semibold',
+      'flex items-center gap-1 rounded-full px-space-sm py-0.5 text-ds-label-sm font-semibold',
       pass
         ? 'bg-ds-success-bold text-ds-inverse'
         : 'bg-ds-destructive-bold text-ds-inverse'
@@ -103,7 +103,7 @@ export const ContrastScene: React.FC<SceneProps> = ({ running }) => {
   return (
     <div ref={stage} className="@container absolute inset-0">
       <div className="absolute inset-x-space-lg top-space-lg flex flex-col gap-space-sm rounded-xl border border-ds-default bg-ds-elevation-surface p-space-md text-ds-default shadow-ds-elevation-overlay @min-[40rem]:inset-x-auto @min-[40rem]:top-1/2 @min-[40rem]:left-space-xl @min-[40rem]:w-52 @min-[40rem]:-translate-y-1/2">
-        <span className="text-label-sm text-ds-subtle">
+        <span className="text-ds-label-sm text-ds-subtle">
           Text contrast, {state.light ? 'light' : 'dark'} theme
         </span>
         <span className="flex items-baseline gap-1 text-[2rem] leading-none font-extrabold tracking-tight tabular-nums">
@@ -111,7 +111,7 @@ export const ContrastScene: React.FC<SceneProps> = ({ running }) => {
             value={ratio}
             format={value => (value / 10).toFixed(1)}
           />
-          <span className="text-heading-md text-ds-subtle">: 1</span>
+          <span className="text-ds-heading-md text-ds-subtle">: 1</span>
         </span>
         <span className="flex gap-space-xs">
           <Check label="AA" pass={ratio >= 45} />

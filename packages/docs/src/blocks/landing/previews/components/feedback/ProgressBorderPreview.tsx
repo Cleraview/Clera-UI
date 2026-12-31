@@ -21,7 +21,7 @@ export const ProgressBorderPreview: React.FC = () => (
           strokeWidth="3"
         />
       </svg>
-      <span className="flex h-10 w-32 items-center justify-center rounded-lg bg-ds-elevation-surface-raised text-label-sm text-ds-default">
+      <span className="flex h-10 w-32 items-center justify-center rounded-lg bg-ds-elevation-surface-raised text-ds-label-sm text-ds-default">
         Uploading
       </span>
     </span>

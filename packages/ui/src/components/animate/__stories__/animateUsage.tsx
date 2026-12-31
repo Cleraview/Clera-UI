@@ -14,10 +14,10 @@ export function SavedNoticeScene() {
         />
       </Animate>
       <div className="flex flex-col gap-space-xs rounded-md border border-ds-default p-space-md">
-        <span className="text-label-md font-semibold text-ds-default">
+        <span className="text-ds-label-md font-semibold text-ds-default">
           Profile
         </span>
-        <span className="text-body-md text-ds-subtle">
+        <span className="text-ds-body-md text-ds-subtle">
           Daniela Moore, Product designer
         </span>
       </div>
@@ -28,7 +28,7 @@ export function SavedNoticeScene() {
 export function LiveCountScene() {
   return (
     <div className="mx-auto flex max-w-xs items-center justify-between rounded-md border border-ds-default px-space-md py-space-sm">
-      <span className="flex items-center gap-space-xs text-body-md text-ds-default">
+      <span className="flex items-center gap-space-xs text-ds-body-md text-ds-default">
         <FiHeart aria-hidden className="text-ds-destructive" />
         Likes
       </span>
@@ -51,7 +51,7 @@ export function DecorativeMotionPreview() {
   return (
     <div className="flex flex-col items-center gap-space-xs">
       <Banner variant="success" description="Invite sent to james@acme.com." />
-      <span className="text-body-sm text-ds-subtle">
+      <span className="text-ds-body-sm text-ds-subtle">
         Bounces, spins and wobbles on a loop
       </span>
     </div>
@@ -60,7 +60,7 @@ export function DecorativeMotionPreview() {
 
 export function SharedTimingPreview() {
   return (
-    <div className="flex flex-col items-center gap-space-xs text-body-sm text-ds-subtle">
+    <div className="flex flex-col items-center gap-space-xs text-ds-body-sm text-ds-subtle">
       <span>Menu, toast and dialog</span>
       <span className="font-semibold text-ds-default">
         all use --duration-ds-* and --ease-ds-*
@@ -71,7 +71,7 @@ export function SharedTimingPreview() {
 
 export function CustomTimingPreview() {
   return (
-    <div className="flex flex-col items-center gap-space-xs text-body-sm text-ds-subtle">
+    <div className="flex flex-col items-center gap-space-xs text-ds-body-sm text-ds-subtle">
       <span>Menu 120ms, toast 450ms, dialog 900ms</span>
       <span className="font-semibold text-ds-default">
         each with its own easing curve

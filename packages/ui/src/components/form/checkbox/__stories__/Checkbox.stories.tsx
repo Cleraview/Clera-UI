@@ -168,7 +168,7 @@ export const CustomLabel: Story = {
                     Terms and Conditions
                   </a>
                 </label>
-                <label className="text-body-md text-ds-subtlest">
+                <label className="text-ds-body-md text-ds-subtlest">
                   By checking this box, you consent to our collection and use of
                   your data as described in our Privacy Policy.
                 </label>

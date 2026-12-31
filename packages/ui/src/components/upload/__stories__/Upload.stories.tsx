@@ -921,7 +921,7 @@ const AttachMenuRecipe = () => {
         rows={2}
         value={message}
         placeholder="Write a message or paste an image"
-        className="w-full resize-none bg-transparent text-body-md outline-none"
+        className="w-full resize-none bg-transparent text-ds-body-md outline-none"
         onChange={event => setMessage(event.target.value)}
         onPaste={event => {
           if (event.clipboardData.files.length === 0) return
@@ -930,7 +930,7 @@ const AttachMenuRecipe = () => {
         }}
       />
       {picker.rejections.length > 0 && (
-        <p role="alert" className="text-label-sm text-ds-destructive">
+        <p role="alert" className="text-ds-label-sm text-ds-destructive">
           {picker.rejections.length} file(s) could not be attached.
         </p>
       )}
@@ -967,7 +967,7 @@ const AttachMenuRecipe = () => {
           ]}
         />
         <input {...picker.inputProps} />
-        <span className="flex-1 text-label-sm text-ds-subtle">
+        <span className="flex-1 text-ds-label-sm text-ds-subtle">
           {queue.isUploading ? `Uploading ${queue.progress}%` : null}
         </span>
         <Button
@@ -1012,7 +1012,7 @@ const SharedQueueRecipe = (args: UploadProps) => {
     <div className="flex w-[48rem] items-start gap-space-lg">
       <Upload {...args} queue={queue} hideItems className="flex-1" />
       <div className="flex w-64 flex-col gap-space-sm">
-        <span className="text-label-md font-semibold text-ds-default">
+        <span className="text-ds-label-md font-semibold text-ds-default">
           {queue.items.length} files
           {queue.isUploading ? `, ${queue.progress}% done` : ''}
         </span>
@@ -1078,11 +1078,13 @@ const SavedFilesRecipe = (args: UploadProps) => {
   return (
     <div className="flex w-[28rem] flex-col gap-space-sm">
       <Upload {...args} queue={queue} />
-      <code className="text-body-sm text-ds-subtle">
+      <code className="text-ds-body-sm text-ds-subtle">
         Keys to save: {queue.results.map(record => record.key).join(', ')}
       </code>
       {log.length > 0 && (
-        <span className="text-label-sm text-ds-subtle">{log.join(', ')}</span>
+        <span className="text-ds-label-sm text-ds-subtle">
+          {log.join(', ')}
+        </span>
       )}
     </div>
   )

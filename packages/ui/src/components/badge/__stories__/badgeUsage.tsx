@@ -22,7 +22,7 @@ export function TaskListScene() {
           key={task.name}
           className="flex items-center justify-between gap-space-md px-space-md py-space-sm"
         >
-          <span className="text-body-md text-ds-default">{task.name}</span>
+          <span className="text-ds-body-md text-ds-default">{task.name}</span>
           <Badge variant={task.variant} size="sm">
             {task.status}
           </Badge>
@@ -42,7 +42,7 @@ export function NavCountScene() {
       ].map(([label, count]) => (
         <span
           key={label}
-          className="flex items-center justify-between rounded-sm px-space-sm py-1.5 text-body-md text-ds-default"
+          className="flex items-center justify-between rounded-sm px-space-sm py-1.5 text-ds-body-md text-ds-default"
         >
           {label}
           {count ? (
@@ -75,7 +75,7 @@ export function SentenceLabelPreview() {
 export function FewBadgesPreview() {
   return (
     <div className="flex items-center gap-space-sm">
-      <span className="text-body-md text-ds-default">Checkout redesign</span>
+      <span className="text-ds-body-md text-ds-default">Checkout redesign</span>
       <Badge variant="info" size="sm">
         In review
       </Badge>
@@ -86,7 +86,7 @@ export function FewBadgesPreview() {
 export function ManyBadgesPreview() {
   return (
     <div className="flex flex-wrap items-center gap-space-xs">
-      <span className="text-body-md text-ds-default">Checkout redesign</span>
+      <span className="text-ds-body-md text-ds-default">Checkout redesign</span>
       <Badge variant="info" size="sm">
         In review
       </Badge>

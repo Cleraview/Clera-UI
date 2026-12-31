@@ -59,7 +59,7 @@ const ItemCard = ({
           aria-controls={`${id}-body`}
           onClick={onToggle}
           className={cn(
-            'flex min-w-0 flex-1 cursor-pointer items-center gap-space-sm rounded text-left text-label-md! text-ds-default',
+            'flex min-w-0 flex-1 cursor-pointer items-center gap-space-sm rounded text-left text-ds-label-md! text-ds-default',
             focusRing
           )}
         >
@@ -70,7 +70,7 @@ const ItemCard = ({
               expanded && 'rotate-90'
             )}
           />
-          <span className="w-5 shrink-0 font-mono text-label-sm! text-ds-subtle">
+          <span className="w-5 shrink-0 font-mono text-ds-label-sm! text-ds-subtle">
             {index + 1}
           </span>
           <span className="truncate">{title}</span>
@@ -162,7 +162,7 @@ export const ListEditor = ({ path }: { path: Path }) => {
   return (
     <div className="flex flex-col gap-space-sm">
       <div className="flex items-center justify-between gap-space-sm">
-        <span className="text-label-sm! text-ds-subtle">
+        <span className="text-ds-label-sm! text-ds-subtle">
           {list.length} {list.length === 1 ? 'item' : 'items'}
         </span>
         <Button
@@ -185,7 +185,7 @@ export const ListEditor = ({ path }: { path: Path }) => {
         </Button>
       </div>
       {list.length === 0 && (
-        <p className="m-0! text-label-sm! text-ds-subtle">
+        <p className="m-0! text-ds-label-sm! text-ds-subtle">
           {canAdd
             ? 'No items yet.'
             : 'No items to copy a shape from. Add a $template to the story fields config.'}

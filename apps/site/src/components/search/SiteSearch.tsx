@@ -84,14 +84,14 @@ export const SiteSearch: React.FC = () => {
         onFocus={warmSearch}
         className={cn(
           iconButton,
-          'lg:w-56 lg:justify-start lg:gap-space-xs lg:rounded-full lg:border lg:border-ds-default lg:px-space-sm lg:text-body-md'
+          'lg:w-56 lg:justify-start lg:gap-space-xs lg:rounded-full lg:border lg:border-ds-default lg:px-space-sm lg:text-ds-body-md'
         )}
       >
         <FiSearch aria-hidden className="size-4 shrink-0" />
         <span className="max-lg:sr-only">Search docs</span>
         <kbd
           aria-hidden
-          className="ml-auto rounded border border-ds-default px-1.5 font-sans text-label-sm text-ds-subtle max-lg:hidden"
+          className="ml-auto rounded border border-ds-default px-1.5 font-sans text-ds-label-sm text-ds-subtle max-lg:hidden"
         >
           {SHORTCUT}
         </kbd>

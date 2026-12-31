@@ -24,7 +24,7 @@ export const alertDialogStyles = {
   ),
   content: cva(
     cn(
-      'fixed z-[9999] bg-ds-elevation-surface text-body-md text-ds-default rounded-xl shadow-ds-elevation-overlay overflow-hidden transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none',
+      'fixed z-[9999] bg-ds-elevation-surface text-ds-body-md text-ds-default rounded-xl shadow-ds-elevation-overlay overflow-hidden transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none',
       elementPaddings.xl
     ),
     {
@@ -51,7 +51,7 @@ export const alertDialogStyles = {
     }
   ),
   header: 'flex items-center justify-between',
-  title: 'text-heading-md font-semibold text-ds-default',
+  title: 'text-ds-heading-md font-semibold text-ds-default',
   closeButton: cva(cn('rounded-full transition-colors', elementPaddings.xs), {
     variants: {
       disabled: {
@@ -64,7 +64,7 @@ export const alertDialogStyles = {
     },
   }),
   closeIcon: 'w-5 h-5 text-(--fill-ds-icon-subtlest)',
-  description: 'pt-space-xs text-body-md text-ds-subtle',
+  description: 'pt-space-xs text-ds-body-md text-ds-subtle',
   contentWrapper: cn('overflow-auto', elementPaddings.sm),
   footer: 'pt-space-sm flex justify-end gap-space-sm',
 }

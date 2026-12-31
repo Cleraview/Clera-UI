@@ -12,7 +12,7 @@ const MotionDemo = () => {
             : 'size-10 animate-bounce rounded-full bg-ds-primary-bold'
         }
       />
-      <span className="text-label-md text-ds-default">
+      <span className="text-ds-label-md text-ds-default">
         Reduced motion is {reduced ? 'on' : 'off'}
       </span>
     </div>

@@ -27,7 +27,7 @@ export const TokenTable: React.FC<TokenTableProps> = ({
     <div className={cn('not-prose my-space-md overflow-x-auto', className)}>
       <table className="sb-unstyled m-0! w-full min-w-[560px] border-collapse text-left">
         <thead>
-          <tr className="border-b border-ds-default text-label-sm text-ds-subtle">
+          <tr className="border-b border-ds-default text-ds-label-sm text-ds-subtle">
             <th className="py-space-sm pr-space-sm font-medium">
               {tokenLabel}
             </th>
@@ -58,7 +58,7 @@ export const TokenTable: React.FC<TokenTableProps> = ({
               {previews ? (
                 <td className="py-space-sm pr-space-sm">{row.preview}</td>
               ) : null}
-              <td className="py-space-sm text-body-sm text-ds-subtle">
+              <td className="py-space-sm text-ds-body-sm text-ds-subtle">
                 {row.use}
               </td>
             </tr>

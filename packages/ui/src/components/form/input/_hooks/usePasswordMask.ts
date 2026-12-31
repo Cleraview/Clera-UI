@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useMemo, useEffect } from 'react'
-import { debounce } from '@/utils'
+import { debounce } from '@/utils/debounce'
 
 interface UsePasswordMaskOptions {
   value?: string

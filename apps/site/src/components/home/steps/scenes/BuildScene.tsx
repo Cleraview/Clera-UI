@@ -214,7 +214,7 @@ const Field: React.FC<{ label: string; children: React.ReactNode }> = ({
   children,
 }) => (
   <div className="flex flex-col gap-1">
-    <span className="text-label-sm font-semibold text-ds-default">{label}</span>
+    <span className="text-ds-label-sm font-semibold text-ds-default">{label}</span>
     {children}
   </div>
 )
@@ -222,12 +222,12 @@ const Field: React.FC<{ label: string; children: React.ReactNode }> = ({
 const ProjectDialog: React.FC<{ state: BuildState }> = ({ state }) => (
   <div className="absolute inset-0 z-10 flex items-start justify-center bg-ds-neutral-bold/25 pt-space-xs motion-safe:animate-ds-fade-in sm:pt-space-2xl sm:pr-10">
     <div className="flex w-[min(21rem,88%)] flex-col gap-space-sm sm:gap-space-md rounded-xl border border-ds-default bg-ds-elevation-surface p-space-md shadow-ds-elevation-overlay motion-safe:animate-ds-scale-in sm:p-space-lg">
-      <p className="text-heading-md text-ds-default">New project</p>
+      <p className="text-ds-heading-md text-ds-default">New project</p>
       <Field label="Name">
         <span
           data-demo-target="name"
           className={cn(
-            'flex h-9 items-center rounded-md border px-space-sm text-body-sm text-ds-default',
+            'flex h-9 items-center rounded-md border px-space-sm text-ds-body-sm text-ds-default',
             state.focus === 'name'
               ? 'border-ds-focused ring-2 ring-(--border-color-ds-focused)/30'
               : 'border-ds-input'
@@ -245,7 +245,7 @@ const ProjectDialog: React.FC<{ state: BuildState }> = ({ state }) => (
           <span
             data-demo-target="owner"
             className={cn(
-              'flex h-9 items-center gap-space-sm rounded-md border px-space-sm text-body-sm',
+              'flex h-9 items-center gap-space-sm rounded-md border px-space-sm text-ds-body-sm',
               state.ownerOpen ? 'border-ds-focused' : 'border-ds-input'
             )}
           >
@@ -265,7 +265,7 @@ const ProjectDialog: React.FC<{ state: BuildState }> = ({ state }) => (
                 <li
                   key={owner}
                   data-demo-target={`owner-${index}`}
-                  className="flex items-center gap-space-sm rounded-sm px-space-sm py-1.5 text-body-sm text-ds-default"
+                  className="flex items-center gap-space-sm rounded-sm px-space-sm py-1.5 text-ds-body-sm text-ds-default"
                 >
                   <Avatar name={owner} size="xs" />
                   {owner}
@@ -282,7 +282,7 @@ const ProjectDialog: React.FC<{ state: BuildState }> = ({ state }) => (
               key={status.label}
               data-demo-target={`status-${index}`}
               className={cn(
-                'flex items-center gap-1 rounded-full border px-space-sm py-0.5 text-label-sm transition-colors',
+                'flex items-center gap-1 rounded-full border px-space-sm py-0.5 text-ds-label-sm transition-colors',
                 state.status === status.label
                   ? 'border-ds-success bg-ds-success text-ds-success'
                   : 'border-ds-default text-ds-subtle'
@@ -295,12 +295,12 @@ const ProjectDialog: React.FC<{ state: BuildState }> = ({ state }) => (
         </div>
       </Field>
       <div className="flex justify-end gap-space-sm pt-space-xs">
-        <span className="rounded-md border border-ds-default px-space-md py-1.5 text-label-sm text-ds-default">
+        <span className="rounded-md border border-ds-default px-space-md py-1.5 text-ds-label-sm text-ds-default">
           Cancel
         </span>
         <span
           data-demo-target="create"
-          className="rounded-md bg-ds-primary-bold px-space-md py-1.5 text-label-sm font-semibold text-ds-inverse"
+          className="rounded-md bg-ds-primary-bold px-space-md py-1.5 text-ds-label-sm font-semibold text-ds-inverse"
         >
           Create
         </span>
@@ -331,10 +331,10 @@ export const BuildScene: React.FC<SceneProps> = ({ running }) => {
           <AppSidebar active={0} />
           <div className="flex min-w-0 flex-1 flex-col gap-space-md p-space-md sm:p-space-lg sm:pr-14">
             <div className="flex items-center justify-between gap-space-md">
-              <p className="text-heading-md">Projects</p>
+              <p className="text-ds-heading-md">Projects</p>
               <span
                 data-demo-target="new"
-                className="inline-flex items-center gap-space-xs rounded-md bg-ds-primary-bold px-space-sm py-1.5 text-label-sm font-semibold text-ds-inverse"
+                className="inline-flex items-center gap-space-xs rounded-md bg-ds-primary-bold px-space-sm py-1.5 text-ds-label-sm font-semibold text-ds-inverse"
               >
                 <FiPlus className="size-3.5" />
                 New project
@@ -346,18 +346,18 @@ export const BuildScene: React.FC<SceneProps> = ({ running }) => {
                   key={stat.label}
                   className="w-32 shrink-0 rounded-lg bg-ds-elevation-surface-sunken p-space-sm sm:w-auto sm:p-space-md"
                 >
-                  <p className="text-body-sm text-ds-subtle">{stat.label}</p>
+                  <p className="text-ds-body-sm text-ds-subtle">{stat.label}</p>
                   <AnimatedNumber
                     value={state.stats ? stat.value : 0}
-                    className="mt-1 text-heading-xl text-ds-default"
+                    className="mt-1 text-ds-heading-xl text-ds-default"
                   />
                 </div>
               ))}
             </div>
             <div className="rounded-lg border border-ds-default p-space-sm max-sm:hidden sm:p-space-md">
               <div className="flex items-center justify-between gap-space-sm">
-                <p className="text-label-sm text-ds-subtle">Tasks done</p>
-                <div className="flex rounded-md bg-ds-elevation-surface-sunken p-0.5 text-label-sm">
+                <p className="text-ds-label-sm text-ds-subtle">Tasks done</p>
+                <div className="flex rounded-md bg-ds-elevation-surface-sunken p-0.5 text-ds-label-sm">
                   {(['week', 'month'] as const).map(range => (
                     <span
                       key={range}
@@ -400,7 +400,7 @@ export const BuildScene: React.FC<SceneProps> = ({ running }) => {
                 {state.created && (
                   <li className="flex h-[2.25rem] items-center gap-space-sm motion-safe:animate-ds-slide-in">
                     <Avatar name={state.owner ?? OWNERS[1]} size="xs" />
-                    <span className="flex-1 truncate text-body-sm font-semibold text-ds-default">
+                    <span className="flex-1 truncate text-ds-body-sm font-semibold text-ds-default">
                       {state.name}
                     </span>
                     <Badge variant="success" size="sm" rounded="full">
@@ -414,7 +414,7 @@ export const BuildScene: React.FC<SceneProps> = ({ running }) => {
                     className="flex h-[2.25rem] items-center gap-space-sm motion-safe:animate-ds-slide-in"
                   >
                     <Avatar name={row.name} size="xs" />
-                    <span className="flex-1 truncate text-body-sm text-ds-default">
+                    <span className="flex-1 truncate text-ds-body-sm text-ds-default">
                       {row.project}
                     </span>
                     <Badge variant={row.variant} size="sm" rounded="full">
@@ -430,7 +430,7 @@ export const BuildScene: React.FC<SceneProps> = ({ running }) => {
         {state.toast && (
           <div className="absolute inset-x-0 top-space-2xl z-20 mx-auto flex w-fit items-center gap-space-sm whitespace-nowrap rounded-lg border border-ds-default bg-ds-elevation-surface px-space-md py-space-sm shadow-ds-elevation-overlay motion-safe:animate-ds-slide-in">
             <FiCheckCircle className="size-4 shrink-0 text-ds-success" />
-            <span className="text-label-md text-ds-default">
+            <span className="text-ds-label-md text-ds-default">
               Project created
             </span>
           </div>

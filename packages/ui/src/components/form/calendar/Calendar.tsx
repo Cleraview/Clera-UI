@@ -35,6 +35,7 @@ import {
   selectBase,
   optionClass,
   getClassNamesCommon,
+  modifiersClassNames,
   content as contentClass,
 } from './styles'
 import { parseSelected } from './_utils/parse'
@@ -141,6 +142,14 @@ const componentsCommon: Partial<CustomComponents> = {
   ),
   Option: (props: React.OptionHTMLAttributes<HTMLOptionElement>) => (
     <option {...props} className={optionClass} />
+  ),
+  Day: ({
+    day: _day,
+    modifiers: _modifiers,
+    className,
+    ...cellProps
+  }: React.ComponentProps<CustomComponents['Day']>) => (
+    <td {...cellProps} className={cn(className)} />
   ),
   Weekday: (props: React.ThHTMLAttributes<HTMLTableCellElement>) => {
     const isSun = props['aria-label'] === 'Sunday'
@@ -291,11 +300,7 @@ const Calendar: React.FC<CalendarProps> = ({
     numberOfMonths: mode === 'range' ? 2 : 1,
     mode,
     modifiers: { weekend: (date: Date) => isSunday(date) },
-    modifiersClassNames: {
-      weekend: 'text-ds-destructive',
-      outside:
-        '[&:not([data-selected="true"])]:text-ds-subtlest [&:not([data-selected="true"])]:font-normal',
-    },
+    modifiersClassNames,
     ...options,
   } as Partial<DayPickerProps>
 

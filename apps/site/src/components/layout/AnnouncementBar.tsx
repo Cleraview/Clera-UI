@@ -91,7 +91,7 @@ export const AnnouncementBar: React.FC = () => {
       icon={renderNoticeIcon(notice.icon, 'size-4') ?? false}
       title={notice.title ? renderText(notice.title) : undefined}
       description={description}
-      className="min-h-9 px-space-md py-space-xs text-body-sm"
+      className="min-h-9 px-space-md py-space-xs text-ds-body-sm"
     />
   )
 }

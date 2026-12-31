@@ -20,10 +20,12 @@ export function SettingsScene() {
           className="flex items-center justify-between gap-space-md px-space-md py-space-sm"
         >
           <span className="flex flex-col">
-            <span className="text-label-md text-ds-default">
+            <span className="text-ds-label-md text-ds-default">
               {setting.label}
             </span>
-            <span className="text-body-sm text-ds-subtle">{setting.hint}</span>
+            <span className="text-ds-body-sm text-ds-subtle">
+              {setting.hint}
+            </span>
           </span>
           <Switch checked={setting.on} aria-label={setting.label} />
         </li>

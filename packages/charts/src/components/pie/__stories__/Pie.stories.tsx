@@ -31,7 +31,7 @@ import {
 registerCalendar()
 registerGeoMap('singapore', singaporeMap)
 
-const caption = 'mb-2 text-center text-label-md font-medium text-ds-subtle'
+const caption = 'mb-2 text-center text-ds-label-md font-medium text-ds-subtle'
 
 const meta: Meta<typeof Pie> = {
   title: 'Charts/Pie',
@@ -693,13 +693,13 @@ export const SpecialLabel: Story = {
 function TotalCenterCard({ total, top }: { total: number; top: string }) {
   return (
     <div className="rounded-xl border border-ds-default bg-ds-elevation-surface px-space-md py-space-sm text-center shadow-ds-elevation-overlay">
-      <div className="text-heading-xl text-ds-default">
+      <div className="text-ds-heading-xl text-ds-default">
         {total.toLocaleString()}
       </div>
-      <div className="text-label-xs font-medium uppercase tracking-wide text-ds-subtle">
+      <div className="text-ds-label-xs font-medium uppercase tracking-wide text-ds-subtle">
         total sessions
       </div>
-      <div className="mt-space-xs text-label-sm font-medium text-ds-accent-violet">
+      <div className="mt-space-xs text-ds-label-sm font-medium text-ds-accent-violet">
         Top: {top}
       </div>
     </div>
@@ -824,7 +824,7 @@ export const Nested: Story = {
           {nestedOuter.map((d, i) => (
             <span
               key={d.label}
-              className="flex items-center gap-1.5 text-label-sm text-ds-subtle"
+              className="flex items-center gap-1.5 text-ds-label-sm text-ds-subtle"
             >
               <span
                 className="inline-block h-2.5 w-2.5 rounded-full"
@@ -914,7 +914,7 @@ export const Arrangement: Story = {
           {cats.map((label, i) => (
             <span
               key={label}
-              className="flex items-center gap-1.5 text-label-md text-ds-subtle"
+              className="flex items-center gap-1.5 text-ds-label-md text-ds-subtle"
             >
               <span
                 className="inline-block h-2.5 w-2.5 rounded-full"

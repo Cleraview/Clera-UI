@@ -246,7 +246,7 @@ export const Controlled: Story = {
     return (
       <div className="min-w-[200px] flex flex-col gap-space-sm">
         <Select {...args} value={value} onChange={setValue} />
-        <p className="text-ds-subtle text-body-sm">Chose: {value}</p>
+        <p className="text-ds-subtle text-ds-body-sm">Chose: {value}</p>
       </div>
     )
   },

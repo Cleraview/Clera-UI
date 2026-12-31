@@ -54,7 +54,10 @@ export const OnboardingProgress = ({
         formatValue={(value, max) => `${value} of ${max} steps done`}
         className="w-24"
       />
-      <span aria-hidden className="text-label-md text-ds-subtle tabular-nums">
+      <span
+        aria-hidden
+        className="text-ds-label-md text-ds-subtle tabular-nums"
+      >
         {done}/{steps.length}
       </span>
     </div>
@@ -75,7 +78,7 @@ export const OnboardingSteps = ({
           </span>
           <span
             className={cn(
-              'text-body-md',
+              'text-ds-body-md',
               step.status === 'active' ? 'text-ds-default' : 'text-ds-subtle'
             )}
           >
@@ -85,7 +88,7 @@ export const OnboardingSteps = ({
         </li>
       ))}
     </ul>
-    <p className="flex items-start gap-space-xs border-t border-ds-default pt-space-sm text-body-sm text-ds-subtle">
+    <p className="flex items-start gap-space-xs border-t border-ds-default pt-space-sm text-ds-body-sm text-ds-subtle">
       <span aria-hidden className="flex h-lh shrink-0 items-center">
         <RiInformationFill className="size-4" />
       </span>

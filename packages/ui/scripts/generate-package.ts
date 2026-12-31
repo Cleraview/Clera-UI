@@ -103,7 +103,12 @@ const runtimePeersMeta = (
   return kept.length ? Object.fromEntries(kept) : undefined
 }
 
-const peerDependencies = runtimePeers(rootPackageJson.peerDependencies)
+const peerDependencies = {
+  ...runtimePeers(rootPackageJson.peerDependencies),
+  tailwindcss: rootPackageJson.devDependencies.tailwindcss,
+}
+
+const PUBLISHED_FILES = ['es', 'lib', 'umd/*.js']
 
 const entry = (subpath: string) => ({
   import: {
@@ -128,7 +133,7 @@ Object.entries(FORMATS).forEach(([format, type]) => {
 const distPackageJson = {
   ...rootPackageJson,
   type: undefined,
-  files: undefined,
+  files: PUBLISHED_FILES,
   main: './lib/index.js',
   module: './es/index.js',
   types: './es/index.d.ts',
@@ -138,6 +143,7 @@ const distPackageJson = {
     './utils': entry('utils/index'),
     './hooks': entry('hooks/index'),
     './styles.css': './es/clera-ui.css',
+    './tailwind.css': './es/tailwind.css',
     './styles/globals.css': './es/clera-ui.css',
     './styles/satoshi.css': './es/satoshi.css',
     './styles/jetbrains-mono.css': './es/jetbrains-mono.css',
@@ -146,10 +152,10 @@ const distPackageJson = {
   sideEffects: SIDE_EFFECTS,
   dependencies: resolveDependencies(rootPackageJson.dependencies),
   peerDependencies,
-  peerDependenciesMeta: runtimePeersMeta(
-    rootPackageJson.peerDependenciesMeta,
-    peerDependencies
-  ),
+  peerDependenciesMeta: {
+    ...runtimePeersMeta(rootPackageJson.peerDependenciesMeta, peerDependencies),
+    tailwindcss: { optional: true },
+  },
   scripts: undefined,
   devDependencies: undefined,
   pnpm: undefined,

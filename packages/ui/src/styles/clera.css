@@ -1,0 +1,19 @@
+@import './theme.css';
+@import './motion.css';
+@import './utilities/scrollbar.css';
+@import './utilities/keyframes.css';
+@import '@clera/tokens/utilities/typography.css';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *):not(:where([data-theme="light"] *)));
+
+@layer base {
+  code, kbd, pre, samp {
+    font-variant-ligatures: none;
+  }
+
+  ::highlight(search-match) {
+    background-color: var(--background-color-ds-accent-yellow-subtler);
+    color: var(--text-color-ds-default);
+  }
+}

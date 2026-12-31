@@ -24,7 +24,7 @@ export const LandingIndex: React.FC<LandingIndexProps> = ({
 
   if (failed)
     return (
-      <p className="sb-unstyled text-body-lg text-ds-subtle">
+      <p className="sb-unstyled text-ds-body-lg text-ds-subtle">
         The page list could not be loaded. Use the sidebar to browse {group}.
       </p>
     )

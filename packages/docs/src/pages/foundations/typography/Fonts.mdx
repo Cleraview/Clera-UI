@@ -34,7 +34,7 @@ Two typefaces, one for the interface and one for code.
     | Regular 400 | `font-normal` | Body text and typed text in fields |
     | Medium 500 | `font-medium` | Links and quiet emphasis |
     | Semibold 600 | `font-semibold` | Headings and table headers |
-    | Bold 700 | `font-bold` | Page titles, buttons and `text-strong` |
+    | Bold 700 | `font-bold` | Page titles, buttons and `text-ds-strong` |
 
     Display styles go heavier, up to black 900, for large marketing text only.
 
@@ -43,12 +43,51 @@ Two typefaces, one for the interface and one for code.
     The fonts ship with `@clera/ui` and are self hosted, so nothing loads from a third party. Import them once at the root of your app.
 
     <CodeBlock language="tsx" code={`
-    import '@clera/ui/styles/globals.css'
+    import '@clera/ui/styles.css'
     import '@clera/ui/styles/satoshi.css'
     import '@clera/ui/styles/jetbrains-mono.css'
     `} />
 
     The font files are optional. Without them, text falls back to the system font of each platform, and code falls back to the system mono font. Layouts still work because sizes don't depend on the font.
+
+    ## **Use your own font**
+
+    Skip the `satoshi.css` import and set `--font-sans` in your own CSS, after the Clera styles. Satoshi is never downloaded. Use `--font-mono` the same way for code.
+
+    <CodeBlock language="css" code={`
+    :root {
+      --font-sans: 'Inter', sans-serif;
+    }
+    `} />
+
+    With `next/font`, put the font's variable on the `html` element and point `--font-sans` at it.
+
+    <CodeBlock language="tsx" code={`
+    import type { FC, ReactNode } from 'react'
+    import { Inter } from 'next/font/google'
+
+    const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
+
+    interface RootLayoutProps {
+      children: ReactNode
+    }
+
+    const RootLayout: FC<RootLayoutProps> = ({ children }) => {
+      return (
+        <html lang="en" className={inter.variable}>
+          <body>{children}</body>
+        </html>
+      )
+    }
+
+    export default RootLayout
+    `} />
+
+    <CodeBlock language="css" code={`
+    :root {
+      --font-sans: var(--font-inter), sans-serif;
+    }
+    `} />
 
     ## **Numbers**
 
@@ -61,6 +100,7 @@ Two typefaces, one for the interface and one for code.
         { id: "the-fonts", label: "The fonts" },
         { id: "weights", label: "Weights" },
         { id: "loading-the-fonts", label: "Loading the fonts" },
+        { id: "use-your-own-font", label: "Use your own font" },
         { id: "numbers", label: "Numbers" }
       ]}
     />

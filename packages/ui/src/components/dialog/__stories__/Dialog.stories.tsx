@@ -271,7 +271,7 @@ export const WithFooter: Story = {
 
         <Dialog {...args} open={open} onOpenChange={setOpen} loading={loading}>
           <Dialog.Content>
-            <p className="text-body-lg text-ds-default">
+            <p className="text-ds-body-lg text-ds-default">
               This dialog includes a footer with two action buttons.
             </p>
           </Dialog.Content>
@@ -321,10 +321,10 @@ export const FullScreen: Story = {
           onKeyDown={event => setLastKey(event.key)}
         >
           <Dialog.Content className="flex flex-1 flex-col items-center justify-center gap-space-sm">
-            <p className="text-heading-md text-ds-default">
+            <p className="text-ds-heading-md text-ds-default">
               Release notes for 2.4
             </p>
-            <p className="text-body-md text-ds-subtle">
+            <p className="text-ds-body-md text-ds-subtle">
               Last key pressed: {lastKey}
             </p>
           </Dialog.Content>

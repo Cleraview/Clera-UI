@@ -136,7 +136,7 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
             href={`#${item.id}`}
             target="_self"
             className={cn(
-              'block py-1 text-body-sm! leading-5! font-semibold transition-[opacity,color] duration-150 motion-reduce:transition-none',
+              'block py-1 text-ds-body-sm! leading-5! font-semibold transition-[opacity,color] duration-150 motion-reduce:transition-none',
               item.id === activeId && 'text-ds-selected! font-semibold',
               level === 0 && item.id !== activeId && 'hover:opacity-70',
               level > 0 &&
@@ -166,7 +166,7 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
       aria-label="Table of contents"
       className={cn(
         'sb-unstyled relative w-full max-h-[calc(100vh-5rem)] overflow-y-auto overscroll-contain ps-space-md pe-0 py-space-xs border-l border-ds-default bg-ds-surface rounded-none',
-        'scrollbar-thin',
+        'ds-scrollbar-thin',
         className
       )}
     >
@@ -174,7 +174,7 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
         className="absolute left-[-2px] w-[4px] bg-ds-selected-bold transition-all duration-200"
         style={{ top: indicatorY, height: indicatorHeight }}
       />
-      <h2 className="mb-space-sm border-0! pb-0! font-(family-name:--font-code)! text-body-sm! leading-5! font-bold">
+      <h2 className="mb-space-sm border-0! pb-0! font-(family-name:--font-code)! text-ds-body-sm! leading-5! font-bold">
         Contents
       </h2>
       {renderItems(items)}
