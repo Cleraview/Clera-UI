@@ -421,7 +421,7 @@ export const WithCustomContent: Story = {
   args: {
     title: undefined,
     description: undefined,
-    badge: undefined,
+    'badge.label': '',
     linkLabel: 'Custom Title',
     roundedSize: 'lg',
     padding: 'md',
@@ -452,6 +452,11 @@ export const WithTitleAndContent: Story = {
     titleAs: 'h2',
     bordered: true,
     padding: 'lg',
+    roundedSize: 'md',
+    className: '',
+    thumbnail: undefined,
+    link: undefined,
+    'badge.label': '',
   },
   render: args => (
     <div className="w-md max-w-full">
