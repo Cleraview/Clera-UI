@@ -1,0 +1,419 @@
+import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
+import * as AspectRatioStories from "./AspectRatio.stories"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { ArticleGridScene, CoverPhotoPreview, CroppedPhotoPreview, StretchedPhotoPreview, WholePhotoPreview } from "@/components/aspect-ratio/__stories__/aspectRatioUsage"
+
+<Meta title="Components/Aspect Ratio" of={AspectRatioStories} />
+
+<DocTabs>
+# Aspect Ratio
+
+Keeps an image, a video or a map in the same shape at every width.
+
+<DocTab id="examples" label="Examples">
+<DocsLayout>
+  <div>
+    ## **Basic**
+    The box takes the width of its container and works out its own height. The image fills it without extra classes.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AspectRatioStories.Default} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { AspectRatio } from '@clera/ui'
+
+          export const MountainPhoto: FC = () => {
+            return (
+              <AspectRatio ratio="video" rounded="md">
+                <img src="/mountains.jpg" alt="Snowy mountains under a blue sky" />
+              </AspectRatio>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Ratios**
+    `square`, `video`, `photo`, `portrait` and `wide` cover the common shapes.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AspectRatioStories.Ratios} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { AspectRatio } from '@clera/ui'
+
+          export const PhotoGrid: FC = () => {
+            return (
+              <div className="grid grid-cols-2 items-start gap-4">
+                <AspectRatio ratio="square" rounded="md">
+                  <img src="/meadow.jpg" alt="A meadow below a mountain" />
+                </AspectRatio>
+                <AspectRatio ratio="video" rounded="md">
+                  <img src="/mountains.jpg" alt="Snowy mountains under a blue sky" />
+                </AspectRatio>
+                <AspectRatio ratio="photo" rounded="md">
+                  <img src="/valley.jpg" alt="A river running through a green valley" />
+                </AspectRatio>
+                <AspectRatio ratio="portrait" rounded="md">
+                  <img src="/waterfall.jpg" alt="A waterfall behind grey rocks" />
+                </AspectRatio>
+                <AspectRatio ratio="wide" rounded="md">
+                  <img src="/forest.jpg" alt="A forest next to the sea" />
+                </AspectRatio>
+              </div>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Custom Ratio**
+    Pass a number for any other shape. It is the width divided by the height, so `1.91` or `21 / 9` both work.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AspectRatioStories.CustomRatio} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { AspectRatio } from '@clera/ui'
+
+          export const LinkPreview: FC = () => {
+            return (
+              <AspectRatio ratio={1.91} rounded="md">
+                <img src="/mountains.jpg" alt="Snowy mountains under a blue sky" />
+              </AspectRatio>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Shapes**
+    Use `shape` for a circle or an ellipse. A circle is always 1:1, and an ellipse keeps the `ratio`. Any other outline works with a `clip-path` class, like the hexagon here.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AspectRatioStories.Shapes} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { AspectRatio } from '@clera/ui'
+
+          const HEXAGON = '[clip-path:polygon(25%_5%,75%_5%,100%_50%,75%_95%,25%_95%,0_50%)]'
+
+          export const PhotoShapes: FC = () => {
+            return (
+              <div className="grid grid-cols-3 items-center gap-4">
+                <AspectRatio shape="circle">
+                  <img src="/mountains.jpg" alt="Snowy mountains under a blue sky" />
+                </AspectRatio>
+                <AspectRatio shape="ellipse" ratio="photo">
+                  <img src="/valley.jpg" alt="A river running through a green valley" />
+                </AspectRatio>
+                <AspectRatio ratio="square" className={HEXAGON}>
+                  <img src="/waterfall.jpg" alt="A waterfall behind grey rocks" />
+                </AspectRatio>
+              </div>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Contain**
+    Use `fit="contain"` when nothing may be cut off, like a diagram, a logo or a person at the edge of a photo. A background color fills the empty space.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AspectRatioStories.Contain} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { AspectRatio } from '@clera/ui'
+
+          export const WholePhoto: FC = () => {
+            return (
+              <AspectRatio ratio="square" fit="contain" rounded="md" className="max-w-72 bg-ds-neutral">
+                <img src="/cliff.jpg" alt="Someone looking at the sea from a cliff at sunset" />
+              </AspectRatio>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Focal Point**
+    Classes on the image win over the built-in ones. Use `object-top` or `object-bottom` to pick the part that stays visible.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AspectRatioStories.FocalPoint} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { AspectRatio } from '@clera/ui'
+
+          export const CoverPhoto: FC = () => {
+            return (
+              <AspectRatio ratio="wide" rounded="md">
+                <img
+                  src="/mountains.jpg"
+                  alt="Snowy mountains under a blue sky"
+                  className="object-top"
+                />
+              </AspectRatio>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Loading**
+    The box has its final height before the content is there, so the page does not jump. Put a `Skeleton` inside while you wait for the data.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AspectRatioStories.Loading} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { AspectRatio, Skeleton } from '@clera/ui'
+
+          export const PhotoPlaceholder: FC = () => {
+            return (
+              <AspectRatio ratio="video" rounded="md">
+                <Skeleton rounded="none" className="size-full" />
+              </AspectRatio>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "basic", label: "Basic" },
+        { id: "ratios", label: "Ratios" },
+        { id: "custom-ratio", label: "Custom Ratio" },
+        { id: "shapes", label: "Shapes" },
+        { id: "contain", label: "Contain" },
+        { id: "focal-point", label: "Focal Point" },
+        { id: "loading", label: "Loading" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    ## **Import**
+
+    <DocInfo importStatement={`import { AspectRatio } from '@clera/ui'`} sourcePath={`components/aspect-ratio`} />
+
+    ## **API**
+
+    Every prop of the AspectRatio component, with its type, default value and description. Other HTML attributes, like `id` and `data-*`, and a `ref` go to the box.
+    <PropsTable />
+
+    #### **AspectRatioName**
+    <CodeBlock language="ts" lineNumbers={false} code={`
+      type AspectRatioName =
+        | 'square'
+        | 'video'
+        | 'photo'
+        | 'portrait'
+        | 'wide'
+    `} />
+
+    #### **AspectRatioShape**
+    <CodeBlock language="ts" lineNumbers={false} code={`
+      type AspectRatioShape = 'rectangle' | 'circle' | 'ellipse'
+    `} />
+
+    ## **Accessibility**
+
+    The box is only layout, so screen readers skip it. What you put inside has to work on its own.
+
+    -  **Images**: Give every `img` an `alt` that says what it shows, or `alt=""` when it is only decoration.
+    -  **Embeds**: Give every `iframe` a `title`, and add captions to a `video` with speech.
+    -  **Cropping**: `cover` can cut off text inside an image. Use `contain` when the text matters, or put it on the page as real text.
+    -  **Focus ring**: The box clips what sticks out, so a link or button that fills it needs its focus ring on the inside. You can also put the link around the box.
+
+    ## **FAQ**
+
+    #### **Can I use next/image?**
+
+    Yes. Pass `fill` and `sizes`, and the image fills the box.
+
+    <CodeBlock language="tsx" code={`
+        <AspectRatio ratio="photo" rounded="md">
+          <Image src={photo} alt="Snowy mountains under a blue sky" fill sizes="(min-width: 640px) 320px, 100vw" />
+        </AspectRatio>
+      `} />
+
+    #### **Why does my content not fill the box?**
+
+    Only an `img`, `video`, `iframe` or `picture` directly inside fills it. Add `className="size-full"` to anything else, like a chart or a wrapper.
+
+    #### **How do I change the shape on small screens?**
+
+    Pass an `aspect-*` class with a breakpoint. It wins over `ratio` from that width up.
+
+    <CodeBlock language="tsx" code={`
+        <AspectRatio ratio="square" className="md:aspect-video">
+          <img src="/mountains.jpg" alt="Snowy mountains under a blue sky" />
+        </AspectRatio>
+      `} />
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
+        {
+          id: "api",
+          label: "API",
+          children: [
+            { id: "aspectrationame", label: "AspectRatioName" },
+            { id: "aspectratioshape", label: "AspectRatioShape" }
+          ]
+        },
+        { id: "accessibility", label: "Accessibility" },
+        { id: "faq", label: "FAQ" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use an aspect ratio for media whose size you do not control, or that has to line up with its neighbors.
+
+    -   Photos people upload, which come in every shape.
+    -   A grid of covers or thumbnails that should all be the same height.
+    -   A video, map or other embed that has no height of its own.
+
+    ## **Where it fits**
+
+    ### **Article grid**
+
+    <UsageScene label="Travel blog" title="Article grid" description="Three photos of different sizes share one shape, so the titles below them line up.">
+      <ArticleGridScene />
+    </UsageScene>
+
+    ## **When not to use**
+
+    -   Text or a form. The height is fixed, so longer text gets cut off.
+    -   An image that should keep its own shape. Set `width` and `height` on the `img`.
+    -   A picture of a person. Use `Avatar`.
+
+    ## **Do and Don't**
+
+    ### **Crop, do not stretch**
+
+    <DoDont>
+      <Do caption="Keep the default fit, so people and objects keep their shape.">
+        <CoverPhotoPreview />
+      </Do>
+      <Dont caption="Stretch an image to fill the box. It looks broken.">
+        <StretchedPhotoPreview />
+      </Dont>
+    </DoDont>
+
+    ### **Show all of what matters**
+
+    <DoDont>
+      <Do caption="Use contain when the important part is near an edge, and for screenshots, diagrams and logos.">
+        <WholePhotoPreview />
+      </Do>
+      <Dont caption="Crop without looking. Here the person on the cliff is gone.">
+        <CroppedPhotoPreview />
+      </Dont>
+    </DoDont>
+
+    ## **Guidelines**
+
+    ### **Choosing a ratio**
+
+    -   Use `video` for videos and wide covers, and `photo` for camera photos.
+    -   Use `square` for thumbnails and products, and `portrait` for posters and people.
+    -   Use one ratio in a grid, so rows stay even.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "article-grid", label: "Article grid" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "crop-do-not-stretch", label: "Crop, do not stretch" },
+            { id: "show-all-of-what-matters", label: "Show all of what matters" }
+          ]
+        },
+        {
+          id: "guidelines",
+          label: "Guidelines",
+          children: [
+            { id: "choosing-a-ratio", label: "Choosing a ratio" }
+          ]
+        }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={AspectRatioStories.Default} />
+</DocTab>
+
+</DocTabs>

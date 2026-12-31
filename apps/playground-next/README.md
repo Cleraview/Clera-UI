@@ -49,6 +49,6 @@ e2e/            Playwright tests
 
 ## What is inside
 
-- `app/`: App Router pages. `/slow` waits 1.5 seconds on the server, `/fast` is static, `/push` navigates with `router.push`, `/stuck` has a link that never navigates, `/tailwind` mixes the app's own classes with ours.
+- `app/`: App Router pages. `/slow` waits 1.5 seconds on the server, `/fast` is static, `/push` navigates with `router.push`, `/stuck` has a link that never navigates, `/tailwind` mixes the app's own classes with ours, `/images` puts `next/image` inside `AspectRatio`.
 - `pages/legacy/`: Pages Router pages with the same slow, link and push cases.
 - `@clera/ui` is used from source through `transpilePackages`, with the same per package `@/` alias rewrite as Storybook. The build uses webpack (`--webpack`) because that rewrite is a webpack plugin.

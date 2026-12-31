@@ -1,3 +1,4 @@
+export * from './AspectRatioPreview'
 export * from './AvatarPreview'
 export * from './BrandLogoPreview'
 export * from './CardPreview'
