@@ -1,9 +1,9 @@
-import TeamImage from '@/assets/images/team-sharing.jpg'
-import Collaboration from '@/assets/images/collaboration.jpg'
-import CatchUp from '@/assets/images/catch-up-outside.jpg'
-import Regrouping from '@/assets/images/regrouping.jpg'
-import Dedicated from '@/assets/images/dedicated.jpg'
-import Agile from '@/assets/images/agile-methodology.jpg'
+import TeamImage from '@clera/assets/photos/team/team-sharing.jpg'
+import Collaboration from '@clera/assets/photos/team/collaboration.jpg'
+import CatchUp from '@clera/assets/photos/team/catch-up-outside.jpg'
+import Regrouping from '@clera/assets/photos/team/regrouping.jpg'
+import Dedicated from '@clera/assets/photos/team/dedicated.jpg'
+import Agile from '@clera/assets/photos/team/agile-methodology.jpg'
 import type { LightboxImage } from '..'
 
 const urlOf = (image: unknown) =>

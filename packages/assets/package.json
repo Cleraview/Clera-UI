@@ -2,7 +2,7 @@
   "name": "@clera/assets",
   "version": "0.0.0",
   "private": true,
-  "description": "Illustrations and image assets shared by the Clera docs and site.",
+  "description": "Illustrations, photos and image assets shared by the Clera stories, docs and site.",
   "type": "module",
   "exports": {
     "./*": "./src/*"

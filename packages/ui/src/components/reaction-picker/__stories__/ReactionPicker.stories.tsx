@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { useRef, useState } from 'react'
 import { FiThumbsUp } from 'react-icons/fi'
-import TeamImage from '@/assets/images/team-sharing.jpg'
+import TeamImage from '@clera/assets/photos/team/team-sharing.jpg'
 import { Button } from '@/components/button'
 import { Card } from '@/components/card'
 import {

@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { FiPaperclip, FiStar, FiUser } from 'react-icons/fi'
-import TeamImage from '@/assets/images/team-sharing.jpg'
-import CollaborationImage from '@/assets/images/collaboration.jpg'
-import DashboardImage from '@/assets/images/dashboard-capture.png'
-import RegroupingImage from '@/assets/images/regrouping.jpg'
+import TeamImage from '@clera/assets/photos/team/team-sharing.jpg'
+import CollaborationImage from '@clera/assets/photos/team/collaboration.jpg'
+import DashboardImage from '@clera/assets/images/dashboard-capture.png'
+import RegroupingImage from '@clera/assets/photos/team/regrouping.jpg'
 import {
   Attachment,
   AttachmentGroup,

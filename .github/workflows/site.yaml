@@ -13,6 +13,7 @@ on:
       - packages/editor/src/**
       - packages/editor/scripts/**
       - packages/tokens/dist/**
+      - packages/assets/src/**
       - pnpm-lock.yaml
       - .github/workflows/site.yaml
   workflow_dispatch:

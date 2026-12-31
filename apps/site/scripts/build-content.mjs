@@ -264,7 +264,7 @@ export const buildContent = async () => {
     path.join(PUBLIC_DIR, 'assets')
   )
   copyDir(
-    path.join(PACKAGES_ROOT, 'ui/src/assets/images/themes'),
+    path.join(PACKAGES_ROOT, 'assets/src/images/themes'),
     path.join(PUBLIC_DIR, 'images/themes')
   )
 

@@ -1,11 +1,11 @@
-import Anthony from '@/assets/images/leaders/anthony-white.jpg'
-import Christina from '@/assets/images/leaders/christina-wocin.jpg'
-import Daniela from '@/assets/images/leaders/daniela-moore.jpg'
-import James from '@/assets/images/leaders/james-carter.jpg'
-import Sarah from '@/assets/images/leaders/sarah-corneli.jpg'
-import Collaboration from '@/assets/images/collaboration.jpg'
-import TeamSharing from '@/assets/images/team-sharing.jpg'
-import CatchUp from '@/assets/images/catch-up-outside.jpg'
+import Anthony from '@clera/assets/photos/people/anthony-white.jpg'
+import Christina from '@clera/assets/photos/people/christina-wocin.jpg'
+import Daniela from '@clera/assets/photos/people/daniela-moore.jpg'
+import James from '@clera/assets/photos/people/james-carter.jpg'
+import Sarah from '@clera/assets/photos/people/sarah-corneli.jpg'
+import Collaboration from '@clera/assets/photos/team/collaboration.jpg'
+import TeamSharing from '@clera/assets/photos/team/team-sharing.jpg'
+import CatchUp from '@clera/assets/photos/team/catch-up-outside.jpg'
 
 const imageUrl = (image: unknown) =>
   typeof image === 'string' ? image : (image as { src: string }).src

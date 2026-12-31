@@ -78,7 +78,7 @@ jobs:
             packages/tokens/dist/**
             packages/ui/src/styles/**
             packages/ui/src/assets/fonts/**
-            packages/ui/src/assets/images/themes/**
+            packages/assets/src/images/themes/**
             packages/ui/public/**
             packages/docs/src/assets/**
           exitZeroOnChanges: true

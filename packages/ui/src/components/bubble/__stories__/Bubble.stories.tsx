@@ -5,7 +5,7 @@ import {
   FiWifiOff,
   FiXOctagon,
 } from 'react-icons/fi'
-import Dashboard from '@/assets/images/dashboard-capture.png'
+import Dashboard from '@clera/assets/images/dashboard-capture.png'
 import { Button } from '@/components/button'
 import { Dropdown } from '@/components/dropdown-menu'
 import {

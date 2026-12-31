@@ -9,9 +9,9 @@ import {
   FiPlus,
   FiWifiOff,
 } from 'react-icons/fi'
-import Sarah from '@/assets/images/leaders/sarah-corneli.jpg'
-import TeamImage from '@/assets/images/team-sharing.jpg'
-import Collaboration from '@/assets/images/collaboration.jpg'
+import Sarah from '@clera/assets/photos/people/sarah-corneli.jpg'
+import TeamImage from '@clera/assets/photos/team/team-sharing.jpg'
+import Collaboration from '@clera/assets/photos/team/collaboration.jpg'
 import { AttachmentGroup } from '@/components/attachment'
 import { Button } from '@/components/button'
 import { Dropdown } from '@/components/dropdown-menu'

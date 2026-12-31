@@ -1,8 +1,8 @@
-import CliffAtSunset from '@/assets/images/nature/cliff-at-sunset.jpg'
-import GreenValley from '@/assets/images/nature/green-valley.jpg'
-import MountainMeadow from '@/assets/images/nature/mountain-meadow.jpg'
-import SnowyMountains from '@/assets/images/nature/snowy-mountains.jpg'
-import Waterfall from '@/assets/images/nature/waterfall.jpg'
+import CliffAtSunset from '@clera/assets/photos/nature/cliff-at-sunset.jpg'
+import GreenValley from '@clera/assets/photos/nature/green-valley.jpg'
+import MountainMeadow from '@clera/assets/photos/nature/mountain-meadow.jpg'
+import SnowyMountains from '@clera/assets/photos/nature/snowy-mountains.jpg'
+import Waterfall from '@clera/assets/photos/nature/waterfall.jpg'
 import { AspectRatio } from '@/components/aspect-ratio'
 
 const ARTICLES = [

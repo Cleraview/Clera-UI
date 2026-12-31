@@ -2,8 +2,8 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { useState } from 'react'
 import { RadioGroup } from '../RadioGroup'
 import { Radio } from '../Radio'
-import PromoSaleIcon from '@/assets/images/promo-sale.svg'
-import PromoVipIcon from '@/assets/images/promo-vip.svg'
+import PromoSaleIcon from '@clera/assets/images/promo-sale.svg'
+import PromoVipIcon from '@clera/assets/images/promo-vip.svg'
 
 type PlaygroundRun = {
   value: unknown

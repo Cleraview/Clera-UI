@@ -735,6 +735,9 @@ importers:
       '@babel/preset-react':
         specifier: ^7.28.5
         version: 7.28.5(@babel/core@7.28.5)
+      '@clera/assets':
+        specifier: workspace:*
+        version: link:../assets
       '@clera/config-jest':
         specifier: workspace:*
         version: link:../configs/jest

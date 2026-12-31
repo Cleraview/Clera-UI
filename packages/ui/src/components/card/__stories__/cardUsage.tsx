@@ -1,6 +1,6 @@
-import Collaboration from '@/assets/images/collaboration.jpg'
-import TeamSharing from '@/assets/images/team-sharing.jpg'
-import CatchUp from '@/assets/images/catch-up-outside.jpg'
+import Collaboration from '@clera/assets/photos/team/collaboration.jpg'
+import TeamSharing from '@clera/assets/photos/team/team-sharing.jpg'
+import CatchUp from '@clera/assets/photos/team/catch-up-outside.jpg'
 import { Card } from '@/components/card'
 
 const posts = [

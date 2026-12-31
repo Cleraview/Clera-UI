@@ -3,7 +3,7 @@ import React from 'react'
 import { Card, type CardProps } from '..'
 import { textHeadingSizeMap, textSizeMap } from '../Card'
 
-import AgileImage from '@/assets/images/agile-methodology.jpg'
+import AgileImage from '@clera/assets/photos/team/agile-methodology.jpg'
 import { AiFillStar, AiOutlineStar } from 'react-icons/ai'
 import {
   elementPaddingKeys,

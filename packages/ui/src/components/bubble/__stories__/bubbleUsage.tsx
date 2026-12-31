@@ -1,4 +1,4 @@
-import James from '@/assets/images/leaders/james-carter.jpg'
+import James from '@clera/assets/photos/people/james-carter.jpg'
 import { Avatar } from '@/components/avatar'
 import { Bubble, BubbleGroup } from '@/components/bubble'
 import {
