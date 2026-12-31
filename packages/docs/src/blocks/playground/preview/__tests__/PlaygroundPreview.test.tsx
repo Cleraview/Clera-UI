@@ -9,7 +9,7 @@ jest.mock('axe-core', () => ({ run: jest.fn() }))
 
 type Args = Record<string, unknown>
 
-const setup = () => {
+const setup = ({ fullBleed }: { fullBleed?: boolean } = {}) => {
   const argListeners = new Set<(args: Args) => void>()
   const emitArgs = (args: Args) =>
     argListeners.forEach(listener => listener(args))
@@ -22,6 +22,7 @@ const setup = () => {
   const view = render(
     <PlaygroundPreview
       fill={false}
+      fullBleed={fullBleed}
       onArgs={onArgs}
       subscribeActions={subscribeActions}
       subscribeArgs={subscribeArgs}
@@ -47,6 +48,14 @@ describe('PlaygroundPreview', () => {
     const { host, emitArgs } = setup()
     act(() => emitArgs({ open: false }))
     expect(host.onArgs).toHaveBeenCalledWith({ open: false })
+  })
+
+  it('leaves the margin out only for full-page stories', () => {
+    const { view } = setup()
+    expect(view.container.firstChild).toHaveClass('p-space-md')
+    view.unmount()
+    const fullPage = setup({ fullBleed: true })
+    expect(fullPage.view.container.firstChild).not.toHaveClass('p-space-md')
   })
 
   it('applies the appearance to the preview root', () => {

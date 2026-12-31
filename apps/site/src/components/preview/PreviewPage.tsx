@@ -59,6 +59,7 @@ const PreviewStory: React.FC = () => {
   return (
     <PlaygroundPreview
       fill={fill}
+      fullBleed={story.parameters.layout === 'fullscreen'}
       onArgs={onArgs}
       subscribeActions={subscribeActions}
       subscribeArgs={subscribeArgs}

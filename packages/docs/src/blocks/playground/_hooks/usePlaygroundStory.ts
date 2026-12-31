@@ -15,6 +15,7 @@ export const STORY_EVENTS = {
 } as const
 
 export const PLAYGROUND_EVENT = 'clera/playground'
+export const PLAYGROUND_FULLSCREEN_EVENT = 'clera/playground-fullscreen'
 
 type ComponentLike = { displayName?: string }
 

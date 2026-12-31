@@ -19,6 +19,7 @@ export const TOOL_ID = `${ADDON_ID}/tool`
 const LANDING_STORY_ID = 'charts-overview--docs'
 const NOT_FOUND_ID = 'not-found--docs'
 const PLAYGROUND_EVENT = 'clera/playground'
+const PLAYGROUND_FULLSCREEN_EVENT = 'clera/playground-fullscreen'
 
 type ThemeMode = 'light' | 'dark' | 'system'
 
@@ -194,7 +195,18 @@ export const ManagerHeader = () => {
     return () => api.off(PLAYGROUND_EVENT, onPlayground)
   }, [api])
 
-  const isFullscreen = api.getIsFullscreen()
+  const [isPlaygroundFullscreen, setIsPlaygroundFullscreen] = useState(false)
+
+  useEffect(() => {
+    const onFullscreen = (event: { isFullscreen: boolean }) =>
+      setIsPlaygroundFullscreen(event.isFullscreen)
+    api.on(PLAYGROUND_FULLSCREEN_EVENT, onFullscreen)
+    return () => api.off(PLAYGROUND_FULLSCREEN_EVENT, onFullscreen)
+  }, [api])
+
+  useEffect(() => setIsPlaygroundFullscreen(false), [state.storyId])
+
+  const isFullscreen = api.getIsFullscreen() || isPlaygroundFullscreen
 
   useEffect(() => {
     document.body.classList.toggle(

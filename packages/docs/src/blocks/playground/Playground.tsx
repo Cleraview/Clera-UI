@@ -9,6 +9,7 @@ import { useDocTabActive } from '@/contexts/doc-tabs/DocTabActiveContext'
 import { usePlaygroundPreviewUrl } from '@/contexts/playground-preview/PlaygroundPreviewContext'
 import {
   PLAYGROUND_EVENT,
+  PLAYGROUND_FULLSCREEN_EVENT,
   usePlaygroundStory,
 } from '@/blocks/playground/_hooks/usePlaygroundStory'
 import { useAccessibilityCheck } from '@/blocks/playground/_hooks/useAccessibilityCheck'
@@ -130,6 +131,13 @@ export const Playground: React.FC<PlaygroundProps> = ({
     channel.emit(PLAYGROUND_EVENT, { active: true })
     return () => channel.emit(PLAYGROUND_EVENT, { active: false })
   }, [channel, tabActive])
+
+  useEffect(() => {
+    if (!isFullscreen) return
+    channel.emit(PLAYGROUND_FULLSCREEN_EVENT, { isFullscreen: true })
+    return () =>
+      channel.emit(PLAYGROUND_FULLSCREEN_EVENT, { isFullscreen: false })
+  }, [channel, isFullscreen])
 
   useEffect(() => {
     if (panel) lastPanel.current = panel

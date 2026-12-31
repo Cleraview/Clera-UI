@@ -8,7 +8,10 @@ import {
   within,
 } from '@testing-library/react'
 import { Playground } from '../Playground'
-import { STORY_EVENTS } from '@/blocks/playground/_hooks/usePlaygroundStory'
+import {
+  PLAYGROUND_FULLSCREEN_EVENT,
+  STORY_EVENTS,
+} from '@/blocks/playground/_hooks/usePlaygroundStory'
 
 type Listener = (payload: unknown) => void
 
@@ -439,6 +442,28 @@ describe('Playground', () => {
         screen.getByRole('button', { name: 'Enter fullscreen' })
       ).toHaveFocus()
     )
+  })
+
+  it('tells the window around the page when fullscreen starts and ends', () => {
+    const { unmount } = render(<Playground of={of} />)
+    expect(emit).not.toHaveBeenCalledWith(
+      PLAYGROUND_FULLSCREEN_EVENT,
+      expect.anything()
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Enter fullscreen' }))
+    expect(emit).toHaveBeenLastCalledWith(PLAYGROUND_FULLSCREEN_EVENT, {
+      isFullscreen: true,
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Exit fullscreen' }))
+    expect(emit).toHaveBeenLastCalledWith(PLAYGROUND_FULLSCREEN_EVENT, {
+      isFullscreen: false,
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Enter fullscreen' }))
+    emit.mockClear()
+    unmount()
+    expect(emit).toHaveBeenCalledWith(PLAYGROUND_FULLSCREEN_EVENT, {
+      isFullscreen: false,
+    })
   })
 
   it('toggles fullscreen with F and the panel with backslash', () => {

@@ -16,8 +16,9 @@ const PlaygroundPreviewStory: React.FC<{
   Story: React.ComponentType
   storyId: string
   fill: boolean
+  fullBleed: boolean
   updateArgs: (args: Args) => void
-}> = ({ Story, storyId, fill, updateArgs }) => {
+}> = ({ Story, storyId, fill, fullBleed, updateArgs }) => {
   const subscribeActions = useCallback(
     (listener: (event: PreviewActionEvent) => void) => {
       const channel = addons.getChannel()
@@ -42,6 +43,7 @@ const PlaygroundPreviewStory: React.FC<{
   return (
     <PlaygroundPreview
       fill={fill}
+      fullBleed={fullBleed}
       onArgs={updateArgs}
       subscribeActions={subscribeActions}
       subscribeArgs={subscribeArgs}
@@ -63,6 +65,7 @@ export const withPlaygroundPreview = (
       Story={Story}
       storyId={context.id}
       fill={(context.parameters.layout ?? 'centered') !== 'centered'}
+      fullBleed={context.parameters.layout === 'fullscreen'}
       updateArgs={updateArgs}
     />
   )

@@ -18,6 +18,7 @@ import {
 
 export interface PlaygroundPreviewProps {
   fill: boolean
+  fullBleed?: boolean
   onArgs: (args: Record<string, unknown>) => void
   subscribeActions: (
     listener: (event: PreviewActionEvent) => void
@@ -43,6 +44,7 @@ const applyTheme = (theme: PreviewAppearance['theme']) => {
 
 export const PlaygroundPreview: React.FC<PlaygroundPreviewProps> = ({
   fill,
+  fullBleed = false,
   onArgs,
   subscribeActions,
   subscribeArgs,
@@ -97,7 +99,8 @@ export const PlaygroundPreview: React.FC<PlaygroundPreviewProps> = ({
       {...{ [INSPECT_ROOT_ATTRIBUTE]: '' }}
       dir={appearance.direction}
       className={cn(
-        'flex min-h-dvh flex-col items-center justify-center p-space-md text-ds-default',
+        'flex min-h-dvh flex-col items-center justify-center text-ds-default',
+        !fullBleed && 'p-space-md',
         appearance.outlines && canvasOutlines
       )}
       style={CANVAS_BACKGROUNDS[appearance.background]}
