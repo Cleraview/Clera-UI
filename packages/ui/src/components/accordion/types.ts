@@ -50,6 +50,7 @@ interface AccordionBaseProps extends Omit<
   contentStyle?: AccordionContentStyle
   iconAlign?: AccordionIconAlign
   headingLevel?: AccordionHeadingLevel
+  hoverEffect?: boolean
   disabled?: boolean
   classNames?: AccordionClassNames
 }

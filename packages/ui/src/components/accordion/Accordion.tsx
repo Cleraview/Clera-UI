@@ -25,6 +25,7 @@ export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(
       contentStyle = 'plain',
       iconAlign,
       headingLevel = 3,
+      hoverEffect = true,
       disabled = false,
       classNames = {},
       className,
@@ -59,6 +60,7 @@ export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(
         contentStyle={contentStyle}
         iconAlign={iconAlign}
         headingLevel={headingLevel}
+        hoverEffect={hoverEffect}
         classNames={classNames}
       />
     ))

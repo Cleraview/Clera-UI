@@ -225,6 +225,15 @@ const meta: Meta<typeof Accordion> = {
         defaultValue: { summary: '3' },
       },
     },
+    hoverEffect: {
+      control: 'boolean',
+      description:
+        'Whether the header reacts to the mouse. The `ghost` variant underlines the title and the others fill the header. The focus ring and the pointer cursor stay when it is off.',
+      table: {
+        type: { summary: 'boolean' },
+        defaultValue: { summary: 'true' },
+      },
+    },
     disabled: {
       control: 'boolean',
       description: 'Disables every section.',
@@ -414,6 +423,18 @@ export const CustomIndicator: Story = {
       description: {
         story:
           'Pass a function to `indicator` to draw each state yourself, here a plus that becomes a minus. A node like your own icon, an `img` or an `svg` turns like the chevron instead.',
+      },
+    },
+  },
+}
+
+export const NoHoverEffect: Story = {
+  args: { hoverEffect: false },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Set `hoverEffect={false}` to keep the header still when the mouse is over it. The arrow, the pointer cursor and the focus ring still show that it opens.',
       },
     },
   },

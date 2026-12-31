@@ -9,7 +9,13 @@ const LEADING_ALIGN: Record<AccordionIconAlign, string> = {
   center: 'self-center',
 }
 
-const boxedVariants = { true: '', false: '' }
+const toggleVariants = { true: '', false: '' }
+
+const HOVER_FILL =
+  '[&:where(:has([data-slot=trigger]:hover:not(:disabled)))]:bg-ds-neutral-subtle-hovered'
+
+const HOVER_UNDERLINE =
+  '[&:has([data-slot=trigger]:hover:not(:disabled))_[data-slot=title]]:underline [&:has([data-slot=trigger]:hover:not(:disabled))_[data-slot=title]]:underline-offset-2'
 
 export const FILLED_SURFACE =
   'overflow-hidden bg-ds-elevation-surface-sunken transition-[background-color,box-shadow] duration-(--duration-ds-normal) motion-reduce:transition-none data-[state=open]:bg-ds-elevation-surface-raised data-[state=open]:shadow-ds-elevation-raised'
@@ -121,11 +127,8 @@ export const disclosureStyles = {
     ],
     {
       variants: {
-        boxed: {
-          true: '[&:where(:has([data-slot=trigger]:hover:not(:disabled)))]:bg-ds-neutral-subtle-hovered',
-          false:
-            '[&:has([data-slot=trigger]:hover:not(:disabled))_[data-slot=title]]:underline [&:has([data-slot=trigger]:hover:not(:disabled))_[data-slot=title]]:underline-offset-2',
-        },
+        boxed: toggleVariants,
+        hoverEffect: toggleVariants,
         size: {
           sm: 'gap-space-sm text-ds-label-md',
           md: 'gap-space-sm text-ds-label-lg',
@@ -133,11 +136,13 @@ export const disclosureStyles = {
         },
       },
       compoundVariants: [
+        { boxed: true, hoverEffect: true, className: HOVER_FILL },
+        { boxed: false, hoverEffect: true, className: HOVER_UNDERLINE },
         { boxed: true, size: 'sm', className: 'px-space-sm' },
         { boxed: true, size: 'md', className: 'px-space-md' },
         { boxed: true, size: 'lg', className: 'px-space-lg' },
       ],
-      defaultVariants: { boxed: true, size: 'md' },
+      defaultVariants: { boxed: true, hoverEffect: true, size: 'md' },
     }
   ),
   headerMain: cva('flex min-w-0 flex-1 flex-wrap items-center gap-y-space-xs', {
@@ -226,7 +231,7 @@ export const disclosureStyles = {
   }),
   body: cva('', {
     variants: {
-      boxed: boxedVariants,
+      boxed: toggleVariants,
       size: {
         sm: 'text-ds-body-sm',
         md: 'text-ds-body-md',

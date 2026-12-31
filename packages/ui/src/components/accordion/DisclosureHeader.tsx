@@ -20,6 +20,7 @@ interface DisclosureHeaderProps {
   isOpen: boolean
   isDisabled: boolean
   isBoxed: boolean
+  hoverEffect: boolean
   size: AccordionSize
   leadingCount: number
   density?: CollapsibleGroupDensity
@@ -35,6 +36,7 @@ export const DisclosureHeader = ({
   isOpen,
   isDisabled,
   isBoxed,
+  hoverEffect,
   size,
   leadingCount,
   density = 'balanced',
@@ -47,7 +49,7 @@ export const DisclosureHeader = ({
       data-slot="header"
       data-disabled={isDisabled ? '' : undefined}
       className={cn(
-        disclosureStyles.header({ boxed: isBoxed, size }),
+        disclosureStyles.header({ boxed: isBoxed, hoverEffect, size }),
         headerBlock(size, density, isBoxed),
         classNames.header
       )}

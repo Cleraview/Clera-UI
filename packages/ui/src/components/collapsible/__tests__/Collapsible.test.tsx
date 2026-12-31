@@ -186,6 +186,30 @@ describe('components/Collapsible', () => {
     ).toHaveClass('pt-space-sm', 'pb-space-md')
   })
 
+  it.each(['outline', 'filled', 'ghost'] as const)(
+    'has no hover styles in %s with hoverEffect false',
+    variant => {
+      const { container, rerender } = render(
+        <Collapsible title="Advanced settings" variant={variant}>
+          Proxy settings
+        </Collapsible>
+      )
+      const header = container.querySelector('[data-slot="header"]')
+      expect(header?.className).toContain(':hover')
+      rerender(
+        <Collapsible
+          title="Advanced settings"
+          variant={variant}
+          hoverEffect={false}
+        >
+          Proxy settings
+        </Collapsible>
+      )
+      expect(header?.className).not.toContain(':hover')
+      expect(header?.className).toContain('focus-visible')
+    }
+  )
+
   it('leaves room above the content for floating labels and focus rings', () => {
     const { container } = render(
       <Collapsible title="Advanced settings" defaultOpen>

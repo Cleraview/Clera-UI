@@ -33,6 +33,7 @@ export const Collapsible = forwardRef<HTMLDivElement, CollapsibleProps>(
       contentStyle = 'plain',
       iconAlign,
       headingLevel = 3,
+      hoverEffect = true,
       classNames = {},
       value,
       className,
@@ -71,6 +72,7 @@ export const Collapsible = forwardRef<HTMLDivElement, CollapsibleProps>(
           isOpen={isOpen}
           isDisabled={disabled}
           isBoxed={isBoxed}
+          hoverEffect={hoverEffect}
           size={size}
           leadingCount={leadingCount}
           density={density}

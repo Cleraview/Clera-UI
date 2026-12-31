@@ -221,6 +221,15 @@ const meta: Meta<typeof Collapsible> = {
         defaultValue: { summary: '3' },
       },
     },
+    hoverEffect: {
+      control: 'boolean',
+      description:
+        'Whether the header reacts to the mouse. The `ghost` variant underlines the title and the others fill the header. The focus ring and the pointer cursor stay when it is off.',
+      table: {
+        type: { summary: 'boolean' },
+        defaultValue: { summary: 'true' },
+      },
+    },
     classNames: {
       control: 'object',
       description:
@@ -338,6 +347,18 @@ export const CustomIndicator: Story = {
       description: {
         story:
           'Pass your own icon, `img` or `svg` to `indicator`. It is sized to match and turns like the chevron when it opens. Pass a function that gets `{ isOpen }` to draw each state yourself.',
+      },
+    },
+  },
+}
+
+export const NoHoverEffect: Story = {
+  args: { hoverEffect: false, variant: 'outline' },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Set `hoverEffect={false}` to keep the header still when the mouse is over it. The arrow, the pointer cursor and the focus ring still show that it opens.',
       },
     },
   },

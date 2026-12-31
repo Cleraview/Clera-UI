@@ -35,6 +35,7 @@ interface AccordionEntryProps {
   contentStyle: AccordionContentStyle
   iconAlign?: AccordionIconAlign
   headingLevel: AccordionHeadingLevel
+  hoverEffect: boolean
   classNames: AccordionClassNames
 }
 
@@ -52,6 +53,7 @@ export const AccordionEntry = ({
   contentStyle,
   iconAlign,
   headingLevel,
+  hoverEffect,
   classNames,
 }: AccordionEntryProps) => {
   const HeadingTag = `h${headingLevel}` as const
@@ -82,6 +84,7 @@ export const AccordionEntry = ({
         isOpen={isOpen}
         isDisabled={isDisabled}
         isBoxed={isBoxed}
+        hoverEffect={hoverEffect}
         size={size}
         leadingCount={leadingCount}
         indicatorPosition={indicatorPosition}

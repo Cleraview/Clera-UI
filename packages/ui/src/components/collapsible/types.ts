@@ -36,6 +36,7 @@ export interface CollapsibleProps extends Omit<
   contentStyle?: AccordionContentStyle
   iconAlign?: AccordionIconAlign
   headingLevel?: AccordionHeadingLevel
+  hoverEffect?: boolean
   classNames?: CollapsibleClassNames
   value?: string
 }

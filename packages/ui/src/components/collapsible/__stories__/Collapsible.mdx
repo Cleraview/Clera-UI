@@ -235,6 +235,30 @@ One section that opens and closes, for content most people can skip, like advanc
       </Canvas.Source>
     </Canvas>
 
+    ## **No Hover Effect**
+    Set `hoverEffect={false}` to keep the header still when the mouse is over it. The arrow, the pointer cursor and the focus ring still show that it opens.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={CollapsibleStories.NoHoverEffect} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { Collapsible } from '@clera/ui'
+          import { AdvancedFields } from './AdvancedFields'
+
+          export const QuietSettings: FC = () => {
+            return (
+              <Collapsible title="Advanced settings" variant="outline" hoverEffect={false}>
+                <AdvancedFields />
+              </Collapsible>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
     ## **Disabled**
     Set `disabled` to keep it closed, and use the `description` to say why.
     <Canvas>
@@ -301,6 +325,7 @@ One section that opens and closes, for content most people can skip, like advanc
         { id: "with-description-and-icon", label: "With Description and Icon" },
         { id: "with-action", label: "With Action" },
         { id: "custom-indicator", label: "Custom Indicator" },
+        { id: "no-hover-effect", label: "No Hover Effect" },
         { id: "disabled", label: "Disabled" },
         { id: "controlled", label: "Controlled" }
       ]}

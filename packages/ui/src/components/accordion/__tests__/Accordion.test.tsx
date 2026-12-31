@@ -303,6 +303,32 @@ describe('components/Accordion', () => {
       expect(hoverFill).toMatch(/^\[&:where\(/)
     })
 
+    it.each(['outline', 'separated', 'filled', 'ghost'] as const)(
+      'drops only the hover styles of %s with hoverEffect false',
+      variant => {
+        const headerClasses = (hoverEffect: boolean) => {
+          const { container, unmount } = render(
+            <Accordion
+              items={ITEMS}
+              variant={variant}
+              hoverEffect={hoverEffect}
+            />
+          )
+          const header = container.querySelector('[data-slot="header"]')
+          const names = Array.from(header?.classList ?? [])
+          unmount()
+          return names
+        }
+        const withHover = headerClasses(true)
+        const withoutHover = headerClasses(false)
+        expect(withHover.some(name => name.includes(':hover'))).toBe(true)
+        expect(withoutHover).toEqual(
+          withHover.filter(name => !name.includes(':hover'))
+        )
+        expect(withoutHover.join(' ')).toContain('focus-visible')
+      }
+    )
+
     it('fills each item and raises the open one for filled', () => {
       const { container } = render(
         <Accordion items={ITEMS} variant="filled" defaultValue="billing" />

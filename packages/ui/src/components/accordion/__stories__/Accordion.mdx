@@ -370,6 +370,26 @@ A stack of sections that open and close, so people can scan the titles and only 
       </Canvas.Source>
     </Canvas>
 
+    ## **No Hover Effect**
+    Set `hoverEffect={false}` to keep the header still when the mouse is over it. The arrow, the pointer cursor and the focus ring still show that it opens.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={AccordionStories.NoHoverEffect} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { Accordion } from '@clera/ui'
+          import { QUESTIONS } from './questions'
+
+          export const QuietAccordion: FC = () => {
+            return <Accordion items={QUESTIONS} hoverEffect={false} />
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
     ## **Disabled**
     Set `disabled` on an item to keep it closed and skip it with the keyboard, or on the accordion to disable every section.
     <Canvas>
@@ -470,6 +490,7 @@ A stack of sections that open and close, so people can scan the titles and only 
         { id: "with-many-actions", label: "With Many Actions" },
         { id: "chevron-start", label: "Chevron Start" },
         { id: "custom-indicator", label: "Custom Indicator" },
+        { id: "no-hover-effect", label: "No Hover Effect" },
         { id: "disabled", label: "Disabled" },
         { id: "controlled", label: "Controlled" },
         { id: "custom-sections", label: "Custom Sections" }
