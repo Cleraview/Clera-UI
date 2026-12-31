@@ -116,6 +116,19 @@ describe('utils/tailwind (cn)', () => {
     expect((result2.match(/dark:text-ds-default/g) || []).length).toBe(1)
   })
 
+  it.each(['text-current', 'text-white', 'text-inherit'])(
+    'lets a later %s replace a design-system text color',
+    className => {
+      expect(cn('text-ds-default', className)).toBe(className)
+    }
+  )
+
+  it('keeps a text style when a color without a token follows it', () => {
+    expect(cn('text-ds-default text-ds-strong', 'text-current')).toBe(
+      'text-ds-strong text-current'
+    )
+  })
+
   describe('text styles', () => {
     it.each([
       ['text-ds-body-md', 'text-ds-subtle'],

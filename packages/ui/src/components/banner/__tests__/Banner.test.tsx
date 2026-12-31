@@ -319,6 +319,34 @@ describe('components/Banner', () => {
       expect(slot(container, 'description')).not.toHaveClass('text-ds-subtle')
     })
 
+    it.each([
+      'primary',
+      'success',
+      'warning',
+      'info',
+      'destructive',
+      'outlineWarning',
+      'light',
+    ] as const)(
+      'colors the close and collapse icons like the text in %s',
+      variant => {
+        const { container } = render(
+          <Banner
+            variant={variant}
+            title="Storage"
+            description="Almost full"
+            closable
+            collapsible
+          />
+        )
+        const buttons = [slot(container, 'close'), slot(container, 'toggle')]
+        buttons.forEach(button => {
+          expect(button).toHaveClass('text-current')
+          expect(button).not.toHaveClass('text-ds-default')
+        })
+      }
+    )
+
     it('lets a text color class replace the close button color', () => {
       const { container } = render(
         <Banner
