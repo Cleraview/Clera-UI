@@ -92,7 +92,7 @@ export const PreferenceFields: React.FC<PreferenceFieldsProps> = ({
         />
       )}
       <div className="flex items-center justify-between gap-space-sm border-t border-ds-default pt-space-md">
-        <p className="text-body-sm text-ds-subtle">
+        <p className="text-ds-body-sm text-ds-subtle">
           {savedNote(isAppliedToAll)}
         </p>
         <Button type="button" variant="ghost" size="sm" onClick={reset}>

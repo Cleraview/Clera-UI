@@ -39,7 +39,7 @@ export const Trigger: React.FC<{ label: string; at?: number }> = ({
   at = 0,
 }) => (
   <span
-    className="mp-anim mp-press rounded-md border border-ds-bold bg-ds-elevation-surface px-space-sm py-1 text-label-sm text-ds-default"
+    className="mp-anim mp-press rounded-md border border-ds-bold bg-ds-elevation-surface px-space-sm py-1 text-ds-label-sm text-ds-default"
     style={revealDelay(at)}
   >
     {label}
@@ -51,7 +51,7 @@ export const SearchPanel: React.FC<{ query: string; tree?: boolean }> = ({
   tree,
 }) => (
   <Panel className="w-52 gap-1 p-1.5">
-    <span className="flex h-6 items-center gap-1.5 border-b border-ds-default px-1 pb-1 text-label-xs text-ds-default">
+    <span className="flex h-6 items-center gap-1.5 border-b border-ds-default px-1 pb-1 text-ds-label-xs text-ds-default">
       <FiSearch className="size-3 text-ds-subtle" />
       <span className="mp-anim mp-type overflow-hidden whitespace-nowrap">
         {query}

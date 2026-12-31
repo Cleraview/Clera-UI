@@ -51,7 +51,7 @@ export const Field: React.FC<{
 }> = ({ className, children }) => (
   <span
     className={cn(
-      'flex h-8 w-44 items-center gap-space-xs rounded-md border border-ds-input bg-ds-input px-2 text-label-sm text-ds-default',
+      'flex h-8 w-44 items-center gap-space-xs rounded-md border border-ds-input bg-ds-input px-2 text-ds-label-sm text-ds-default',
       className
     )}
   >

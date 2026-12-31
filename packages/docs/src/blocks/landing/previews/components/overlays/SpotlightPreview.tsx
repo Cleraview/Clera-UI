@@ -22,7 +22,7 @@ export const SpotlightPreview: React.FC = () => (
       <Line width="70%" className="bg-ds-neutral-bold" />
       <Line width="90%" />
       <span className="mt-0.5 flex justify-between">
-        <span className="text-label-xs text-ds-subtle">1 of 3</span>
+        <span className="text-ds-label-xs text-ds-subtle">1 of 3</span>
         <span className="h-3 w-8 rounded bg-ds-primary-bold" />
       </span>
     </Panel>

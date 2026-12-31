@@ -29,7 +29,9 @@ export const ProgressCirclePreview: React.FC = () => (
           className="mp-anim mp-draw stroke-(--background-color-ds-primary-bold)"
         />
       </svg>
-      <span className="text-label-sm font-semibold text-ds-default">72%</span>
+      <span className="text-ds-label-sm font-semibold text-ds-default">
+        72%
+      </span>
     </span>
   </Stage>
 )

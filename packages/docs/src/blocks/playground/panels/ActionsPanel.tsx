@@ -20,7 +20,7 @@ export const ActionsPanel: React.FC<ActionsPanelProps> = ({
       <span
         role="status"
         aria-live="polite"
-        className="text-label-sm! text-ds-subtle"
+        className="text-ds-label-sm! text-ds-subtle"
       >
         {entries.length} {entries.length === 1 ? 'event' : 'events'}
         {entries[0] ? `, last ${entries[0].name}` : ''}
@@ -40,11 +40,11 @@ export const ActionsPanel: React.FC<ActionsPanelProps> = ({
     {entries.length === 0 ? (
       <div className="flex flex-col items-center gap-space-xs rounded-md border border-dashed border-ds-default px-space-md py-space-lg text-center">
         <FiZap className="size-5 text-ds-subtle" aria-hidden />
-        <p className="m-0! text-label-sm! text-ds-subtle">
+        <p className="m-0! text-ds-label-sm! text-ds-subtle">
           Interact with the preview to see events here.
         </p>
         {available.length > 0 && (
-          <p className="m-0! text-label-xs! text-ds-subtle">
+          <p className="m-0! text-ds-label-xs! text-ds-subtle">
             Listening to{' '}
             {available.map((name, index) => (
               <React.Fragment key={name}>
@@ -66,14 +66,14 @@ export const ActionsPanel: React.FC<ActionsPanelProps> = ({
             className="m-0! flex flex-col gap-0.5 border-t border-ds-default py-space-xs"
           >
             <div className="flex items-center justify-between gap-space-sm">
-              <code className="font-mono text-label-sm! font-semibold text-ds-default">
+              <code className="font-mono text-ds-label-sm! font-semibold text-ds-default">
                 {entry.name}
               </code>
-              <time className="text-label-xs! text-ds-subtle tabular-nums">
+              <time className="text-ds-label-xs! text-ds-subtle tabular-nums">
                 {formatTime(entry.time)}
               </time>
             </div>
-            <code className="truncate font-mono text-label-xs! text-ds-subtle">
+            <code className="truncate font-mono text-ds-label-xs! text-ds-subtle">
               {entry.summary}
             </code>
           </li>

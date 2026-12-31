@@ -23,8 +23,8 @@ export const DocInfo: React.FC<DocInfoProps> = ({
     <div className="flex flex-col gap-space-sm my-space-md! p-space-sm bg-ds-elevation-surface-sunken dark:bg-ds-elevation-surface-raised rounded-md">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-space-md [&>*]:font-(family-name:--font-code)!">
-          <span className="text-body-sm! text-ds-subtle">Import</span>
-          <code className="text-body-md text-ds-default border-0! cursor-pointer hover:bg-ds-inverse-hovered/60 py-space-xs px-space-sm rounded-md">
+          <span className="text-ds-body-sm! text-ds-subtle">Import</span>
+          <code className="text-ds-body-md text-ds-default border-0! cursor-pointer hover:bg-ds-inverse-hovered/60 py-space-xs px-space-sm rounded-md">
             {importStatement}
           </code>
         </div>
@@ -37,7 +37,7 @@ export const DocInfo: React.FC<DocInfoProps> = ({
       </div>
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-space-md [&>*]:font-(family-name:--font-code)!">
-          <span className="text-body-sm! text-ds-subtle">Source</span>
+          <span className="text-ds-body-sm! text-ds-subtle">Source</span>
           <a
             href={`${githubRepoUrl}/${sourcePath}`}
             className="flex items-center m-0! gap-space-sm hover:underline! px-space-sm rounded-md"
@@ -45,7 +45,7 @@ export const DocInfo: React.FC<DocInfoProps> = ({
             rel="noreferrer"
           >
             {FiGithub ? <FiGithub /> : null}
-            <span className="text-body-md! font-(family-name:--font-code)!">
+            <span className="text-ds-body-md! font-(family-name:--font-code)!">
               {sourcePath}
             </span>
           </a>

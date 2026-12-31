@@ -22,7 +22,7 @@ export const LandingSection: React.FC<LandingSectionProps> = ({
     <section aria-labelledby={headingId} className="sb-unstyled mt-space-3xl">
       <h2
         id={headingId}
-        className="mb-space-md text-heading-xl font-bold text-ds-default"
+        className="mb-space-md text-ds-heading-xl font-bold text-ds-default"
       >
         {group.label}
       </h2>

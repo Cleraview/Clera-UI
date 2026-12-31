@@ -42,7 +42,7 @@ export const PropsPanel: React.FC<PropsPanelProps> = ({
   return (
     <div data-testid="playground-props" className="flex flex-col">
       <div className="flex items-center justify-between pb-space-sm">
-        <span className="text-label-sm! text-ds-subtle">
+        <span className="text-ds-label-sm! text-ds-subtle">
           {rows.length} props
         </span>
         <Button

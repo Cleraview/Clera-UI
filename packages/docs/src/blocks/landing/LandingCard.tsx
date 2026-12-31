@@ -35,7 +35,7 @@ export const LandingCard: React.FC<LandingCardProps> = ({ page, code }) => {
         <span className="flex flex-wrap items-center gap-space-xs">
           <span
             className={cn(
-              'text-label-lg font-semibold text-ds-default',
+              'text-ds-label-lg font-semibold text-ds-default',
               linked && 'underline-offset-4 group-hover:underline',
               code && 'font-(family-name:--font-code)'
             )}
@@ -55,7 +55,7 @@ export const LandingCard: React.FC<LandingCardProps> = ({ page, code }) => {
           )}
         </span>
         {page.description && (
-          <span className="line-clamp-2 text-body-md text-ds-subtle">
+          <span className="line-clamp-2 text-ds-body-md text-ds-subtle">
             {page.description}
           </span>
         )}

@@ -28,7 +28,7 @@ export const ComponentChangeSummary: React.FC<ComponentChangeSummaryProps> = ({
     <button
       type="button"
       onClick={onOpen}
-      className="sb-unstyled mt-space-md inline-flex cursor-pointer items-center gap-space-xs rounded-sm text-label-md font-medium text-ds-subtle hover:text-ds-default hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--border-color-ds-focused)"
+      className="sb-unstyled mt-space-md inline-flex cursor-pointer items-center gap-space-xs rounded-sm text-ds-label-md font-medium text-ds-subtle hover:text-ds-default hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--border-color-ds-focused)"
     >
       <FiClock aria-hidden className="size-4" />
       {describe(change)}

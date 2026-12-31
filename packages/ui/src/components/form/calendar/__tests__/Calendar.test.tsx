@@ -1,4 +1,5 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
+import { addDays } from 'date-fns'
 import Calendar, { type CalendarProps } from '@/components/form/calendar'
 
 const DUE_DATE = new Date(2026, 5, 12)
@@ -53,11 +54,20 @@ describe('components/form/calendar', () => {
     expect(dayCell(dialog, '2026-06-12')).not.toHaveClass('rounded-s-none')
   })
 
-  it('keeps the dot on today when it is selected', () => {
+  it('keeps today bold with its dot when it is selected', () => {
     const today = new Date()
     const cell = openCalendar({ selected: today }).querySelector('[data-today]')
-    expect(cell).toHaveClass('after:bg-current', 'text-ds-inverse')
+    expect(cell).toHaveClass('after:bg-current', 'font-bold', 'text-ds-inverse')
     expect(cell).not.toHaveClass('text-ds-primary')
+  })
+
+  it('keeps today bold when it starts a range', () => {
+    const today = new Date()
+    const cell = openCalendar({
+      mode: 'range',
+      selected: { from: today, to: addDays(today, 2) },
+    }).querySelector('[data-today]')
+    expect(cell).toHaveClass('font-bold', 'text-ds-inverse')
   })
 
   it('marks today with a dot and names it for screen readers', () => {

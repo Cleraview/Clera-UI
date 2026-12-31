@@ -9,7 +9,7 @@ export const PaginationPreview: React.FC = () => (
       <span
         key={page}
         className={cn(
-          'flex size-7 items-center justify-center rounded-md text-label-sm',
+          'flex size-7 items-center justify-center rounded-md text-ds-label-sm',
           index === 1
             ? 'mp-anim mp-press bg-ds-primary-bold text-ds-inverse'
             : 'text-ds-default'

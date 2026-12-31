@@ -37,7 +37,7 @@ export const ChangelogIndex: React.FC = () => {
 
   if (failed)
     return (
-      <p className="sb-unstyled text-body-md text-ds-subtle">
+      <p className="sb-unstyled text-ds-body-md text-ds-subtle">
         The changelog could not be loaded.
       </p>
     )
@@ -72,7 +72,7 @@ export const ChangelogIndex: React.FC = () => {
   const panel =
     filtering && shownChanges === 0 ? (
       <div className="flex flex-col items-start gap-space-sm rounded-2xl border border-dashed border-ds-default p-space-lg">
-        <p className="m-0 text-body-md text-ds-default">
+        <p className="m-0 text-ds-body-md text-ds-default">
           No changes match these filters.
         </p>
         <Button size="sm" variant="outlineSecondary" onClick={reset}>
@@ -107,7 +107,7 @@ export const ChangelogIndex: React.FC = () => {
         }}
         onReset={reset}
       />
-      <p role="status" className="m-0 text-body-sm text-ds-subtle">
+      <p role="status" className="m-0 text-ds-body-sm text-ds-subtle">
         {status}
       </p>
       {hasUpcoming ? (

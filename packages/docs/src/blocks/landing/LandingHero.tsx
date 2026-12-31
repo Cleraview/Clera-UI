@@ -40,7 +40,7 @@ export const LandingHero: React.FC<LandingHeroProps> = ({
       )}
     >
       <div className="max-w-[580px]">
-        <div className="[&_h1]:mb-space-md! [&_h1]:text-4xl! [&_h1]:leading-tight! [&_h1]:font-bold! [&_h1]:tracking-tight md:[&_h1]:text-5xl! md:[&_h1]:leading-[52px]! [&_p]:text-body-lg! [&_p]:text-ds-subtle!">
+        <div className="[&_h1]:mb-space-md! [&_h1]:text-4xl! [&_h1]:leading-tight! [&_h1]:font-bold! [&_h1]:tracking-tight md:[&_h1]:text-5xl! md:[&_h1]:leading-[52px]! [&_p]:text-ds-body-lg! [&_p]:text-ds-subtle!">
           {children}
         </div>
         <LandingNotices group={group} />

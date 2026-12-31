@@ -15,7 +15,7 @@ export interface ReleaseChangesProps {
 }
 
 const HEADING =
-  'm-0 mt-space-md! text-label-lg font-semibold text-ds-default first:mt-0!'
+  'm-0 mt-space-md! text-ds-label-lg font-semibold text-ds-default first:mt-0!'
 
 export const ReleaseChanges: React.FC<ReleaseChangesProps> = ({
   entries,

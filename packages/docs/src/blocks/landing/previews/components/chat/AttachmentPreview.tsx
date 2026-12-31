@@ -9,7 +9,7 @@ export const AttachmentPreview: React.FC = () => (
         <span className="absolute top-0 right-0 size-1.5 rounded-bl-[2px] border-b border-l border-ds-bold bg-ds-neutral" />
       </span>
       <span className="flex min-w-0 flex-1 flex-col gap-1">
-        <span className="flex items-center justify-between gap-space-xs text-label-xs">
+        <span className="flex items-center justify-between gap-space-xs text-ds-label-xs">
           <span className="truncate font-semibold text-ds-default">
             report.pdf
           </span>

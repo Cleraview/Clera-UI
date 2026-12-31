@@ -82,7 +82,7 @@ export const styles = {
   checkboxIconChecked: 'fill-ds-icon-accent-violet dark:fill-ds-icon',
   radioIcon: 'h-2 w-2 text-(--fill-ds-icon-brand)',
 
-  shortcut: 'ml-auto text-ds-label-sm tracking-widest opacity-60',
+  shortcut: 'ml-auto text-ds-label-sm tracking-widest text-ds-subtle',
   chevronSmall: 'h-4 w-4 text-ds-subtle',
   chevronLarge: 'ml-auto text-ds-label-lg text-ds-subtle',
   itemSelected:

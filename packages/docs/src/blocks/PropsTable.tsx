@@ -40,7 +40,7 @@ const RichText: React.FC<{ text: string }> = ({ text }) => {
         index % 2 === 1 ? (
           <code
             key={index}
-            className="text-body-sm bg-ds-elevation-surface-sunken rounded-sm px-space-xs py-px font-(family-name:--font-code)"
+            className="text-ds-body-sm bg-ds-elevation-surface-sunken rounded-sm px-space-xs py-px font-(family-name:--font-code)"
           >
             {part}
           </code>
@@ -86,29 +86,29 @@ const PropsList: React.FC<{
           <div className="border-b border-ds-default py-space-sm">
             <code
               className={cn(
-                'text-body-md! font-bold! font-(family-name:--font-code) rounded-sm px-space-xs py-1 bg-ds-elevation-surface-sunken'
+                'text-ds-body-md! font-bold! font-(family-name:--font-code) rounded-sm px-space-xs py-1 bg-ds-elevation-surface-sunken'
               )}
             >
               {row.name}
             </code>
             {row.required ? (
-              <span className="text-body-sm! font-bold! text-ds-destructive! bg-ds-destructive-bold/10! ml-space-sm! py-[2px]! px-[3px]! rounded-sm">
+              <span className="text-ds-body-sm! font-bold! text-ds-destructive! bg-ds-destructive-bold/10! ml-space-sm! py-[2px]! px-[3px]! rounded-sm">
                 required
               </span>
             ) : null}
           </div>
 
           <div className={cn(fieldRowClass, 'mt-space-sm py-space-sm')}>
-            <div className="text-body-md! text-ds-subtle">Description</div>
-            <div className="text-body-md min-w-0 [overflow-wrap:anywhere]">
+            <div className="text-ds-body-md! text-ds-subtle">Description</div>
+            <div className="text-ds-body-md min-w-0 [overflow-wrap:anywhere]">
               {row.description ? <RichText text={row.description} /> : '-'}
             </div>
 
             {row.typeSummary ? (
               <>
-                <div className="text-body-md! text-ds-subtle">Type</div>
+                <div className="text-ds-body-md! text-ds-subtle">Type</div>
                 <div className="min-w-0 [overflow-wrap:anywhere]">
-                  <code className="text-body-sm! font-bold font-(family-name:--font-code) rounded-sm px-space-xs py-1 bg-ds-elevation-surface-sunken">
+                  <code className="text-ds-body-sm! font-bold font-(family-name:--font-code) rounded-sm px-space-xs py-1 bg-ds-elevation-surface-sunken">
                     <RichText text={row.typeSummary} />
                   </code>
                 </div>
@@ -117,9 +117,9 @@ const PropsList: React.FC<{
 
             {row.defaultValue !== undefined ? (
               <>
-                <div className="text-body-md! text-ds-subtle">Default</div>
+                <div className="text-ds-body-md! text-ds-subtle">Default</div>
                 <div className="min-w-0 [overflow-wrap:anywhere]">
-                  <code className="text-body-sm! font-bold font-(family-name:--font-code) rounded-sm px-space-xs py-1 bg-ds-elevation-surface-sunken">
+                  <code className="text-ds-body-sm! font-bold font-(family-name:--font-code) rounded-sm px-space-xs py-1 bg-ds-elevation-surface-sunken">
                     <RichText
                       text={row.defaultValue ? row.defaultValue : '-'}
                     />

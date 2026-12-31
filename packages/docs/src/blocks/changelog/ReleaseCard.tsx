@@ -42,7 +42,7 @@ export const ReleaseCard: React.FC<ReleaseCardProps> = ({
       <header className="flex flex-wrap items-center gap-x-space-md gap-y-space-xs p-space-lg">
         <h3
           id={`${anchor}-title`}
-          className="m-0 flex items-center gap-space-sm text-heading-sm font-semibold text-ds-default"
+          className="m-0 flex items-center gap-space-sm text-ds-heading-sm font-semibold text-ds-default"
         >
           <span className="sr-only">{label} </span>
           <span className="font-(family-name:--font-code)">
@@ -53,7 +53,10 @@ export const ReleaseCard: React.FC<ReleaseCardProps> = ({
           </Badge>
         </h3>
         {release.date && (
-          <time dateTime={release.date} className="text-body-sm text-ds-subtle">
+          <time
+            dateTime={release.date}
+            className="text-ds-body-sm text-ds-subtle"
+          >
             {formatDate(release.date)}
           </time>
         )}
@@ -66,7 +69,7 @@ export const ReleaseCard: React.FC<ReleaseCardProps> = ({
                 release.version
               )}
               label={`View diff between ${label} ${release.previous} and ${release.version} on GitHub`}
-              className="text-label-sm font-semibold"
+              className="text-ds-label-sm font-semibold"
             >
               View diff
             </ExternalLink>
@@ -77,7 +80,7 @@ export const ReleaseCard: React.FC<ReleaseCardProps> = ({
               aria-expanded={expanded}
               aria-controls={bodyId}
               onClick={() => setOpen(value => !value)}
-              className="inline-flex cursor-pointer items-center gap-1 rounded-md px-space-xs py-1 text-label-sm font-semibold text-ds-default hover:bg-ds-neutral-subtle-hovered focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--border-color-ds-focused)"
+              className="inline-flex cursor-pointer items-center gap-1 rounded-md px-space-xs py-1 text-ds-label-sm font-semibold text-ds-default hover:bg-ds-neutral-subtle-hovered focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--border-color-ds-focused)"
             >
               {expanded ? 'Hide changes' : 'Show changes'}
               <span className="sr-only">
@@ -95,7 +98,7 @@ export const ReleaseCard: React.FC<ReleaseCardProps> = ({
           )}
         </span>
         {!expanded && (
-          <p className="m-0 basis-full text-body-sm text-ds-subtle">
+          <p className="m-0 basis-full text-ds-body-sm text-ds-subtle">
             {summary}
           </p>
         )}

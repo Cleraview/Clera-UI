@@ -112,10 +112,7 @@ export const getClassNamesCommon = (
   range_start: cn(selectedDay, !isSameDayInRange && 'rounded-e-none'),
   range_middle: 'rounded-none bg-ds-primary',
   range_end: cn(selectedDay, !isSameDayInRange && 'rounded-s-none'),
-  selected: cn(
-    'font-semibold',
-    mode === 'range' ? 'bg-ds-primary' : selectedDay
-  ),
+  selected: mode === 'range' ? 'bg-ds-primary' : selectedDay,
   weeks_before_enter: 'animate-ds-fade-in',
   weeks_before_exit: 'animate-ds-fade-out',
   weeks_after_enter: 'animate-ds-fade-in',

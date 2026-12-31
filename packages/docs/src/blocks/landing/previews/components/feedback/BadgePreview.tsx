@@ -8,7 +8,7 @@ export const BadgePreview: React.FC = () => (
     {BADGES.map((badge, index) => (
       <span
         key={badge.label}
-        className={`mp-anim mp-rise rounded-full px-2 py-0.5 text-label-xs font-semibold ${badge.className}`}
+        className={`mp-anim mp-rise rounded-full px-2 py-0.5 text-ds-label-xs font-semibold ${badge.className}`}
         style={revealDelay(index * 150)}
       >
         {badge.label}

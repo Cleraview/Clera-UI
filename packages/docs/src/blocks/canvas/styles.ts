@@ -13,7 +13,7 @@ export const preferencesTrigger =
   'font-semibold hover:bg-ds-neutral-hovered data-[state=open]:bg-ds-selected data-[state=open]:text-ds-selected'
 
 export const preferenceHeading =
-  'mb-space-xs text-label-md font-semibold text-ds-default'
+  'mb-space-xs text-ds-label-md font-semibold text-ds-default'
 
 export const preferenceSection =
   'flex flex-col gap-space-md border-t border-ds-default pt-space-md'

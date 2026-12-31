@@ -19,11 +19,11 @@ const Step = ({
     <div className="flex items-center gap-space-xs">
       <span
         aria-hidden
-        className="flex size-5 items-center justify-center rounded-full bg-ds-neutral text-label-xs! font-semibold text-ds-default"
+        className="flex size-5 items-center justify-center rounded-full bg-ds-neutral text-ds-label-xs! font-semibold text-ds-default"
       >
         {index}
       </span>
-      <span className="text-label-sm! font-semibold text-ds-default">
+      <span className="text-ds-label-sm! font-semibold text-ds-default">
         {title}
       </span>
     </div>

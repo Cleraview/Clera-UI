@@ -61,7 +61,7 @@ export const ChangelogTabs: React.FC<ChangelogTabsProps> = ({
               onClick={() => onSelect(tab.id)}
               onKeyDown={event => onKeyDown(event, index)}
               className={cn(
-                '-mb-px flex cursor-pointer items-center gap-space-xs border-b-2 px-1 pb-space-sm text-label-lg font-semibold transition-colors motion-reduce:transition-none',
+                '-mb-px flex cursor-pointer items-center gap-space-xs border-b-2 px-1 pb-space-sm text-ds-label-lg font-semibold transition-colors motion-reduce:transition-none',
                 'rounded-t-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--border-color-ds-focused)',
                 selected
                   ? 'border-(--border-color-ds-selected) text-ds-default'
@@ -71,7 +71,7 @@ export const ChangelogTabs: React.FC<ChangelogTabsProps> = ({
               {tab.label}
               <span
                 className={cn(
-                  'rounded-full px-1.5 text-label-sm font-medium tabular-nums',
+                  'rounded-full px-1.5 text-ds-label-sm font-medium tabular-nums',
                   selected
                     ? 'bg-ds-selected text-ds-selected'
                     : 'bg-ds-neutral text-ds-subtle'

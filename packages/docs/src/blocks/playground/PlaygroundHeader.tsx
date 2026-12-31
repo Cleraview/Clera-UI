@@ -20,7 +20,7 @@ const PANEL_ICONS: Record<PanelTab, React.ReactNode> = {
 }
 
 const countBadge =
-  'ml-1 rounded-full px-1.5 text-label-xs text-ds-inverse tabular-nums'
+  'ml-1 rounded-full px-1.5 text-ds-label-xs text-ds-inverse tabular-nums'
 
 export interface PlaygroundHeaderProps {
   name: string
@@ -46,7 +46,7 @@ export const PlaygroundHeader: React.FC<PlaygroundHeaderProps> = ({
   fullscreenButtonRef,
 }) => (
   <div className="flex flex-wrap items-center justify-between gap-space-sm border-b border-ds-default bg-ds-elevation-surface-sunken px-space-sm py-space-xs">
-    <span className="px-space-xs text-label-md font-semibold text-ds-default">
+    <span className="px-space-xs text-ds-label-md font-semibold text-ds-default">
       {name}
     </span>
     <Toolbar aria-label="Playground tools" variant="plain" size="sm">

@@ -67,7 +67,7 @@ const PropRowView = ({
         <div className="flex min-w-0 items-center gap-space-xs">
           <label
             htmlFor={kind === 'radio' ? undefined : controlId(name)}
-            className="truncate font-mono text-label-sm! font-semibold text-ds-default"
+            className="truncate font-mono text-ds-label-sm! font-semibold text-ds-default"
           >
             {name}
           </label>
@@ -91,7 +91,7 @@ const PropRowView = ({
       </div>
 
       {short && (
-        <p className="m-0! flex items-start gap-space-xs text-label-sm! text-ds-subtle">
+        <p className="m-0! flex items-start gap-space-xs text-ds-label-sm! text-ds-subtle">
           <span className="line-clamp-2 min-w-0 break-words">{short}</span>
           {truncated && (
             <Tooltip

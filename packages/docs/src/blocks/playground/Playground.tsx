@@ -227,7 +227,7 @@ export const Playground: React.FC<PlaygroundProps> = ({
     >
       {isFullscreen && (
         <p
-          className="flex items-center justify-center rounded-lg border border-ds-default bg-ds-elevation-surface-sunken text-body-md text-ds-subtle"
+          className="flex items-center justify-center rounded-lg border border-ds-default bg-ds-elevation-surface-sunken text-ds-body-md text-ds-subtle"
           style={{ height }}
         >
           The preview is open in fullscreen.

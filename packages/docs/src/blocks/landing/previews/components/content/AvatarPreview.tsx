@@ -11,7 +11,7 @@ export const AvatarPreview: React.FC = () => (
         <span
           key={avatar.initials}
           className={cn(
-            'mp-anim mp-rise flex size-10 items-center justify-center rounded-full border-2 border-(--background-color-ds-elevation-surface-sunken) text-label-sm font-semibold text-ds-default',
+            'mp-anim mp-rise flex size-10 items-center justify-center rounded-full border-2 border-(--background-color-ds-elevation-surface-sunken) text-ds-label-sm font-semibold text-ds-default',
             avatar.className
           )}
           style={revealDelay(index * 150)}

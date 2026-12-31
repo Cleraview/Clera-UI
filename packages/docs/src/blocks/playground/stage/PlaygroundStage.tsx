@@ -246,7 +246,7 @@ export const PlaygroundStage: React.FC<PlaygroundStageProps> = ({
                   <Button
                     type="button"
                     variant="outlinePrimary"
-                    innerClassName="[&>*]:text-label-sm!"
+                    innerClassName="[&>*]:text-ds-label-sm!"
                     onClick={onReload}
                   >
                     {restoreLabel}

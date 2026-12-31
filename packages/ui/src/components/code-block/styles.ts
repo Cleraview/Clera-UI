@@ -3,7 +3,7 @@ import { cva } from 'class-variance-authority'
 const focusRing =
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--border-color-ds-focused)'
 
-const headerButton = `flex shrink-0 cursor-pointer items-center gap-space-xs rounded-md border border-transparent px-space-sm py-space-xs text-label-md font-semibold text-ds-default transition-colors duration-(--duration-ds-fast) hover:bg-ds-neutral-hovered motion-reduce:transition-none ${focusRing}`
+const headerButton = `flex shrink-0 cursor-pointer items-center gap-space-xs rounded-md border border-transparent px-space-sm py-space-xs text-ds-label-md font-semibold text-ds-default transition-colors duration-(--duration-ds-fast) hover:bg-ds-neutral-hovered motion-reduce:transition-none ${focusRing}`
 
 export const styles = {
   root: 'w-full overflow-hidden rounded-lg border border-ds-default bg-ds-elevation-surface-sunken text-ds-code',
@@ -11,7 +11,7 @@ export const styles = {
     'flex items-center justify-between gap-space-sm border-b border-ds-default px-space-sm py-space-xs',
   start: 'flex min-w-0 items-center gap-space-xs',
   icon: 'flex shrink-0 items-center text-ds-subtle [&>svg]:size-4',
-  title: 'truncate px-space-xs text-label-md font-semibold text-ds-default',
+  title: 'truncate px-space-xs text-ds-label-md font-semibold text-ds-default',
   tabs: 'ds-scrollbar-thin flex min-w-0 items-center gap-space-xs overflow-x-auto',
   tab: cva(headerButton, {
     variants: {
@@ -58,7 +58,7 @@ export const styles = {
   lineNumber:
     'me-space-md inline-block shrink-0 select-none text-end text-ds-code-line-number tabular-nums',
   lineContent: 'min-w-0 flex-1',
-  toggle: `flex w-full cursor-pointer items-center justify-center gap-space-xs border-t border-ds-default py-space-xs text-label-md font-semibold text-ds-default transition-colors duration-(--duration-ds-fast) hover:bg-ds-neutral-hovered motion-reduce:transition-none ${focusRing}`,
+  toggle: `flex w-full cursor-pointer items-center justify-center gap-space-xs border-t border-ds-default py-space-xs text-ds-label-md font-semibold text-ds-default transition-colors duration-(--duration-ds-fast) hover:bg-ds-neutral-hovered motion-reduce:transition-none ${focusRing}`,
 }
 
 export const tokenTones = {

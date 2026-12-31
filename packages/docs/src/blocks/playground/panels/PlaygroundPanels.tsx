@@ -77,7 +77,7 @@ export const PlaygroundPanels: React.FC<PlaygroundPanelsProps> = ({
               onClick={() => onPanelChange(tab.id)}
               onKeyDown={event => onTabKeyDown(event, index)}
               className={cn(
-                '-mb-px min-h-6 cursor-pointer rounded-t-sm border-b-2 border-transparent py-space-sm text-label-md font-semibold text-ds-subtle transition-colors hover:text-ds-default',
+                '-mb-px min-h-6 cursor-pointer rounded-t-sm border-b-2 border-transparent py-space-sm text-ds-label-md font-semibold text-ds-subtle transition-colors hover:text-ds-default',
                 focusRingClass,
                 isSelected && 'border-ds-selected text-ds-accent-violet'
               )}
