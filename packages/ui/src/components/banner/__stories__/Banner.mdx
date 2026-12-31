@@ -137,6 +137,76 @@ Shows an important message on the page, like a problem to fix, a result or a not
       </Canvas.Source>
     </Canvas>
 
+    ## **Subtle**
+    A soft tint with a colored icon and regular text. Use it for a message inside a page, a form or a card, where a solid banner would be too loud. `subtleWarning` and `subtleDestructive` use `role="alert"` by default, like the solid ones.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={BannerStories.Subtle} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
+          import { Banner } from '@clera/ui'
+
+          export const RestrictedPageBanner: FC = () => {
+            return (
+              <Banner
+                variant="subtleInfo"
+                title="Editing is restricted"
+                description="You can view this page, but only owners can change it."
+                actionPlacement="bottom"
+                action={
+                  <a href="/access" className="font-semibold underline">Request access</a>
+                }
+                fullWidth
+              />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Custom Subtle**
+    Every part of a subtle banner can be restyled, hover color included. `className` sets the surface, border and padding, and `classNames` sets each part.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={BannerStories.CustomSubtle} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark code={`
+          import type { FC } from 'react'
+          import { Banner, Button } from '@clera/ui'
+
+          export const EditorsBanner: FC = () => {
+            return (
+              <Banner
+                variant="subtleInfo"
+                title="Two people are editing"
+                description="Changes are saved every few seconds."
+                details="Maya Chen and Sam Ortiz joined in the last hour."
+                action={<Button size="sm" variant="outlineInfo">See who</Button>}
+                className="rounded-xl border border-ds-info p-5"
+                classNames={{
+                  icon: 'text-2xl',
+                  main: 'gap-x-6',
+                  title: 'text-ds-heading-sm',
+                  description: 'text-ds-subtle',
+                  details: 'pt-4 text-ds-subtle',
+                  close: 'rounded-md hover:bg-ds-info-hovered',
+                  toggle: 'rounded-md hover:bg-ds-info-hovered',
+                }}
+                collapsible
+                closable
+                fullWidth
+              />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
     ## **With Action**
     Add an `action` when there is one clear next step.
     <Canvas>
@@ -564,7 +634,7 @@ Shows an important message on the page, like a problem to fix, a result or a not
     </Canvas>
 
     ## **Custom Sections**
-    Use `classNames` to style one part without touching the rest. The keys are `icon`, `content`, `title`, `description`, `action` and `close`. Use `ds-*` token classes, so the banner keeps its contrast in light and dark.
+    Use `classNames` to style one part without touching the rest. The keys are `icon`, `main`, `content`, `title`, `description`, `details`, `action`, `toggle` and `close`. `main` wraps the text and the side action, so use it for the space between them. Use `ds-*` token classes, so the banner keeps its contrast in light and dark.
     <Canvas>
       <Canvas.Story>
         <Story of={BannerStories.CustomSections} />
@@ -603,6 +673,8 @@ Shows an important message on the page, like a problem to fix, a result or a not
         { id: "warning", label: "Warning" },
         { id: "info", label: "Info" },
         { id: "destructive", label: "Destructive" },
+        { id: "subtle", label: "Subtle" },
+        { id: "custom-subtle", label: "Custom Subtle" },
         { id: "with-action", label: "With Action" },
         { id: "default-icons", label: "Default Icons" },
         { id: "custom-icon", label: "Custom Icon" },
@@ -653,9 +725,9 @@ Shows an important message on the page, like a problem to fix, a result or a not
     Every prop of the Banner component, with its type, default value and description. Other HTML attributes, like `id` and `data-*`, and a `ref` go to the root element.
     <PropsTable />
 
-    #### **PresetVariants**
+    #### **BannerVariant**
     <CodeBlock language="ts" lineNumbers={false} code={`
-      type PresetVariants =
+      type BannerVariant =
         | 'primary'
         | 'outlinePrimary'
         | 'secondary'
@@ -671,12 +743,18 @@ Shows an important message on the page, like a problem to fix, a result or a not
         | 'light'
         | 'outlineLight'
         | 'ghost'
+        | 'subtlePrimary'
+        | 'subtleSuccess'
+        | 'subtleInfo'
+        | 'subtleWarning'
+        | 'subtleDestructive'
     `} />
 
     #### **BannerSlot**
     <CodeBlock language="ts" lineNumbers={false} code={`
       type BannerSlot =
         | 'icon'
+        | 'main'
         | 'content'
         | 'title'
         | 'details'
@@ -699,6 +777,14 @@ Shows an important message on the page, like a problem to fix, a result or a not
     -  **Custom styles**: Use `ds-*` token classes in `className` and `classNames`, so text keeps at least 4.5:1 contrast in light and dark.
 
     ## **FAQ**
+
+    #### **Is there an Alert component?**
+
+    Use `Banner`. Pick a subtle `variant` for a message about one part of the page, and a solid one with `fullWidth` for a message about the whole app.
+
+    <CodeBlock language="tsx" code={`
+        <Banner variant="subtleDestructive" title="Your card was declined" />
+      `} />
 
     #### **How do I hide the icon?**
 
@@ -761,7 +847,7 @@ Shows an important message on the page, like a problem to fix, a result or a not
           id: "api",
           label: "API",
           children: [
-            { id: "presetvariants", label: "PresetVariants" },
+            { id: "bannervariant", label: "BannerVariant" },
             { id: "bannerslot", label: "BannerSlot" }
           ]
         },
@@ -844,7 +930,8 @@ Shows an important message on the page, like a problem to fix, a result or a not
     ### **Placement**
 
     -   Put the banner right above the content it is about, or at the top of the page for page wide messages.
-    -   Use `fullWidth` only for messages about the whole page or app.
+    -   Use a solid variant with `fullWidth` only for messages about the whole page or app.
+    -   Use a subtle variant inside a page, form or card. It can fill its container too.
 
     ### **Content**
 

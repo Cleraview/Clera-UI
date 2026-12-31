@@ -20,7 +20,7 @@ import {
 } from './_utils'
 import { useFocusAfterClose } from './_hooks/useFocusAfterClose'
 import type { BannerProps } from './types'
-import { bannerStyles, descriptionColor } from './styles'
+import { bannerStyles, descriptionColor, iconColor } from './styles'
 
 const isFilled = (node: ReactNode) =>
   node !== null && node !== undefined && node !== false && node !== ''
@@ -131,20 +131,23 @@ export const Banner = forwardRef<HTMLDivElement, BannerProps>(
     const renderFoldRegion = (children: ReactNode) => (
       <div
         id={fold.regionId}
-        data-slot="details"
         aria-hidden={isCollapsed || undefined}
         inert={isCollapsed || undefined}
-        className={cn(
-          bannerStyles.details(!isCollapsed),
-          hasDetails && [bannerStyles.description, descriptionColor(variant)],
-          classNames.details
-        )}
+        className={bannerStyles.foldRegion(!isCollapsed)}
       >
-        <div className={bannerStyles.detailsClip}>
+        <div className={bannerStyles.foldClip}>
           <div
-            className={bannerStyles.detailsBody({
-              spacing: hasDetails ? 'loose' : 'tight',
-            })}
+            data-slot="details"
+            className={cn(
+              bannerStyles.details({
+                spacing: hasDetails ? 'loose' : 'tight',
+              }),
+              hasDetails && [
+                bannerStyles.description,
+                descriptionColor(variant),
+              ],
+              classNames.details
+            )}
           >
             {children}
           </div>
@@ -194,6 +197,7 @@ export const Banner = forwardRef<HTMLDivElement, BannerProps>(
             aria-hidden={iconLabel ? undefined : true}
             className={cn(
               bannerStyles.icon({ align: sideAlign }),
+              iconColor(variant),
               classNames.icon
             )}
           >
@@ -201,7 +205,10 @@ export const Banner = forwardRef<HTMLDivElement, BannerProps>(
           </div>
         )}
 
-        <div className={bannerStyles.main({ align })}>
+        <div
+          data-slot="main"
+          className={cn(bannerStyles.main({ align }), classNames.main)}
+        >
           <div
             data-slot="content"
             className={cn(

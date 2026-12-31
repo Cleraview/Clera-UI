@@ -1,15 +1,16 @@
-import type { ElementVariant } from '@/components/_core/element-config'
-import type { BannerRole } from '@/components/banner/types'
+import type { BannerRole, BannerVariant } from '@/components/banner/types'
 
-const URGENT_VARIANTS: ReadonlySet<ElementVariant> = new Set([
+const URGENT_VARIANTS: ReadonlySet<BannerVariant> = new Set([
   'warning',
   'outlineWarning',
+  'subtleWarning',
   'destructive',
   'outlineDestructive',
+  'subtleDestructive',
 ])
 
 export const resolveBannerRole = (
-  variant: ElementVariant,
+  variant: BannerVariant,
   role?: BannerRole
 ): BannerRole => {
   if (role) return role

@@ -4,18 +4,20 @@ import { AiOutlineInfoCircle, AiFillAccountBook } from 'react-icons/ai'
 import { MdDisabledByDefault } from 'react-icons/md'
 import { RiCloseCircleLine, RiFlaskLine } from 'react-icons/ri'
 import { Banner } from '@/components/banner'
-import type { BannerProps, BannerSlot } from '@/components/banner'
+import type {
+  BannerProps,
+  BannerSlot,
+  BannerSubtleVariant,
+  BannerVariant,
+} from '@/components/banner'
 import { Avatar } from '@/components/avatar'
 import { Button } from '@/components/button'
-import {
-  type ElementVariant,
-  elementVariantKeys,
-} from '@/components/_core/element-config'
+import { elementVariantKeys } from '@/components/_core/element-config'
 
 const LONG_DESCRIPTION =
   'Your workspace will move to the new billing system on 1 March. Invoices, receipts and payment methods carry over, and nothing changes for your team until then.'
 
-const VARIANT_SAMPLES: { variant: ElementVariant; title: string }[] = [
+const VARIANT_SAMPLES: { variant: BannerVariant; title: string }[] = [
   { variant: 'primary', title: 'New workspace ready' },
   { variant: 'success', title: 'Payment received' },
   { variant: 'warning', title: 'Card expires soon' },
@@ -26,8 +28,19 @@ const VARIANT_SAMPLES: { variant: ElementVariant; title: string }[] = [
   { variant: 'outlineDestructive', title: 'Upload rejected' },
 ]
 
+const SUBTLE_VARIANTS: BannerSubtleVariant[] = [
+  'subtlePrimary',
+  'subtleSuccess',
+  'subtleInfo',
+  'subtleWarning',
+  'subtleDestructive',
+]
+
+const BANNER_VARIANTS = [...elementVariantKeys, ...SUBTLE_VARIANTS]
+
 const BANNER_SLOTS: BannerSlot[] = [
   'icon',
+  'main',
   'content',
   'title',
   'description',
@@ -173,11 +186,11 @@ const meta: Meta<typeof Banner> = {
     },
     variant: {
       control: { type: 'select' },
-      options: elementVariantKeys,
+      options: BANNER_VARIANTS,
       description:
         'Color and meaning of the banner. It also picks the default icon and the default `role`.',
       table: {
-        type: { summary: elementVariantKeys.join(' | ') },
+        type: { summary: BANNER_VARIANTS.join(' | ') },
         defaultValue: { summary: 'primary' },
       },
     },
@@ -386,7 +399,7 @@ const meta: Meta<typeof Banner> = {
     classNames: {
       control: 'object',
       description:
-        'Extra classes for each part: `icon`, `content`, `title`, `details`, `description`, `action`, `toggle` and `close`. Use `ds-*` token classes so light and dark keep working.',
+        'Extra classes for each part: `icon`, `main`, `content`, `title`, `details`, `description`, `action`, `toggle` and `close`. Use `ds-*` token classes so light and dark keep working.',
       table: {
         type: { summary: 'Partial<Record<BannerSlot, string>>' },
         defaultValue: { summary: '{}' },
@@ -466,6 +479,102 @@ export const Destructive: Story = {
     title: 'Your account has been disabled',
     variant: 'destructive',
   },
+}
+
+export const Subtle: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'A soft tint with a colored icon, for a message inside a page, form or card.',
+      },
+    },
+  },
+  render: args => (
+    <div className="flex w-full max-w-[600px] flex-col gap-space-sm">
+      <Banner
+        {...args}
+        fullWidth
+        variant="subtleInfo"
+        title="Editing is restricted"
+        description="You can view this page, but only owners can change it."
+        actionPlacement="bottom"
+        action={
+          <a href="#access" className="font-semibold underline">
+            Request access
+          </a>
+        }
+      />
+      <Banner
+        {...args}
+        fullWidth
+        variant="subtleSuccess"
+        title="Workspace created"
+        description="Invite your team to start working together."
+        closable
+      />
+      <Banner
+        {...args}
+        fullWidth
+        variant="subtleWarning"
+        title="Your trial ends in 3 days"
+        description="Add a payment method to keep your projects."
+      />
+      <Banner
+        {...args}
+        fullWidth
+        variant="subtleDestructive"
+        title="Your card was declined"
+        description="Check the card number or try another card."
+      />
+      <Banner
+        {...args}
+        fullWidth
+        variant="subtlePrimary"
+        title="Try the dashboard"
+        description="See all your reports in one place."
+      />
+    </div>
+  ),
+}
+
+export const CustomSubtle: Story = {
+  args: {
+    variant: 'subtleInfo',
+    title: 'Two people are editing',
+    description: 'Changes are saved every few seconds.',
+    details: 'Maya Chen and Sam Ortiz joined in the last hour.',
+    action: (
+      <Button size="sm" variant="outlineInfo">
+        See who
+      </Button>
+    ),
+    collapsible: true,
+    closable: true,
+    className: 'rounded-xl border border-ds-info p-5',
+    classNames: {
+      icon: 'text-2xl',
+      main: 'gap-x-6',
+      title: 'text-ds-heading-sm',
+      description: 'text-ds-subtle',
+      details: 'pt-4 text-ds-subtle',
+      close: 'rounded-md hover:bg-ds-info-hovered',
+      toggle: 'rounded-md hover:bg-ds-info-hovered',
+    },
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'A subtle banner with its own border, radius, spacing and hover color, set through `className` and `classNames`.',
+      },
+    },
+  },
+  render: args => (
+    <div className="w-full max-w-[600px]">
+      <Banner {...args} fullWidth />
+    </div>
+  ),
 }
 
 export const WithAction: Story = {

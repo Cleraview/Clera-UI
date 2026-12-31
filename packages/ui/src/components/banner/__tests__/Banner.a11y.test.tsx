@@ -80,6 +80,11 @@ describe('components/banner accessibility', () => {
     'outlineDestructive',
     'light',
     'ghost',
+    'subtlePrimary',
+    'subtleSuccess',
+    'subtleInfo',
+    'subtleWarning',
+    'subtleDestructive',
   ] as const)('has no violations for the %s variant', async variant => {
     const { container } = render(
       <Banner variant={variant} title="Message" description="Detail" closable />

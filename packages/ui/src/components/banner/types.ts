@@ -8,9 +8,17 @@ export type BannerActionPlacement = 'side' | 'bottom'
 export type BannerActionDirection = 'horizontal' | 'vertical'
 export type BannerContentAlign = 'start' | 'center'
 export type BannerLayout = 'stacked' | 'inline'
+export type BannerSubtleVariant =
+  | 'subtlePrimary'
+  | 'subtleSuccess'
+  | 'subtleInfo'
+  | 'subtleWarning'
+  | 'subtleDestructive'
+export type BannerVariant = ElementVariant | BannerSubtleVariant
 export type BannerRole = 'alert' | 'status' | 'region' | 'note'
 export type BannerSlot =
   | 'icon'
+  | 'main'
   | 'content'
   | 'title'
   | 'description'
@@ -47,7 +55,7 @@ export interface BannerProps extends Omit<
   actionPlacement?: BannerActionPlacement
   actionDirection?: BannerActionDirection
   truncate?: boolean
-  variant?: ElementVariant
+  variant?: BannerVariant
   rounded?: ElementRadius
   fullWidth?: boolean
   align?: BannerContentAlign

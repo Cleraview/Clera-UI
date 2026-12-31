@@ -10,4 +10,6 @@ export type {
   BannerLayout,
   BannerRole,
   BannerSlot,
+  BannerSubtleVariant,
+  BannerVariant,
 } from './types'

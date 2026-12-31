@@ -347,6 +347,98 @@ describe('components/Banner', () => {
       }
     )
 
+    it.each([
+      ['subtleSuccess', 'bg-ds-success', 'text-(--fill-ds-icon-success)'],
+      ['subtleInfo', 'bg-ds-info', 'text-(--fill-ds-icon-info)'],
+      ['subtleWarning', 'bg-ds-warning', 'text-(--fill-ds-icon-warning)'],
+      [
+        'subtleDestructive',
+        'bg-ds-destructive',
+        'text-(--fill-ds-icon-destructive)',
+      ],
+    ] as const)(
+      'gives %s a tinted surface, a colored icon and default text',
+      (variant, surface, iconColor) => {
+        const { container } = render(
+          <Banner variant={variant} title="Storage" description="Almost full" />
+        )
+        expect(container.firstChild).toHaveClass(surface, 'text-ds-default')
+        expect(slot(container, 'icon')).toHaveClass(iconColor)
+        expect(slot(container, 'description')).toHaveClass('text-ds-default')
+      }
+    )
+
+    it.each([
+      'primary',
+      'outlineInfo',
+      'subtlePrimary',
+      'subtleSuccess',
+      'subtleInfo',
+      'subtleWarning',
+      'subtleDestructive',
+    ] as const)(
+      'lets classNames restyle every part of a %s banner',
+      variant => {
+        const parts = [
+          ['icon', 'self-end text-3xl', ['self-start', 'text-lg']],
+          ['main', 'gap-x-8', ['gap-x-2']],
+          ['content', 'gap-6', ['gap-0.5']],
+          ['title', 'font-normal', ['font-semibold']],
+          ['description', 'font-bold', ['font-normal']],
+          ['details', 'p-6 gap-4', ['pt-2', 'gap-0.5']],
+          ['action', 'gap-6 self-end', ['gap-2', 'self-start']],
+          [
+            'toggle',
+            'text-ds-subtlest hover:bg-ds-neutral',
+            ['text-current', 'hover:bg-current/10'],
+          ],
+          [
+            'close',
+            'text-ds-subtlest hover:bg-ds-neutral',
+            ['text-current', 'hover:bg-current/10'],
+          ],
+        ] as const
+        const classNames = Object.fromEntries(
+          parts.map(([name, className]) => [name, className])
+        )
+        const { container } = render(
+          <Banner
+            variant={variant}
+            title="Storage"
+            description="Almost full"
+            details="Files"
+            action={<button>Manage</button>}
+            collapsible
+            closable
+            classNames={classNames}
+          />
+        )
+        parts.forEach(([name, className, replacedClasses]) => {
+          const part = slot(container, name)
+          expect(part).toHaveClass(...className.split(' '))
+          replacedClasses.forEach(replaced =>
+            expect(part).not.toHaveClass(replaced)
+          )
+        })
+      }
+    )
+
+    it('lets consumer classes replace the subtle surface, spacing and icon color', () => {
+      const { container } = render(
+        <Banner
+          variant="subtlePrimary"
+          title="Storage"
+          className="bg-ds-neutral p-2"
+          classNames={{ icon: 'text-ds-subtle' }}
+        />
+      )
+      const root = container.firstChild as HTMLElement
+      expect(root).toHaveClass('bg-ds-neutral', 'p-2')
+      expect(root.className).not.toMatch(/color-mix|p-4/)
+      expect(slot(container, 'icon')).toHaveClass('text-ds-subtle')
+      expect(slot(container, 'icon')?.className).not.toMatch(/fill-ds-icon/)
+    })
+
     it('lets a text color class replace the close button color', () => {
       const { container } = render(
         <Banner
@@ -434,6 +526,8 @@ describe('components/Banner', () => {
 
   describe('collapsing', () => {
     const details = (container: HTMLElement) => slot(container, 'details')
+    const foldRegion = (container: HTMLElement) =>
+      details(container).closest('[id]') as HTMLElement
 
     it('adds a toggle that hides and shows the details', async () => {
       const { container } = render(
@@ -441,8 +535,8 @@ describe('components/Banner', () => {
       )
       const toggle = screen.getByRole('button', { name: 'Hide details' })
       expect(toggle).toHaveAttribute('aria-expanded', 'true')
-      expect(toggle).toHaveAttribute('aria-controls', details(container).id)
-      expect(details(container)).toHaveClass('grid-rows-[1fr]')
+      expect(toggle).toHaveAttribute('aria-controls', foldRegion(container).id)
+      expect(foldRegion(container)).toHaveClass('grid-rows-[1fr]')
 
       await userEvent.click(toggle)
 
@@ -451,9 +545,9 @@ describe('components/Banner', () => {
       })
       expect(collapsedToggle).toHaveAttribute('aria-expanded', 'false')
       expect(collapsedToggle).toHaveFocus()
-      expect(details(container)).toHaveClass('grid-rows-[0fr]')
-      expect(details(container)).toHaveAttribute('inert')
-      expect(details(container)).toHaveAttribute('aria-hidden', 'true')
+      expect(foldRegion(container)).toHaveClass('grid-rows-[0fr]')
+      expect(foldRegion(container)).toHaveAttribute('inert')
+      expect(foldRegion(container)).toHaveAttribute('aria-hidden', 'true')
     })
 
     it('starts collapsed with defaultExpanded false', () => {
@@ -466,7 +560,7 @@ describe('components/Banner', () => {
         />
       )
       expect(screen.getByRole('button', { name: 'Show details' })).toBeVisible()
-      expect(details(container)).toHaveAttribute('inert')
+      expect(foldRegion(container)).toHaveAttribute('inert')
       expect(slot(container, 'icon')).toHaveClass('self-start')
     })
 
@@ -498,7 +592,7 @@ describe('components/Banner', () => {
         screen.getByRole('button', { name: 'Hide details' })
       )
       expect(onExpandedChange).toHaveBeenCalledWith(false)
-      expect(details(container)).not.toHaveAttribute('inert')
+      expect(foldRegion(container)).not.toHaveAttribute('inert')
     })
 
     it('uses labels, icon and tooltip setting from the collapsible object', async () => {
@@ -557,7 +651,7 @@ describe('components/Banner', () => {
         screen.getByRole('button', { name: 'Hide details' })
       )
 
-      expect(region).toHaveAttribute('inert')
+      expect(foldRegion(container)).toHaveAttribute('inert')
       expect(slot(container, 'description')).toBeVisible()
       expect(screen.getByRole('button', { name: 'Review' })).toBeVisible()
       expect(slot(container, 'icon')).toHaveClass('self-start')
@@ -568,7 +662,7 @@ describe('components/Banner', () => {
         <Banner title="Changes" details="Rate limits modified" />
       )
       expect(details(container)).toHaveTextContent('Rate limits modified')
-      expect(details(container)).not.toHaveAttribute('inert')
+      expect(foldRegion(container)).not.toHaveAttribute('inert')
       expect(slot(container, 'toggle')).toBeNull()
     })
 
