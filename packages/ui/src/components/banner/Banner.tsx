@@ -8,12 +8,12 @@ import {
   useRef,
 } from 'react'
 import { RiArrowDownSLine, RiCloseLine } from 'react-icons/ri'
+import { BannerIcon } from './BannerIcon'
 import { BannerIconButton } from './BannerIconButton'
 import { cn } from '@/utils/tailwind'
 import { useCollapsible } from '@/hooks/utilities/use-collapsible'
 import { useControllableState } from '@/hooks/utilities/use-controllable-state'
 import {
-  defaultBannerIcon,
   resolveBannerRole,
   resolveCloseOptions,
   resolveCollapseOptions,
@@ -81,7 +81,8 @@ export const Banner = forwardRef<HTMLDivElement, BannerProps>(
 
     const close = resolveCloseOptions(closable)
     const collapse = resolveCollapseOptions(collapsible)
-    const resolvedIcon = icon === undefined ? defaultBannerIcon(variant) : icon
+    const resolvedIcon =
+      icon === undefined ? <BannerIcon variant={variant} /> : icon
     const hasIcon = isFilled(resolvedIcon)
     const hasTitle = isFilled(title)
     const hasDescription = isFilled(description)

@@ -1,4 +1,3 @@
-export { defaultBannerIcon } from './bannerIcons'
 export { findFocusAfterRemoval } from './findFocusAfterRemoval'
 export { resolveBannerRole } from './resolveBannerRole'
 export {

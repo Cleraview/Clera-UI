@@ -6,6 +6,7 @@ import {
 } from '@/components/_core/element-config'
 import { collapseClip, collapseRegion } from '@/components/_core/collapse'
 import { controlTextSizes } from '@/components/_core/sizes'
+import { tintIconColors, tintSurfaces } from '@/components/_core/tints'
 import { cn } from '@/utils/tailwind'
 import type { BannerSubtleVariant, BannerVariant } from './types'
 
@@ -19,23 +20,20 @@ const ICON_BUTTON =
 
 const SUBTLE_SURFACE = 'gap-3 p-4 text-ds-default'
 
-const SOFT_PRIMARY =
-  'bg-[color-mix(in_oklab,var(--background-color-ds-primary)_65%,var(--background-color-ds-elevation-surface))]'
-
 const subtleVariants: Record<BannerSubtleVariant, string> = {
-  subtlePrimary: cn(SUBTLE_SURFACE, SOFT_PRIMARY),
-  subtleSuccess: cn(SUBTLE_SURFACE, 'bg-ds-success'),
-  subtleInfo: cn(SUBTLE_SURFACE, 'bg-ds-info'),
-  subtleWarning: cn(SUBTLE_SURFACE, 'bg-ds-warning'),
-  subtleDestructive: cn(SUBTLE_SURFACE, 'bg-ds-destructive'),
+  subtlePrimary: cn(SUBTLE_SURFACE, tintSurfaces.primary),
+  subtleSuccess: cn(SUBTLE_SURFACE, tintSurfaces.success),
+  subtleInfo: cn(SUBTLE_SURFACE, tintSurfaces.info),
+  subtleWarning: cn(SUBTLE_SURFACE, tintSurfaces.warning),
+  subtleDestructive: cn(SUBTLE_SURFACE, tintSurfaces.destructive),
 }
 
 const SUBTLE_ICON_COLORS: Partial<Record<BannerVariant, string>> = {
-  subtlePrimary: 'text-(--fill-ds-icon-brand)',
-  subtleSuccess: 'text-(--fill-ds-icon-success)',
-  subtleInfo: 'text-(--fill-ds-icon-info)',
-  subtleWarning: 'text-(--fill-ds-icon-warning)',
-  subtleDestructive: 'text-(--fill-ds-icon-destructive)',
+  subtlePrimary: tintIconColors.primary,
+  subtleSuccess: tintIconColors.success,
+  subtleInfo: tintIconColors.info,
+  subtleWarning: tintIconColors.warning,
+  subtleDestructive: tintIconColors.destructive,
 } satisfies Record<BannerSubtleVariant, string>
 
 export const iconColor = (variant: BannerVariant) => SUBTLE_ICON_COLORS[variant]

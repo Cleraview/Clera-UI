@@ -1,0 +1,542 @@
+import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
+import * as StatusHintStories from "./StatusHint.stories"
+import { Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { ClearLabelPreview, IntegrationsScene, PageFreshnessScene, ShortHintPreview, VagueLabelPreview, WordyHintPreview } from "@/components/status-hint/__stories__/statusHintUsage"
+
+<Meta title="Components/Status Hint" of={StatusHintStories} />
+
+<DocTabs>
+# Status Hint
+
+Shows a short status next to the thing it is about, and opens a small popover when there is more to say.
+
+<DocTab id="examples" label="Examples">
+<DocsLayout>
+  <div>
+    ## **Basic**
+    A label, a few more words and a popover with the details. The arrow shows that there is more to open.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={StatusHintStories.Default} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { StatusHint } from '@clera/ui'
+
+          export const PageFreshness: FC = () => {
+            return (
+              <StatusHint
+                variant="warning"
+                label="Out of date"
+                description="Updated 65 days ago"
+                title="This page may be out of date"
+              >
+                Check the history before you rely on it.
+              </StatusHint>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Variants**
+    Pick the variant for its meaning. Each one brings its own color and icon.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={StatusHintStories.Variants} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { StatusHint } from '@clera/ui'
+
+          export const StatusHints: FC = () => {
+            return (
+              <div className="flex flex-wrap gap-2">
+                <StatusHint variant="info" label="Beta">This feature is still changing.</StatusHint>
+                <StatusHint variant="success" label="Synced">All 24 files are up to date.</StatusHint>
+                <StatusHint variant="warning" label="Out of date">Last updated 65 days ago.</StatusHint>
+                <StatusHint variant="destructive" label="2 errors">Add a title and choose a cover image.</StatusHint>
+                <StatusHint variant="primary" label="Suggested">Based on the pages your team opens most.</StatusHint>
+                <StatusHint variant="neutral" label="Archived">Maya archived this project in May.</StatusHint>
+              </div>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Plain**
+    Use `appearance="plain"` to drop the background inside tables, lists and other busy places.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={StatusHintStories.Plain} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { StatusHint } from '@clera/ui'
+
+          export const PlainHint: FC = () => {
+            return (
+              <StatusHint
+                appearance="plain"
+                variant="warning"
+                label="Out of date"
+                description="Updated 65 days ago"
+              >
+                Check the history before you rely on it.
+              </StatusHint>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Text Only**
+    Leave out `children` and `title` when there is nothing more to say. The hint becomes plain text, with no arrow and no stop for the Tab key.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={StatusHintStories.TextOnly} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { StatusHint } from '@clera/ui'
+
+          export const SyncStatus: FC = () => {
+            return <StatusHint variant="success" label="Synced" description="Just now" />
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Sizes**
+    `md` fits next to body text and headings. `sm` fits tables and dense lists.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={StatusHintStories.Sizes} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { StatusHint } from '@clera/ui'
+
+          export const HintSizes: FC = () => {
+            return (
+              <div className="flex items-center gap-2">
+                <StatusHint size="sm" label="Small">24 pixels tall.</StatusHint>
+                <StatusHint size="md" label="Medium">28 pixels tall.</StatusHint>
+              </div>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Custom Icon**
+    Pass any element to `icon`, or `false` to show none.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={StatusHintStories.CustomIcon} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { RiFlaskLine } from 'react-icons/ri'
+          import { StatusHint } from '@clera/ui'
+
+          export const ExperimentHint: FC = () => {
+            return (
+              <StatusHint icon={<RiFlaskLine />} label="Experiment">
+                Half of your visitors see this version.
+              </StatusHint>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Rich Content**
+    The popover takes any content, like a list and a link.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={StatusHintStories.RichContent} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { StatusHint } from '@clera/ui'
+
+          export const PublishErrors: FC = () => {
+            return (
+              <StatusHint
+                variant="destructive"
+                label="2 errors"
+                description="Fix to publish"
+                title="Before you publish"
+              >
+                <ul className="mb-2 list-disc ps-5">
+                  <li>Add a title</li>
+                  <li>Choose a cover image</li>
+                </ul>
+                <a href="/checklist" className="font-semibold underline">See the checklist</a>
+              </StatusHint>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Popover Position**
+    Place the popover with `side` and `align`, and set its width with `popoverSize`. It flips to the other side when there is no room.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={StatusHintStories.PopoverPosition} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { StatusHint } from '@clera/ui'
+
+          export const PlacedHints: FC = () => {
+            return (
+              <div className="flex items-center gap-2">
+                <StatusHint popoverSize="sm" label="Small, below">
+                  A short note.
+                </StatusHint>
+                <StatusHint side="top" align="center" popoverSize="lg" label="Large, above">
+                  More room for a longer explanation, a list or a small form.
+                </StatusHint>
+              </div>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Open On Hover**
+    Set `openOn="hover"` to open the popover when the mouse rests on the hint. A click, a tap and the keyboard still work.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={StatusHintStories.OpenOnHover} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { StatusHint } from '@clera/ui'
+
+          export const BetaHint: FC = () => {
+            return (
+              <StatusHint openOn="hover" label="Beta" description="What is this?">
+                This feature is still changing. Expect small updates each week.
+              </StatusHint>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Controlled**
+    Use `open` with `onOpenChange` to open the popover from somewhere else.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={StatusHintStories.Controlled} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import { useState, type FC } from 'react'
+          import { Button, StatusHint } from '@clera/ui'
+
+          export const ControlledHint: FC = () => {
+            const [isOpen, setIsOpen] = useState(false)
+
+            return (
+              <div className="flex items-center gap-2">
+                <StatusHint label="Beta" open={isOpen} onOpenChange={setIsOpen}>
+                  This feature is still changing.
+                </StatusHint>
+                <Button size="sm" variant="outlineSecondary" onClick={() => setIsOpen(true)}>
+                  Show the hint
+                </Button>
+              </div>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Custom Sections**
+    Every part can be restyled, the popover included. `className` sets the hint, and `classNames` takes `icon`, `text`, `label`, `description`, `indicator`, `popover`, `title` and `content`. `text` wraps the label and the description, so use it for the space between them.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={StatusHintStories.CustomSections} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { StatusHint } from '@clera/ui'
+
+          export const EditorsHint: FC = () => {
+            return (
+              <StatusHint
+                label="Two people are editing"
+                description="Live"
+                title="Maya Chen and Sam Ortiz"
+                className="rounded-full border border-ds-info px-4 hover:bg-ds-neutral"
+                classNames={{
+                  icon: 'text-ds-info',
+                  text: 'gap-x-3',
+                  label: 'font-bold',
+                  description: 'text-ds-info',
+                  indicator: 'text-ds-info',
+                  popover: 'w-72 rounded-md border-ds-info bg-ds-info',
+                  title: 'text-ds-heading-sm',
+                  content: 'text-ds-subtle',
+                }}
+              >
+                Changes are saved every few seconds.
+              </StatusHint>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "basic", label: "Basic" },
+        { id: "variants", label: "Variants" },
+        { id: "plain", label: "Plain" },
+        { id: "text-only", label: "Text Only" },
+        { id: "sizes", label: "Sizes" },
+        { id: "custom-icon", label: "Custom Icon" },
+        { id: "rich-content", label: "Rich Content" },
+        { id: "popover-position", label: "Popover Position" },
+        { id: "open-on-hover", label: "Open On Hover" },
+        { id: "controlled", label: "Controlled" },
+        { id: "custom-sections", label: "Custom Sections" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    ## **Import**
+
+    <DocInfo importStatement={`import { StatusHint } from '@clera/ui'`} sourcePath={`components/status-hint`} />
+
+    ## **API**
+
+    Every prop of the StatusHint component, with its type, default value and description. Other HTML attributes, like `id` and `data-*`, and a `ref` go to the hint itself, which is a `button` when it opens a popover and a `span` when it does not.
+    <PropsTable />
+
+    #### **StatusHintSlot**
+    <CodeBlock language="ts" lineNumbers={false} code={`
+      type StatusHintSlot =
+        | 'icon'
+        | 'text'
+        | 'label'
+        | 'description'
+        | 'indicator'
+        | 'popover'
+        | 'title'
+        | 'content'
+    `} />
+
+    ## **Accessibility**
+
+    The hint meets WCAG 2.2 AA in light and dark. Here is what it does for you and what you need to provide.
+
+    -  **Name**: The label and the description name the button. The icon and the arrow are hidden from screen readers, so the label must carry the meaning. Color and icon only support it.
+    -  **Keyboard**: Tab reaches the hint, Enter or Space opens it, and Escape closes it and returns focus to the hint. Without `children` and `title` it is plain text and Tab skips it.
+    -  **Popover**: It is a `dialog` named by `title`, or by `label` when there is no title. The button has `aria-expanded`, so screen readers say whether it is open.
+    -  **Target size**: The button is at least 24 pixels tall in both sizes.
+    -  **Changes**: A hint that updates on its own, like "Syncing" to "Synced", is not read out by default. Wrap it in an element with `role="status"` that stays on the page when people need to hear the change.
+    -  **Custom styles**: Use `ds-*` token classes in `className` and `classNames`, so text keeps at least 4.5:1 contrast in light and dark.
+
+    ## **FAQ**
+
+    #### **How is it different from a Badge?**
+
+    A `Badge` is only a label. A `StatusHint` has an icon, room for a few more words, and a popover for the details.
+
+    #### **Why is my hint not clickable?**
+
+    It only becomes a button when it has `children` or a `title`. Without them there is nothing to open.
+
+    #### **How do I change the width of the popover?**
+
+    Use `popoverSize` for 240, 320 or 384 pixels. For any other width, pass a class to `classNames.popover`. It never grows wider than the screen.
+
+    <CodeBlock language="tsx" code={`
+        <StatusHint label="Beta" classNames={{ popover: 'w-[30rem]' }}>
+          This feature is still changing.
+        </StatusHint>
+      `} />
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
+        {
+          id: "api",
+          label: "API",
+          children: [
+            { id: "statushintslot", label: "StatusHintSlot" }
+          ]
+        },
+        { id: "accessibility", label: "Accessibility" },
+        { id: "faq", label: "FAQ" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **When to use**
+
+    Use a status hint for a state that is good to know but does not stop anyone from working.
+
+    -   How fresh or complete something is, like "Out of date" or "Draft".
+    -   The result of something in the background, like "Synced" or "Sync failed".
+    -   A short word that needs an explanation, like "Beta".
+
+    ## **Where it fits**
+
+    ### **Under a page title**
+
+    <UsageScene label="Docs" title="Under a page title" description="The hint sits next to the title of the page it describes. The popover says what to do about it.">
+      <PageFreshnessScene />
+    </UsageScene>
+
+    ### **In a list**
+
+    <UsageScene label="Integrations" title="In a list" description="Plain and small hints show the state of each row. Only the row with a problem has something to open.">
+      <IntegrationsScene />
+    </UsageScene>
+
+    ## **When not to use**
+
+    -   A message people must see before they go on. Use `Banner`.
+    -   Feedback for something that just happened. Use `Toast`.
+    -   A label with nothing more to say. Use `Badge`.
+    -   An error for one form field. Show it under the field.
+
+    ## **Do and Don't**
+
+    ### **Name the status in the label**
+
+    <DoDont>
+      <Do caption="Say what is going on, so people can decide whether to open it.">
+        <ClearLabelPreview />
+      </Do>
+      <Dont caption="Use a vague label. The color alone does not tell people what is wrong.">
+        <VagueLabelPreview />
+      </Dont>
+    </DoDont>
+
+    ### **Keep the hint short**
+
+    <DoDont>
+      <Do caption="Use a word or two, and put the rest in the popover.">
+        <ShortHintPreview />
+      </Do>
+      <Dont caption="Write sentences in the hint. It takes over the page it should support.">
+        <WordyHintPreview />
+      </Dont>
+    </DoDont>
+
+    ## **Guidelines**
+
+    ### **Placement**
+
+    -   Put the hint next to the thing it describes, like a title, a row or a field group.
+    -   Use `plain` when several hints sit close together, so the page does not fill up with color.
+
+    ### **Popover content**
+
+    -   Explain the status in one or two sentences, then say what to do next.
+    -   Keep it to one link or button. For more than that, use a page or a `Dialog`.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "under-a-page-title", label: "Under a page title" },
+            { id: "in-a-list", label: "In a list" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "name-the-status-in-the-label", label: "Name the status in the label" },
+            { id: "keep-the-hint-short", label: "Keep the hint short" }
+          ]
+        },
+        {
+          id: "guidelines",
+          label: "Guidelines",
+          children: [
+            { id: "placement", label: "Placement" },
+            { id: "popover-content", label: "Popover content" }
+          ]
+        }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={StatusHintStories.Default} />
+</DocTab>
+
+</DocTabs>

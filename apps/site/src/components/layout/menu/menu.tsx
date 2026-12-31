@@ -45,6 +45,7 @@ export const MENU: NavigationMenuItemDef[] = [
         docLink('Components/Toast'),
         docLink('Components/Progress/Progress Bar', 'Progress'),
         docLink('Components/Skeleton'),
+        docLink('Components/Status Hint'),
       ]),
       linkGroup('Navigation', [
         docLink('Components/Navigation/Breadcrumb'),
