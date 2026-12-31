@@ -10,6 +10,8 @@ const MODIFIER = /^(\d+(\.\d+)?|\[.+\]|\(.+\))$/
 const MARKER_CLASSES = /^(group|peer)(\/[\w-]+)?$/
 const UNLISTED_PREFIXES = ['mask-']
 const ANY_CHILD_VARIANTS = new Set(['*', '**'])
+const DATA_VARIANT =
+  /^((group|peer|not|has|in)-)*data-[a-z][a-z0-9]*(-[a-z0-9]+)*(\/[\w-]+)?$/
 
 const lookups = new WeakMap<ClassCatalog, ClassLookup>()
 
@@ -32,6 +34,7 @@ const withoutName = (variant: string) => variant.replace(/\/[\w-]+$/, '')
 
 const isKnownVariant = (variant: string, lookup: ClassLookup) =>
   ANY_CHILD_VARIANTS.has(variant) ||
+  DATA_VARIANT.test(variant) ||
   lookup.variants.has(variant) ||
   lookup.variants.has(withoutName(variant))
 

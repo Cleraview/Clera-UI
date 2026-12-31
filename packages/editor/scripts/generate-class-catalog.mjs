@@ -92,6 +92,10 @@ const COMPOUND_STATES = [
   'aria-disabled',
 ]
 const DATA_VARIANTS = [
+  'data-stuck',
+  'data-selected',
+  'data-disabled',
+  'data-dragging',
   'data-[state=open]',
   'data-[state=closed]',
   'data-[state=checked]',
