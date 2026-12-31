@@ -60,4 +60,16 @@ describe('components/card accessibility', () => {
     await settleLinks()
     expect(await axe(container)).toHaveNoViolations()
   })
+
+  it('has no violations for a card with a title and a form inside', async () => {
+    const { container } = render(
+      <Card bordered title="Address" titleAs="h2" description="Where we ship">
+        <Card.Content>
+          <label htmlFor="city">City</label>
+          <input id="city" defaultValue="Portland" />
+        </Card.Content>
+      </Card>
+    )
+    expect(await axe(container)).toHaveNoViolations()
+  })
 })

@@ -78,6 +78,38 @@ A flexible container for grouping and displaying related content.
       </Canvas.Source>
     </Canvas>
 
+    ## **With Title and Content**
+    Set `title` and `description`, and put anything you like in `Card.Content` below them. This fits a form or a settings group.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={CardStories.WithTitleAndContent} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { Card, Input } from '@clera/ui'
+
+          export const DeliveryAddress: FC = () => {
+            return (
+              <Card
+                bordered
+                padding="lg"
+                title="Delivery address"
+                titleAs="h2"
+                description="We ship your order here."
+              >
+                <Card.Content className="grid gap-4 sm:grid-cols-2">
+                  <Input label="First name" fullWidth />
+                  <Input label="Last name" fullWidth />
+                </Card.Content>
+              </Card>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
     ## **With Custom Node**
     A card using ReactNodes for the `title`, `extended`, and `footer` props so you can pass custom components or markup.
 
@@ -261,6 +293,7 @@ A flexible container for grouping and displaying related content.
       items={[
         { id: "with-image", label: "With Image" },
         { id: "with-custom-content", label: "With Custom Content" },
+        { id: "with-title-and-content", label: "With Title and Content" },
         { id: "with-custom-node", label: "With Custom Node" },
         { id: "with-media", label: "With Media" },
         { id: "variants", label: "Variants" }

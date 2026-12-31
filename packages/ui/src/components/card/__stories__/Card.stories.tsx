@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import React from 'react'
-import { Card, type CardProps } from '..'
+import { Card, type CardProps, type CardSlot } from '..'
 import { textHeadingSizeMap, textSizeMap } from '../Card'
 
 import AgileImage from '@clera/assets/photos/team/agile-methodology.jpg'
@@ -11,11 +11,23 @@ import {
 } from '@/components/_core/element-config'
 import { FiArrowRight } from 'react-icons/fi'
 import { Button } from '@/components/button'
-import { Switch } from '@/components/form'
+import { Input, Switch } from '@/components/form'
 import { Badge } from '@/components/badge'
 
 const textHeadingSizeKeys = Object.keys(textHeadingSizeMap)
 const textSizeKeys = Object.keys(textSizeMap)
+
+const CARD_SLOTS: CardSlot[] = [
+  'media',
+  'thumbnail',
+  'badge',
+  'title',
+  'description',
+  'extended',
+  'content',
+  'meta',
+  'metaLink',
+]
 
 const CenteredDecorator = (Story: React.ComponentType) => (
   <div className="w-full flex justify-center">
@@ -67,6 +79,9 @@ const meta: Meta<CardStoryArgs> = {
     },
     layout: 'centered',
     playground: {
+      fields: {
+        classNames: { $keys: { options: CARD_SLOTS, strict: true } },
+      },
       code: {
         component: 'Card',
         props: {
@@ -78,6 +93,15 @@ const meta: Meta<CardStoryArgs> = {
     },
   },
   argTypes: {
+    classNames: {
+      control: 'object',
+      description:
+        'Extra classes for each part: `media`, `thumbnail`, `badge`, `title`, `description`, `extended`, `content`, `meta` and `metaLink`. The `title` and `description` keys need text in those props. Use `ds-*` token classes so light and dark keep working.',
+      table: {
+        type: { summary: 'Partial<Record<CardSlot, string>>' },
+        defaultValue: { summary: '{}' },
+      },
+    },
     title: {
       control: 'text',
       description: 'Title of the card',
@@ -397,6 +421,7 @@ export const WithCustomContent: Story = {
   args: {
     title: undefined,
     description: undefined,
+    badge: undefined,
     linkLabel: 'Custom Title',
     roundedSize: 'lg',
     padding: 'md',
@@ -414,6 +439,26 @@ export const WithCustomContent: Story = {
           <p className="text-ds-body-lg text-ds-subtlest">
             This is a custom body. You can place any content you want here.
           </p>
+        </Card.Content>
+      </Card>
+    </div>
+  ),
+}
+
+export const WithTitleAndContent: Story = {
+  args: {
+    title: 'Delivery address',
+    description: 'We ship your order here.',
+    titleAs: 'h2',
+    bordered: true,
+    padding: 'lg',
+  },
+  render: args => (
+    <div className="w-md max-w-full">
+      <Card {...args}>
+        <Card.Content className="grid gap-space-md sm:grid-cols-2">
+          <Input label="First name" fullWidth />
+          <Input label="Last name" fullWidth />
         </Card.Content>
       </Card>
     </div>

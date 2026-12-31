@@ -26,6 +26,17 @@ export type CardLinkComponent = React.ElementType<{
   'aria-describedby'?: string
 }>
 
+export type CardSlot =
+  | 'media'
+  | 'thumbnail'
+  | 'badge'
+  | 'title'
+  | 'description'
+  | 'extended'
+  | 'content'
+  | 'meta'
+  | 'metaLink'
+
 export interface CardProps
   extends
     Omit<React.HTMLAttributes<HTMLDivElement>, 'title'>,
@@ -54,6 +65,7 @@ export interface CardProps
   extended?: React.ReactNode
   footer?: React.ReactNode
   metaLinkLabel?: string
+  classNames?: Partial<Record<CardSlot, string>>
 }
 
 export const CardComponent = forwardRef<HTMLDivElement, CardProps>(
@@ -83,6 +95,7 @@ export const CardComponent = forwardRef<HTMLDivElement, CardProps>(
       metaItems,
       footer,
       metaLinkLabel,
+      classNames,
       children,
       ...props
     },
@@ -100,6 +113,7 @@ export const CardComponent = forwardRef<HTMLDivElement, CardProps>(
     const mediaRounded = shadow !== 'none' ? thunmbnailRoundedSize : roundedSize
     const hasMetaItems = Boolean(metaItems?.length)
     const hasThumbnail = Boolean(slots.Thumbnail || slots.Media || thumbnail)
+    const hasHeading = Boolean(badge?.label || title || description || extended)
 
     const {
       title: titleSize = 'md',
@@ -133,6 +147,7 @@ export const CardComponent = forwardRef<HTMLDivElement, CardProps>(
 
         {slots.Media ? (
           <div
+            data-slot="media"
             aria-hidden={slots.Media.props.decorative ? true : undefined}
             inert={slots.Media.props.decorative ? true : undefined}
             className={cn(
@@ -140,6 +155,7 @@ export const CardComponent = forwardRef<HTMLDivElement, CardProps>(
                 decorative: Boolean(slots.Media.props.decorative),
               }),
               styles.card({ roundedSize: mediaRounded }),
+              classNames?.media,
               slots.Media.props.className as string | undefined
             )}
           >
@@ -153,15 +169,18 @@ export const CardComponent = forwardRef<HTMLDivElement, CardProps>(
               src={thumbnail}
               alt={thumbnailMeta ?? ''}
               roundedSize={mediaRounded}
+              className={classNames?.thumbnail}
               {...thumbnailSize}
             />
           )
         )}
 
-        {slots.Content ? (
+        {slots.Content && !hasHeading ? (
           <div
+            data-slot="content"
             className={cn(
               thumbnail && styles.card({ padding, paddingAxis }),
+              classNames?.content,
               slots.Content.props?.className as string
             )}
           >
@@ -184,11 +203,13 @@ export const CardComponent = forwardRef<HTMLDivElement, CardProps>(
             >
               {badge?.label && (
                 <Badge
+                  data-slot="badge"
                   size={badge.size}
                   variant={badge.variant ?? 'ghost'}
                   className={cn(
                     styles.badgeInline,
-                    badge.variant === 'ghost' ? styles.badgeOverride : undefined
+                    badge.variant === 'ghost' && styles.badgeOverride,
+                    classNames?.badge
                   )}
                 >
                   {badge.label}
@@ -207,7 +228,12 @@ export const CardComponent = forwardRef<HTMLDivElement, CardProps>(
                     (titleIsText ? (
                       <TitleTag
                         id={titleId}
-                        className={cn(styles.card({ titleSize }), styles.title)}
+                        data-slot="title"
+                        className={cn(
+                          styles.card({ titleSize }),
+                          styles.title,
+                          classNames?.title
+                        )}
                       >
                         {title}
                       </TitleTag>
@@ -219,9 +245,11 @@ export const CardComponent = forwardRef<HTMLDivElement, CardProps>(
                     (typeof description === 'string' ? (
                       <p
                         id={descriptionId}
+                        data-slot="description"
                         className={cn(
                           styles.card({ descriptionSize }),
-                          styles.description
+                          styles.description,
+                          classNames?.description
                         )}
                       >
                         {description}
@@ -229,9 +257,11 @@ export const CardComponent = forwardRef<HTMLDivElement, CardProps>(
                     ) : (
                       <div
                         id={descriptionId}
+                        data-slot="description"
                         className={cn(
                           styles.card({ descriptionSize }),
-                          styles.description
+                          styles.description,
+                          classNames?.description
                         )}
                       >
                         {description}
@@ -240,8 +270,27 @@ export const CardComponent = forwardRef<HTMLDivElement, CardProps>(
                 </div>
               )}
 
-              {extended && <div className={styles.extended}>{extended}</div>}
+              {extended && (
+                <div
+                  data-slot="extended"
+                  className={cn(styles.extended, classNames?.extended)}
+                >
+                  {extended}
+                </div>
+              )}
             </div>
+
+            {slots.Content && (
+              <div
+                data-slot="content"
+                className={cn(
+                  classNames?.content,
+                  slots.Content.props?.className as string
+                )}
+              >
+                {slots.Content.children}
+              </div>
+            )}
 
             {(hasMetaItems || metaLinkLabel) && (
               <div className={styles.footerContainer}>
@@ -255,7 +304,13 @@ export const CardComponent = forwardRef<HTMLDivElement, CardProps>(
                   )}
                 >
                   {hasMetaItems && (
-                    <div className={styles.metaItemsContainer}>
+                    <div
+                      data-slot="meta"
+                      className={cn(
+                        styles.metaItemsContainer,
+                        classNames?.meta
+                      )}
+                    >
                       {metaItems?.map((item, index) => (
                         <Fragment key={index}>
                           <p>{item}</p>
@@ -269,7 +324,13 @@ export const CardComponent = forwardRef<HTMLDivElement, CardProps>(
 
                   {metaLinkLabel && (
                     <div className={styles.footerActionLabelWrapper}>
-                      <p className={styles.footerActionLabel}>
+                      <p
+                        data-slot="metaLink"
+                        className={cn(
+                          styles.footerActionLabel,
+                          classNames?.metaLink
+                        )}
+                      >
                         {metaLinkLabel}
                       </p>
                     </div>
@@ -307,13 +368,22 @@ type CardThumbnailSlotProps = Pick<CardProps, 'roundedSize'> & {
   alt: string
   width?: StaticImageData['width']
   height?: StaticImageData['height']
+  className?: string
 }
 
 export const CardThumbnailSlot: React.FC<CardThumbnailSlotProps> = ({
   roundedSize,
+  className,
   ...imageProps
 }) => (
-  <div className={cn(styles.thumbnailWrapper, styles.card({ roundedSize }))}>
+  <div
+    data-slot="thumbnail"
+    className={cn(
+      styles.thumbnailWrapper,
+      styles.card({ roundedSize }),
+      className
+    )}
+  >
     <Image className={styles.thumbnailImage} {...imageProps} />
   </div>
 )

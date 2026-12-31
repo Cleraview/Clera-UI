@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { Card } from '@/components/card'
+import type { CardSlot } from '@/components/card'
 
 const image = { src: '/report.jpg', width: 400, height: 240 }
 
@@ -148,5 +149,98 @@ describe('components/Card media and links', () => {
       'motion-safe:hover:scale-[1.02]',
       'group/card'
     )
+  })
+})
+
+describe('components/Card custom content and classNames', () => {
+  it('keeps the title, description and badge above Card.Content', () => {
+    render(
+      <Card
+        title="Address"
+        description="Where we ship"
+        badge={{ label: 'New' }}
+      >
+        <Card.Content>
+          <button type="button">Edit</button>
+        </Card.Content>
+      </Card>
+    )
+    const title = screen.getByRole('heading', { name: 'Address' })
+    const button = screen.getByRole('button', { name: 'Edit' })
+    expect(screen.getByText('Where we ship')).toBeInTheDocument()
+    expect(screen.getByText('New')).toBeInTheDocument()
+    expect(
+      title.compareDocumentPosition(button) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy()
+  })
+
+  it('renders only the content when there is no heading', () => {
+    const { container } = render(
+      <Card>
+        <Card.Content className="flex">Only this</Card.Content>
+      </Card>
+    )
+    const root = container.firstElementChild
+    expect(root?.children).toHaveLength(1)
+    expect(root?.firstElementChild).toHaveAttribute('data-slot', 'content')
+    expect(root?.firstElementChild).toHaveClass('flex')
+  })
+
+  const slotClass = (slot: CardSlot) =>
+    document.querySelector(`[data-slot="${slot}"]`)?.className
+
+  it.each<CardSlot>([
+    'thumbnail',
+    'badge',
+    'title',
+    'description',
+    'extended',
+    'content',
+    'meta',
+    'metaLink',
+  ])('puts classNames.%s on its part', slot => {
+    render(
+      <Card
+        thumbnail={image}
+        badge={{ label: 'New' }}
+        title="Address"
+        description="Where we ship"
+        extended="More"
+        metaItems={['Today']}
+        metaLinkLabel="Open"
+        classNames={{ [slot]: 'custom-part' }}
+      >
+        <Card.Content>Form</Card.Content>
+      </Card>
+    )
+    expect(slotClass(slot)).toContain('custom-part')
+    expect(document.querySelectorAll('.custom-part')).toHaveLength(1)
+  })
+
+  it('puts classNames.media on Card.Media', () => {
+    render(
+      <Card title="Color" classNames={{ media: 'custom-part' }}>
+        <Card.Media>Preview</Card.Media>
+      </Card>
+    )
+    expect(slotClass('media')).toContain('custom-part')
+  })
+
+  it('lets classNames replace the built-in classes', () => {
+    render(
+      <Card
+        title="Address"
+        description="Where we ship"
+        badge={{ label: 'New', variant: 'ghost' }}
+        classNames={{
+          title: 'text-ds-heading-2xl text-ds-primary line-clamp-none',
+          badge: 'p-2 text-ds-success',
+        }}
+      />
+    )
+    expect(slotClass('title')).not.toContain('text-ds-heading-md')
+    expect(slotClass('title')).not.toContain('line-clamp-2')
+    expect(slotClass('badge')).not.toContain('text-ds-primary')
+    expect(slotClass('badge')).not.toMatch(/(^| )p-0/)
   })
 })

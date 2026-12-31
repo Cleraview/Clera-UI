@@ -10,6 +10,7 @@ export type {
   CardLinkComponent,
   CardMediaSlotProps,
   CardProps,
+  CardSlot,
   CardTitleTag,
 } from './Card'
 

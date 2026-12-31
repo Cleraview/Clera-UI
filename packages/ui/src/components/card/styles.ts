@@ -126,7 +126,7 @@ export const styles = {
   thumbnailWrapper:
     'relative w-full aspect-[16/9] overflow-hidden pointer-events-none',
   thumbnailImage: 'w-full h-full absolute inset-0 m-auto object-cover',
-  badgeOverride: 'p-0! text-ds-primary!',
+  badgeOverride: 'p-0 text-ds-primary',
   badgeSpacingMap: {
     xs: 'mb-space-xs',
     sm: 'mb-space-sm',
