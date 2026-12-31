@@ -9,6 +9,8 @@ const isTextStyle = (value: string) =>
 export const isTextSize = (value: string) =>
   FONT_SIZE.test(value) || TEXT_SIZE_STYLE.test(value)
 
+export const isAnyTextColor = (value: string) => !isTextStyle(value)
+
 export const isTextColor = (value: string) =>
   value.startsWith('ds-') && !isTextStyle(value)
 

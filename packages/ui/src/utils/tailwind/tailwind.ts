@@ -1,6 +1,11 @@
 import { clsx, type ClassValue } from 'clsx'
 import { extendTailwindMerge } from 'tailwind-merge'
-import { isTextColor, isTextSize, isTextStyleClass } from './textStyles'
+import {
+  isAnyTextColor,
+  isTextColor,
+  isTextSize,
+  isTextStyleClass,
+} from './textStyles'
 
 const SPACING_TOKEN = /^(space|gap)-(xs|sm|md|lg|xl|[2-4]xl)$/
 
@@ -12,7 +17,6 @@ const twMerge = extendTailwindMerge<string, string>({
       spacing: [isSpacingToken],
     },
     classGroups: {
-      'text-color': [{ text: [isTextColor] }],
       'font-size': [{ text: [isTextSize] }],
     },
     conflictingClassGroups: {
@@ -24,6 +28,7 @@ const twMerge = extendTailwindMerge<string, string>({
   override: {
     classGroups: {
       text: [{ text: [isTextColor, isTextSize] }],
+      'text-color': [{ text: [isAnyTextColor] }],
     },
   },
 })
@@ -78,23 +83,6 @@ export function cn(...inputs: ClassValue[]) {
     if (adjusted !== merged) {
       merged = adjusted
     }
-  }
-
-  const hasDsInMerged = merged
-    .split(/\s+/)
-    .some(
-      className =>
-        /^(?:[^\s:]+:)?(?:text|bg|border)-ds-[^\s]+/.test(className) &&
-        !isTextStyleClass(className)
-    )
-
-  const missing = dsMatches.filter(ds => {
-    const safe = escapeForRegExp(ds)
-    return !new RegExp(`(?:^|\\s)${safe}(?:$|\\s)`).test(merged)
-  })
-
-  if (!hasDsInMerged && missing.length) {
-    merged = `${merged} ${missing.join(' ')}`.trim()
   }
 
   const dedupe = (s: string) => {
