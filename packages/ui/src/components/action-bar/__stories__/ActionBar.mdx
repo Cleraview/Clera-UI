@@ -1,0 +1,679 @@
+import { Meta, Story, Source } from "@storybook/addon-docs/blocks"
+import { MdTerminal } from "react-icons/md"
+import * as ActionBarStories from "./ActionBar.stories"
+import { Anatomy, Canvas, CodeBlock, Do, DocInfo, DocsLayout, DocTab, DocTabs, DoDont, Dont, Playground, PropsTable, TableOfContents, UsageScene } from "@clera/docs"
+import { ANATOMY_PARTS, AnatomyBar, DeleteFirstPreview, DeleteLastPreview, FewActionsPreview, GridScene, ListScene, ManyActionsPreview, PhoneScene, StatePictures } from "@/components/action-bar/__stories__/actionBarUsage"
+
+<Meta title="Components/Action Bar" of={ActionBarStories} />
+
+<DocTabs>
+# Action Bar
+
+Shows what people can do with the things they selected, like rows in a table or photos in a grid.
+
+<DocTab id="examples" label="Examples">
+<DocsLayout>
+  <div>
+    ## **Basic**
+    Pass how many things are selected and what people can do with them. The bar shows from 1 and slides away at 0, so keep it rendered all the time.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ActionBarStories.Default} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { ActionBar } from '@clera/ui'
+          import { RiCheckLine, RiDeleteBinLine, RiDownloadLine } from 'react-icons/ri'
+
+          interface InvoiceActionsProps {
+            selected: string[]
+            total: number
+            onClear: () => void
+            onSelectAll: () => void
+          }
+
+          export const InvoiceActions: FC<InvoiceActionsProps> = ({ selected, total, onClear, onSelectAll }) => {
+            return (
+              <ActionBar
+                count={selected.length}
+                total={total}
+                onClear={onClear}
+                onSelectAll={onSelectAll}
+                actions={[
+                  { label: 'Download', icon: <RiDownloadLine />, onSelect: () => download(selected) },
+                  { label: 'Mark as paid', icon: <RiCheckLine />, onSelect: () => markPaid(selected) },
+                  { label: 'More actions', items: ['Mark as sent', 'Mark as overdue'], onSelect: value => update(selected, value) },
+                  { type: 'separator' },
+                  { label: 'Delete', icon: <RiDeleteBinLine />, tone: 'destructive', onSelect: () => remove(selected) },
+                ]}
+              />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Invoice Selection**
+    You keep the selection in your own state. Select a few invoices, then clear them with the close button or the Escape key.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ActionBarStories.InvoiceSelection} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import { useState, type FC } from 'react'
+          import { ActionBar, Checkbox } from '@clera/ui'
+          import { RiDownloadLine } from 'react-icons/ri'
+
+          const INVOICES = ['INV-0231', 'INV-0232', 'INV-0233']
+
+          export const InvoiceList: FC = () => {
+            const [selected, setSelected] = useState<string[]>([])
+
+            const toggle = (id: string, isSelected: boolean) => {
+              setSelected(current =>
+                isSelected ? [...current, id] : current.filter(entry => entry !== id)
+              )
+            }
+
+            return (
+              <div className="pb-20">
+                {INVOICES.map(id => (
+                  <Checkbox
+                    key={id}
+                    label={id}
+                    checked={selected.includes(id)}
+                    onChange={isSelected => toggle(id, isSelected)}
+                  />
+                ))}
+
+                <ActionBar
+                  count={selected.length}
+                  total={INVOICES.length}
+                  onClear={() => setSelected([])}
+                  onSelectAll={() => setSelected(INVOICES)}
+                  actions={[{ label: 'Download', icon: <RiDownloadLine />, onSelect: () => download(selected) }]}
+                />
+              </div>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Inside Container**
+    Use `placement="container"` to keep the bar at the bottom of one card or panel. Give that parent `relative`. The `before:` classes stretch each checkbox over its card, so a click on the photo selects it too.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ActionBarStories.InsideContainer} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import { useState, type FC } from 'react'
+          import { ActionBar, Card, Checkbox } from '@clera/ui'
+          import type { StaticImageData } from 'next/image'
+          import { RiFolderLine } from 'react-icons/ri'
+
+          interface PhotoLibraryProps {
+            photos: { name: string; image: StaticImageData }[]
+          }
+
+          export const PhotoLibrary: FC<PhotoLibraryProps> = ({ photos }) => {
+            const [selected, setSelected] = useState<string[]>([])
+
+            const toggle = (name: string, isSelected: boolean) => {
+              setSelected(current =>
+                isSelected ? [...current, name] : current.filter(entry => entry !== name)
+              )
+            }
+
+            return (
+              <section className="relative pb-20">
+                <ul className="grid grid-cols-3 gap-4">
+                  {photos.map(({ name, image }) => (
+                    <li key={name}>
+                      <Card bordered paddingAxis="all" thumbnail={image} classNames={{ thumbnail: 'rounded-none' }}>
+                        <Card.Content>
+                          <Checkbox
+                            className="static before:absolute before:inset-0"
+                            label={name}
+                            checked={selected.includes(name)}
+                            onChange={isSelected => toggle(name, isSelected)}
+                          />
+                        </Card.Content>
+                      </Card>
+                    </li>
+                  ))}
+                </ul>
+
+                <ActionBar
+                  placement="container"
+                  count={selected.length}
+                  onClear={() => setSelected([])}
+                  actions={[{ label: 'Move', icon: <RiFolderLine />, onSelect: () => move(selected) }]}
+                />
+              </section>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Inverse**
+    The opposite of the page color. Use it on busy pages where the default bar gets lost.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ActionBarStories.Inverse} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { ActionBar, type ActionBarAction } from '@clera/ui'
+
+          interface InverseBarProps {
+            count: number
+            actions: ActionBarAction[]
+            onClear: () => void
+          }
+
+          export const InverseBar: FC<InverseBarProps> = ({ count, actions, onClear }) => {
+            return <ActionBar variant="inverse" count={count} actions={actions} onClear={onClear} />
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Busy**
+    Set `loading` on the action that runs. It shows a spinner, and the other buttons and the Escape key wait until it is done.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ActionBarStories.Busy} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import { useState, type FC } from 'react'
+          import { ActionBar } from '@clera/ui'
+          import { RiDownloadLine, RiShareLine } from 'react-icons/ri'
+
+          interface DownloadBarProps {
+            selected: string[]
+            onClear: () => void
+          }
+
+          export const DownloadBar: FC<DownloadBarProps> = ({ selected, onClear }) => {
+            const [isDownloading, setIsDownloading] = useState(false)
+
+            const handleDownload = async () => {
+              setIsDownloading(true)
+              try {
+                await download(selected)
+              } finally {
+                setIsDownloading(false)
+              }
+            }
+
+            return (
+              <ActionBar
+                count={selected.length}
+                onClear={onClear}
+                actions={[
+                  { label: 'Download', icon: <RiDownloadLine />, loading: isDownloading, onSelect: handleDownload },
+                  { label: 'Share', icon: <RiShareLine />, onSelect: () => share(selected) },
+                ]}
+              />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Icon Only**
+    Set `hideLabel` to show only the icon. The label becomes the tooltip and the name for screen readers.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ActionBarStories.IconOnly} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { ActionBar } from '@clera/ui'
+          import { RiPushpinLine, RiShareLine } from 'react-icons/ri'
+
+          interface MessageActionsProps {
+            selected: string[]
+            onClear: () => void
+          }
+
+          export const MessageActions: FC<MessageActionsProps> = ({ selected, onClear }) => {
+            return (
+              <ActionBar
+                count={selected.length}
+                onClear={onClear}
+                actions={[
+                  { label: 'Pin', icon: <RiPushpinLine />, hideLabel: true, onSelect: () => pin(selected) },
+                  { label: 'Share', icon: <RiShareLine />, hideLabel: true, onSelect: () => share(selected) },
+                ]}
+              />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Confirm Delete**
+    Pass children in place of `actions` when an action needs your own component around it. Here a dialog asks before anything is deleted.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ActionBarStories.ConfirmDelete} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { ActionBar, AlertDialog } from '@clera/ui'
+          import { RiDeleteBinLine, RiDownloadLine } from 'react-icons/ri'
+
+          interface DeleteBarProps {
+            selected: string[]
+            onClear: () => void
+            onDelete: () => Promise<void>
+          }
+
+          export const DeleteBar: FC<DeleteBarProps> = ({ selected, onClear, onDelete }) => {
+            return (
+              <ActionBar count={selected.length} onClear={onClear}>
+                <ActionBar.Button
+                  label="Download"
+                  icon={<RiDownloadLine />}
+                  onClick={() => download(selected)}
+                />
+                <ActionBar.Separator />
+                <AlertDialog
+                  title="Delete the selected invoices?"
+                  message="You cannot bring them back."
+                  okText="Delete"
+                  onOk={onDelete}
+                  trigger={
+                    <ActionBar.Button label="Delete" icon={<RiDeleteBinLine />} tone="destructive" />
+                  }
+                />
+              </ActionBar>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Small Screen**
+    In a narrow space the labels turn into icons, the buttons grow to 44 pixels and the actions can move to a second row. An action without an icon keeps its label.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ActionBarStories.SmallScreen} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { ActionBar, type ActionBarAction } from '@clera/ui'
+
+          interface NarrowBarProps {
+            count: number
+            actions: ActionBarAction[]
+            onClear: () => void
+          }
+
+          export const NarrowBar: FC<NarrowBarProps> = ({ count, actions, onClear }) => {
+            return (
+              <div className="w-80">
+                <ActionBar placement="inline" count={count} actions={actions} onClear={onClear} />
+              </div>
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+
+    ## **Custom Style**
+    Restyle the bar with `className`, every part with `classNames`, and one action with its own `className`.
+
+    For even gaps on a round bar, keep its padding the same on every side, and make the count as tall as the buttons. The `@max-xl` class does that on phones, where the buttons are taller.
+    <Canvas>
+      <Canvas.Story>
+        <Story of={ActionBarStories.CustomStyle} />
+      </Canvas.Story>
+
+      <Canvas.Source>
+        <Source className="my-0!" dark language="tsx" code={`
+          import type { FC } from 'react'
+          import { ActionBar, type ActionBarAction } from '@clera/ui'
+
+          interface RoundBarProps {
+            count: number
+            actions: ActionBarAction[]
+            onClear: () => void
+          }
+
+          export const RoundBar: FC<RoundBarProps> = ({ count, actions, onClear }) => {
+            return (
+              <ActionBar
+                count={count}
+                actions={actions}
+                onClear={onClear}
+                className="rounded-[27px] border-ds-info bg-ds-info text-ds-default"
+                classNames={{
+                  count: 'flex h-8 items-center rounded-full bg-ds-info-bold px-3 text-ds-inverse @max-xl:h-11',
+                  action: 'rounded-full text-ds-default hover:bg-ds-info-hovered',
+                  clear: 'rounded-full text-ds-default hover:bg-ds-info-hovered',
+                  separator: 'bg-ds-info-bold',
+                }}
+              />
+            )
+          }
+        `} />
+      </Canvas.Source>
+    </Canvas>
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "basic", label: "Basic" },
+        { id: "invoice-selection", label: "Invoice Selection" },
+        { id: "inside-container", label: "Inside Container" },
+        { id: "inverse", label: "Inverse" },
+        { id: "busy", label: "Busy" },
+        { id: "icon-only", label: "Icon Only" },
+        { id: "confirm-delete", label: "Confirm Delete" },
+        { id: "small-screen", label: "Small Screen" },
+        { id: "custom-style", label: "Custom Style" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="code" label="Code">
+<DocsLayout>
+  <div>
+    ## **Installation**
+
+    Install the package, then load the styles once at the root of your app. The Getting Started page covers the font and the theme provider.
+
+    <CodeBlock
+      icon={<MdTerminal />}
+      lineNumbers={false}
+      items={[
+        { label: 'pnpm', language: 'bash', code: 'pnpm add @clera/ui' },
+        { label: 'npm', language: 'bash', code: 'npm install @clera/ui' },
+        { label: 'yarn', language: 'bash', code: 'yarn add @clera/ui' },
+        { label: 'bun', language: 'bash', code: 'bun add @clera/ui' },
+      ]}
+    />
+
+    <CodeBlock language="ts" lineNumbers={false} title="app/layout.tsx" code={`import '@clera/ui/styles.css'`} />
+
+    ## **Import**
+
+    <DocInfo importStatement={`import { ActionBar } from '@clera/ui'`} sourcePath={`components/action-bar`} />
+
+    ## **API**
+
+    Every prop of the ActionBar component, with its type, default value and description. Other HTML attributes, like `id` and `data-*`, and a `ref` go to the bar.
+    <PropsTable />
+
+    #### **ActionBarAction**
+
+    What goes in `actions`. The same options, apart from `id`, `type` and `items`, work as props on `ActionBar.Button`, with `onClick` in place of `onSelect`.
+    <CodeBlock language="ts" lineNumbers={false} code={`
+      type ActionBarAction =
+        | {
+            label: string
+            onSelect: () => void
+            id?: string
+            icon?: ReactNode
+            shortcut?: string
+            tone?: 'default' | 'destructive'
+            hideLabel?: boolean
+            loading?: boolean
+            disabled?: boolean
+            className?: string
+          }
+        | {
+            label: string
+            items: DropdownItemDef[]
+            onSelect?: (value: string) => void
+            // and the other options of a button
+          }
+        | { type: 'separator' }
+    `} />
+
+    #### **ActionBarSlot**
+    <CodeBlock language="ts" lineNumbers={false} code={`
+      type ActionBarSlot =
+        | 'position'
+        | 'selection'
+        | 'count'
+        | 'selectAll'
+        | 'clear'
+        | 'actions'
+        | 'action'
+        | 'icon'
+        | 'label'
+        | 'separator'
+        | 'menu'
+    `} />
+
+    ## **Accessibility**
+
+    The bar meets WCAG 2.2 AA in light and dark. Here is what it does for you and what you need to provide.
+
+    -  **Announcements**: Screen readers hear the new count when it changes, like "2 selected". The bar never takes focus when it shows up. Keep it rendered with a `count` of 0, so the first change is announced too.
+    -  **Keyboard**: The bar is one tab stop. The arrow keys, Home and End move between its buttons.
+    -  **Escape**: It clears the selection from anywhere on the page. In text fields, menus and dialogs the key keeps its usual job.
+    -  **Focus**: When the bar goes away while focus is inside it, focus returns to where it came from. If that is gone too, it moves to the closest element that can take it.
+    -  **Busy**: Blocked buttons stay focusable and are marked with `aria-disabled`, so nobody loses their place while something runs.
+    -  **Names**: Every action needs a `label`, also when only its icon shows. Name the bar with `label` when a page has more than one.
+    -  **Hidden content**: A floating bar covers the end of the page. Add padding below your list, and `scroll-padding-bottom` on the element that scrolls, so the focused row is never behind it.
+    -  **Motion**: It slides in and out, and shows up at once when reduced motion is on.
+
+    <CodeBlock language="css" lineNumbers={false} code={`
+        html {
+          scroll-padding-bottom: 80px;
+        }
+      `} />
+
+    ## **FAQ**
+
+    #### **Should I use Action Bar or Toolbar?**
+
+    Use `ActionBar` for actions on a selection. It comes and goes with it. Use `Toolbar` for tools that are always on screen, like the ones of an editor.
+
+    #### **Does it keep track of what is selected?**
+
+    No. You keep the selection and pass its size as `count`. This way it works with any table, grid or list.
+
+    #### **How do I translate the texts?**
+
+    Pass your own `label`, `clearLabel`, `countLabel` and `selectAllLabel`.
+
+    <CodeBlock language="tsx" code={`
+        <ActionBar
+          count={selected.length}
+          total={total}
+          label="Aksi untuk pilihan"
+          clearLabel="Hapus pilihan"
+          countLabel={count => \`\${count} dipilih\`}
+          selectAllLabel={total => \`Pilih semua \${total}\`}
+          onClear={clear}
+          onSelectAll={selectAll}
+          actions={actions}
+        />
+      `} />
+
+    #### **How do I move it further from the edge?**
+
+    Use the `position` key of `classNames`. It is the area around the bar.
+
+    <CodeBlock language="tsx" code={`
+        <ActionBar classNames={{ position: 'bottom-16' }} count={count} actions={actions} onClear={clear} />
+      `} />
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "installation", label: "Installation" },
+        { id: "import", label: "Import" },
+        {
+          id: "api",
+          label: "API",
+          children: [
+            { id: "actionbaraction", label: "ActionBarAction" },
+            { id: "actionbarslot", label: "ActionBarSlot" }
+          ]
+        },
+        { id: "accessibility", label: "Accessibility" },
+        { id: "faq", label: "FAQ" }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="usage" label="Usage">
+<DocsLayout>
+  <div>
+    ## **Anatomy**
+
+    The names are the keys you can use in `classNames`.
+
+    <Anatomy parts={ANATOMY_PARTS}>
+      <AnatomyBar />
+    </Anatomy>
+
+    ## **States**
+
+    <StatePictures />
+
+    ## **When to use**
+
+    Use an action bar when people can select several things and do something with all of them at once.
+
+    -   Rows in a table or a list.
+    -   Photos or files in a grid.
+    -   Messages in an inbox.
+
+    ## **Where it fits**
+
+    ### **List**
+
+    <UsageScene label="Invoices" title="List" description="The bar shows up once an invoice is selected, and leaves the list as it is.">
+      <ListScene />
+    </UsageScene>
+
+    ### **Photo grid**
+
+    <UsageScene label="Library" title="Photo grid" description="Inside a panel the bar stays at the bottom of that panel.">
+      <GridScene />
+    </UsageScene>
+
+    ### **Phone**
+
+    <UsageScene label="Phone" title="Phone" description="Labels turn into icons that are easy to tap, and the count stays readable.">
+      <PhoneScene />
+    </UsageScene>
+
+    ## **When not to use**
+
+    -   Actions for one thing only. Put them next to it, or in a `Dropdown`.
+    -   Tools that are always there. Use `Toolbar`.
+    -   The save and cancel buttons of a form. Use `Affix` to keep them in view.
+
+    ## **Do and Don't**
+
+    ### **Set delete apart**
+
+    <DoDont>
+      <Do caption="Put it last, after a separator, with the destructive tone.">
+        <DeleteLastPreview />
+      </Do>
+      <Dont caption="Put it first with the same look as the rest. It is easy to press by mistake.">
+        <DeleteFirstPreview />
+      </Dont>
+    </DoDont>
+
+    ### **Show a few actions**
+
+    <DoDont>
+      <Do caption="Show the ones people use most and put the rest in a menu.">
+        <FewActionsPreview />
+      </Do>
+      <Dont caption="Line up everything. People have to read it all to find one.">
+        <ManyActionsPreview />
+      </Dont>
+    </DoDont>
+
+    ## **Guidelines**
+
+    ### **Behavior**
+
+    -   Clear the selection when an action is done and the things are gone or moved. Keep it when people may want to do more with them.
+    -   Ask before deleting, or offer to undo it in a `Toast`.
+    -   Show one bar at a time.
+
+    ### **Content**
+
+    -   Start each label with a verb, like "Download" or "Move". One or two words are enough.
+    -   Give every action an icon, so it still fits on a phone.
+  </div>
+
+  <div>
+    <TableOfContents
+      items={[
+        { id: "anatomy", label: "Anatomy" },
+        { id: "states", label: "States" },
+        { id: "when-to-use", label: "When to use" },
+        {
+          id: "where-it-fits",
+          label: "Where it fits",
+          children: [
+            { id: "list", label: "List" },
+            { id: "photo-grid", label: "Photo grid" },
+            { id: "phone", label: "Phone" }
+          ]
+        },
+        { id: "when-not-to-use", label: "When not to use" },
+        {
+          id: "do-and-dont",
+          label: "Do and Don't",
+          children: [
+            { id: "set-delete-apart", label: "Set delete apart" },
+            { id: "show-a-few-actions", label: "Show a few actions" }
+          ]
+        },
+        {
+          id: "guidelines",
+          label: "Guidelines",
+          children: [
+            { id: "behavior", label: "Behavior" },
+            { id: "content", label: "Content" }
+          ]
+        }
+      ]}
+    />
+  </div>
+</DocsLayout>
+</DocTab>
+
+<DocTab id="playground" label="Playground" desktopOnly wide>
+  <Playground of={ActionBarStories.Default} />
+</DocTab>
+
+</DocTabs>

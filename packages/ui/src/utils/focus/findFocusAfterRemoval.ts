@@ -9,8 +9,17 @@ const FOCUSABLE_SELECTOR = [
   '[tabindex]:not([tabindex="-1"])',
 ].join(',')
 
+const LAYER_SELECTOR = '[role="dialog"],[role="alertdialog"],[role="menu"]'
+
+const isInOtherLayer = (removed: HTMLElement, candidate: HTMLElement) => {
+  const layer = candidate.closest(LAYER_SELECTOR)
+  return Boolean(layer) && !layer?.contains(removed)
+}
+
 const isOutside = (removed: HTMLElement) => (candidate: HTMLElement) =>
-  !removed.contains(candidate) && !candidate.closest('[inert]')
+  !removed.contains(candidate) &&
+  !candidate.closest('[inert],[data-radix-focus-guard]') &&
+  !isInOtherLayer(removed, candidate)
 
 const follows = (removed: HTMLElement, candidate: HTMLElement) =>
   Boolean(

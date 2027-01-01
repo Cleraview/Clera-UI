@@ -168,4 +168,21 @@ describe('utils/tailwind (cn)', () => {
       expect(cn('p-space-huge', 'p-2')).toBe('p-space-huge p-2')
     })
   })
+
+  describe('own animations', () => {
+    it('lets a later animation replace ours in the same state', () => {
+      expect(
+        cn(
+          'animate-ds-fade-in data-[state=exiting]:animate-ds-fade-out',
+          'animate-none data-[state=exiting]:animate-none'
+        )
+      ).toBe('animate-none data-[state=exiting]:animate-none')
+    })
+
+    it('keeps animations of different states', () => {
+      expect(cn('animate-ds-fade-in', 'motion-reduce:animate-none')).toBe(
+        'animate-ds-fade-in motion-reduce:animate-none'
+      )
+    })
+  })
 })

@@ -1,4 +1,4 @@
-import { findFocusAfterRemoval } from '@/components/_core/message/_utils/findFocusAfterRemoval'
+import { findFocusAfterRemoval } from '@/utils/focus'
 
 const mount = (markup: string) => {
   document.body.innerHTML = markup
@@ -29,6 +29,20 @@ describe('findFocusAfterRemoval', () => {
       '<div id="removed"></div><button disabled>Off</button><span tabindex="-1">Skip</span><div inert><button>Inert</button></div><input id="field" />'
     )
     expect(findFocusAfterRemoval(removed)?.id).toBe('field')
+  })
+
+  it('skips a dialog or menu that closes along with the removed element', () => {
+    const removed = mount(
+      '<button id="row">Row</button><div id="removed"></div><span data-radix-focus-guard tabindex="0"></span><div role="alertdialog"><button>Cancel</button></div><div role="menu"><button>Copy</button></div>'
+    )
+    expect(findFocusAfterRemoval(removed)?.id).toBe('row')
+  })
+
+  it('stays inside the dialog that holds the removed element', () => {
+    const removed = mount(
+      '<div role="dialog"><div id="removed"></div><button id="save">Save</button></div>'
+    )
+    expect(findFocusAfterRemoval(removed)?.id).toBe('save')
   })
 
   it('returns null when nothing else can take focus', () => {

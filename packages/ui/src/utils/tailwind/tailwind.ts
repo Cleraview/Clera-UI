@@ -11,10 +11,13 @@ const SPACING_TOKEN = /^(space|gap)-(xs|sm|md|lg|xl|[2-4]xl)$/
 
 const isSpacingToken = (value: string) => SPACING_TOKEN.test(value)
 
+const isOwnAnimation = (value: string) => value.startsWith('ds-')
+
 const twMerge = extendTailwindMerge<string, string>({
   extend: {
     theme: {
       spacing: [isSpacingToken],
+      animate: [isOwnAnimation],
     },
     classGroups: {
       'font-size': [{ text: [isTextSize] }],

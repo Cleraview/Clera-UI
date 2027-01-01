@@ -147,7 +147,7 @@ Your classes are merged last, so they win over the built-in ones, including hove
 
 ## Components
 
-Accordion, Affix, Alert Dialog, Animate, Aspect Ratio, Attachment, Avatar, Badge, Banner, Brand Logo, Bubble, Button, Callout, Card, Code Block, Collapsible, Command, Context Menu, Dialog, Drawer, Dropdown Menu, Form (Calendar, Checkbox, ComboBox, Input, Radio, Select, Switch, Tag Input), Lightbox, Navigation, Popover, Progress, Reaction Picker, Scroll Spy, Search Dialog, Skeleton, Status Hint, Tabs, Toast, Toolbar, Tooltip and Upload.
+Accordion, Action Bar, Affix, Alert Dialog, Animate, Aspect Ratio, Attachment, Avatar, Badge, Banner, Brand Logo, Bubble, Button, Callout, Card, Code Block, Collapsible, Command, Context Menu, Dialog, Drawer, Dropdown Menu, Form (Calendar, Checkbox, ComboBox, Input, Radio, Select, Switch, Tag Input), Lightbox, Navigation, Popover, Progress, Reaction Picker, Scroll Spy, Search Dialog, Skeleton, Status Hint, Tabs, Toast, Toolbar, Tooltip and Upload.
 
 ## Project structure
 

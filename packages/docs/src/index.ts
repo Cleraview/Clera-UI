@@ -1,3 +1,4 @@
+export * from './blocks/anatomy'
 export * from './blocks/Canvas'
 export * from './blocks/CodeBlock'
 export * from './blocks/DocsLayout'

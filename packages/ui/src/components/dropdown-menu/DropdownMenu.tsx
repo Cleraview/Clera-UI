@@ -517,6 +517,7 @@ const Dropdown = ({
       </span>
       <DropdownMenuContent
         ref={contentRef}
+        data-slot="menu"
         side={side}
         align={align}
         className={cn(styles.contentPadding, className)}
